@@ -5,12 +5,12 @@ import { BriefingEditorial } from "@/components/homepage/BriefingEditorial";
 import { AssetLibrary } from "./AssetLibrary";
 import { HomeSignals } from "./HomeSignals";
 import { HomeTools } from "./HomeTools";
-import { InProgress } from "./InProgress";
+import { useWeeklyCheckIn } from "./WeeklyCheckIn";
 import { PlanTrail } from "./PlanTrail";
 import { TodayInsight } from "./TodayInsight";
 import { TodayTask } from "./TodayTask";
 import { liteHref } from "@/flows/lite/href";
-import { useLoop } from "@/lib/loop-store";
+import { useLiteLoop } from "@/flows/lite/records";
 import { BRIEFING_STUB as B, HOME_COPY as C } from "@/mock/homepage";
 import { shortCapsDate } from "@/components/dates";
 import { SKIES, pickedSky, subscribeSky, type Sky } from "@/components/hub/SnapshotPicker/sky-store";
@@ -19,7 +19,8 @@ import { SKIES, pickedSky, subscribeSky, type Sky } from "@/components/hub/Snaps
  * ExecEngine Lite's Home, becoming one long page with the Playbook in it (Eric, 2 Dec), built in
  * stages. Stage 1: Today at the top (Today's Task, Today's Insight and the Briefing). Stage 2: Your
  * Plan under it, its steps with a ring each, in place of the horizon rings. Stage 3: Signals, with
- * Dig deeper, and the Asset Library. Stage 4: the four Tools. Stay on track stays at the foot for now.
+ * Dig deeper, and the Asset Library. Stage 4: the four Tools, then the library last. Stay on track left Home to become the weekly
+ * check-in, a modal (./WeeklyCheckIn).
  *
  * Homepage Concept 4b — Combined, with the weekly check-in. Concept 4 with one addition in Stay on track (./InProgress): the
  * readiness pulse that feeds the Admin Dashboard's Concept 1b.
@@ -71,7 +72,7 @@ function currentMoment(): string {
 /* Nothing re-draws the sky as time passes; only the dock's switcher does. */
 
 export function LiteHome() {
-  const loop = useLoop();
+  const loop = useLiteLoop();
   /* The server, which has no clock of hers, draws a day morning. */
   /* Once she scrolls, the status bar and Safari's address bar stop showing
      the top of the sky and take the sky's middle colour. */
@@ -100,6 +101,7 @@ export function LiteHome() {
   }, []);
   const [sky, part] = useSyncExternalStore(subscribeSky, currentMoment, () => "day morning").split(" ") as [Sky, Part];
   const [announce, setAnnounce] = useState("");
+  const weekly = useWeeklyCheckIn(loop);
   return (
     <div className="map-home lite-home" ref={homeRef}>
       <h1 className="u-visually-hidden">Home</h1>
@@ -117,6 +119,7 @@ export function LiteHome() {
           <div className="lite-today__grid">
             <div className="lite-today__task">
               <TodayTask />
+              {weekly.line}
             </div>
             <TodayInsight />
             <div className="lite-today__briefing">
@@ -133,13 +136,11 @@ export function LiteHome() {
       </div>
       <div className="map-home__side">
         <HomeSignals onAnnounce={setAnnounce} />
-        <AssetLibrary />
         <HomeTools />
-        <div className="map-home__stay">
-          <InProgress loop={loop} />
-        </div>
+        <AssetLibrary />
         <output className="u-visually-hidden">{announce}</output>
       </div>
+      {weekly.modal}
     </div>
   );
 }

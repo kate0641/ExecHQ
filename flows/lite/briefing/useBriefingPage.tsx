@@ -13,7 +13,8 @@ import { SparkSignals, type SparkSignal } from "@/components/briefing/SparkSigna
 import { Sheet } from "@/components/layout/Sheet";
 import { Icon } from "@/components/primitives/Icon";
 import { briefingActions, respondHref, useBriefing, type ReadState, type Relevance } from "@/lib/briefing-store";
-import { loopActions, useLoop } from "@/lib/loop-store";
+import { loopActions } from "@/lib/loop-store";
+import { useLiteLoop } from "@/flows/lite/records";
 import { READ_BRIEFING_STEP } from "@/lib/playbook-links";
 import { flowFor, usePlaybook } from "@/lib/playbook-store";
 import { addDays, fullDate } from "@/lib/loop";
@@ -42,7 +43,7 @@ type Open = { kind: "read"; id: string } | null;
  * Profile.
  */
 export function useBriefingPage() {
-  const loop = useLoop();
+  const loop = useLiteLoop();
   const state = useBriefing();
   const [open, setOpen] = useState<Open>(null);
   const [message, setMessage] = useState("");

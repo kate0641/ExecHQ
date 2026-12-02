@@ -1,6 +1,7 @@
 "use client";
 
 import { MomentumLabeled } from "@/components/plan/MomentumLabeled";
+import { liteStep } from "@/flows/lite/moves";
 import { momentumEvents, type AddedSignal } from "@/lib/momentum";
 import { historyDays } from "@/lib/signal-picture";
 import { isDone } from "@/lib/rings";
@@ -26,7 +27,7 @@ export function PlanMomentum({ records, tasks, signals, today, startedOn }: Plan
   const links = usePlaybookLinks();
   const events = momentumEvents(records, tasks, signals);
   const history = historyDays(startedOn, today);
-  const next = ACTION_QUEUE.find((s) => s.status === "accepted" && !isDone(s, records, tasks));
+  const next = liteStep(ACTION_QUEUE.find((s) => s.status === "accepted" && !isDone(s, records, tasks)));
   const nextMove = next ? { title: next.title, why: next.whyNow || next.whyThis, href: links.forStep(next.id) } : undefined;
 
   return (

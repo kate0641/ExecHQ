@@ -29,7 +29,8 @@ import { RevisionControls, type RevisionChoice } from "@/components/playbook/Rev
 import { ToolUseCase } from "@/components/playbook/ToolUseCase";
 import { VersionHistory } from "@/components/playbook/VersionHistory";
 import { addDays, aheadPhrase, createRecord, daysBetween, datePhrase, lastClosedOn, outcomeReadback, fullDate, type LoopRecord } from "@/lib/loop";
-import { currentSnapshot, getLoopState, loopActions, useLoop } from "@/lib/loop-store";
+import { currentSnapshot, getLoopState, loopActions } from "@/lib/loop-store";
+import { useLiteLoop } from "@/flows/lite/records";
 import { liteHref, toLite } from "@/flows/lite/href";
 import { briefDraft, draftText, firstDraft, wordCount, pitchDraft, positioningDraft, revise, revisionLabel, statementOnly } from "@/lib/playbook-draft";
 import { playbookActions, playbookPageFor, usePlaybook, type DraftState } from "@/lib/playbook-store";
@@ -183,7 +184,7 @@ export function draftSteps(kind: ArtifactKind, withVersions: boolean): StepNavIt
 export function useToolFlow(concept: FlowConcept) {
   const params = useSearchParams();
   const router = useRouter();
-  const loop = useLoop();
+  const loop = useLiteLoop();
   const playbook = usePlaybook();
 
   const artifactId = params.get("artifact") ?? undefined;

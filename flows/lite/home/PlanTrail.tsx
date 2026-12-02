@@ -6,12 +6,13 @@ import { Icon } from "@/components/primitives/Icon";
 import { liteHref } from "@/flows/lite/href";
 import { usePlanMoves } from "@/flows/lite/plan/planStart";
 import { fullDate, lastTouched } from "@/lib/loop";
-import { useLoop } from "@/lib/loop-store";
+import { useLiteLoop } from "@/flows/lite/records";
 import { useRoadmapChoices } from "@/lib/plan-store";
 import { currentStageIndex } from "@/lib/rings";
 import { PLAN_TEMPLATES } from "@/mock/onboarding";
 import { roadmapFor } from "@/mock/plan";
 import { ACTIONS } from "@/mock/plan-stub";
+import { liteStep } from "@/flows/lite/moves";
 import { useTodaysMove } from "./today-store";
 import { cameOf, outcomesFor, type TrailOutcome } from "./trail";
 import { trailActions, useTrailAnswers } from "./trail-store";
@@ -47,11 +48,11 @@ const short = (date: string) => fullDate(date).split(", ")[1] ?? date;
 function nextTitle(outcome: TrailOutcome): string {
   if ("title" in outcome.next) return outcome.next.title;
   const id = outcome.next.id;
-  return ACTIONS.find((a) => a.id === id)?.title ?? id;
+  return liteStep(ACTIONS.find((a) => a.id === id))?.title ?? id;
 }
 
 export function PlanTrail() {
-  const loop = useLoop();
+  const loop = useLiteLoop();
   const choices = useRoadmapChoices(loop.id);
   const planId = choices?.planId ?? loop.account.plan.id;
   const stages = roadmapFor(planId);

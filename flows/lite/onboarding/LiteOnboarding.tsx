@@ -23,7 +23,8 @@ import {
   type OnboardingFlow,
   type OnboardingStep,
 } from "@/flows/lite/onboarding/shared";
-import { loopActions, useLoop } from "@/lib/loop-store";
+import { loopActions } from "@/lib/loop-store";
+import { useLiteLoop } from "@/flows/lite/records";
 import { liteHref, toLite } from "@/flows/lite/href";
 import { NorthStar } from "./NorthStar";
 import { saveNorthStar, type NorthStarSaved } from "@/flows/lite/plan/welcome";
@@ -136,7 +137,7 @@ function OnboardingEntry() {
 
 function OnboardingGuide({ edit }: { edit: boolean }) {
   const flow = useOnboardingFlow();
-  const loop = useLoop();
+  const loop = useLiteLoop();
   const { state, dispatch } = flow;
   const headingId = useId();
   const router = useRouter();

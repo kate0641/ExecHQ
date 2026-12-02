@@ -10464,6 +10464,24 @@ ul.account-card__shows {
   margin-top: var(--space-copy-action);
 }
 
+/* The label with a control beside it at the top right. */
+.account-card__try-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: calc(var(--space-eyebrow-title) - var(--space-2xs));
+  margin-top: calc(-1 * var(--space-2xs));
+}
+
+.account-card__try-top > .account-card__try-label {
+  margin-bottom: 0;
+}
+
+.account-card__try > .account-card__try-top + * {
+  margin-top: 0;
+}
+
 /* A card's own button sits right, in reach of the thumb (page recipe). */
 .account-card__cta {
   align-self: flex-end;
@@ -25565,13 +25583,6 @@ output.spark-signals__said:empty {
   grid-column: 1 / -1;
 }
 
-.lite-insight__deeper {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  align-self: flex-start;
-}
-
 /* Today's Task, option A: the whole card is navy, and short. */
 .lite-task__head {
   gap: var(--space-xs);
@@ -25816,7 +25827,6 @@ output.spark-signals__said:empty {
   color: var(--color-text-primary);
 }
 
-.lite-insight__body,
 .lite-insight__tie {
   margin: 0;
   font-family: var(--type-body-sm-font);
@@ -25829,10 +25839,27 @@ output.spark-signals__said:empty {
   font-weight: var(--weight-semibold);
 }
 
-.lite-insight__source {
-  margin: 0;
-  font-size: var(--text-xs);
-  color: var(--color-text-secondary);
+.lite-insight__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: calc(-1 * var(--space-2xs));
+}
+
+/* Go deeper, the same spark as Today's Task, on a white card: soft gold, navy star. */
+.lite-task__icon.lite-insight__spark {
+  background-color: var(--color-accent-soft);
+  color: var(--color-text-primary);
+}
+
+.lite-task__icon.lite-insight__spark:hover {
+  background-color: color-mix(in srgb, var(--color-accent-soft) 70%, var(--color-accent));
+}
+
+.lite-task__icon.lite-insight__spark:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* --- ExecEngine Lite, Home's Signals and Asset Library (stage 3) --- */
@@ -25844,27 +25871,115 @@ output.spark-signals__said:empty {
   min-width: 0;
 }
 
-.lite-signals__deeper {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  align-self: flex-start;
-}
 
-/* On web, Signals sits beside Your plan; the library, then Stay on track, run the full width under them. */
-[data-viewport="web"] .map-home.lite-home:not(:where([data-viewport="mobile"] *)) .map-home__side > .lite-library {
+/* On web, Signals sits beside Your plan; Tools and the library run the full width under them, the library last. */
+[data-viewport="web"] .map-home.lite-home:not(:where([data-viewport="mobile"] *)) .map-home__side > .lite-tools {
   grid-column: 1 / -1;
   grid-row: 4;
 }
 
-[data-viewport="web"] .map-home.lite-home:not(:where([data-viewport="mobile"] *)) .map-home__side > .lite-tools {
+[data-viewport="web"] .map-home.lite-home:not(:where([data-viewport="mobile"] *)) .map-home__side > .lite-library {
   grid-column: 1 / -1;
   grid-row: 5;
 }
 
-[data-viewport="web"] .map-home.lite-home:not(:where([data-viewport="mobile"] *)) .map-home__side > .map-home__stay {
-  grid-column: 1 / -1;
-  grid-row: 6;
+/* --- ExecEngine Lite's weekly check-in: one question at a time, in a modal over Home --- */
+
+.lite-weekly__lede {
+  margin: 0;
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-leading);
+  color: var(--color-text-secondary);
+}
+
+.lite-weekly__card {
+  margin-top: var(--space-md);
+}
+
+/* Closed before the end, the check-in waits on one line under Today's task: tap it to pick up. */
+.lite-weekly-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-raised);
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--easing-standard);
+}
+
+.lite-weekly-line:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.lite-weekly-line:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.lite-weekly-line__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--space-xl);
+  height: var(--space-xl);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-soft);
+  color: var(--color-text-primary);
+}
+
+.lite-weekly-line__text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-leading);
+}
+
+.lite-weekly-line__text > span {
+  color: var(--color-text-secondary);
+}
+
+.lite-weekly-line__go {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  font-size: var(--type-body-sm-size);
+  font-weight: var(--weight-semibold);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lite-weekly-line {
+    animation: lite-build-in var(--duration-slow) var(--easing-standard) both;
+  }
+}
+
+/* In the modal the readiness card is one of the check-in's questions: the modal names the check-in
+   and closes it, and Next is "not now", so the card's own band and close step aside. */
+.lite-weekly .readiness-check > .check-in__about,
+.lite-weekly .readiness-check__close {
+  display: none;
+}
+
+.lite-weekly__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+}
+
+.lite-weekly__count {
+  margin: 0 auto 0 0;
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-leading);
+  color: var(--color-text-secondary);
 }
 
 

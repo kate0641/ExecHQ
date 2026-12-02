@@ -23,6 +23,8 @@ export interface SignalPictureProps {
     why: string;
     href: string;
     actionLabel: string;
+    /** A control at the top right, beside the label (ExecEngine Lite's Dig deeper). */
+    aside?: ReactNode;
   };
   /** The next step sits under the card, on its own, instead of inside it
    *  (Home, where the Signal Picture is a card). */
@@ -62,7 +64,14 @@ export function SignalPicture({
 }: SignalPictureProps) {
   const nextStep = next ? (
     <div className="account-card__try">
-      <span className="account-card__try-label">{next.label}</span>
+      {next.aside ? (
+        <div className="account-card__try-top">
+          <span className="account-card__try-label">{next.label}</span>
+          {next.aside}
+        </div>
+      ) : (
+        <span className="account-card__try-label">{next.label}</span>
+      )}
       <b>{next.title}</b>
       <p>{next.why}</p>
       <Link

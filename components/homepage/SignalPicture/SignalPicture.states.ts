@@ -1,6 +1,7 @@
 import { createElement } from "react";
 import { BaselineForm } from "@/components/homepage/BaselineForm";
 import { defineComponentStates } from "@/components/types";
+import { Icon } from "@/components/primitives/Icon";
 import { NOT_AN_INPUT } from "@/components/not-applicable";
 import { presenceCounts, withAdded } from "@/lib/presence";
 import { SIGNAL_PICTURE_COPY as C } from "@/mock/homepage";
@@ -55,6 +56,17 @@ export const signalPictureStates = defineComponentStates({
     { label: "No note — nothing has moved lately", props: base },
     { label: "Next move under the card — as on Home", description: "The next move sits on its own under the Signal Picture instead of inside it.", props: { ...base, spark, nextOutside: true } },
     { label: "Empty — asking where she is starting from", props: { ...base, rows: [], spark: undefined, next: undefined, empty: createElement(BaselineForm, { onSave: noop, onSkip: noop }) } },
+    {
+      label: "With a control beside the label — as in ExecEngine Lite",
+      description: "A round button sits at the top right of the next move, beside its label.",
+      props: {
+        ...base,
+        next: {
+          ...base.next,
+          aside: createElement("button", { type: "button", className: "lite-task__icon lite-task__deeper", "aria-label": "Dig deeper on your signals" }, createElement(Icon, { name: "spark", size: 20 })),
+        },
+      },
+    },
     {
       label: "Long text — a long next move wraps",
       props: {

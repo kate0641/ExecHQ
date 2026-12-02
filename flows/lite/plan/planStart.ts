@@ -1,5 +1,6 @@
 import { initialPlanState, liveSteps } from "@/lib/action-steps";
-import { useLoop } from "@/lib/loop-store";
+import { liteStep } from "@/flows/lite/moves";
+import { useLiteLoop } from "@/flows/lite/records";
 import { useRoadmapChoices, planStepsKey, useSavedSteps } from "@/lib/plan-store";
 import { usePlaybookLinks } from "@/lib/playbook-links";
 import { currentStageIndex, isDone as isActionDone } from "@/lib/rings";
@@ -29,12 +30,12 @@ export interface PlanStart {
 
 /** Every move on her plan, done or not, in the order the Plan shows them, read the way Lite's Plan reads them. */
 export function usePlanMoves(): { step: ActionStep; done: boolean }[] {
-  const loop = useLoop();
+  const loop = useLiteLoop();
   const choices = useRoadmapChoices(loop.id);
   const savedSteps = useSavedSteps(planStepsKey(loop.id, choices));
   const switched = Boolean(choices?.history.length);
   const state = savedSteps?.state ?? (switched ? { ...initialPlanState(loop.today), shown: [], decisions: {} } : initialPlanState(loop.today));
-  return liveSteps(state).map((step) => ({ step, done: isActionDone(step, loop.records, loop.tasks) }));
+  return liveSteps(state).map((step) => ({ step: liteStep(step), done: isActionDone(step, loop.records, loop.tasks) }));
 }
 
 /** Her plan's moves still to do. */
@@ -54,7 +55,7 @@ export function moveHref(step: ActionStep, links: ReturnType<typeof usePlaybookL
  * (flows/lite/plan/usePlanPage), so the last page of onboarding and the Plan agree.
  */
 export function usePlanStart(direction: string): PlanStart {
-  const loop = useLoop();
+  const loop = useLiteLoop();
   const links = usePlaybookLinks();
   const choices = useRoadmapChoices(loop.id);
   const planId = choices?.planId ?? loop.account.plan.id;

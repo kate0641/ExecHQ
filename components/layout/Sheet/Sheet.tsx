@@ -83,7 +83,8 @@ export function Sheet({
       // After React has swapped in whatever replaced the opener. A timeout,
       // not an animation frame: frames pause in a background tab.
       window.setTimeout(() => {
-        const target = opener?.isConnected ? opener : handlers.current.returnFocusTo?.();
+        // A sheet that opened by itself had no opener (focus was on the page), so it uses the fallback.
+        const target = opener?.isConnected && opener !== document.body ? opener : handlers.current.returnFocusTo?.();
         target?.focus();
       }, 0);
     };

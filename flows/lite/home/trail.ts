@@ -7,10 +7,11 @@ import type { ActionStep } from "@/mock/plan";
  * plan: where it is one of the plan's own moves it is named by id.
  */
 
-/** What came of a move she has done, where the sample says; otherwise what the move left her with. */
+/** What came of a move she has done, as she told ExecEngine, where the sample says; otherwise what
+ *  the move left her with. ExecEngine knows only what she tells it, so these are her answers. */
 const CAME_OF: Record<string, string> = {
-  "use-story": "Your manager repeated it back in the team meeting.",
-  "q1-review": "You’re on the review panel.",
+  "use-story": "People started describing your work in your words.",
+  "q1-review": "You’re on a project beyond your team.",
 };
 
 export function cameOf(step: ActionStep): string {
@@ -30,19 +31,19 @@ export interface TrailOutcome {
 const OUTCOMES: Record<string, TrailOutcome[]> = {
   "brief-manager": [
     {
-      answer: "She wants to take it to her boss",
+      answer: "My manager wants to take it further",
       next: { id: "share-result-up" },
       why: "Your manager is carrying your case. Being known two levels up keeps it yours.",
     },
     {
-      answer: "She asked for more proof",
+      answer: "My manager asked for more proof",
       next: { id: "add-wins" },
-      why: "She’s on your side and needs evidence to argue with.",
+      why: "Your manager is on your side and needs evidence to argue with.",
     },
     {
-      answer: "It got pushed",
-      next: { title: "Send the brief ahead, with a line asking for 15 minutes" },
-      why: "It keeps things moving before planning fills her diary.",
+      answer: "It hasn’t come up yet",
+      next: { title: "Send the brief with a line asking for 15 minutes" },
+      why: "It puts it in front of your manager without waiting for the right moment.",
     },
   ],
 };

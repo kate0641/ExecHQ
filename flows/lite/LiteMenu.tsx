@@ -7,7 +7,7 @@ import { keepTabInside } from "@/components/focus";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { Logo } from "@/components/primitives/Logo";
 import { fullDate } from "@/lib/loop";
-import { useLoop } from "@/lib/loop-store";
+import { useLiteLoop } from "@/flows/lite/records";
 import type { NavDestination } from "@/lib/manifest";
 
 /**
@@ -42,7 +42,7 @@ export function LiteMenu({ destinations, currentFlow }: { destinations: NavDesti
   const [open, setOpen] = useState(false);
   // Drawn a frame after it opens, so it slides in; slid away before it is taken off.
   const [shown, setShown] = useState(false);
-  const loop = useLoop();
+  const loop = useLiteLoop();
   // On Home the bar carries the day's date in place of the logo (Kate, 2 Dec).
   const onHome = currentFlow === "homepage";
   const home = destinations.find((d) => d.flowSlug === "homepage")?.href ?? destinations[0]?.href ?? "/";

@@ -8,7 +8,7 @@ import { shortCapsDate } from "@/components/dates";
 import { LiteAgent, type AgentTopic } from "@/flows/lite/LiteAgent";
 import { liteHref } from "@/flows/lite/href";
 import { fullDate } from "@/lib/loop";
-import { useLoop } from "@/lib/loop-store";
+import { useLiteLoop } from "@/flows/lite/records";
 import { usePlaybookLinks } from "@/lib/playbook-links";
 import { hasBaseline, signalRows, withAdded } from "@/lib/presence";
 import { useAddedPresence, useBaseline, useCurrent } from "@/lib/presence-store";
@@ -25,6 +25,7 @@ import { SIGNAL_PICTURE_COPY as SPC } from "@/mock/homepage";
  */
 const COPY = {
   deeper: "Dig deeper",
+  deeperName: "Dig deeper on your signals",
   empty: "Add where you’re starting from, so you can see how your visibility changes as you go.",
   add: "Add your starting point",
 };
@@ -85,7 +86,7 @@ function topicFor(rows: readonly Row[], since: string): AgentTopic {
 }
 
 export function HomeSignals({ onAnnounce }: { onAnnounce: (text: string) => void }) {
-  const loop = useLoop();
+  const loop = useLiteLoop();
   const links = usePlaybookLinks();
   const web = useViewport().viewport === "web";
   const addedPresence = useAddedPresence();
@@ -101,6 +102,16 @@ export function HomeSignals({ onAnnounce }: { onAnnounce: (text: string) => void
   const rows: Row[] = signalRows(loop.today, items, baseline, seeded, () => "", current).map(({ id, label, then, now }) => ({ id, label, then, now }));
   const note = sparksFor(loop.today, dismissed, items).find((n) => n.id.startsWith("presence:"));
   const since = shortCapsDate(loop.account.plan.startedOn);
+
+  const deeper = (
+    <button type="button" className="lite-task__icon lite-task__deeper" onClick={() => setAsking(true)}>
+      <Icon name="spark" size={20} />
+      <span className="lite-task__tip" aria-hidden="true">
+        {COPY.deeper}
+      </span>
+      <span className="u-visually-hidden">{COPY.deeperName}</span>
+    </button>
+  );
 
   return (
     <div className="lite-signals">
@@ -126,7 +137,7 @@ export function HomeSignals({ onAnnounce }: { onAnnounce: (text: string) => void
               }
             : undefined
         }
-        next={{ label: SPC.nextLabel, title: PR.tryThis.title, why: PR.tryThis.why, href: links.forStep("pitch-podcast"), actionLabel: SPC.nextAction }}
+        next={{ label: SPC.nextLabel, title: PR.tryThis.title, why: PR.tryThis.why, href: links.forStep("pitch-podcast"), actionLabel: SPC.nextAction, aside: deeper }}
         detailHref={SIGNALS}
         detailLabel={SPC.detailLabel}
         empty={
@@ -143,10 +154,6 @@ export function HomeSignals({ onAnnounce }: { onAnnounce: (text: string) => void
         className="signal-picture--card"
         nextOutside={!web}
       />
-      <button type="button" className="link link--standalone lite-signals__deeper" onClick={() => setAsking(true)}>
-        <Icon name="message" size={16} />
-        {COPY.deeper}
-      </button>
       {asking ? <LiteAgent open topic={topicFor(picture ? rows : [], fullDate(loop.account.plan.startedOn).split(", ")[1] ?? since)} onClose={() => setAsking(false)} /> : null}
     </div>
   );

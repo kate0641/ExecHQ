@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { liteStep } from "@/flows/lite/moves";
 import { useEffect, useState, type ReactNode } from "react";
 import { Sheet } from "@/components/layout/Sheet";
 import { LibraryEmpty } from "@/components/playbook/LibraryEmpty";
@@ -10,9 +11,9 @@ import { Badge } from "@/components/primitives/Badge";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { type ToolLead } from "@/components/playbook/ToolPicker/ToolPicker";
-import { libraryItems, touchedTag, type LibraryItem } from "@/lib/library";
+import { touchedTag, type LibraryItem } from "@/lib/library";
 import { statusLabel } from "@/lib/loop";
-import { useLoop } from "@/lib/loop-store";
+import { liteLibraryItems, useLiteLoop } from "@/flows/lite/records";
 import { liteHref, toLite } from "@/flows/lite/href";
 import { usePlaybookLinks } from "@/lib/playbook-links";
 import { PLAN_AGENDA_COPY, stepById } from "@/mock/plan";
@@ -23,10 +24,10 @@ import { FLOW_COPY, LIBRARY_COPY as C, POSITIONING_FILTERS, TOOL_COPY, TOOL_ORDE
 /** The tool her next plan step needs: the first step on her plan that makes
  *  something with a tool. None, and the four tools are equal. */
 export function useLead(): ToolLead | undefined {
-  const loop = useLoop();
+  const loop = useLiteLoop();
   const links = usePlaybookLinks();
   for (const rec of loop.recommendations) {
-    const step = stepById(rec.id);
+    const step = liteStep(stepById(rec.id));
     const kind = TOOL_ORDER.find((k) => TOOLS[k].name === step?.playbookTool);
     if (step && kind) {
       return {
@@ -52,7 +53,7 @@ const SEARCH_BUTTON_ID = "library-search-button";
  * last opened, and opening the page records the concept.
  */
 export function usePlaybookPage(concept: PlaybookPage) {
-  const loop = useLoop();
+  const loop = useLiteLoop();
   const playbook = usePlaybook();
   const router = useRouter();
   const [searching, setSearching] = useState(false);
@@ -85,7 +86,7 @@ export function usePlaybookPage(concept: PlaybookPage) {
   const artifactHref = (id: string) => `${flow}?artifact=${encodeURIComponent(id)}`;
 
   // The showroom's empty library, and an empty folder whatever the dock's state holds.
-  const all = screen === "empty" || screen === "folder-empty" ? [] : libraryItems(loop.records, draftMeta(playbook));
+  const all = screen === "empty" || screen === "folder-empty" ? [] : liteLibraryItems(loop.records, draftMeta(playbook));
   /** "Today", "3 days ago", "2 weeks ago", then the date. */
   const when = (item: LibraryItem) => touchedTag(item.lastOn, loop.today);
 

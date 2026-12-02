@@ -15,7 +15,8 @@ import { Icon } from "@/components/primitives/Icon";
 import { Wordmark } from "@/components/primitives/Wordmark";
 import { briefingActions, useBriefing } from "@/lib/briefing-store";
 import { useStatusBarTone } from "@/lib/device-tone";
-import { loopActions, useLoop } from "@/lib/loop-store";
+import { loopActions } from "@/lib/loop-store";
+import { useLiteLoop } from "@/flows/lite/records";
 import { BRIEFING_COPY } from "@/mock/briefing";
 import { fullName, type Account } from "@/mock/account";
 import { PROFILE_COPY as C, type ProfileDetailId } from "@/mock/profile";
@@ -175,7 +176,7 @@ function AccountDetail({
 }
 
 export function LiteProfile() {
-  const loop = useLoop();
+  const loop = useLiteLoop();
   const account = loop.account;
   const publishers = useBriefing().publishers ?? [];
   // A navy page: the status bar runs the navy to the top.

@@ -23,7 +23,8 @@ import { ReportDrawer, type ReportValues } from "@/components/plan/ReportDrawer"
 import { accept, complete, decline, edit as editStep, initialPlanState, liveSteps, stepDay, type PlanState } from "@/lib/action-steps";
 import { askConcierge } from "@/flows/navigation/concept-1/ConciergeConcept";
 import { fullDate, type OutcomeType } from "@/lib/loop";
-import { loopActions, useLoop } from "@/lib/loop-store";
+import { loopActions } from "@/lib/loop-store";
+import { useLiteLoop } from "@/flows/lite/records";
 import { usePlaybookLinks } from "@/lib/playbook-links";
 import { momentumEvents } from "@/lib/momentum";
 import { planSparks } from "@/lib/plan-sparks";
@@ -48,6 +49,7 @@ import { PLAN_TEMPLATES, recommendPlan } from "@/mock/onboarding";
 import type { ActionStep, StepQuestion } from "@/mock/plan";
 import { ACTION_QUEUE, GAP_STEP, stepById, EDIT_FLOW_HREF, STAGE_CHECKIN_COPY, STEP_QUESTIONS, type DeclineReason, type GuidedAnswer, ENTRY_TYPES, ROADMAP_COPY as RM, SIGNAL_PICTURE_COPY as SPIC, entryTypeOfKind, roadmapFor } from "@/mock/plan";
 import { ACTIONS } from "@/mock/plan-stub";
+import { liteStep } from "@/flows/lite/moves";
 import { SNAPSHOTS } from "@/mock/snapshots";
 import { PlanMomentum } from "./PlanMomentum";
 import { useNorthStar } from "./welcome";
@@ -60,7 +62,7 @@ import { useNorthStar } from "./welcome";
  * steps (kept per scenario in `lib/plan-store`).
  */
 export function usePlanPage() {
-  const loop = useLoop();
+  const loop = useLiteLoop();
   const links = usePlaybookLinks();
   const addedPresence = useAddedPresence();
   const baseline = useBaseline();
@@ -194,7 +196,10 @@ export function usePlanPage() {
 
   // Her live steps, as she has left them.
   const stepState = savedSteps?.state ?? (switchedTo ? { ...initialPlanState(loop.today), shown: [], decisions: {} } : initialPlanState(loop.today));
-  const live = liveSteps(stepState).filter((s) => !isActionDone(s, loop.records, loop.tasks));
+  // In Lite's own words (flows/lite/moves).
+  const live = liveSteps(stepState)
+    .filter((s) => !isActionDone(s, loop.records, loop.tasks))
+    .map(liteStep);
   // One plan, one set of stage windows, for the timeline, the agenda and the check-in.
   // A stage she said she has not finished yet, at her check-in, stays open until the step aimed at what's
   // missing is done. Read from her answer, so changing it changes this back.

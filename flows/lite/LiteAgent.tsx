@@ -68,15 +68,21 @@ export function LiteAgent({ open, topic, onClose }: { open: boolean; topic: Agen
     window.setTimeout(land, TYPING_MS);
   }
 
+  // What opened it, so focus goes back there when it closes.
+  const opener = useRef<HTMLElement | null>(null);
   useEffect(() => {
     if (!open) return;
+    opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const frame = window.requestAnimationFrame(() => setShown(true));
     return () => window.cancelAnimationFrame(frame);
   }, [open]);
 
   function close() {
     setShown(false);
-    window.setTimeout(onClose, reduced() ? 0 : 380);
+    window.setTimeout(() => {
+      onClose();
+      opener.current?.focus();
+    }, reduced() ? 0 : 380);
   }
   const closeRef = useRef(close);
   useEffect(() => {
