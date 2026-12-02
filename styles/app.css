@@ -25586,11 +25586,74 @@ output.spark-signals__said:empty {
   gap: var(--space-2xs);
 }
 
-.plan-ready__weekly {
-  margin: var(--space-md) 0 0;
+/* The plan's arrival: a gold spark beside "Your plan is ready" that twinkles in. */
+.plan-ready__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.plan-ready__spark {
+  display: grid;
+  place-items: center;
+  width: var(--space-xl);
+  height: var(--space-xl);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-on-inverse);
+  color: var(--color-surface-inverse);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .plan-ready__spark svg {
+    animation: lite-task-twinkle 1.2s var(--easing-standard) 300ms both;
+  }
+
+  .plan-ready .guide__title {
+    animation: plan-ready-arrive 700ms var(--easing-standard) 150ms both;
+  }
+}
+
+@keyframes plan-ready-arrive {
+  0% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Why this and why now, each with its label above it. */
+.plan-ready__whys {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: var(--space-xs) 0 0;
+}
+
+.plan-ready__whys dt {
+  font-size: var(--type-caption-size);
+  font-weight: var(--weight-semibold);
+  line-height: var(--type-caption-leading);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.plan-ready__whys dd {
+  margin: var(--space-3xs) 0 0;
   font-size: var(--text-sm);
   line-height: var(--leading-normal);
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
+}
+
+/* The weekly look back, introduced as an insight card under the first move. */
+.plan-ready__weekly {
+  margin-top: var(--space-sm);
 }
 
 /* --- ExecEngine Lite, Home's Today (stage 1): Today's Task, Today's Insight and the Briefing --- */
@@ -26769,4 +26832,104 @@ output.spark-signals__said:empty {
   .north__deeper-spark svg {
     animation: lite-task-twinkle 1.2s var(--easing-standard) 900ms both;
   }
+}
+
+/* Lite's north star moment: a modal over the page, blurred behind it. Stars appear and join up,
+   then the north star flares gold at the top; it closes itself when the star has landed. */
+.north-moment .sheet__scrim {
+  background-color: var(--color-overlay-soft);
+  backdrop-filter: var(--blur-scrim);
+}
+
+.north-moment .sheet__panel {
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-xl) var(--space-lg);
+  background-color: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+  text-align: center;
+}
+
+.north-moment__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  color: var(--color-text-inverse);
+}
+
+.north-moment__title:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.north-moment__sky {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.north-moment__sky line {
+  stroke: var(--color-text-inverse-muted);
+  stroke-width: 1.2;
+}
+
+.north-moment__star {
+  fill: var(--color-text-inverse);
+}
+
+.north-moment__north,
+.north-moment__halo {
+  fill: var(--color-accent-on-inverse);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.north-moment__halo {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .north-moment__sky line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: north-moment-draw 350ms ease-out forwards;
+    animation-delay: calc(350ms + var(--i, 0) * 150ms);
+  }
+
+  .north-moment__star {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: north-moment-pop 350ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+    animation-delay: calc(100ms + var(--i, 0) * 140ms);
+  }
+
+  .north-moment__north {
+    animation: north-moment-flare 800ms cubic-bezier(0.3, 1.5, 0.5, 1) 1250ms both;
+  }
+
+  .north-moment__halo {
+    animation: north-moment-halo 1100ms ease-out 1300ms both;
+  }
+}
+
+@keyframes north-moment-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes north-moment-pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+@keyframes north-moment-flare {
+  0% { transform: scale(0) rotate(-60deg); }
+  60% { transform: scale(1.35) rotate(10deg); }
+  100% { transform: none; }
+}
+
+@keyframes north-moment-halo {
+  0% { opacity: 0.5; transform: scale(0.2); }
+  100% { opacity: 0; transform: scale(2.6); }
 }

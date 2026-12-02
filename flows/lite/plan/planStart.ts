@@ -19,6 +19,8 @@ export interface PlanStart {
   stageNumber: number;
   stageCount: number;
   stageTitle: string;
+  /** The plan's first stage, where a plan made just now begins. */
+  firstStageTitle: string;
   move: {
     title: string;
     why: string;
@@ -71,6 +73,7 @@ export function usePlanStart(direction: string): PlanStart {
     stageNumber: here + 1,
     stageCount: stages.length,
     stageTitle: stages[here]?.title ?? "",
+    firstStageTitle: stages[0]?.title ?? "",
     move: first
       ? {
           title: first.title,

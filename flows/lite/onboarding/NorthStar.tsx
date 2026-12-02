@@ -7,6 +7,7 @@ import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { DIRECTION_MORE_C3, DIRECTION_PROMPTS_C1 } from "@/mock/onboarding";
 import { NorthStarAgent } from "./NorthStarAgent";
+import { MOMENT_MS, NorthStarMoment } from "./NorthStarMoment";
 import { firstRead, readFor, sharpenedFor } from "./north-read";
 
 /**
@@ -83,13 +84,6 @@ const COPY = {
   lede: "ExecEngine builds your plan from it: a plan to get you from where you are to where you want to go.",
   /** What the plan gives her, as tags under the lede. */
   planGives: PLAN_GIVES,
-  card: {
-    label: "Your north star",
-    now: "Where you are now",
-    toward: "Where you want to go",
-    deeper: "Going deeper",
-    unsure: "ExecEngine’s suggestion, from going deeper",
-  },
   optional: "Optional",
   role: {
     ask: "What’s your role today?",
@@ -277,7 +271,6 @@ const COPY = {
   },
   cta: "Continue",
   /** While ExecEngine writes her north star, after Continue. */
-  writing: "Writing your north star",
   /** ExecEngine's read on what she said, under her north star. */
   readLabel: "ExecEngine’s read",
   /** Under her statement: into her plan. */
@@ -369,8 +362,6 @@ function reducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/** How long ExecEngine "thinks" before its next line: long enough to read as a reply. */
-const BEAT_MS = 650;
 /** Reading a resume takes a little longer. */
 const READ_MS = 1600;
 
@@ -418,23 +409,24 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   const typed = dirText.trim();
   const direction = joinDirections([...picks, ...(typed ? [typed] : [])]);
   const source: NorthStarAnswers["source"] = !typed || typed === suggested ? "prompted" : "free";
-  // Still ExecEngine's suggestion only while she hasn't changed it.
-  const fromSuggestion = Boolean(suggested) && typed === suggested;
   const togglePick = (text: string) => setPicks((all) => (all.includes(text) ? all.filter((t) => t !== text) : [...all, text]));
   const showMoreButton = useRef<HTMLButtonElement>(null);
 
-  function handOver() {
+  const landTimer = useRef<number | undefined>(undefined);
+  // The north star moment ends: the screen with her north star, written fresh, and its read on it.
+  const land = useCallback(() => {
+    window.clearTimeout(landTimer.current);
+    setThinking(false);
     setTalking(true);
-    // A beat: what she said, gathered on the card, while ExecEngine writes; then the screen with
-    // her north star, written fresh, and its read on it.
+    setStep("done");
+  }, []);
+
+  function handOver() {
+    // While ExecEngine writes, the constellation plays in a modal over her answers, blurred behind it.
     setStep("gathered");
-    const land = () => {
-      setThinking(false);
-      setStep("done");
-    };
     if (reducedMotion()) return land();
     setThinking(true);
-    window.setTimeout(land, BEAT_MS + 1100);
+    landTimer.current = window.setTimeout(land, MOMENT_MS);
   }
 
   /** A stand-in for the file picker: the prototype reads nothing, so choosing "attaches" a sample. */
@@ -481,7 +473,6 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
       ? readFor(allDeeper)
       : firstRead({ picks: typed ? [...picks, typed] : picks, record: resume ? lowerFirst(COPY.resume.facts[0]) : undefined })
   ).map((line) => line.replace(/^Here’s my read\. /, ""));
-  const deeperRows = COPY.deeper.questions.filter((q) => deeper[q.id]?.length);
   // Going deeper asks what she has not answered yet, on the way to her direction or since.
   const toAsk = ALL_DEEPER.filter((q) => !deeper[q.id]?.length && !sharpened[q.id]?.length).slice(0, DEEPER_AT_ONCE);
 
@@ -579,49 +570,9 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
             ))}
           </ul>
         </section>
-      ) : talking ? (
-        // What she said, gathered up once she has answered: the advisor talks under it, and it
-        // closes up into her statement. Not shown beside the questions, where the chips already
-        // show her answers (Kate, 2 Dec).
-        <section className="north__card north__card--sticky north__card--gathered" aria-label={COPY.card.label}>
-          {role ? (
-            <div className="north__part">
-              <h2 className="north__label">{COPY.card.now}</h2>
-              <p className="north__line">{role}</p>
-            </div>
-          ) : null}
-          <div className="north__part">
-            <h2 className="north__label">{COPY.card.toward}</h2>
-            <p className="north__line north__line--toward">{direction}</p>
-            {fromSuggestion ? <p className="north__line north__line--quiet">{COPY.card.unsure}</p> : null}
-          </div>
-          {deeperRows.length ? (
-            <div className="north__part">
-              <h2 className="north__label">{COPY.card.deeper}</h2>
-              <dl className="north__deeper-lines">
-                {deeperRows.map((q) => (
-                  <div key={q.id + deeper[q.id].join()} className="north__line north__line--quiet">
-                    <dt>{q.label}: </dt>
-                    <dd>{deeper[q.id].join(", ")}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          ) : null}
-          {resume ? (
-            <div className="north__part">
-              <h2 className="north__label">{COPY.resume.label}</h2>
-              <ul className="north__facts">
-                {COPY.resume.facts.map((fact, index) => (
-                  <li key={fact} className="north__line north__line--quiet" style={{ "--i": index } as CSSProperties}>
-                    {fact}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-        </section>
       ) : null}
+
+      <NorthStarMoment open={thinking} onSkip={land} returnFocusTo={() => card.current} />
 
       {talking ? null : (
         <div className="north__questions">
@@ -771,16 +722,6 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
 
       {talking ? (
         <>
-          {thinking ? (
-            <output className="north__thinking">
-              <span className="north__doing">{COPY.writing}</span>
-              <span aria-hidden="true" className="north__dots">
-                <span />
-                <span />
-                <span />
-              </span>
-            </output>
-          ) : null}
 
           {stated && step === "done" ? (
             // Under her north star: Edit it, a text link, and Go deeper, the one way into the

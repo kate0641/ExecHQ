@@ -296,6 +296,9 @@
 
   /* Overlay / scrim */
   --color-overlay: rgb(var(--shadow-rgb) / 0.48);
+  /* A lighter scrim, for a modal that blurs the page behind it instead of darkening it. */
+  --color-overlay-soft: rgb(var(--shadow-rgb) / 0.2);
+  --blur-scrim: blur(8px);
 
   --color-listening-pulse: rgb(var(--shadow-rgb) / 0.28);
   --color-listening-pulse-end: rgb(var(--shadow-rgb) / 0);
