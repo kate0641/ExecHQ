@@ -6,6 +6,7 @@ import { PlaceholderState } from "@/components/layout/PlaceholderState";
 import { StatusBadge } from "@/components/primitives/Badge";
 import { LinkGuard } from "@/flows/lite/LinkGuard";
 import { LiteMenu } from "@/flows/lite/LiteMenu";
+import { LiteMenu as ErikLiteMenu } from "@/flows/erik-lite/LiteMenu";
 import { getBuiltConcept } from "@/flows/registry";
 import { allConceptParams, conceptSource, conceptStatus, experimentNav, getConcept } from "@/lib/manifest";
 import { getSpec } from "@/lib/specs";
@@ -80,6 +81,7 @@ export default async function ConceptPage({
         {match.flow.experimental ? <LinkGuard /> : null}
         {/* Lite's navigation is a menu at the top of the page (Kate, 2026-12-02). */}
         {match.flow.slug === "lite" && nav ? <LiteMenu destinations={nav} currentFlow={flow.navAs ?? flow.slug} /> : null}
+        {match.flow.slug === "erik-lite" && nav ? <ErikLiteMenu destinations={nav} currentFlow={flow.navAs ?? flow.slug} /> : null}
       </AppChrome>
     );
   }

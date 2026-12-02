@@ -26,6 +26,16 @@ import { LitePlaybook } from "./lite/playbook";
 import { LiteToolFlow, LiteToolFlowGate } from "./lite/playbook-flow";
 import { LiteBriefing } from "./lite/briefing";
 import { LiteProfile } from "./lite/profile";
+// Erik Lite: Erik's own copy of Lite's pages.
+import { LiteOnboarding as ErikOnboarding } from "./erik-lite/onboarding";
+import { LiteLogin as ErikLogin } from "./erik-lite/login";
+import { LiteHome as ErikHome } from "./erik-lite/home";
+import { LitePlan as ErikPlan } from "./erik-lite/plan";
+import { LiteSignals as ErikSignals } from "./erik-lite/signals";
+import { LitePlaybook as ErikPlaybook } from "./erik-lite/playbook";
+import { LiteToolFlow as ErikToolFlow, LiteToolFlowGate as ErikToolFlowGate } from "./erik-lite/playbook-flow";
+import { LiteBriefing as ErikBriefing } from "./erik-lite/briefing";
+import { LiteProfile as ErikProfile } from "./erik-lite/profile";
 
 /**
  * Concept pages that have been built.
@@ -74,6 +84,16 @@ const LITE_PAGES: Record<string, ReactElement> = {
   "lite/playbook-flow": <LiteToolFlowGate concept="concept-3"><LiteToolFlow /></LiteToolFlowGate>,
   "lite/briefing": <LiteBriefing />,
   "lite/profile": <LiteProfile />,
+  "erik-lite/onboarding": <ErikOnboarding />,
+  "erik-lite/login": <ErikLogin />,
+  "erik-lite/home": <ErikHome />,
+  "erik-lite/tour": <ErikHome />,
+  "erik-lite/plan": <ErikPlan />,
+  "erik-lite/signals": <ErikSignals />,
+  "erik-lite/playbook": <ErikPlaybook />,
+  "erik-lite/playbook-flow": <ErikToolFlowGate concept="concept-3"><ErikToolFlow /></ErikToolFlowGate>,
+  "erik-lite/briefing": <ErikBriefing />,
+  "erik-lite/profile": <ErikProfile />,
 };
 
 /** Every built concept, as manifest slugs, in the order they are listed above. */

@@ -425,6 +425,36 @@ export const prototypeConfig: PrototypeConfig = {
         { slug: "profile", title: "Profile", from: { flowSlug: "profile", conceptSlug: "concept-1" } },
       ],
     },
+    {
+      // Erik, 2026-12-02: his own copy of ExecEngine Lite to try ideas on (flows/erik-lite).
+      slug: "erik-lite",
+      title: "Erik Lite",
+      sprint: 0,
+      chrome: "app",
+      experimental: true,
+      description:
+        "Experimental. Erik's copy of ExecEngine Lite, to try ideas on without touching Lite or the real pages.",
+      nav: [
+        { conceptSlug: "home", label: "Home" },
+        { conceptSlug: "plan", label: "Plan" },
+        { conceptSlug: "signals", label: "Signals" },
+        // Kate, 2026-12-02: the Playbook's tools and library live on Lite's Home.
+        { conceptSlug: "briefing", label: "Briefing" },
+        { conceptSlug: "profile", label: "Profile" },
+      ],
+      concepts: [
+        { slug: "onboarding", title: "Onboarding", from: { flowSlug: "onboarding", conceptSlug: "concept-3" } },
+        { slug: "login", title: "Login", from: { flowSlug: "login", conceptSlug: "concept-1" } },
+        { slug: "home", title: "Home", from: { flowSlug: "homepage", conceptSlug: "concept-4b" } },
+        { slug: "tour", title: "First-visit tour", from: { flowSlug: "first-visit-tour", conceptSlug: "concept-1" } },
+        { slug: "plan", title: "Plan", from: { flowSlug: "plan", conceptSlug: "concept-3" } },
+        { slug: "signals", title: "Signal Picture", from: { flowSlug: "signals", conceptSlug: "concept-2" } },
+        { slug: "playbook", title: "Playbook", from: { flowSlug: "playbook", conceptSlug: "concept-2" } },
+        { slug: "playbook-flow", title: "Playbook artifact flow", from: { flowSlug: "playbook-flow", conceptSlug: "concept-3" } },
+        { slug: "briefing", title: "Daily Briefing", from: { flowSlug: "daily-briefing", conceptSlug: "concept-2" } },
+        { slug: "profile", title: "Profile", from: { flowSlug: "profile", conceptSlug: "concept-1" } },
+      ],
+    },
   ],
 
   appNav: [
