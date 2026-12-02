@@ -26686,3 +26686,87 @@ output.spark-signals__said:empty {
     animation: lite-modal-in var(--duration-slow) var(--easing-standard) both;
   }
 }
+
+/* Under her north star: Edit it, a text link, and Go deeper, the gold spark with its words, the one
+   way into the advisor on this screen. */
+.north__statement-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.north__edit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: var(--button-target);
+}
+
+.north__deeper-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: var(--button-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.north__deeper-link:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--radius-sm);
+}
+
+.north__deeper-spark {
+  display: grid;
+  place-items: center;
+  width: var(--space-2xl);
+  height: var(--space-2xl);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-soft);
+  transition: transform var(--duration-base) var(--easing-standard);
+}
+
+.north__deeper-link:hover .north__deeper-spark {
+  transform: rotate(45deg) scale(1.08);
+}
+
+/* ExecEngine's read: plain text on the page, its name for where she is in bold. */
+.north__read {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-lg);
+}
+
+.north__read > p {
+  margin: 0;
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-leading);
+  color: var(--color-text-primary);
+}
+
+.north__read strong {
+  font-weight: var(--weight-bold);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .north__statement-actions,
+  .north__read > * {
+    animation: lite-build-in var(--duration-slow) var(--easing-standard) both;
+  }
+
+  .north__statement-actions { animation-delay: 600ms; }
+  .north__read > * { animation-delay: calc(700ms + var(--i, 0) * 120ms); }
+
+  .north__deeper-spark svg {
+    animation: lite-task-twinkle 1.2s var(--easing-standard) 900ms both;
+  }
+}

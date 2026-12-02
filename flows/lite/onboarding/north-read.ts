@@ -91,23 +91,89 @@ export function readFor(answers: Answers): string[] {
   const growth = answers.growth?.length ? list(answers.growth.map(lowerFirst)) : "";
   const lines = [`Here’s my read. Right now you’re **${obstacle.name}**.`, obstacle.insight];
   if (strength) lines.push(`Your edge: ${strength.asset}. That’s the thing to lead with, and most people at your level undersell it.`);
-  const you = (text: string) => text.replace(/\bmy\b/g, "your").replace(/\bI\b/g, "you");
   lines.push(`So your first moves will focus on ${you(obstacle.lever)}${goal ? `, so a year from now you can ${you(goal)}` : ""}.`);
   if (growth) lines.push(`Along the way, we’ll build your ${growth}.`);
   return lines;
 }
 
-/** Her north star written fresh from her answers: one or two sentences, not a list. */
-export function sharpenedFor(base: { role: string; direction: string; tenure?: string }, answers: Answers): string {
-  const obstacle = first(answers.obstacle, OBSTACLES);
+/** Where she wants to go, as ExecEngine reads it before she has gone deeper: a name, why it
+ *  matters, and what her first moves lean on. Keyed by the direction she picked. */
+const DIRECTIONS: Record<string, Obstacle> = {
+  "Reach the C-suite within three years": {
+    name: "aiming for the top table",
+    insight: "Three years is a real timeline. The people who make it are already doing part of the job above them, and the people at the top know it.",
+    lever: "doing part of the job above mine before I have it",
+  },
+  "Take on a bigger leadership role": {
+    name: "ready for more scope",
+    insight: "Bigger roles usually go to people who are already acting at that size. The fastest route is taking on work beyond your remit before it’s offered.",
+    lever: "taking on work beyond my remit before it’s offered",
+  },
+  "Be seen as an executive": {
+    name: "the operator becoming an executive",
+    insight: "Being seen as an executive is less about your results than how you talk about them: the why, the trade-offs, the bigger picture.",
+    lever: "talking about my work the way executives do",
+  },
+  "Nail an upcoming presentation": {
+    name: "one moment to land",
+    insight: "A big moment rewards preparation more than polish. Know the one thing you want the room to remember, and build everything around it.",
+    lever: "preparing for it around the one thing I want remembered",
+  },
+  "Make a move within my company": {
+    name: "moving inside",
+    insight: "Moves inside a company happen through people more than postings. Someone on the other side has to know your name before a role opens.",
+    lever: "getting known on the other side before a role opens",
+  },
+  "Lead a bigger organization": {
+    name: "ready to run more",
+    insight: "Leading a bigger organization means leading through other leaders. The proof is doing that at the scale you have now.",
+    lever: "leading through other leaders at the scale I have now",
+  },
+  "Carry more weight where I am": {
+    name: "more say, right where you are",
+    insight: "Weight comes from being in the conversation before decisions are made, not after. That’s a habit, and it can be built.",
+    lever: "getting into the conversation before decisions are made",
+  },
+};
+
+const NO_DIRECTION: Obstacle = {
+  name: "the builder",
+  insight: "You’ve said where you’re headed in your own words, which is a strong start. The leaders who get there fastest make their progress visible as they go.",
+  lever: "making my progress visible as I go",
+};
+
+const you = (text: string) => text.replace(/\bmy\b/g, "your").replace(/\bmine\b/g, "yours").replace(/\bI\b/g, "you");
+
+/**
+ * ExecEngine's first read, after Continue, from her role and where she wants to go: a name, why it
+ * matters, her record when she added her resume, and what her first moves lean on.
+ */
+export function firstRead(base: { picks: readonly string[]; record?: string }): string[] {
+  const read = first(base.picks, DIRECTIONS) ?? NO_DIRECTION;
+  const lines = [`Here’s my read. You’re **${read.name}**.`, read.insight];
+  if (base.picks.length > 1) lines.push("The other things you picked pull the same way, so one plan can serve all of them.");
+  if (base.record) lines.push(`Your record backs it: ${base.record}. That’s worth leading with.`);
+  lines.push(`So your first moves will focus on ${you(read.lever)}.`);
+  return lines;
+}
+
+/** A role as it reads mid-sentence: a listed one in lower case, her own ("VP of Operations") as she wrote it. */
+function inSentence(role: string): string {
+  return /^[A-Z][a-z]/.test(role) ? lowerFirst(role) : role;
+}
+
+/** Her north star written fresh: who she is and where she's going, then how she'll get there. Her
+ *  go deeper answers sharpen it when she has them. Not a list of what she said. */
+export function sharpenedFor(base: { role: string; direction: string; picks?: readonly string[]; tenure?: string }, answers: Answers = {}): string {
+  const obstacle = first(answers.obstacle, OBSTACLES) ?? first(base.picks, DIRECTIONS);
   const strength = first(answers.impact, STRENGTHS);
   const goal = first(answers.success, GOALS);
   const toward = lowerFirst(base.direction.trim().replace(/^i(’d|'d| would)? (want|like) to /i, "").replace(/[.]$/, ""));
-  const role = base.role ? lowerFirst(base.role) : "";
-  const article = /^[aeiou]/i.test(role) ? "an" : "a";
-  const who = role ? `I’m ${article} ${role}${strength ? ` who ${strength.who}` : ""}${base.tenure ? `, with ${base.tenure}` : ""}` : "";
+  const role = base.role ? inSentence(base.role) : "";
+  const article = /^(a|an|the)\s/i.test(role) ? "" : /^[aeiou]/i.test(role) ? "an " : "a ";
+  const who = role ? `I’m ${article}${role}${strength ? ` who ${strength.who}` : ""}${base.tenure ? `, with ${base.tenure}` : ""}` : "";
   const first_ = who ? `${who}, and I want to ${toward}.` : `I want to ${toward}.`;
   if (!goal && !obstacle) return first_;
-  const next = goal ? `In the next 12 months, I’ll ${goal}` : "Next, I’ll get there";
+  const next = goal ? `In the next 12 months, I’ll ${goal}` : "I’ll get there";
   return `${first_} ${next}${obstacle ? ` by ${obstacle.lever}` : ""}.`;
 }

@@ -7,7 +7,7 @@ import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { DIRECTION_MORE_C3, DIRECTION_PROMPTS_C1 } from "@/mock/onboarding";
 import { NorthStarAgent } from "./NorthStarAgent";
-import { readFor, sharpenedFor } from "./north-read";
+import { firstRead, readFor, sharpenedFor } from "./north-read";
 
 /**
  * ExecEngine Lite: Your north star. The first thing she does after her account (Kate, 2 Dec):
@@ -56,12 +56,6 @@ export interface NorthStarAnswers {
 /** After Continue: what she said, gathered on a card; then her statement ("editing" while she
  *  changes it by hand). */
 type Step = "gathered" | "done" | "editing";
-
-interface Turn {
-  id: number;
-  who: "exec" | "her";
-  text: string;
-}
 
 /** A sentence for her statement from one answer: her own voice, from the option, or from her words. */
 type Clause = (answer: string) => string;
@@ -282,6 +276,10 @@ const COPY = {
     ] satisfies DeeperQuestion[],
   },
   cta: "Continue",
+  /** While ExecEngine writes her north star, after Continue. */
+  writing: "Writing your north star",
+  /** ExecEngine's read on what she said, under her north star. */
+  readLabel: "ExecEngine’s read",
   /** Under her statement: into her plan. */
   start: "Get started",
   /** Her resume, on the page with the two questions (Kate, 2 Dec), not asked in the conversation. */
@@ -391,9 +389,8 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   const [deeper, setDeeper] = useState<Record<string, string[]>>({});
 
   const [step, setStep] = useState<Step>("gathered");
-  // While ExecEngine is replying: true, or what it says it is doing ("Reading your resume").
-  const [thinking, setThinking] = useState<boolean | string>(false);
-  const [turns, setTurns] = useState<Turn[]>([]);
+  // While ExecEngine writes her north star, between Continue and the screen.
+  const [thinking, setThinking] = useState(false);
   const [resume, setResume] = useState(false);
   const [reading, setReading] = useState(false);
   const resumeBox = useRef<HTMLDivElement>(null);
@@ -407,10 +404,8 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   // This round's questions, fixed when the drawer opens, so answering doesn't change them under it.
   const [roundQuestions, setRoundQuestions] = useState<DeeperQuestion[]>([]);
   const [draft, setDraft] = useState("");
-  const nextId = useRef(0);
-  const answers = useRef<HTMLDivElement>(null);
-  const end = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLElement>(null);
+  const deeperButton = useRef<HTMLButtonElement>(null);
 
   const role = roleText.trim();
   const deeperCard = useRef<HTMLButtonElement>(null);
@@ -428,42 +423,18 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   const togglePick = (text: string) => setPicks((all) => (all.includes(text) ? all.filter((t) => t !== text) : [...all, text]));
   const showMoreButton = useRef<HTMLButtonElement>(null);
 
-  const say = (who: Turn["who"], ...lines: string[]) =>
-    setTurns((all) => [...all, ...lines.map((text) => ({ id: nextId.current++, who, text }))]);
-
-  /** Her reply goes into the conversation at once; ExecEngine answers after a beat. */
-  function reply({
-    text,
-    to,
-    lines,
-    doing,
-    ms = BEAT_MS,
-    then,
-  }: {
-    text?: string;
-    to: Step;
-    lines: readonly string[];
-    doing?: string;
-    ms?: number;
-    then?: () => void;
-  }) {
-    if (text) say("her", text);
-    const land = () => {
-      then?.();
-      if (lines.length) say("exec", ...lines);
-      setStep(to);
-      setThinking(false);
-    };
-    if (reducedMotion()) return land();
-    setThinking(doing ?? true);
-    window.setTimeout(land, ms);
-  }
-
   function handOver() {
     setTalking(true);
-    // Two beats: what she said, gathered on the card; then the card closes up into one sentence.
-    reply({ to: "gathered", lines: [] });
-    window.setTimeout(() => reply({ to: "done", lines: [COPY.build.ask] }), reducedMotion() ? 0 : BEAT_MS + 1600);
+    // A beat: what she said, gathered on the card, while ExecEngine writes; then the screen with
+    // her north star, written fresh, and its read on it.
+    setStep("gathered");
+    const land = () => {
+      setThinking(false);
+      setStep("done");
+    };
+    if (reducedMotion()) return land();
+    setThinking(true);
+    window.setTimeout(land, BEAT_MS + 1100);
   }
 
   /** A stand-in for the file picker: the prototype reads nothing, so choosing "attaches" a sample. */
@@ -483,30 +454,33 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
     window.requestAnimationFrame(() => dropButton.current?.focus());
   }
 
-  // In the conversation, each new set of replies takes focus so a keyboard follows it, and the
-  // newest line scrolls into view. The statement is the moment: the card comes into view and
-  // takes focus, so it is read whole.
+  // The statement is the moment: the card comes into view and takes focus, so it is read whole.
+  // Editing, the sentence's field takes focus.
   useEffect(() => {
-    if (!talking) return;
+    if (!talking || thinking) return;
     const behavior = reducedMotion() ? "auto" : "smooth";
     if (step === "editing") {
       card.current?.querySelector<HTMLElement>("textarea")?.focus();
       return;
     }
-    if (!thinking && step === "done") {
+    if (step === "done") {
       card.current?.scrollIntoView({ behavior, block: "start" });
       card.current?.focus({ preventScroll: true });
-      return;
     }
-    end.current?.scrollIntoView({ behavior, block: "end" });
-    if (!thinking) answers.current?.querySelector<HTMLElement>("button")?.focus({ preventScroll: true });
   }, [talking, step, thinking]);
 
-  const said = direction ? statementFor(role, direction, resume ? COPY.resume.tenure : undefined) : "";
+  const said = direction ? sharpenedFor({ role, direction, picks, tenure: resume ? COPY.resume.tenure : undefined }) : "";
   const statement = shaped ?? said;
-  // Once said, the statement stays on screen while ExecEngine replies; the answers wait for it.
-  const stated = talking && (step === "done" || step === "editing");
-  const closed = stated && !thinking;
+  const stated = talking && !thinking && (step === "done" || step === "editing");
+  // ExecEngine's read on what she has said: from her go deeper answers once she has any, before
+  // that from where she wants to go.
+  const allDeeper = { ...deeper, ...sharpened };
+  // Under its own heading, so its opening "Here's my read." goes.
+  const readLines = (
+    Object.values(allDeeper).some((a) => a?.length)
+      ? readFor(allDeeper)
+      : firstRead({ picks: typed ? [...picks, typed] : picks, record: resume ? lowerFirst(COPY.resume.facts[0]) : undefined })
+  ).map((line) => line.replace(/^Here’s my read\. /, ""));
   const deeperRows = COPY.deeper.questions.filter((q) => deeper[q.id]?.length);
   // Going deeper asks what she has not answered yet, on the way to her direction or since.
   const toAsk = ALL_DEEPER.filter((q) => !deeper[q.id]?.length && !sharpened[q.id]?.length).slice(0, DEEPER_AT_ONCE);
@@ -514,17 +488,15 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   /** Her statement with these answers added, a sentence each. */
   // Going deeper writes her north star fresh from everything she has said, not her answers added on.
   const withAnswers = (answers: Record<string, string[]>) =>
-    sharpenedFor({ role, direction, tenure: resume ? COPY.resume.tenure : undefined }, { ...deeper, ...sharpened, ...answers });
+    sharpenedFor({ role, direction, picks, tenure: resume ? COPY.resume.tenure : undefined }, { ...deeper, ...sharpened, ...answers });
 
   function goDeeper() {
-    say("her", COPY.build.saidDeeper);
     setRound((n) => n + 1);
     setRoundQuestions(toAsk);
     setSharpenOpen(true);
   }
 
   function startEdit() {
-    say("her", COPY.build.saidEdit);
     setDraft(statement);
     setStep("editing");
   }
@@ -533,12 +505,12 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
     const text = draft.trim();
     if (!text) return;
     setShaped(text);
-    reply({ text: COPY.build.saidSaved, to: "done", lines: [COPY.build.edited] });
+    setStep("done");
   }
 
   const actions = !talking
     ? { primaryLabel: COPY.cta, primaryDisabled: !direction || !role, onPrimary: () => direction && role && handOver() }
-    : closed && step === "done"
+    : stated && step === "done"
       ? {
           primaryLabel: COPY.start,
           onPrimary: () => onDone({ role, direction, source, deeper: { ...deeper, ...sharpened }, resume, statement }),
@@ -584,7 +556,7 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
                 <Button variant="primary" onClick={saveEdit} disabled={!draft.trim()}>
                   {COPY.build.save}
                 </Button>
-                <Button variant="secondary" onClick={() => reply({ to: "done", lines: [COPY.build.kept] })}>
+                <Button variant="secondary" onClick={() => setStep("done")}>
                   {COPY.build.cancel}
                 </Button>
               </div>
@@ -799,43 +771,50 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
 
       {talking ? (
         <>
-          <div className="north__thread" role="log" aria-live="polite" aria-label="Conversation with ExecEngine">
-            {turns.map((turn) => (
-              <p key={turn.id} className={`north__turn north__turn--${turn.who}`}>
-                {turn.who === "her" ? <span className="u-visually-hidden">You: </span> : null}
-                {turn.text}
-              </p>
-            ))}
-            {thinking ? (
-              <p className="north__turn north__turn--exec north__thinking">
-                {typeof thinking === "string" ? (
-                  <span className="north__doing">{thinking}</span>
-                ) : (
-                  <span className="u-visually-hidden">ExecEngine is replying</span>
-                )}
-                <span aria-hidden="true" className="north__dots">
-                  <span />
-                  <span />
-                  <span />
-                </span>
-              </p>
-            ) : null}
-          </div>
+          {thinking ? (
+            <output className="north__thinking">
+              <span className="north__doing">{COPY.writing}</span>
+              <span aria-hidden="true" className="north__dots">
+                <span />
+                <span />
+                <span />
+              </span>
+            </output>
+          ) : null}
 
-          {closed && step === "done" ? (
-            // Step 5: build the plan from it (the button at the foot), go deeper, or edit it.
-            <div className="north__answers" ref={answers} key={`build-${turns.length}`}>
+          {stated && step === "done" ? (
+            // Under her north star: Edit it, a text link, and Go deeper, the one way into the
+            // advisor here. Get started is the button at the foot.
+            <div className="north__statement-actions">
+              <button type="button" className="link north__edit-link" onClick={startEdit}>
+                <Icon name="pencil" size={16} />
+                {COPY.build.edit}
+              </button>
               {toAsk.length ? (
-                <button type="button" className="north__reply" aria-haspopup="dialog" onClick={goDeeper}>
+                <button type="button" ref={deeperButton} className="north__deeper-link" aria-haspopup="dialog" onClick={goDeeper}>
+                  <span className="north__deeper-spark" aria-hidden="true">
+                    <Icon name="spark" size={16} />
+                  </span>
                   {COPY.build.deeper}
                 </button>
               ) : null}
-              <button type="button" className="north__reply north__reply--other" onClick={startEdit}>
-                {COPY.build.edit}
-              </button>
             </div>
           ) : null}
-          {/* Step 6: the advisor's drawer, sharpening her statement with what she hasn't said yet. */}
+
+          {stated ? (
+            <section className="north__read" aria-labelledby="north-read-label" key={readLines.join()}>
+              <h3 className="north__label" id="north-read-label">
+                {COPY.readLabel}
+              </h3>
+              {readLines.map((line, index) => (
+                <p key={line} style={{ "--i": index } as CSSProperties}>
+                  {line.split(/\*\*(.+?)\*\*/).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}
+                </p>
+              ))}
+            </section>
+          ) : null}
+
+          {/* Go deeper: the advisor's drawer, sharpening her statement with what she hasn't said yet. */}
           <NorthStarAgent
             key={`sharpen-${round}`}
             open={sharpenOpen}
@@ -845,16 +824,16 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
             read={(answers) => readFor({ ...deeper, ...sharpened, ...answers })}
             onClose={() => {
               setSharpenOpen(false);
-              reply({ to: "done", lines: [COPY.build.kept] });
+              window.requestAnimationFrame(() => deeperButton.current?.focus());
             }}
             onUse={(result) => {
               setSharpenOpen(false);
               setSharpened((all) => ({ ...all, ...result.answers }));
               setShaped(result.direction);
-              reply({ to: "done", lines: [COPY.build.sharpened] });
+              setStep("done");
+              window.requestAnimationFrame(() => card.current?.focus());
             }}
           />
-          <div ref={end} aria-hidden="true" />
         </>
       ) : null}
     </GuidePage>
