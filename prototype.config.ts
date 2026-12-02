@@ -408,7 +408,7 @@ export const prototypeConfig: PrototypeConfig = {
         { conceptSlug: "home", label: "Home" },
         { conceptSlug: "plan", label: "Plan" },
         { conceptSlug: "signals", label: "Signals" },
-        { conceptSlug: "playbook", label: "Playbook" },
+        // Kate, 2026-12-02: the Playbook's tools and library live on Lite's Home.
         { conceptSlug: "briefing", label: "Briefing" },
         { conceptSlug: "profile", label: "Profile" },
       ],

@@ -25536,3 +25536,759 @@ output.spark-signals__said:empty {
   line-height: var(--leading-normal);
   color: var(--color-text-secondary);
 }
+
+/* --- ExecEngine Lite, Home's Today (stage 1): Today's Task, Today's Insight and the Briefing --- */
+
+.lite-today__grid,
+.lite-task {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-between-cards);
+  min-width: 0;
+}
+
+/* On web, Today runs the full width under the greeting: the task and the insight side by side, the
+   Briefing across both under them. */
+[data-viewport="web"] .map-home.lite-home:not(:where([data-viewport="mobile"] *)) .map-home__lead > .map-home__section.lite-today {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+[data-viewport="web"] .lite-today__grid:not(:where([data-viewport="mobile"] *)) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-between-cards) var(--space-lg);
+}
+
+[data-viewport="web"] .lite-today__briefing:not(:where([data-viewport="mobile"] *)) {
+  grid-column: 1 / -1;
+}
+
+.lite-task__effort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-inverse);
+}
+
+.lite-task__deeper,
+.lite-insight__deeper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  align-self: flex-start;
+}
+
+.lite-task__deeper {
+  margin-bottom: var(--space-2xs);
+}
+
+.lite-task__alt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-xs);
+}
+
+.lite-task__alt .btn {
+  justify-content: center;
+}
+
+/* A new task arrives: it rises in a little and settles. */
+.lite-task__card {
+  animation: lite-task-in var(--duration-slow) ease-out both;
+}
+
+@keyframes lite-task-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-xs));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lite-task__card {
+    animation: none;
+  }
+}
+
+.lite-task__none p {
+  margin: 0;
+}
+
+.lite-task__later {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-sm) var(--space-card-padding);
+  border: var(--border-width-thin) dashed var(--color-border-strong);
+  border-radius: var(--radius-card);
+}
+
+.lite-task__later-heading {
+  margin: 0;
+  font-family: var(--type-eyebrow-font);
+  font-size: var(--type-eyebrow-size);
+  font-weight: var(--type-eyebrow-weight);
+  line-height: var(--type-eyebrow-leading);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.lite-task__later-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lite-task__later-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-block: var(--space-2xs);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.lite-task__later-item + .lite-task__later-item {
+  border-top: var(--border-width-thin) solid var(--color-border-subtle);
+}
+
+.lite-task__bring {
+  flex: none;
+}
+
+.lite-insight {
+  gap: var(--space-xs);
+}
+
+.lite-insight__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: 0;
+  font-family: var(--type-eyebrow-font);
+  font-size: var(--type-eyebrow-size);
+  font-weight: var(--type-eyebrow-weight);
+  line-height: var(--type-eyebrow-leading);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-eyebrow);
+}
+
+.lite-insight__title {
+  margin: 0;
+  font-family: var(--type-heading-font);
+  font-size: var(--type-heading-size);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-leading);
+  letter-spacing: var(--type-heading-tracking);
+  color: var(--color-text-primary);
+}
+
+.lite-insight__body,
+.lite-insight__tie {
+  margin: 0;
+  font-family: var(--type-body-sm-font);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-leading);
+  color: var(--color-text-primary);
+}
+
+.lite-insight__tie {
+  font-weight: var(--weight-semibold);
+}
+
+.lite-insight__source {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+/* --- ExecEngine Lite, Home's Your Plan (stage 2): the plan's steps, a ring each --- */
+
+.lite-steps__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-raised);
+  overflow: hidden;
+}
+
+.lite-steps__item + .lite-steps__item {
+  border-top: var(--border-width-thin) solid var(--color-border-subtle);
+}
+
+.lite-steps__item.is-current {
+  background-color: var(--color-surface-feature);
+}
+
+.lite-steps__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  margin: 0;
+  padding: var(--space-sm) var(--space-card-padding);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.lite-steps__toggle:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: calc(-1 * var(--focus-ring-width) - var(--focus-ring-offset));
+}
+
+.lite-steps__ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--space-2xl);
+  aspect-ratio: 1;
+}
+
+.lite-steps__ring > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.lite-steps__ring > svg circle {
+  fill: none;
+  stroke-width: 5;
+}
+
+.lite-steps__track {
+  stroke: var(--color-ring-track);
+}
+
+.lite-steps__fill {
+  stroke: var(--color-ring-done);
+  stroke-linecap: round;
+  transition: stroke-dasharray var(--duration-slow) ease-out;
+}
+
+.lite-steps__pct {
+  font-family: var(--type-label-font);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.lite-steps__summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  flex: 1;
+  min-width: 0;
+}
+
+.lite-steps__kicker,
+.lite-steps__label {
+  margin: 0;
+  font-family: var(--type-eyebrow-font);
+  font-size: var(--type-eyebrow-size);
+  font-weight: var(--type-eyebrow-weight);
+  line-height: var(--type-eyebrow-leading);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.lite-steps__item.is-current .lite-steps__kicker {
+  color: var(--color-eyebrow);
+}
+
+.lite-steps__title {
+  font-family: var(--type-subheading-font);
+  font-size: var(--type-subheading-size);
+  font-weight: var(--type-subheading-weight);
+  line-height: var(--type-subheading-leading);
+  color: var(--color-text-primary);
+}
+
+.lite-steps__meta,
+.lite-steps__when {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.lite-steps__chevron {
+  flex: none;
+  transform: rotate(90deg);
+  transition: transform var(--duration-base) ease-out;
+  color: var(--color-text-secondary);
+}
+
+.lite-steps__item.is-open .lite-steps__chevron {
+  transform: rotate(-90deg);
+}
+
+.lite-steps__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: 0 var(--space-card-padding) var(--space-card-padding);
+}
+
+.lite-steps__panel[hidden] {
+  display: none;
+}
+
+.lite-steps__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+}
+
+.lite-steps__outcomes {
+  margin: 0;
+  padding-inline-start: var(--space-md);
+}
+
+.lite-steps__outcomes,
+.lite-steps__text {
+  font-family: var(--type-body-sm-font);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-leading);
+  color: var(--color-text-primary);
+}
+
+.lite-steps__text {
+  margin: 0;
+}
+
+.lite-steps__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-lg);
+}
+
+.lite-steps__deeper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lite-steps__fill,
+  .lite-steps__chevron {
+    transition: none;
+  }
+}
+
+/* --- ExecEngine Lite, Home's Signals and Asset Library (stage 3) --- */
+
+.lite-signals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.lite-signals__deeper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  align-self: flex-start;
+}
+
+/* On web, Signals sits beside Your plan; the library, then Stay on track, run the full width under them. */
+[data-viewport="web"] .map-home.lite-home:not(:where([data-viewport="mobile"] *)) .map-home__side > .lite-library {
+  grid-column: 1 / -1;
+  grid-row: 4;
+}
+
+[data-viewport="web"] .map-home.lite-home:not(:where([data-viewport="mobile"] *)) .map-home__side > .lite-tools {
+  grid-column: 1 / -1;
+  grid-row: 5;
+}
+
+[data-viewport="web"] .map-home.lite-home:not(:where([data-viewport="mobile"] *)) .map-home__side > .map-home__stay {
+  grid-column: 1 / -1;
+  grid-row: 6;
+}
+
+.lite-library__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-card-padding);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-raised);
+}
+
+.lite-library__groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+[data-viewport="web"] .lite-library__groups:not(:where([data-viewport="mobile"] *)) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+
+.lite-library__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  min-width: 0;
+}
+
+.lite-library__label {
+  margin: 0;
+  font-family: var(--type-eyebrow-font);
+  font-size: var(--type-eyebrow-size);
+  font-weight: var(--type-eyebrow-weight);
+  line-height: var(--type-eyebrow-leading);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.lite-library__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lite-library__item + .lite-library__item {
+  border-top: var(--border-width-thin) solid var(--color-border-subtle);
+}
+
+.lite-library__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-block: var(--space-xs);
+  color: inherit;
+  text-decoration: none;
+}
+
+.lite-library__link:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--radius-sm);
+}
+
+.lite-library__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  flex: 1;
+  min-width: 0;
+}
+
+.lite-library__title {
+  font-family: var(--type-body-sm-font);
+  font-size: var(--type-body-sm-size);
+  font-weight: var(--weight-semibold);
+  line-height: var(--type-body-sm-leading);
+  color: var(--color-text-primary);
+}
+
+.lite-library__link:hover .lite-library__title {
+  text-decoration: underline;
+}
+
+.lite-library__meta,
+.lite-library__none {
+  margin: 0;
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.lite-library__none {
+  font-size: var(--text-sm);
+}
+
+.lite-library__status {
+  flex: none;
+}
+
+.lite-library__go {
+  flex: none;
+  color: var(--color-text-secondary);
+}
+
+.lite-library__all {
+  align-self: flex-start;
+}
+
+/* --- ExecEngine Lite's navigation: a bar with a menu button, and the drawer it opens --- */
+
+/* The bar sits above the page in the device's screen, so the page scrolls under it. */
+.lite-bar {
+  order: -1;
+  display: grid;
+  grid-template-columns: var(--space-2xl) 1fr var(--space-2xl);
+  align-items: center;
+  flex: none;
+  gap: var(--space-xs);
+  padding: var(--space-2xs) var(--space-xs);
+  border-bottom: var(--border-width-thin) solid var(--color-border-subtle);
+  background-color: var(--color-device-screen);
+}
+
+.lite-bar__menu,
+.lite-menu__close {
+  display: inline-grid;
+  place-items: center;
+  width: var(--space-2xl);
+  height: var(--space-2xl);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.lite-bar__menu:hover,
+.lite-menu__close:hover {
+  background-color: var(--color-surface-feature);
+}
+
+.lite-bar__menu:focus-visible,
+.lite-menu__close:focus-visible,
+.lite-bar__logo:focus-visible,
+.lite-menu__link:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.lite-bar__logo {
+  justify-self: center;
+  display: inline-flex;
+  border-radius: var(--radius-sm);
+}
+
+.lite-menu {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-scrim);
+}
+
+.lite-menu__scrim {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--color-overlay);
+  opacity: 0;
+  transition: opacity var(--duration-base);
+}
+
+.lite-menu.is-shown .lite-menu__scrim {
+  opacity: 1;
+}
+
+.lite-menu__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: min(20rem, 82%);
+  padding: var(--space-2xs) var(--space-xs) var(--space-lg);
+  background-color: var(--color-surface-raised);
+  box-shadow: var(--shadow-lg);
+  transform: translateX(-104%);
+  transition: transform var(--duration-slow) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lite-menu.is-shown .lite-menu__panel {
+  transform: none;
+}
+
+.lite-menu__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline-start: var(--space-xs);
+}
+
+.lite-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lite-menu__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-family: var(--type-label-font);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.lite-menu__link:hover {
+  background-color: var(--color-surface-feature);
+}
+
+.lite-menu__link[aria-current="page"] {
+  background-color: var(--color-surface-feature);
+  box-shadow: inset var(--border-width-thick) 0 0 var(--color-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lite-menu__scrim,
+  .lite-menu__panel {
+    transition: none;
+  }
+}
+
+/* The bar is a fixed height, so Home's sky can count it in. */
+.lite-bar {
+  --lite-bar-height: calc(var(--space-2xl) + 2 * var(--space-2xs));
+  box-sizing: border-box;
+  height: var(--lite-bar-height);
+}
+
+/* On Home the sky runs from the top of the screen down through the bar to the greeting, with no
+   edge: the bar shows its own slice of the same wash, between the status bar's and the greeting's,
+   and moves it as she scrolls, as the status bar does. The greeting's slice starts a bar lower.
+   The logo steps aside there; the greeting opens the page. */
+.device__display:has(.lite-home) {
+  --lite-bar-height: calc(var(--space-2xl) + 2 * var(--space-2xs));
+  --lite-above-bar: 0px;
+  --home-header-height: calc(var(--lite-bar-height) + var(--home-header-band));
+}
+
+.device--mobile > .device__display:has(.lite-home) {
+  --lite-above-bar: calc(var(--device-statusbar-height) + var(--browser-address-height));
+  --home-header-height: calc(var(--lite-above-bar) + var(--lite-bar-height) + var(--home-header-band));
+}
+
+.device--tablet > .device__display:has(.lite-home) {
+  --lite-above-bar: var(--browser-address-height);
+  --home-header-height: calc(var(--lite-above-bar) + var(--lite-bar-height) + var(--home-header-band));
+}
+
+.device__screen:has(.lite-home) > .lite-bar {
+  border-bottom: 0;
+  background-color: transparent;
+  background-image: var(--home-sky-full);
+  background-size: 100% var(--home-sky-total);
+  background-position: 0 calc(-1 * (var(--lite-above-bar) + var(--sky-scrolled, 0px)));
+  background-repeat: no-repeat;
+}
+
+.device__screen:has(.lite-home) .lite-bar__logo {
+  visibility: hidden;
+}
+
+.device__display:has(.map-home__greeting[data-sky="night"]) .lite-bar__menu {
+  color: var(--color-text-inverse);
+}
+
+.device__display:has(.map-home__greeting[data-sky="night"]) .lite-bar__menu:hover {
+  background-color: color-mix(in srgb, var(--color-text-inverse) 16%, transparent);
+}
+
+/* --- ExecEngine Lite, Home's Tools (stage 4): the four Playbook tools, each with its library link --- */
+
+.lite-tools__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-between-cards);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-viewport="tablet"] .lite-tools__list:not(:where([data-viewport="mobile"] *)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+[data-viewport="web"] .lite-tools__list:not(:where([data-viewport="mobile"] *)) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.lite-tools__card {
+  gap: var(--space-xs);
+}
+
+.lite-tools__card .btn {
+  margin-top: auto;
+}
+
+.lite-tools__icon {
+  display: inline-grid;
+  place-items: center;
+  width: var(--space-xl);
+  height: var(--space-xl);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-feature);
+  color: var(--color-text-primary);
+}
+
+.lite-tools__name {
+  margin: 0;
+  font-family: var(--type-subheading-font);
+  font-size: var(--type-subheading-size);
+  font-weight: var(--type-subheading-weight);
+  line-height: var(--type-subheading-leading);
+  color: var(--color-text-primary);
+}
+
+.lite-tools__what {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.lite-tools__library {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  align-self: flex-start;
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.lite-tools__library.is-empty {
+  color: var(--color-text-secondary);
+}
