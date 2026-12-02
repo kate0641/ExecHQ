@@ -19,6 +19,7 @@ import { useLead, usePlaybookPage } from "./usePlaybookPage";
 const F = LIBRARY_COPY.folders;
 const OPEN_HEADING = "library-folder-open";
 const ALL = "all";
+const BACK_HOME = "Home";
 const TABS = "library-web";
 const STATUS_TABS = "library-status";
 
@@ -245,9 +246,10 @@ function Concept2Page() {
     return (
       <div className="playbook-page playbook-page--c2 folder-page">
         <div className="folder-page__bar">
-          <Link href={liteHref("playbook", "concept-2")} className="text-link">
+          {/* The Playbook has left Lite's menu, so a folder opened from Home goes back to Home. */}
+          <Link href={liteHref("homepage", "concept-4b")} className="text-link">
             <Icon name="chevron-left" size={16} />
-            {F.backToPlaybook}
+            {BACK_HOME}
           </Link>
         </div>
         {card(openFolder.kind, 1)}

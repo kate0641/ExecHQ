@@ -2,26 +2,25 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { askConcierge } from "@/flows/navigation/concept-1/ConciergeConcept";
 import { liteHref } from "@/flows/lite/href";
-import { moveHref, useOpenMoves } from "@/flows/lite/plan/planStart";
+import { moveHref } from "@/flows/lite/plan/planStart";
 import { loopActions } from "@/lib/loop-store";
 import { usePlaybookLinks } from "@/lib/playbook-links";
-import { todayActions, useTodayChoices } from "./today-store";
+import { todayActions, useTodaysMove } from "./today-store";
 
 /**
- * ExecEngine Lite, Home's Today: Today's Task (Eric, 2 Dec). One move from her plan, with why this
- * and why now, and Go deeper to talk it through with the advisor. Get started opens its tool (or
+ * ExecEngine Lite, Home's Today: Today's Task (Eric, 2 Dec; option A, made smaller, Kate 2 Dec). One move
+ * from her plan in a navy card, why this and why now as one line, and Go deeper as a spark at the top
+ * right to talk it through with the advisor. Get new and Save for later are icons beside Get started. Get started opens its tool (or
  * the Plan, when it has none); Get new passes it over for the next move; Save for later puts it in
  * a short list under the card, where she can bring it back.
  */
 const COPY = {
   eyebrow: "Today’s task",
-  whyThis: "Why this",
-  whyNow: "Why now",
   deeper: "Go deeper",
+  deeperName: (title: string) => `Go deeper on ${title}`,
   deeperAsk: "Tell me more about this",
   start: "Get started",
   next: "Get new",
@@ -41,18 +40,11 @@ const PLAN = liteHref("plan", "concept-3");
 
 export function TodayTask() {
   const links = usePlaybookLinks();
-  const open = useOpenMoves();
-  const choices = useTodayChoices();
+  const { task, offered, fresh, saved } = useTodaysMove();
   const [announce, setAnnounce] = useState("");
   // Bumped on every swap, so the card plays its arrival again.
   const [turn, setTurn] = useState(0);
 
-  const offered = open.filter((s) => !choices.later.includes(s.id));
-  const fresh = offered.filter((s) => !choices.passed.includes(s.id));
-  // A move she brought back comes first; then the first she hasn't passed over; when she has passed
-  // them all, the round starts again.
-  const task = offered.find((s) => s.id === choices.first) ?? fresh[0] ?? offered[0];
-  const saved = choices.later.map((id) => open.find((s) => s.id === id)).filter((s): s is (typeof open)[number] => Boolean(s));
 
   function swap(nextTitle: string | undefined, line: (t: string) => string) {
     setTurn((n) => n + 1);
@@ -83,48 +75,45 @@ export function TodayTask() {
     <div className="lite-task">
       {task ? (
         <section className="feature-card lite-task__card" aria-labelledby="today-task-title" key={`${task.id}-${turn}`}>
-          <div className="feature-card__head feature-card__head--inverse">
-            <p className="feature-card__eyebrow">{COPY.eyebrow}</p>
+          <div className="feature-card__head feature-card__head--inverse lite-task__head">
+            <div className="lite-task__top">
+              <p className="feature-card__eyebrow">{COPY.eyebrow}</p>
+              <button
+                type="button"
+                className="lite-task__icon lite-task__deeper"
+                onClick={() => askConcierge(COPY.deeperAsk, { kind: "step-question", stepId: task.id, q: "why" })}
+              >
+                <Icon name="spark" size={20} />
+                <span className="lite-task__tip" aria-hidden="true">
+                  {COPY.deeper}
+                </span>
+                <span className="u-visually-hidden">{COPY.deeperName(title)}</span>
+              </button>
+            </div>
             <h3 className="feature-card__title" id="today-task-title" tabIndex={-1}>
               {title}
             </h3>
-            <p className="lite-task__effort">
-              <Icon name="clock" size={16} />
-              {task.effortText}
-            </p>
-          </div>
-          <div className="feature-card__body">
-            <dl className="feature-card__rows">
-              <div className="feature-card__row">
-                <dt className="feature-card__label">{COPY.whyThis}</dt>
-                <dd className="feature-card__text">{task.whyThis}</dd>
-              </div>
-              <div className="feature-card__row">
-                <dt className="feature-card__label">{COPY.whyNow}</dt>
-                <dd className="feature-card__text">{task.whyNow}</dd>
-              </div>
-            </dl>
-            <button
-              type="button"
-              className="link link--standalone lite-task__deeper"
-              onClick={() => askConcierge(COPY.deeperAsk, { kind: "step-question", stepId: task.id, q: "why" })}
-            >
-              <Icon name="message" size={16} />
-              {COPY.deeper}
-            </button>
-            <Link href={href} className="btn btn--primary btn--md btn--full" onClick={() => loopActions.startAction(task.id)}>
-              {COPY.start}
-              <Icon name="chevron" size={16} />
-            </Link>
-            <div className="lite-task__alt">
-              <Button variant="secondary" onClick={getNew} disabled={offered.length < 2}>
-                <Icon name="refresh" size={16} />
-                {COPY.next}
-              </Button>
-              <Button variant="secondary" onClick={saveForLater}>
-                <Icon name="bookmark" size={16} />
-                {COPY.later}
-              </Button>
+            {/* Why this and why now, as one line. */}
+            <p className="lite-task__why">{[task.whyThis, task.whyNow].filter(Boolean).join(" ")}</p>
+            <div className="lite-task__actions">
+              <button type="button" className="lite-task__icon" onClick={getNew} disabled={offered.length < 2}>
+                <Icon name="refresh" size={18} />
+                <span className="lite-task__tip" aria-hidden="true">
+                  {COPY.next}
+                </span>
+                <span className="u-visually-hidden">{COPY.next}</span>
+              </button>
+              <button type="button" className="lite-task__icon" onClick={saveForLater}>
+                <Icon name="bookmark" size={18} />
+                <span className="lite-task__tip" aria-hidden="true">
+                  {COPY.later}
+                </span>
+                <span className="u-visually-hidden">{COPY.later}</span>
+              </button>
+              <Link href={href} className="btn btn--primary btn--md lite-task__start" onClick={() => loopActions.startAction(task.id)}>
+                {COPY.start}
+                <Icon name="chevron" size={16} />
+              </Link>
             </div>
           </div>
         </section>

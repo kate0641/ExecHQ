@@ -25565,17 +25565,6 @@ output.spark-signals__said:empty {
   grid-column: 1 / -1;
 }
 
-.lite-task__effort {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  margin: 0;
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
-  color: var(--color-text-inverse);
-}
-
-.lite-task__deeper,
 .lite-insight__deeper {
   display: inline-flex;
   align-items: center;
@@ -25583,18 +25572,148 @@ output.spark-signals__said:empty {
   align-self: flex-start;
 }
 
-.lite-task__deeper {
-  margin-bottom: var(--space-2xs);
-}
-
-.lite-task__alt {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+/* Today's Task, option A: the whole card is navy, and short. */
+.lite-task__head {
   gap: var(--space-xs);
+  padding-bottom: var(--space-md);
 }
 
-.lite-task__alt .btn {
+.lite-task__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: calc(-1 * var(--space-2xs));
+}
+
+.lite-task__why {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-inverse);
+  opacity: 0.88;
+}
+
+.lite-task__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-2xs);
+}
+
+.lite-task__start {
+  flex: 1;
   justify-content: center;
+}
+
+/* Round icon buttons on the navy: Get new, Save for later, and Go deeper. Each names itself in a tip. */
+.lite-task__icon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--space-2xl);
+  height: var(--space-2xl);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: color-mix(in srgb, var(--color-text-inverse) 14%, transparent);
+  color: var(--color-text-inverse);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--easing-standard), transform var(--duration-fast) var(--easing-standard);
+}
+
+.lite-task__icon:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-text-inverse) 24%, transparent);
+}
+
+.lite-task__icon:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+/* On the navy, the focus ring is light so it shows. */
+.lite-task__icon:focus-visible,
+.lite-task__start:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-text-inverse);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.lite-task__icon:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Go deeper: a gold spark that twinkles once as the card arrives, and turns on hover. */
+.lite-task__deeper {
+  background-color: color-mix(in srgb, var(--color-accent-on-inverse) 18%, transparent);
+  color: var(--color-accent-on-inverse);
+}
+
+.lite-task__deeper svg {
+  animation: lite-task-twinkle 1.2s var(--easing-standard) 0.4s both;
+  transition: transform var(--duration-base) var(--easing-standard);
+}
+
+.lite-task__deeper:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-accent-on-inverse) 30%, transparent);
+}
+
+.lite-task__deeper:hover svg {
+  transform: rotate(45deg) scale(1.1);
+}
+
+@keyframes lite-task-twinkle {
+  0% {
+    transform: scale(0.4) rotate(-45deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.25) rotate(15deg);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.lite-task__tip {
+  position: absolute;
+  bottom: calc(100% + var(--space-2xs));
+  left: 50%;
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-text-primary);
+  color: var(--color-text-inverse);
+  font-size: var(--type-caption-size);
+  font-weight: var(--weight-semibold);
+  line-height: var(--type-caption-leading);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity var(--duration-fast) var(--easing-standard);
+}
+
+/* The spark sits at the card's right edge, so its tip opens leftward and below. */
+.lite-task__deeper .lite-task__tip {
+  top: calc(100% + var(--space-2xs));
+  right: 0;
+  bottom: auto;
+  left: auto;
+  transform: none;
+}
+
+.lite-task__icon:hover .lite-task__tip,
+.lite-task__icon:focus-visible .lite-task__tip {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lite-task__icon,
+  .lite-task__deeper svg {
+    transition: none;
+    animation: none;
+  }
 }
 
 /* A new task arrives: it rises in a little and settles. */
@@ -25716,192 +25835,6 @@ output.spark-signals__said:empty {
   color: var(--color-text-secondary);
 }
 
-/* --- ExecEngine Lite, Home's Your Plan (stage 2): the plan's steps, a ring each --- */
-
-.lite-steps__list {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-card);
-  background-color: var(--color-surface-raised);
-  overflow: hidden;
-}
-
-.lite-steps__item + .lite-steps__item {
-  border-top: var(--border-width-thin) solid var(--color-border-subtle);
-}
-
-.lite-steps__item.is-current {
-  background-color: var(--color-surface-feature);
-}
-
-.lite-steps__toggle {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  width: 100%;
-  margin: 0;
-  padding: var(--space-sm) var(--space-card-padding);
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: start;
-  cursor: pointer;
-}
-
-.lite-steps__toggle:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: calc(-1 * var(--focus-ring-width) - var(--focus-ring-offset));
-}
-
-.lite-steps__ring {
-  position: relative;
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: var(--space-2xl);
-  aspect-ratio: 1;
-}
-
-.lite-steps__ring > svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transform: rotate(-90deg);
-}
-
-.lite-steps__ring > svg circle {
-  fill: none;
-  stroke-width: 5;
-}
-
-.lite-steps__track {
-  stroke: var(--color-ring-track);
-}
-
-.lite-steps__fill {
-  stroke: var(--color-ring-done);
-  stroke-linecap: round;
-  transition: stroke-dasharray var(--duration-slow) ease-out;
-}
-
-.lite-steps__pct {
-  font-family: var(--type-label-font);
-  font-size: var(--text-2xs);
-  font-weight: var(--weight-semibold);
-  color: var(--color-text-primary);
-}
-
-.lite-steps__summary {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3xs);
-  flex: 1;
-  min-width: 0;
-}
-
-.lite-steps__kicker,
-.lite-steps__label {
-  margin: 0;
-  font-family: var(--type-eyebrow-font);
-  font-size: var(--type-eyebrow-size);
-  font-weight: var(--type-eyebrow-weight);
-  line-height: var(--type-eyebrow-leading);
-  letter-spacing: var(--type-eyebrow-tracking);
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
-}
-
-.lite-steps__item.is-current .lite-steps__kicker {
-  color: var(--color-eyebrow);
-}
-
-.lite-steps__title {
-  font-family: var(--type-subheading-font);
-  font-size: var(--type-subheading-size);
-  font-weight: var(--type-subheading-weight);
-  line-height: var(--type-subheading-leading);
-  color: var(--color-text-primary);
-}
-
-.lite-steps__meta,
-.lite-steps__when {
-  margin: 0;
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
-  color: var(--color-text-secondary);
-}
-
-.lite-steps__chevron {
-  flex: none;
-  transform: rotate(90deg);
-  transition: transform var(--duration-base) ease-out;
-  color: var(--color-text-secondary);
-}
-
-.lite-steps__item.is-open .lite-steps__chevron {
-  transform: rotate(-90deg);
-}
-
-.lite-steps__panel {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-  padding: 0 var(--space-card-padding) var(--space-card-padding);
-}
-
-.lite-steps__panel[hidden] {
-  display: none;
-}
-
-.lite-steps__block {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3xs);
-}
-
-.lite-steps__outcomes {
-  margin: 0;
-  padding-inline-start: var(--space-md);
-}
-
-.lite-steps__outcomes,
-.lite-steps__text {
-  font-family: var(--type-body-sm-font);
-  font-size: var(--type-body-sm-size);
-  line-height: var(--type-body-sm-leading);
-  color: var(--color-text-primary);
-}
-
-.lite-steps__text {
-  margin: 0;
-}
-
-.lite-steps__links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-xs) var(--space-lg);
-}
-
-.lite-steps__deeper {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2xs);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lite-steps__fill,
-  .lite-steps__chevron {
-    transition: none;
-  }
-}
-
 /* --- ExecEngine Lite, Home's Signals and Asset Library (stage 3) --- */
 
 .lite-signals {
@@ -25934,115 +25867,6 @@ output.spark-signals__said:empty {
   grid-row: 6;
 }
 
-.lite-library__card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-  padding: var(--space-card-padding);
-  border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-card);
-  background-color: var(--color-surface-raised);
-}
-
-.lite-library__groups {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-}
-
-[data-viewport="web"] .lite-library__groups:not(:where([data-viewport="mobile"] *)) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-lg);
-}
-
-.lite-library__group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2xs);
-  min-width: 0;
-}
-
-.lite-library__label {
-  margin: 0;
-  font-family: var(--type-eyebrow-font);
-  font-size: var(--type-eyebrow-size);
-  font-weight: var(--type-eyebrow-weight);
-  line-height: var(--type-eyebrow-leading);
-  letter-spacing: var(--type-eyebrow-tracking);
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
-}
-
-.lite-library__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.lite-library__item + .lite-library__item {
-  border-top: var(--border-width-thin) solid var(--color-border-subtle);
-}
-
-.lite-library__link {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  padding-block: var(--space-xs);
-  color: inherit;
-  text-decoration: none;
-}
-
-.lite-library__link:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
-  border-radius: var(--radius-sm);
-}
-
-.lite-library__text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3xs);
-  flex: 1;
-  min-width: 0;
-}
-
-.lite-library__title {
-  font-family: var(--type-body-sm-font);
-  font-size: var(--type-body-sm-size);
-  font-weight: var(--weight-semibold);
-  line-height: var(--type-body-sm-leading);
-  color: var(--color-text-primary);
-}
-
-.lite-library__link:hover .lite-library__title {
-  text-decoration: underline;
-}
-
-.lite-library__meta,
-.lite-library__none {
-  margin: 0;
-  font-size: var(--text-xs);
-  line-height: var(--leading-normal);
-  color: var(--color-text-secondary);
-}
-
-.lite-library__none {
-  font-size: var(--text-sm);
-}
-
-.lite-library__status {
-  flex: none;
-}
-
-.lite-library__go {
-  flex: none;
-  color: var(--color-text-secondary);
-}
-
-.lite-library__all {
-  align-self: flex-start;
-}
 
 /* --- ExecEngine Lite's navigation: a bar with a menu button, and the drawer it opens --- */
 
@@ -26189,7 +26013,7 @@ output.spark-signals__said:empty {
 /* On Home the sky runs from the top of the screen down through the bar to the greeting, with no
    edge: the bar shows its own slice of the same wash, between the status bar's and the greeting's,
    and moves it as she scrolls, as the status bar does. The greeting's slice starts a bar lower.
-   The logo steps aside there; the greeting opens the page. */
+   The day's date takes the logo's place there. */
 .device__display:has(.lite-home) {
   --lite-bar-height: calc(var(--space-2xl) + 2 * var(--space-2xs));
   --lite-above-bar: 0px;
@@ -26215,9 +26039,6 @@ output.spark-signals__said:empty {
   background-repeat: no-repeat;
 }
 
-.device__screen:has(.lite-home) .lite-bar__logo {
-  visibility: hidden;
-}
 
 .device__display:has(.map-home__greeting[data-sky="night"]) .lite-bar__menu {
   color: var(--color-text-inverse);
@@ -26227,44 +26048,148 @@ output.spark-signals__said:empty {
   background-color: color-mix(in srgb, var(--color-text-inverse) 16%, transparent);
 }
 
-/* --- ExecEngine Lite, Home's Tools (stage 4): the four Playbook tools, each with its library link --- */
+/* --- ExecEngine Lite, Home's Tools (option A): the Playbook's card of four, a folder count beside each --- */
 
-.lite-tools__list {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-between-cards);
+/* The count sits left of the row's chevron; the row's own link leaves it room. */
+.lite-tools__item .tool-picker__text {
+  margin-inline-end: var(--space-2xl);
+}
+
+.lite-tools__count {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--list-item-padding-inline) + var(--space-md) + var(--space-xs));
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  padding: var(--space-3xs) var(--space-2xs);
+  border-radius: var(--radius-pill);
+  transform: translateY(-50%);
+  color: var(--color-text-secondary);
+  font-size: var(--type-caption-size);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+.lite-tools__count:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-active);
+}
+
+.lite-tools__count:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* On Lite's Home the day's date sits in the bar, beside the menu button. */
+.lite-bar__date {
+  justify-self: center;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  color: var(--color-text-primary);
+}
+
+.device__display:has(.map-home__greeting[data-sky="night"]) .lite-bar__date {
+  color: var(--color-text-inverse);
+}
+
+/* The greeting no longer gives way to the date. */
+.lite-home .map-home__greeting b {
+  animation: none;
+}
+
+/* --- ExecEngine Lite, Home's Your plan: the trail (option A). What she has done, today, and a next
+       stop that stays blank until she says how today went. --- */
+
+.lite-trail__card {
+  padding: var(--space-md) var(--space-md) var(--space-2xs);
+}
+
+.lite-trail__list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-[data-viewport="tablet"] .lite-tools__list:not(:where([data-viewport="mobile"] *)) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.lite-trail__stop {
+  --trail-mark: 1.5rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--trail-mark) minmax(0, 1fr);
+  gap: var(--space-sm);
 }
 
-[data-viewport="web"] .lite-tools__list:not(:where([data-viewport="mobile"] *)) {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+/* The line joining one stop to the next. */
+.lite-trail__stop:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--trail-mark) + var(--space-3xs));
+  bottom: var(--space-3xs);
+  left: calc(var(--trail-mark) / 2 - var(--border-width-thick) / 2);
+  border-left: var(--border-width-thick) solid var(--color-ring-track);
 }
 
-.lite-tools__card {
-  gap: var(--space-xs);
-}
-
-.lite-tools__card .btn {
-  margin-top: auto;
-}
-
-.lite-tools__icon {
+.lite-trail__mark {
   display: inline-grid;
   place-items: center;
-  width: var(--space-xl);
-  height: var(--space-xl);
+  width: var(--trail-mark);
+  height: var(--trail-mark);
+  margin-top: var(--space-3xs);
   border-radius: var(--radius-pill);
-  background-color: var(--color-surface-feature);
-  color: var(--color-text-primary);
 }
 
-.lite-tools__name {
+.lite-trail__stop.is-done .lite-trail__mark {
+  background-color: var(--color-ring-done);
+  color: var(--color-text-inverse);
+}
+
+.lite-trail__stop.is-done.is-empty .lite-trail__mark {
+  background-color: var(--color-ring-track);
+}
+
+.lite-trail__stop.is-today .lite-trail__mark {
+  border: var(--border-width-thick) solid var(--color-ring-done);
+  background-color: var(--color-action);
+}
+
+.lite-trail__stop.is-next .lite-trail__mark {
+  border: var(--border-width-thin) dashed var(--color-text-secondary);
+  transition: background-color var(--duration-base) var(--easing-standard), border-color var(--duration-base) var(--easing-standard);
+}
+
+.lite-trail__stop.is-next.is-set .lite-trail__mark {
+  border-style: solid;
+  border-color: var(--color-ring-done);
+  background-color: var(--color-action-secondary);
+}
+
+.lite-trail__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  min-width: 0;
+  padding-bottom: var(--space-md);
+}
+
+.lite-trail__kicker {
+  margin: 0;
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-leading);
+  color: var(--color-text-secondary);
+}
+
+.lite-trail__stop.is-today .lite-trail__kicker,
+.lite-trail__stop.is-next .lite-trail__kicker {
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-eyebrow);
+}
+
+.lite-trail__title {
   margin: 0;
   font-family: var(--type-subheading-font);
   font-size: var(--type-subheading-size);
@@ -26273,22 +26198,133 @@ output.spark-signals__said:empty {
   color: var(--color-text-primary);
 }
 
-.lite-tools__what {
+.lite-trail__title:focus {
+  outline: none;
+}
+
+.lite-trail__title:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.lite-trail__stop.is-done .lite-trail__title {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.lite-trail__why,
+.lite-trail__blank {
   margin: 0;
   font-size: var(--text-sm);
   line-height: var(--leading-normal);
   color: var(--color-text-secondary);
 }
 
-.lite-tools__library {
-  display: inline-flex;
-  align-items: center;
+.lite-trail__came {
+  display: flex;
   gap: var(--space-2xs);
-  align-self: flex-start;
+  align-items: baseline;
   margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-eyebrow);
+}
+
+.lite-trail__came svg {
+  flex: none;
+  transform: translateY(0.15em);
+}
+
+.lite-trail__open-ask {
+  align-self: flex-start;
+  margin-top: var(--space-2xs);
+}
+
+.lite-trail__ask {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+  margin: var(--space-xs) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.lite-trail__question {
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.lite-trail__answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+/* Her answers, built in one after another. */
+.lite-trail__answer {
+  padding: var(--space-2xs) var(--space-sm);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-raised);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-align: left;
+  cursor: pointer;
+  animation: lite-trail-in var(--duration-slow) var(--easing-standard) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+  transition: background-color var(--duration-fast) var(--easing-standard), border-color var(--duration-fast) var(--easing-standard);
+}
+
+.lite-trail__answer:hover {
+  border-color: var(--color-ring-done);
+  background-color: var(--color-surface-feature);
+}
+
+.lite-trail__answer:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* The next move arrives: it rises into the blank stop. */
+.lite-trail__arrive {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  animation: lite-trail-in var(--duration-slow) var(--easing-standard) both;
+}
+
+.lite-trail__change {
+  align-self: flex-start;
+  margin-top: var(--space-2xs);
   font-size: var(--text-sm);
 }
 
-.lite-tools__library.is-empty {
-  color: var(--color-text-secondary);
+.lite-trail__plan {
+  align-self: flex-start;
+}
+
+@keyframes lite-trail-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-xs));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lite-trail__answer,
+  .lite-trail__arrive {
+    animation: none;
+  }
+
+  .lite-trail__answer,
+  .lite-trail__stop.is-next .lite-trail__mark {
+    transition: none;
+  }
 }

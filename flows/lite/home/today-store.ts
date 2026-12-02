@@ -1,4 +1,6 @@
 import { useSyncExternalStore } from "react";
+import { useOpenMoves } from "@/flows/lite/plan/planStart";
+import type { ActionStep } from "@/mock/plan";
 
 /**
  * ExecEngine Lite, Home's Today's Task: the moves she asked for a new one in place of (Get new)
@@ -86,3 +88,18 @@ export const todayActions = {
     write({ passed: now.passed.filter((p) => p !== id), later: now.later.filter((l) => l !== id), first: id });
   },
 };
+
+/**
+ * Today's move, as Today's Task shows it: one she brought back comes first; then the first she
+ * hasn't passed over; when she has passed them all, the round starts again. Moves saved for later
+ * are left out. The plan trail reads the same move.
+ */
+export function useTodaysMove(): { task: ActionStep | undefined; offered: ActionStep[]; fresh: ActionStep[]; saved: ActionStep[] } {
+  const open = useOpenMoves();
+  const choices = useTodayChoices();
+  const offered = open.filter((s) => !choices.later.includes(s.id));
+  const fresh = offered.filter((s) => !choices.passed.includes(s.id));
+  const task = offered.find((s) => s.id === choices.first) ?? fresh[0] ?? offered[0];
+  const saved = choices.later.map((id) => open.find((s) => s.id === id)).filter((s): s is ActionStep => Boolean(s));
+  return { task, offered, fresh, saved };
+}

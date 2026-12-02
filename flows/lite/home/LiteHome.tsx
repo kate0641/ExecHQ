@@ -6,14 +6,13 @@ import { AssetLibrary } from "./AssetLibrary";
 import { HomeSignals } from "./HomeSignals";
 import { HomeTools } from "./HomeTools";
 import { InProgress } from "./InProgress";
-import { PlanSteps } from "./PlanSteps";
+import { PlanTrail } from "./PlanTrail";
 import { TodayInsight } from "./TodayInsight";
 import { TodayTask } from "./TodayTask";
 import { liteHref } from "@/flows/lite/href";
 import { useLoop } from "@/lib/loop-store";
 import { BRIEFING_STUB as B, HOME_COPY as C } from "@/mock/homepage";
 import { shortCapsDate } from "@/components/dates";
-import { fullDate } from "@/lib/loop";
 import { SKIES, pickedSky, subscribeSky, type Sky } from "@/components/hub/SnapshotPicker/sky-store";
 
 /**
@@ -106,12 +105,13 @@ export function LiteHome() {
       <h1 className="u-visually-hidden">Home</h1>
       <div className="map-home__lead">
         <p className="map-home__greeting" data-sky={sky}>
+          {/* The date is in the menu bar, so the greeting stays. */}
           <b>{C.greeting(loop.account.name ?? "", part)}</b>
-          <span>{fullDate(loop.today)}</span>
         </p>
         {/* Today (Eric, 2 Dec): the task, the insight and the Briefing, at the top of the one long page. */}
         <section className="map-home__section lite-today" aria-labelledby="today-heading">
-          <h2 className="map-home__heading" id="today-heading">
+          {/* No visible heading: Today is the top of the page (Kate, 2 Dec). */}
+          <h2 className="u-visually-hidden" id="today-heading">
             {TODAY_HEADING}
           </h2>
           <div className="lite-today__grid">
@@ -129,7 +129,7 @@ export function LiteHome() {
             </div>
           </div>
         </section>
-        <PlanSteps />
+        <PlanTrail />
       </div>
       <div className="map-home__side">
         <HomeSignals onAnnounce={setAnnounce} />
