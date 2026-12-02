@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { keepTabInside } from "@/components/focus";
 import { ChatComposer } from "@/components/chat/ChatComposer";
 import { ChatMessage } from "@/components/chat/ChatMessage";
 import { QuickReplies } from "@/components/chat/QuickReplies";
 import { ConciergePanel } from "@/components/navigation/ConciergePanel";
+import { Icon } from "@/components/primitives/Icon";
 import { useViewport } from "@/lib/viewport-context";
 import { DIRECTION_PROMPTS_C1 } from "@/mock/onboarding";
 
@@ -24,6 +25,10 @@ export interface AgentQuestion {
   id: string;
   ask: string;
   options: readonly string[];
+  /** ExecEngine's reply to her answer, before the next question: what it hears, and why it matters. */
+  react?: (answer: string) => string;
+  /** How many she can pick; any number unless said. */
+  max?: number;
 }
 
 export interface AgentResult {
@@ -37,22 +42,36 @@ export type AgentMode = "direction" | "sharpen";
 
 const COUNT = ["", "One question", "Two questions", "Three questions", "Four questions", "Five questions"];
 
-type Message = { id: number; from: "you" | "advisor"; text: string };
+/** A line of the conversation. A statement is her north star, shown as a card in the thread. */
+type Message = { id: number; from: "you" | "advisor"; text: string; statement?: boolean };
+type Line = string | { statement: string };
 
 const COPY = {
   label: { direction: "ExecEngine: find your direction", sharpen: "ExecEngine: sharpen your north star" },
   close: "Close",
   opening: {
-    direction: (n: number) => [`Let’s work out where you want to go. ${COUNT[n]}, one at a time.`, "Answer in your own words, or tap one."],
+    direction: (n: number) => [
+      "Not knowing yet is more common than you’d think at this point in a career. Let’s work it out together.",
+      `${COUNT[n]}, and I’ll suggest a direction from what you tell me. Pick what fits, or say it your way.`,
+    ],
     sharpen: (n: number) => [
-      `Let’s make your north star sharper. ${COUNT[n]}, one at a time.`,
-      "Answer in your own words, or tap one.",
+      "Good start. A few details will make your north star yours, not anyone’s.",
+      `${COUNT[n]}. Pick what fits, or say it your way.`,
     ],
   },
+  /** Every question can be skipped; ExecEngine lets it go lightly and moves on. */
+  skip: "Skip",
+  next: "Next",
+  pickAny: "Pick all that fit",
+  pickUpTo: (n: number) => `Pick up to ${["", "one", "two", "three", "four", "five"][n] ?? n}`,
+  skipped: ["No problem. We can come back to it.", "That’s fine. Let’s keep going.", "Sure, we’ll leave that one.", "Fine by me."],
+  /** Before the suggestion or the sharpened statement. */
+  wrap: "Thanks. That gives me a clear picture.",
   placeholder: "Answer in your words",
   suggest: (direction: string) => `From what you’ve said, ExecEngine would point you here: “${direction}”.`,
   suggestAsk: "Want to use it as your direction? You can change it on the page.",
-  sharpened: (statement: string) => `Here’s your north star with that in it: “${statement}”`,
+  sharpened: "Here’s your north star, rewritten with that in mind:",
+  statementLabel: "Your north star",
   sharpenedAsk: "Use it? You can edit it after.",
   use: "Use this",
   other: "Show me the options",
@@ -73,6 +92,11 @@ function suggestionFor(answers: Record<string, string[]>): string {
   return SUCCESS_POINTS[answers.success?.[0] ?? ""] ?? "Take on a bigger leadership role";
 }
 
+/** A line with **bold** in it: the name ExecEngine gives where she is. */
+function withBold(text: string): ReactNode {
+  return text.split(/\*\*(.+?)\*\*/).map((part, index) => (index % 2 ? <strong key={index}>{part}</strong> : part));
+}
+
 const TYPING_MS = 650;
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -81,6 +105,7 @@ export function NorthStarAgent({
   mode = "direction",
   questions,
   sharpen,
+  read,
   onClose,
   onUse,
 }: {
@@ -89,6 +114,8 @@ export function NorthStarAgent({
   questions: readonly AgentQuestion[];
   /** Sharpening: her statement with these answers in it. */
   sharpen?: (answers: Record<string, string[]>) => string;
+  /** ExecEngine's read on her answers, before its suggestion or her sharpened statement. */
+  read?: (answers: Record<string, string[]>) => string[];
   onClose: () => void;
   onUse: (result: AgentResult) => void;
 }) {
@@ -101,7 +128,8 @@ export function NorthStarAgent({
 
   const [messages, setMessages] = useState<Message[]>([]);
   const [typing, setTyping] = useState(false);
-  // Which question is being asked; questions.length is the suggestion; -1 is "pick one".
+  // Which question is being asked; questions.length is the suggestion; -1 is "pick one"; -2 is
+  // ExecEngine replying between questions.
   const [at, setAt] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
   const [draft, setDraft] = useState("");
@@ -113,9 +141,16 @@ export function NorthStarAgent({
   }, []);
 
   /** ExecEngine says something after a beat. */
-  function advisor(lines: string[], then?: () => void) {
+  function advisor(lines: Line[], then?: () => void) {
     const land = () => {
-      setMessages((all) => [...all, ...lines.map((text) => ({ id: nextId.current++, from: "advisor" as const, text }))]);
+      setMessages((all) => [
+        ...all,
+        ...lines.map((line) =>
+          typeof line === "string"
+            ? { id: nextId.current++, from: "advisor" as const, text: line }
+            : { id: nextId.current++, from: "advisor" as const, text: line.statement, statement: true }
+        ),
+      ]);
       setTyping(false);
       then?.();
     };
@@ -178,14 +213,53 @@ export function NorthStarAgent({
     if (!open) screen?.removeAttribute("data-concierge");
   }, [open, screen]);
 
-  // The newest line comes into view.
+  // The newest line comes into view, answers and all, but never so far that the question she is
+  // answering scrolls off the top. The panel's body is what scrolls, not the thread inside it.
   useEffect(() => {
-    const el = body.current;
-    if (el) el.scrollTo({ top: el.scrollHeight, behavior: reduced() ? "auto" : "smooth" });
-  }, [messages, typing]);
+    const inner = body.current;
+    const el = inner?.closest<HTMLElement>(".concierge-panel__body") ?? inner;
+    if (!inner || !el) return;
+    const bottom = el.scrollHeight - el.clientHeight;
+    const asked = inner.querySelector<HTMLElement>(".concierge-thread > :last-child");
+    const askedTop = asked ? asked.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - 16 : bottom;
+    el.scrollTo({ top: Math.max(0, Math.min(bottom, askedTop)), behavior: reduced() ? "auto" : "smooth" });
+  }, [messages, typing, at]);
+
+  // The cards she has picked for the question being asked.
+  const [picked, setPicked] = useState<string[]>([]);
+
+  /** Her answer to a question: the cards she picked, or her own words. */
+  function answerPicks(picks: string[], said: string) {
+    if (typing || at < 0 || at >= questions.length) return;
+    setMessages((all) => [...all, { id: nextId.current++, from: "you", text: said }]);
+    setPicked([]);
+    const q = questions[at];
+    const skipped = picks.length === 0;
+    const next = skipped ? answers : { ...answers, [q.id]: picks };
+    setAnswers(next);
+    // Between questions she's waiting on ExecEngine, so no answers show.
+    setAt(-2);
+    const following = at + 1;
+    // ExecEngine answers what she said first, then, after a beat, moves on. With several picked,
+    // it answers the first.
+    const reaction = skipped ? COPY.skipped[at % COPY.skipped.length] : q.react?.(picks[0]);
+    const then = () => {
+      if (following < questions.length) advisor([questions[following].ask], () => setAt(following));
+      // ExecEngine's read on what she said, then a beat, then what it makes of it.
+      else
+        advisor(read ? read(next) : [COPY.wrap], () =>
+          mode === "sharpen"
+            ? advisor([COPY.sharpened, { statement: sharpen?.(next) ?? "" }, COPY.sharpenedAsk], () => setAt(questions.length))
+            : advisor([COPY.suggest(suggestionFor(next)), COPY.suggestAsk], () => setAt(questions.length))
+        );
+    };
+    if (reaction) advisor([reaction], then);
+    else then();
+  }
 
   function answer(text: string) {
-    if (!text.trim() || typing) return;
+    if (!text.trim() || typing || at === -2) return;
+    if (at >= 0 && at < questions.length) return answerPicks([text.trim()], text.trim());
     setMessages((all) => [...all, { id: nextId.current++, from: "you", text }]);
     if (at === -1) {
       const prompt = DIRECTION_PROMPTS_C1.find((p) => p.label === text);
@@ -202,23 +276,19 @@ export function NorthStarAgent({
       else advisor([COPY.otherAsk], () => setAt(-1));
       return;
     }
-    const q = questions[at];
-    const next = { ...answers, [q.id]: [text.trim()] };
-    setAnswers(next);
-    const following = at + 1;
-    if (following < questions.length) advisor([questions[following].ask], () => setAt(following));
-    else if (mode === "sharpen") advisor([COPY.sharpened(sharpen?.(next) ?? ""), COPY.sharpenedAsk], () => setAt(questions.length));
-    else advisor([COPY.suggest(suggestionFor(next)), COPY.suggestAsk], () => setAt(questions.length));
   }
 
   const replies =
-    typing
+    typing || at === -2
       ? []
       : at === -1
         ? DIRECTION_PROMPTS_C1.map((p) => ({ label: p.label }))
         : at === questions.length
           ? [{ label: COPY.use }, { label: mode === "sharpen" ? COPY.keep : COPY.other, quiet: true }]
-          : questions[at].options.map((label) => ({ label }));
+          : [];
+  // A question: her answers as cards she can pick several of, then Next, or Skip.
+  const asking = !typing && at >= 0 && at < questions.length ? questions[at] : undefined;
+  const full = Boolean(asking?.max && picked.length >= asking.max);
 
   return (
     <>
@@ -235,9 +305,6 @@ export function NorthStarAgent({
                   onClose={close}
                   footer={
                     <>
-                      {replies.length ? (
-                        <QuickReplies label="Answers" replies={replies} onChoose={answer} />
-                      ) : null}
                       <ChatComposer
                         value={draft}
                         onChange={setDraft}
@@ -255,11 +322,64 @@ export function NorthStarAgent({
                     <div className="concierge-thread" role="log" aria-label="Conversation">
                       {messages.map((m, i) => (
                         <ChatMessage key={m.id} from={m.from} lead={m.from === "advisor" && messages[i - 1]?.from !== "advisor"}>
-                          {m.from === "advisor" ? <p>{m.text}</p> : m.text}
+                          {m.statement ? (
+                            <figure className="north-agent__statement">
+                              <figcaption className="north-agent__statement-label">{COPY.statementLabel}</figcaption>
+                              <blockquote>{m.text}</blockquote>
+                            </figure>
+                          ) : m.from === "advisor" ? (
+                            <p>{withBold(m.text)}</p>
+                          ) : (
+                            m.text
+                          )}
                         </ChatMessage>
                       ))}
                       {typing ? <ChatMessage from="advisor" lead={messages[messages.length - 1]?.from !== "advisor"} typing /> : null}
                     </div>
+                    {/* Her answers sit in the conversation, under the question, so the question stays in view. */}
+                    {asking ? (
+                      <fieldset className="north-agent__pick" key={`pick-${at}`}>
+                        <legend className="north-agent__hint">{asking.max ? COPY.pickUpTo(asking.max) : COPY.pickAny}</legend>
+                        <div className="north-agent__cards">
+                          {asking.options.map((option) => {
+                            const on = picked.includes(option);
+                            return (
+                              <button
+                                key={option}
+                                type="button"
+                                className="north-agent__card"
+                                aria-pressed={on}
+                                disabled={!on && full}
+                                onClick={() => setPicked((all) => (on ? all.filter((o) => o !== option) : [...all, option]))}
+                              >
+                                <span className="north-agent__card-text">{option}</span>
+                                <span className="north-agent__card-check" aria-hidden="true">
+                                  {on ? <Icon name="check" size={14} /> : null}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        <div className="north-agent__pick-actions">
+                          <button type="button" className="choice-pill quick-replies__chip is-quiet" onClick={() => answerPicks([], COPY.skip)}>
+                            {COPY.skip}
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn--primary btn--md"
+                            disabled={!picked.length}
+                            onClick={() => answerPicks(picked, picked.join(", "))}
+                          >
+                            {COPY.next}
+                          </button>
+                        </div>
+                      </fieldset>
+                    ) : null}
+                    {replies.length ? (
+                      <div className="north-agent__replies" key={`replies-${at}`}>
+                        <QuickReplies label="Answers" replies={replies} onChoose={answer} />
+                      </div>
+                    ) : null}
                   </div>
                 </ConciergePanel>
               </div>

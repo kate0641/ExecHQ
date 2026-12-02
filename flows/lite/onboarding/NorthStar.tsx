@@ -5,15 +5,16 @@ import { Input } from "@/components/form/Input";
 import { GuidePage } from "@/components/onboarding/GuidePage";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
-import { DIRECTION_PROMPTS_C1 } from "@/mock/onboarding";
+import { DIRECTION_MORE_C3, DIRECTION_PROMPTS_C1 } from "@/mock/onboarding";
 import { NorthStarAgent } from "./NorthStarAgent";
+import { readFor, sharpenedFor } from "./north-read";
 
 /**
  * ExecEngine Lite: Your north star. The first thing she does after her account (Kate, 2 Dec):
  * where she is now and where she wants to go.
  *
- * Both questions are open on arrival (Kate, 2 Dec): her role today, which is optional, and where
- * she wants to go, which she must answer to move on. Go deeper opens Eric's questions on the same
+ * Both questions are open on arrival (Kate, 2 Dec) and both must be answered to move on: her role
+ * today, and where she wants to go, where she can tap more than one and Show more opens the rest. Go deeper opens Eric's questions on the same
  * page. Continue gathers what she said into a card and hands over to the advisor, as a
  * conversation: her resume, now or later, then the card closes up into one sentence, her
  * statement, with what it does. Then ExecEngine asks whether to build her plan from it (step 5):
@@ -25,6 +26,19 @@ type Frame = Pick<ComponentProps<typeof GuidePage>, "headingId" | "progress">;
 
 /** What the plan gives her, said on this page and again when she lands on her plan. */
 export const PLAN_GIVES = ["Something to work on each day", "Insights to level up", "A check-in each week"] as const;
+/** The icon in front of each, as bullets on this page. */
+const GIVES_ICONS = ["target", "lightbulb", "calendar"] as const;
+
+/** Where she can go: the five first, then the rest behind Show more. Not sure is left to go deeper. */
+const MORE_DIRECTIONS = DIRECTION_MORE_C3.filter((prompt) => prompt.id !== "unsure");
+const DIRECTIONS = [...DIRECTION_PROMPTS_C1, ...MORE_DIRECTIONS];
+
+/** Her picks, then her own words, as one direction: "take on a bigger leadership role and be seen
+ *  as an executive". */
+function joinDirections(parts: readonly string[]): string {
+  const said = parts.map((part, index) => (index ? lowerFirst(part.replace(/[.]$/, "")) : part.replace(/[.]$/, "")));
+  return said.length > 1 ? `${said.slice(0, -1).join(", ")} and ${said[said.length - 1]}` : (said[0] ?? "");
+}
 
 export interface NorthStarAnswers {
   /** Her role today; empty when she left it. */
@@ -62,6 +76,11 @@ interface DeeperQuestion {
   max?: number;
   /** What the answer adds to her statement when she goes deeper on it. */
   clause: Clause;
+  /** ExecEngine's reply to each option: what it hears, and a little of why it matters. General
+   *  patterns among leaders at her level, never facts about her it can't know. */
+  reacts: Partial<Record<string, string>>;
+  /** Its reply to an answer in her own words. */
+  heard: string;
 }
 
 const COPY = {
@@ -86,8 +105,10 @@ const COPY = {
   },
   direction: {
     ask: "Where do you want to go?",
-    placeholder: "In your words, or tap one below",
-    suggestLabel: "Or tap one to fill it in",
+    placeholder: "In your words, or tap any below",
+    suggestLabel: "Or tap as many as fit",
+    more: "Show more",
+    fewer: "Show fewer",
   },
   deeper: {
     open: "I can’t decide: go deeper",
@@ -113,6 +134,19 @@ const COPY = {
           "Hard to show my impact",
           "A restructure has changed the picture",
         ],
+        reacts: {
+          "Not visible enough to senior leaders":
+            "That’s one of the most common blocks at your level. The work is usually strong; the people deciding just don’t see enough of it. The good news: visibility moves faster than most things.",
+          "No clear path to the next level":
+            "That’s often because the next level isn’t a bigger version of your job, it’s a different one. Naming what it looks like is half the work.",
+          "Too deep in the day-to-day":
+            "Common for strong operators: being relied on can keep you where you are. Your plan can protect a little time each week for work that looks ahead.",
+          "Hard to show my impact":
+            "Usually the impact is there; it just isn’t written down in the terms senior leaders use. That’s very fixable.",
+          "A restructure has changed the picture":
+            "Restructures change who decides and what matters. That can open doors as well as close them, especially for people who move early.",
+        },
+        heard: "Thanks, that helps. Knowing what’s in the way tells me where your plan should start.",
       },
       {
         id: "success",
@@ -133,6 +167,14 @@ const COPY = {
           "Leading a major initiative",
           "Moved to another part of the company",
         ],
+        reacts: {
+          "In the bigger role": "A clear goal. Twelve months is a real window for a step up, as long as the people who decide know you want it.",
+          "Clearly next in line for it": "Good framing. Being the obvious next choice mostly comes down to who already sees you doing the bigger job.",
+          "Known beyond my own team": "That’s the move from trusted to known. It usually starts with one piece of work across teams that people talk about.",
+          "Leading a major initiative": "Big initiatives are where people get seen at the next level. The trick is putting your hand up before the work is handed out.",
+          "Moved to another part of the company": "Moving inside is often easier than it looks: your record comes with you. Someone on the other side just has to know your name.",
+        },
+        heard: "Good. That gives us something clear to aim at.",
       },
       {
         id: "growth",
@@ -148,6 +190,15 @@ const COPY = {
           "Commercial and financial sense",
           "Speaking to the board and C-suite",
         ],
+        reacts: {
+          "Strategic thinking": "That’s the skill that most separates the next level from this one: less how, more why and what next.",
+          "Executive presence": "Presence is mostly clarity under pressure: short answers, a clear view, calm in the room. It can be practised.",
+          "Influence without authority": "Essential once your work crosses teams. It’s built one relationship at a time, and your plan can help with that.",
+          "Building a stronger team": "A strong team is what frees you for bigger work, and senior leaders notice who builds one.",
+          "Commercial and financial sense": "Speaking in revenue and cost is how ideas get funded. Well worth building now.",
+          "Speaking to the board and C-suite": "Few people get practice at this before they need it, so practising early sets you apart.",
+        },
+        heard: "Good one to grow. I’ll keep it in mind for your daily moves.",
       },
       {
         id: "impact",
@@ -161,6 +212,14 @@ const COPY = {
           "I connect the business across functions",
           "I bring clarity to complex situations",
         ],
+        reacts: {
+          "I turn around what isn’t working": "That’s a valuable reputation. Leaders hand the hard problems to people they trust to fix them.",
+          "I build teams that outgrow me": "That’s exactly what senior leaders look for: someone who makes other people better.",
+          "I deliver results at scale": "Results at scale are the strongest case for more scope. The job now is making sure the right people see them.",
+          "I connect the business across functions": "That’s already an executive skill. It’s worth saying out loud more often.",
+          "I bring clarity to complex situations": "Rare, and valued. Clarity is what senior leaders want most from the people around them.",
+        },
+        heard: "That’s a strong way to put it. It belongs in your north star.",
       },
     ] satisfies DeeperQuestion[],
     /** Broader ones, for going deeper once Eric's are answered (on the way to a direction, say). */
@@ -177,6 +236,14 @@ const COPY = {
             "A promotion panel": "A promotion panel makes the call.",
           })[a] ?? `Who decides: ${lowerFirst(a)}.`,
         options: ["My manager", "My manager’s manager", "The CEO", "A promotion panel", "I’m not sure yet"],
+        reacts: {
+          "My manager": "Then your manager is the first person to bring along, and the one to keep updated.",
+          "My manager’s manager": "Then being known one level up matters most. Your manager can help open that door.",
+          "The CEO": "Then your work needs to reach the top table, in a sentence they’d remember.",
+          "A promotion panel": "Then your case needs to be written down and easy to repeat by people who aren’t you.",
+          "I’m not sure yet": "Worth finding out. Knowing who decides changes what you work on.",
+        },
+        heard: "Good to know who to bring along.",
       },
       {
         id: "when",
@@ -189,6 +256,13 @@ const COPY = {
             "In three years or more": "I’m giving it three years or more.",
           })[a] ?? (a === "No set date" ? "" : `By when: ${lowerFirst(a)}.`),
         options: ["Within a year", "In one to two years", "In three years or more", "No set date"],
+        reacts: {
+          "Within a year": "A year is focused. I’ll keep your plan tight.",
+          "In one to two years": "That leaves room to build your case properly.",
+          "In three years or more": "A long view: room to build your name as well as your record.",
+          "No set date": "That’s fine. Your plan works on momentum, not deadlines.",
+        },
+        heard: "Got it. I’ll pace your plan to match.",
       },
       {
         id: "known",
@@ -196,6 +270,14 @@ const COPY = {
         label: "Known for",
         clause: (a) => `Today I’m known for ${lowerFirst(a)}.`,
         options: ["Getting things done", "Fixing what’s broken", "Developing people", "Big-picture thinking", "Deep expertise"],
+        reacts: {
+          "Getting things done": "A strong base. The next step is being known for the why as well as the how.",
+          "Fixing what’s broken": "People remember who fixed it. Let’s make sure they also know what you’d build next.",
+          "Developing people": "That reputation travels. It’s one of the clearest signs of someone ready to lead more.",
+          "Big-picture thinking": "That’s what the next level runs on. The work is showing it in rooms that matter.",
+          "Deep expertise": "Expertise opens doors. Pairing it with a view beyond your area is what widens your scope.",
+        },
+        heard: "That’s a good base to build on.",
       },
     ] satisfies DeeperQuestion[],
   },
@@ -222,11 +304,6 @@ const COPY = {
       "Cut delivery times by a third across two regions",
     ],
   },
-  /** Continue: ExecEngine gathers it up, then says it in one sentence. */
-  handover: {
-    withResume: "That’s your north star, in rough, with what your resume says.",
-    without: "That’s your north star, in rough. You can add your resume from your profile any time.",
-  },
   /** Step 5, under her statement. */
   build: {
     ask: "Want ExecEngine to build your plan from this and get started, or go deeper first?",
@@ -243,7 +320,6 @@ const COPY = {
     saidSaved: "Saved my edit",
   },
   statement: {
-    said: "Here’s your north star, in one sentence.",
     label: "Your north star",
     usesLabel: "What it does",
     uses: [
@@ -258,8 +334,14 @@ function lowerFirst(text: string) {
   return text.charAt(0).toLowerCase() + text.slice(1);
 }
 
-/** A question as the advisor asks it in the drawer: one answer each. */
-const asAgent = (q: DeeperQuestion) => ({ id: q.id, ask: q.ask.replace(" Pick up to three.", ""), options: q.options });
+/** A question as the advisor asks it in the drawer. */
+const asAgent = (q: DeeperQuestion) => ({
+  id: q.id,
+  ask: q.ask.replace(" Pick up to three.", ""),
+  options: q.options,
+  max: q.max,
+  react: (answer: string) => q.reacts[answer] ?? q.heard,
+});
 
 /** Eric's questions, for I can't decide. */
 const AGENT_QUESTIONS = COPY.deeper.questions.map(asAgent);
@@ -300,6 +382,9 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   // Both answers are her words in a field; the options under each only fill the field in.
   const [roleText, setRoleText] = useState("");
   const [dirText, setDirText] = useState("");
+  // The directions she tapped, as many as fit, in the order she tapped them.
+  const [picks, setPicks] = useState<string[]>([]);
+  const [showMore, setShowMore] = useState(false);
   // I can't decide: go deeper opens the advisor in a drawer; its suggestion fills her direction in.
   const [agentOpen, setAgentOpen] = useState(false);
   const [suggested, setSuggested] = useState("");
@@ -335,12 +420,13 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
     setAgentOpen(false);
     deeperCard.current?.focus();
   }, []);
-  const direction = dirText.trim();
-  const promptTexts: readonly string[] = DIRECTION_PROMPTS_C1.map((prompt) => prompt.text);
-  const source: NorthStarAnswers["source"] =
-    promptTexts.includes(direction) || direction === suggested ? "prompted" : "free";
+  const typed = dirText.trim();
+  const direction = joinDirections([...picks, ...(typed ? [typed] : [])]);
+  const source: NorthStarAnswers["source"] = !typed || typed === suggested ? "prompted" : "free";
   // Still ExecEngine's suggestion only while she hasn't changed it.
-  const fromSuggestion = Boolean(suggested) && direction === suggested;
+  const fromSuggestion = Boolean(suggested) && typed === suggested;
+  const togglePick = (text: string) => setPicks((all) => (all.includes(text) ? all.filter((t) => t !== text) : [...all, text]));
+  const showMoreButton = useRef<HTMLButtonElement>(null);
 
   const say = (who: Turn["who"], ...lines: string[]) =>
     setTurns((all) => [...all, ...lines.map((text) => ({ id: nextId.current++, who, text }))]);
@@ -376,8 +462,8 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   function handOver() {
     setTalking(true);
     // Two beats: what she said, gathered on the card; then the card closes up into one sentence.
-    reply({ to: "gathered", lines: [resume ? COPY.handover.withResume : COPY.handover.without] });
-    window.setTimeout(() => reply({ to: "done", lines: [COPY.statement.said, COPY.build.ask] }), reducedMotion() ? 0 : BEAT_MS + 1600);
+    reply({ to: "gathered", lines: [] });
+    window.setTimeout(() => reply({ to: "done", lines: [COPY.build.ask] }), reducedMotion() ? 0 : BEAT_MS + 1600);
   }
 
   /** A stand-in for the file picker: the prototype reads nothing, so choosing "attaches" a sample. */
@@ -426,8 +512,9 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   const toAsk = ALL_DEEPER.filter((q) => !deeper[q.id]?.length && !sharpened[q.id]?.length).slice(0, DEEPER_AT_ONCE);
 
   /** Her statement with these answers added, a sentence each. */
+  // Going deeper writes her north star fresh from everything she has said, not her answers added on.
   const withAnswers = (answers: Record<string, string[]>) =>
-    [statement, ...roundQuestions.map((q) => (answers[q.id]?.[0] ? q.clause(answers[q.id][0]) : ""))].filter(Boolean).join(" ");
+    sharpenedFor({ role, direction, tenure: resume ? COPY.resume.tenure : undefined }, { ...deeper, ...sharpened, ...answers });
 
   function goDeeper() {
     say("her", COPY.build.saidDeeper);
@@ -450,7 +537,7 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   }
 
   const actions = !talking
-    ? { primaryLabel: COPY.cta, primaryDisabled: !direction, onPrimary: () => direction && handOver() }
+    ? { primaryLabel: COPY.cta, primaryDisabled: !direction || !role, onPrimary: () => direction && role && handOver() }
     : closed && step === "done"
       ? {
           primaryLabel: COPY.start,
@@ -467,8 +554,11 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
       className="north"
       headFoot={
         <ul className="north__gives" aria-label="What your plan gives you">
-          {COPY.planGives.map((give) => (
-            <li key={give}>{give}</li>
+          {COPY.planGives.map((give, index) => (
+            <li key={give}>
+              <Icon name={GIVES_ICONS[index]} size={16} className="north__gives-icon" />
+              {give}
+            </li>
           ))}
         </ul>
       }
@@ -567,7 +657,6 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
           <div className="north__question" style={{ "--i": 0 } as CSSProperties}>
             <Input
               label={COPY.role.ask}
-              hint={COPY.optional}
               className="north__field"
               placeholder={COPY.role.placeholder}
               value={roleText}
@@ -599,18 +688,28 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
             />
             <fieldset className="north__suggest">
               <legend className="u-visually-hidden">{COPY.direction.suggestLabel}</legend>
-              {DIRECTION_PROMPTS_C1.map((prompt) => (
+              {(showMore ? DIRECTIONS : DIRECTION_PROMPTS_C1).map((prompt, index) => (
                 <button
                   key={prompt.id}
                   type="button"
-                  className="choice-pill"
-                  aria-pressed={direction === prompt.text}
-                  onClick={() => setDirText(direction === prompt.text ? "" : prompt.text)}
+                  className={index >= DIRECTION_PROMPTS_C1.length ? "choice-pill north__more-pill" : "choice-pill"}
+                  aria-pressed={picks.includes(prompt.text)}
+                  onClick={() => togglePick(prompt.text)}
                 >
                   <span className="u-bold-hold" data-label={prompt.label}>{prompt.label}</span>
                 </button>
               ))}
-</fieldset>
+              <button
+                type="button"
+                ref={showMoreButton}
+                className="link north__more"
+                aria-expanded={showMore}
+                onClick={() => setShowMore((open) => !open)}
+              >
+                {showMore ? COPY.direction.fewer : COPY.direction.more}
+                <Icon name={showMore ? "chevron-up" : "chevron-down"} size={16} />
+              </button>
+            </fieldset>
           </div>
 
           {/* I can't decide: go deeper opens the advisor in a drawer, as Ask or go does. */}
@@ -632,6 +731,7 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
           <NorthStarAgent
             open={agentOpen}
             questions={AGENT_QUESTIONS}
+            read={readFor}
             onClose={closeAgent}
             onUse={(result) => {
               setDeeper(result.answers);
@@ -645,10 +745,12 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
 
           {/* Her resume, optional, beside the questions it answers for her. */}
           <section className="north__question north__resume" style={{ "--i": 3 } as CSSProperties} aria-labelledby="north-resume-label">
-            <h2 className="field__label" id="north-resume-label">
-              {COPY.resume.ask}
-            </h2>
-            <p className="field__hint">{COPY.optional}</p>
+            <div className="north__resume-head">
+              <h2 className="field__label" id="north-resume-label">
+                {COPY.resume.ask}
+              </h2>
+              <p className="field__hint">{COPY.optional}</p>
+            </div>
             <p className="north__note north__note--start">{COPY.resume.why}</p>
             <div aria-live="polite">
               {resume ? (
@@ -740,6 +842,7 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
             mode="sharpen"
             questions={roundQuestions.map(asAgent)}
             sharpen={withAnswers}
+            read={(answers) => readFor({ ...deeper, ...sharpened, ...answers })}
             onClose={() => {
               setSharpenOpen(false);
               reply({ to: "done", lines: [COPY.build.kept] });
