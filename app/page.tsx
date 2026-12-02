@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { FlowList } from "@/components/hub/FlowList";
+import { WebLink } from "@/components/hub/WebLink";
 import { HubChrome } from "@/components/layout/HubChrome";
+import { Badge } from "@/components/primitives/Badge";
 import { TextLink } from "@/components/primitives/TextLink";
 import { registry } from "@/components/registry";
 import { SHOWROOM_ROOMS } from "@/lib/hub-pages";
-import { flows } from "@/lib/manifest";
+import { conceptHref, experimentalFlows, flowHref, flows } from "@/lib/manifest";
 import { getBuiltConceptKeys } from "@/flows/registry";
 import { getSpec, type Spec } from "@/lib/specs";
 import { BUILDER_BRIEFS, getBuilderBrief } from "@/lib/builder-briefs";
@@ -48,6 +50,41 @@ export default function HubPage() {
         </p>
       }
     >
+      {/* Experiments first: a whole copy of the product to try ideas on, one tile each, opening
+          on its first page; then Eric 12/2, the starting point for Eric's direction, which opens
+          the Playbook on the desktop layout. */}
+      <section className="hub__section" aria-labelledby="experiments-title">
+        <h2 className="hub__section-title" id="experiments-title">
+          Experiments
+        </h2>
+        <ul className="hub-tools">
+          {experimentalFlows().map((flow) => (
+            <li key={flow.slug}>
+              <Link href={flowHref(flow) ?? "/"} className="hub-tools__card">
+                <span className="t-eyebrow">Experimental</span>
+                <span className="hub-tools__card-title">{flow.title}</span>
+                <span className="hub-tools__card-description">{flow.description}</span>
+                <span className="hub-tools__card-count">
+                  <Badge srPrefix="Status:">Experimental</Badge>
+                </span>
+              </Link>
+            </li>
+          ))}
+          <li>
+            <WebLink href={conceptHref("playbook", "concept-2")} className="hub-tools__card">
+              <span className="t-eyebrow">Starting point</span>
+              <span className="hub-tools__card-title">Eric 12/2</span>
+              <span className="hub-tools__card-description">
+                The Playbook on the desktop layout, where the work on Eric’s direction starts.
+              </span>
+              <span className="hub-tools__card-count">
+                <Badge srPrefix="Opens on:">Desktop</Badge>
+              </span>
+            </WebLink>
+          </li>
+        </ul>
+      </section>
+
       {SHOWROOM_ROOMS.length > 0 ? (
         <section className="hub__section" aria-labelledby="tools-title">
           <h2 className="hub__section-title" id="tools-title">

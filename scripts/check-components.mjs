@@ -29,6 +29,7 @@ const SHELL = new Set([
   "hub/SpecDocument",
   "hub/StyleguideViewer",
   "hub/ViewportToggle",
+  "hub/WebLink",
   "layout/AppChrome",
   "layout/AppNav",
   "layout/DevToolbar",
