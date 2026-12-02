@@ -15,6 +15,17 @@ import { EnterpriseConcept1b } from "./enterprise/concept-1b";
 import { EnterpriseConcept3 } from "./enterprise/concept-3";
 import { SponsorProfileConcept1 } from "./sponsor-profile/concept-1";
 import { SponsorLoginConcept1 } from "./sponsor-login/concept-1";
+// ExecEngine Lite: its own copy of each page, to cut down without touching
+// the real ones.
+import { LiteOnboarding } from "./lite/onboarding";
+import { LiteLogin } from "./lite/login";
+import { LiteHome } from "./lite/home";
+import { LitePlan } from "./lite/plan";
+import { LiteSignals } from "./lite/signals";
+import { LitePlaybook } from "./lite/playbook";
+import { LiteToolFlow, LiteToolFlowGate } from "./lite/playbook-flow";
+import { LiteBriefing } from "./lite/briefing";
+import { LiteProfile } from "./lite/profile";
 
 /**
  * Concept pages that have been built.
@@ -49,6 +60,22 @@ const BUILT_CONCEPTS: Record<string, ReactElement> = {
   "sponsor-login/concept-1": <SponsorLoginConcept1 />,
 };
 
+/** ExecEngine Lite's own pages, apart from the built concepts so the
+ *  playground lists Lite as one tile, not ten. The tour is Lite's Home with
+ *  the first-visit tour running in its navigation. */
+const LITE_PAGES: Record<string, ReactElement> = {
+  "lite/onboarding": <LiteOnboarding />,
+  "lite/login": <LiteLogin />,
+  "lite/home": <LiteHome />,
+  "lite/tour": <LiteHome />,
+  "lite/plan": <LitePlan />,
+  "lite/signals": <LiteSignals />,
+  "lite/playbook": <LitePlaybook />,
+  "lite/playbook-flow": <LiteToolFlowGate concept="concept-3"><LiteToolFlow /></LiteToolFlowGate>,
+  "lite/briefing": <LiteBriefing />,
+  "lite/profile": <LiteProfile />,
+};
+
 /** Every built concept, as manifest slugs, in the order they are listed above. */
 export function getBuiltConceptKeys(): { flow: string; concept: string }[] {
   return Object.keys(BUILT_CONCEPTS).map((key) => {
@@ -61,5 +88,6 @@ export function getBuiltConcept(
   flowSlug: string,
   conceptSlug: string
 ): ReactElement | undefined {
-  return BUILT_CONCEPTS[`${flowSlug}/${conceptSlug}`];
+  const key = `${flowSlug}/${conceptSlug}`;
+  return BUILT_CONCEPTS[key] ?? LITE_PAGES[key];
 }
