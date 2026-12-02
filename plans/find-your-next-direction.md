@@ -41,7 +41,7 @@ Three stages, as onboarding, Home and the Plan page show them. The Plan page add
 | Stage | Done when (shown to her) | What she will have |
 | --- | --- | --- |
 | **1. Work out what travels** | You can name the strengths you'd take anywhere in the business. | What she is good at, separated from where she has done it; the parts of the job she wouldn't miss |
-| **2. Test it cheaply** | You've seen the work up close, and crossed off what doesn't fit. | Four conversations with people in adjacent roles; two directions ruled out on evidence, not nerves |
+| **2. Test it with trusted contacts** | You've seen the work up close, and crossed off what doesn't fit. | Four conversations with people in adjacent roles; two directions ruled out on evidence, not nerves |
 | **3. Choose your direction** | You can name the role you want, and someone is helping you get it. | A direction specific enough to plan around; a story that makes the move look deliberate |
 
 ---
@@ -90,7 +90,7 @@ Her first step, as built: onboarding's **Start your first move** opens it.
 | **Tool** | None. |
 | **Follow-up** | None. Its list becomes the directions she tests in stage 2. |
 
-### Stage 2: Test it cheaply
+### Stage 2: Test it with trusted contacts
 
 Low-risk, reversible tests, inside the company, before any move is asked for.
 
@@ -238,7 +238,7 @@ Which steps ask her for feedback, and of which type. The types and their answers
 
 Internal only, never shown to her. A dash means the plan does not recommend work in that signal in that stage. Most of this plan is private exploration inside the company; the outside signals matter little until she has moved.
 
-| Signal | 1. Work out what travels | 2. Test it cheaply | 3. Choose your direction | How it helps her find a direction |
+| Signal | 1. Work out what travels | 2. Test it with trusted contacts | 3. Choose your direction | How it helps her find a direction |
 | --- | --- | --- | --- | --- |
 | **LinkedIn** | — | Foundation: notice how people in each area describe their work | — | Learning the language of an area before moving into it |
 | **Press** | — | — | — | Not relevant to a move inside the company |

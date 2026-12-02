@@ -983,7 +983,7 @@ export const PLAN_TEMPLATES: PlanTemplate[] = [
       },
       {
         window: "Next",
-        title: "Test it cheaply",
+        title: "Test it with trusted contacts",
         outcomes: [
           "Four conversations with people in adjacent roles",
           "Two directions ruled out on evidence, not nerves",

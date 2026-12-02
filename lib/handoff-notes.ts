@@ -18,6 +18,12 @@ export interface HandoffNoteEntry {
 /** Newest first. */
 export const HANDOFF_NOTES: readonly HandoffNoteEntry[] = [
   {
+    slug: "find-direction-test-with-trusted-contacts-2026-12-02",
+    title: "Find your next direction: Stage 2 is Test it with trusted contacts",
+    description:
+      "Stage 2 of the Find your next direction plan is Test it with trusted contacts in place of Test it cheaply, on onboarding's Your plan and in the plan brief; nothing else about it changes (2 Dec).",
+  },
+  {
     slug: "home-eric-review-2026-11-25",
     title: "Home: Eric's review edits",
     description:
