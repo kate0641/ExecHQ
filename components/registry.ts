@@ -148,6 +148,22 @@ import { cohortFormStates } from "./enterprise/CohortForm/CohortForm.states";
 import { weeklyTrendStates } from "./enterprise/WeeklyTrend/WeeklyTrend.states";
 import { meterStates } from "./enterprise/Meter/Meter.states";
 import { figurePopoverStates } from "./enterprise/FigurePopover/FigurePopover.states";
+// Scratch work: Onboarding Concepts 1 and 2, set aside 2 Oct, brought back to play with.
+import { advisorNoteStates } from "./onboarding-scratch/AdvisorNote/AdvisorNote.states";
+import { answerListStates } from "./onboarding-scratch/AnswerList/AnswerList.states";
+import { chatWelcomeStates } from "./onboarding-scratch/ChatWelcome/ChatWelcome.states";
+import { directionFieldStates } from "./onboarding-scratch/DirectionField/DirectionField.states";
+import { draftSectionStates } from "./onboarding-scratch/DraftSection/DraftSection.states";
+import { navPlaceholderStates } from "./onboarding-scratch/NavPlaceholder/NavPlaceholder.states";
+import { planSummaryCardStates } from "./onboarding-scratch/PlanSummaryCard/PlanSummaryCard.states";
+import { planTimelineStates } from "./onboarding-scratch/PlanTimeline/PlanTimeline.states";
+import { privacySplashStates } from "./onboarding-scratch/PrivacySplash/PrivacySplash.states";
+import { revisionChipsStates } from "./onboarding-scratch/RevisionChips/RevisionChips.states";
+import { stepProgressStates } from "./onboarding-scratch/StepProgress/StepProgress.states";
+import { storyOutputsStates } from "./onboarding-scratch/StoryOutputs/StoryOutputs.states";
+import { storySummaryCardStates } from "./onboarding-scratch/StorySummaryCard/StorySummaryCard.states";
+import { wizardStepStates } from "./onboarding-scratch/WizardStep/WizardStep.states";
+
 export const registry: RegisteredComponent[] = [
   badgeStates,
   buttonStates,
@@ -280,6 +296,21 @@ export const registry: RegisteredComponent[] = [
   weeklyTrendStates,
   meterStates,
   figurePopoverStates,
+  // Scratch work: Onboarding Concepts 1 and 2.
+  advisorNoteStates,
+  answerListStates,
+  chatWelcomeStates,
+  directionFieldStates,
+  draftSectionStates,
+  navPlaceholderStates,
+  planSummaryCardStates,
+  planTimelineStates,
+  privacySplashStates,
+  revisionChipsStates,
+  stepProgressStates,
+  storyOutputsStates,
+  storySummaryCardStates,
+  wizardStepStates,
 ];
 
 /** URL-safe id for a component, used for catalogue deep links. */
