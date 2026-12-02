@@ -16,6 +16,8 @@ mkdirSync(SPECS_DIR, { recursive: true });
 
 let created = 0;
 for (const flow of prototypeConfig.flows) {
+  // An experiment is a copy of the product to try ideas on: no spec.
+  if (flow.experimental) continue;
   const file = join(SPECS_DIR, `${flow.slug}.md`);
   if (existsSync(file)) continue;
   writeFileSync(

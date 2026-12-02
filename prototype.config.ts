@@ -38,6 +38,17 @@ export interface Concept {
    *  it "Saved for V2" (or whichever version) in place of its status, and it
    *  stays on `main`. Only Kate sets it. */
   savedFor?: string;
+  /** On an experimental flow: the real page this one starts as. Until the
+   *  experiment has its own copy in `flows/registry.tsx`, the real page is
+   *  shown. Either way it takes that page's chrome, header and place in the
+   *  navigation, and the experiment's own navigation around it. */
+  from?: { flowSlug: string; conceptSlug: string };
+}
+
+/** A destination in an experimental flow's own navigation: one of its pages. */
+export interface ExperimentNavItem {
+  conceptSlug: string;
+  label: string;
 }
 
 export interface Flow {
@@ -67,6 +78,13 @@ export interface Flow {
   /** For the navigation flow: the page each navigation concept is reviewed
    *  on. By decision on 2026-09-28, all three wrap one homepage concept. */
   navCanvas?: { flowSlug: string; conceptSlug: string };
+  /** An experiment: a copy of the product to try ideas on, kept apart from
+   *  the real pages. The hub and the playground list it on its own, tagged
+   *  Experimental; it has no spec and no status. Its pages say where they
+   *  start (`from`), and `nav` is its own navigation, so a page left out of
+   *  `nav` is gone from the experiment. */
+  experimental?: boolean;
+  nav?: ExperimentNavItem[];
   concepts: Concept[];
 }
 
@@ -375,6 +393,36 @@ export const prototypeConfig: PrototypeConfig = {
           summary:
             "The participant Login's split page, for the enterprise side: the work email ExecEngine set up, a code by email, Google or Apple. No sign-up: the ExecEngine contact sends the invitation. The privacy line says admins see totals, never a participant.",
         },
+      ],
+    },
+    {
+      // Kate, 2026-12-02: a whole copy of the product to cut down by hand.
+      slug: "lite",
+      title: "ExecEngine Lite",
+      sprint: 0,
+      chrome: "app",
+      experimental: true,
+      description:
+        "Experimental. Every page of the product as it is today, to cut down to a much smaller version without touching the real pages.",
+      nav: [
+        { conceptSlug: "home", label: "Home" },
+        { conceptSlug: "plan", label: "Plan" },
+        { conceptSlug: "signals", label: "Signals" },
+        { conceptSlug: "playbook", label: "Playbook" },
+        { conceptSlug: "briefing", label: "Briefing" },
+        { conceptSlug: "profile", label: "Profile" },
+      ],
+      concepts: [
+        { slug: "onboarding", title: "Onboarding", from: { flowSlug: "onboarding", conceptSlug: "concept-3" } },
+        { slug: "login", title: "Login", from: { flowSlug: "login", conceptSlug: "concept-1" } },
+        { slug: "home", title: "Home", from: { flowSlug: "homepage", conceptSlug: "concept-4b" } },
+        { slug: "tour", title: "First-visit tour", from: { flowSlug: "first-visit-tour", conceptSlug: "concept-1" } },
+        { slug: "plan", title: "Plan", from: { flowSlug: "plan", conceptSlug: "concept-3" } },
+        { slug: "signals", title: "Signal Picture", from: { flowSlug: "signals", conceptSlug: "concept-2" } },
+        { slug: "playbook", title: "Playbook", from: { flowSlug: "playbook", conceptSlug: "concept-2" } },
+        { slug: "playbook-flow", title: "Playbook artifact flow", from: { flowSlug: "playbook-flow", conceptSlug: "concept-3" } },
+        { slug: "briefing", title: "Daily Briefing", from: { flowSlug: "daily-briefing", conceptSlug: "concept-2" } },
+        { slug: "profile", title: "Profile", from: { flowSlug: "profile", conceptSlug: "concept-1" } },
       ],
     },
   ],

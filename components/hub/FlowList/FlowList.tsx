@@ -1,6 +1,6 @@
 import { StatusBadge, Badge } from "@/components/primitives/Badge";
 import { TextLink } from "@/components/primitives/TextLink";
-import { conceptHref, conceptStatus, flowsBySprint, savedForLater } from "@/lib/manifest";
+import { conceptHref, conceptStatus, experimentalFlows, flowsBySprint, savedForLater } from "@/lib/manifest";
 import type { Spec } from "@/lib/specs";
 
 export interface FlowListProps {
@@ -20,12 +20,16 @@ export interface FlowListProps {
  * Concepts kept for a later version (`savedFor`) leave their flow's list and
  * sit in a section of their own after the sprints, "V2",
  * each with the flow it belongs to.
+ *
+ * Experiments (`experimental`) come last, in a section of their own, each
+ * page tagged Experimental in place of a status.
  */
 export function FlowList({ compact = false, specs, headingLevel = 3 }: FlowListProps) {
   const FlowHeading = `h${headingLevel}` as const;
   const SprintHeading = `h${(headingLevel - 1) as 2 | 3}` as const;
   const groups = flowsBySprint();
   const later = savedForLater();
+  const experiments = experimentalFlows();
 
   return (
     <div className={`flow-list${compact ? " flow-list--compact" : ""}`}>
@@ -117,6 +121,34 @@ export function FlowList({ compact = false, specs, headingLevel = 3 }: FlowListP
           </ul>
         </section>
       ))}
+
+      {experiments.length > 0 ? (
+        <section className="flow-list__sprint">
+          <SprintHeading className="flow-list__sprint-title t-eyebrow">Experimental</SprintHeading>
+          <ul className="flow-list__flows">
+            {experiments.map((flow) => (
+              <li className="flow-list__flow" key={flow.slug}>
+                <div className="flow-list__flow-header">
+                  <FlowHeading className="flow-list__flow-title">{flow.title}</FlowHeading>
+                  <Badge>Experimental</Badge>
+                </div>
+                {compact ? null : (
+                  <p className="flow-list__flow-description">{flow.description}</p>
+                )}
+                <ul className="flow-list__concepts">
+                  {flow.concepts.map((concept) => (
+                    <li className="flow-list__concept" key={concept.slug}>
+                      <TextLink href={conceptHref(flow.slug, concept.slug)} tone="quiet" className="flow-list__concept-link">
+                        {concept.title}
+                      </TextLink>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ProfileLink } from "@/components/enterprise/ProfileLink";
 import { AppNav, AppNavSlot } from "@/components/layout/AppNav";
 import { Wordmark } from "@/components/primitives/Wordmark";
-import { navForChrome, type Flow } from "@/lib/manifest";
+import { navForChrome, type Flow, type NavDestination } from "@/lib/manifest";
 
 export interface AppChromeProps {
   flow: Flow;
@@ -11,6 +11,8 @@ export interface AppChromeProps {
   /** On a navigation concept's page: the concept to show, and the flow whose
    *  page it is wrapping, which is the current destination. */
   navConcept?: { slug: string; currentFlow: string };
+  /** An experiment's own navigation, in place of the product's. */
+  nav?: NavDestination[];
 }
 
 /**
@@ -30,8 +32,8 @@ export interface AppChromeProps {
  * to the bottom of the screen visually with flex `order`, so reading order stays
  * navigation-then-content while the tab bar sits where a thumb expects it.
  */
-export function AppChrome({ flow, children, navConcept }: AppChromeProps) {
-  const nav = navForChrome(flow.chrome);
+export function AppChrome({ flow, children, navConcept, nav: navOverride }: AppChromeProps) {
+  const nav = navOverride ?? navForChrome(flow.chrome);
   // "Main", because assistive technology already announces it as navigation.
   const navLabel = flow.chrome === "app" ? "Main" : `${flow.title} navigation`;
   const navProps = {

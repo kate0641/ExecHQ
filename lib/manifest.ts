@@ -7,13 +7,14 @@
 import {
   prototypeConfig,
   type Concept,
+  type ExperimentNavItem,
   type Flow,
   type NavChrome,
   type NavItem,
   type Status,
 } from "@/prototype.config";
 
-export type { Concept, Flow, NavChrome, NavItem, Status };
+export type { Concept, ExperimentNavItem, Flow, NavChrome, NavItem, Status };
 
 export const flows: readonly Flow[] = prototypeConfig.flows;
 
@@ -44,6 +45,37 @@ export function getConcept(
   const concept = flow?.concepts.find((item) => item.slug === conceptSlug);
   if (!flow || !concept) return undefined;
   return { flow, concept };
+}
+
+/** The page a concept shows: itself, or for an experimental page, the real
+ *  page it starts from (`from`). */
+export function conceptSource(
+  flow: Flow,
+  concept: Concept
+): { flow: Flow; concept: Concept } | undefined {
+  return concept.from ? getConcept(concept.from.flowSlug, concept.from.conceptSlug) : { flow, concept };
+}
+
+/** Experiments, listed apart from the sprints. */
+export function experimentalFlows(): Flow[] {
+  return flows.filter((flow) => flow.experimental);
+}
+
+/** An experiment's own navigation. Each destination keeps the slug of the
+ *  real flow its page starts from, so icons and the current item match the
+ *  real navigation, but links to the experiment's page. */
+export function experimentNav(flow: Flow): NavDestination[] {
+  return (flow.nav ?? []).flatMap((item) => {
+    const concept = flow.concepts.find((c) => c.slug === item.conceptSlug);
+    if (!concept) return [];
+    return [
+      {
+        label: item.label,
+        href: conceptHref(flow.slug, concept.slug),
+        flowSlug: concept.from?.flowSlug ?? flow.slug,
+      },
+    ];
+  });
 }
 
 /** Route convention: /<flow-slug>/<concept-slug>. Defined once, here. */
@@ -90,6 +122,7 @@ export function navForChrome(chrome: NavChrome): NavDestination[] {
 export function flowsBySprint(): { sprint: number; flows: Flow[] }[] {
   const grouped = new Map<number, Flow[]>();
   for (const flow of flows) {
+    if (flow.experimental) continue;
     const bucket = grouped.get(flow.sprint);
     if (bucket) bucket.push(flow);
     else grouped.set(flow.sprint, [flow]);

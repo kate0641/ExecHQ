@@ -8,7 +8,7 @@ import { getSpec } from "@/lib/specs";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return flows.map((flow) => ({ flow: flow.slug }));
+  return flows.filter((flow) => !flow.experimental).map((flow) => ({ flow: flow.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ flow: string }> }) {

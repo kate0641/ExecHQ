@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { HubChrome } from "@/components/layout/HubChrome";
 import { Panel } from "@/components/layout/Panel";
-import { StatusBadge } from "@/components/primitives/Badge";
+import { Badge, StatusBadge } from "@/components/primitives/Badge";
 import { getBuiltConceptKeys } from "@/flows/registry";
-import { conceptHref, conceptStatus, getConcept } from "@/lib/manifest";
+import { conceptHref, conceptStatus, experimentalFlows, flowHref, getConcept } from "@/lib/manifest";
 import { FLOW_SCREENS } from "./flow-screens";
 import { ScreenFrames } from "./ScreenFrames";
 
@@ -24,6 +24,7 @@ export default function PlaygroundPage() {
     const match = getConcept(flow, concept);
     return match ? [match] : [];
   });
+  const experiments = experimentalFlows();
 
   return (
     <HubChrome
@@ -49,13 +50,41 @@ export default function PlaygroundPage() {
                   <span className="hub-tools__card-description">{concept.summary}</span>
                 ) : null}
                 <span className="hub-tools__card-count">
-                  <StatusBadge status={conceptStatus(concept)} />
+                  {concept.scratched ? (
+                    <Badge srPrefix="Status:">Scratched</Badge>
+                  ) : (
+                    <StatusBadge status={conceptStatus(concept)} />
+                  )}
                 </span>
               </Link>
             </li>
           ))}
         </ul>
       </section>
+
+      {/* Experiments: a whole copy of the product to try ideas on, one tile
+          each, opening on its first page. */}
+      {experiments.length > 0 ? (
+        <section className="hub__section" aria-labelledby="experiments-title">
+          <h2 className="hub__section-title" id="experiments-title">
+            Experimental
+          </h2>
+          <ul className="hub-tools">
+            {experiments.map((flow) => (
+              <li key={flow.slug}>
+                <Link href={flowHref(flow) ?? "/"} className="hub-tools__card">
+                  <span className="t-eyebrow">Experimental</span>
+                  <span className="hub-tools__card-title">{flow.title}</span>
+                  <span className="hub-tools__card-description">{flow.description}</span>
+                  <span className="hub-tools__card-count">
+                    <Badge srPrefix="Status:">Experimental</Badge>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {/* Every screen of a flow at once: the page and each sheet and end
           state, so nothing is missed in a review. */}
