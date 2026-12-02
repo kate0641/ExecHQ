@@ -1,13 +1,10 @@
 import { useMemo, useSyncExternalStore } from "react";
 
 /**
- * ExecEngine Lite: her north star, carried from onboarding to the Plan page's
- * welcome. Kept in this browser only, like the rest of the prototype's state.
+ * ExecEngine Lite: her north star, carried from onboarding to the Plan, which
+ * reads her direction from it as where her plan starts. Kept in this browser only, like the rest of the prototype's state.
  */
 const STORAGE_KEY = "exechq-lite-north-star";
-
-/** The query that tells the Plan page she has just arrived from onboarding. */
-export const WELCOME_PARAM = "welcome";
 
 export interface NorthStarSaved {
   /** Her statement as onboarding closed it. */

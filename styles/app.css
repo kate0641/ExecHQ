@@ -25398,77 +25398,6 @@ output.spark-signals__said:empty {
   .north__gives > li:nth-child(3) { animation-delay: 160ms; }
 }
 
-/* The Plan's welcome, from onboarding's Get started: her north star in the
-   serif, then what the plan gives her, a row each. */
-.lite-welcome__star {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2xs);
-  margin: 0;
-  padding: var(--space-md);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface-inverse);
-  color: var(--color-text-inverse);
-}
-
-.lite-welcome__from {
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  color: var(--color-text-inverse-muted);
-}
-
-.lite-welcome__statement {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: var(--text-lg);
-  line-height: var(--leading-normal);
-}
-
-.lite-welcome__gives {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.lite-welcome__give {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-sm);
-}
-
-.lite-welcome__icon {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-surface-feature);
-  color: var(--color-text-primary);
-}
-
-.lite-welcome__text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3xs);
-}
-
-.lite-welcome__name {
-  font-family: var(--font-display);
-  font-size: var(--text-md);
-  font-weight: var(--weight-semibold);
-  color: var(--color-text-primary);
-}
-
-.lite-welcome__line {
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
-  color: var(--color-text-secondary);
-}
-
 /* Edit it, under her statement: the sentence in a field, with Save and Cancel. */
 .north__edit {
   display: flex;
@@ -25541,5 +25470,69 @@ output.spark-signals__said:empty {
   border: var(--border-width-medium) dashed var(--color-border-strong);
   border-radius: var(--radius-card);
   font-size: var(--text-md);
+  color: var(--color-text-secondary);
+}
+
+/* The last page of onboarding, after Get started: her north star in the
+   serif on the navy, then her first move in a white card, with its stage. */
+.plan-ready__star {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  margin: 0;
+}
+
+.plan-ready__label,
+.plan-ready__move-label {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.plan-ready__statement {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: var(--leading-normal);
+  color: var(--color-text-primary);
+}
+
+.plan-ready__move {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+}
+
+.plan-ready__stage,
+.plan-ready__effort,
+.plan-ready__line {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.plan-ready__move-title {
+  margin: var(--space-2xs) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  color: var(--color-text-primary);
+}
+
+.plan-ready__effort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.plan-ready__weekly {
+  margin: var(--space-md) 0 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
   color: var(--color-text-secondary);
 }
