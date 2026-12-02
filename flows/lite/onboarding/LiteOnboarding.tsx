@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useId, useRef, useState, type ComponentProps } from "react";
+import { Suspense, useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ChipGroup } from "@/components/form/ChipGroup";
@@ -30,6 +30,7 @@ import { PlanOption } from "@/components/onboarding/PlanOption";
 import { ProductIntro } from "@/components/onboarding/ProductIntro";
 import { ReflectionReply } from "@/components/onboarding/ReflectionReply";
 import { Button } from "@/components/primitives/Button";
+import { Icon } from "@/components/primitives/Icon";
 import {
   useOnboardingFlow,
   type AccountRoute,
@@ -535,7 +536,6 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
         <AccountPage
           flow={flow}
           frame={frame()}
-          drawer={{ mode, setMode }}
           onDone={(confirmed) => (confirmed ? next() : goTo("verify"))}
         />
       );
@@ -544,8 +544,7 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
       return (
         <VerifyPage
           flow={flow}
-          frame={frame()}
-          drawer={{ mode, setMode }}
+          behind={<AccountPage flow={flow} frame={frame()} onDone={() => {}} />}
           onDone={next}
           onOtherAddress={() => goTo("account")}
         />
@@ -925,7 +924,7 @@ function AccountPage({
   flow,
   frame,
   onDone,
-}: Omit<PageProps, "onDone"> & { onDone: (confirmed: boolean) => void }) {
+}: Omit<PageProps, "onDone" | "drawer"> & { onDone: (confirmed: boolean) => void }) {
   const { state, dispatch } = flow;
   const c = GUIDE_C3.account;
   const names = LOGIN_COPY.signIn.providers;
@@ -1077,7 +1076,12 @@ function AccountPage({
  * address, five wrong tries or the email's "open it again later" show the
  * code expired.
  */
-function VerifyPage({ flow, frame, drawer, onDone, onOtherAddress }: PageProps & { onOtherAddress: () => void }) {
+function VerifyPage({
+  flow,
+  behind,
+  onDone,
+  onOtherAddress,
+}: Pick<PageProps, "flow" | "onDone"> & { behind: ReactNode; onOtherAddress: () => void }) {
   const { state, dispatch } = flow;
   const c = GUIDE_C3.verify;
   const email = state.answers.email ?? "";
@@ -1113,8 +1117,8 @@ function VerifyPage({ flow, frame, drawer, onDone, onOtherAddress }: PageProps &
   useEffect(() => {
     if (wasExpired.current === expired) return;
     wasExpired.current = expired;
-    if (frame.headingId) document.getElementById(frame.headingId)?.focus();
-  }, [expired, frame.headingId]);
+    document.getElementById("verify-heading")?.focus();
+  }, [expired]);
 
   function confirm() {
     if (code.length !== 6) return;
@@ -1147,56 +1151,61 @@ function VerifyPage({ flow, frame, drawer, onDone, onOtherAddress }: PageProps &
     setResendLeft(RESEND_SECONDS);
   }
 
-  // Login's expired screen: no code to type, a new one to send.
-  if (expired)
-    return (
-      <>
-        <GuidePage
-          {...frame}
-          kicker={c.kicker}
-          title={LOGIN_COPY.expired.heading}
-          lede={c.expiredLede(email)}
-          primaryLabel={LOGIN_COPY.expired.send}
-          onPrimary={() => {
-            send();
-            setMessage(c.resent);
-          }}
-          secondaryLabel={c.otherAddress}
-          onSecondary={onOtherAddress}
-        />
-        <output className="u-visually-hidden">{message}</output>
-      </>
-    );
-
+  // Lite (Kate, 2026-12-02): a modal over the Account page she just filled
+  // in, which stays in view behind it, in place of a page with a drawer. The
+  // card rises in and its rows build one after another; the email arrives
+  // inside it, above the code. Closing it goes back to Account.
+  const headingId = "verify-heading";
+  const resend = () => {
+    send();
+    setMessage(c.resent);
+  };
   return (
     <>
-      <GuidePage
-        {...frame}
-        kicker={c.kicker}
-        title={c.title}
-        lede={c.lede(email)}
-        why={c.why}
-        overlay={
-          arrived && !reading ? (
-            <MailNotification
-              from={LOGIN_COPY.email.from}
-              subject={c.email.subject}
-              preview={c.email.preview}
-              onOpen={() => setReading(true)}
-            />
-          ) : null
-        }
-        drawer={
-          <AnswerDrawer
-            question={c.ask}
-            questionId={frame.headingId}
-            open={drawer.mode === "open"}
-            onToggle={toggle(drawer)}
-            primaryLabel={c.cta}
-            primaryDisabled={code.length !== 6}
-            onPrimary={confirm}
-            autoFocusField
-          >
+      {behind}
+      <Sheet
+        open={!reading}
+        onClose={onOtherAddress}
+        label={expired ? LOGIN_COPY.expired.heading : c.title}
+        className="sheet--modal lite-verify"
+      >
+        <button type="button" className="lite-modal__close" title={c.otherAddress} onClick={onOtherAddress}>
+          <Icon name="close" size={20} />
+          <span className="u-visually-hidden">{c.otherAddress}</span>
+        </button>
+        <p className="t-eyebrow lite-modal__kicker">{c.kicker}</p>
+        {expired ? (
+          <>
+            <h2 className="lite-modal__title" id={headingId} tabIndex={-1}>
+              {LOGIN_COPY.expired.heading}
+            </h2>
+            <p className="lite-modal__lede">{c.expiredLede(email)}</p>
+            <div className="lite-modal__actions">
+              <Button fullWidth onClick={resend}>
+                {LOGIN_COPY.expired.send}
+              </Button>
+              <Button variant="secondary" fullWidth onClick={onOtherAddress}>
+                {c.otherAddress}
+              </Button>
+            </div>
+          </>
+        ) : (
+          <>
+            <h2 className="lite-modal__title" id={headingId} tabIndex={-1}>
+              {c.title}
+            </h2>
+            <p className="lite-modal__lede">{c.lede(email)}</p>
+            <p className="login__small">{c.why}</p>
+            {arrived ? (
+              <div className="lite-verify__arrived">
+                <MailNotification
+                  from={LOGIN_COPY.email.from}
+                  subject={c.email.subject}
+                  preview={c.email.preview}
+                  onOpen={() => setReading(true)}
+                />
+              </div>
+            ) : null}
             <div ref={codeBox}>
               <CodeField
                 label={c.ask}
@@ -1208,30 +1217,25 @@ function VerifyPage({ flow, frame, drawer, onDone, onOtherAddress }: PageProps &
                 }}
               />
             </div>
-            <p className="login__actions">
+            {/* One line, to keep the card short enough for the page behind to show. */}
+            <p className="login__small lite-verify__help">
+              {c.nothing}{" "}
               {resendLeft > 0 ? (
-                <span className="login__small">{c.resendIn(resendLeft)}</span>
+                c.resendIn(resendLeft)
               ) : (
-                <button
-                  type="button"
-                  className="login__link"
-                  onClick={() => {
-                    send();
-                    setMessage(c.resent);
-                  }}
-                >
+                <button type="button" className="login__link" onClick={resend}>
                   {c.resend}
                 </button>
               )}
             </p>
-            <p className="login__small">{c.nothing}</p>
-          </AnswerDrawer>
-        }
-      >
-        {/* What she typed sits in a card with Change, as all her input does;
-            Change does what Use a different address did. */}
-        <Said label={c.sentTo} value={email} onChange={onOtherAddress} />
-      </GuidePage>
+            <div className="lite-modal__actions">
+              <Button fullWidth disabled={code.length !== 6} onClick={confirm}>
+                {c.cta}
+              </Button>
+            </div>
+          </>
+        )}
+      </Sheet>
       <Sheet open={reading} onClose={() => setReading(false)} label={c.email.subject} className="sheet--tall">
         {reading ? (
           <SignInEmail
