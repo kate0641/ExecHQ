@@ -924,7 +924,6 @@ function Said({
 function AccountPage({
   flow,
   frame,
-  drawer,
   onDone,
 }: Omit<PageProps, "onDone"> & { onDone: (confirmed: boolean) => void }) {
   const { state, dispatch } = flow;
@@ -968,24 +967,19 @@ function AccountPage({
     onDone(confirmed);
   }
 
-  const open = drawer.mode === "open";
+  // Lite: the account is set up on the page itself, not in a drawer
+  // (Kate, 2026-12-02). Continue stays pinned at the page's foot.
   return (
     <>
       <GuidePage
         {...frame}
         kicker={c.kicker}
         title={c.title}
-        drawer={
-          <AnswerDrawer
-            question={c.ask}
-            questionId={frame.headingId}
-            open={open}
-            onToggle={toggle(drawer)}
-            primaryLabel={c.cta}
-            primaryDisabled={!ready}
-            onPrimary={submit}
-            autoFocusField={via === null}
-          >
+        primaryLabel={c.cta}
+        primaryDisabled={!ready}
+        onPrimary={submit}
+      >
+        <div className="lite-account">
             {via ? (
               <Said
                 label={c.viaLabel(names[via])}
@@ -1042,9 +1036,8 @@ function AccountPage({
                 Check it against the invitation you were sent. A code only changes who pays, never what you get.
               </Notice>
             ) : null}
-          </AnswerDrawer>
-        }
-      />
+        </div>
+      </GuidePage>
       <Sheet
         open={picker !== null}
         onClose={() => setPicker(null)}

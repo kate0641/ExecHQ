@@ -24630,3 +24630,21 @@ output.spark-signals__said:empty {
 .plan-others__toggle:hover {
   text-decoration-thickness: var(--border-width-medium);
 }
+
+
+/* ==========================================================================
+   EXPERIMENTAL: ExecEngine Lite
+   Styles only Lite's own pages use (flows/lite).
+   ========================================================================== */
+
+/* Onboarding's Account step with the setup on the page, not in a drawer: the
+   drawer's spacing, so the fields group the same way. */
+.lite-account {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-drawer-groups);
+}
+
+.lite-account > .field + p {
+  margin-top: calc(var(--space-drawer-inner) - var(--space-drawer-groups));
+}
