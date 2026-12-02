@@ -50,6 +50,7 @@ import { ACTION_QUEUE, GAP_STEP, stepById, EDIT_FLOW_HREF, STAGE_CHECKIN_COPY, S
 import { ACTIONS } from "@/mock/plan-stub";
 import { SNAPSHOTS } from "@/mock/snapshots";
 import { PlanMomentum } from "./PlanMomentum";
+import { useNorthStar } from "./welcome";
 
 /**
  * Everything the Plan and Signals pages are made of, built once, so the concepts
@@ -91,6 +92,7 @@ export function usePlanPage() {
   const stepsKey = planStepsKey(loop.id, choices);
   const savedSteps = useSavedSteps(stepsKey);
   const start = SNAPSHOTS[loop.id];
+  const northStar = useNorthStar();
   const planId = choices?.planId ?? loop.account.plan.id;
 
   const items = withAdded(addedPresence);
@@ -310,7 +312,9 @@ export function usePlanPage() {
     return Boolean(record && ["drafted", "in-progress", "ready"].includes(record.state));
   };
   // Why she has this plan, under her direction: what she said in onboarding, or the day she chose it.
-  const whyThisPlan = switchedTo ? RM.switchedOn(fullDate(choices?.startedOn ?? loop.today)) : (recommendPlan(start.account.direction).rationale ?? "");
+  // Lite: the direction she set in onboarding is where the plan starts from, not the sample account's.
+  const startDirection = northStar?.direction || start.account.direction;
+  const whyThisPlan = switchedTo ? RM.switchedOn(fullDate(choices?.startedOn ?? loop.today)) : (recommendPlan(startDirection).rationale ?? "");
   // The stage check-in. ExecEngine decides a stage is finished, from her work; the most recent finished stage
   // she has not checked in on (or put off) opens the check-in in place of the moves. Older ones stay history.
   const lastDone = [...windows].reverse().find((w) => w.status === "done");
@@ -408,7 +412,7 @@ export function usePlanPage() {
     <div className="plan-road">
       <PlanDirection
         direction={loop.account.direction}
-        edited={loop.account.direction !== start.account.direction}
+        edited={loop.account.direction !== startDirection}
         why={whyThisPlan}
         editHref={toLite(EDIT_FLOW_HREF)}
       />

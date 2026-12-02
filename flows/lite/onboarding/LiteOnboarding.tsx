@@ -40,6 +40,8 @@ import {
 } from "@/flows/lite/onboarding/shared";
 import { loopActions, useLoop } from "@/lib/loop-store";
 import { liteHref, toLite } from "@/flows/lite/href";
+import { NorthStar } from "./NorthStar";
+import { saveNorthStar, WELCOME_PARAM } from "@/flows/lite/plan/welcome";
 import { roadmapAfterEdit } from "@/lib/plan-edit";
 import { saveRoadmap, useRoadmapChoices } from "@/lib/plan-store";
 import { useStatusBarTone } from "@/lib/device-tone";
@@ -126,6 +128,7 @@ type PageId =
   | "about"
   | "account"
   | "verify"
+  | "north"
   | "pick"
   | "today"
   | "direction"
@@ -165,6 +168,8 @@ const PAGES: Page[] = [
   // The emailed code, for a typed address only: Google and Apple have
   // confirmed theirs, so Account moves past it (2026-10-08).
   { id: "verify", label: "Check your email", step: "account", offBar: true, aside: true },
+  // Lite: her north star first, as a conversation (Kate, 2 Dec): where she is and where she's going.
+  { id: "north", label: "Your north star", step: "direction" },
   // The five plans, straight after Account (Kate, 2026-11-13). She picks one
   // and its own questions follow; or she can't decide, and goes the long way
   // below to ExecEngine's pick.
@@ -547,6 +552,25 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
           behind={<AccountPage flow={flow} frame={frame()} onDone={() => {}} />}
           onDone={next}
           onOtherAddress={() => goTo("account")}
+        />
+      );
+
+    case "north":
+      return (
+        <NorthStar
+          frame={{ headingId, progress: progressAt(pageId, route) }}
+          onDone={(said) => {
+            // Get started (Kate, 2 Dec): straight into her plan, which opens on a welcome.
+            dispatch({ type: "set-direction", direction: said.direction, source: said.source });
+            loopActions.updateAccount({
+              direction: said.direction,
+              jobTitle: said.role || undefined,
+              towardShort: undefined,
+              towardVerb: undefined,
+            });
+            saveNorthStar({ statement: said.statement, direction: said.direction });
+            router.push(`${liteHref("plan", "concept-3")}?${WELCOME_PARAM}=1`);
+          }}
         />
       );
 

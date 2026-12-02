@@ -1,5 +1,7 @@
 "use client";
 
+import { Suspense } from "react";
+import { PlanWelcome } from "./PlanWelcome";
 import { usePlanPage } from "./usePlanPage";
 
 /**
@@ -18,6 +20,10 @@ export function LitePlan() {
     <>
       {p.guided}
       {p.sheet}
+      {/* Lite: from onboarding's Get started, the plan opens on a welcome. */}
+      <Suspense fallback={null}>
+        <PlanWelcome />
+      </Suspense>
     </>
   );
 }

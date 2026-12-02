@@ -24787,3 +24787,759 @@ output.spark-signals__said:empty {
     translate: 0 0;
   }
 }
+
+/* ---- Lite: Your north star. A conversation with the advisor under a card that builds
+   up as she answers: ExecEngine's lines plain, hers in a navy bubble, as in the
+   assistant; the answers she can give sit under the last line as tap-able replies. */
+.north .guide__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.north__card {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-card-padding);
+  background-color: var(--color-surface-raised);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Pinned while the advisor talks, so what she has said stays in view. */
+.north__card--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.north__part {
+  display: grid;
+  gap: var(--space-3xs);
+}
+
+.north__label {
+  margin: 0;
+  font-family: var(--type-eyebrow-font);
+  font-size: var(--type-eyebrow-size);
+  font-weight: var(--type-eyebrow-weight);
+  line-height: var(--type-eyebrow-leading);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.north__line,
+.north__empty {
+  margin: 0;
+  font-size: var(--text-md);
+  line-height: var(--leading-snug);
+}
+
+.north__line {
+  color: var(--color-text-primary);
+}
+
+.north__line--quiet {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.north__line--toward {
+  font-family: var(--type-card-title-font);
+  font-size: var(--type-card-title-size);
+  font-weight: var(--type-card-title-weight);
+  line-height: var(--type-card-title-leading);
+}
+
+.north__empty {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.north__thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.north__turn {
+  margin: 0;
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  overflow-wrap: anywhere;
+}
+
+.north__turn--exec {
+  color: var(--color-text-primary);
+}
+
+.north__turn--her {
+  align-self: flex-end;
+  max-width: 82%;
+  margin-top: var(--space-2xs);
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--color-text-inverse);
+  background-color: var(--color-surface-inverse);
+  border-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-xs);
+}
+
+.north__dots {
+  display: inline-flex;
+  gap: var(--space-3xs);
+}
+
+.north__dots > span {
+  width: var(--space-2xs);
+  height: var(--space-2xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-text-muted);
+}
+
+.north__answers {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-xs);
+}
+
+.north__reply {
+  max-width: 90%;
+  padding: var(--space-xs) var(--space-md);
+  font: inherit;
+  font-size: var(--text-md);
+  text-align: start;
+  color: var(--color-text-link);
+  background-color: var(--color-surface-raised);
+  border: var(--border-width-thin) solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-xs);
+  cursor: pointer;
+}
+
+.north__reply:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.north__reply:active {
+  background-color: var(--color-surface-active);
+}
+
+.north__reply:focus-visible {
+  outline: var(--border-width-medium) solid var(--color-focus);
+  outline-offset: var(--border-width-medium);
+}
+
+.north__reply--other {
+  color: var(--color-text-secondary);
+  border-style: dashed;
+}
+
+.north__answers .north__chips {
+  align-self: stretch;
+}
+
+.north__type {
+  display: flex;
+  align-self: stretch;
+  align-items: flex-end;
+  gap: var(--space-xs);
+}
+
+.north__type > :first-child {
+  flex: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Each line and each card line builds in as it arrives; the replies she can give
+     follow the line that asks, one after another. */
+  .north__turn,
+  .north__line {
+    animation: lite-build-in var(--duration-slow) var(--easing-standard) both;
+  }
+
+  .north__turn--her {
+    animation-name: north-sent;
+  }
+
+  .north__line {
+    animation-name: north-land;
+    animation-duration: 480ms;
+  }
+
+  .north__answers > * {
+    animation: lite-build-in var(--duration-slow) var(--easing-standard) both;
+  }
+
+  .north__answers > :nth-child(1) { animation-delay: 120ms; }
+  .north__answers > :nth-child(2) { animation-delay: 180ms; }
+  .north__answers > :nth-child(3) { animation-delay: 240ms; }
+  .north__answers > :nth-child(4) { animation-delay: 300ms; }
+  .north__answers > :nth-child(5) { animation-delay: 360ms; }
+  .north__answers > :nth-child(6) { animation-delay: 420ms; }
+  .north__answers > :nth-child(n + 7) { animation-delay: 480ms; }
+
+  .north__dots > span {
+    animation: north-dot 900ms var(--easing-standard) infinite;
+  }
+
+  .north__dots > span:nth-child(2) { animation-delay: 150ms; }
+  .north__dots > span:nth-child(3) { animation-delay: 300ms; }
+}
+
+/* Her reply slides in from her side. */
+@keyframes north-sent {
+  from {
+    opacity: 0;
+    translate: var(--space-lg) 0;
+  }
+}
+
+/* An answer lands on the card: it drops in with a brief highlight. */
+@keyframes north-land {
+  from {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--space-xs));
+    background-color: var(--color-surface-selected);
+  }
+  60% {
+    opacity: 1;
+    background-color: var(--color-surface-selected);
+  }
+}
+
+@keyframes north-dot {
+  0%, 60%, 100% {
+    opacity: 0.35;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+/* Stage 2: the resume, and the card closing up into her statement. */
+.north__facts,
+.north__uses {
+  display: grid;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.north__uses {
+  gap: var(--space-xs);
+}
+
+.north__uses > li {
+  position: relative;
+  padding-inline-start: var(--space-md);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-text-secondary);
+}
+
+.north__uses > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.5em;
+  width: var(--space-2xs);
+  height: var(--space-2xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+}
+
+.north__card--statement {
+  position: static;
+  gap: var(--space-md);
+}
+
+.north__card--statement:focus-visible {
+  outline: var(--border-width-medium) solid var(--color-focus);
+  outline-offset: var(--border-width-medium);
+}
+
+/* Her statement is the editorial moment: the serif, set large. */
+.north__statement {
+  margin: 0;
+  font-family: var(--type-editorial-font);
+  font-size: var(--type-editorial-size-sm);
+  font-weight: var(--type-editorial-weight);
+  line-height: var(--type-editorial-leading);
+  color: var(--color-text-primary);
+}
+
+/* Each word its own box, so it can rise into place; the space after it is kept. */
+.north__statement > span {
+  display: inline-block;
+  white-space: pre;
+}
+
+.north__doing {
+  margin-inline-end: var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.north__thinking {
+  display: flex;
+  align-items: center;
+}
+
+.north__upload {
+  display: grid;
+  align-self: stretch;
+  gap: var(--space-2xs);
+}
+
+.north__drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-lg) var(--space-md);
+  font: inherit;
+  font-size: var(--text-md);
+  color: var(--color-text-link);
+  background-color: var(--color-surface-raised);
+  border: var(--border-width-medium) dashed var(--color-border-strong);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+}
+
+.north__drop:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.north__drop:focus-visible {
+  outline: var(--border-width-medium) solid var(--color-focus);
+  outline-offset: var(--border-width-medium);
+}
+
+.north__note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The resume's lines land one after another. */
+  .north__facts > li {
+    animation-delay: calc(var(--i) * 160ms);
+  }
+
+  /* The card settles as it closes up, then the sentence writes itself in, word by word,
+     and what it does follows once the sentence is there. */
+  .north__card--statement {
+    animation: north-close 480ms var(--easing-standard) both;
+  }
+
+  .north__statement > span {
+    animation: north-word 360ms var(--easing-standard) both;
+    animation-delay: calc(240ms + var(--i) * 55ms);
+  }
+
+  .north__card--statement > .north__label:last-of-type,
+  .north__uses > li {
+    animation: lite-build-in var(--duration-slow) var(--easing-standard) both;
+    animation-delay: calc(1500ms + var(--i, 0) * 140ms);
+  }
+}
+
+@keyframes north-close {
+  from {
+    scale: 0.97;
+    box-shadow: var(--shadow-md);
+  }
+}
+
+@keyframes north-word {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+    translate: 0 var(--space-3xs);
+  }
+}
+
+/* Both questions open on arrival, role optional; Go deeper opens Eric's questions below. */
+.north__questions,
+.north__deeper {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.north__question {
+  display: grid;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.north__ask {
+  margin: 0;
+  font-family: var(--type-card-title-font);
+  font-size: var(--type-card-title-size);
+  font-weight: var(--type-card-title-weight);
+  line-height: var(--type-card-title-leading);
+  color: var(--color-text-primary);
+}
+
+.north__optional {
+  margin-inline-start: var(--space-2xs);
+  font-family: var(--type-caption-font);
+  font-size: var(--type-caption-size);
+  font-weight: var(--type-caption-weight);
+  color: var(--color-text-secondary);
+}
+
+.north__reveal {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.north__deeper {
+  padding-top: var(--space-md);
+  border-top: var(--border-width-thin) solid var(--color-border);
+}
+
+.north__note--start {
+  text-align: start;
+}
+
+.north__deeper-lines {
+  display: grid;
+  gap: var(--space-2xs);
+  margin: 0;
+}
+
+.north__deeper-lines > div > dt,
+.north__deeper-lines > div > dd {
+  display: inline;
+  margin: 0;
+}
+
+.north__deeper-lines > div > dt {
+  font-weight: var(--weight-semibold);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* On arrival the questions build in one after another; what a pick opens grows in under it;
+     Go deeper's questions follow each other in. */
+  .north__questions > .north__question,
+  .north__deeper > .north__question,
+  .north__deeper > .north__note {
+    animation: lite-build-in var(--duration-slow) var(--easing-standard) both;
+    animation-delay: calc(120ms + var(--i, 0) * 120ms);
+  }
+
+  .north__reveal {
+    animation: north-reveal var(--duration-slow) var(--easing-standard) both;
+  }
+
+  .north__deeper-lines > div {
+    animation: north-land 480ms var(--easing-standard) both;
+  }
+}
+
+@keyframes north-reveal {
+  from {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--space-xs));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Continue: what she said gathers into the card, which rises in before the advisor speaks. */
+  .north__card--gathered {
+    animation: lite-modal-in var(--duration-slow) var(--easing-standard) both;
+  }
+}
+
+/* ---- Lite north star, layout C (Kate, 2 Dec): a navy head with what the plan gives, then
+   ExecEngine asking; each answer is her words in a field, with options under it that fill
+   the field in; Go deeper is a card that opens Eric's questions under it. */
+.north .guide__progress {
+  margin-inline: calc(-1 * var(--space-lg));
+  inline-size: auto;
+  border-radius: 0;
+  background-color: var(--color-border-inverse);
+  color: var(--color-text-inverse);
+}
+
+.north .guide__head {
+  --color-text-primary: var(--color-text-inverse);
+  --color-text-secondary: var(--color-text-inverse-muted);
+  --color-eyebrow: var(--color-eyebrow-on-inverse);
+  margin: calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg)) 0;
+  padding: var(--space-lg);
+  background-color: var(--color-surface-inverse);
+  color: var(--color-text-primary);
+}
+
+.north .guide__head .guide__title {
+  color: var(--color-headline-on-inverse);
+}
+
+.north .guide__head .guide__lede {
+  color: var(--color-text-inverse);
+}
+
+[data-viewport="tablet"] .north .guide__head:not(:where([data-viewport="mobile"] *)),
+[data-viewport="web"] .north .guide__head:not(:where([data-viewport="mobile"] *)) {
+  margin: 0;
+  border-radius: var(--radius-card);
+}
+
+[data-viewport="tablet"] .north .guide__progress:not(:where([data-viewport="mobile"] *)),
+[data-viewport="web"] .north .guide__progress:not(:where([data-viewport="mobile"] *)) {
+  margin-inline: 0;
+  border-radius: var(--radius-pill);
+}
+
+.north__gives {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin: var(--space-2xs) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.north__gives > li {
+  padding: var(--space-3xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-inverse-hover);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-text-inverse);
+}
+
+/* The question is the field's label, set as ExecEngine's line rather than a form label. */
+.north__question .field__label {
+  font-family: var(--type-card-title-font);
+  font-size: var(--type-card-title-size);
+  font-weight: var(--type-card-title-weight);
+  line-height: var(--type-card-title-leading);
+  color: var(--color-text-primary);
+}
+
+.north__suggest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-between-pills);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.north__deeper-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: calc(var(--space-2xl) + var(--space-lg));
+  padding: var(--space-sm) var(--space-md);
+  font: inherit;
+  text-align: start;
+  color: var(--color-text-on-for-her);
+  background-color: var(--color-surface-feature);
+  border: var(--border-width-thin) solid var(--color-surface-selected);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+}
+
+.north__deeper-card:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.north__deeper-card:focus-visible {
+  outline: var(--border-width-medium) solid var(--color-focus);
+  outline-offset: var(--border-width-medium);
+}
+
+.north__deeper-text {
+  flex: 1;
+  display: grid;
+  gap: var(--space-3xs);
+}
+
+.north__deeper-title {
+  font-family: var(--type-card-title-font);
+  font-size: var(--type-card-title-size);
+  font-weight: var(--type-card-title-weight);
+  line-height: var(--type-card-title-leading);
+}
+
+.north__deeper-note {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-text-on-for-her-muted);
+}
+
+.north__deeper-chevron {
+  flex: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .north__questions > .north__deeper-card {
+    animation: lite-build-in var(--duration-slow) var(--easing-standard) both;
+    animation-delay: calc(120ms + var(--i, 0) * 120ms);
+  }
+
+  /* The navy head settles in first; the questions follow it. */
+  .north__gives > li {
+    animation: lite-build-in var(--duration-slow) var(--easing-standard) both;
+  }
+
+  .north__gives > li:nth-child(2) { animation-delay: 80ms; }
+  .north__gives > li:nth-child(3) { animation-delay: 160ms; }
+}
+
+/* The Plan's welcome, from onboarding's Get started: her north star in the
+   serif, then what the plan gives her, a row each. */
+.lite-welcome__star {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+}
+
+.lite-welcome__from {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-inverse-muted);
+}
+
+.lite-welcome__statement {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: var(--leading-normal);
+}
+
+.lite-welcome__gives {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lite-welcome__give {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.lite-welcome__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-feature);
+  color: var(--color-text-primary);
+}
+
+.lite-welcome__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+}
+
+.lite-welcome__name {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.lite-welcome__line {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+/* Edit it, under her statement: the sentence in a field, with Save and Cancel. */
+.north__edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.north__edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+/* Her resume on the questions page: optional, under the two questions. Once
+   read, the file with a way to remove it, and the three things that stand out. */
+.north__resume {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.north__resume .north__upload {
+  margin-top: var(--space-2xs);
+}
+
+.north__resume-read {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-2xs);
+  padding: var(--space-md);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-raised);
+}
+
+.north__resume-read:focus-visible {
+  outline: var(--border-width-medium) solid var(--color-focus);
+  outline-offset: var(--border-width-medium);
+}
+
+.north__resume-file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.north__resume-name {
+  flex: 1;
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.north__resume-remove {
+  font-size: var(--text-sm);
+}
+
+.north__resume-lead {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.north__resume-reading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: var(--space-2xs) 0 0;
+  padding: var(--space-lg) var(--space-md);
+  border: var(--border-width-medium) dashed var(--color-border-strong);
+  border-radius: var(--radius-card);
+  font-size: var(--text-md);
+  color: var(--color-text-secondary);
+}
