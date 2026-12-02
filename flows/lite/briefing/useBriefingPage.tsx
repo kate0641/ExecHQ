@@ -1,6 +1,7 @@
 "use client";
 
 import { Badge } from "@/components/primitives/Badge";
+import { toLite } from "@/flows/lite/href";
 import { useState, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -20,7 +21,7 @@ import { touchedTag } from "@/lib/library";
 import { BRIEFING_COPY as C, EARLIER_SAVED, publisherName, SPARK_SIGNAL_IDS, SPARK_SIGNALS_COPY as SC, TODAYS_READS, type BriefingRead } from "@/mock/briefing";
 import { OUTLETS, type Outlet } from "@/mock/playbook";
 
-export const PROFILE_HREF = "/profile/concept-1";
+export const PROFILE_HREF = toLite("/profile/concept-1");
 export const TITLE_ID = "briefing-title";
 
 /** The address does not change while the page is open, so nothing to watch. */
@@ -47,7 +48,7 @@ export function useBriefingPage() {
   const [message, setMessage] = useState("");
   // The hand-off lands in the tool flow concept the reviewer last opened.
   const flowConcept = flowFor(usePlaybook());
-  const respond = (readId: string, from?: "passage" | "selection") => respondHref(readId, from, flowConcept);
+  const respond = (readId: string, from?: "passage" | "selection") => toLite(respondHref(readId, from, flowConcept));
 
   /** Spark Signals: this week's opportunities, after the reads, less any she passed on. */
   const [passedNow, setPassedNow] = useState(false);
@@ -66,7 +67,7 @@ export function useBriefingPage() {
       dated: Boolean(o.ask?.deadline),
       contact: contactOf(o),
       startLabel: SC.start[o.type] ?? SC.start.Podcast,
-      href: `/playbook-flow/${flowConcept}?tool=pitch&outlet=${o.id}`,
+      href: toLite(`/playbook-flow/${flowConcept}?tool=pitch&outlet=${o.id}`),
     }));
   const sparkSignals: ReactNode = (
     <SparkSignals

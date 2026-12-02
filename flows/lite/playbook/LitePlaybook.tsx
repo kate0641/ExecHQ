@@ -10,7 +10,7 @@ import { Icon } from "@/components/primitives/Icon";
 import { ToolPicker } from "@/components/playbook/ToolPicker";
 import type { LibraryItem } from "@/lib/library";
 import { fullDate } from "@/lib/loop";
-import { conceptHref } from "@/lib/manifest";
+import { liteHref } from "@/flows/lite/href";
 import { useViewport } from "@/lib/viewport-context";
 import type { ArtifactKind } from "@/mock/loop";
 import { LIBRARY_COPY, POSITIONING_FILTERS, STATUS_FILTERS, TOOL_ORDER, TOOLS } from "@/mock/playbook";
@@ -245,7 +245,7 @@ function Concept2Page() {
     return (
       <div className="playbook-page playbook-page--c2 folder-page">
         <div className="folder-page__bar">
-          <Link href={conceptHref("playbook", "concept-2")} className="text-link">
+          <Link href={liteHref("playbook", "concept-2")} className="text-link">
             <Icon name="chevron-left" size={16} />
             {F.backToPlaybook}
           </Link>
@@ -274,7 +274,7 @@ function Concept2Page() {
                 date={f.date}
                 dateLabel=""
                 // On a phone or tablet a folder is its own page.
-                onOpen={() => router.push(`${conceptHref("playbook", "concept-2")}?folder=${f.kind}`)}
+                onOpen={() => router.push(`${liteHref("playbook", "concept-2")}?folder=${f.kind}`)}
               />
             ))}
           </div>

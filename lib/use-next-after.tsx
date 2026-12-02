@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { OutcomeNextOffer } from "@/components/loop/OutcomeNext";
 import { aheadPhrase, fullDate, type LoopRecord, type OutcomeType } from "@/lib/loop";
 import { useLoop } from "@/lib/loop-store";
+import { useScopedHref } from "@/lib/link-scope";
 import { conceptHref } from "@/lib/manifest";
 import { resolveNextAfter, resolveTaskNext, type NextAfter, type ResolvedOffer } from "@/lib/next-after";
 import { addStepToPlan, planShownNow, usePlanShown } from "@/lib/plan-store";
@@ -71,6 +72,7 @@ export function useNextAfter(
 ): UseNextAfter | undefined {
   const loop = useLoop();
   const playbook = usePlaybook();
+  const scope = useScopedHref();
   const planShown = usePlanShown(loop.id, loop.today);
   const [done, setDone] = useState<string[]>([]);
   const [lastAnswer, setLastAnswer] = useState<string>("");
@@ -104,11 +106,11 @@ export function useNextAfter(
     eyebrow: offer.eyebrow,
     title: offer.title,
     body: offer.body,
-    action: offer.href ? { label: offer.label, href: offer.href } : { label: offer.label, onClick: () => act(offer) },
+    action: offer.href ? { label: offer.label, href: scope(offer.href) } : { label: offer.label, onClick: () => act(offer) },
     done:
       offer.type === "plan-step"
         ? offer.onPlan
-          ? { said: N.planStep.added, link: { label: N.planStep.open, href: conceptHref("plan", "concept-3") } }
+          ? { said: N.planStep.added, link: { label: N.planStep.open, href: scope(conceptHref("plan", "concept-3")) } }
           : undefined
         : done.includes(offer.key) && offer.doneText
           ? { said: offer.doneText }

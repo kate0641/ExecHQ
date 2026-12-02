@@ -13,7 +13,7 @@ import { type ToolLead } from "@/components/playbook/ToolPicker/ToolPicker";
 import { libraryItems, touchedTag, type LibraryItem } from "@/lib/library";
 import { statusLabel } from "@/lib/loop";
 import { useLoop } from "@/lib/loop-store";
-import { conceptHref } from "@/lib/manifest";
+import { liteHref, toLite } from "@/flows/lite/href";
 import { usePlaybookLinks } from "@/lib/playbook-links";
 import { PLAN_AGENDA_COPY, stepById } from "@/mock/plan";
 import { draftMeta, flowFor, playbookActions, usePlaybook, type PlaybookPage } from "@/lib/playbook-store";
@@ -76,7 +76,7 @@ export function usePlaybookPage(concept: PlaybookPage) {
   const searchFor = { "search-match": "leadership", "search-none": "budget" }[screen ?? ""];
 
   // Tools open in the tool flow concept the reviewer last opened.
-  const flow = conceptHref("playbook-flow", flowFor(playbook));
+  const flow = liteHref("playbook-flow", flowFor(playbook));
   const toolHref = (kind: ArtifactKind, moment?: string) => {
     const params = new URLSearchParams({ tool: kind });
     if (moment) params.set("moment", moment);
@@ -216,7 +216,7 @@ export function usePlaybookPage(concept: PlaybookPage) {
   /** Only someone who left onboarding before saving: her first step. */
   const empty =
     all.length === 0 ? (
-      <LibraryEmpty step={loop.nextStep?.title ?? ""} stepHref={conceptHref("plan", "concept-3")} />
+      <LibraryEmpty step={loop.nextStep?.title ?? ""} stepHref={liteHref("plan", "concept-3")} />
     ) : null;
 
   const sheet = (
@@ -241,7 +241,7 @@ export function usePlaybookPage(concept: PlaybookPage) {
           initial={searchFor}
           onPick={(item) => {
             setSearching(false);
-            router.push(item.href);
+            router.push(toLite(item.href));
           }}
         />
       ) : null}

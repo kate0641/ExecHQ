@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { ToggleGroup } from "@/components/form/ToggleGroup";
-import { getFlow } from "@/lib/manifest";
+import { getFlow, realPathFor } from "@/lib/manifest";
 import { Icon } from "@/components/primitives/Icon";
 import { selectCohort, setUpdateLate, useCohortId, useUpdateLate } from "@/lib/cohort-store";
 import { COHORTS, COHORT_CHOICES, COHORT_IDS, weekBefore, type CohortId } from "@/mock/enterprise";
@@ -18,7 +18,7 @@ import { COHORTS, COHORT_CHOICES, COHORT_IDS, weekBefore, type CohortId } from "
  * Only on enterprise pages; nothing anywhere else reads the cohort.
  */
 export function CohortPicker() {
-  const pathname = usePathname();
+  const pathname = realPathFor(usePathname());
   const flow = getFlow(pathname.split("/")[1] ?? "");
   const cohort = useCohortId();
   const late = useUpdateLate();

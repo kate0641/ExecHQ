@@ -9,10 +9,12 @@
  * marked as coming from the Plan, so reading one item completes the step.
  *
  * Links go to the Playbook concept the reviewer last opened (Concept 1 until
- * one is), so any page can be reviewed with any Playbook concept.
+ * one is), so any page can be reviewed with any Playbook concept. Inside an
+ * experiment (ExecEngine Lite) they go to the experiment's copies.
  */
 
 import { useLoop } from "@/lib/loop-store";
+import { useScopedHref } from "@/lib/link-scope";
 import { conceptHref } from "@/lib/manifest";
 import { flowFor, usePlaybook } from "@/lib/playbook-store";
 import type { ArtifactKind } from "@/mock/loop";
@@ -28,10 +30,11 @@ const kindOfTool = (name?: string): ArtifactKind | undefined => TOOL_ORDER.find(
 export function usePlaybookLinks() {
   const loop = useLoop();
   const playbook = usePlaybook();
+  const scope = useScopedHref();
   const concept = playbook.concept ?? "concept-2";
   const flow = conceptHref("playbook-flow", flowFor(playbook));
 
-  const forRecord = (id: string) => `${flow}?artifact=${encodeURIComponent(id)}`;
+  const forRecord = (id: string) => scope(`${flow}?artifact=${encodeURIComponent(id)}`);
 
   /** The artifact a step already has, if she has started it. */
   const artifactFor = (stepId: string): string | undefined => {
@@ -44,15 +47,15 @@ export function usePlaybookLinks() {
   };
 
   const forStep = (stepId: string): string => {
-    if (stepId === READ_BRIEFING_STEP) return `${conceptHref("daily-briefing", "concept-2")}?from=plan`;
+    if (stepId === READ_BRIEFING_STEP) return scope(`${conceptHref("daily-briefing", "concept-2")}?from=plan`);
     const existing = artifactFor(stepId);
     if (existing) return forRecord(existing);
     const kind = kindOfTool(stepById(stepId)?.playbookTool);
-    return kind ? `${flow}?tool=${kind}&step=${encodeURIComponent(stepId)}` : conceptHref("playbook", concept);
+    return scope(kind ? `${flow}?tool=${kind}&step=${encodeURIComponent(stepId)}` : conceptHref("playbook", concept));
   };
 
   /** True when the step already has a draft she can open. */
   const hasDraft = (stepId: string) => Boolean(artifactFor(stepId));
 
-  return { forStep, forRecord, hasDraft, playbook: conceptHref("playbook", concept) };
+  return { forStep, forRecord, hasDraft, playbook: scope(conceptHref("playbook", concept)) };
 }

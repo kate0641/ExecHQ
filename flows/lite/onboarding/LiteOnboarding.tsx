@@ -38,7 +38,7 @@ import {
   type PositioningInputs,
 } from "@/flows/lite/onboarding/shared";
 import { loopActions, useLoop } from "@/lib/loop-store";
-import { conceptHref } from "@/lib/manifest";
+import { liteHref, toLite } from "@/flows/lite/href";
 import { roadmapAfterEdit } from "@/lib/plan-edit";
 import { saveRoadmap, useRoadmapChoices } from "@/lib/plan-store";
 import { useStatusBarTone } from "@/lib/device-tone";
@@ -450,7 +450,7 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
       glow,
       part: EDIT_FLOW_COPY.part,
       file: (
-        <Link href={EDIT_FLOW_COPY.backTo} className="link">
+        <Link href={toLite(EDIT_FLOW_COPY.backTo)} className="link">
           {EDIT_FLOW_COPY.cancel}
         </Link>
       ),
@@ -459,7 +459,7 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
 
   /** Home, with its first-visit tour: from the plan page, or once the first draft is saved. */
   function goHome() {
-    router.push(`${DONE_C1.homeHref}?tour=1`);
+    router.push(toLite(`${DONE_C1.homeHref}?tour=1`));
   }
 
   /** Saves what she chose and takes her back to her plan: her direction, and her plan if it is another. */
@@ -468,7 +468,7 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
     loopActions.updateAccount({ direction: said, towardShort: undefined });
     const next = roadmapAfterEdit(loop, roadmapChoices, plan?.id ?? loop.account.plan.id, said !== loop.account.direction);
     if (next) saveRoadmap(loop.id, next);
-    router.push(EDIT_FLOW_COPY.backTo);
+    router.push(toLite(EDIT_FLOW_COPY.backTo));
   }
 
   switch (pageId) {
@@ -477,7 +477,7 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
       const logIn = (
         <p className="guide__login">
           {GUIDE_C3.welcome.haveAccount}{" "}
-          <Link className="link" href={conceptHref("login", "concept-1")}>
+          <Link className="link" href={liteHref("login", "concept-1")}>
             {GUIDE_C3.welcome.logIn}
           </Link>
         </p>

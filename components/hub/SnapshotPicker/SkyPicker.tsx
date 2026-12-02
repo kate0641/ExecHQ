@@ -1,6 +1,7 @@
 "use client";
 
 import { ToggleGroup } from "@/components/form/ToggleGroup";
+import { realPathFor } from "@/lib/manifest";
 import { usePathname } from "next/navigation";
 import { SKIES, pickSky, type Sky } from "./sky-store";
 import { useSky } from "./use-sky";
@@ -43,7 +44,7 @@ const SKY_PAGES = ["/homepage/concept-4b", "/onboarding/"];
  * can be checked in all four. Before a pick, the sky showing is highlighted. Only on pages that draw one.
  */
 export function SkyPicker() {
-  const pathname = usePathname();
+  const pathname = realPathFor(usePathname());
   const sky = useSky();
   if (!SKY_PAGES.some((page) => pathname.startsWith(page))) return null;
 

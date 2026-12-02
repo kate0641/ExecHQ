@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ToggleGroup } from "@/components/form/ToggleGroup";
 import { Icon } from "@/components/primitives/Icon";
-import { getFlow } from "@/lib/manifest";
+import { getFlow, realPathFor } from "@/lib/manifest";
 import { resetLoop, selectSnapshot, useLoop } from "@/lib/loop-store";
 import { SNAPSHOT_IDS, SNAPSHOTS, type SnapshotId } from "@/mock/snapshots";
 
@@ -40,7 +40,7 @@ const DATE_FORMAT = new Intl.DateTimeFormat("en-GB", {
  * change made in a snapshot are kept by `lib/loop-store.ts`.
  */
 export function SnapshotPicker() {
-  const pathname = usePathname();
+  const pathname = realPathFor(usePathname());
   const flow = getFlow(pathname.split("/")[1] ?? "");
   const loop = useLoop();
   const [announcement, setAnnouncement] = useState("");

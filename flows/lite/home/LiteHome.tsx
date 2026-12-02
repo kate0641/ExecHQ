@@ -11,7 +11,7 @@ import { nextStepOf } from "./nextStep";
 import { NextStepCard } from "@/components/homepage/NextStepCard";
 import { Button } from "@/components/primitives/Button";
 import { loopActions, useLoop } from "@/lib/loop-store";
-import { conceptHref } from "@/lib/manifest";
+import { liteHref } from "@/flows/lite/href";
 import { usePlaybookLinks } from "@/lib/playbook-links";
 import { mapFor } from "@/lib/map";
 import { useRoadmapChoices } from "@/lib/plan-store";
@@ -49,9 +49,9 @@ import type { Horizon } from "@/mock/plan-stub";
  * not for her; it never goes straight to a tool.
  */
 
-const PLAN = conceptHref("plan", "concept-3");
-const SIGNALS = conceptHref("signals", "concept-2");
-const BRIEFING = conceptHref("daily-briefing", "concept-2");
+const PLAN = liteHref("plan", "concept-3");
+const SIGNALS = liteHref("signals", "concept-2");
+const BRIEFING = liteHref("daily-briefing", "concept-2");
 /** The sky behind the greeting follows the hour she opens Home: dawn from
  *  5, day from 9, dusk from 17 and night from 20. */
 function skyAt(hour: number): Sky {

@@ -78,6 +78,37 @@ export function experimentNav(flow: Flow): NavDestination[] {
   });
 }
 
+/** The experiment a path is inside, if any: `/lite/plan` is inside Lite. */
+export function experimentForPath(pathname: string): Flow | undefined {
+  const flow = getFlow(pathname.split("/").filter(Boolean)[0] ?? "");
+  return flow?.experimental ? flow : undefined;
+}
+
+/** The real page a path shows: an experiment's page reads as the page it
+ *  starts from (`/lite/home` as `/homepage/concept-4b`), anything else as
+ *  itself. For the dock's pickers, which show only on certain pages. */
+export function realPathFor(pathname: string): string {
+  const experiment = experimentForPath(pathname);
+  if (!experiment) return pathname;
+  const conceptSlug = pathname.split("/").filter(Boolean)[1];
+  const from = experiment.concepts.find((c) => c.slug === conceptSlug)?.from;
+  return from ? conceptHref(from.flowSlug, from.conceptSlug) : pathname;
+}
+
+/** Where a product link goes inside an experiment: the experiment's page that
+ *  starts from that page (`from`), keeping any query and hash. A link with
+ *  no such page, because it was cut or is not a product page, comes back
+ *  unchanged. */
+export function experimentHref(experiment: Flow, href: string): string {
+  const match = href.match(/^\/([^/?#]+)\/([^/?#]+)(.*)$/);
+  if (!match || match[1] === experiment.slug) return href;
+  const [, flowSlug, conceptSlug, rest] = match;
+  const page = experiment.concepts.find(
+    (c) => c.from?.flowSlug === flowSlug && c.from.conceptSlug === conceptSlug
+  );
+  return page ? `/${experiment.slug}/${page.slug}${rest}` : href;
+}
+
 /** Route convention: /<flow-slug>/<concept-slug>. Defined once, here. */
 export function conceptHref(flowSlug: string, conceptSlug: string): string {
   return `/${flowSlug}/${conceptSlug}`;

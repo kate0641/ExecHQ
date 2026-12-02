@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { ToggleGroup } from "@/components/form/ToggleGroup";
-import { conceptHref, getFlow } from "@/lib/manifest";
+import { conceptHref, getFlow, realPathFor } from "@/lib/manifest";
 import { NAVIGATION_FLOW, NAV_CONCEPTS, setNavChoice, useNavChoice } from "@/lib/nav-choice";
 import { isNavBuilt } from "@/flows/navigation/registry";
 
@@ -19,7 +19,7 @@ import { isNavBuilt } from "@/flows/navigation/registry";
  * left there is nothing to pick, so it draws nothing.
  */
 export function NavPicker() {
-  const pathname = usePathname();
+  const pathname = realPathFor(usePathname());
   const router = useRouter();
   const [flowSlug, conceptSlug] = pathname.split("/").slice(1);
   const flow = getFlow(flowSlug ?? "");

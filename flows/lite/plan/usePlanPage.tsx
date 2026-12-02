@@ -2,6 +2,7 @@
 
 import { shortCapsDate } from "@/components/dates";
 import { usePathname } from "next/navigation";
+import { liteHref, toLite } from "@/flows/lite/href";
 import { useEffect, useRef, useState } from "react";
 import { BaselineForm } from "@/components/homepage/BaselineForm";
 import { LinkedInMore } from "@/components/homepage/LinkedInMore";
@@ -73,7 +74,7 @@ export function usePlanPage() {
     return () => clearTimeout(read);
   }, [storedExport.status, storedExport.fileName]);
   const notices = useSignalNotices();
-  const onSignals = usePathname().startsWith("/signals");
+  const onSignals = usePathname().startsWith(liteHref("signals", "concept-2"));
   // Adding opens the drawer, and may start from a piece she has just published; editing opens the sheet.
   const [adding, setAdding] = useState<{ initial?: Partial<EntryValues>; fromRecord?: string } | null>(null);
   const [editingItem, setEditingItem] = useState<PictureItem | null>(null);
@@ -409,7 +410,7 @@ export function usePlanPage() {
         direction={loop.account.direction}
         edited={loop.account.direction !== start.account.direction}
         why={whyThisPlan}
-        editHref={EDIT_FLOW_HREF}
+        editHref={toLite(EDIT_FLOW_HREF)}
       />
       <PlanAgenda
         key={`agenda-${stepsKey}`}

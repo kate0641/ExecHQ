@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, type ReactNode } from "react";
-import { conceptHref } from "@/lib/manifest";
+import { liteHref } from "@/flows/lite/href";
 import { playbookActions, type ToolFlowPage } from "@/lib/playbook-store";
 
 /** The tool the flow opens on from the hub. */
@@ -29,7 +29,7 @@ function Gate({ concept, children }: { concept: ToolFlowPage; children: ReactNod
   }, [concept]);
 
   useEffect(() => {
-    if (bare) router.replace(`${conceptHref("playbook-flow", concept)}?tool=${OPENS_ON}`);
+    if (bare) router.replace(`${liteHref("playbook-flow", concept)}?tool=${OPENS_ON}`);
   }, [bare, concept, router]);
 
   return bare ? null : children;

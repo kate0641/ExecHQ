@@ -31,7 +31,8 @@ import {
   nextStepAfter,
   useLoop,
 } from "@/lib/loop-store";
-import { type NavDestination } from "@/lib/manifest";
+import { type NavDestination, realPathFor } from "@/lib/manifest";
+import { useScopedHref } from "@/lib/link-scope";
 import { playbookNow } from "@/lib/playbook-store";
 import { doOffer, nextAfterNow } from "@/lib/use-next-after";
 import { usePlaybookLinks } from "@/lib/playbook-links";
@@ -285,7 +286,7 @@ const TOUR_STOPS: { selectors: string[]; radius: number; opens: boolean }[] = [
  *  with ?tour=1, and the hub's First-visit tour page always starts it. */
 function tourAsked(): boolean {
   if (typeof window === "undefined") return false;
-  return new URLSearchParams(window.location.search).get("tour") === "1" || window.location.pathname.startsWith("/first-visit-tour/");
+  return new URLSearchParams(window.location.search).get("tour") === "1" || realPathFor(window.location.pathname).startsWith("/first-visit-tour/");
 }
 
 /** Takes ?tour=1 off the address once the tour ends, so a reload shows Home as it is. */
@@ -383,13 +384,14 @@ function Tour({ screen }: { screen: HTMLElement }) {
 
 function Conversation({ destinations, currentFlow, mode }: NavConceptProps & { mode: "sheet" | "card" }) {
   const router = useRouter();
+  const scope = useScopedHref();
   const concierge = useConcierge();
   const loop = useLoop();
   const [draft, setDraft] = useState("");
   const bodyRef = useRef<HTMLDivElement>(null);
   const chatting = concierge.messages.length > 0;
   // On a Playbook page, the concept she is on: he offers to suggest a tool.
-  const playbook = usePathname().match(/^\/playbook\/(concept-\d+)/)?.[1];
+  const playbook = realPathFor(usePathname()).match(/^\/playbook\/(concept-\d+)/)?.[1];
   const ctx: ConciergeContext = {
     snapshot: loop,
     followUp: loop.followUp,
@@ -409,7 +411,7 @@ function Conversation({ destinations, currentFlow, mode }: NavConceptProps & { m
   function go(href: string) {
     // The sheet or card makes way for the page he is taking you to.
     closePanel(false);
-    router.push(href);
+    router.push(scope(href));
   }
 
   /** How many of his last turns, in a row, were misses. */

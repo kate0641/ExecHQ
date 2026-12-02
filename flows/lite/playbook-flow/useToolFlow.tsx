@@ -30,7 +30,7 @@ import { ToolUseCase } from "@/components/playbook/ToolUseCase";
 import { VersionHistory } from "@/components/playbook/VersionHistory";
 import { addDays, aheadPhrase, createRecord, daysBetween, datePhrase, lastClosedOn, outcomeReadback, fullDate, type LoopRecord } from "@/lib/loop";
 import { currentSnapshot, getLoopState, loopActions, useLoop } from "@/lib/loop-store";
-import { conceptHref } from "@/lib/manifest";
+import { liteHref, toLite } from "@/flows/lite/href";
 import { briefDraft, draftText, firstDraft, wordCount, pitchDraft, positioningDraft, revise, revisionLabel, statementOnly } from "@/lib/playbook-draft";
 import { playbookActions, playbookPageFor, usePlaybook, type DraftState } from "@/lib/playbook-store";
 import { TODAYS_READS } from "@/mock/briefing";
@@ -224,7 +224,7 @@ export function useToolFlow(concept: FlowConcept) {
       showing: 1,
       edits: original.edits[original.showing] ? { 1: original.edits[original.showing] } : {},
     });
-    router.replace(`${conceptHref("playbook-flow", concept)}?artifact=${id}`);
+    router.replace(`${liteHref("playbook-flow", concept)}?artifact=${id}`);
   }, [reuseId, playbook.drafts, loop.records, loop.today, router, concept]);
 
   // Positioning Builder is one artifact: her statement from onboarding. Opened
@@ -233,7 +233,7 @@ export function useToolFlow(concept: FlowConcept) {
   //.
   const positioningRecord = loop.records.find((r) => r.kind === "positioning");
   const statementHref = positioningRecord
-    ? `${conceptHref("playbook-flow", concept)}?artifact=${positioningRecord.id}${stepId ? `&step=${stepId}` : ""}`
+    ? `${liteHref("playbook-flow", concept)}?artifact=${positioningRecord.id}${stepId ? `&step=${stepId}` : ""}`
     : undefined;
   const startsOnStatement =
     kind === "positioning" && !artifactId && Boolean(positioningRecord && playbook.drafts[positioningRecord.id]);
@@ -401,7 +401,7 @@ export function useToolFlow(concept: FlowConcept) {
       for (const [input, value] of Object.entries(v)) playbookActions.setInput(id, input, value);
       playbookActions.setPreview(id, preview);
       setRebuilding(false);
-      router.replace(`${conceptHref("playbook-flow", concept)}?artifact=${id}${stepId ? `&step=${stepId}` : ""}`);
+      router.replace(`${liteHref("playbook-flow", concept)}?artifact=${id}${stepId ? `&step=${stepId}` : ""}`);
       return id;
     }
     if (buildingOut && artifactId && record) {
@@ -443,7 +443,7 @@ export function useToolFlow(concept: FlowConcept) {
       passage,
     });
     written.current.add(id);
-    router.replace(`${conceptHref("playbook-flow", concept)}?artifact=${id}`);
+    router.replace(`${liteHref("playbook-flow", concept)}?artifact=${id}`);
     return id;
   }
 
@@ -500,7 +500,7 @@ export function useToolFlow(concept: FlowConcept) {
     }, 900);
   }
 
-  const backHref = conceptHref("playbook", playbookPageFor(concept));
+  const backHref = liteHref("playbook", playbookPageFor(concept));
   const header: ReactNode = (
     <div className="tool-flow__bar">
       <Link href={backHref} className="text-link">
@@ -547,7 +547,7 @@ export function useToolFlow(concept: FlowConcept) {
   /** What this work goes with: at most two pieces she already has, each with
    *  one action. Her statement nearly always, since every tool draws on it. */
   const goesWith = (): ReactNode => {
-    const flowHref = conceptHref("playbook-flow", concept);
+    const flowHref = liteHref("playbook-flow", concept);
     const rows: ListItemData[] = [];
     const statement = loop.records.find((r) => r.kind === "positioning");
     const recordRow = (r: LoopRecord, note: string, action: string, href: string): ListItemData => ({
@@ -592,7 +592,7 @@ export function useToolFlow(concept: FlowConcept) {
           icon: "briefing",
           trailing: {
             actions: (
-              <Link href={respondHref(lead.id, undefined, concept)} className="btn btn--secondary btn--sm">
+              <Link href={toLite(respondHref(lead.id, undefined, concept))} className="btn btn--secondary btn--sm">
                 {GOES_WITH.startFrom}
                 <span className="u-visually-hidden"> {lead.title}</span>
               </Link>
@@ -848,7 +848,7 @@ export function useToolFlow(concept: FlowConcept) {
         sentOn={record?.usedOn}
         sentTo={record?.channel ? (record.contact ? `${record.channel} (${record.contact})` : record.channel) : ""}
         checkBackDays={ARTIFACT_KINDS.pitch.checkBackDays}
-        bioHref={`${conceptHref("playbook-flow", concept)}?tool=positioning`}
+        bioHref={`${liteHref("playbook-flow", concept)}?tool=positioning`}
         onCopy={copyPart}
       />
     ) : null;
@@ -934,7 +934,7 @@ export function useToolFlow(concept: FlowConcept) {
                       id: "reuse",
                       icon: "draft" as const,
                       label: LIBRARY_COPY.actions.reuse,
-                      onSelect: () => router.push(`${conceptHref("playbook-flow", concept)}?reuse=${encodeURIComponent(record.id)}`),
+                      onSelect: () => router.push(`${liteHref("playbook-flow", concept)}?reuse=${encodeURIComponent(record.id)}`),
                     },
                     ...(record.state !== "closed"
                       ? [
@@ -1148,7 +1148,7 @@ export function useToolFlow(concept: FlowConcept) {
     const keep = new URLSearchParams(params.toString());
     keep.delete("artifact");
     keep.set("tool", kind);
-    router.replace(`${conceptHref("playbook-flow", concept)}?${keep.toString()}`);
+    router.replace(`${liteHref("playbook-flow", concept)}?${keep.toString()}`);
   }
 
   /** To a step before the draft. */

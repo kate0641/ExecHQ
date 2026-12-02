@@ -17,7 +17,7 @@ import { DetailPanel } from "@/components/profile/DetailPanel";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { useStatusBarTone } from "@/lib/device-tone";
-import { conceptHref } from "@/lib/manifest";
+import { liteHref } from "@/flows/lite/href";
 import { MAYA } from "@/mock/account";
 import {
   EMAIL_DELAY_MS,
@@ -53,8 +53,8 @@ import {
  * state the dock has picked. Nothing is sent and nothing is stored.
  */
 
-const HOME = conceptHref("homepage", "concept-4b");
-const ONBOARDING = conceptHref("onboarding", "concept-3");
+const HOME = liteHref("homepage", "concept-4b");
+const ONBOARDING = liteHref("onboarding", "concept-3");
 const HEADING = "login-heading";
 
 type Screen = "sign-in" | "inbox" | "expired" | "other-account";

@@ -4,6 +4,7 @@ import { AppChrome } from "@/components/layout/AppChrome";
 import { DestinationStub } from "@/components/layout/DestinationStub";
 import { PlaceholderState } from "@/components/layout/PlaceholderState";
 import { StatusBadge } from "@/components/primitives/Badge";
+import { LinkGuard } from "@/flows/lite/LinkGuard";
 import { getBuiltConcept } from "@/flows/registry";
 import { allConceptParams, conceptSource, conceptStatus, experimentNav, getConcept } from "@/lib/manifest";
 import { getSpec } from "@/lib/specs";
@@ -75,6 +76,7 @@ export default async function ConceptPage({
     return (
       <AppChrome flow={flow} navConcept={navConcept} nav={nav}>
         {Built}
+        {match.flow.experimental ? <LinkGuard /> : null}
       </AppChrome>
     );
   }
