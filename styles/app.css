@@ -20436,33 +20436,6 @@ ul.li-shares {
   align-items: center;
 }
 
-.eric-signal__index {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-}
-
-.eric-signal__index .meter--ring {
-  inline-size: 5.5rem;
-  block-size: 5.5rem;
-  font-size: var(--text-xl);
-  font-weight: var(--weight-semibold);
-}
-
-.eric-signal__index-text {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
-}
-
-.eric-signal__index-text b {
-  font-family: var(--font-display);
-  font-size: var(--text-md);
-  color: var(--color-text-primary);
-}
-
 .eric-signal__equation {
   display: flex;
   flex-direction: column;
@@ -20698,25 +20671,6 @@ ul.li-shares {
 
 /* Where you stand: the index with how it is worked out, then a row per signal. */
 .presence-signals {
-  gap: var(--space-md);
-}
-
-.presence-signals__about {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3xs);
-}
-
-.presence-signals__formula {
-  margin: 0;
-  font-size: var(--text-xs);
-  color: var(--color-text-secondary);
-}
-
-.presence-signals__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   gap: var(--space-sm);
 }
 
@@ -20728,11 +20682,12 @@ ul.li-shares {
   list-style: none;
 }
 
+/* A signal: its name, what it has gained since she started, and her number today. */
 .presence-signals__row {
   display: grid;
-  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) minmax(0, 7rem) auto;
+  grid-template-columns: minmax(0, 1fr) auto minmax(3.5rem, auto);
   gap: var(--space-sm);
-  align-items: center;
+  align-items: baseline;
   padding-block: var(--space-xs);
   border-bottom: var(--border-width-thin) solid var(--color-border);
   font-size: var(--text-sm);
@@ -20743,60 +20698,32 @@ ul.li-shares {
 }
 
 .presence-signals__value {
+  grid-column: 3;
   text-align: right;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
 }
 
-/* Through onboarding: under each name, where its number came from. */
-.presence-signals__name {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3xs);
-  min-width: 0;
-}
-
-.presence-signals__from {
+.presence-signals__grew {
+  grid-column: 2;
   font-size: var(--text-xs);
   color: var(--color-text-secondary);
-}
-
-/* A signal neither upload covered: not known yet, with Add at the right. */
-.presence-signals__missing {
-  grid-column: 2 / -1;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--space-sm);
+  font-variant-numeric: tabular-nums;
 }
 
 .presence-signals__unknown {
+  grid-column: 2 / -1;
+  text-align: right;
   color: var(--color-text-secondary);
-  white-space: nowrap;
 }
 
-.presence-signals__row--adding {
-  display: block;
-}
-
-.presence-signals__add {
+/* Update your numbers: all six as number fields. */
+.presence-signals__form {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
-}
-
-.presence-signals__add-heading {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-}
-
-/* Update, at the end of a row: an icon button, named for the signal. */
-.presence-signals__update {
-  width: var(--icon-button-size);
-  height: var(--icon-button-size);
-  padding: 0;
-  border-radius: 50%;
 }
 
 .presence-read {

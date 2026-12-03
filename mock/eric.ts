@@ -70,31 +70,29 @@ export const PRESENCE_PROFILE = {
 export type SignalSourceId = "linkedin" | "podcast" | "speaking" | "writing" | "events" | "press";
 
 /**
- * The six signals the Signal Index adds up, in Eric's order, each with what her goal calls for.
- * Each counts as a percentage of its goal (never over 100), and the index is their average.
- * Where her Signal Picture already holds a number it is used; Events attended is new and lives here.
+ * Her six signals, in Eric's order: what she has put out there, as counts she keeps up to date
+ * herself. No targets and no score; ExecEngine's read says what to do next. Where her Signal
+ * Picture already holds a number the sample uses it; Events attended is new and lives here.
  */
 export const SIGNAL_SOURCES: readonly {
   id: SignalSourceId;
   label: string;
   /** In a sentence: "post on LinkedIn". */
   doMore: string;
-  goal: number;
-  unit: string;
   /** Used when her Signal Picture has no number for it. */
   fallback: number;
-  /** The button under ExecEngine's read when this is one of her two weakest, and where it goes. */
+  /** The button under ExecEngine's read when it suggests this one, and where it goes. */
   action: string;
   /** For someone who came through onboarding, where ExecEngine knows nothing of her field yet. */
   plain?: { doMore: string; action: string };
   goTo: { tab: "advisor"; target?: PitchTarget } | { tab: "insights"; kind?: OpportunityKind };
 }[] = [
-  { id: "linkedin", label: "LinkedIn followers", doMore: "post more on LinkedIn", goal: 2500, unit: "followers", fallback: 1240, action: "Write a LinkedIn post", goTo: { tab: "advisor", target: "LinkedIn post" } },
-  { id: "podcast", label: "Podcast interviews", doMore: "get onto a podcast or two", goal: 4, unit: "interviews", fallback: 1, action: "Pitch a podcast", goTo: { tab: "advisor", target: "Shows" } },
-  { id: "speaking", label: "Speaking opportunities", doMore: "take more speaking slots", goal: 4, unit: "talks", fallback: 1, action: "Pitch a talk", goTo: { tab: "advisor", target: "Stages" } },
-  { id: "writing", label: "Blogs", doMore: "publish more of your own writing", goal: 12, unit: "posts", fallback: 4, action: "Write a post", goTo: { tab: "advisor", target: "LinkedIn post" } },
-  { id: "events", label: "Events attended", doMore: "attend more events focused on AdTech", goal: 8, unit: "events", fallback: 2, action: "Find an AdTech event", plain: { doMore: "attend more events in your field", action: "Find an event" }, goTo: { tab: "insights", kind: "event" } },
-  { id: "press", label: "Press", doMore: "get quoted in the trade press", goal: 6, unit: "mentions", fallback: 2, action: "Pitch the trade press", goTo: { tab: "advisor", target: "Press" } },
+  { id: "linkedin", label: "LinkedIn followers", doMore: "post more on LinkedIn", fallback: 1240, action: "Write a LinkedIn post", goTo: { tab: "advisor", target: "LinkedIn post" } },
+  { id: "podcast", label: "Podcast interviews", doMore: "get onto a podcast or two", fallback: 1, action: "Pitch a podcast", goTo: { tab: "advisor", target: "Shows" } },
+  { id: "speaking", label: "Speaking opportunities", doMore: "take more speaking slots", fallback: 1, action: "Pitch a talk", goTo: { tab: "advisor", target: "Stages" } },
+  { id: "writing", label: "Blogs", doMore: "publish more of your own writing", fallback: 4, action: "Write a post", goTo: { tab: "advisor", target: "LinkedIn post" } },
+  { id: "events", label: "Events attended", doMore: "attend more events focused on AdTech", fallback: 2, action: "Find an AdTech event", plain: { doMore: "attend more events in your field", action: "Find an event" }, goTo: { tab: "insights", kind: "event" } },
+  { id: "press", label: "Press", doMore: "get quoted in the trade press", fallback: 2, action: "Pitch the trade press", goTo: { tab: "advisor", target: "Press" } },
 ];
 
 /**
@@ -107,43 +105,13 @@ export const STORY_SIGNALS: Record<"linkedin" | "resume", Partial<Record<SignalS
   resume: { speaking: 2, podcast: 1, press: 1 },
 };
 
-export type TargetLevel = "senior-manager" | "director" | "vp" | "svp" | "executive";
-
-/**
- * What each signal's target is for the level of her aspired role. VP matches the sample's fixed
- * targets. A level higher calls for a bigger presence outside the company.
- */
-export const SIGNAL_TARGETS: Record<TargetLevel, Record<SignalSourceId, number>> = {
-  "senior-manager": { linkedin: 800, podcast: 1, speaking: 1, writing: 6, events: 4, press: 1 },
-  director: { linkedin: 1500, podcast: 2, speaking: 2, writing: 8, events: 6, press: 3 },
-  vp: { linkedin: 2500, podcast: 4, speaking: 4, writing: 12, events: 8, press: 6 },
-  svp: { linkedin: 4000, podcast: 5, speaking: 6, writing: 12, events: 10, press: 8 },
-  executive: { linkedin: 6000, podcast: 6, speaking: 8, writing: 12, events: 12, press: 12 },
-};
-
-/** Words in her goals that raise a signal's target by half again. */
-export const GOAL_SIGNALS: Record<SignalSourceId, RegExp> = {
-  linkedin: /\b(known|visib|brand|reputation|profile|following|audience|linkedin)/i,
-  podcast: /\bpodcast/i,
-  speaking: /\b(speak|talk|keynote|stage|panel|present)/i,
-  writing: /\b(writ|blog|article|publish|posts?\b|thought leader)/i,
-  events: /\b(network|event|conference|meetup|community)/i,
-  press: /\b(press|media|quoted|journalist)/i,
-};
-
 export const SIGNAL_DATA_COPY = {
   heading: "Signal Data",
-  indexLabel: "Signal Index",
-  outOf: "out of 100",
-  equationLabel: "How it’s worked out",
-  equation: "LinkedIn + Podcast interviews + Speaking opportunities + Blogs + Events attended + Press",
-  equationNote: "Each counts as a percentage of what your goals call for, up to 100, and the index is their average.",
-  ofGoal: (now: string, goal: string, unit: string) => `${now} of ${goal} ${unit}`,
   assessmentLabel: "ExecEngine’s read",
   /** The goal the read ties itself to. */
   goal: "to be known outside the company for how AdTech campaigns are measured",
   assessment: (goal: string, first: string, second: string) =>
-    `Your goal ${goal} will be greatly improved if you ${first} and ${second}. Those are where you are furthest from what the goal needs.`,
+    `Your goal ${goal} will be greatly improved if you ${first} and ${second}.`,
 };
 
 /**
@@ -191,39 +159,18 @@ export const PRESENCE_LAYOUT_COPY = {
   deeper: "Go deeper",
   deeperName: (box: string) => `Go deeper on ${box}`,
   signals: "Your signals",
-  view: "Show your signals",
-  towardGoal: "Toward goal",
-  sinceStart: "Since start",
-  newSignal: "New",
-  indexAbout: "Six signals, each as a share of what your goals call for, averaged.",
-  /** Onboarding: some of the six known, from what she uploaded or added. */
-  indexAboutSome: (known: number) =>
-    known === 0
-      ? "Add your numbers and ExecEngine works out your index: six signals, each as a share of what your goals call for, averaged."
-      : `${["", "One", "Two", "Three", "Four", "Five"][known]} of the six signals known so far, each as a share of what your goals call for, averaged. Add the rest to complete it.`,
-  indexUnknown: "Not known yet",
-  /** Where a number came from. */
-  from: { linkedin: "From your LinkedIn", resume: "From your resume", added: "Added by you", updated: "Updated by you" },
-  notKnown: "Not known yet",
-  add: "Add",
-  /** Updating a signal: her number today, and her target for it. */
-  updateName: (signal: string) => `Update ${signal}`,
-  numberToday: "Your number today",
-  numberHint: "As of today, counting everything so far",
-  target: "Your target",
-  targetHint: (suggested: string) => `ExecEngine suggests ${suggested}`,
+  /** Her number has gone up since she started. */
+  grew: (by: string) => `+${by} since start`,
+  notAdded: "Not added yet",
+  /** One form for all six. */
+  update: "Update your numbers",
+  updateLead: "Your numbers as of today, counting everything so far.",
+  updated: "Your signals are updated.",
   /** ExecEngine's read for someone who came through onboarding: from her first goal, or where
    *  she is going if she skipped Goals. */
   readFor: (about: "goal" | "direction", said: string, first: string, second: string) =>
-    `${about === "goal" ? "For your goal" : "For where you’re going"}, “${said}”, you’ll gain the most if you ${first} and ${second}. Those are where you are furthest from what it calls for.`,
-  /** Through onboarding: what her targets are set from. */
-  targetsFor: (role: string) => `Targets set for ${role}.`,
-  targetsOwn: (signals: string[]) =>
-    ` Your own target for ${signals.length > 1 ? `${signals.slice(0, -1).join(", ")} and ${signals[signals.length - 1]}` : signals[0]}.`,
-  targetsTypical: "Targets set for a typical next step. Add your aspired role to fit them to you.",
-  targetsRaised: (signals: string[]) =>
-    ` Raised where your goals point: ${signals.length > 1 ? `${signals.slice(0, -1).join(", ")} and ${signals[signals.length - 1]}` : signals[0]}.`,
-  readNeeds: "Add a few of your numbers and ExecEngine will say where your effort counts most. It needs at least two to compare.",
+    `${about === "goal" ? "For your goal" : "For where you’re going"}, “${said}”, you’ll gain the most if you ${first} and ${second}.`,
+  readNeeds: "Add a few of your numbers and ExecEngine will say where your effort counts most.",
 };
 
 /** A conversation with ExecEngine about one of her boxes; the same shape as Lite's AgentTopic. */
