@@ -114,20 +114,20 @@ const DIRECTIONS: Record<string, Obstacle> = {
     insight: "Being seen as an executive is less about your results than how you talk about them: the why, the trade-offs, the bigger picture.",
     lever: "talking about my work the way executives do",
   },
-  "Nail an upcoming presentation": {
-    name: "one moment to land",
-    insight: "A big moment rewards preparation more than polish. Know the one thing you want the room to remember, and build everything around it.",
-    lever: "preparing for it around the one thing I want remembered",
+  "Get ready for my next big role": {
+    name: "getting ready for what’s next",
+    insight: "The next big role usually goes to someone who already looks ready for it. That means building the experience and the reputation before the opening, not after.",
+    lever: "building the experience and the reputation before the opening",
   },
   "Make a move within my company": {
     name: "moving inside",
     insight: "Moves inside a company happen through people more than postings. Someone on the other side has to know your name before a role opens.",
     lever: "getting known on the other side before a role opens",
   },
-  "Lead a bigger organization": {
-    name: "ready to run more",
-    insight: "Leading a bigger organization means leading through other leaders. The proof is doing that at the scale you have now.",
-    lever: "leading through other leaders at the scale I have now",
+  "Become a thought leader": {
+    name: "a voice worth following",
+    insight: "Thought leaders aren’t the people with the most opinions. They’re the ones with one clear point of view, shared often enough that people come to them for it.",
+    lever: "sharpening one point of view and sharing it often",
   },
   "Carry more weight where I am": {
     name: "more say, right where you are",
@@ -168,9 +168,9 @@ const NOW: Record<string, string> = {
   "Reach the C-suite within three years": "Now I’m aiming for the top table, within three years",
   "Take on a bigger leadership role": "Now I’m ready for more scope and a bigger leadership role",
   "Be seen as an executive": "Now I’m ready to be seen as an executive",
-  "Nail an upcoming presentation": "Now I have one big moment to land: an upcoming presentation",
+  "Get ready for my next big role": "Now I’m getting ready for my next big role",
   "Make a move within my company": "Now I’m ready to make my move within the company",
-  "Lead a bigger organization": "Now I’m ready to lead a bigger organization",
+  "Become a thought leader": "Now I’m ready to become a thought leader",
   "Carry more weight where I am": "Now I want to carry more weight, right where I am",
 };
 

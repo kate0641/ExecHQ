@@ -25888,6 +25888,59 @@ output.spark-signals__said:empty {
   color: var(--color-text-secondary);
 }
 
+/* Erik Lite (Erik, 3 Dec): the files she has added, one row each, above Add
+   another and Done. */
+.north__files {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.north__file {
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-raised);
+}
+
+/* Once one is in, Add another is a smaller target than the first drop. */
+.north__drop--more {
+  padding-block: var(--space-sm);
+}
+
+/* Once read: each file with a check at its end. */
+.north__files:focus-visible {
+  outline: var(--border-width-medium) solid var(--color-focus);
+  outline-offset: var(--border-width-medium);
+}
+
+.north__file-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-lg);
+  height: var(--space-lg);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-inverse);
+  background-color: var(--color-feedback-success-dot);
+}
+
+.north__file-check > svg {
+  width: 70%;
+  height: 70%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .north__file--done {
+    animation: lite-build-in var(--duration-slow) var(--easing-standard) both;
+    animation-delay: calc(var(--i) * 120ms);
+  }
+}
+
+
 /* The last page of onboarding, after Get started: her north star in the
    serif on the navy, then her first move in a white card, with its stage. */
 .plan-ready__star {

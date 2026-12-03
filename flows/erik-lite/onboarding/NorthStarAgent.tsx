@@ -9,7 +9,7 @@ import { QuickReplies } from "@/components/chat/QuickReplies";
 import { ConciergePanel } from "@/components/navigation/ConciergePanel";
 import { Icon } from "@/components/primitives/Icon";
 import { useViewport } from "@/lib/viewport-context";
-import { DIRECTION_PROMPTS_C1 } from "@/mock/onboarding";
+import { FIRST_DIRECTIONS } from "./directions";
 
 /**
  * ExecEngine Lite: I can't decide, go deeper (Kate, 2 Dec). The advisor opens in a drawer, the
@@ -262,7 +262,7 @@ export function NorthStarAgent({
     if (at >= 0 && at < questions.length) return answerPicks([text.trim()], text.trim());
     setMessages((all) => [...all, { id: nextId.current++, from: "you", text }]);
     if (at === -1) {
-      const prompt = DIRECTION_PROMPTS_C1.find((p) => p.label === text);
+      const prompt = FIRST_DIRECTIONS.find((p) => p.label === text);
       leave(() => onUse({ direction: prompt?.text ?? text.trim(), answers }));
       return;
     }
@@ -282,7 +282,7 @@ export function NorthStarAgent({
     typing || at === -2
       ? []
       : at === -1
-        ? DIRECTION_PROMPTS_C1.map((p) => ({ label: p.label }))
+        ? FIRST_DIRECTIONS.map((p) => ({ label: p.label }))
         : at === questions.length
           ? [{ label: COPY.use }, { label: mode === "sharpen" ? COPY.keep : COPY.other, quiet: true }]
           : [];

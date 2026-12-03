@@ -5,7 +5,7 @@ import { Input } from "@/components/form/Input";
 import { GuidePage } from "@/components/onboarding/GuidePage";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
-import { DIRECTION_MORE_C3, DIRECTION_PROMPTS_C1 } from "@/mock/onboarding";
+import { FIRST_DIRECTIONS, MORE_DIRECTIONS } from "./directions";
 import { NorthStarAgent } from "./NorthStarAgent";
 import { MOMENT_MS, NorthStarMoment } from "./NorthStarMoment";
 import { NorthStarRefine } from "./NorthStarRefine";
@@ -27,13 +27,12 @@ import { readFor, sharpenedFor } from "./north-read";
 type Frame = Pick<ComponentProps<typeof GuidePage>, "headingId" | "progress">;
 
 /** What the plan gives her, said on this page and again when she lands on her plan. */
-export const PLAN_GIVES = ["Something to work on each day", "Insights to level up", "A check-in each week"] as const;
+export const PLAN_GIVES = ["Something to work on each day", "Insights to level up", "A check-in each week to adjust your trajectory"] as const;
 /** The icon in front of each, as bullets on this page. */
 const GIVES_ICONS = ["target", "lightbulb", "calendar"] as const;
 
 /** Where she can go: the five first, then the rest behind Show more. Not sure is left to go deeper. */
-const MORE_DIRECTIONS = DIRECTION_MORE_C3.filter((prompt) => prompt.id !== "unsure");
-const DIRECTIONS = [...DIRECTION_PROMPTS_C1, ...MORE_DIRECTIONS];
+const DIRECTIONS = [...FIRST_DIRECTIONS, ...MORE_DIRECTIONS];
 
 /** Her picks, then her own words, as one direction: "take on a bigger leadership role and be seen
  *  as an executive". */
@@ -147,8 +146,8 @@ const COPY = {
   go: {
     title: "Where do you want to go?",
     lede: "This isn’t set in stone. It can and will change. We can also help you along if you are unsure.",
-    /** The field's label: the title above already asks the question. */
-    label: "In your words",
+    /** The field's label (Erik, 3 Dec). */
+    label: "What’s your north star?",
   },
   role: {
     ask: "What’s your role today?",
@@ -364,15 +363,21 @@ const COPY = {
   start: "Get started",
   /** Her resume, on the page with the two questions (Kate, 2 Dec), not asked in the conversation. */
   resume: {
-    ask: "Add your resume",
+    ask: "Upload (optional)",
     why: "ExecEngine reads it for what you’ve done, so your statement and your plan start from your record, not a blank page.",
-    choose: "Choose your resume",
-    note: "PDF or Word. Only you and ExecEngine see it.",
-    file: "Resume.pdf",
-    reading: "Reading your resume",
-    read: "Three things stand out:",
+    choose: "Choose files",
+    /** Once one is in, the same button adds the next (Erik, 3 Dec). */
+    addAnother: "Add another",
+    /** She says when she has added everything; only then is it read. */
+    done: "Done",
+    /** The prototype reads nothing: each choice "attaches" the next of these. */
+    samples: ["Resume.pdf", "LinkedIn profile 1.png", "LinkedIn profile 2.png", "LinkedIn profile 3.png"],
+    /** Once read: her files, each with a check, and nothing to change (Erik, 3 Dec). */
+    uploaded: "Uploaded",
+    uploadedLabel: "Your uploaded files",
+    note: "Upload a PDF of your resume and/or screenshots of your LinkedIn profile, whichever tells your story better.",
     remove: "Remove",
-    removeLabel: "Remove your resume",
+    removeLabel: (file: string) => `Remove ${file}`,
     label: "From your resume",
     /** What the sample resume gives: a tenure the statement uses, and three lines for the card. */
     tenure: "fourteen years in operations",
@@ -456,9 +461,6 @@ function reducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/** Reading a resume takes a little longer. */
-const READ_MS = 1600;
-
 export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: NorthStarAnswers) => void }) {
   // The two questions, open together; then the advisor's conversation.
   const [talking, setTalking] = useState(false);
@@ -485,9 +487,11 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   const [step, setStep] = useState<Step>("gathered");
   // While ExecEngine writes her north star, between Continue and the screen.
   const [thinking, setThinking] = useState(false);
-  const [resume, setResume] = useState(false);
-  const [reading, setReading] = useState(false);
-  const resumeBox = useRef<HTMLDivElement>(null);
+  // Erik Lite (Erik, 3 Dec): she adds as many files as she likes, then Done; each comes back with a check.
+  const [files, setFiles] = useState<string[]>([]);
+  const [upload, setUpload] = useState<"adding" | "read">("adding");
+  const resume = upload === "read";
+  const resumeBox = useRef<HTMLUListElement>(null);
   const dropButton = useRef<HTMLButtonElement>(null);
   // Steps 5 and 6: her statement once she has gone deeper or edited it, the answers going deeper
   // gave, and the drawer that asks them (a new round each time it opens).
@@ -530,22 +534,26 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
     landTimer.current = window.setTimeout(land, MOMENT_MS);
   }
 
-  /** A stand-in for the file picker: the prototype reads nothing, so choosing "attaches" a sample. */
-  function addResume() {
-    setReading(true);
-    const done = () => {
-      setReading(false);
-      setResume(true);
-      window.requestAnimationFrame(() => resumeBox.current?.focus());
-    };
-    if (reducedMotion()) return done();
-    window.setTimeout(done, READ_MS);
+  /** A stand-in for the file picker: the prototype reads nothing, so choosing "attaches" the next sample. */
+  function addFile() {
+    setFiles((all) => {
+      const samples = COPY.resume.samples;
+      const next = samples.find((name) => !all.includes(name)) ?? `LinkedIn profile ${all.length}.png`;
+      return [...all, next];
+    });
   }
 
-  function removeResume() {
-    setResume(false);
+  function removeFile(name: string) {
+    setFiles((all) => all.filter((f) => f !== name));
     window.requestAnimationFrame(() => dropButton.current?.focus());
   }
+
+  /** Done: her files, each checked, and they take focus. */
+  function readFiles() {
+    setUpload("read");
+    window.requestAnimationFrame(() => resumeBox.current?.focus());
+  }
+
 
   // The statement is the moment: the card comes into view and takes focus, so it is read whole.
   // Editing, the sentence's field takes focus.
@@ -601,49 +609,58 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
         <h2 className="field__label" id="north-resume-label">
           {COPY.resume.ask}
         </h2>
-        <p className="field__hint">{COPY.optional}</p>
       </div>
       <div aria-live="polite">
-        {resume ? (
-          <div className="north__resume-read" ref={resumeBox} tabIndex={-1}>
-            <div className="north__resume-file">
-              <Icon name="document" />
-              <span className="north__resume-name">{COPY.resume.file}</span>
-              <button type="button" className="link north__resume-remove" onClick={removeResume} aria-label={COPY.resume.removeLabel}>
-                {COPY.resume.remove}
-              </button>
-            </div>
-            <p className="north__resume-lead">{COPY.resume.read}</p>
-            <ul className="north__facts">
-              {COPY.resume.facts.map((fact, index) => (
-                <li key={fact} className="north__line north__line--quiet" style={{ "--i": index } as CSSProperties}>
-                  {fact}
+        {upload === "read" ? (
+          <ul className="north__files" ref={resumeBox} tabIndex={-1} aria-label={COPY.resume.uploadedLabel}>
+            {files.map((name, index) => (
+              <li key={name} className="north__resume-file north__file north__file--done" style={{ "--i": index } as CSSProperties}>
+                <Icon name={name.endsWith(".pdf") ? "document" : "image"} />
+                <span className="north__resume-name">{name}</span>
+                <span className="north__file-check">
+                  <Icon name="check" />
+                  <span className="u-visually-hidden">{COPY.resume.uploaded}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+      {upload === "adding" ? (
+        <div className="north__upload">
+          {files.length > 0 ? (
+            <ul className="north__files">
+              {files.map((name) => (
+                <li key={name} className="north__resume-file north__file">
+                  <Icon name={name.endsWith(".pdf") ? "document" : "image"} />
+                  <span className="north__resume-name">{name}</span>
+                  <button type="button" className="link north__resume-remove" onClick={() => removeFile(name)} aria-label={COPY.resume.removeLabel(name)}>
+                    {COPY.resume.remove}
+                  </button>
                 </li>
               ))}
             </ul>
-          </div>
-        ) : reading ? (
-          <p className="north__resume-reading">
-            {COPY.resume.reading}
-            <span aria-hidden="true" className="north__dots">
-              <span />
-              <span />
-              <span />
-            </span>
-          </p>
-        ) : null}
-      </div>
-      {resume || reading ? null : (
-        <div className="north__upload">
-          <button type="button" ref={dropButton} className="north__drop" aria-describedby="north-upload-note" onClick={addResume}>
-            <Icon name="upload" />
-            {COPY.resume.choose}
+          ) : null}
+          <button
+            type="button"
+            ref={dropButton}
+            className={`north__drop${files.length > 0 ? " north__drop--more" : ""}`}
+            aria-describedby="north-upload-note"
+            onClick={addFile}
+          >
+            <Icon name={files.length > 0 ? "plus" : "upload"} />
+            {files.length > 0 ? COPY.resume.addAnother : COPY.resume.choose}
           </button>
+          {files.length > 0 ? (
+            <Button variant="secondary" fullWidth onClick={readFiles}>
+              {COPY.resume.done}
+            </Button>
+          ) : null}
           <p className="north__note" id="north-upload-note">
             {COPY.resume.note}
           </p>
         </div>
-      )}
+      ) : null}
     </section>
   );
 
@@ -771,11 +788,11 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
             />
             <fieldset className="north__suggest">
               <legend className="u-visually-hidden">{COPY.direction.suggestLabel}</legend>
-              {(showMore ? DIRECTIONS : DIRECTION_PROMPTS_C1).map((prompt, index) => (
+              {(showMore ? DIRECTIONS : FIRST_DIRECTIONS).map((prompt, index) => (
                 <button
                   key={prompt.id}
                   type="button"
-                  className={index >= DIRECTION_PROMPTS_C1.length ? "choice-pill north__more-pill" : "choice-pill"}
+                  className={index >= FIRST_DIRECTIONS.length ? "choice-pill north__more-pill" : "choice-pill"}
                   aria-pressed={picks.includes(prompt.text)}
                   onClick={() => togglePick(prompt.text)}
                 >

@@ -37,7 +37,6 @@ import {
   GUIDE_C3,
   SIGNUP_PROVIDER_ACCOUNTS,
   checkEmail,
-  isValidInviteCode,
 } from "@/mock/onboarding";
 import {
   EMAIL_DELAY_MS,
@@ -45,8 +44,6 @@ import {
   LOGIN_PROVISIONAL,
   RESEND_SECONDS,
   SIGN_IN_CODE,
-  isAcceptedCode,
-  WRONG_CODE_TRIES,
   type Provider,
 } from "@/mock/login";
 
@@ -359,21 +356,17 @@ function AccountPage({
 
   const via = route === "email" ? null : route;
 
-  const ready = Boolean(email.trim()) && Boolean(code.trim());
+  // Erik Lite, for demos (Erik, 3 Dec): anything typed, or nothing, goes on.
+  // No check on the address or the invite code. A typed address still goes
+  // to the emailed code, which takes any six digits.
+  const ready = true;
 
   function submit() {
-    if (!ready) return;
-    const codeOk = isValidInviteCode(code);
-    const check = checkEmail(email);
-    setCodeError(!codeOk);
-    setVerdict(check === "ok" ? null : check);
-    if (!codeOk || check !== "ok") return;
-    const address = email.trim();
-    // Confirmed already: Google or Apple, or the address the code confirmed.
-    const confirmed = via !== null || (state.answers.emailVerified && state.answers.email === address);
+    setCodeError(false);
+    setVerdict(null);
     dispatch({ type: "set-invite-code", code: code.trim() });
-    dispatch({ type: "set-email", email: address, route });
-    onDone(confirmed);
+    dispatch({ type: "set-email", email: email.trim(), route });
+    onDone(via !== null);
   }
 
   // Lite: the account is set up on the page itself, not in a drawer
@@ -410,7 +403,7 @@ function AccountPage({
                     required
                     autoComplete="email"
                     placeholder="you@example.com"
-                    hint={c.emailHint}
+                    hint="Use your personal address so your account always stays with you."
                     value={email}
                     error={
                       verdict === "empty"
@@ -497,7 +490,6 @@ function VerifyPage({
   const email = state.answers.email ?? "";
   const [code, setCode] = useState("");
   const [wrong, setWrong] = useState(false);
-  const [tries, setTries] = useState(0);
   const [expired, setExpired] = useState(false);
   const codeBox = useRef<HTMLDivElement>(null);
   const [arrived, setArrived] = useState(false);
@@ -531,21 +523,9 @@ function VerifyPage({
   }, [expired]);
 
   function confirm() {
+    // Erik Lite, for demos (Erik, 3 Dec): any six digits confirm it, as if
+    // she had opened the email. No wrong code, so no wrong tries either.
     if (code.length !== 6) return;
-    if (!isAcceptedCode(code)) {
-      // As on Login: the boxes clear and the cursor goes back to the first.
-      // After five wrong tries the code stops working.
-      const used = tries + 1;
-      setTries(used);
-      setCode("");
-      if (used >= WRONG_CODE_TRIES) {
-        setExpired(true);
-        return;
-      }
-      setWrong(true);
-      codeBox.current?.querySelector("input")?.focus();
-      return;
-    }
     dispatch({ type: "verify-email" });
     onDone();
   }
@@ -554,7 +534,6 @@ function VerifyPage({
   function send() {
     setCode("");
     setWrong(false);
-    setTries(0);
     setExpired(false);
     setArrived(false);
     setReading(false);
