@@ -20747,6 +20747,43 @@ ul.li-shares {
   font-variant-numeric: tabular-nums;
 }
 
+/* Through onboarding: under each name, where its number came from. */
+.presence-signals__name {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  min-width: 0;
+}
+
+.presence-signals__from {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+/* A signal neither upload covered: not known yet, with Add at the right. */
+.presence-signals__missing {
+  grid-column: 2 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.presence-signals__unknown {
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.presence-signals__row--adding {
+  display: block;
+}
+
+.presence-signals__add {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
 .presence-read {
   gap: var(--space-xs);
 }

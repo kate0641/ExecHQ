@@ -4,10 +4,11 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { shortCapsDate } from "@/components/dates";
 import { Meter } from "@/components/enterprise/Meter";
 import { Input } from "@/components/form/Input";
+import { NumberField } from "@/components/form/NumberField";
 import { ToggleGroup } from "@/components/form/ToggleGroup";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
-import { nextRole, useNorthStar, type NorthStarSaved } from "@/flows/execengine/north-star";
+import { nextRole, useNorthStar, type NorthStarSaved, type StoryKind } from "@/flows/execengine/north-star";
 import { useLoop } from "@/lib/loop-store";
 import { signalRows, withAdded } from "@/lib/presence";
 import { useAddedPresence, useBaseline, useCurrent } from "@/lib/presence-store";
@@ -16,6 +17,8 @@ import {
   PRESENCE_PROFILE as P,
   SIGNAL_DATA_COPY as SD,
   SIGNAL_SOURCES,
+  STORY_SIGNALS,
+  type SignalSourceId,
   type WhoBoxId,
 } from "@/mock/eric";
 
@@ -151,7 +154,8 @@ function PresenceTabInner({
   const current = useCurrent();
   const seeded = loop.homeState !== "first-return";
   const rows = signalRows(loop.today, withAdded(added), baseline, seeded, () => "", current);
-  const since = shortCapsDate(loop.account.plan.startedOn);
+  // Through onboarding, she started the day she finished it: the snapshot's today.
+  const since = shortCapsDate(saved ? loop.today : loop.account.plan.startedOn);
 
   // What she has said about herself: from onboarding when she went through it (her north star as
   // her direction, her role today, the next level up from it as a suggested aspired role, Refine
@@ -216,14 +220,61 @@ function PresenceTabInner({
     onChange: (event: { target: { value: string } }) => setDraft((d) => ({ ...d, [key]: event.target.value })),
   });
 
+  // The numbers she has added herself, for the visit, and the one she is adding.
+  const [typed, setTyped] = useState<Partial<Record<SignalSourceId, number>>>({});
+  const [adding, setAdding] = useState<SignalSourceId | null>(null);
+  const [addDraft, setAddDraft] = useState("");
+  const addButtons = useRef<Partial<Record<SignalSourceId, HTMLButtonElement | null>>>({});
+  const rowNames = useRef<Partial<Record<SignalSourceId, HTMLSpanElement | null>>>({});
+  const addForm = useRef<HTMLFormElement>(null);
+
+  // Her six signals. The sample's come from its Signal Picture. Through onboarding, each comes
+  // from what she uploaded (LinkedIn or her resume) or what she has added, else it is not known
+  // yet; her starting number is today's, as she started today.
   const signals = SIGNAL_SOURCES.map((s) => {
-    const row = rows.find((r) => r.id === s.id);
-    const now = row ? num(row.now) : s.fallback;
-    const start = row ? num(row.then) : null;
-    return { ...s, now, start, share: Math.min(1, now / s.goal) };
+    if (!saved) {
+      const row = rows.find((r) => r.id === s.id);
+      const now = row ? num(row.now) : s.fallback;
+      const start = row ? num(row.then) : null;
+      return { ...s, now, start, share: Math.min(1, now / s.goal) as number | null, from: null };
+    }
+    const kind = saved.story.find((k) => STORY_SIGNALS[k][s.id] !== undefined);
+    const now = typed[s.id] ?? (kind ? STORY_SIGNALS[kind][s.id]! : null);
+    const from: StoryKind | "added" | null = typed[s.id] !== undefined ? "added" : (kind ?? null);
+    return {
+      ...s,
+      doMore: s.plain?.doMore ?? s.doMore,
+      action: s.plain?.action ?? s.action,
+      now,
+      start: now,
+      share: now === null ? null : Math.min(1, now / s.goal),
+      from,
+    };
   });
-  const index = Math.round((signals.reduce((sum, s) => sum + s.share, 0) / signals.length) * 100);
-  const [first, second] = [...signals].sort((a, b) => a.share - b.share);
+  const known = signals.filter((s): s is typeof s & { now: number; share: number } => s.share !== null && s.now !== null);
+  const index = known.length ? Math.round((known.reduce((sum, s) => sum + s.share, 0) / known.length) * 100) : 0;
+  const [first, second] = [...known].sort((a, b) => a.share - b.share);
+  // What the read ties itself to: the sample's goal, or her first goal, or where she is going.
+  const readText = !saved
+    ? SD.assessment(SD.goal, first.doMore, second.doMore)
+    : !second
+      ? L.readNeeds
+      : who.goals[0]
+        ? L.readFor("goal", who.goals[0], first.doMore, second.doMore)
+        : L.readFor("direction", saved.direction, first.doMore, second.doMore);
+
+  function startAdding(id: SignalSourceId) {
+    setAdding(id);
+    setAddDraft("");
+    // Opening, focus goes to the field.
+    window.requestAnimationFrame(() => addForm.current?.querySelector("input")?.focus());
+  }
+  // Closing the form puts focus on the row: on its name once added, else back on Add.
+  function stopAdding(id: SignalSourceId, value?: number) {
+    if (value !== undefined) setTyped((t) => ({ ...t, [id]: value }));
+    setAdding(null);
+    window.requestAnimationFrame(() => (value !== undefined ? rowNames.current[id] : addButtons.current[id])?.focus());
+  }
 
   const listBox = (id: "goals" | "strengths" | "impact" | "obstacles", heading: string) => (
     <WhoBox
@@ -324,20 +375,20 @@ function PresenceTabInner({
         <section className="card presence-signals" aria-labelledby="presence-index">
           <div className="eric-signal__index">
             <Meter kind="ring" fraction={index / 100}>
-              <span aria-hidden="true">{index}</span>
+              <span aria-hidden="true">{known.length ? index : "–"}</span>
             </Meter>
             <div className="presence-signals__about">
               <h4 className="who-box__heading" id="presence-index">
                 {SD.indexLabel}
-                <span className="u-visually-hidden">
-                  : {index} {SD.outOf}
-                </span>
+                <span className="u-visually-hidden">: {known.length ? `${index} ${SD.outOf}` : L.indexUnknown}</span>
               </h4>
               <p className="eric-section__text">
-                <span aria-hidden="true">
-                  {index} {SD.outOf}.{" "}
-                </span>
-                {L.indexAbout}
+                {known.length ? (
+                  <span aria-hidden="true">
+                    {index} {SD.outOf}.{" "}
+                  </span>
+                ) : null}
+                {saved && known.length < signals.length ? L.indexAboutSome(known.length) : L.indexAbout}
               </p>
               <p className="presence-signals__formula">{SD.equation}</p>
             </div>
@@ -360,16 +411,72 @@ function PresenceTabInner({
           </div>
           <ul className="presence-signals__rows">
             {signals.map((s) => {
-              const grew = s.start === null ? 0 : Math.max(0, s.now - s.start);
+              const grew = s.start === null || s.now === null ? 0 : Math.max(0, s.now - s.start);
+              const name = (
+                <span className="presence-signals__name">
+                  <span className="eric-signal__name" tabIndex={-1} ref={(el) => void (rowNames.current[s.id] = el)}>
+                    {s.label}
+                  </span>
+                  {s.from ? <span className="presence-signals__from">{L.from[s.from]}</span> : null}
+                </span>
+              );
+              if (adding === s.id)
+                return (
+                  <li key={s.id} className="presence-signals__row presence-signals__row--adding">
+                    <form
+                      ref={addForm}
+                      className="presence-signals__add"
+                      onSubmit={(event) => {
+                        event.preventDefault();
+                        if (addDraft) stopAdding(s.id, num(addDraft));
+                      }}
+                    >
+                      <NumberField
+                        label={s.label}
+                        hint={L.addHint}
+                        value={addDraft}
+                        onChange={setAddDraft}
+                        size={s.goal >= 1000 ? "wide" : "compact"}
+                      />
+                      <div className="who-box__actions">
+                        <Button type="submit" variant="primary" size="sm" disabled={!addDraft}>
+                          {L.save}
+                        </Button>
+                        <Button type="button" variant="secondary" size="sm" onClick={() => stopAdding(s.id)}>
+                          {L.cancel}
+                        </Button>
+                      </div>
+                    </form>
+                  </li>
+                );
+              if (s.now === null)
+                return (
+                  <li key={s.id} className="presence-signals__row">
+                    {name}
+                    <span className="presence-signals__missing">
+                      <span className="presence-signals__unknown">{L.notKnown}</span>
+                      <button
+                      type="button"
+                      ref={(el) => void (addButtons.current[s.id] = el)}
+                      className="btn btn--secondary btn--sm"
+                      onClick={() => startAdding(s.id)}
+                    >
+                      <Icon name="plus" size={16} />
+                      {L.add}
+                      <span className="u-visually-hidden"> {s.label}</span>
+                      </button>
+                    </span>
+                  </li>
+                );
               return (
                 <li key={s.id} className="presence-signals__row">
-                  <span className="eric-signal__name">{s.label}</span>
+                  {name}
                   {view === "goal" ? (
                     <>
-                      <Meter fraction={s.share} className="eric-signal__bar" />
+                      <Meter fraction={s.share ?? 0} className="eric-signal__bar" />
                       <span className="presence-signals__value">
                         {fmt(s.now)} / {fmt(s.goal)}
-                        <span className="u-visually-hidden"> {s.unit}, {Math.round(s.share * 100)}%</span>
+                        <span className="u-visually-hidden"> {s.unit}, {Math.round((s.share ?? 0) * 100)}%</span>
                       </span>
                     </>
                   ) : (
@@ -391,15 +498,17 @@ function PresenceTabInner({
             <Icon name="spark" size={16} />
             {SD.assessmentLabel}
           </h4>
-          <p>{SD.assessment(SD.goal, first.doMore, second.doMore)}</p>
-          <div className="who-box__actions">
-            <Button variant="primary" size="sm" onClick={() => onGo(first.goTo)}>
-              {first.action}
-            </Button>
-            <Button variant="secondary" size="sm" onClick={() => onGo(second.goTo)}>
-              {second.action}
-            </Button>
-          </div>
+          <p>{readText}</p>
+          {second ? (
+            <div className="who-box__actions">
+              <Button variant="primary" size="sm" onClick={() => onGo(first.goTo)}>
+                {first.action}
+              </Button>
+              <Button variant="secondary" size="sm" onClick={() => onGo(second.goTo)}>
+                {second.action}
+              </Button>
+            </div>
+          ) : null}
         </section>
       </section>
     </div>

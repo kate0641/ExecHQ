@@ -6,6 +6,7 @@ import { GuidePage } from "@/components/onboarding/GuidePage";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { useViewport } from "@/lib/viewport-context";
+import type { StoryKind } from "../north-star";
 import { DIRECTION_MORE_C3, DIRECTION_PROMPTS_C1 } from "@/mock/onboarding";
 import { NorthStarAgent } from "./NorthStarAgent";
 import { MOMENT_MS, NorthStarMoment } from "./NorthStarMoment";
@@ -57,7 +58,6 @@ export interface NorthStarAnswers {
   statement: string;
 }
 
-type StoryKind = "linkedin" | "resume";
 const STORY_KINDS: StoryKind[] = ["linkedin", "resume"];
 const STORY_ICONS: Record<StoryKind, "linkedin" | "document"> = { linkedin: "linkedin", resume: "document" };
 

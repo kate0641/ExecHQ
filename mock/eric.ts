@@ -85,15 +85,27 @@ export const SIGNAL_SOURCES: readonly {
   fallback: number;
   /** The button under ExecEngine's read when this is one of her two weakest, and where it goes. */
   action: string;
+  /** For someone who came through onboarding, where ExecEngine knows nothing of her field yet. */
+  plain?: { doMore: string; action: string };
   goTo: { tab: "advisor"; target?: PitchTarget } | { tab: "insights"; kind?: OpportunityKind };
 }[] = [
   { id: "linkedin", label: "LinkedIn followers", doMore: "post more on LinkedIn", goal: 2500, unit: "followers", fallback: 1240, action: "Write a LinkedIn post", goTo: { tab: "advisor", target: "LinkedIn post" } },
   { id: "podcast", label: "Podcast interviews", doMore: "get onto a podcast or two", goal: 4, unit: "interviews", fallback: 1, action: "Pitch a podcast", goTo: { tab: "advisor", target: "Shows" } },
   { id: "speaking", label: "Speaking opportunities", doMore: "take more speaking slots", goal: 4, unit: "talks", fallback: 1, action: "Pitch a talk", goTo: { tab: "advisor", target: "Stages" } },
   { id: "writing", label: "Blogs", doMore: "publish more of your own writing", goal: 12, unit: "posts", fallback: 4, action: "Write a post", goTo: { tab: "advisor", target: "LinkedIn post" } },
-  { id: "events", label: "Events attended", doMore: "attend more events focused on AdTech", goal: 8, unit: "events", fallback: 2, action: "Find an AdTech event", goTo: { tab: "insights", kind: "event" } },
+  { id: "events", label: "Events attended", doMore: "attend more events focused on AdTech", goal: 8, unit: "events", fallback: 2, action: "Find an AdTech event", plain: { doMore: "attend more events in your field", action: "Find an event" }, goTo: { tab: "insights", kind: "event" } },
   { id: "press", label: "Press", doMore: "get quoted in the trade press", goal: 6, unit: "mentions", fallback: 2, action: "Pitch the trade press", goTo: { tab: "advisor", target: "Press" } },
 ];
+
+/**
+ * What ExecEngine reads from each upload in onboarding, as her starting numbers: LinkedIn
+ * screenshots give her followers and her posts; her resume gives her talks, podcasts and press.
+ * Events attended is never in either, so she always adds it herself.
+ */
+export const STORY_SIGNALS: Record<"linkedin" | "resume", Partial<Record<SignalSourceId, number>>> = {
+  linkedin: { linkedin: 860, writing: 3 },
+  resume: { speaking: 2, podcast: 1, press: 1 },
+};
 
 export const SIGNAL_DATA_COPY = {
   heading: "Signal Data",
@@ -160,6 +172,22 @@ export const PRESENCE_LAYOUT_COPY = {
   sinceStart: "Since start",
   newSignal: "New",
   indexAbout: "Six signals, each as a share of what your goals call for, averaged.",
+  /** Onboarding: some of the six known, from what she uploaded or added. */
+  indexAboutSome: (known: number) =>
+    known === 0
+      ? "Add your numbers and ExecEngine works out your index: six signals, each as a share of what your goals call for, averaged."
+      : `${["", "One", "Two", "Three", "Four", "Five"][known]} of the six signals known so far, each as a share of what your goals call for, averaged. Add the rest to complete it.`,
+  indexUnknown: "Not known yet",
+  /** Where a number came from. */
+  from: { linkedin: "From your LinkedIn", resume: "From your resume", added: "Added by you" },
+  notKnown: "Not known yet",
+  add: "Add",
+  addHint: "Your number as of today",
+  /** ExecEngine's read for someone who came through onboarding: from her first goal, or where
+   *  she is going if she skipped Goals. */
+  readFor: (about: "goal" | "direction", said: string, first: string, second: string) =>
+    `${about === "goal" ? "For your goal" : "For where you’re going"}, “${said}”, you’ll gain the most if you ${first} and ${second}. Those are where you are furthest from what it calls for.`,
+  readNeeds: "Add a few of your numbers and ExecEngine will say where your effort counts most. It needs at least two to compare.",
 };
 
 /** A conversation with ExecEngine about one of her boxes; the same shape as Lite's AgentTopic. */

@@ -7,6 +7,9 @@ import { useMemo, useSyncExternalStore } from "react";
  */
 const STORAGE_KEY = "exechq-execengine-north-star";
 
+/** What she uploaded of her story so far in onboarding. */
+export type StoryKind = "linkedin" | "resume";
+
 export interface NorthStarSaved {
   /** Her statement as onboarding closed it: Presence's Your direction. */
   statement: string;
@@ -19,6 +22,9 @@ export interface NorthStarSaved {
   strengths: string[];
   impact: string[];
   obstacles: string[];
+  /** Her story so far, as she uploaded it (either, both or neither): where Presence's first
+   *  signal numbers come from. */
+  story: StoryKind[];
 }
 
 const listeners = new Set<() => void>();
@@ -62,6 +68,7 @@ export function useNorthStar(): NorthStarSaved | null {
         strengths: strings(saved.strengths),
         impact: strings(saved.impact),
         obstacles: strings(saved.obstacles),
+        story: strings(saved.story).filter((k): k is StoryKind => k === "linkedin" || k === "resume"),
       };
     } catch {
       return null;

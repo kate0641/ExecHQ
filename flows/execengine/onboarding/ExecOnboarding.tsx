@@ -274,7 +274,8 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
               towardShort: undefined,
               towardVerb: undefined,
             });
-            // Presence shows them: her north star and direction, and Refine It's four answers.
+            // Presence shows them: her north star and direction, Refine It's four answers, and her
+            // first signal numbers from what she uploaded.
             saveNorthStar({
               statement: said.statement,
               direction: said.direction,
@@ -283,6 +284,7 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
               strengths: said.deeper.strengths ?? [],
               impact: said.deeper.impact ?? [],
               obstacles: said.deeper.obstacle ?? [],
+              story: said.story,
             });
             // Get started, or saving a change to it, goes into the Main Hub.
             goHome();
