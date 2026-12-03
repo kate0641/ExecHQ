@@ -149,7 +149,7 @@ function Editor({ children, onSave, onCancel, canSave }: { children: ReactNode; 
 /**
  * Presence & Signal Data. Her north star across the top in navy: her statement at the left, her
  * role today and aspired role at the right. Under it, Where you stand in the wide column: her six
- * signals as numbers she updates, beside ExecEngine's read with buttons that start what it
+ * signals as numbers she updates, then ExecEngine's read with buttons that start what it
  * recommends. Who you are in the narrow column: her goals, strengths, impact and obstacles, each
  * box with Edit. No chat in V1, so no Go deeper.
  */
@@ -438,7 +438,7 @@ function PresenceTabInner({
         </div>
       </WhoBox>
 
-      <section className="presence-col presence-col--where" aria-labelledby="presence-where">
+      <section className="presence-col" aria-labelledby="presence-where">
         <div className="presence-col__head">
           <h3 className="presence-col__heading" id="presence-where">
             {L.where}

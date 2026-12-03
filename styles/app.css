@@ -20518,18 +20518,6 @@ ul.li-shares {
   grid-column: 1 / -1;
 }
 
-/* Where you stand: her signals beside ExecEngine's read, the heading and any reminder above both. */
-.presence-col.presence-col--where {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
-}
-
-.presence-col--where > .presence-col__head,
-.presence-col--where > .presence-win {
-  grid-column: 1 / -1;
-}
-
 /* The north star as a banner: her statement at the left, the roles at the right past a rule,
    Edit under the statement. */
 .who-box.who-box--banner {
