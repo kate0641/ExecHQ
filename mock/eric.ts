@@ -750,3 +750,23 @@ export const LIBRARY_PANE_COPY = {
   onlyPreview: "The full draft opens in its builder.",
   question: (q: string) => `[${q}]`,
 };
+
+/** What ExecEngine is, in Eric's words (2 Dec), as a welcome panel at the top of Presence. Each line
+ *  of the list opens the part of ExecEngine it describes. */
+export const WELCOME_COPY = {
+  heading: "Navigate your career path with intention.",
+  body: "ExecEngine helps you build personalized momentum toward your goals, whether that’s a broader role, fresh insight, or a new way to share your expertise and perspective.",
+  lead: "Everything comes together in one gameplan that evolves as you grow:",
+  parts: [
+    { id: "signals", before: "Presence and signals", after: " show where you stand today.", icon: "trend-up" },
+    { id: "goals", before: "Growth goals", after: " define where you’re headed.", icon: "target" },
+    { id: "positioning", before: "Your positioning statement", after: " shapes what you want to be known for.", icon: "person" },
+    { id: "insights", before: "Insights", after: " keep your perspective sharp, with ideas and new opportunities to expand your presence.", icon: "lightbulb" },
+  ] as const satisfies readonly { id: string; before: string; after: string; icon: IconName }[],
+  close: "Close the welcome",
+  closing: "Every step you take feeds back into your gameplan, so it gets sharper as you do.",
+  /** At the foot of the rail, to bring it back. */
+  reopen: "How ExecEngine works",
+};
+
+export type WelcomePart = (typeof WELCOME_COPY.parts)[number]["id"];

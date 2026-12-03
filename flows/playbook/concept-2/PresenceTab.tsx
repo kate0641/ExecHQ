@@ -136,7 +136,7 @@ function Editor({ children, onSave, onCancel, canSave }: { children: ReactNode; 
  * Signal Index, her six signals toward their goals or since she started, and ExecEngine's read with
  * buttons that start what it recommends.
  */
-export function PresenceTab({ headingId, onGo }: { headingId: string; onGo: (to: PresenceGo) => void }) {
+export function PresenceTab({ headingId, onGo, welcome }: { headingId: string; onGo: (to: PresenceGo) => void; welcome?: ReactNode }) {
   const loop = useLoop();
   const added = useAddedPresence();
   const baseline = useBaseline();
@@ -227,6 +227,7 @@ export function PresenceTab({ headingId, onGo }: { headingId: string; onGo: (to:
       <h2 className="eric-panel__heading" id={headingId}>
         Presence & Signal Data
       </h2>
+      {welcome}
 
       <section className="presence-col" aria-labelledby="presence-who">
         <div className="presence-col__head">

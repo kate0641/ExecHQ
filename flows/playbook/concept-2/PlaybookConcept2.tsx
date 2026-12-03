@@ -14,12 +14,13 @@ import { useViewport } from "@/lib/viewport-context";
 import type { ArtifactKind } from "@/mock/loop";
 import { LIBRARY_COPY, POSITIONING_FILTERS, STATUS_FILTERS, TOOL_ORDER, TOOLS } from "@/mock/playbook";
 import { Logo } from "@/components/primitives/Logo";
-import { ERIC_COPY, ERIC_TABS, type EricTabId } from "@/mock/eric";
+import { ERIC_COPY, ERIC_TABS, WELCOME_COPY as ERIC_WELCOME, type EricTabId, type WelcomePart } from "@/mock/eric";
 import { TITLE_ID, useLead, usePlaybookPage } from "../usePlaybookPage";
 import { GrowthAdvisorTab } from "./GrowthAdvisorTab";
 import { InsightsTab } from "./InsightsTab";
 import { LibraryTab } from "./LibraryTab";
 import { PresenceTab, type PresenceGo } from "./PresenceTab";
+import { Welcome, WELCOME_HEADING, useWelcome } from "./Welcome";
 import { ProfileTab } from "./ProfileTab";
 
 const F = LIBRARY_COPY.folders;
@@ -27,6 +28,9 @@ const OPEN_HEADING = "library-folder-open";
 const ALL = "all";
 const STATUS_TABS = "library-status";
 const ERIC_TABS_ID = "eric-sections";
+
+/** Where a button sent her: the Pitch Builder on a target, opportunities of a kind, or a folder. */
+type Sent = PresenceGo | { tab: "library"; kind?: ArtifactKind };
 
 /** "3 · 2 drafts · 1 waiting to hear": how many, and where they stand. */
 /**
@@ -136,25 +140,38 @@ function Concept2Page() {
   // The rail closes to its icons, so the tab's content gets the width.
   const [railOpen, setRailOpen] = useState(true);
   // Where a button on Presence sent her: the Pitch Builder on a target, or opportunities of a kind.
-  const [sent, setSent] = useState<PresenceGo | null>(null);
+  const [sent, setSent] = useState<Sent | null>(null);
+  // What ExecEngine is, in Eric's words, at the top of Presence until she closes it.
+  const [welcome, setWelcome] = useWelcome();
   // What she saved in Insights: the Content Library lists it too.
   const [saved, setSaved] = useState<string[]>([]);
   const toggleSave = (id: string) => setSaved((all) => (all.includes(id) ? all.filter((x) => x !== id) : [id, ...all]));
 
-  /** A button on Presence opens another tab, set up for it, and focus moves to its heading. */
-  function go(to: PresenceGo | { tab: "presence" }) {
+  /** A button opens another tab, set up for it, and focus moves to its heading, or to the part of
+   *  it the button named. */
+  function go(to: Sent | { tab: "presence" }, focusId = "eric-panel-heading") {
     setSent(to.tab === "presence" ? null : to);
     setEricTab(to.tab);
-    setArrived((n) => n + 1);
+    setArrived((n) => ({ n: n.n + 1, id: focusId }));
   }
-  // Once the tab it opened has rendered, focus moves to its heading.
-  const [arrived, setArrived] = useState(0);
+  // Once the tab it opened has rendered, focus moves to where it was sent.
+  const [arrived, setArrived] = useState({ n: 0, id: "eric-panel-heading" });
   useEffect(() => {
-    if (!arrived) return;
-    const heading = document.getElementById("eric-panel-heading");
-    heading?.setAttribute("tabindex", "-1");
-    heading?.focus();
+    if (!arrived.n) return;
+    const target = document.getElementById(arrived.id);
+    if (!target) return;
+    if (!target.matches("a, button, input, [tabindex]")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: "center", behavior: "smooth" });
   }, [arrived]);
+
+  /** A line of the welcome opens what it describes. */
+  function openPart(part: WelcomePart) {
+    if (part === "signals") go({ tab: "presence" }, "presence-where");
+    else if (part === "goals") go({ tab: "presence" }, "who-goals-heading");
+    else if (part === "positioning") go({ tab: "library", kind: "positioning" });
+    else go({ tab: "insights" });
+  }
 
   const folders = TOOL_ORDER.map((kind) => {
     const items = p.all.filter((i) => i.record.kind === kind);
@@ -221,10 +238,36 @@ function Concept2Page() {
             orientation="vertical"
             className="eric-tabs"
           />
+          <button
+            type="button"
+            className="eric-rail__about"
+            aria-label={ERIC_WELCOME.reopen}
+            onClick={() => {
+              setWelcome(true);
+              go({ tab: "presence" }, WELCOME_HEADING);
+            }}
+          >
+            <Icon name="info" size={20} />
+            <span className="eric-rail__about-text">{ERIC_WELCOME.reopen}</span>
+          </button>
         </div>
         <div role="tabpanel" id={`${ERIC_TABS_ID}-panel`} aria-labelledby={`${ERIC_TABS_ID}-tab-${section.id}`} className="eric-panel">
         {section.id === "presence" ? (
-          <PresenceTab headingId="eric-panel-heading" onGo={go} />
+          <PresenceTab
+            headingId="eric-panel-heading"
+            onGo={go}
+            welcome={
+              welcome ? (
+                <Welcome
+                  onOpen={openPart}
+                  onClose={() => {
+                    setWelcome(false);
+                    go({ tab: "presence" });
+                  }}
+                />
+              ) : null
+            }
+          />
         ) : section.id === "advisor" ? (
           <GrowthAdvisorTab key={(sent?.tab === "advisor" && sent.target) || "advisor"} headingId="eric-panel-heading" initialTarget={sent?.tab === "advisor" ? sent.target : undefined} />
         ) : section.id === "insights" ? (
@@ -235,7 +278,8 @@ function Concept2Page() {
           <LibraryTab
             headingId="eric-panel-heading"
             items={p.empty ? [] : p.all}
-            initialKind={known ?? undefined}
+            key={(sent?.tab === "library" && sent.kind) || "library"}
+            initialKind={(sent?.tab === "library" && sent.kind) || known || undefined}
             artifactHref={p.artifactHref}
             saved={saved}
             onMake={() => go({ tab: "advisor" })}
