@@ -5,6 +5,7 @@ import { Input } from "@/components/form/Input";
 import { GuidePage } from "@/components/onboarding/GuidePage";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
+import { useViewport } from "@/lib/viewport-context";
 import { DIRECTION_MORE_C3, DIRECTION_PROMPTS_C1 } from "@/mock/onboarding";
 import { NorthStarAgent } from "./NorthStarAgent";
 import { MOMENT_MS, NorthStarMoment } from "./NorthStarMoment";
@@ -147,7 +148,7 @@ const COPY = {
   previous: "Previous",
   now: {
     title: "Where you are now",
-    lede: "Your title is all ExecEngine needs. Add your story so far too, and it gets to know you faster.",
+    lede: "Your title is all ExecEngine needs. Your story so far helps it know you faster.",
   },
   go: {
     title: "Where do you want to go?",
@@ -396,7 +397,7 @@ const COPY = {
     kinds: {
       linkedin: {
         choose: "LinkedIn screenshots",
-        note: "Add several at once",
+        note: "Several at once",
         files: ["LinkedIn profile 1.png", "LinkedIn profile 2.png", "LinkedIn profile 3.png"],
         added: "3 screenshots of your LinkedIn profile",
         reading: "Reading your LinkedIn",
@@ -469,6 +470,12 @@ function reducedMotion(): boolean {
 const READ_MS = 1600;
 
 export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: NorthStarAnswers) => void }) {
+  // On the web every screen splits: navy at the left with the map and what the step is for, the
+  // question at the right. What ExecEngine gives her moves to the right on the intro.
+  const { viewport } = useViewport();
+  const web = viewport === "web";
+  // The phone shows three directions before Show more, so the screen fits above Safari's toolbar.
+  const firstCount = viewport === "mobile" ? 3 : DIRECTION_PROMPTS_C1.length;
   // The two questions, open together; then the advisor's conversation.
   const [talking, setTalking] = useState(false);
   // Erik Lite: the intro, then where she is now, then where she wants to go.
@@ -706,9 +713,9 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
       kicker={COPY.kicker}
       title={talking || stage === "intro" ? COPY.title : COPY[stage].title}
       // Before Continue the body copy is drawn under the map, below the headline (headFoot).
-      lede={talking ? COPY.lede : undefined}
+      lede={talking && !web ? COPY.lede : undefined}
       // Erik Lite: after Continue, no dark header; the north star's box is the screen.
-      className={talking ? "north north--stated" : `north north--${stage}`}
+      className={talking ? "north north--stated exec-split" : `north north--${stage} exec-split`}
       headFoot={
         <>
           {talking ? null : (
@@ -717,7 +724,13 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
               <p className="guide__lede">{stage === "intro" ? COPY.lede : COPY[stage].lede}</p>
             </>
           )}
-          {talking || stage === "intro" ? (
+          {talking && web ? (
+            <>
+              <NorthMap />
+              <p className="guide__lede">{COPY.lede}</p>
+            </>
+          ) : null}
+          {(talking || stage === "intro") && !web ? (
             <ul className="north__gives" aria-label={COPY.givesLabel}>
               {COPY.gives.map((give, index) => (
                 <li key={give} style={{ "--i": index } as CSSProperties}>
@@ -731,6 +744,23 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
       }
       {...actions}
     >
+      {web && !talking && stage === "intro" ? (
+        <section className="exec-gives" aria-labelledby="exec-gives-heading">
+          <h2 className="exec-gives__heading" id="exec-gives-heading">
+            {COPY.givesLabel}
+          </h2>
+          <ul className="exec-gives__list">
+            {COPY.gives.map((give, index) => (
+              <li key={give} className="exec-gives__item" style={{ "--i": index } as CSSProperties}>
+                <span className="exec-gives__icon" aria-hidden="true">
+                  <Icon name={GIVES_ICONS[index]} size={20} />
+                </span>
+                {give}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       {stated ? (
         // The card closes up into her statement, word by word, then says what it does. A new
         // statement (deeper, or edited) builds in again; Edit it opens the sentence in place.
@@ -798,11 +828,11 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
             />
             <fieldset className="north__suggest">
               <legend className="u-visually-hidden">{COPY.direction.suggestLabel}</legend>
-              {(showMore ? DIRECTIONS : DIRECTION_PROMPTS_C1).map((prompt, index) => (
+              {(showMore ? DIRECTIONS : DIRECTIONS.slice(0, firstCount)).map((prompt, index) => (
                 <button
                   key={prompt.id}
                   type="button"
-                  className={index >= DIRECTION_PROMPTS_C1.length ? "choice-pill north__more-pill" : "choice-pill"}
+                  className={index >= firstCount ? "choice-pill north__more-pill" : "choice-pill"}
                   aria-pressed={picks.includes(prompt.text)}
                   onClick={() => togglePick(prompt.text)}
                 >

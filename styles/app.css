@@ -29270,3 +29270,202 @@ output.spark-signals__said:empty {
   font-size: var(--text-md);
   line-height: var(--leading-normal);
 }
+
+/* ---- The Main Hub's onboarding at each size (.exec-split on its account and north star screens;
+   Erik Lite's, which shares the north star's classes, is left as it was).
+   Web: split like the Welcome. The navy panel at the left holds the kicker, the title, the map and
+   what the step is for; the question and the way on sit at the right, in one column centred down
+   the page. Tablet: one column, wider, centred down the page. */
+[data-viewport="web"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-rows: auto 1fr auto auto 1fr;
+  gap: var(--space-xl) 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+}
+
+[data-viewport="web"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) > .guide__progress {
+  grid-column: 2;
+  grid-row: 1;
+  inline-size: auto;
+  margin: var(--space-xl) var(--space-2xl) 0;
+}
+
+[data-viewport="web"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) > .guide__head {
+  --color-text-primary: var(--color-text-inverse);
+  --color-text-secondary: var(--color-text-inverse-muted);
+  --color-eyebrow: var(--color-eyebrow-on-inverse);
+  position: static;
+  grid-column: 1;
+  grid-row: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: var(--space-3xl) var(--space-2xl);
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  border-radius: 0;
+  background-color: var(--color-surface-inverse);
+  color: var(--color-text-primary);
+}
+
+[data-viewport="web"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) > .guide__head .guide__title {
+  color: var(--color-headline-on-inverse);
+}
+
+[data-viewport="web"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) > .guide__head .guide__lede {
+  color: var(--color-text-inverse);
+}
+
+[data-viewport="web"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) > :is(.guide__body, .guide__actions) {
+  grid-column: 2;
+  justify-self: center;
+  width: calc(100% - 2 * var(--space-2xl));
+  max-width: 32rem;
+  margin: 0;
+}
+
+[data-viewport="web"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) > .guide__body {
+  grid-row: 3;
+}
+
+[data-viewport="web"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) > .guide__actions {
+  grid-row: 4;
+}
+
+/* The page has nothing under its actions: the last row's room stays under them. */
+[data-viewport="web"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) > .guide__actions .north-nav {
+  margin-top: 0;
+}
+
+/* What ExecEngine gives her, on the web intro's right: three lines, each led by its icon. */
+.exec-gives {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.exec-gives__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.exec-gives__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exec-gives__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-raised);
+  font-size: var(--text-md);
+}
+
+.exec-gives__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-2xl);
+  height: var(--space-2xl);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-sunken);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .exec-gives__item {
+    animation: lite-build-in var(--duration-slow) var(--easing-standard) both;
+    animation-delay: calc(200ms + var(--i, 0) * 120ms);
+  }
+}
+
+/* Tablet: a wider column than the phone's (44rem), in the middle of the page and centred down
+   it; the page's own colour, navy on the intro, fills the frame. The progress line stays at the
+   top. */
+[data-viewport="tablet"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) {
+  position: relative;
+  /* safe: a screen taller than the page starts at its top rather than being cut off there. */
+  justify-content: safe center;
+  max-width: none;
+  padding-inline: max(var(--space-lg), calc((100% - 44rem) / 2));
+}
+
+[data-viewport="tablet"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) > .guide__progress {
+  position: absolute;
+  inset: var(--space-2xl) max(var(--space-lg), calc((100% - 44rem) / 2)) auto;
+  inline-size: auto;
+}
+
+[data-viewport="tablet"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) > .guide__actions {
+  margin-top: 0;
+}
+
+/* Phone: every screen fits the 670px Safari leaves the page, with the way on in view. The
+   spacing is a little tighter, and the two ways to add her story are rows: icon, name, and what
+   each takes at the right. */
+[data-viewport="mobile"] .guide.exec-split {
+  gap: var(--space-md);
+}
+
+/* The north star's way on sits under its content rather than pinned, so its page keeps a little
+   room below it. */
+[data-viewport="mobile"] .guide.exec-split.north {
+  padding-bottom: var(--space-lg);
+}
+
+[data-viewport="mobile"] .guide.exec-split .north-map {
+  margin: var(--space-2xs) 0 var(--space-sm);
+}
+
+[data-viewport="mobile"] .guide.exec-split .north-nav {
+  margin-top: var(--space-xs);
+}
+
+[data-viewport="mobile"] .guide.exec-split .north__upload--two {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-viewport="mobile"] .guide.exec-split .north__drop--story {
+  flex-direction: row;
+  justify-content: flex-start;
+  padding: var(--space-sm) var(--space-sm);
+  text-align: start;
+}
+
+[data-viewport="mobile"] .guide.exec-split .north__drop-text {
+  flex: 1;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--space-xs);
+}
+
+/* Where she wants to go, on the phone: the questions closer together, and Go deeper's card keeps
+   only its title, which says what it does. */
+[data-viewport="mobile"] .guide.exec-split .north__questions {
+  gap: var(--space-md);
+}
+
+[data-viewport="mobile"] .guide.exec-split .north__deeper-note {
+  display: none;
+}

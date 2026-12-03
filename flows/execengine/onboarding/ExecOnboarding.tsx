@@ -275,8 +275,13 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
   }
 }
 
-/** The account page's words: Lite's, with ExecEngine in place of HQ. */
-const ACCOUNT = { ...GUIDE_C3.account, title: "Your private ExecEngine starts here" };
+/** The account page's words: Lite's, with ExecEngine in place of HQ. On the web the navy panel at
+ *  the left says what the step is for. */
+const ACCOUNT = {
+  ...GUIDE_C3.account,
+  title: "Your private ExecEngine starts here",
+  lede: "An account of your own, kept apart from your work one. It takes a minute.",
+};
 
 /** What every page component is handed. */
 interface PageProps {
@@ -352,6 +357,7 @@ function AccountPage({
   }, [route]);
 
   const via = route === "email" ? null : route;
+  const web = useViewport().viewport === "web";
 
   const ready = Boolean(email.trim()) && Boolean(code.trim());
 
@@ -378,6 +384,8 @@ function AccountPage({
         {...frame}
         kicker={c.kicker}
         title={c.title}
+        lede={web ? c.lede : undefined}
+        className="exec-split"
         primaryLabel={c.cta}
         primaryDisabled={!ready}
         onPrimary={submit}
