@@ -17,10 +17,11 @@ import { Logo } from "@/components/primitives/Logo";
 import { ERIC_COPY, ERIC_TABS, type EricTabId, type WelcomePart } from "@/mock/eric";
 import { TITLE_ID, useLead, usePlaybookPage } from "../usePlaybookPage";
 import { GrowthAdvisorTab } from "./GrowthAdvisorTab";
-import { InsightsTab } from "./InsightsTab";
+import type { OwnItem } from "./AddOwn";
+import { InsightsTab, type Deadline } from "./InsightsTab";
 import { LibraryTab } from "./LibraryTab";
 import { PresenceTab, type PresenceGo } from "./PresenceTab";
-import { Welcome } from "./Welcome";
+import { showWelcomeAgain, useWelcome, Welcome, WELCOME_HEADING } from "./Welcome";
 import { ProfileTab } from "./ProfileTab";
 
 const F = LIBRARY_COPY.folders;
@@ -144,6 +145,12 @@ function Concept2Page() {
   // What she saved in Insights: the Content Library lists it too.
   const [saved, setSaved] = useState<string[]>([]);
   const toggleSave = (id: string) => setSaved((all) => (all.includes(id) ? all.filter((x) => x !== id) : [id, ...all]));
+  // What she added to the library herself, her deadlines, and the sources she stopped.
+  const [own, setOwn] = useState<OwnItem[]>([]);
+  const [deadlines, setDeadlines] = useState<Deadline[]>([]);
+  const [dropped, setDropped] = useState<string[]>([]);
+  // The welcome: her first visits, until she closes it.
+  const [welcomeShown, closeWelcome] = useWelcome();
 
   /** A button opens another tab, set up for it, and focus moves to its heading, or to the part of
    *  it the button named. */
@@ -242,14 +249,31 @@ function Concept2Page() {
           <PresenceTab
             headingId="eric-panel-heading"
             onGo={go}
-            welcome={<Welcome onOpen={openPart} />}
+            welcome={
+              welcomeShown ? (
+                <Welcome
+                  onOpen={openPart}
+                  onClose={() => {
+                    closeWelcome();
+                    setArrived((n) => ({ n: n.n + 1, id: "eric-panel-heading" }));
+                  }}
+                />
+              ) : null
+            }
           />
         ) : section.id === "advisor" ? (
           <GrowthAdvisorTab key={(sent?.tab === "advisor" && sent.target) || "advisor"} headingId="eric-panel-heading" initialTarget={sent?.tab === "advisor" ? sent.target : undefined} />
         ) : section.id === "insights" ? (
-          <InsightsTab key={(sent?.tab === "insights" && sent.kind) || "insights"} headingId="eric-panel-heading" initialKind={sent?.tab === "insights" ? sent.kind : undefined} onPitch={(target) => go({ tab: "advisor", target })} saved={saved} onToggleSave={toggleSave} />
+          <InsightsTab key={(sent?.tab === "insights" && sent.kind) || "insights"} headingId="eric-panel-heading" initialKind={sent?.tab === "insights" ? sent.kind : undefined} onPitch={(target) => go({ tab: "advisor", target })} saved={saved} onToggleSave={toggleSave} deadlines={deadlines} onDeadlines={setDeadlines} dropped={dropped} onDropped={setDropped} />
         ) : section.id === "profile" ? (
-          <ProfileTab headingId="eric-panel-heading" onPresence={() => go({ tab: "presence" })} />
+          <ProfileTab
+            headingId="eric-panel-heading"
+            onPresence={() => go({ tab: "presence" })}
+            onShowWelcome={() => {
+              showWelcomeAgain();
+              go({ tab: "presence" }, WELCOME_HEADING);
+            }}
+          />
         ) : section.id === "library" ? (
           <LibraryTab
             headingId="eric-panel-heading"
@@ -258,6 +282,9 @@ function Concept2Page() {
             initialKind={(sent?.tab === "library" && sent.kind) || known || undefined}
             artifactHref={p.artifactHref}
             saved={saved}
+            own={own}
+            onAdd={(item) => setOwn((all) => [...all, item])}
+            onRemove={(id) => setOwn((all) => all.filter((x) => x.id !== id))}
             onMake={() => go({ tab: "advisor" })}
             onOpenInsights={() => go({ tab: "insights" })}
           />

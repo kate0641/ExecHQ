@@ -173,6 +173,7 @@ Her tap is all the feedback: ExecEngine asks nothing more, says her answer back,
 
 **Proposed, all of this section.** It adds to the rules every builder shares (`builders/shared.md`, section 8) and keeps the four guardrails (section 9).
 
+- **Writes, never fills in** (Kate, 3 Dec). Her choices are not a script. Her perspective is the argument, in a sentence or two; the agent builds a full piece around it from what it knows about her (her goals, strengths, Leadership Impact and results), the way a writer would, never by dropping her words into a template. It writes nothing until she has made her choices and asked for the draft.
 - **Short.** A pitch someone reads in ten seconds. The expanded version is where detail goes.
 - **Their audience, not hers.** Why now is about the outlet's audience this month, not her career.
 - **Proof she gave, nothing more.** It never inflates a title, a team size or a result.

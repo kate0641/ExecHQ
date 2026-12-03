@@ -7,7 +7,6 @@ import { Input } from "@/components/form/Input";
 import { ToggleGroup } from "@/components/form/ToggleGroup";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
-import { LiteAgent } from "@/flows/lite/LiteAgent";
 import { useLoop } from "@/lib/loop-store";
 import { signalRows, withAdded } from "@/lib/presence";
 import { useAddedPresence, useBaseline, useCurrent } from "@/lib/presence-store";
@@ -16,7 +15,6 @@ import {
   PRESENCE_PROFILE as P,
   SIGNAL_DATA_COPY as SD,
   SIGNAL_SOURCES,
-  WHO_TOPICS,
   type WhoBoxId,
 } from "@/mock/eric";
 
@@ -30,26 +28,9 @@ const lines = (text: string) =>
 
 export type PresenceGo = (typeof SIGNAL_SOURCES)[number]["goTo"];
 
-/** Go deeper: the gold spark, as on Lite's cards. On the navy box it is the navy version. */
-function Deeper({ name, onNavy, onOpen }: { name: string; onNavy?: boolean; onOpen: () => void }) {
-  return (
-    <button
-      type="button"
-      className={["lite-task__icon lite-task__deeper who-box__deeper", onNavy ? null : "lite-insight__spark"].filter(Boolean).join(" ")}
-      onClick={onOpen}
-    >
-      <Icon name="spark" size={20} />
-      <span className="lite-task__tip" aria-hidden="true">
-        {L.deeper}
-      </span>
-      <span className="u-visually-hidden">{L.deeperName(name)}</span>
-    </button>
-  );
-}
-
 /**
- * One box of Who you are: its heading with Go deeper at the top right, what she said, and Edit as a
- * text link at the foot, which opens the box to change in place.
+ * One box of Who you are: its heading, what she said, and Edit as a text link at the foot, which
+ * opens the box to change in place.
  */
 function WhoBox({
   id,
@@ -57,7 +38,6 @@ function WhoBox({
   navy,
   editing,
   onEdit,
-  onDeeper,
   children,
   editor,
 }: {
@@ -66,7 +46,6 @@ function WhoBox({
   navy?: boolean;
   editing: boolean;
   onEdit: () => void;
-  onDeeper: () => void;
   children: ReactNode;
   editor: ReactNode;
 }) {
@@ -84,7 +63,6 @@ function WhoBox({
         <h4 className="who-box__heading" id={headingId}>
           {heading}
         </h4>
-        <Deeper name={heading} onNavy={navy} onOpen={onDeeper} />
       </div>
       {editing ? (
         editor
@@ -132,7 +110,7 @@ function Editor({ children, onSave, onCancel, canSave }: { children: ReactNode; 
 /**
  * Presence & Signal Data, side by side (Eric 2 Dec; option B, Kate 2 Dec). Who you are at the left:
  * her direction and aspired role in navy, then her goals, strengths, impact and obstacles, each box
- * with Go deeper, which opens ExecEngine on that box, and Edit. Where you stand at the right: the
+ * with Edit. No chat in V1 (Kate 3 Dec), so no Go deeper. Where you stand at the right: the
  * Signal Index, her six signals toward their goals or since she started, and ExecEngine's read with
  * buttons that start what it recommends.
  */
@@ -157,7 +135,6 @@ export function PresenceTab({ headingId, onGo, welcome }: { headingId: string; o
   });
   const [editing, setEditing] = useState<WhoBoxId | null>(null);
   const [draft, setDraft] = useState<Record<string, string>>({});
-  const [asking, setAsking] = useState<WhoBoxId | null>(null);
   const [view, setView] = useState<"goal" | "start">("goal");
 
   function edit(id: WhoBoxId) {
@@ -197,7 +174,6 @@ export function PresenceTab({ headingId, onGo, welcome }: { headingId: string; o
       heading={heading}
       editing={editing === id}
       onEdit={() => edit(id)}
-      onDeeper={() => setAsking(id)}
       editor={
         <Editor onSave={() => save(id)} onCancel={cancel} canSave={lines(draft.list ?? "").length > 0}>
           <Input multiline label={heading} hint={L.perLine} {...field("list")} />
@@ -224,10 +200,10 @@ export function PresenceTab({ headingId, onGo, welcome }: { headingId: string; o
 
   return (
     <div className="eric-presence eric-presence--sides">
+      {welcome}
       <h2 className="eric-panel__heading" id={headingId}>
         Presence & Signal Data
       </h2>
-      {welcome}
 
       <section className="presence-col" aria-labelledby="presence-who">
         <div className="presence-col__head">
@@ -241,7 +217,6 @@ export function PresenceTab({ headingId, onGo, welcome }: { headingId: string; o
           navy
           editing={editing === "direction"}
           onEdit={() => edit("direction")}
-          onDeeper={() => setAsking("direction")}
           editor={
             <Editor onSave={() => save("direction")} onCancel={cancel} canSave={Boolean(draft.direction?.trim() && draft.role?.trim())}>
               <Input label={L.direction} {...field("direction")} />
@@ -350,8 +325,6 @@ export function PresenceTab({ headingId, onGo, welcome }: { headingId: string; o
           </div>
         </section>
       </section>
-
-      {asking ? <LiteAgent key={asking} open topic={WHO_TOPICS[asking]} onClose={() => setAsking(null)} /> : null}
     </div>
   );
 }

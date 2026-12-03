@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChipGroup } from "@/components/form/ChipGroup";
 import { Input } from "@/components/form/Input";
 import { Select } from "@/components/form/Select";
@@ -24,7 +24,9 @@ type Draft = { title: string; paragraphs: string[]; version: number; changed?: s
  * Growth Advisor as a studio (Eric 2 Dec; option A, Kate 2 Dec). Sparks across the top, each of
  * which fills in the builder. Below, the Pitch Builder's choices at the left (where it is going as
  * four tiles, her perspective, then theme, tone, format and audience as drop-downs) and the draft at
- * the right: a preview that takes shape as she chooses, then the written draft, revised in place.
+ * the right. Nothing is drafted until she has chosen and asked for it (Kate 3 Dec): until then the
+ * right says what is still to choose. Then ExecEngine writes a full piece from her perspective and
+ * her profile, not a template filled in, and she revises it in place.
  */
 export function GrowthAdvisorTab({ headingId, initialTarget }: { headingId: string; initialTarget?: PitchTarget }) {
   const [target, setTarget] = useState<PitchTarget | "">(initialTarget ?? "");
@@ -35,6 +37,12 @@ export function GrowthAdvisorTab({ headingId, initialTarget }: { headingId: stri
   const [audience, setAudience] = useState("");
   const [tried, setTried] = useState(false);
   const [draft, setDraft] = useState<Draft | null>(null);
+  // A moment while ExecEngine writes; then the draft, and focus on its heading.
+  const [writing, setWriting] = useState(false);
+  const [written, setWritten] = useState(0);
+  useEffect(() => {
+    if (written) draftHeading.current?.focus();
+  }, [written]);
   const [changes, setChanges] = useState<string[]>([]);
   const [note, setNote] = useState("");
   const draftHeading = useRef<HTMLHeadingElement>(null);
@@ -48,10 +56,16 @@ export function GrowthAdvisorTab({ headingId, initialTarget }: { headingId: stri
   const build = () => {
     setTried(true);
     if (!(chosen && perspective.trim()) || !target) return;
-    setDraft({ ...pitchDraft({ target, theme, tone, format, audience, perspective }), version: 1 });
+    const next = pitchDraft({ target, theme, tone, format, audience, perspective });
+    setDraft(null);
+    setWriting(true);
     setChanges([]);
     setNote("");
-    requestAnimationFrame(() => draftHeading.current?.focus());
+    setTimeout(() => {
+      setWriting(false);
+      setDraft({ ...next, version: 1 });
+      setWritten((n) => n + 1);
+    }, 1200);
   };
 
   const reviseDraft = () => {
@@ -89,17 +103,17 @@ export function GrowthAdvisorTab({ headingId, initialTarget }: { headingId: stri
     requestAnimationFrame(() => perspectiveRef.current?.querySelector<HTMLElement>("textarea, input")?.focus());
   };
 
-  // Before the draft is written, the preview fills what she has not chosen with stand-ins.
-  const preview = target
-    ? pitchDraft({
-        target,
-        theme: theme || B.preview.theme,
-        tone,
-        format: format || B.preview.format,
-        audience: audience || B.preview.audience,
-        perspective: perspective.trim() || B.perspective.placeholder.replace(/^e\.g\. /, ""),
-      })
-    : null;
+  // Until the draft is written, what is still to choose.
+  const W = B.waiting;
+  const checklist: [string, boolean][] = [
+    [B.target.label, Boolean(target)],
+    [W.perspective, Boolean(perspective.trim())],
+    [B.theme.label, Boolean(theme)],
+    [B.tone.label, Boolean(tone)],
+    [B.format.label, Boolean(format)],
+    [B.audience.label, Boolean(audience)],
+  ];
+  const ready = checklist.every(([, done]) => done);
 
   return (
     <div className="studio">
@@ -181,7 +195,7 @@ export function GrowthAdvisorTab({ headingId, initialTarget }: { headingId: stri
 
           <div className="pitch-builder__actions studio__actions">
             <output className="pitch-builder__missing">{missingChoices ? B.missingChoices : ""}</output>
-            <Button onClick={build}>
+            <Button onClick={build} disabled={writing}>
               {draft ? B.rebuild : B.build}
               <Icon name="spark" size={16} />
             </Button>
@@ -201,6 +215,10 @@ export function GrowthAdvisorTab({ headingId, initialTarget }: { headingId: stri
               </div>
               {draft.changed ? <p className="pitch-draft__changed">{B.changed(draft.changed)}</p> : null}
               {draft.note ? <p className="pitch-draft__changed">{B.feedback.typedNote(draft.note)}</p> : null}
+              <p className="studio__used">
+                <Icon name="spark" size={16} />
+                {B.usedLabel}: {B.used.join(" · ")}
+              </p>
               <div className="pitch-draft__body studio__doc">
                 <p className="pitch-draft__title">{draft.title}</p>
                 {draft.paragraphs.map((p) => (
@@ -219,27 +237,32 @@ export function GrowthAdvisorTab({ headingId, initialTarget }: { headingId: stri
             <>
               <div className="pitch-draft__top">
                 <h3 className="pitch-draft__label" id="studio-draft-heading">
-                  {B.preview.label}
+                  {W.label}
                 </h3>
-                <span className="studio__live">
-                  <span className="studio__live-dot" aria-hidden="true" />
-                  {B.preview.live}
-                </span>
               </div>
-              <div className="studio__doc studio__doc--preview">
-                {preview ? (
+              <div className="studio__doc studio__doc--waiting">
+                <output className={writing ? "studio__writing" : "u-visually-hidden"}>
+                  {writing ? (
+                    <>
+                      <span className="studio__live-dot" aria-hidden="true" />
+                      {B.writing}
+                    </>
+                  ) : null}
+                </output>
+                {writing ? null : (
                   <>
-                    <p className="pitch-draft__title">{preview.title}</p>
-                    {preview.paragraphs.map((p) => (
-                      <p key={p}>{p}</p>
-                    ))}
-                  </>
-                ) : (
-                  <>
-                    <p className="studio__empty">{B.preview.empty}</p>
-                    <span className="studio__ghost" aria-hidden="true" />
-                    <span className="studio__ghost" aria-hidden="true" />
-                    <span className="studio__ghost" aria-hidden="true" />
+                    <p className="studio__waiting-heading">{W.heading}</p>
+                    <p className="eric-section__text">{W.body}</p>
+                    <p className="eric-signal__label">{ready ? W.ready : W.checklist}</p>
+                    <ul className="studio__checklist">
+                      {checklist.map(([label, done]) => (
+                        <li key={label} className={done ? "is-done" : undefined}>
+                          <Icon name={done ? "check" : "minus"} size={16} />
+                          {label}
+                          <span className="u-visually-hidden">: {done ? W.done : W.todo}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </>
                 )}
               </div>

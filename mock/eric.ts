@@ -308,7 +308,7 @@ export const PITCH_TARGETS: readonly PitchTarget[] = ["LinkedIn post", "Stages",
 
 export const PITCH_BUILDER = {
   heading: "Pitch Builder",
-  lead: "Tell ExecEngine where it’s going and what you think. You choose the rest, and it writes the draft.",
+  lead: "Make your choices and add your perspective. ExecEngine writes a full draft from them and from what it knows about you.",
   target: { label: "Where is it going?", details: { "LinkedIn post": "A post to your network", Stages: "A talk or panel", Shows: "A podcast or show", Press: "A journalist or outlet" } as Record<PitchTarget, string> },
   perspective: {
     label: "Your perspective",
@@ -332,15 +332,21 @@ export const PITCH_BUILDER = {
   choose: "Choose one",
   build: "Write my draft",
   rebuild: "Rewrite from these",
-  /** The draft's side before it is written: a preview that takes shape as she chooses. */
-  preview: {
-    label: "Preview",
-    live: "Updates as you choose",
-    empty: "Choose where it’s going, and your draft starts to take shape here.",
-    theme: "Your theme",
-    format: "Draft",
-    audience: "your audience",
+  /** The draft's side before it is written: nothing is drafted until she has chosen (Kate 3 Dec). */
+  waiting: {
+    label: "Your draft",
+    heading: "Your draft is written once you’ve chosen",
+    body: "ExecEngine doesn’t fill in a template. It writes from your perspective and from what it knows about you: your goals, your strengths and the results you’ve had.",
+    checklist: "Still to choose",
+    done: "Chosen",
+    todo: "Not chosen yet",
+    perspective: "Your perspective",
+    ready: "Everything’s chosen. Write my draft when you’re ready.",
   },
+  writing: "Writing your draft…",
+  /** What the draft drew on, under it. */
+  usedLabel: "Written from",
+  used: ["Your perspective", "Leadership Impact", "Core Strengths", "Your goals"],
   missingChoices: "Choose where it’s going, a theme, a tone, a format and an audience.",
   draftLabel: "Your draft",
   feedback: {
@@ -357,14 +363,6 @@ export const PITCH_BUILDER = {
   startOver: "Start over",
 };
 
-const openers: Record<string, string> = {
-  Plain: "",
-  Confident: "Here’s what I’ve learned. ",
-  Bold: "Most people get this wrong. ",
-  Warm: "Something I keep coming back to: ",
-  Personal: "This one is personal. ",
-};
-
 export interface PitchInputs {
   target: PitchTarget;
   theme: string;
@@ -374,48 +372,173 @@ export interface PitchInputs {
   perspective: string;
 }
 
-/** Lower-cases the first letter, but leaves a name such as "AdTech" alone. */
-const lc = (s: string) => (/^[A-Z][a-z]*[A-Z]/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
+/**
+ * What ExecEngine knows about her that a draft can draw on, by theme: a story from her own work, the
+ * lesson in it, and a title. In the product the advisor writes the piece from her profile, her
+ * perspective and her choices, as a writer would, never by filling a template (Kate 3 Dec); these
+ * stand in for what it would write, so the prototype reads like a finished piece.
+ */
+const THEMES: Record<string, { topic: string; story: string; lesson: string; title: string; takeaways: readonly string[]; question: string }> = {
+  "Measuring what campaigns really do": {
+    topic: "how campaigns are measured",
+    story:
+      "Two years ago our weekly campaign dashboard had forty-one numbers on it. When I asked which of them had changed a decision that quarter, nobody could name one. We cut it to six, every one tied to qualified pipeline, and moved spend to the channels that were actually working. Qualified pipeline grew 40% in a year.",
+    lesson: "A number earns its place on the dashboard only if someone would act differently when it moves.",
+    title: "Fewer numbers, better decisions",
+    takeaways: [
+      "How to tell the numbers that drive decisions from the ones that only fill a slide",
+      "A simple test for cutting a dashboard down without losing the story",
+      "How to report to a CFO in plain words, and keep the budget",
+    ],
+    question: "Which number on your dashboard would you miss least?",
+  },
+  "Where AdTech is heading": {
+    topic: "where AdTech is heading",
+    story:
+      "Every quarter brings a new tool that promises to fix attribution. Running campaigns across three regions, I’ve watched the same pattern repeat: the tools change, but the questions the business asks don’t. What did this spend do, and what should we do next?",
+    lesson: "The next few years belong to the teams that can explain their numbers in plain words, whatever the tool.",
+    title: "AdTech after the hype",
+    takeaways: [
+      "Which of this year’s promises will still matter in three years",
+      "Why the questions the business asks are steadier than the tools",
+      "What to look for before you sign the next platform contract",
+    ],
+    question: "Which AdTech promise are you most sceptical of right now?",
+  },
+  "Leading through change": {
+    topic: "leading a team through change",
+    story:
+      "When we brought brand, demand and sales onto one campaign calendar across three regions, the calendar was the easy part. The hard part was getting three teams who had always been measured differently to agree on what a good quarter looked like.",
+    lesson: "Change sticks when people can see their own work in the new way of doing things.",
+    title: "One calendar, three regions",
+    takeaways: [
+      "How to get teams measured differently to agree on what good looks like",
+      "What to change first, and what to leave alone for a quarter",
+      "How to tell when a change has actually stuck",
+    ],
+    question: "What made the last big change on your team stick, or not?",
+  },
+  "Building a team from within": {
+    topic: "growing leaders from inside a team",
+    story:
+      "Two of the campaign managers I mentored now lead teams of their own. Neither was the obvious pick when we started. Both were the people who kept asking why a campaign had worked, not just whether it had.",
+    lesson: "The people who will lead next are usually already in the room. The job is to hand them real decisions early.",
+    title: "Growing leaders from inside your team",
+    takeaways: [
+      "How to spot the people ready for more before they ask",
+      "Which decisions to hand over first, and how to back them up",
+      "Why the best questions are a better signal than the best results",
+    ],
+    question: "Who gave you your first real decision, and what did it teach you?",
+  },
+  "Lessons from a turnaround": {
+    topic: "turning a team around",
+    story:
+      "When I took over the campaigns team, results had been flat for three quarters and confidence was lower than that. We stopped half our programmes, put the budget behind the few that were working, and reported honestly on both.",
+    lesson: "A turnaround starts the day someone says out loud what isn’t working.",
+    title: "What a turnaround taught me about honest reporting",
+    takeaways: [
+      "How to decide what to stop when everything feels important",
+      "Why honest reporting buys you more time, not less",
+      "The first ninety days of a turnaround, week by week",
+    ],
+    question: "What’s one thing your team should stop doing this quarter?",
+  },
+};
 
-/** A stand-in draft built from her choices; the product writes it with the advisor. */
+/** Who it is for, as a line written to them. */
+const AUDIENCES: Record<string, string> = {
+  "Marketing leaders": "If you lead a marketing team, you’ve probably felt this too.",
+  "AdTech peers": "Anyone who works in AdTech will recognise this.",
+  "Senior executives": "For anyone running a business, this matters more than it looks.",
+  "Event and show hosts": "It’s a conversation your audience is already having.",
+  Journalists: "It’s a part of the story most coverage misses.",
+  "People early in their careers": "If you’re early in your career, it’s the lesson I wish I’d learned sooner.",
+};
+
+/** How it opens and closes, by tone. */
+const TONES: Record<string, { open: string; close: string }> = {
+  Plain: { open: "", close: "Happy to share more." },
+  Confident: { open: "I’ve seen this play out enough times to be sure of it. ", close: "I’d welcome the chance to make the case." },
+  Bold: { open: "Most of our industry has this backwards. ", close: "It’s time we said it plainly." },
+  Warm: { open: "Something I keep coming back to: ", close: "I’d love to hear how it looks from where you sit." },
+  Personal: { open: "This one is personal. ", close: "It changed how I lead, and I hope it’s useful to you." },
+};
+
+/** Her perspective as a sentence of its own: her words, finished with a full stop. */
+const said = (perspective: string) => {
+  const t = perspective.trim().replace(/[.!?]*$/, ".");
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
+
+/**
+ * A full draft from her choices, her perspective and her profile (the story and lesson for the theme,
+ * her role and results). Her perspective is the argument the piece makes, set in its own sentence,
+ * not a blank in someone else's. Stand-in for what the advisor writes.
+ */
 export function pitchDraft(i: PitchInputs): { title: string; paragraphs: string[] } {
-  const view = `${openers[i.tone] ?? ""}${i.perspective.trim().replace(/\.?$/, ".")}`;
-  const t = lc(i.theme);
+  const th = THEMES[i.theme] ?? THEMES["Measuring what campaigns really do"];
+  const tone = TONES[i.tone] ?? TONES.Plain;
+  const reader = AUDIENCES[i.audience] ?? "";
+  const view = said(i.perspective);
+  const me =
+    "I lead campaigns across three regions. In the last year that meant growing qualified pipeline 40%, bringing brand, demand and sales onto one calendar, and mentoring two managers into senior roles.";
   switch (i.target) {
-    case "LinkedIn post":
+    case "LinkedIn post": {
+      if (i.format === "Lessons list")
+        return {
+          title: `${th.title}: three lessons`,
+          paragraphs: [
+            `${tone.open}${view}`,
+            `Three things I’ve learned about ${th.topic}, running campaigns across three regions:`,
+            `1. ${th.lesson}`,
+            `2. ${th.takeaways[1]}. It sounds small. In practice it’s where most teams stall.`,
+            `3. ${th.takeaways[2]}. Get this right and the rest follows.`,
+            `${reader} ${th.question}`.trim(),
+          ],
+        };
+      if (i.format === "Question to my network")
+        return {
+          title: th.question,
+          paragraphs: [`${tone.open}${view}`, th.story, `${reader} So I’m curious: ${th.question.charAt(0).toLowerCase()}${th.question.slice(1)}`.trim()],
+        };
       return {
-        title: `${i.format}: ${i.theme}`,
-        paragraphs: [
-          view,
-          `I run campaigns for a living, and ${t} is where our work gets judged. For ${lc(i.audience)}, that should change what we measure first and what we stop reporting.`,
-          i.format === "Question to my network" ? "Where do you see it differently?" : "What would you add?",
-        ],
+        title: th.title,
+        paragraphs: i.format === "Short post"
+          ? [`${tone.open}${view}`, th.lesson, `${reader} ${th.question}`.trim()]
+          : [`${tone.open}${th.story}`, `It taught me something I now say often: ${view.charAt(0).toLowerCase()}${view.slice(1)}`, th.lesson, `${reader} ${th.question}`.trim()],
       };
+    }
     case "Stages":
       return {
-        title: `${i.format}: ${i.theme}`,
+        title: `“${th.title}”: ${i.format === "Panel pitch" ? "a panel proposal" : i.format === "Workshop" ? "a workshop proposal" : "a talk abstract"}`,
         paragraphs: [
-          `Hi [organiser], I’d like to propose a ${{ "Talk abstract": "talk", "Panel pitch": "panel" }[i.format] ?? lc(i.format)} on ${t} for ${lc(i.audience)}.`,
-          `My angle: ${view}`,
-          "I lead campaigns across three regions, so the session draws on what has worked in practice and what hasn’t. Happy to share an outline.",
+          `${tone.open}${view} ${i.format === "Workshop" ? "In this hands-on session" : i.format === "Panel pitch" ? "On this panel" : "In this talk"}, I’ll make that case from the inside.`,
+          th.story,
+          `${reader} ${i.format === "Workshop" ? "People will work through their own examples and leave with:" : "People will leave with:"}`.trim(),
+          ...th.takeaways.map((t) => `• ${t}`),
+          `About me: ${me} ${tone.close}`,
         ],
       };
     case "Shows":
       return {
-        title: `${i.format}: ${i.theme}`,
+        title: i.format === "Talking points" ? `Talking points: ${th.title}` : `Guest pitch: ${th.title}`,
         paragraphs: [
-          `Hi [host], I’d love to come on the show to talk about ${t}. Your listeners include ${lc(i.audience)}, and this is a conversation they are already having.`,
-          `What I’d bring: ${view}`,
-          "I can share three questions to start from if that helps.",
+          `${tone.open}I’d love to come on the show to talk about ${th.topic}. ${reader}`.trim(),
+          `${view} Here’s where that comes from: ${th.story.charAt(0).toLowerCase()}${th.story.slice(1)}`,
+          i.format === "Episode idea" ? `An episode on this could cover:` : `Three questions we could start from:`,
+          ...th.takeaways.map((t) => `• ${t}`),
+          `${me} ${tone.close}`,
         ],
       };
     case "Press":
       return {
-        title: `${i.format}: ${i.theme}`,
+        title: i.format === "Op-ed pitch" ? `Op-ed pitch: ${th.title}` : i.format === "Data story" ? `Data story: ${th.title}` : `Comment on ${th.topic}`,
         paragraphs: [
-          `Hi [journalist], if you’re covering ${t}, I can offer ${i.format === "Expert comment" ? "a comment" : `an ${lc(i.format)}`} from the campaign side.`,
-          `My view: ${view}`,
-          "I’m available this week and can turn a quote around the same day.",
+          `${tone.open}If you’re covering ${th.topic}, I can offer ${i.format === "Expert comment" ? "a comment" : i.format === "Data story" ? "the numbers behind one team’s change" : "an op-ed"} from the campaign side. ${reader}`.trim(),
+          i.format === "Expert comment" ? `“${view} ${th.lesson}”` : `The argument: ${view} ${th.lesson}`,
+          th.story,
+          `${me} I can turn a quote around the same day.`,
         ],
       };
   }
@@ -429,7 +552,7 @@ export function revise(paragraphs: string[], change: string): string[] {
     case "More personal":
       return [`I learned this the hard way. ${paragraphs[0]}`, ...paragraphs.slice(1)];
     case "Add a number":
-      return [paragraphs[0], "When we made this shift, qualified pipeline grew 40% in a year.", ...paragraphs.slice(1)];
+      return [paragraphs[0], "In the first quarter alone, cost per qualified lead fell by a quarter.", ...paragraphs.slice(1)];
     case "Stronger close":
       return [...paragraphs.slice(0, -1), "If this is on your agenda, let’s talk."];
     default:
@@ -512,26 +635,37 @@ export const INSIGHTS_COPY = {
   feed: {
     lead: (date: string, sources: number) => `${date} · from ${sources} sources`,
     show: "Show",
-    sortLabel: "Sort by",
-    sorts: { match: "Best match", deadline: "Deadline soonest" },
     feedLabel: "Today’s reads and opportunities",
     readKind: "Read",
     minutes: (n: number) => `${n} min`,
     readIt: "Read it",
     readItName: (title: string) => `Read it in the Briefing: ${title}`,
-    save: "Save",
-    saved: "Saved",
-    saveName: (title: string) => `Save ${title}`,
+    save: "Save to Library",
+    saved: "In your Library",
+    saveName: (title: string) => `Save to Library: ${title}`,
     details: "Contact and details",
     fewer: "Fewer details",
     detailsName: (title: string) => `Contact and details for ${title}`,
     pitch: { Stages: "Pitch a talk", Shows: "Pitch yourself as a guest", "LinkedIn post": "Write a reply post", Press: "Pitch this" } as Record<PitchTarget, string>,
     pitchName: (action: string, title: string) => `${action}: ${title}`,
     due: (date: string) => `Due ${date}`,
-    deadlines: "Deadlines coming up",
+    /** An opportunity goes onto her deadlines, not into the Library (Kate 3 Dec). */
+    addDeadline: "Add to my deadlines",
+    onDeadlines: "On your deadlines",
+    addDeadlineName: (title: string) => `Add to my deadlines: ${title}`,
+    deadlines: "Your deadlines",
+    deadlinesEmpty: "Nothing here yet. Add an opportunity to your deadlines and it shows here, soonest first.",
+    done: "Done",
+    doneName: (title: string) => `Done: ${title}`,
+    remove: (title: string) => `Remove ${title} from your deadlines`,
+    doneHeading: "Done",
+    by: (date: string) => `By ${date}`,
     sources: "Your sources",
-    savedHeading: "Saved",
-    savedEmpty: "Nothing saved yet. Save a read or an opportunity to come back to it.",
+    sourcesAbout: "ExecEngine finds these from your goals and what you read. Remove one and it stops using it.",
+    removeSource: (name: string) => `Stop using ${name}`,
+    sourceRemoved: (name: string) => `ExecEngine won’t use ${name} any more.`,
+    undo: "Undo",
+    undoName: (name: string) => `Undo: use ${name} again`,
   },
 };
 
@@ -686,7 +820,7 @@ export const PROFILE_TAB_COPY = {
   lead: "Your account and your settings.",
   pointer: {
     heading: "Who you are lives on Presence",
-    body: "Your direction, goals, strengths, impact and obstacles, with Edit and Go deeper on each.",
+    body: "Your direction, goals, strengths, impact and obstacles, with Edit on each.",
     go: "Go to Presence",
   },
   account: { heading: "Your account", name: "Name", email: "Email", title: "Current title", noTitle: "Not added", editName: "Edit your account" },
@@ -704,6 +838,11 @@ export const PROFILE_TAB_COPY = {
     masked: (last4: string) => `•••• •••• ${last4}`,
     last4Name: (last4: string) => `ending ${last4}`,
     from: "It linked your account to the program when you signed up.",
+  },
+  help: {
+    heading: "Help",
+    welcome: "The welcome",
+    welcomeBody: "What ExecEngine is and how its parts fit together, at the top of Presence.",
   },
   data: {
     heading: "Your data",
@@ -723,7 +862,7 @@ export const ACCESS_CODE = { last4: "7Q2K" };
  *  in full at the right, with its next step. */
 export const LIBRARY_PANE_COPY = {
   heading: "Content Library",
-  lead: (n: number) => `${n} ${n === 1 ? "thing" : "things"} you’ve made or saved, newest first.`,
+  lead: (n: number) => `${n} ${n === 1 ? "thing" : "things"} you’ve made, saved or added, newest first.`,
   make: "Make something new",
   search: "Search your library",
   show: "Show",
@@ -731,7 +870,7 @@ export const LIBRARY_PANE_COPY = {
   listLabel: "Your library",
   noMatch: (q: string) => `Nothing matches “${q}”.`,
   matches: (n: number) => `${n} ${n === 1 ? "match" : "matches"}`,
-  empty: "Nothing here yet. What you make in Growth Advisor and save in Insights lands here.",
+  empty: "Nothing here yet. What you make in Growth Advisor, save in Insights or add yourself lands here.",
   meta: { changed: "Last changed", savedOn: "Saved", went: "Where it went", plan: "In your plan", from: "From", status: "Status", version: "Version" },
   savedStatus: "Saved from Insights",
   /** The next step on its own page, by where it stands. */
@@ -747,13 +886,52 @@ export const LIBRARY_PANE_COPY = {
   copy: "Copy text",
   copied: "Copied to your clipboard",
   openInsights: "Open in Insights",
+  /** Her own things: a file or a link, with tags and a note (Kate 3 Dec). */
+  add: {
+    button: "Add your own",
+    heading: "Add to your library",
+    lead: "Keep anything you want to come back to: a deck, a talk you gave, an article, a bio.",
+    kind: "What are you adding?",
+    file: "A file",
+    link: "A link",
+    choose: "Choose a file",
+    chooseAgain: "Choose another file",
+    noFile: "No file chosen",
+    fileMissing: "Choose a file to add.",
+    url: "Link",
+    urlHint: "Paste the web address.",
+    urlMissing: "Add the link.",
+    urlInvalid: "Check the link: it should start with http:// or https://.",
+    title: "Name",
+    titleHint: "Optional. We’ll use the file’s name or the link if you leave it.",
+    tags: "Tags",
+    tagsHint: "Optional. Separate them with commas, e.g. talks, measurement.",
+    note: "Note",
+    noteHint: "Optional. Why you’re keeping it, or what to do with it.",
+    later: "Later, ExecEngine will read what you add, and suggest how to use it.",
+    save: "Add to library",
+    cancel: "Cancel",
+    added: (title: string) => `Added “${title}” to your library.`,
+    tab: "Added by you",
+    pill: "Yours",
+    fileKind: "File",
+    linkKind: "Link",
+    meta: { added: "Added", kind: "Kind", file: "File", link: "Link", tags: "Tags" },
+    noNote: "No note.",
+    copyLink: "Copy link",
+    remove: "Remove",
+    removeName: (title: string) => `Remove ${title} from your library`,
+    removed: (title: string) => `Removed “${title}”.`,
+  },
   onlyPreview: "The full draft opens in its builder.",
   question: (q: string) => `[${q}]`,
 };
 
-/** What ExecEngine is, in Eric's words (2 Dec), always at the top of Presence. Each line
- *  of the list opens the part of ExecEngine it describes. */
+/** What ExecEngine is, in Eric's words (2 Dec), above Presence on her first visits, like a
+ *  tutorial (Kate 3 Dec). Each line of the list opens the part of ExecEngine it describes. */
 export const WELCOME_COPY = {
+  close: "Close the welcome",
+  showAgain: "Show it again",
   heading: "Navigate your career path with intention.",
   body: "ExecEngine helps you build personalized momentum toward your goals, whether that’s a broader role, fresh insight, or a new way to share your expertise and perspective.",
   lead: "Everything comes together in one gameplan that evolves as you grow:",
