@@ -1,6 +1,6 @@
 /**
  * ExecEngine Lite: what ExecEngine makes of her go deeper answers (Kate, 2 Dec). Not her answers
- * read back, but a read on them: a name for where she is, why it matters, what her plan will lean
+ * read back, but a read on them: a name for where she is, why it matters, what her first moves will lean
  * on, and her north star written fresh as one or two sentences. In the full product the advisor
  * writes this; here it is put together from her answers. Every line is a general pattern among
  * leaders at her level, never a fact about her it can't know.
@@ -82,7 +82,7 @@ function first<T>(picks: readonly string[] | undefined, table: Record<string, T>
 
 /**
  * ExecEngine's read, a line at a time: who she is right now (its name in **bold**), why it
- * matters, the asset she has, and what her plan will lean on.
+ * matters, the asset she has, and what her first moves lean on.
  */
 export function readFor(answers: Answers): string[] {
   const obstacle = first(answers.obstacle, OBSTACLES) ?? NO_OBSTACLE;
@@ -151,15 +151,15 @@ const you = (text: string) => text.replace(/\bmy\b/g, "your").replace(/\bmine\b/
 export function firstRead(base: { picks: readonly string[]; record?: string }): string[] {
   const read = first(base.picks, DIRECTIONS) ?? NO_DIRECTION;
   const lines = [`Here’s my read. You’re **${read.name}**.`, read.insight];
-  if (base.picks.length > 1) lines.push("The other things you picked pull the same way, so one plan can serve all of them.");
+  if (base.picks.length > 1) lines.push("The other things you picked pull the same way, so one direction can serve all of them.");
   if (base.record) lines.push(`Your record backs it: ${base.record}. That’s worth leading with.`);
   lines.push(`So your first moves will focus on ${you(read.lever)}.`);
   return lines;
 }
 
-/** A role as it reads mid-sentence: a listed one in lower case, her own ("VP of Operations") as she wrote it. */
+/** A role as it reads mid-sentence: exactly as she typed it ("Director of Marketing"). */
 function inSentence(role: string): string {
-  return /^[A-Z][a-z]/.test(role) ? lowerFirst(role) : role;
+  return role.trim();
 }
 
 /** Erik Lite: where she is going, as the "now" of her north star, in her voice. Keyed by the
@@ -241,7 +241,9 @@ export function sharpenedFor(
     lines.push(`Now I’m ready to ${toward(base.direction)}.`);
   }
 
-  // What she has added.
+  // What she has added: her goals first, as Presence lists them.
+  const goals = answers.goals ?? [];
+  if (goals.length) lines.push(`Over the next year or two, I want to ${list(goals.map(lowerFirst))}.`);
   const goal = first(answers.success, GOALS);
   const when = answers.when?.[0];
   if (goal) lines.push(`A year from now, I’ll ${goal}.`);

@@ -256,7 +256,16 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
               towardShort: undefined,
               towardVerb: undefined,
             });
-            saveNorthStar({ statement: said.statement, direction: said.direction });
+            // Presence shows them: her north star and direction, and Refine It's four answers.
+            saveNorthStar({
+              statement: said.statement,
+              direction: said.direction,
+              role: said.role,
+              goals: said.deeper.goals ?? [],
+              strengths: said.deeper.strengths ?? [],
+              impact: said.deeper.impact ?? [],
+              obstacles: said.deeper.obstacle ?? [],
+            });
             // Get started, or saving a change to it, goes into the Main Hub.
             goHome();
           }}
@@ -265,6 +274,9 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
 
   }
 }
+
+/** The account page's words: Lite's, with ExecEngine in place of HQ. */
+const ACCOUNT = { ...GUIDE_C3.account, title: "Your private ExecEngine starts here" };
 
 /** What every page component is handed. */
 interface PageProps {
@@ -318,7 +330,7 @@ function AccountPage({
   onDone,
 }: Omit<PageProps, "onDone" | "drawer"> & { onDone: (confirmed: boolean) => void }) {
   const { state, dispatch } = flow;
-  const c = GUIDE_C3.account;
+  const c = ACCOUNT;
   const names = LOGIN_COPY.signIn.providers;
   const [email, setEmail] = useState(state.answers.email ?? "");
   const [code, setCode] = useState(state.answers.inviteCode ?? "");

@@ -7,6 +7,7 @@ import { Input } from "@/components/form/Input";
 import { ToggleGroup } from "@/components/form/ToggleGroup";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
+import { useNorthStar, type NorthStarSaved } from "@/flows/execengine/north-star";
 import { useLoop } from "@/lib/loop-store";
 import { signalRows, withAdded } from "@/lib/presence";
 import { useAddedPresence, useBaseline, useCurrent } from "@/lib/presence-store";
@@ -114,7 +115,23 @@ function Editor({ children, onSave, onCancel, canSave }: { children: ReactNode; 
  * Signal Index, her six signals toward their goals or since she started, and ExecEngine's read with
  * buttons that start what it recommends.
  */
-export function PresenceTab({ headingId, onGo, welcome }: { headingId: string; onGo: (to: PresenceGo) => void; welcome?: ReactNode }) {
+export function PresenceTab(props: { headingId: string; onGo: (to: PresenceGo) => void; welcome?: ReactNode }) {
+  // What she told onboarding, once the browser is read; until then, or without it, the sample.
+  const saved = useNorthStar();
+  return <PresenceTabInner key={saved ? "saved" : "sample"} saved={saved} {...props} />;
+}
+
+function PresenceTabInner({
+  headingId,
+  onGo,
+  welcome,
+  saved,
+}: {
+  headingId: string;
+  onGo: (to: PresenceGo) => void;
+  welcome?: ReactNode;
+  saved: NorthStarSaved | null;
+}) {
   const loop = useLoop();
   const added = useAddedPresence();
   const baseline = useBaseline();
@@ -123,16 +140,30 @@ export function PresenceTab({ headingId, onGo, welcome }: { headingId: string; o
   const rows = signalRows(loop.today, withAdded(added), baseline, seeded, () => "", current);
   const since = shortCapsDate(loop.account.plan.startedOn);
 
-  // What she has said about herself. Edits hold for the visit.
-  const [who, setWho] = useState({
-    direction: loop.account.direction,
-    role: P.aspiredRole.role as string,
-    roleDetail: P.aspiredRole.detail as string,
-    goals: [...P.goals.items] as string[],
-    strengths: [...P.strengths.items] as string[],
-    impact: [...P.impact.items] as string[],
-    obstacles: [...P.obstacles.items] as string[],
-  });
+  // What she has said about herself: from onboarding when she went through it (her north star as
+  // her direction, where she wants to go as her aspired role, Refine It's answers in the four
+  // boxes), else the sample. Edits hold for the visit.
+  const [who, setWho] = useState(
+    saved
+      ? {
+          direction: saved.statement,
+          role: saved.direction,
+          roleDetail: "",
+          goals: saved.goals,
+          strengths: saved.strengths,
+          impact: saved.impact,
+          obstacles: saved.obstacles,
+        }
+      : {
+          direction: loop.account.direction,
+          role: P.aspiredRole.role as string,
+          roleDetail: P.aspiredRole.detail as string,
+          goals: [...P.goals.items] as string[],
+          strengths: [...P.strengths.items] as string[],
+          impact: [...P.impact.items] as string[],
+          obstacles: [...P.obstacles.items] as string[],
+        }
+  );
   const [editing, setEditing] = useState<WhoBoxId | null>(null);
   const [draft, setDraft] = useState<Record<string, string>>({});
   const [view, setView] = useState<"goal" | "start">("goal");
@@ -180,7 +211,9 @@ export function PresenceTab({ headingId, onGo, welcome }: { headingId: string; o
         </Editor>
       }
     >
-      {id === "strengths" ? (
+      {who[id].length === 0 ? (
+        <p className="eric-section__text">{L.notAdded}</p>
+      ) : id === "strengths" ? (
         <ul className="eric-section__chips">
           {who.strengths.map((s) => (
             <li key={s} className="eric-section__chip">

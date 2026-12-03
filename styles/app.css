@@ -27248,6 +27248,53 @@ output.spark-signals__said:empty {
   color: var(--color-text-secondary);
 }
 
+/* Her story so far: LinkedIn screenshots or her resume, side by side, each
+   with what it takes. The line above says to pick whichever tells it best. */
+.north__story-why {
+  margin: 0;
+}
+
+.north__upload--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+
+.north__drop--story {
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-md) var(--space-sm);
+  text-align: center;
+}
+
+.north__drop-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+}
+
+.north__drop-title {
+  font-weight: var(--weight-semibold);
+}
+
+.north__drop-note {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Who sees it, under the choices: a lock and one line. */
+.north__privacy {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: var(--space-2xs) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.north__privacy > svg {
+  flex: none;
+}
+
 /* The last page of onboarding, after Get started: her north star in the
    serif on the navy, then her first move in a white card, with its stage. */
 .plan-ready__star {

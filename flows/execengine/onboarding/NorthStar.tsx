@@ -18,18 +18,18 @@ import { readFor, sharpenedFor } from "./north-read";
  * Both questions are open on arrival (Kate, 2 Dec) and both must be answered to move on: her role
  * today, and where she wants to go, where she can tap more than one and Show more opens the rest. Go deeper opens Eric's questions on the same
  * page. Continue gathers what she said into a card and hands over to the advisor, as a
- * conversation: her resume, now or later, then the card closes up into one sentence, her
- * statement, with what it does. Then ExecEngine asks whether to build her plan from it (step 5):
- * Get started goes to her plan; Go deeper opens the advisor's drawer to sharpen the statement with
- * questions she has not answered yet (step 6); Edit it opens the sentence to change by hand.
+ * conversation: her story so far if she added it, then the card closes up into one sentence, her
+ * statement, with what it does. Get started takes her into the Main Hub; Refine It asks the four
+ * questions Presence shows (Goals, Core Strengths, Leadership Impact, Biggest Obstacles), all
+ * of them skippable. Only her role and where she wants to go are required.
  */
 
 type Frame = Pick<ComponentProps<typeof GuidePage>, "headingId" | "progress">;
 
-/** What the plan gives her, said on this page and again when she lands on her plan. */
-export const PLAN_GIVES = ["Something to work on each day", "Insights to level up", "A check-in each week"] as const;
+/** What ExecEngine gives her, said on the first screen: the Main Hub's parts, in her terms. */
+export const GIVES = ["Insights and opportunities picked for you", "Your presence, measured", "A check-in each week"] as const;
 /** The icon in front of each, as bullets on this page. */
-const GIVES_ICONS = ["target", "lightbulb", "calendar"] as const;
+const GIVES_ICONS = ["lightbulb", "chart-bar", "calendar"] as const;
 
 /** Where she can go: the five first, then the rest behind Show more. Not sure is left to go deeper. */
 const MORE_DIRECTIONS = DIRECTION_MORE_C3.filter((prompt) => prompt.id !== "unsure");
@@ -50,17 +50,21 @@ export interface NorthStarAnswers {
   source: "prompted" | "free";
   /** Eric's questions, by id, for those she answered. */
   deeper: Record<string, string[]>;
-  /** Whether she added her resume, and the statement the card closed up into. */
-  resume: boolean;
+  /** What she added of her story so far, if anything, and the statement the card closed up into. */
+  story: StoryKind | null;
   statement: string;
 }
+
+type StoryKind = "linkedin" | "resume";
+const STORY_KINDS: StoryKind[] = ["linkedin", "resume"];
+const STORY_ICONS: Record<StoryKind, "linkedin" | "document"> = { linkedin: "linkedin", resume: "document" };
 
 /** After Continue: what she said, gathered on a card; then her statement ("editing" while she
  *  changes it by hand). */
 type Step = "gathered" | "done" | "editing";
 
 /** Erik Lite: before Continue the step is three screens, each flying in from the right. The
- *  intro draws the map (two dots, a line between them) and drops in what her plan gives her;
+ *  intro draws the map (two dots, a line between them) and drops in what ExecEngine gives her;
  *  then where she is now (the left dot pulsing); then where she wants to go (the line joins
  *  the dots, the right one pulsing). */
 type Stage = "intro" | "now" | "go";
@@ -133,8 +137,9 @@ const COPY = {
   kicker: "Your north star",
   title: "Where you are, and where you’re going",
   lede: "Your north star steers the guidance and insights I give you to help you get from where you are to where you want to go.",
-  /** What the plan gives her, as tags under the lede. */
-  planGives: PLAN_GIVES,
+  /** What ExecEngine gives her, as tags under the lede. */
+  gives: GIVES,
+  givesLabel: "What ExecEngine gives you",
   optional: "Optional",
   /** The Next buttons say where they go. */
   nextNow: "Next: Where You Are",
@@ -142,7 +147,7 @@ const COPY = {
   previous: "Previous",
   now: {
     title: "Where you are now",
-    lede: "Just giving your current title is enough, but if you have a resume or a LinkedIn screenshot you can upload, we can get to know you more quickly.",
+    lede: "Your title is all ExecEngine needs. Add your story so far too, and it gets to know you faster.",
   },
   go: {
     title: "Where do you want to go?",
@@ -193,13 +198,13 @@ const COPY = {
           "No clear path to the next level":
             "That’s often because the next level isn’t a bigger version of your job, it’s a different one. Naming what it looks like is half the work.",
           "Too deep in the day-to-day":
-            "Common for strong operators: being relied on can keep you where you are. Your plan can protect a little time each week for work that looks ahead.",
+            "Common for strong operators: being relied on can keep you where you are. ExecEngine can help you protect a little time each week for work that looks ahead.",
           "Hard to show my impact":
             "Usually the impact is there; it just isn’t written down in the terms senior leaders use. That’s very fixable.",
           "A restructure has changed the picture":
             "Restructures change who decides and what matters. That can open doors as well as close them, especially for people who move early.",
         },
-        heard: "Thanks, that helps. Knowing what’s in the way tells me where your plan should start.",
+        heard: "Thanks, that helps. Knowing what’s in the way tells me where to start.",
       },
       {
         id: "success",
@@ -246,7 +251,7 @@ const COPY = {
         reacts: {
           "Strategic thinking": "That’s the skill that most separates the next level from this one: less how, more why and what next.",
           "Executive presence": "Presence is mostly clarity under pressure: short answers, a clear view, calm in the room. It can be practised.",
-          "Influence without authority": "Essential once your work crosses teams. It’s built one relationship at a time, and your plan can help with that.",
+          "Influence without authority": "Essential once your work crosses teams. It’s built one relationship at a time, and ExecEngine can help with that.",
           "Building a stronger team": "A strong team is what frees you for bigger work, and senior leaders notice who builds one.",
           "Commercial and financial sense": "Speaking in revenue and cost is how ideas get funded. Well worth building now.",
           "Speaking to the board and C-suite": "Few people get practice at this before they need it, so practising early sets you apart.",
@@ -278,6 +283,23 @@ const COPY = {
     /** Broader ones, for going deeper once Eric's are answered (on the way to a direction, say). */
     broader: [
       {
+        // Goals, the first of the four boxes on Presence.
+        id: "goals",
+        ask: "What are your goals for the next year or two?",
+        label: "Goals",
+        clause: (a) => `I want to ${lowerFirst(a)}.`,
+        options: [
+          "Step into the next title",
+          "Lead a bigger team",
+          "Be known beyond my own team",
+          "Lead a major initiative",
+          "Move to another part of the company",
+          "Build my name outside the company",
+        ],
+        reacts: {},
+        heard: "Good. That gives us something clear to aim at.",
+      },
+      {
         // Erik Lite: Core Strengths, one of the three things Add Details covers (Erik, 2 Dec).
         id: "strengths",
         ask: "What would you say is your core strength?",
@@ -292,7 +314,7 @@ const COPY = {
           "Building relationships",
         ],
         reacts: {
-          "Strategic thinking": "That’s the strength the next level runs on. Your plan will help you show it, not just use it.",
+          "Strategic thinking": "That’s the strength the next level runs on. I’ll help you show it, not just use it.",
           "Getting things done": "A strong base. Leaders trust people who deliver; the next step is being known for the why as well as the how.",
           "Developing people": "That one travels well. Senior leaders notice who makes the people around them better.",
           "Clear communication": "Underrated and valuable. Clarity is what senior leaders want most from the people around them.",
@@ -334,12 +356,12 @@ const COPY = {
           })[a] ?? (a === "No set date" ? "" : `By when: ${lowerFirst(a)}.`),
         options: ["Within a year", "In one to two years", "In three years or more", "No set date"],
         reacts: {
-          "Within a year": "A year is focused. I’ll keep your plan tight.",
+          "Within a year": "A year is focused. I’ll keep things tight.",
           "In one to two years": "That leaves room to build your case properly.",
           "In three years or more": "A long view: room to build your name as well as your record.",
-          "No set date": "That’s fine. Your plan works on momentum, not deadlines.",
+          "No set date": "That’s fine. We’ll work on momentum, not deadlines.",
         },
-        heard: "Got it. I’ll pace your plan to match.",
+        heard: "Got it. I’ll pace things to match.",
       },
       {
         id: "known",
@@ -360,22 +382,36 @@ const COPY = {
   },
   cta: "Continue",
   /** While ExecEngine writes her north star, after Continue. */
-  /** Under her statement: into her plan. */
+  /** Under her statement: into the Main Hub. */
   start: "Get started",
-  /** Her resume, on the page with the two questions (Kate, 2 Dec), not asked in the conversation. */
-  resume: {
-    ask: "Add your resume",
-    why: "ExecEngine reads it for what you’ve done, so your statement and your plan start from your record, not a blank page.",
-    choose: "Choose your resume",
-    note: "PDF or Word. Only you and ExecEngine see it.",
-    file: "Resume.pdf",
-    reading: "Reading your resume",
+  /** Her story so far, optional, on the screen about where she is now: LinkedIn screenshots or her
+   *  resume, whichever tells her story best. LinkedIn first. */
+  story: {
+    ask: "Add your story so far",
+    why: "Your LinkedIn profile or your resume: whichever tells the best story of you and your path to date.",
+    privacy: "Only you and ExecEngine see it. Your company never does.",
     read: "Three things stand out:",
     remove: "Remove",
-    removeLabel: "Remove your resume",
-    label: "From your resume",
-    /** What the sample resume gives: a tenure the statement uses, and three lines for the card. */
-    tenure: "fourteen years in operations",
+    /** The prototype reads nothing: choosing one "attaches" a sample. */
+    kinds: {
+      linkedin: {
+        choose: "LinkedIn screenshots",
+        note: "Add several at once",
+        files: ["LinkedIn profile 1.png", "LinkedIn profile 2.png", "LinkedIn profile 3.png"],
+        added: "3 screenshots of your LinkedIn profile",
+        reading: "Reading your LinkedIn",
+        removeLabel: "Remove your LinkedIn screenshots",
+      },
+      resume: {
+        choose: "Resume",
+        note: "PDF or Word",
+        files: ["Resume.pdf"],
+        added: "Resume.pdf",
+        reading: "Reading your resume",
+        removeLabel: "Remove your resume",
+      },
+    },
+    /** What the sample gives: three lines for the card, the first going into her statement. */
     facts: [
       "Fourteen years in operations, the last five leading teams",
       "Led a 40-person team through a merger",
@@ -384,25 +420,13 @@ const COPY = {
   },
   /** Step 5, under her statement. */
   build: {
-    ask: "Want ExecEngine to build your plan from this and get started, or go deeper first?",
-    // Erik Lite: it opens the chat, as Ask or go does elsewhere.
     deeper: "Refine It",
-    edit: "Edit it",
-    sharpened: "That’s your north star now. Build your plan from it, or keep going?",
-    kept: "No change, then. Build your plan from it, or edit it?",
-    edited: "Got it, in your words. Build your plan from it?",
-    editLabel: "Your north star, in your words",
-    save: "Save it",
-    cancel: "Cancel",
-    saidDeeper: "Go deeper",
-    saidEdit: "Edit it",
-    saidSaved: "Saved my edit",
   },
   statement: {
     label: "Your north star",
     usesLabel: "What it does",
     uses: [
-      "Steers your plan: what you work on each day, and what ExecEngine brings you.",
+      "Steers what ExecEngine brings you: the insights, opportunities and guidance you see.",
       "Changes when you do. Edit it any time, and ExecEngine adjusts your course to match.",
     ],
   },
@@ -424,10 +448,11 @@ const asAgent = (q: DeeperQuestion) => ({
 /** Eric's questions, for I can't decide. */
 const AGENT_QUESTIONS = COPY.deeper.questions.map(asAgent);
 
-/** Erik Lite: what Add Details asks about, in order. */
-const DETAIL_TOPICS = ["strengths", "impact", "obstacle"] as const;
-/** Their names on the Refine It sheet. */
+/** What Refine It asks about, in Presence's order: its four boxes. */
+const DETAIL_TOPICS = ["goals", "strengths", "impact", "obstacle"] as const;
+/** Their names on the Refine It sheet, as Presence heads its boxes. */
 const REFINE_TOPICS: Record<(typeof DETAIL_TOPICS)[number], string> = {
+  goals: "Goals",
   strengths: "Core Strengths",
   impact: "Leadership Impact",
   obstacle: "Biggest Obstacles",
@@ -436,27 +461,11 @@ const REFINE_TOPICS: Record<(typeof DETAIL_TOPICS)[number], string> = {
 /** Every question going deeper can ask, Eric's first. */
 const ALL_DEEPER: DeeperQuestion[] = [...COPY.deeper.questions, ...COPY.deeper.broader];
 
-/** Her statement, in her voice: "I'm a director, with fourteen years in operations, and I want to
- *  take on a bigger leadership role." Without a role it starts from her record or her direction.
- *  A typed direction that starts "I want to" is not said twice. */
-export function statementFor(role: string, direction: string, tenure?: string): string {
-  const toward = lowerFirst(direction.trim().replace(/^i(’d|'d| would)? (want|like) to /i, "").replace(/[.]$/, ""));
-  if (role) {
-    // A listed role reads in lower case; her own words stay as she wrote them ("VP of Operations").
-    const listed = (COPY.role.options as readonly string[]).includes(role);
-    const said = listed ? lowerFirst(role) : role;
-    const article = /^(a|an|the)\s/i.test(said) ? "" : /^[aeiou]/i.test(said) ? "an " : "a ";
-    return `I’m ${article}${said}${tenure ? `, with ${tenure}` : ""}, and I want to ${toward}.`;
-  }
-  if (tenure) return `With ${tenure}, I want to ${toward}.`;
-  return `I want to ${toward}.`;
-}
-
 function reducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/** Reading a resume takes a little longer. */
+/** Reading her story so far takes a little longer. */
 const READ_MS = 1600;
 
 export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: NorthStarAnswers) => void }) {
@@ -485,8 +494,9 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   const [step, setStep] = useState<Step>("gathered");
   // While ExecEngine writes her north star, between Continue and the screen.
   const [thinking, setThinking] = useState(false);
-  const [resume, setResume] = useState(false);
-  const [reading, setReading] = useState(false);
+  // Her story so far: which she added, and which is being read.
+  const [story, setStory] = useState<StoryKind | null>(null);
+  const [reading, setReading] = useState<StoryKind | null>(null);
   const resumeBox = useRef<HTMLDivElement>(null);
   const dropButton = useRef<HTMLButtonElement>(null);
   // Steps 5 and 6: her statement once she has gone deeper or edited it, the answers going deeper
@@ -531,19 +541,19 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   }
 
   /** A stand-in for the file picker: the prototype reads nothing, so choosing "attaches" a sample. */
-  function addResume() {
-    setReading(true);
+  function addStory(kind: StoryKind) {
+    setReading(kind);
     const done = () => {
-      setReading(false);
-      setResume(true);
+      setReading(null);
+      setStory(kind);
       window.requestAnimationFrame(() => resumeBox.current?.focus());
     };
     if (reducedMotion()) return done();
     window.setTimeout(done, READ_MS);
   }
 
-  function removeResume() {
-    setResume(false);
+  function removeStory() {
+    setStory(null);
     window.requestAnimationFrame(() => dropButton.current?.focus());
   }
 
@@ -562,13 +572,13 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
     }
   }, [talking, step, thinking]);
 
-  // Erik Lite: her record, when she added her resume, goes into her north star as it reads.
-  const record = resume ? lowerFirst(COPY.resume.facts[0]) : undefined;
+  // Her record, when she added her story so far, goes into her north star as it reads.
+  const record = story ? lowerFirst(COPY.story.facts[0]) : undefined;
   const said = direction ? sharpenedFor({ role, direction, picks, typed, record }, deeper) : "";
   const statement = shaped ?? said;
   const stated = talking && !thinking && (step === "done" || step === "editing");
-  // Erik Lite: Refine It asks Core Strengths, Leadership Impact and Biggest Obstacles, in that
-  // order, on one sheet (Erik, 2 Dec). Each can be left blank.
+  // Refine It asks Goals, Core Strengths, Leadership Impact and Biggest Obstacles, in Presence's
+  // order, on one sheet. Each can be left blank.
   const refineQuestions = DETAIL_TOPICS.map((id) => ALL_DEEPER.find((q) => q.id === id)!).map((q) => ({
     id: q.id,
     topic: REFINE_TOPICS[q.id as (typeof DETAIL_TOPICS)[number]],
@@ -594,28 +604,32 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
     setStep("done");
   }
 
-  // Her resume, optional, on the screen about where she is now.
-  const resumeSection = (
-    <section className="north__question north__resume" style={{ "--i": 1 } as CSSProperties} aria-labelledby="north-resume-label">
+  // Her story so far, optional, on the screen about where she is now.
+  const S = COPY.story;
+  const storySection = (
+    <section className="north__question north__resume" style={{ "--i": 1 } as CSSProperties} aria-labelledby="north-story-label">
       <div className="north__resume-head">
-        <h2 className="field__label" id="north-resume-label">
-          {COPY.resume.ask}
+        <h2 className="field__label" id="north-story-label">
+          {S.ask}
         </h2>
         <p className="field__hint">{COPY.optional}</p>
       </div>
+      <p className="field__hint north__story-why" id="north-story-why">
+        {S.why}
+      </p>
       <div aria-live="polite">
-        {resume ? (
+        {story ? (
           <div className="north__resume-read" ref={resumeBox} tabIndex={-1}>
             <div className="north__resume-file">
-              <Icon name="document" />
-              <span className="north__resume-name">{COPY.resume.file}</span>
-              <button type="button" className="link north__resume-remove" onClick={removeResume} aria-label={COPY.resume.removeLabel}>
-                {COPY.resume.remove}
+              <Icon name={STORY_ICONS[story]} />
+              <span className="north__resume-name">{S.kinds[story].added}</span>
+              <button type="button" className="link north__resume-remove" onClick={removeStory} aria-label={S.kinds[story].removeLabel}>
+                {S.remove}
               </button>
             </div>
-            <p className="north__resume-lead">{COPY.resume.read}</p>
+            <p className="north__resume-lead">{S.read}</p>
             <ul className="north__facts">
-              {COPY.resume.facts.map((fact, index) => (
+              {S.facts.map((fact, index) => (
                 <li key={fact} className="north__line north__line--quiet" style={{ "--i": index } as CSSProperties}>
                   {fact}
                 </li>
@@ -624,7 +638,7 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
           </div>
         ) : reading ? (
           <p className="north__resume-reading">
-            {COPY.resume.reading}
+            {S.kinds[reading].reading}
             <span aria-hidden="true" className="north__dots">
               <span />
               <span />
@@ -633,17 +647,30 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
           </p>
         ) : null}
       </div>
-      {resume || reading ? null : (
-        <div className="north__upload">
-          <button type="button" ref={dropButton} className="north__drop" aria-describedby="north-upload-note" onClick={addResume}>
-            <Icon name="upload" />
-            {COPY.resume.choose}
-          </button>
-          <p className="north__note" id="north-upload-note">
-            {COPY.resume.note}
-          </p>
+      {story || reading ? null : (
+        <div className="north__upload north__upload--two">
+          {STORY_KINDS.map((kind, index) => (
+            <button
+              key={kind}
+              type="button"
+              ref={index === 0 ? dropButton : undefined}
+              className="north__drop north__drop--story"
+              aria-describedby="north-story-why"
+              onClick={() => addStory(kind)}
+            >
+              <Icon name={STORY_ICONS[kind]} />
+              <span className="north__drop-text">
+                <span className="north__drop-title">{S.kinds[kind].choose}</span>
+                <span className="north__drop-note">{S.kinds[kind].note}</span>
+              </span>
+            </button>
+          ))}
         </div>
       )}
+      <p className="north__privacy">
+        <Icon name="lock" size={16} />
+        {S.privacy}
+      </p>
     </section>
   );
 
@@ -666,7 +693,7 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
     : stated && step === "done"
       ? {
           primaryLabel: COPY.start,
-          onPrimary: () => onDone({ role, direction, source, deeper: { ...deeper, ...sharpened }, resume, statement }),
+          onPrimary: () => onDone({ role, direction, source, deeper: { ...deeper, ...sharpened }, story, statement }),
         }
       : {};
 
@@ -691,8 +718,8 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
             </>
           )}
           {talking || stage === "intro" ? (
-            <ul className="north__gives" aria-label="What your plan gives you">
-              {COPY.planGives.map((give, index) => (
+            <ul className="north__gives" aria-label={COPY.givesLabel}>
+              {COPY.gives.map((give, index) => (
                 <li key={give} style={{ "--i": index } as CSSProperties}>
                   <Icon name={GIVES_ICONS[index]} size={16} className="north__gives-icon" />
                   {give}
@@ -755,7 +782,7 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
               onChange={(event) => setRoleText(event.target.value)}
             />
           </div>
-          {resumeSection}
+          {storySection}
         </div>
       )}
 
@@ -831,7 +858,7 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
 
       {talking ? (
         <>
-          {/* Refine It: three questions on a sheet from the foot of the screen (Erik, 2 Dec). */}
+          {/* Refine It: four questions on a sheet from the foot of the screen. */}
           <NorthStarRefine
             key={`refine-${round}`}
             open={refineOpen}

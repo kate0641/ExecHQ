@@ -1,16 +1,24 @@
 import { useMemo, useSyncExternalStore } from "react";
 
 /**
- * Her north star, carried from ExecEngine's onboarding into the Main Hub. Kept in this browser
- * only, like the rest of the prototype's state, under a key of its own so Erik Lite's is left alone.
+ * Her north star and what she told onboarding, carried into the Main Hub's Presence. Kept in this
+ * browser only, like the rest of the prototype's state, under a key of its own so Erik Lite's is
+ * left alone.
  */
 const STORAGE_KEY = "exechq-execengine-north-star";
 
 export interface NorthStarSaved {
-  /** Her statement as onboarding closed it. */
+  /** Her statement as onboarding closed it: Presence's Your direction. */
   statement: string;
-  /** The direction she set there. */
+  /** Where she said she wants to go: Presence's aspired role. */
   direction: string;
+  /** Her role today, as she typed it. */
+  role: string;
+  /** Refine It's four answers, Presence's four boxes. Empty when she skipped one. */
+  goals: string[];
+  strengths: string[];
+  impact: string[];
+  obstacles: string[];
 }
 
 const listeners = new Set<() => void>();
@@ -37,15 +45,24 @@ const subscribe = (listener: () => void) => {
   return () => listeners.delete(listener);
 };
 
+const strings = (value: unknown): string[] => (Array.isArray(value) ? value.filter((x): x is string => typeof x === "string") : []);
+
 /** What onboarding saved, or null before the browser is read or when she has not been through it. */
 export function useNorthStar(): NorthStarSaved | null {
   const raw = useSyncExternalStore(subscribe, read, () => "");
   return useMemo(() => {
     try {
-      const saved = JSON.parse(raw) as Partial<NorthStarSaved>;
-      return typeof saved.statement === "string" && typeof saved.direction === "string"
-        ? { statement: saved.statement, direction: saved.direction }
-        : null;
+      const saved = JSON.parse(raw) as Partial<Record<keyof NorthStarSaved, unknown>>;
+      if (typeof saved.statement !== "string" || typeof saved.direction !== "string") return null;
+      return {
+        statement: saved.statement,
+        direction: saved.direction,
+        role: typeof saved.role === "string" ? saved.role : "",
+        goals: strings(saved.goals),
+        strengths: strings(saved.strengths),
+        impact: strings(saved.impact),
+        obstacles: strings(saved.obstacles),
+      };
     } catch {
       return null;
     }

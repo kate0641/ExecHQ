@@ -126,6 +126,8 @@ export const PRESENCE_LAYOUT_COPY = {
   cancel: "Cancel",
   perLine: "One per line",
   roleDetail: "What the role means to you",
+  /** A box she skipped in onboarding. Stage 3 of the onboarding work designs this properly. */
+  notAdded: "Not added yet.",
   deeper: "Go deeper",
   deeperName: (box: string) => `Go deeper on ${box}`,
   signals: "Your signals",
