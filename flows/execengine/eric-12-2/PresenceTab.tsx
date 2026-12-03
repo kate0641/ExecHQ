@@ -7,8 +7,9 @@ import { NumberField } from "@/components/form/NumberField";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { nextRole, useNorthStar, type NorthStarSaved } from "@/flows/execengine/north-star";
+import { whenPhrase } from "@/lib/loop";
 import { useLoop } from "@/lib/loop-store";
-import { saveSignalReport, useSignalReports } from "@/lib/signal-reports";
+import { noteWins, saveSignalReport, useNotedWins, useSignalReports } from "@/lib/signal-reports";
 import { signalRows, withAdded } from "@/lib/presence";
 import { useAddedPresence, useBaseline, useCurrent } from "@/lib/presence-store";
 import {
@@ -21,6 +22,7 @@ import {
   type SignalSourceId,
   type WhoBoxId,
 } from "@/mock/eric";
+import { signalWins, type SignalWin } from "./signal-wins";
 
 const num = (s: string | number) => (typeof s === "number" ? s : Number(String(s).replace(/[^\d.-]/g, "")) || 0);
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -289,8 +291,22 @@ function PresenceTabInner({
         )
       : null;
 
-  function startUpdating() {
-    setNumDraft(Object.fromEntries(signals.map((s) => [s.id, s.now === null ? "" : String(s.now)])));
+  // A win she logged elsewhere (a pitch that went well, a post she published) that her signals
+  // don't show yet: one reminder at a time, newest first, until she adds it or sets it aside.
+  const noted = useNotedWins(reportsFor);
+  const startedOn = saved ? loop.today : loop.account.plan.startedOn;
+  const win = signalWins(loop.records, startedOn).find((w) => !noted.includes(w.id));
+  const winSignal = win ? signals.find((s) => s.id === win.signal)! : null;
+  const [adding, setAdding] = useState<string | null>(null);
+
+  // Opening the form for a win raises that signal by one, ready to save.
+  function startUpdating(from?: SignalWin) {
+    setNumDraft(
+      Object.fromEntries(
+        signals.map((s) => [s.id, from?.signal === s.id ? String((s.now ?? 0) + 1) : s.now === null ? "" : String(s.now)])
+      )
+    );
+    setAdding(from?.id ?? null);
     setNews("");
     setUpdating(true);
   }
@@ -308,6 +324,7 @@ function PresenceTabInner({
         saveSignalReport(reportsFor, s.id, { now, start: mine[s.id]?.start ?? (s.now === null ? now : undefined) });
       }
       setJustGrew(gains);
+      if (adding) noteWins(reportsFor, [adding]);
       setNews(gains.length ? `${L.updated} ${SD.goodJob} ${SD.justGrew(gains)}` : L.updated);
     }
     setUpdating(false);
@@ -409,6 +426,36 @@ function PresenceTabInner({
           <span className="eric-section__text">{L.since(since)}</span>
         </div>
 
+        {win && winSignal && !updating ? (
+          <section className="presence-win" aria-labelledby="presence-win">
+            <h4 className="eric-signal__label" id="presence-win">
+              <Icon name="bell" size={16} />
+              {SD.winLabel}
+            </h4>
+            <p>
+              {win.kind === "post"
+                ? SD.winPost(win.name, whenPhrase(win.on, loop.today))
+                : SD.winPitch(win.name, whenPhrase(win.on, loop.today), winSignal.label)}
+            </p>
+            <div className="who-box__actions">
+              <Button variant="primary" size="sm" onClick={() => startUpdating(win)}>
+                {SD.addIt}
+                <span className="u-visually-hidden">{SD.addItName(winSignal.label).slice(SD.addIt.length)}</span>
+              </Button>
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => {
+                  noteWins(reportsFor, [win.id]);
+                  updateButton.current?.focus();
+                }}
+              >
+                {SD.notNow}
+                <span className="u-visually-hidden">{SD.notNowName(winSignal.label).slice(SD.notNow.length)}</span>
+              </Button>
+            </div>
+          </section>
+        ) : null}
         <section className="card presence-signals" aria-labelledby="presence-signals">
           <h4 className="who-box__heading" id="presence-signals">
             {L.signals}
@@ -460,7 +507,7 @@ function PresenceTabInner({
                 ))}
               </ul>
               <div>
-                <button type="button" ref={updateButton} className="btn btn--secondary btn--sm" onClick={startUpdating}>
+                <button type="button" ref={updateButton} className="btn btn--secondary btn--sm" onClick={() => startUpdating()}>
                   <Icon name="pencil" size={16} />
                   {L.update}
                 </button>
@@ -506,7 +553,7 @@ function PresenceTabInner({
           {missing.length ? (
             <p className="presence-read__missing">
               {SD.missing(missing.map((s) => s.label))}{" "}
-              <button type="button" className="link link--standalone" onClick={startUpdating}>
+              <button type="button" className="link link--standalone" onClick={() => startUpdating()}>
                 {SD.addMissing}
               </button>
             </p>

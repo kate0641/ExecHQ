@@ -11,7 +11,8 @@ const STORAGE_KEY = "exechq-execengine-signal-reports";
 export type SignalReport = { now?: number; start?: number };
 export type SignalReports = Partial<Record<string, SignalReport>>;
 export type ReportsFor = "onboarded" | "sample";
-type Stored = Partial<Record<ReportsFor, SignalReports>>;
+/** Also, by id, the wins logged elsewhere she has been reminded of and added or set aside. */
+type Stored = Partial<Record<ReportsFor, SignalReports>> & { noted?: Partial<Record<ReportsFor, string[]>> };
 
 const listeners = new Set<() => void>();
 
@@ -51,6 +52,20 @@ export function useSignalReports(who: ReportsFor): SignalReports {
   return useMemo(() => parse(raw)[who] ?? {}, [raw, who]);
 }
 
+const NONE: string[] = [];
+
+/** The wins she has added to her signals or set aside, so each reminder shows once. */
+export function useNotedWins(who: ReportsFor): readonly string[] {
+  const raw = useSyncExternalStore(subscribe, read, () => "");
+  return useMemo(() => parse(raw).noted?.[who] ?? NONE, [raw, who]);
+}
+
+export function noteWins(who: ReportsFor, ids: string[]) {
+  const stored = parse(read());
+  const noted = stored.noted?.[who] ?? [];
+  write({ ...stored, noted: { ...stored.noted, [who]: [...new Set([...noted, ...ids])] } });
+}
+
 export function saveSignalReport(who: ReportsFor, id: string, report: SignalReport) {
   const stored = parse(read());
   write({ ...stored, [who]: { ...stored[who], [id]: report } });
@@ -60,5 +75,5 @@ export function saveSignalReport(who: ReportsFor, id: string, report: SignalRepo
 export function resetSignalReports(who?: ReportsFor) {
   if (!who) return write({});
   const stored = parse(read());
-  write({ ...stored, [who]: {} });
+  write({ ...stored, [who]: {}, noted: { ...stored.noted, [who]: [] } });
 }

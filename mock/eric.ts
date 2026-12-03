@@ -145,6 +145,14 @@ export const SIGNAL_DATA_COPY = {
   missing: (labels: string[]) => `Add your ${and(labels)} too, so ExecEngine sees the whole picture.`,
   addMissing: "Add your numbers",
   needs: "Add a few of your numbers and ExecEngine will say where your effort counts most.",
+  /** A win she logged elsewhere that her signals don't show yet. */
+  winLabel: "To add to your signals",
+  winPitch: (name: string, when: string, signal: string) => `You said ${name} landed ${when}. Add it to ${signal}?`,
+  winPost: (name: string, when: string) => `You published ${name} ${when}. Add it to Blogs?`,
+  addIt: "Add it",
+  addItName: (signal: string) => `Add it to ${signal}`,
+  notNow: "Not now",
+  notNowName: (signal: string) => `Not now: don’t add it to ${signal}`,
 };
 
 /**
