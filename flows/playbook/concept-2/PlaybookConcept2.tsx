@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState, type ReactNode } from "react";
+import { Suspense, useState, type ReactNode } from "react";
 import { LibraryFolder } from "@/components/playbook/LibraryFolder";
+import { rank } from "@/components/playbook/LibrarySearch/LibrarySearch";
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { Icon } from "@/components/primitives/Icon";
 import { ToolPicker } from "@/components/playbook/ToolPicker";
@@ -13,25 +14,13 @@ import { conceptHref } from "@/lib/manifest";
 import { useViewport } from "@/lib/viewport-context";
 import type { ArtifactKind } from "@/mock/loop";
 import { LIBRARY_COPY, POSITIONING_FILTERS, STATUS_FILTERS, TOOL_ORDER, TOOLS } from "@/mock/playbook";
-import { Logo } from "@/components/primitives/Logo";
-import { ERIC_COPY, ERIC_TABS, type EricTabId, type WelcomePart } from "@/mock/eric";
-import { TITLE_ID, useLead, usePlaybookPage } from "../usePlaybookPage";
-import { GrowthAdvisorTab } from "./GrowthAdvisorTab";
-import type { OwnItem } from "./AddOwn";
-import { InsightsTab, type Deadline } from "./InsightsTab";
-import { LibraryTab } from "./LibraryTab";
-import { PresenceTab, type PresenceGo } from "./PresenceTab";
-import { showWelcomeAgain, useWelcome, Welcome, WELCOME_HEADING } from "./Welcome";
-import { ProfileTab } from "./ProfileTab";
+import { useLead, usePlaybookPage } from "../usePlaybookPage";
 
 const F = LIBRARY_COPY.folders;
 const OPEN_HEADING = "library-folder-open";
 const ALL = "all";
+const TABS = "library-web";
 const STATUS_TABS = "library-status";
-const ERIC_TABS_ID = "eric-sections";
-
-/** Where a button sent her: the Pitch Builder on a target, opportunities of a kind, or a folder. */
-type Sent = PresenceGo | { tab: "library"; kind?: ArtifactKind };
 
 /** "3 · 2 drafts · 1 waiting to hear": how many, and where they stand. */
 /**
@@ -136,47 +125,8 @@ function Concept2Page() {
   const params = useSearchParams();
   const asked = params.get("folder") as ArtifactKind | null;
   const known = asked && TOOL_ORDER.includes(asked) ? asked : null;
-  // A folder named in the address opens on the Content Library.
-  const [ericTab, setEricTab] = useState<EricTabId>(known ? "library" : "presence");
-  // The rail closes to its icons, so the tab's content gets the width.
-  const [railOpen, setRailOpen] = useState(true);
-  // Where a button on Presence sent her: the Pitch Builder on a target, or opportunities of a kind.
-  const [sent, setSent] = useState<Sent | null>(null);
-  // What she saved in Insights: the Content Library lists it too.
-  const [saved, setSaved] = useState<string[]>([]);
-  const toggleSave = (id: string) => setSaved((all) => (all.includes(id) ? all.filter((x) => x !== id) : [id, ...all]));
-  // What she added to the library herself, her deadlines, and the sources she stopped.
-  const [own, setOwn] = useState<OwnItem[]>([]);
-  const [deadlines, setDeadlines] = useState<Deadline[]>([]);
-  const [dropped, setDropped] = useState<string[]>([]);
-  // The welcome: her first visits, until she closes it.
-  const [welcomeShown, closeWelcome] = useWelcome();
-
-  /** A button opens another tab, set up for it, and focus moves to its heading, or to the part of
-   *  it the button named. */
-  function go(to: Sent | { tab: "presence" }, focusId = "eric-panel-heading") {
-    setSent(to.tab === "presence" ? null : to);
-    setEricTab(to.tab);
-    setArrived((n) => ({ n: n.n + 1, id: focusId }));
-  }
-  // Once the tab it opened has rendered, focus moves to where it was sent.
-  const [arrived, setArrived] = useState({ n: 0, id: "eric-panel-heading" });
-  useEffect(() => {
-    if (!arrived.n) return;
-    const target = document.getElementById(arrived.id);
-    if (!target) return;
-    if (!target.matches("a, button, input, [tabindex]")) target.setAttribute("tabindex", "-1");
-    target.focus({ preventScroll: true });
-    target.scrollIntoView({ block: "center", behavior: "smooth" });
-  }, [arrived]);
-
-  /** A line of the welcome opens what it describes. */
-  function openPart(part: WelcomePart) {
-    if (part === "signals") go({ tab: "presence" }, "presence-where");
-    else if (part === "goals") go({ tab: "presence" }, "who-goals-heading");
-    else if (part === "positioning") go({ tab: "library", kind: "positioning" });
-    else go({ tab: "insights" });
-  }
+  const [tab, setTab] = useState<string>(known ?? ALL);
+  const [query, setQuery] = useState("");
 
   const folders = TOOL_ORDER.map((kind) => {
     const items = p.all.filter((i) => i.record.kind === kind);
@@ -210,91 +160,77 @@ function Concept2Page() {
   );
 
   if (!compact) {
-    const section = ERIC_TABS.find((t) => t.id === ericTab) ?? ERIC_TABS[0];
-    // Eric, 2 Dec: on web the Playbook is ExecEngine's home. The logo heads a column of five
-    // tabs; the library is one of them, Content Library.
+    const q = query.trim().toLowerCase();
+    const found = q
+      ? p.all
+          .map((item, i) => ({ item, i, r: rank({ id: item.record.id, title: item.record.title, detail: "", text: `${item.preview} ${item.tool}`, href: "" }, q) }))
+          .filter((x) => x.r >= 0)
+          .sort((a, b) => a.r - b.r || a.i - b.i)
+          .map((x) => x.item)
+      : [];
+    const chosen = folders.find((f) => f.kind === tab);
     return (
-      <div className={["playbook-page playbook-page--c2 playbook-page--rail playbook-page--eric", railOpen ? null : "is-rail-closed"].filter(Boolean).join(" ")}>
-        <div className="playbook-rail eric-rail" id="eric-rail">
-          <header className="playbook-page__header eric-rail__head">
-            <h1 className="playbook-page__title eric-logo" id={TITLE_ID} tabIndex={-1}>
-              <Logo />
-            </h1>
-            <button
-              type="button"
-              className="eric-rail__toggle"
-              aria-expanded={railOpen}
-              aria-controls="eric-rail"
-              onClick={() => setRailOpen((open) => !open)}
-            >
-              <Icon name="sidebar" size={20} />
-              <span className="u-visually-hidden">{railOpen ? ERIC_COPY.closeRail : ERIC_COPY.openRail}</span>
-            </button>
-          </header>
-          <LibraryTabs
-            tabs={ERIC_TABS}
-            value={section.id}
-            onChange={(id) => {
-              setSent(null);
-              setEricTab(id as EricTabId);
-            }}
-            label={ERIC_COPY.tabsLabel}
-            idBase={ERIC_TABS_ID}
-            orientation="vertical"
-            className="eric-tabs"
-          />
+      <div className="playbook-page playbook-page--c2 playbook-page--rail">
+        <div className="playbook-rail">
+          {p.header}
+          <ToolPicker layout="rail" lead={lead} hrefFor={(kind) => p.toolHref(kind)} />
         </div>
-        <div role="tabpanel" id={`${ERIC_TABS_ID}-panel`} aria-labelledby={`${ERIC_TABS_ID}-tab-${section.id}`} className="eric-panel">
-        {section.id === "presence" ? (
-          <PresenceTab
-            headingId="eric-panel-heading"
-            onGo={go}
-            welcome={
-              welcomeShown ? (
-                <Welcome
-                  onOpen={openPart}
-                  onClose={() => {
-                    closeWelcome();
-                    setArrived((n) => ({ n: n.n + 1, id: "eric-panel-heading" }));
-                  }}
+        <section className="library library--web" aria-labelledby={p.libraryId}>
+          <div className="library__header">
+            <h2 className="library__heading" id={p.libraryId}>
+              {LIBRARY_COPY.heading}
+            </h2>
+            {p.all.length ? (
+              <div className="library-search__field library__search">
+                <Icon name="search" size={20} className="library-search__icon" />
+                <input
+                  type="search"
+                  aria-label={LIBRARY_COPY.search}
+                  placeholder={LIBRARY_COPY.search}
+                  autoComplete="off"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  className="field__control library-search__input"
                 />
-              ) : null
-            }
-          />
-        ) : section.id === "advisor" ? (
-          <GrowthAdvisorTab key={(sent?.tab === "advisor" && sent.target) || "advisor"} headingId="eric-panel-heading" initialTarget={sent?.tab === "advisor" ? sent.target : undefined} />
-        ) : section.id === "insights" ? (
-          <InsightsTab key={(sent?.tab === "insights" && sent.kind) || "insights"} headingId="eric-panel-heading" initialKind={sent?.tab === "insights" ? sent.kind : undefined} onPitch={(target) => go({ tab: "advisor", target })} saved={saved} onToggleSave={toggleSave} deadlines={deadlines} onDeadlines={setDeadlines} dropped={dropped} onDropped={setDropped} />
-        ) : section.id === "profile" ? (
-          <ProfileTab
-            headingId="eric-panel-heading"
-            onPresence={() => go({ tab: "presence" })}
-            onShowWelcome={() => {
-              showWelcomeAgain();
-              go({ tab: "presence" }, WELCOME_HEADING);
-            }}
-          />
-        ) : section.id === "library" ? (
-          <LibraryTab
-            headingId="eric-panel-heading"
-            items={p.empty ? [] : p.all}
-            key={(sent?.tab === "library" && sent.kind) || "library"}
-            initialKind={(sent?.tab === "library" && sent.kind) || known || undefined}
-            artifactHref={p.artifactHref}
-            saved={saved}
-            own={own}
-            onAdd={(item) => setOwn((all) => [...all, item])}
-            onRemove={(id) => setOwn((all) => all.filter((x) => x.id !== id))}
-            onMake={() => go({ tab: "advisor" })}
-            onOpenInsights={() => go({ tab: "insights" })}
-          />
-        ) : (
-          <div className="eric-coming">
-            <h2 className="eric-panel__heading">{section.label}</h2>
-            <p className="eric-section__text">{ERIC_COPY.comingNext(section.label)}</p>
+              </div>
+            ) : null}
           </div>
-        )}
-        </div>
+          {/* Always present, so the count is announced as she types. */}
+          <p className={q ? "library__matches" : "u-visually-hidden"} aria-live="polite">
+            {q ? (found.length ? F.acrossFolders(found.length) : LIBRARY_COPY.searchSheet.noMatch(query.trim())) : ""}
+          </p>
+          {p.empty ??
+            (q ? (
+              p.list(found, { mixed: true })
+            ) : (
+              <>
+                <LibraryTabs
+                  tabs={[{ id: ALL, label: F.all, count: p.all.length }, ...folders.map((f) => ({ id: f.kind, label: f.name, count: f.items.length }))]}
+                  value={tab}
+                  onChange={setTab}
+                  label={F.tabs}
+                  idBase={TABS}
+                  orientation="vertical"
+                />
+                <div role="tabpanel" id={`${TABS}-panel`} aria-labelledby={`${TABS}-tab-${tab}`} className="library-folder-open">
+                  <FolderList
+                    key={tab}
+                    items={chosen ? chosen.items : p.all}
+                    list={p.list}
+                    mixed={!chosen}
+                    emptyBody={chosen ? F.emptyBody(TOOLS[chosen.kind].name) : F.empty}
+                    action={
+                      chosen ? (
+                        <Link href={p.toolHref(chosen.kind)} className="btn btn--secondary btn--sm library-folder-open__start">
+                          {TOOLS[chosen.kind].start}
+                        </Link>
+                      ) : undefined
+                    }
+                  />
+                </div>
+              </>
+            ))}
+        </section>
       </div>
     );
   }

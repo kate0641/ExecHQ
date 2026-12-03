@@ -414,6 +414,25 @@ export const prototypeConfig: PrototypeConfig = {
       ],
     },
     {
+      // ExecEngine as approved to go forward on 3 Dec: Eric 12/2, the product on the desktop.
+      // It began as the Playbook's web layout and has its own flow since 3 Dec.
+      slug: "execengine",
+      title: "ExecEngine",
+      sprint: 6,
+      chrome: "app",
+      webOnly: true,
+      description:
+        "The product on the desktop: a rail of five tabs, Presence & Signal Data, Growth Advisor, Insights & Opportunities, Content Library and Profile.",
+      concepts: [
+        {
+          slug: "eric-12-2",
+          title: "Eric 12/2",
+          summary:
+            "Eric's direction of 2 Dec, with Kate's edits of 3 Dec: a first-run welcome on Presence, a Pitch Builder that writes once she has chosen, deadlines and sources on Insights, and Add your own in the Content Library.",
+        },
+      ],
+    },
+    {
       // Kate, 2026-12-02: a whole copy of the product to cut down by hand.
       slug: "lite",
       archivedOn: "2026-12-03",

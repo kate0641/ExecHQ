@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { FlowList } from "@/components/hub/FlowList";
-import { WebLink } from "@/components/hub/WebLink";
 import { HubChrome } from "@/components/layout/HubChrome";
 import { ArchivedBadge, Badge } from "@/components/primitives/Badge";
 import { TextLink } from "@/components/primitives/TextLink";
@@ -72,16 +71,16 @@ export default function HubPage() {
             </li>
           ))}
           <li>
-            <WebLink href={conceptHref("playbook", "concept-2")} className="hub-tools__card">
-              <span className="t-eyebrow">Starting point</span>
+            <Link href={conceptHref("execengine", "eric-12-2")} className="hub-tools__card">
+              <span className="t-eyebrow">ExecEngine</span>
               <span className="hub-tools__card-title">Eric 12/2</span>
               <span className="hub-tools__card-description">
-                The Playbook on the desktop layout, where the work on Eric’s direction starts.
+                The product on the desktop, approved to go forward on 3 Dec.
               </span>
               <span className="hub-tools__card-count">
-                <Badge srPrefix="Opens on:">Desktop</Badge>
+                <Badge>Web only</Badge>
               </span>
-            </WebLink>
+            </Link>
           </li>
         </ul>
       </section>
