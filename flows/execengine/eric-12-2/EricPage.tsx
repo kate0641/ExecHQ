@@ -18,7 +18,7 @@ import { LibraryTab } from "./LibraryTab";
 import { PresenceTab, type PresenceGo } from "./PresenceTab";
 import { ProfileTab } from "./ProfileTab";
 import { CheckIn, Welcome } from "./Welcome";
-import { closeForThisVisit, useEricVisit } from "@/lib/eric-visit";
+import { useEricVisit } from "@/lib/eric-visit";
 
 const ERIC_TABS_ID = "eric-sections";
 
@@ -51,8 +51,7 @@ function EricPageInner() {
   const [own, setOwn] = useState<OwnItem[]>([]);
   const [deadlines, setDeadlines] = useState<Deadline[]>([]);
   const [dropped, setDropped] = useState<string[]>([]);
-  // The box on top of Insights & Opportunities, in the state the dock picked. Her first visit's can
-  // be closed until the next page load.
+  // The box on top of Insights & Opportunities, in the state the dock picked. It can't be closed.
   const visit = useEricVisit();
   const [checkIn, setCheckIn] = useState(false);
   // What she did or put off from the box in the state the dock picked: the next thing takes its
@@ -90,7 +89,7 @@ function EricPageInner() {
   }
 
   // On top of Insights & Opportunities, where she lands.
-  const welcome = visit && !visit.closed ? (
+  const welcome = visit ? (
     <Welcome
       state={visit.state}
       actions={{
@@ -102,10 +101,6 @@ function EricPageInner() {
         onPassed: setPassed,
       }}
       onOpen={openPart}
-      onClose={() => {
-        closeForThisVisit();
-        setArrived((n) => ({ n: n.n + 1, id: "eric-panel-heading" }));
-      }}
     />
   ) : null;
 

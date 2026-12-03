@@ -29417,34 +29417,8 @@ ul.north__upload {
   background-color: var(--color-surface-sunken);
 }
 
-.eric-welcome__close {
-  position: absolute;
-  top: var(--space-sm);
-  right: var(--space-sm);
-  display: grid;
-  place-items: center;
-  inline-size: var(--button-target);
-  block-size: var(--button-target);
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: none;
-  color: var(--color-text-secondary);
-  cursor: pointer;
-}
-
-.eric-welcome__close:hover {
-  background-color: var(--color-surface-hover);
-  color: var(--color-text-primary);
-}
-
-.eric-welcome__close:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
-}
-
 .eric-welcome__heading {
   margin: 0;
-  padding-inline-end: var(--space-2xl);
   font-family: var(--font-display);
   font-size: var(--text-xl);
   font-weight: var(--weight-semibold);
@@ -29535,10 +29509,6 @@ ul.north__upload {
 
 /* Every visit after her first: a short story with the one thing to do today. No close; Not now
    brings the next thing. Then a way down to the feed. */
-.eric-story .eric-welcome__heading {
-  padding-inline-end: 0;
-}
-
 .eric-story__tell {
   margin: 0;
   max-inline-size: 44rem;

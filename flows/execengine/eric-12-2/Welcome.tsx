@@ -40,28 +40,21 @@ export interface StoryActions {
 /**
  * The box at the top of Insights & Opportunities, in six states the dock picks (Kate 3 Dec). Her
  * first visit says what ExecEngine is, in Eric's words, with a card for each part: what it is and
- * the first thing she'd do there; Close hides it until the next page load. The others tell a short
- * story by name: what has happened and the one thing to do today, and can't be closed. Caught up is
- * when there is nothing left.
+ * the first thing she'd do there. The others tell a short story by name: what has happened and the
+ * one thing to do today. None of them can be closed. Caught up is when there is nothing left.
  */
 export function Welcome({
   state,
   onOpen,
-  onClose,
   actions,
 }: {
   state: EricBoxState;
   onOpen: (part: EricTabId) => void;
-  onClose: () => void;
   actions: StoryActions;
 }) {
   if (state !== "welcome") return <TodayStory state={state} {...actions} />;
   return (
     <section className="eric-welcome" aria-labelledby={WELCOME_HEADING}>
-      <button type="button" className="eric-welcome__close" onClick={onClose}>
-        <Icon name="close" size={20} />
-        <span className="u-visually-hidden">{C.close}</span>
-      </button>
       <h2 className="eric-welcome__heading" id={WELCOME_HEADING}>
         {C.heading}
       </h2>

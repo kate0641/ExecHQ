@@ -1009,7 +1009,6 @@ export const LIBRARY_PANE_COPY = {
 /** The box at the top of Insights & Opportunities, on every visit. On her first, what ExecEngine
  *  is, in Eric's words (2 Dec), with one row of links, one per part, in the rail's order. */
 export const WELCOME_COPY = {
-  close: "Close until your next visit",
   heading: "Navigate your career path with intention.",
   body: "ExecEngine helps you build personalized momentum toward your goals, whether that’s a broader role, fresh insight, or a new way to share your expertise and perspective. Here’s what each part does.",
   partsLabel: "The parts of ExecEngine",
