@@ -29396,6 +29396,72 @@ ul.north__upload {
   color: var(--color-text-secondary);
 }
 
+/* What the box leads with on a visit after her first: one alert, its icon, what it says and what she
+   can do about it. */
+.eric-alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  padding: var(--space-md);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-raised);
+}
+
+.eric-alert__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--space-2xl);
+  block-size: var(--space-2xl);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-sunken);
+  color: var(--color-text-primary);
+}
+
+.eric-alert__body {
+  flex: 1 1 20rem;
+  min-inline-size: 0;
+}
+
+.eric-alert__label {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  color: var(--color-text-secondary);
+}
+
+.eric-alert__text {
+  margin: var(--space-2xs) 0 0;
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-text-primary);
+}
+
+.eric-alert__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.eric-welcome__soon {
+  color: var(--color-text-secondary);
+}
+
+/* The weekly check-in's frame, until its questions are built. */
+.eric-check-in .sheet__panel {
+  max-inline-size: 32rem;
+}
+
+.eric-check-in__soon {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+}
+
 /* ---- The Main Hub's onboarding at each size (.exec-split on its account and north star screens;
    Erik Lite's, which shares the north star's classes, is left as it was).
    Web: split like the Welcome. The navy panel at the left holds the kicker, the title, the map and

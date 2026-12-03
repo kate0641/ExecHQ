@@ -1008,9 +1008,60 @@ export const WELCOME_COPY = {
   heading: "Navigate your career path with intention.",
   body: "ExecEngine helps you build personalized momentum toward your goals, whether that’s a broader role, fresh insight, or a new way to share your expertise and perspective. Start with today’s moves below.",
   partsLabel: "The parts of ExecEngine",
-  /** Every visit after her first. Its alert and today's moves come in the next two stages. */
+  /** Every visit after her first: one alert, then today's moves (still to come). */
   back: {
     heading: "Welcome back.",
-    body: "What’s new since your last visit, and today’s moves, will show here.",
+    movesSoon: "Today’s moves will show here.",
   },
+};
+
+/* --- The alert the box leads with, one a visit --- */
+
+export type EricAlertKind = "deadline" | "win" | "checkin" | "news";
+
+/** Most urgent first: the box leads with the first of these open on a visit (Kate 3 Dec). */
+export const ALERT_ORDER: readonly EricAlertKind[] = ["deadline", "win", "checkin", "news"];
+
+/**
+ * Which alerts are open on each sample visit after her first, playing in turn and then again, so a
+ * reviewer sees each kind lead by reloading. A win shows only when she has one her signals don't
+ * show yet; otherwise the next one leads.
+ */
+export const VISIT_ALERTS: readonly (readonly EricAlertKind[])[] = [
+  ["deadline", "news"],
+  ["win", "checkin", "news"],
+  ["checkin", "news"],
+  ["news"],
+];
+
+export const ALERT_COPY = {
+  icon: { deadline: "clock", win: "trend-up", checkin: "check", news: "bell" } as Record<EricAlertKind, IconName>,
+  label: {
+    deadline: "Deadline coming up",
+    win: "To add to your signals",
+    checkin: "Your weekly check-in",
+    news: "New in ExecEngine",
+  } as Record<EricAlertKind, string>,
+  /** The opportunity on her deadlines that is due soonest, in the sample. */
+  deadline: {
+    opportunity: "adtech-measurement-forum",
+    text: (name: string, deadline: string) => `${name}: ${deadline.charAt(0).toLowerCase()}${deadline.slice(1)}.`,
+  },
+  checkin: {
+    text: "A few minutes on your north star, and how your week went.",
+    action: "Start your check-in",
+  },
+  news: {
+    text: "You can now add your own work to the Content Library: a talk you gave, a podcast you were on, or something you wrote elsewhere.",
+    action: "Open the Content Library",
+  },
+};
+
+/** The weekly check-in: a modal over whatever page she is on. Its questions are still to come. */
+export const CHECK_IN_COPY = {
+  label: "Weekly check-in",
+  kicker: "Weekly check-in",
+  title: "How did your week go?",
+  soon: "Coming soon. Each week ExecEngine will go back over your north star with you, your goals, strengths, impact and obstacles, and ask how your week went.",
+  close: "Close the check-in",
 };

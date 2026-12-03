@@ -9,7 +9,7 @@ import { Icon } from "@/components/primitives/Icon";
 import { nextRole, saveRoleToday, updateNorthStar, useNorthStar, useRoleToday, type NorthStarSaved } from "@/flows/execengine/north-star";
 import { whenPhrase } from "@/lib/loop";
 import { useLoop } from "@/lib/loop-store";
-import { noteWins, saveSignalReport, useNotedWins, useSignalReports } from "@/lib/signal-reports";
+import { noteWins, saveSignalReport, useSignalReports } from "@/lib/signal-reports";
 import { signalRows, withAdded } from "@/lib/presence";
 import { useAddedPresence, useBaseline, useCurrent } from "@/lib/presence-store";
 import {
@@ -22,7 +22,8 @@ import {
   type SignalSourceId,
   type WhoBoxId,
 } from "@/mock/eric";
-import { signalWins, type SignalWin } from "./signal-wins";
+import { useOpenWin } from "./open-win";
+import type { SignalWin } from "./signal-wins";
 
 const num = (s: string | number) => (typeof s === "number" ? s : Number(String(s).replace(/[^\d.-]/g, "")) || 0);
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -153,7 +154,7 @@ function Editor({ children, onSave, onCancel, canSave }: { children: ReactNode; 
  * recommends. Who you are in the narrow column: her goals, strengths, impact and obstacles, each
  * box with Edit. No chat in V1, so no Go deeper.
  */
-export function PresenceTab(props: { headingId: string; onGo: (to: PresenceGo) => void }) {
+export function PresenceTab(props: { headingId: string; onGo: (to: PresenceGo) => void; openWin?: string | null; onOpenedWin?: () => void }) {
   // What she told onboarding, once the browser is read; until then, or without it, the sample.
   const saved = useNorthStar();
   return <PresenceTabInner key={saved ? "saved" : "sample"} saved={saved} {...props} />;
@@ -162,10 +163,15 @@ export function PresenceTab(props: { headingId: string; onGo: (to: PresenceGo) =
 function PresenceTabInner({
   headingId,
   onGo,
+  openWin,
+  onOpenedWin,
   saved,
 }: {
   headingId: string;
   onGo: (to: PresenceGo) => void;
+  /** A win she chose to add from the box on Insights: the form opens with it, once. */
+  openWin?: string | null;
+  onOpenedWin?: () => void;
   saved: NorthStarSaved | null;
 }) {
   const loop = useLoop();
@@ -317,8 +323,8 @@ function PresenceTabInner({
 
   // A win she logged elsewhere (a pitch that went well, a post she published) that her signals
   // don't show yet: one reminder at a time, newest first, until she adds it or sets it aside.
-  const noted = useNotedWins(reportsFor);
-  const win = signalWins(loop.records, startedOn).find((w) => !noted.includes(w.id));
+  // Read with the box on Insights, which can lead with the same one.
+  const { win } = useOpenWin();
   const winSignal = win ? signals.find((s) => s.id === win.signal)! : null;
   const [adding, setAdding] = useState<string | null>(null);
 
@@ -352,6 +358,15 @@ function PresenceTabInner({
     }
     setUpdating(false);
   }
+
+  // Sent from the box on Insights with a win: open the form with it, as Add it does here.
+  const openedWin = useRef(false);
+  useEffect(() => {
+    if (openedWin.current || !openWin || win?.id !== openWin) return;
+    openedWin.current = true;
+    startUpdating(win);
+    onOpenedWin?.();
+  });
 
   const listBox = (id: "goals" | "strengths" | "impact" | "obstacles", heading: string) => (
     <WhoBox

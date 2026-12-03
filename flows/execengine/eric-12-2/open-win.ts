@@ -1,0 +1,29 @@
+"use client";
+
+import { useNorthStar } from "@/flows/execengine/north-star";
+import { useLoop } from "@/lib/loop-store";
+import { noteWins, useNotedWins } from "@/lib/signal-reports";
+import { SIGNAL_SOURCES } from "@/mock/eric";
+import { signalWins, type SignalWin } from "./signal-wins";
+
+/**
+ * The win her signals don't show yet that she hasn't added or set aside: the newest, one at a time.
+ * Presence asks about it above her signals and the box on Insights can lead with it, so both read
+ * it here, and adding it or setting it aside in either place clears it in both.
+ */
+export function useOpenWin(): { win: SignalWin | null; signal: string; setAside: () => void } {
+  const loop = useLoop();
+  const saved = useNorthStar();
+  // She started the day she first finished onboarding (never later than the dock's today), else the
+  // sample's start.
+  const startedOn = saved
+    ? saved.startedOn && saved.startedOn <= loop.today
+      ? saved.startedOn
+      : loop.today
+    : loop.account.plan.startedOn;
+  const reportsFor = saved ? "onboarded" : "sample";
+  const noted = useNotedWins(reportsFor);
+  const win = signalWins(loop.records, startedOn).find((w) => !noted.includes(w.id)) ?? null;
+  const signal = win ? (SIGNAL_SOURCES.find((s) => s.id === win.signal)?.label ?? "") : "";
+  return { win, signal, setAside: () => (win ? noteWins(reportsFor, [win.id]) : undefined) };
+}
