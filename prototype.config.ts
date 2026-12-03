@@ -38,6 +38,10 @@ export interface Concept {
    *  it "Saved for V2" (or whichever version) in place of its status, and it
    *  stays on `main`. Only Kate sets it. */
   savedFor?: string;
+  /** Superseded: the day it was archived (ISO date). Its status is kept, so
+   *  an approved page still reads Approved, with Archived beside it, and it
+   *  still opens. On a flow it covers every concept. Only Kate archives. */
+  archivedOn?: string;
   /** On an experimental flow: the real page this one starts as. Until the
    *  experiment has its own copy in `flows/registry.tsx`, the real page is
    *  shown. Either way it takes that page's chrome, header and place in the
@@ -85,6 +89,9 @@ export interface Flow {
    *  `nav` is gone from the experiment. */
   experimental?: boolean;
   nav?: ExperimentNavItem[];
+  /** Superseded, the whole flow: the day it was archived (ISO date). See
+   *  `Concept.archivedOn`. */
+  archivedOn?: string;
   concepts: Concept[];
 }
 
@@ -107,6 +114,7 @@ export const prototypeConfig: PrototypeConfig = {
   flows: [
     {
       slug: "onboarding",
+      archivedOn: "2026-12-03",
       title: "Onboarding",
       sprint: 1,
       chrome: "minimal",
@@ -139,6 +147,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "login",
+      archivedOn: "2026-12-03",
       title: "Login",
       sprint: 2,
       chrome: "minimal",
@@ -157,6 +166,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "navigation",
+      archivedOn: "2026-12-03",
       title: "Navigation patterns",
       sprint: 2,
       chrome: "app",
@@ -175,6 +185,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "first-visit-tour",
+      archivedOn: "2026-12-03",
       title: "First-visit tour",
       sprint: 2,
       chrome: "app",
@@ -192,6 +203,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "homepage",
+      archivedOn: "2026-12-03",
       title: "Homepage",
       sprint: 2,
       chrome: "app",
@@ -210,6 +222,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "profile",
+      archivedOn: "2026-12-03",
       title: "Profile",
       sprint: 2,
       chrome: "app",
@@ -227,6 +240,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "plan",
+      archivedOn: "2026-12-03",
       title: "Plan",
       sprint: 3,
       chrome: "app",
@@ -248,6 +262,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "signals",
+      archivedOn: "2026-12-03",
       title: "Signal Picture",
       sprint: 3,
       chrome: "app",
@@ -269,6 +284,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "playbook",
+      archivedOn: "2026-12-03",
       title: "Playbook",
       sprint: 4,
       chrome: "app",
@@ -290,6 +306,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "playbook-flow",
+      archivedOn: "2026-12-03",
       title: "Playbook artifact flow",
       sprint: 4,
       chrome: "app",
@@ -307,6 +324,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "daily-briefing",
+      archivedOn: "2026-12-03",
       title: "Daily Briefing",
       sprint: 4,
       chrome: "app",
@@ -398,6 +416,7 @@ export const prototypeConfig: PrototypeConfig = {
     {
       // Kate, 2026-12-02: a whole copy of the product to cut down by hand.
       slug: "lite",
+      archivedOn: "2026-12-03",
       title: "ExecEngine Lite",
       sprint: 0,
       chrome: "app",
@@ -444,15 +463,15 @@ export const prototypeConfig: PrototypeConfig = {
       ],
       concepts: [
         { slug: "onboarding", title: "Onboarding", from: { flowSlug: "onboarding", conceptSlug: "concept-3" } },
-        { slug: "login", title: "Login", from: { flowSlug: "login", conceptSlug: "concept-1" } },
-        { slug: "home", title: "Home", from: { flowSlug: "homepage", conceptSlug: "concept-4b" } },
-        { slug: "tour", title: "First-visit tour", from: { flowSlug: "first-visit-tour", conceptSlug: "concept-1" } },
-        { slug: "plan", title: "Plan", from: { flowSlug: "plan", conceptSlug: "concept-3" } },
-        { slug: "signals", title: "Signal Picture", from: { flowSlug: "signals", conceptSlug: "concept-2" } },
-        { slug: "playbook", title: "Playbook", from: { flowSlug: "playbook", conceptSlug: "concept-2" } },
-        { slug: "playbook-flow", title: "Playbook artifact flow", from: { flowSlug: "playbook-flow", conceptSlug: "concept-3" } },
-        { slug: "briefing", title: "Daily Briefing", from: { flowSlug: "daily-briefing", conceptSlug: "concept-2" } },
-        { slug: "profile", title: "Profile", from: { flowSlug: "profile", conceptSlug: "concept-1" } },
+        { slug: "login", title: "Login", archivedOn: "2026-12-03", from: { flowSlug: "login", conceptSlug: "concept-1" } },
+        { slug: "home", title: "Home", archivedOn: "2026-12-03", from: { flowSlug: "homepage", conceptSlug: "concept-4b" } },
+        { slug: "tour", title: "First-visit tour", archivedOn: "2026-12-03", from: { flowSlug: "first-visit-tour", conceptSlug: "concept-1" } },
+        { slug: "plan", title: "Plan", archivedOn: "2026-12-03", from: { flowSlug: "plan", conceptSlug: "concept-3" } },
+        { slug: "signals", title: "Signal Picture", archivedOn: "2026-12-03", from: { flowSlug: "signals", conceptSlug: "concept-2" } },
+        { slug: "playbook", title: "Playbook", archivedOn: "2026-12-03", from: { flowSlug: "playbook", conceptSlug: "concept-2" } },
+        { slug: "playbook-flow", title: "Playbook artifact flow", archivedOn: "2026-12-03", from: { flowSlug: "playbook-flow", conceptSlug: "concept-3" } },
+        { slug: "briefing", title: "Daily Briefing", archivedOn: "2026-12-03", from: { flowSlug: "daily-briefing", conceptSlug: "concept-2" } },
+        { slug: "profile", title: "Profile", archivedOn: "2026-12-03", from: { flowSlug: "profile", conceptSlug: "concept-1" } },
       ],
     },
   ],

@@ -3798,6 +3798,10 @@ ol.concierge-list {
 .hub-tools__card-count {
   margin-top: auto;
   padding-top: var(--space-xs);
+  /* A status and Archived sit side by side. */
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
 }
 
 .hub__main {

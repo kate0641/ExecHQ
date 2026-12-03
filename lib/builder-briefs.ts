@@ -19,35 +19,42 @@ export interface BuilderBriefEntry {
   /** What it makes, for the builders. */
   makes?: string;
   description: string;
+  /** Superseded: the day it was archived (ISO date). It still opens. */
+  archivedOn?: string;
 }
 
 /** In reading order: the shared rules first, then the four builders. */
 export const BUILDER_BRIEFS: readonly BuilderBriefEntry[] = [
   {
     slug: "shared",
+    archivedOn: "2026-12-03",
     title: "Rules for every builder",
     description: "The one workflow all four share, the three kinds of wording in a draft, changing and versions, the Loop, the library, and how the agent behaves in every builder.",
   },
   {
     slug: "positioning",
+    archivedOn: "2026-12-03",
     title: "Positioning Builder",
     makes: "Positioning statement, bios and leadership narrative",
     description: "Who she is, the value she creates and where she is headed, in forms she can reuse.",
   },
   {
     slug: "pitch",
+    archivedOn: "2026-12-03",
     title: "Pitch Builder",
     makes: "Pitches for speaking, podcasts and press",
     description: "A sendable pitch with subject lines and its follow-up.",
   },
   {
     slug: "situation-brief",
+    archivedOn: "2026-12-03",
     title: "Situation Brief",
     makes: "A one-page brief for a moment that matters",
     description: "What she wants from a review, negotiation or hard conversation, what she will say, and what they will ask.",
   },
   {
     slug: "thought-leadership",
+    archivedOn: "2026-12-03",
     title: "Thought Leadership Builder",
     makes: "LinkedIn posts and articles",
     description: "Her point of view in public, from her own idea, a plan move or a Briefing read.",

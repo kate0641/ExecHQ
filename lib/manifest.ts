@@ -56,6 +56,19 @@ export function conceptSource(
   return concept.from ? getConcept(concept.from.flowSlug, concept.from.conceptSlug) : { flow, concept };
 }
 
+/** When a concept was archived: its own date, or its flow's. Undefined while current. */
+export function archivedOn(flow: Flow, concept?: Concept): string | undefined {
+  return concept?.archivedOn ?? flow.archivedOn;
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "2026-12-03" → "Archived Dec 3", the badge's words. */
+export function archivedLabel(iso: string): string {
+  const [, month, day] = iso.split("-").map(Number);
+  return `Archived ${MONTHS[month - 1]} ${day}`;
+}
+
 /** Experiments, listed apart from the sprints. */
 export function experimentalFlows(): Flow[] {
   return flows.filter((flow) => flow.experimental);

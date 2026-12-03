@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FlowList } from "@/components/hub/FlowList";
 import { WebLink } from "@/components/hub/WebLink";
 import { HubChrome } from "@/components/layout/HubChrome";
-import { Badge } from "@/components/primitives/Badge";
+import { ArchivedBadge, Badge } from "@/components/primitives/Badge";
 import { TextLink } from "@/components/primitives/TextLink";
 import { registry } from "@/components/registry";
 import { SHOWROOM_ROOMS } from "@/lib/hub-pages";
@@ -66,6 +66,7 @@ export default function HubPage() {
                 <span className="hub-tools__card-description">{flow.description}</span>
                 <span className="hub-tools__card-count">
                   <Badge srPrefix="Status:">Experimental</Badge>
+                  <ArchivedBadge on={flow.archivedOn} />
                 </span>
               </Link>
             </li>
@@ -134,6 +135,7 @@ export default function HubPage() {
               <li className="flow-list__flow" key={entry.slug}>
                 <div className="flow-list__flow-header">
                   <h3 className="flow-list__flow-title">{entry.title}</h3>
+                  <ArchivedBadge on={entry.archivedOn} />
                 </div>
                 <p className="flow-list__flow-description">
                   {entry.template ? `${entry.template}. ${entry.description}` : entry.description}
@@ -169,6 +171,7 @@ export default function HubPage() {
               <li className="flow-list__flow" key={entry.slug}>
                 <div className="flow-list__flow-header">
                   <h3 className="flow-list__flow-title">{entry.title}</h3>
+                  <ArchivedBadge on={entry.archivedOn} />
                 </div>
                 <p className="flow-list__flow-description">
                   {entry.makes ? `${entry.makes}. ${entry.description}` : entry.description}
@@ -203,6 +206,7 @@ export default function HubPage() {
               <li className="flow-list__flow" key={entry.slug}>
                 <div className="flow-list__flow-header">
                   <h3 className="flow-list__flow-title">{entry.title}</h3>
+                  <ArchivedBadge on={entry.archivedOn} />
                 </div>
                 <p className="flow-list__flow-description">{entry.description}</p>
                 <p className="flow-list__spec">

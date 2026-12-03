@@ -3,12 +3,12 @@ import { notFound } from "next/navigation";
 import { AppChrome } from "@/components/layout/AppChrome";
 import { DestinationStub } from "@/components/layout/DestinationStub";
 import { PlaceholderState } from "@/components/layout/PlaceholderState";
-import { StatusBadge } from "@/components/primitives/Badge";
+import { ArchivedBadge, StatusBadge } from "@/components/primitives/Badge";
 import { LinkGuard } from "@/flows/lite/LinkGuard";
 import { LiteMenu } from "@/flows/lite/LiteMenu";
 import { LiteMenu as ErikLiteMenu } from "@/flows/erik-lite/LiteMenu";
 import { getBuiltConcept } from "@/flows/registry";
-import { allConceptParams, conceptSource, conceptStatus, experimentNav, getConcept } from "@/lib/manifest";
+import { allConceptParams, archivedOn, conceptSource, conceptStatus, experimentNav, getConcept } from "@/lib/manifest";
 import { getSpec } from "@/lib/specs";
 
 interface RouteParams {
@@ -111,6 +111,7 @@ export default async function ConceptPage({
           </p>
           <h1 className="page__title">{concept.title}</h1>
           <StatusBadge status={conceptStatus(concept)} />
+          <ArchivedBadge on={archivedOn(flow, concept)} />
         </div>
 
         <PlaceholderState

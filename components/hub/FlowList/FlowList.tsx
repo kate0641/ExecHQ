@@ -1,6 +1,6 @@
-import { StatusBadge, Badge } from "@/components/primitives/Badge";
+import { ArchivedBadge, StatusBadge, Badge } from "@/components/primitives/Badge";
 import { TextLink } from "@/components/primitives/TextLink";
-import { conceptHref, conceptStatus, experimentalFlows, flowsBySprint, savedForLater } from "@/lib/manifest";
+import { archivedOn, conceptHref, conceptStatus, experimentalFlows, flowsBySprint, savedForLater } from "@/lib/manifest";
 import type { Spec } from "@/lib/specs";
 
 export interface FlowListProps {
@@ -20,6 +20,9 @@ export interface FlowListProps {
  * Concepts kept for a later version (`savedFor`) leave their flow's list and
  * sit in a section of their own after the sprints, "V2",
  * each with the flow it belongs to.
+ *
+ * Archived concepts (`archivedOn`, on the concept or its flow) keep their
+ * status badge and gain an Archived one beside it.
  *
  * Experiments (`experimental`) come last, in a section of their own, each
  * page tagged Experimental in place of a status.
@@ -75,6 +78,7 @@ export function FlowList({ compact = false, specs, headingLevel = 3 }: FlowListP
                         ) : (
                           <StatusBadge status={conceptStatus(concept)} />
                         )}
+                        <ArchivedBadge on={archivedOn(flow, concept)} />
                       </li>
                     ))}
                   </ul>
@@ -141,6 +145,7 @@ export function FlowList({ compact = false, specs, headingLevel = 3 }: FlowListP
                       <TextLink href={conceptHref(flow.slug, concept.slug)} tone="quiet" className="flow-list__concept-link">
                         {concept.title}
                       </TextLink>
+                      <ArchivedBadge on={archivedOn(flow, concept)} />
                     </li>
                   ))}
                 </ul>
