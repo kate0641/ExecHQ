@@ -2,6 +2,7 @@ import { Notice, type NoticeTone } from "@/components/onboarding/Notice";
 import { Logo, type LogoTone } from "@/components/primitives/Logo";
 import { TextLink } from "@/components/primitives/TextLink";
 import { getHubPage } from "@/lib/hub-pages";
+import { AppIconGuide } from "./AppIconGuide";
 import { IconGuide } from "./IconGuide";
 import { PageRecipe } from "./PageRecipe";
 import { Specimens } from "./Specimens";
@@ -593,6 +594,18 @@ export function StyleguideViewer() {
           content: (
           <div className="styleguide-layout__card">
             <LogoRules />
+          </div>
+          ),
+        },
+        {
+          id: "app-icons",
+          label: "App icons and share images",
+          group: "Brand",
+          description: "The favicon, home-screen and install icons, and the images a shared link shows. Every file is drawn from the logo; the page head and web manifest wiring is Kate's.",
+          source: "components/primitives/Logo/assets",
+          content: (
+          <div className="styleguide-layout__card">
+            <AppIconGuide />
           </div>
           ),
         },
