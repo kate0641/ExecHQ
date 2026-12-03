@@ -712,23 +712,22 @@ export const INSIGHTS_COPY = {
   },
   /** The tab as a feed, like the Briefing (option A, Kate 2 Dec). */
   feed: {
-    lead: (date: string) => `${date} · five picks for today`,
+    lead: (date: string) => `${date} · six picks for today`,
     /** What she is meant to do here and how the feed works, under the heading (Kate 3 Dec). */
     how: "Matched to where you’re heading. Pitch an opportunity or read an insight, and save what you want to keep: reads go to your Content Library, anything with a deadline to Your deadlines. Reads are here for today, opportunities with a deadline until it passes, and new picks arrive every morning.",
     feedLabel: "Today’s reads and opportunities",
-    readKind: "Read",
-    minutes: (n: number) => `${n} min`,
+    readKind: (minutes: number) => `Read · ${minutes} min`,
+    visit: "Visit site",
+    visitName: (title: string) => `Visit the site for ${title} (opens in a new tab)`,
+    whyFits: "Why it fits",
+    facts: { when: "When", where: "Where", deadline: "Deadline", contact: "Key contact", source: "Published in" },
     readIt: "Read it",
     readItName: (title: string) => `Read it in the Briefing: ${title}`,
     save: "Save to Library",
     saved: "In your Library",
     saveName: (title: string) => `Save to Library: ${title}`,
-    details: "Contact and details",
-    fewer: "Fewer details",
-    detailsName: (title: string) => `Contact and details for ${title}`,
     pitch: { Stages: "Pitch a talk", Shows: "Pitch yourself as a guest", "LinkedIn post": "Write a reply post", Press: "Pitch this" } as Record<PitchTarget, string>,
     pitchName: (action: string, title: string) => `${action}: ${title}`,
-    due: (date: string) => `Due ${date}`,
     /** How well it fits her, in words not a number (option C, Kate 3 Dec). */
     matchWord: (n: number) => (n >= 85 ? "Strong match" : n >= 70 ? "Good match" : "Worth a look"),
     /** Time left to pitch, from the dock's today to its deadline. */
@@ -741,14 +740,27 @@ export const INSIGHTS_COPY = {
     deadlines: "Your deadlines",
     deadlinesEmpty: "Nothing here yet. Save an opportunity with a deadline and it shows here, soonest first.",
     done: "Done",
-    doneName: (title: string) => `Done: ${title}`,
     remove: (title: string) => `Remove ${title} from your deadlines`,
-    doneHeading: "Done",
-    by: (date: string) => `By ${date}`,
   },
 };
 
 export type OpportunityKind = "event" | "podcast" | "article";
+
+/** Each publication's own web site, for a read's Visit site. Stand-ins, like the publications. */
+export const PUBLISHER_SITES: Record<string, string> = {
+  marlow: "https://marlowreview.example",
+  calder: "https://calderquarterly.example",
+  ridgeline: "https://ridgelinejournal.example",
+  kestrel: "https://kestrelnotes.example",
+  halden: "https://haldendaily.example",
+  arden: "https://ardenfinancial.example",
+  thornbury: "https://thornburyreport.example",
+  grayson: "https://graysonweekly.example",
+  fieldwork: "https://fieldworkmarketing.example",
+  brandline: "https://brandline.example",
+  tessel: "https://tesselmedia.example",
+  oakmont: "https://oakmontcmo.example",
+};
 
 export interface Opportunity {
   id: string;
@@ -765,6 +777,8 @@ export interface Opportunity {
   deadline?: string;
   source?: string;
   contact: { person?: string; route: string };
+  /** Its own web page, opened from Visit site. */
+  site: string;
   /** The deadline as a date, for sorting and the Deadlines coming up list. */
   dueOn?: string;
   /** Where Pitch this takes her in the Pitch Builder. */
@@ -786,6 +800,7 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     deadline: "Talk proposals due Fri 15 January 2027",
     contact: { person: "Lena Ortiz, programme lead", route: "speakers@adtechforum.example" },
     dueOn: "2027-01-15",
+    site: "https://adtechforum.example",
     pitch: "Stages",
   },
   {
@@ -801,6 +816,7 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     deadline: "Call for proposals closes Mon 1 February 2027",
     contact: { route: "Call for proposals form, commercialstrategysummit.example/speak" },
     dueOn: "2027-02-01",
+    site: "https://commercialstrategysummit.example",
     pitch: "Stages",
   },
   {
@@ -816,6 +832,7 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     deadline: "Proposals reviewed each quarter; next review Wed 31 March 2027",
     contact: { route: "speakers@planningleaders.example" },
     dueOn: "2027-03-31",
+    site: "https://planningleaders.example",
     pitch: "Stages",
   },
   {
@@ -827,6 +844,7 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     value: "Its listeners are the marketing leaders your direction names",
     why: "Two more interviews would complete your podcast goal, and it books guests with a clear angle.",
     contact: { person: "Priya Shah, guest producer", route: "Guest form, marketingleaders.example/guests" },
+    site: "https://marketingleaders.example",
     pitch: "Shows",
   },
   {
@@ -838,6 +856,7 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     value: "Builds your name inside AdTech, not only marketing",
     why: "Its last season asked listeners for more guests who run campaigns, not sell tools.",
     contact: { person: "Marcus Bell, host", route: "guests@signalandnoise.example" },
+    site: "https://signalandnoise.example",
     pitch: "Shows",
   },
   {
@@ -849,6 +868,7 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     value: "Practice for longer interviews, with a friendly audience",
     why: "Your move from running campaigns to leading a team is its usual story.",
     contact: { route: "bookings@scopeandscale.example" },
+    site: "https://scopeandscale.example",
     pitch: "Shows",
   },
   {
@@ -861,6 +881,7 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     why: "It is your perspective, said by someone else. A reply post puts your name next to it.",
     source: "Fieldwork Marketing Weekly",
     contact: { person: "Author: Sam Ruiz, Head of Growth", route: "On LinkedIn" },
+    site: "https://fieldworkmarketing.example/attribution-is-broken",
     pitch: "LinkedIn post",
   },
   {
@@ -873,6 +894,7 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     why: "Your pipeline turnaround is the kind of first-person lesson it runs.",
     source: "Commercial Leader Quarterly",
     contact: { person: "Dana Okafor, opinion editor", route: "opinion@commercialleader.example" },
+    site: "https://commercialleader.example/opinion",
     pitch: "Press",
   },
   {
@@ -887,6 +909,7 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     deadline: "Answers in by Fri 29 January 2027",
     contact: { route: "letters@oakmontcmo.example" },
     dueOn: "2027-01-29",
+    site: "https://oakmontcmo.example/roundup",
     pitch: "Press",
   },
 ];
