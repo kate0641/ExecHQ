@@ -19,8 +19,13 @@ export interface FlowListProps {
    *  (ExecEngine December 2026, then the Admin Dashboard). Every concept of
    *  each flow is listed in place, a saved one with its Saved for badge, and
    *  there is no separate V2 or Experimental section. */
-  groups?: readonly { title: string; flows: readonly Flow[] }[];
+  groups?: readonly { title: string; flows: readonly HubCard[] }[];
 }
+
+/** A flow as one card in a named group. One flow can make several cards, each with some of its
+ *  concepts (the Main Hub, Onboarding and the Weekly check-in are all `execengine`): `card` keeps
+ *  them apart, and `noSpec` leaves the spec link to the first. */
+export type HubCard = Flow & { card?: string; noSpec?: boolean };
 
 /**
  * Every flow in the manifest, grouped by sprint, with its concepts listed and
@@ -41,7 +46,7 @@ export function FlowList({ compact = false, specs, headingLevel = 3, show, group
   const FlowHeading = `h${headingLevel}` as const;
   const SprintHeading = `h${(headingLevel - 1) as 2 | 3 | 4}` as const;
   const keep = (flow: Flow, concept: Concept) => !show || (show === "archived") === Boolean(archivedOn(flow, concept));
-  const shown = (flow: Flow) => ({ ...flow, concepts: flow.concepts.filter((concept) => keep(flow, concept)) });
+  const shown = (flow: HubCard): HubCard => ({ ...flow, concepts: flow.concepts.filter((concept) => keep(flow, concept)) });
   const groups = named
     ? named.map(({ title, flows: list }) => ({ key: title, title, flows: list.map(shown).filter((flow) => flow.concepts.length > 0) }))
     : flowsBySprint()
@@ -70,7 +75,7 @@ export function FlowList({ compact = false, specs, headingLevel = 3, show, group
             {sprintFlows.map((flow) => {
               const spec = specs?.[flow.slug];
               return (
-                <li className="flow-list__flow" key={flow.slug}>
+                <li className="flow-list__flow" key={flow.card ?? flow.slug}>
                   <div className="flow-list__flow-header">
                     <FlowHeading className="flow-list__flow-title">
                       {flow.title}
@@ -110,7 +115,7 @@ export function FlowList({ compact = false, specs, headingLevel = 3, show, group
                     ))}
                   </ul>
 
-                  {compact || flow.experimental ? null : (
+                  {compact || flow.experimental || flow.noSpec ? null : (
                     <p className="flow-list__spec">
                       <TextLink href={`/specs/${flow.slug}`} tone="standalone">
                         Interaction spec

@@ -42,10 +42,11 @@ export interface Concept {
    *  an approved page still reads Approved, with Archived beside it, and it
    *  still opens. On a flow it covers every concept. Only Kate archives. */
   archivedOn?: string;
-  /** On an experimental flow: the real page this one starts as. Until the
-   *  experiment has its own copy in `flows/registry.tsx`, the real page is
-   *  shown. Either way it takes that page's chrome, header and place in the
-   *  navigation, and the experiment's own navigation around it. */
+  /** The page this one starts as: it takes that page's chrome, header and
+   *  place in the navigation. On an experimental flow, until the experiment
+   *  has its own copy in `flows/registry.tsx`, the real page is shown, with
+   *  the experiment's own navigation around it. ExecEngine's onboarding uses
+   *  it for Onboarding's chrome. */
   from?: { flowSlug: string; conceptSlug: string };
 }
 
@@ -430,6 +431,22 @@ export const prototypeConfig: PrototypeConfig = {
           status: "approved",
           summary:
             "Eric's direction of 2 Dec, with Kate's edits of 3 Dec: a first-run welcome on Presence, a Pitch Builder that writes once she has chosen, deadlines and sources on Insights, and Add your own in the Content Library.",
+        },
+        {
+          // Her onboarding (Kate, 3 Dec): Erik Lite's, copied here so his experiment stays as it
+          // was. It takes Onboarding's chrome, with no header, from the page it began as.
+          slug: "onboarding",
+          title: "Onboarding",
+          from: { flowSlug: "onboarding", conceptSlug: "concept-3" },
+          summary:
+            "Erik Lite's onboarding, now the Main Hub's: Welcome, Account, then her north star in three screens, where she is and where she wants to go, with Refine It. Get started goes into the Main Hub.",
+        },
+        {
+          // A spot for it so it isn't forgotten (Kate, 3 Dec). Not designed yet.
+          slug: "weekly-check-in",
+          title: "Weekly check-in",
+          summary:
+            "Not designed yet. Once a week her four Presence answers come back: has anything changed, and how did the week go? Proposed by Erik on 3 Dec; Eric agreed.",
         },
       ],
     },

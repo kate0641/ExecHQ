@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArchiveDrawer } from "@/components/hub/ArchiveDrawer";
-import { FlowList } from "@/components/hub/FlowList";
+import { FlowList, type HubCard } from "@/components/hub/FlowList";
 import { HubChrome } from "@/components/layout/HubChrome";
 import { ArchivedBadge } from "@/components/primitives/Badge";
 import { TextLink } from "@/components/primitives/TextLink";
@@ -79,21 +79,30 @@ const planLabel = (slug: string) =>
 const builderLabel = (slug: string) =>
   `${BUILDER_BRIEFS.find((e) => e.slug === slug)?.makes ? "Builder brief" : "Read the rules"}${getBuilderBrief(slug)?.content ? "" : " (not yet written)"}`;
 
-/** The hub's current flows, in order: ExecEngine December 2026 (the Main Hub, then Erik Lite's
- *  onboarding, which is all of Erik Lite that is current), then the Admin Dashboard. */
-const erikLite = getFlow("erik-lite");
+/** The hub's current flows, in order: ExecEngine December 2026 (the Main Hub, its Onboarding and a
+ *  spot for the Weekly check-in, all concepts of the execengine flow, one card each), then the
+ *  Admin Dashboard. */
+const execengine = getFlow("execengine");
+const card = (slug: string, title: string, description: string, noSpec = true): HubCard[] =>
+  execengine
+    ? [{ ...execengine, card: slug, title, description, noSpec, concepts: execengine.concepts.filter((c) => c.slug === slug) }]
+    : [];
 const CURRENT_GROUPS = [
   {
     title: "ExecEngine December 2026",
     flows: [
-      getFlow("execengine"),
-      erikLite && {
-        ...erikLite,
-        title: "Onboarding",
-        description: "Erik Lite's onboarding: a pulsing Get started, a three-screen north star with a map animation, and Refine It.",
-        concepts: erikLite.concepts.filter((c) => c.slug === "onboarding").map((c) => ({ ...c, title: "Erik Lite" })),
-      },
-    ].filter((flow): flow is Flow => Boolean(flow)),
+      ...card("eric-12-2", "Main Hub", execengine?.description ?? "", false),
+      ...card(
+        "onboarding",
+        "Onboarding",
+        "Into the Main Hub: Welcome, Account, then her north star, where she is and where she wants to go."
+      ),
+      ...card(
+        "weekly-check-in",
+        "Weekly check-in",
+        "Once a week her four Presence answers come back, to confirm or change. A spot for it until it is designed."
+      ),
+    ],
   },
   {
     title: "Admin Dashboard",
