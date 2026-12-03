@@ -105,13 +105,46 @@ export const STORY_SIGNALS: Record<"linkedin" | "resume", Partial<Record<SignalS
   resume: { speaking: 2, podcast: 1, press: 1 },
 };
 
+/**
+ * Words in her goals (or her direction) that tie a signal to where she wants to go, so ExecEngine's
+ * read puts it first when it hasn't moved.
+ */
+export const GOAL_SIGNALS: Record<SignalSourceId, RegExp> = {
+  linkedin: /\b(known|visib|brand|reputation|profile|following|audience|linkedin)/i,
+  podcast: /\bpodcast/i,
+  speaking: /\b(speak|talk|keynote|stage|panel|present)/i,
+  writing: /\b(writ|blog|article|publish|posts?\b|thought leader)/i,
+  events: /\b(network|event|conference|meetup|community)/i,
+  press: /\b(press|media|quoted|journalist)/i,
+};
+
+const and = (items: string[]) =>
+  items.length > 1 ? `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}` : (items[0] ?? "");
+
 export const SIGNAL_DATA_COPY = {
   heading: "Signal Data",
   assessmentLabel: "ExecEngine’s read",
-  /** The goal the read ties itself to. */
-  goal: "to be known outside the company for how AdTech campaigns are measured",
-  assessment: (goal: string, first: string, second: string) =>
-    `Your goal ${goal} will be greatly improved if you ${first} and ${second}.`,
+  /** The sample's goal, which the read ties itself to. */
+  goal: "Be known outside the company for how AdTech campaigns are measured",
+  /** What the advice leads with: her goal, or where she is going if she skipped Goals. */
+  lead: (about: "goal" | "direction", said: string) =>
+    about === "goal" ? `For your goal, “${said}”` : `For where you’re going, “${said}”`,
+  advice: (lead: string, first: string, second: string) => `${lead}, your next steps are to ${first} and ${second}.`,
+  /** Why those two, when it is that they haven't moved. */
+  stillAll: (labels: string[]) =>
+    labels.length > 1 ? `Neither ${labels[0]} nor ${labels[1]} has moved since you started.` : `${labels[0]} hasn’t moved since you started.`,
+  /** Good-job callouts: right after she saves a gain, or for what has grown since she started. */
+  goodJob: "Good work.",
+  justGrew: (gains: { label: string; by: string; now: string }[]) =>
+    gains.length === 1
+      ? `${gains[0].label} went up by ${gains[0].by}, to ${gains[0].now}.`
+      : `${and(gains.map((g) => `${g.label} went up by ${g.by}`))}.`,
+  grewSince: (labels: string[], more: number) =>
+    `${and(more ? [...labels, `${more} more`] : labels)} ${labels.length + more > 1 ? "are" : "is"} up since you started.`,
+  /** A signal she hasn't added: the read asks for it, with a button that opens the form. */
+  missing: (labels: string[]) => `Add your ${and(labels)} too, so ExecEngine sees the whole picture.`,
+  addMissing: "Add your numbers",
+  needs: "Add a few of your numbers and ExecEngine will say where your effort counts most.",
 };
 
 /**
@@ -166,11 +199,6 @@ export const PRESENCE_LAYOUT_COPY = {
   update: "Update your numbers",
   updateLead: "Your numbers as of today, counting everything so far.",
   updated: "Your signals are updated.",
-  /** ExecEngine's read for someone who came through onboarding: from her first goal, or where
-   *  she is going if she skipped Goals. */
-  readFor: (about: "goal" | "direction", said: string, first: string, second: string) =>
-    `${about === "goal" ? "For your goal" : "For where you’re going"}, “${said}”, you’ll gain the most if you ${first} and ${second}.`,
-  readNeeds: "Add a few of your numbers and ExecEngine will say where your effort counts most.",
 };
 
 /** A conversation with ExecEngine about one of her boxes; the same shape as Lite's AgentTopic. */

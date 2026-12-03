@@ -15,6 +15,7 @@ import {
   PRESENCE_LAYOUT_COPY as L,
   PRESENCE_PROFILE as P,
   SIGNAL_DATA_COPY as SD,
+  GOAL_SIGNALS,
   SIGNAL_SOURCES,
   STORY_SIGNALS,
   type SignalSourceId,
@@ -263,18 +264,30 @@ function PresenceTabInner({
       grew: now !== null && start !== null ? Math.max(0, now - start) : 0,
     };
   });
-  // Until the read is rewritten (next stage): suggest first what she hasn't added, then what hasn't
-  // moved since she started, then what has grown least.
-  const known = signals.filter((s) => s.now !== null);
-  const ranked = [...signals].sort((a, b) => rank(a) - rank(b));
-  const [first, second] = ranked;
-  const readText = !saved
-    ? SD.assessment(SD.goal, first.doMore, second.doMore)
-    : known.length < 2
-      ? L.readNeeds
-      : who.goals[0]
-        ? L.readFor("goal", who.goals[0], first.doMore, second.doMore)
-        : L.readFor("direction", saved.direction, first.doMore, second.doMore);
+  // ExecEngine's read. It ties itself to her first goal (the sample's is set), or where she is
+  // going if she skipped Goals, and suggests the two signals that most need her: first those her
+  // goal points at that haven't moved since she started, then any that haven't moved, then those
+  // that have grown least. A signal she hasn't added is asked for, not suggested.
+  const goalText = saved ? (who.goals[0] ?? saved.direction) : SD.goal;
+  const lead = SD.lead(saved && !who.goals[0] ? "direction" : "goal", goalText);
+  const known = signals.filter((s): s is typeof s & { now: number } => s.now !== null);
+  const missing = signals.filter((s) => s.now === null);
+  const pointsAt = (s: (typeof signals)[number]) => GOAL_SIGNALS[s.id].test(goalText);
+  const [first, second] = [...known].sort(
+    (a, b) => rank(a) - rank(b) || Number(pointsAt(b)) - Number(pointsAt(a))
+  );
+  const still = [first, second].filter((s) => s && s.grew === 0).map((s) => s.label);
+  // Good work: what went up in the save she just made, else what has grown since she started.
+  const [justGrew, setJustGrew] = useState<{ label: string; by: string; now: string }[]>([]);
+  const grown = signals.filter((s) => s.grew > 0);
+  const goodJob = justGrew.length
+    ? SD.justGrew(justGrew)
+    : grown.length
+      ? SD.grewSince(
+          grown.slice(0, 2).map((s) => s.label),
+          Math.max(0, grown.length - 2)
+        )
+      : null;
 
   function startUpdating() {
     setNumDraft(Object.fromEntries(signals.map((s) => [s.id, s.now === null ? "" : String(s.now)])));
@@ -285,14 +298,17 @@ function PresenceTabInner({
   // started.
   function stopUpdating(save: boolean) {
     if (save) {
+      const gains: { label: string; by: string; now: string }[] = [];
       for (const s of signals) {
         const typed = numDraft[s.id] ?? "";
         if (typed === "") continue;
         const now = num(typed);
         if (now === s.now) continue;
+        if (s.now !== null && now > s.now) gains.push({ label: s.label, by: fmt(now - s.now), now: fmt(now) });
         saveSignalReport(reportsFor, s.id, { now, start: mine[s.id]?.start ?? (s.now === null ? now : undefined) });
       }
-      setNews(L.updated);
+      setJustGrew(gains);
+      setNews(gains.length ? `${L.updated} ${SD.goodJob} ${SD.justGrew(gains)}` : L.updated);
     }
     setUpdating(false);
   }
@@ -461,7 +477,22 @@ function PresenceTabInner({
             <Icon name="spark" size={16} />
             {SD.assessmentLabel}
           </h4>
-          <p>{readText}</p>
+          {goodJob ? (
+            <p className="presence-read__good">
+              <Icon name="star" size={16} />
+              <span>
+                <b>{SD.goodJob}</b> {goodJob}
+              </span>
+            </p>
+          ) : null}
+          {second ? (
+            <p>
+              {SD.advice(lead, first.doMore, second.doMore)}
+              {still.length ? ` ${SD.stillAll(still)}` : null}
+            </p>
+          ) : (
+            <p>{SD.needs}</p>
+          )}
           {second ? (
             <div className="who-box__actions">
               <Button variant="primary" size="sm" onClick={() => onGo(first.goTo)}>
@@ -471,6 +502,14 @@ function PresenceTabInner({
                 {second.action}
               </Button>
             </div>
+          ) : null}
+          {missing.length ? (
+            <p className="presence-read__missing">
+              {SD.missing(missing.map((s) => s.label))}{" "}
+              <button type="button" className="link link--standalone" onClick={startUpdating}>
+                {SD.addMissing}
+              </button>
+            </p>
           ) : null}
         </section>
       </section>

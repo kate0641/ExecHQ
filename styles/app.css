@@ -20734,6 +20734,22 @@ ul.li-shares {
   margin: 0;
 }
 
+/* Good work, at the top of the read: a gain she reported. */
+.presence-read__good {
+  display: flex;
+  gap: var(--space-2xs);
+  align-items: baseline;
+}
+
+.presence-read__good svg {
+  flex: none;
+  align-self: center;
+}
+
+.presence-read__missing {
+  color: var(--color-text-secondary);
+}
+
 /* Growth Advisor: the Pitch Builder, a column of choices, then the draft
    with its feedback; Sparks in the column at the right. */
 .pitch-builder {
