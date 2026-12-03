@@ -2,11 +2,11 @@ import Link from "next/link";
 import { ArchiveDrawer } from "@/components/hub/ArchiveDrawer";
 import { FlowList } from "@/components/hub/FlowList";
 import { HubChrome } from "@/components/layout/HubChrome";
-import { ArchivedBadge, Badge } from "@/components/primitives/Badge";
+import { ArchivedBadge } from "@/components/primitives/Badge";
 import { TextLink } from "@/components/primitives/TextLink";
 import { registry } from "@/components/registry";
 import { SHOWROOM_ROOMS } from "@/lib/hub-pages";
-import { archivedOn, conceptHref, flows } from "@/lib/manifest";
+import { archivedOn, flows, getFlow, type Flow } from "@/lib/manifest";
 import { getBuiltConceptKeys } from "@/flows/registry";
 import { getSpec, type Spec } from "@/lib/specs";
 import { BUILDER_BRIEFS, getBuilderBrief } from "@/lib/builder-briefs";
@@ -79,6 +79,28 @@ const planLabel = (slug: string) =>
 const builderLabel = (slug: string) =>
   `${BUILDER_BRIEFS.find((e) => e.slug === slug)?.makes ? "Builder brief" : "Read the rules"}${getBuilderBrief(slug)?.content ? "" : " (not yet written)"}`;
 
+/** The hub's current flows, in order: ExecEngine December 2026 (the Main Hub, then Erik Lite's
+ *  onboarding, which is all of Erik Lite that is current), then the Admin Dashboard. */
+const erikLite = getFlow("erik-lite");
+const CURRENT_GROUPS = [
+  {
+    title: "ExecEngine December 2026",
+    flows: [
+      getFlow("execengine"),
+      erikLite && {
+        ...erikLite,
+        title: "Onboarding",
+        description: "Erik Lite's onboarding: a pulsing Get started, a three-screen north star with a map animation, and Refine It.",
+        concepts: erikLite.concepts.filter((c) => c.slug === "onboarding").map((c) => ({ ...c, title: "Erik Lite" })),
+      },
+    ].filter((flow): flow is Flow => Boolean(flow)),
+  },
+  {
+    title: "Admin Dashboard",
+    flows: ["enterprise", "sponsor-profile", "sponsor-login"].map(getFlow).filter((flow): flow is Flow => Boolean(flow)),
+  },
+];
+
 export default function HubPage() {
   const specs: Record<string, Spec> = Object.fromEntries(
     flows.map((flow) => [flow.slug, getSpec(flow.slug)])
@@ -107,55 +129,23 @@ export default function HubPage() {
       page="hub"
       intro={
         <p>
-          ExecEngine as approved to go forward on 3 Dec, and the flows still current, each with
-          its interaction spec. Everything from before is in the archive at the foot of the page.
+          ExecEngine as approved to go forward on 3 Dec, with its briefs, then the showroom.
+          Everything from before is in the archive at the foot of the page.
           Everything is declared in <code>prototype.config.ts</code>, and nothing here talks to a
           network.
         </p>
       }
     >
-      <section className="hub__section" id="current" aria-labelledby="current-title">
-        <h2 className="hub__section-title" id="current-title">
-          Current
-        </h2>
-        <ul className="hub-tools">
-          <li>
-            <Link href={conceptHref("execengine", "eric-12-2")} className="hub-tools__card">
-              <span className="t-eyebrow">ExecEngine</span>
-              <span className="hub-tools__card-title">Eric 12/2</span>
-              <span className="hub-tools__card-description">
-                The product on the desktop: Presence &amp; Signal Data, Growth Advisor, Insights
-                &amp; Opportunities, Content Library and Profile.
-              </span>
-              <span className="hub-tools__card-count">
-                <Badge>Web only</Badge>
-              </span>
-            </Link>
-          </li>
-          <li>
-            <Link href={conceptHref("erik-lite", "onboarding")} className="hub-tools__card">
-              <span className="t-eyebrow">Erik Lite</span>
-              <span className="hub-tools__card-title">Onboarding</span>
-              <span className="hub-tools__card-description">
-                Get started, a three-screen north star with a map animation, and Refine It.
-              </span>
-              <span className="hub-tools__card-count">
-                <Badge>Experimental</Badge>
-              </span>
-            </Link>
-          </li>
-        </ul>
-      </section>
-
       <section className="hub__section" id="flows" aria-labelledby="flows-title">
         <h2 className="hub__section-title" id="flows-title">
           Flows and pages
         </h2>
         <p className="hub__section-intro t-measure">
-          Every current flow, with its concepts linked underneath and a link to its interaction
-          spec. Adding a concept is one entry in <code>prototype.config.ts</code>.
+          ExecEngine as approved to go forward on 3 Dec, then the Admin Dashboard, each with its
+          concepts linked underneath and a link to its interaction spec. Adding a concept is one
+          entry in <code>prototype.config.ts</code>.
         </p>
-        <FlowList specs={specs} headingLevel={4} show="current" />
+        <FlowList specs={specs} headingLevel={4} show="current" groups={CURRENT_GROUPS} />
       </section>
 
       {currentPlans.length + currentBuilders.length + currentNotes.length > 0 ? (

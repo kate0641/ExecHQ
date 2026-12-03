@@ -15,6 +15,11 @@ export interface FlowListProps {
    *  concept when left out, as in the dock's panel. A flow with nothing left
    *  to show is left out. */
   show?: "current" | "archived";
+  /** Named groups of flows, in place of the sprints: the hub's current list
+   *  (ExecEngine December 2026, then the Admin Dashboard). Every concept of
+   *  each flow is listed in place, a saved one with its Saved for badge, and
+   *  there is no separate V2 or Experimental section. */
+  groups?: readonly { title: string; flows: readonly Flow[] }[];
 }
 
 /**
@@ -32,28 +37,33 @@ export interface FlowListProps {
  * Experiments (`experimental`) come last, in a section of their own, each
  * page tagged Experimental in place of a status.
  */
-export function FlowList({ compact = false, specs, headingLevel = 3, show }: FlowListProps) {
+export function FlowList({ compact = false, specs, headingLevel = 3, show, groups: named }: FlowListProps) {
   const FlowHeading = `h${headingLevel}` as const;
   const SprintHeading = `h${(headingLevel - 1) as 2 | 3 | 4}` as const;
   const keep = (flow: Flow, concept: Concept) => !show || (show === "archived") === Boolean(archivedOn(flow, concept));
   const shown = (flow: Flow) => ({ ...flow, concepts: flow.concepts.filter((concept) => keep(flow, concept)) });
-  const groups = flowsBySprint()
-    .map(({ sprint, flows: list }) => ({
-      sprint,
-      flows: list.map(shown).filter((flow) => flow.concepts.some((concept) => !concept.savedFor)),
-    }))
-    .filter(({ flows: list }) => list.length > 0);
-  const later = savedForLater()
-    .map(({ version, items }) => ({ version, items: items.filter(({ flow, concept }) => keep(flow, concept)) }))
-    .filter(({ items }) => items.length > 0);
-  const experiments = experimentalFlows().map(shown).filter((flow) => flow.concepts.length > 0);
+  const groups = named
+    ? named.map(({ title, flows: list }) => ({ key: title, title, flows: list.map(shown).filter((flow) => flow.concepts.length > 0) }))
+    : flowsBySprint()
+        .map(({ sprint, flows: list }) => ({
+          key: String(sprint),
+          title: `Sprint ${sprint}`,
+          flows: list.map(shown).filter((flow) => flow.concepts.some((concept) => !concept.savedFor)),
+        }))
+        .filter(({ flows: list }) => list.length > 0);
+  const later = named
+    ? []
+    : savedForLater()
+        .map(({ version, items }) => ({ version, items: items.filter(({ flow, concept }) => keep(flow, concept)) }))
+        .filter(({ items }) => items.length > 0);
+  const experiments = named ? [] : experimentalFlows().map(shown).filter((flow) => flow.concepts.length > 0);
 
   return (
     <div className={`flow-list${compact ? " flow-list--compact" : ""}`}>
-      {groups.map(({ sprint, flows: sprintFlows }) => (
-        <section className="flow-list__sprint" key={sprint}>
+      {groups.map(({ key, title, flows: sprintFlows }) => (
+        <section className="flow-list__sprint" key={key}>
           <SprintHeading className="flow-list__sprint-title t-eyebrow">
-            Sprint {sprint}
+            {title}
           </SprintHeading>
 
           <ul className="flow-list__flows">
@@ -66,6 +76,7 @@ export function FlowList({ compact = false, specs, headingLevel = 3, show }: Flo
                       {flow.title}
                     </FlowHeading>
                     {flow.webOnly ? <Badge>Web only</Badge> : null}
+                    {flow.experimental ? <Badge>Experimental</Badge> : null}
                   </div>
 
                   {compact ? null : (
@@ -73,7 +84,7 @@ export function FlowList({ compact = false, specs, headingLevel = 3, show }: Flo
                   )}
 
                   <ul className="flow-list__concepts">
-                    {flow.concepts.filter((concept) => !concept.savedFor).map((concept) => (
+                    {flow.concepts.filter((concept) => named || !concept.savedFor).map((concept) => (
                       <li className="flow-list__concept" key={concept.slug}>
                         <TextLink
                           href={conceptHref(flow.slug, concept.slug)}
@@ -89,7 +100,9 @@ export function FlowList({ compact = false, specs, headingLevel = 3, show }: Flo
                         ) : null}
                         {concept.scratched ? (
                           <Badge srPrefix="Status:">Scratched</Badge>
-                        ) : (
+                        ) : concept.savedFor ? (
+                          <Badge srPrefix="Status:">Saved for {concept.savedFor}</Badge>
+                        ) : flow.experimental ? null : (
                           <StatusBadge status={conceptStatus(concept)} />
                         )}
                         <ArchivedBadge on={archivedOn(flow, concept)} />
@@ -97,7 +110,7 @@ export function FlowList({ compact = false, specs, headingLevel = 3, show }: Flo
                     ))}
                   </ul>
 
-                  {compact ? null : (
+                  {compact || flow.experimental ? null : (
                     <p className="flow-list__spec">
                       <TextLink href={`/specs/${flow.slug}`} tone="standalone">
                         Interaction spec

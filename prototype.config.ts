@@ -414,10 +414,11 @@ export const prototypeConfig: PrototypeConfig = {
       ],
     },
     {
-      // ExecEngine as approved to go forward on 3 Dec: Eric 12/2, the product on the desktop.
+      // ExecEngine as approved to go forward on 3 Dec: the Main Hub, Eric 12/2, the product on
+      // the desktop.
       // It began as the Playbook's web layout and has its own flow since 3 Dec.
       slug: "execengine",
-      title: "ExecEngine",
+      title: "Main Hub",
       sprint: 6,
       chrome: "app",
       webOnly: true,
