@@ -1001,11 +1001,16 @@ export const LIBRARY_PANE_COPY = {
   question: (q: string) => `[${q}]`,
 };
 
-/** What ExecEngine is, in Eric's words (2 Dec), at the top of Insights & Opportunities on her
- *  first visit, above her first moves. One row of links, one per part, in the rail's order. */
+/** The box at the top of Insights & Opportunities, on every visit. On her first, what ExecEngine
+ *  is, in Eric's words (2 Dec), with one row of links, one per part, in the rail's order. */
 export const WELCOME_COPY = {
-  close: "Close the welcome",
+  close: "Close until your next visit",
   heading: "Navigate your career path with intention.",
   body: "ExecEngine helps you build personalized momentum toward your goals, whether that’s a broader role, fresh insight, or a new way to share your expertise and perspective. Start with today’s moves below.",
   partsLabel: "The parts of ExecEngine",
+  /** Every visit after her first. Its alert and today's moves come in the next two stages. */
+  back: {
+    heading: "Welcome back.",
+    body: "What’s new since your last visit, and today’s moves, will show here.",
+  },
 };

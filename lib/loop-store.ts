@@ -23,6 +23,7 @@ import { resetBriefing, useBriefingChanged } from "@/lib/briefing-store";
 import { resetPlaybook, usePlaybookChanged } from "@/lib/playbook-store";
 import { closeDirection } from "@/lib/direction-open";
 import { resetCheckIns, useAnyCheckIns } from "@/lib/stage-checkins";
+import { resetEricVisit } from "@/lib/eric-visit";
 import { resetPresence, useAddedPresence, useBaseline } from "@/lib/presence-store";
 import { reopenSparks, useDismissedSparks } from "@/lib/spark-dismissal";
 import { resetLinkedInExport } from "@/lib/linkedin-store";
@@ -205,6 +206,7 @@ export function resetLoop(): void {
   resetSignalNotices();
   resetLinkedInExport();
   resetPresence();
+  resetEricVisit();
   resetSignalReports();
   resetRoadmap();
 }

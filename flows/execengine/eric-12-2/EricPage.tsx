@@ -17,7 +17,8 @@ import { InsightsTab, type Deadline } from "./InsightsTab";
 import { LibraryTab } from "./LibraryTab";
 import { PresenceTab, type PresenceGo } from "./PresenceTab";
 import { ProfileTab } from "./ProfileTab";
-import { useWelcome, Welcome } from "./Welcome";
+import { Welcome } from "./Welcome";
+import { closeForThisVisit, useEricVisit } from "@/lib/eric-visit";
 
 const ERIC_TABS_ID = "eric-sections";
 
@@ -50,8 +51,8 @@ function EricPageInner() {
   const [own, setOwn] = useState<OwnItem[]>([]);
   const [deadlines, setDeadlines] = useState<Deadline[]>([]);
   const [dropped, setDropped] = useState<string[]>([]);
-  // The welcome: her first visits, until she closes it, on top of Insights & Opportunities.
-  const [welcomeShown, closeWelcome] = useWelcome();
+  // The box on top of Insights & Opportunities: every visit, until she closes it for that visit.
+  const visit = useEricVisit();
 
   /** A button opens another tab, set up for it, and focus moves to its heading, or to the part of
    *  it the button named. */
@@ -80,11 +81,12 @@ function EricPageInner() {
   }
 
   // On top of Insights & Opportunities, where she lands.
-  const welcome = welcomeShown ? (
+  const welcome = visit && !visit.closed ? (
     <Welcome
+      visit={visit.n}
       onOpen={openPart}
       onClose={() => {
-        closeWelcome();
+        closeForThisVisit();
         setArrived((n) => ({ n: n.n + 1, id: "eric-panel-heading" }));
       }}
     />
