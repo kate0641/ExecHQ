@@ -37,6 +37,9 @@ export interface WelcomeSplitProps {
   /** The sheet's content sits in the middle of the sheet, across and down, with
    *  the foot at the bottom, instead of at the start of it. */
   centred?: boolean;
+  /** Added to the root, for a page that styles its own welcome (Erik Lite's
+   *  pulsing Get started). */
+  className?: string;
 }
 
 /**
@@ -69,6 +72,7 @@ export function WelcomeSplit({
   overlay,
   stackOnTablet = false,
   centred = false,
+  className,
 }: WelcomeSplitProps) {
   return (
     <div
@@ -77,6 +81,7 @@ export function WelcomeSplit({
         compact ? "welcome--compact" : null,
         stackOnTablet ? "welcome--stacked" : null,
         centred ? "welcome--centred" : null,
+        className,
       ]
         .filter(Boolean)
         .join(" ")}

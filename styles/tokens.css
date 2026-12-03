@@ -302,6 +302,19 @@
 
   --color-listening-pulse: rgb(var(--shadow-rgb) / 0.28);
   --color-listening-pulse-end: rgb(var(--shadow-rgb) / 0);
+  /* Erik Lite: the ring that pulses out from Get started on the welcome. */
+  --color-start-pulse: color-mix(in srgb, var(--color-action) 60%, transparent);
+  --color-start-pulse-end: color-mix(in srgb, var(--color-action) 0%, transparent);
+  /* On the dark cover the button can be as dark as the cover in greyscale, so
+     the ring there is the cover's own light text. */
+  --color-start-pulse-on-inverse: color-mix(in srgb, var(--color-text-inverse) 55%, transparent);
+  --color-start-pulse-on-inverse-end: color-mix(in srgb, var(--color-text-inverse) 0%, transparent);
+  /* Erik Lite's north star map, on the dark header: two dots and the line between them. */
+  --color-map-dot: var(--color-accent-on-inverse);
+  --color-map-line: var(--color-accent-on-inverse);
+  --color-map-track: var(--color-text-inverse-muted);
+  --color-map-pulse: color-mix(in srgb, var(--color-accent-on-inverse) 60%, transparent);
+  --color-map-pulse-end: color-mix(in srgb, var(--color-accent-on-inverse) 0%, transparent);
 
   --color-status-draft-surface: var(--brand-blue-100);
   --color-status-draft-text: var(--brand-stone-600);

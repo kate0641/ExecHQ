@@ -14,7 +14,6 @@ import { DetailPanel } from "@/components/profile/DetailPanel";
 import { GuidePage, type SkyGlow } from "@/components/onboarding/GuidePage";
 import { Notice } from "@/components/onboarding/Notice";
 import { WelcomeSplit } from "@/components/onboarding/WelcomeSplit";
-import { ProductIntro } from "@/components/onboarding/ProductIntro";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import {
@@ -59,7 +58,8 @@ import {
  *
  * Pages map to the shared step they belong to, so a step-bar jump fills in everything before it.
  */
-type PageId = "welcome" | "about" | "account" | "verify" | "north" | "ready";
+// Erik Lite: no What ExecEngine is page (Erik, 2 Dec); the welcome goes straight to Account.
+type PageId = "welcome" | "account" | "verify" | "north" | "ready";
 
 interface Page {
   id: PageId;
@@ -78,7 +78,6 @@ interface Page {
 
 const PAGES: Page[] = [
   { id: "welcome", label: "Welcome", step: "account" },
-  { id: "about", label: "What ExecEngine is", step: "account" },
   { id: "account", label: "Account", step: "account" },
   // The emailed code, for a typed address only: Google and Apple have
   // confirmed theirs, so Account moves past it (2026-10-08).
@@ -90,7 +89,7 @@ const PAGES: Page[] = [
   { id: "ready", label: "Your plan", step: "plan" },
 ];
 /** Steps with no drawer, flooded navy so the flow alternates quiet screens with ExecEngine moments. */
-const NAVY_PAGES = new Set<string>(["about", "ready"]);
+const NAVY_PAGES = new Set<string>(["ready"]);
 
 type Frame = Pick<ComponentProps<typeof GuidePage>, "headingId" | "part" | "file" | "sky" | "glow" | "progress">;
 
@@ -210,6 +209,8 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
             onPrimary={next}
             footer={logIn}
             centred
+            // Erik Lite: Get started pulses (styles/app.css, .erik-welcome).
+            className="erik-welcome"
           />
         );
       return (
@@ -222,25 +223,9 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
           primaryLabel={GUIDE_C3.welcome.cta}
           onPrimary={next}
           after={logIn}
+          className="erik-welcome"
         >
           <p className="guide__quote">{GUIDE_C3.welcome.quote}</p>
-        </GuidePage>
-      );
-    }
-
-    case "about": {
-      const c = GUIDE_C3.about;
-      return (
-        <GuidePage
-          {...frame()}
-          navy
-          kicker={c.kicker}
-          title={c.title}
-          lede={c.lede}
-          primaryLabel={c.cta}
-          onPrimary={next}
-        >
-          <ProductIntro points={c.points} toolsLabel={c.toolsLabel} tools={c.tools} privacy={c.privacy} />
         </GuidePage>
       );
     }

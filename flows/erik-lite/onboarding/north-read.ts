@@ -162,18 +162,100 @@ function inSentence(role: string): string {
   return /^[A-Z][a-z]/.test(role) ? lowerFirst(role) : role;
 }
 
-/** Her north star written fresh: who she is and where she's going, then how she'll get there. Her
- *  go deeper answers sharpen it when she has them. Not a list of what she said. */
-export function sharpenedFor(base: { role: string; direction: string; picks?: readonly string[]; tenure?: string }, answers: Answers = {}): string {
-  const obstacle = first(answers.obstacle, OBSTACLES) ?? first(base.picks, DIRECTIONS);
-  const strength = first(answers.impact, STRENGTHS);
-  const goal = first(answers.success, GOALS);
-  const toward = lowerFirst(base.direction.trim().replace(/^i(’d|'d| would)? (want|like) to /i, "").replace(/[.]$/, ""));
+/** Erik Lite: where she is going, as the "now" of her north star, in her voice. Keyed by the
+ *  direction she picked. */
+const NOW: Record<string, string> = {
+  "Reach the C-suite within three years": "Now I’m aiming for the top table, within three years",
+  "Take on a bigger leadership role": "Now I’m ready for more scope and a bigger leadership role",
+  "Be seen as an executive": "Now I’m ready to be seen as an executive",
+  "Nail an upcoming presentation": "Now I have one big moment to land: an upcoming presentation",
+  "Make a move within my company": "Now I’m ready to make my move within the company",
+  "Lead a bigger organization": "Now I’m ready to lead a bigger organization",
+  "Carry more weight where I am": "Now I want to carry more weight, right where I am",
+};
+
+/** What has held her back, as she'd say it after "What’s held me back:". */
+const HELD_BACK: Record<string, string> = {
+  "Not visible enough to senior leaders": "I’m not yet visible enough to senior leaders",
+  "No clear path to the next level": "there’s no clear path to the next level yet",
+  "Too deep in the day-to-day": "I’m too deep in the day-to-day",
+  "Hard to show my impact": "my impact is hard to show",
+  "A restructure has changed the picture": "a restructure has changed the picture",
+};
+
+/** Who decides, as the start of a sentence. */
+const DECIDES: Record<string, string> = {
+  "My manager": "My manager makes the call",
+  "My manager’s manager": "My manager’s manager makes the call",
+  "The CEO": "The CEO makes the call",
+  "A promotion panel": "A promotion panel makes the call",
+};
+
+const upperFirst = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+const sentence = (text: string) => `${upperFirst(text.trim().replace(/[.]$/, ""))}.`;
+
+/**
+ * Erik Lite: her north star, written from what she has told ExecEngine and nothing it can't
+ * know, with ExecEngine's read folded in. Who she is and what backs her (her role, her record
+ * when she added her resume, her impact); where she is going now; then, as she adds details,
+ * what success looks like, what has held her back and so where she'll focus, who decides, and
+ * what she's building. Erik (2 Dec): impactful, not mad libs.
+ */
+export function sharpenedFor(
+  /** typed: her own words for where she's going, beside what she picked. */
+  base: { role: string; direction: string; picks?: readonly string[]; typed?: string; record?: string },
+  answers: Answers = {}
+): string {
   const role = base.role ? inSentence(base.role) : "";
   const article = /^(a|an|the)\s/i.test(role) ? "" : /^[aeiou]/i.test(role) ? "an " : "a ";
-  const who = role ? `I’m ${article}${role}${strength ? ` who ${strength.who}` : ""}${base.tenure ? `, with ${base.tenure}` : ""}` : "";
-  const first_ = who ? `${who}, and I want to ${toward}.` : `I want to ${toward}.`;
-  if (!goal && !obstacle) return first_;
-  const next = goal ? `In the next 12 months, I’ll ${goal}` : "I’ll get there";
-  return `${first_} ${next}${obstacle ? ` by ${obstacle.lever}` : ""}.`;
+  // Every impact she picked that ExecEngine has words for.
+  const strengths = (answers.impact ?? []).map((a) => STRENGTHS[a]).filter(Boolean);
+  const strength = strengths.length ? { who: list(strengths.map((x) => x.who)), asset: list(strengths.map((x) => x.asset)) } : undefined;
+  const lines: string[] = [];
+
+  // Who she is, and what backs her.
+  if (role) {
+    const who = `I’m ${article}${role}${strength ? ` who ${strength.who}` : ""}`;
+    // "a director with fourteen years…"; after a strength, a comma: "…who turns around what isn’t working, with…"
+    lines.push(base.record ? `${who}${strength ? "," : ""} with ${base.record}.` : `${who}.`);
+  } else if (base.record) {
+    lines.push(sentence(base.record));
+  } else if (strength) {
+    lines.push(sentence(strength.asset.replace(/^you /, "I ").replace(/\byou\b/g, "me")));
+  }
+  if (base.record || strength) lines.push("My record speaks for itself.");
+  const core = answers.strengths ?? [];
+  if (core.length) lines.push(`My core ${core.length > 1 ? "strengths are" : "strength is"} ${list(core.map(lowerFirst))}.`);
+  const known = answers.known?.[0];
+  if (known) lines.push(`Today I’m known for ${lowerFirst(known)}.`);
+
+  // Where she is going now: the first thing she picked, in her voice, then anything else.
+  const picks = base.picks ?? [];
+  const lead = picks.map((p) => NOW[p]).find(Boolean);
+  const toward = (text: string) => lowerFirst(text.trim().replace(/^i(’d|'d| would)? (want|like) to /i, "").replace(/[.]$/, ""));
+  if (lead) {
+    const rest = picks.filter((p) => NOW[p] !== lead).map(toward);
+    const also = [...rest, ...(base.typed?.trim() ? [toward(base.typed)] : [])];
+    lines.push(`${lead}${also.length ? `, and to ${list(also)}` : ""}.`);
+  } else if (base.direction.trim()) {
+    lines.push(`Now I’m ready to ${toward(base.direction)}.`);
+  }
+
+  // What she has added.
+  const goal = first(answers.success, GOALS);
+  const when = answers.when?.[0];
+  if (goal) lines.push(`A year from now, I’ll ${goal}.`);
+  else if (when && when !== "No set date") lines.push(`I want to get there ${lowerFirst(when)}.`);
+  const obstacles = answers.obstacle ?? [];
+  if (obstacles.length) {
+    // Where she'll focus: the first of them ExecEngine has words for.
+    const lever = obstacles.map((o) => OBSTACLES[o]?.lever).find(Boolean);
+    const held = list(obstacles.map((o) => HELD_BACK[o] ?? lowerFirst(o)));
+    lines.push(`What’s held me back: ${held}.${lever ? ` So I’ll focus on ${lever}.` : ""}`);
+  }
+  const decides = answers.decides?.[0];
+  if (decides && DECIDES[decides]) lines.push(`${DECIDES[decides]}, so that’s who I’ll bring along.`);
+  if (answers.growth?.length) lines.push(`I’m building my ${list(answers.growth.map(lowerFirst))}.`);
+
+  return lines.join(" ");
 }
