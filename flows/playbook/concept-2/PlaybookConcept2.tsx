@@ -14,13 +14,13 @@ import { useViewport } from "@/lib/viewport-context";
 import type { ArtifactKind } from "@/mock/loop";
 import { LIBRARY_COPY, POSITIONING_FILTERS, STATUS_FILTERS, TOOL_ORDER, TOOLS } from "@/mock/playbook";
 import { Logo } from "@/components/primitives/Logo";
-import { ERIC_COPY, ERIC_TABS, WELCOME_COPY as ERIC_WELCOME, type EricTabId, type WelcomePart } from "@/mock/eric";
+import { ERIC_COPY, ERIC_TABS, type EricTabId, type WelcomePart } from "@/mock/eric";
 import { TITLE_ID, useLead, usePlaybookPage } from "../usePlaybookPage";
 import { GrowthAdvisorTab } from "./GrowthAdvisorTab";
 import { InsightsTab } from "./InsightsTab";
 import { LibraryTab } from "./LibraryTab";
 import { PresenceTab, type PresenceGo } from "./PresenceTab";
-import { Welcome, WELCOME_HEADING, useWelcome } from "./Welcome";
+import { Welcome } from "./Welcome";
 import { ProfileTab } from "./ProfileTab";
 
 const F = LIBRARY_COPY.folders;
@@ -141,8 +141,6 @@ function Concept2Page() {
   const [railOpen, setRailOpen] = useState(true);
   // Where a button on Presence sent her: the Pitch Builder on a target, or opportunities of a kind.
   const [sent, setSent] = useState<Sent | null>(null);
-  // What ExecEngine is, in Eric's words, at the top of Presence until she closes it.
-  const [welcome, setWelcome] = useWelcome();
   // What she saved in Insights: the Content Library lists it too.
   const [saved, setSaved] = useState<string[]>([]);
   const toggleSave = (id: string) => setSaved((all) => (all.includes(id) ? all.filter((x) => x !== id) : [id, ...all]));
@@ -238,35 +236,13 @@ function Concept2Page() {
             orientation="vertical"
             className="eric-tabs"
           />
-          <button
-            type="button"
-            className="eric-rail__about"
-            aria-label={ERIC_WELCOME.reopen}
-            onClick={() => {
-              setWelcome(true);
-              go({ tab: "presence" }, WELCOME_HEADING);
-            }}
-          >
-            <Icon name="info" size={20} />
-            <span className="eric-rail__about-text">{ERIC_WELCOME.reopen}</span>
-          </button>
         </div>
         <div role="tabpanel" id={`${ERIC_TABS_ID}-panel`} aria-labelledby={`${ERIC_TABS_ID}-tab-${section.id}`} className="eric-panel">
         {section.id === "presence" ? (
           <PresenceTab
             headingId="eric-panel-heading"
             onGo={go}
-            welcome={
-              welcome ? (
-                <Welcome
-                  onOpen={openPart}
-                  onClose={() => {
-                    setWelcome(false);
-                    go({ tab: "presence" });
-                  }}
-                />
-              ) : null
-            }
+            welcome={<Welcome onOpen={openPart} />}
           />
         ) : section.id === "advisor" ? (
           <GrowthAdvisorTab key={(sent?.tab === "advisor" && sent.target) || "advisor"} headingId="eric-panel-heading" initialTarget={sent?.tab === "advisor" ? sent.target : undefined} />

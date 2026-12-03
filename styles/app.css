@@ -28489,8 +28489,8 @@ output.spark-signals__said:empty {
 }
 
 /* -----------------------------------------------------------------------------
-   What ExecEngine is, in Eric's words: a welcome across the top of Presence
-   until she closes it, each line of its list opening what it describes.
+   What ExecEngine is, in Eric's words: always across the top of Presence,
+   each line of its list opening what it describes.
    -------------------------------------------------------------------------- */
 .eric-welcome {
   position: relative;
@@ -28504,29 +28504,8 @@ output.spark-signals__said:empty {
   background-color: var(--color-surface-sunken);
 }
 
-.eric-welcome__close {
-  position: absolute;
-  top: var(--space-sm);
-  right: var(--space-sm);
-  display: grid;
-  place-items: center;
-  inline-size: var(--button-target);
-  block-size: var(--button-target);
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: none;
-  color: var(--color-text-secondary);
-  cursor: pointer;
-}
-
-.eric-welcome__close:hover {
-  background-color: var(--color-surface-hover);
-  color: var(--color-text-primary);
-}
-
 .eric-welcome__heading {
   margin: 0;
-  padding-inline-end: var(--space-2xl);
   font-family: var(--font-display);
   font-size: var(--text-xl);
   font-weight: var(--weight-semibold);
@@ -28600,39 +28579,4 @@ output.spark-signals__said:empty {
   font-family: var(--font-serif);
   font-size: var(--text-md);
   line-height: var(--leading-normal);
-}
-
-/* At the foot of the rail, under Profile: brings the welcome back. */
-.eric-rail__about {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  min-block-size: var(--button-target);
-  padding: 0 var(--space-sm);
-  border: 0;
-  border-radius: var(--radius-md);
-  background: none;
-  font: inherit;
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
-  cursor: pointer;
-}
-
-.eric-rail__about:hover {
-  background-color: var(--color-surface-hover);
-  color: var(--color-text-primary);
-}
-
-.is-rail-closed .eric-rail__about {
-  justify-content: center;
-  padding: 0;
-}
-
-.is-rail-closed .eric-rail__about-text {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
