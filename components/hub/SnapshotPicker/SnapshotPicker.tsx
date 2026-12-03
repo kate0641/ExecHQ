@@ -26,7 +26,7 @@ const SNAPSHOT_GLYPHS: Record<SnapshotId, string> = {
  *  instead (Kate 3 Dec). */
 const MAIN_HUB = "/execengine/eric-12-2";
 const BOX_STATES: Record<EricBoxState, { label: string; description: string }> = {
-  welcome: { label: "First visit", description: "The box explains ExecEngine to her, then gives her a first thing to do." },
+  welcome: { label: "First visit", description: "What ExecEngine is, with a card for each part." },
   deadline: { label: "Deadline coming up", description: "The box leads with an opportunity whose deadline is close." },
   win: { label: "A win to add", description: "The box leads with a pitch that landed, to add to her signals." },
   checkin: { label: "Weekly check-in due", description: "The box leads with her weekly check-in." },

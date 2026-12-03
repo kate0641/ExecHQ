@@ -29546,25 +29546,6 @@ ul.north__upload {
   line-height: var(--leading-relaxed);
 }
 
-/* A part of ExecEngine named in her first visit's story: a link that opens it. */
-.eric-story__part {
-  display: inline;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  font-weight: var(--weight-semibold);
-  color: var(--color-text-primary);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-
-.eric-story__part:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
-}
-
 .eric-story__what {
   font-weight: var(--weight-semibold);
 }

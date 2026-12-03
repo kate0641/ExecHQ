@@ -1024,31 +1024,15 @@ export const WELCOME_COPY = {
 };
 
 /**
- * The box tells a short story, in six states the dock picks (option A, Kate 3 Dec). Her first visit
- * explains ExecEngine to her; every other greets her by name with where she's heading, what has
- * happened, then the one thing to do today and what it gets her. Caught up is when she has done or
+ * After her first visit the box tells a short story, in the states the dock picks (option A, Kate
+ * 3 Dec): it greets her by name with where she's heading, what has happened, then the one thing to
+ * do today and what it gets her. Caught up is when she has done or
  * put off everything. Each ends with a way down to the feed.
  */
 export const STORY_COPY = {
   heading: (name: string) => (name ? `Hi ${name}, here’s what to do today.` : "Here’s what to do today."),
-  welcomeHeading: (name: string) => (name ? `Hi ${name}, welcome to ExecEngine.` : "Welcome to ExecEngine."),
   caughtUpHeading: (name: string) => (name ? `That’s everything for today, ${name}.` : "That’s everything for today."),
   from: (today: string, aim: string) => `You’re working your way from ${today} to ${aim}.`,
-  /** Her first visit: what she told onboarding, then what each part of ExecEngine does for her,
-   *  each part's name opening it. */
-  told: (today: string, aim: string) => `You told us you’re a ${today}, working toward ${aim}.`,
-  parts: [
-    "Every day ExecEngine finds reads and stages that fit where you’re going in ",
-    { part: "insights" },
-    ", helps you pitch them in your own words in the ",
-    { part: "advisor" },
-    ", counts how you’re being seen in ",
-    { part: "presence" },
-    ", and keeps what you make in your ",
-    { part: "library" },
-    ".",
-  ] as readonly (string | { part: Exclude<EricTabId, "profile"> })[],
-  start: "To start,",
   /** The last thing she did, in the sample: the pitch the sample win says landed. Its opportunity
    *  isn't offered again. */
   last: "On Monday you pitched the Marketing Leaders podcast.",

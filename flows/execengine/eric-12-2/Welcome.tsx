@@ -38,11 +38,11 @@ export interface StoryActions {
 }
 
 /**
- * The box at the top of Insights & Opportunities, a short story in each of six states the dock
- * picks (Kate 3 Dec). Her first visit explains ExecEngine to her, each part named in it opening that
- * part, then gives her a first thing to do; Close hides it until the next page load. The others
- * greet her by name with what has happened and the one thing to do today, and can't be closed.
- * Caught up is when there is nothing left.
+ * The box at the top of Insights & Opportunities, in six states the dock picks (Kate 3 Dec). Her
+ * first visit says what ExecEngine is, in Eric's words, with a card for each part: what it is and
+ * the first thing she'd do there; Close hides it until the next page load. The others tell a short
+ * story by name: what has happened and the one thing to do today, and can't be closed. Caught up is
+ * when there is nothing left.
  */
 export function Welcome({
   state,
@@ -55,8 +55,40 @@ export function Welcome({
   onClose: () => void;
   actions: StoryActions;
 }) {
-  return <TodayStory state={state} onOpen={onOpen} onClose={onClose} {...actions} />;
+  if (state !== "welcome") return <TodayStory state={state} {...actions} />;
+  return (
+    <section className="eric-welcome" aria-labelledby={WELCOME_HEADING}>
+      <button type="button" className="eric-welcome__close" onClick={onClose}>
+        <Icon name="close" size={20} />
+        <span className="u-visually-hidden">{C.close}</span>
+      </button>
+      <h2 className="eric-welcome__heading" id={WELCOME_HEADING}>
+        {C.heading}
+      </h2>
+      <p className="eric-welcome__body">{C.body}</p>
+      <ul className="eric-welcome__parts" aria-label={C.partsLabel}>
+        {PARTS.map((part) => (
+          <li key={part.id}>
+            <button type="button" className="eric-welcome__part" onClick={() => onOpen(part.id)}>
+              <span className="eric-welcome__part-icon" aria-hidden="true">
+                <Icon name={part.icon} size={20} />
+              </span>
+              <span className="eric-welcome__part-name">{part.label}</span>
+              <span className="eric-welcome__part-text">{C.parts[part.id].text}</span>
+              <span className="eric-welcome__part-go">
+                {C.parts[part.id].go}
+                <Icon name="arrow-right" size={16} />
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }
+
+/** The parts the first visit explains: every tab but Profile, in the rail's order. */
+const PARTS = ERIC_TABS.filter((tab): tab is (typeof ERIC_TABS)[number] & { id: Exclude<EricTabId, "profile"> } => tab.id !== "profile");
 
 /** One thing she could do today: the words that finish "Today, …", why, and the button. */
 interface NextThing {
@@ -72,15 +104,13 @@ interface NextThing {
 
 function TodayStory({
   state,
-  onOpen,
-  onClose,
   onPitch,
   onAddWin,
   onCheckIn,
   onBrowse,
   passed,
   onPassed,
-}: { state: EricBoxState; onOpen: (part: EricTabId) => void; onClose: () => void } & StoryActions) {
+}: { state: EricBoxState } & StoryActions) {
   const loop = useLoop();
   const saved = useNorthStar();
   const today = useRoleToday();
@@ -100,8 +130,7 @@ function TodayStory({
   const dueSoon = OPPORTUNITIES.find((o) => o.id === ALERT_COPY.deadline.opportunity)!;
 
   // What has happened, and the thing the state leads with.
-  // Her first visit says where she's heading in its opening; the others say it here.
-  let context = today && aim && state !== "welcome" ? S.from(today, aim) : "";
+  let context = today && aim ? S.from(today, aim) : "";
   let lead: NextThing | null = null;
   if (state === "deadline") {
     context = [context, S.deadline].filter(Boolean).join(" ");
@@ -117,8 +146,6 @@ function TodayStory({
   } else if (state === "everyday" || state === "win") {
     context = [context, S.last].filter(Boolean).join(" ");
     lead = pitchThing(best.find((o) => o.id !== dueSoon.id)!);
-  } else if (state === "welcome") {
-    lead = pitchThing(best[0], true);
   }
   // After it, the opportunities that fit her best; once she has passed them all, she is caught up.
   const things = lead ? [lead, ...best.filter((o) => o.id !== lead.id).map((o) => pitchThing(o))] : [];
@@ -147,35 +174,14 @@ function TodayStory({
     );
   }
 
-  const welcome = state === "welcome";
   return (
     <section className="eric-welcome eric-story" aria-labelledby={WELCOME_HEADING}>
-      {welcome ? (
-        <button type="button" className="eric-welcome__close" onClick={onClose}>
-          <Icon name="close" size={20} />
-          <span className="u-visually-hidden">{C.close}</span>
-        </button>
-      ) : null}
       <h2 className="eric-welcome__heading" id={WELCOME_HEADING} tabIndex={-1}>
-        {welcome ? S.welcomeHeading(name) : S.heading(name)}
+        {S.heading(name)}
       </h2>
-      {welcome ? (
-        <p className="eric-story__tell">
-          {today && aim ? `${S.told(today, aim)} ` : null}
-          {S.parts.map((bit, i) =>
-            typeof bit === "string" ? (
-              bit
-            ) : (
-              <button key={i} type="button" className="eric-story__part" onClick={() => onOpen(bit.part)}>
-                {ERIC_TABS.find((t) => t.id === bit.part)?.label}
-              </button>
-            )
-          )}
-        </p>
-      ) : null}
       <p className="eric-story__tell" aria-live="polite">
         {context ? `${context} ` : null}
-        {welcome ? S.start : state === "win" && lead?.id === thing.id ? S.next : S.today} <strong className="eric-story__what">{thing.what}</strong>. {thing.why}
+        {state === "win" && lead?.id === thing.id ? S.next : S.today} <strong className="eric-story__what">{thing.what}</strong>. {thing.why}
       </p>
       <div className="eric-story__actions">
         <Button
