@@ -56,6 +56,7 @@ import {
 } from "@/mock/snapshots";
 import { resetRoadmap, useRoadmapChanged } from "@/lib/plan-store";
 import { homeStateOf, type HomeStateId } from "@/mock/homepage";
+import { resetSignalReports } from "./signal-reports";
 
 const STORAGE_KEY = "exechq.loop";
 /** Bumped whenever the stored shape or the snapshots' starting data change,
@@ -204,6 +205,7 @@ export function resetLoop(): void {
   resetSignalNotices();
   resetLinkedInExport();
   resetPresence();
+  resetSignalReports();
   resetRoadmap();
 }
 

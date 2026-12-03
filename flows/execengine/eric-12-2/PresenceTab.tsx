@@ -11,6 +11,7 @@ import { Icon } from "@/components/primitives/Icon";
 import { nextRole, useNorthStar, type NorthStarSaved, type StoryKind } from "@/flows/execengine/north-star";
 import { targetsFor } from "@/flows/execengine/signal-targets";
 import { useLoop } from "@/lib/loop-store";
+import { saveSignalReport, useSignalReports } from "@/lib/signal-reports";
 import { signalRows, withAdded } from "@/lib/presence";
 import { useAddedPresence, useBaseline, useCurrent } from "@/lib/presence-store";
 import {
@@ -221,9 +222,11 @@ function PresenceTabInner({
     onChange: (event: { target: { value: string } }) => setDraft((d) => ({ ...d, [key]: event.target.value })),
   });
 
-  // What she has reported herself, for the visit: a signal's number today, her own target for it,
-  // and, for one nothing else had a number for, where she started. And the one she is updating.
-  const [mine, setMine] = useState<Partial<Record<SignalSourceId, { now?: number; goal?: number; start?: number }>>>({});
+  // What she has reported herself, kept in the browser: a signal's number today, her own target
+  // for it, and, for one nothing else had a number for, where she started. And the one she is
+  // updating.
+  const reportsFor = saved ? "onboarded" : "sample";
+  const mine = useSignalReports(reportsFor);
   const [updating, setUpdating] = useState<SignalSourceId | null>(null);
   const [numDraft, setNumDraft] = useState({ now: "", goal: "" });
   const updateButtons = useRef<Partial<Record<SignalSourceId, HTMLButtonElement | null>>>({});
@@ -288,15 +291,12 @@ function PresenceTabInner({
   function stopUpdating(id: SignalSourceId, save?: { now: number; goal: number }) {
     if (save) {
       const signal = signals.find((x) => x.id === id)!;
-      setMine((m) => ({
-        ...m,
-        [id]: {
-          now: save.now,
-          goal: save.goal === signal.suggested ? undefined : save.goal,
-          // A first number for a signal nothing else knew: where she started.
-          start: m[id]?.start ?? (signal.now === null ? save.now : undefined),
-        },
-      }));
+      saveSignalReport(reportsFor, id, {
+        now: save.now,
+        goal: save.goal === signal.suggested ? undefined : save.goal,
+        // A first number for a signal nothing else knew: where she started.
+        start: mine[id]?.start ?? (signal.now === null ? save.now : undefined),
+      });
     }
     setUpdating(null);
     window.requestAnimationFrame(() => (save ? rowNames.current[id] : updateButtons.current[id])?.focus());

@@ -1,4 +1,5 @@
 import { useMemo, useSyncExternalStore } from "react";
+import { resetSignalReports } from "@/lib/signal-reports";
 
 /**
  * Her north star and what she told onboarding, carried into the Main Hub's Presence. Kept in this
@@ -30,6 +31,8 @@ export interface NorthStarSaved {
 const listeners = new Set<() => void>();
 
 export function saveNorthStar(saved: NorthStarSaved) {
+  // A new onboarding starts her signals afresh from what she uploaded.
+  resetSignalReports("onboarded");
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
   } catch {
