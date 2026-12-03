@@ -51,8 +51,9 @@ export interface NorthStarAnswers {
   source: "prompted" | "free";
   /** Eric's questions, by id, for those she answered. */
   deeper: Record<string, string[]>;
-  /** What she added of her story so far, if anything, and the statement the card closed up into. */
-  story: StoryKind | null;
+  /** What she added of her story so far (either, both or neither), and the statement the card
+   *  closed up into. */
+  story: StoryKind[];
   statement: string;
 }
 
@@ -69,6 +70,18 @@ type Step = "gathered" | "done" | "editing";
  *  then where she is now (the left dot pulsing); then where she wants to go (the line joins
  *  the dots, the right one pulsing). */
 type Stage = "intro" | "now" | "go";
+
+/** The north star's four screens, as the step picker and the progress line count them: the three
+ *  before Continue, then her statement. */
+export type NorthScreen = Stage | "stated";
+export const NORTH_SCREENS: { id: NorthScreen; label: string }[] = [
+  { id: "intro", label: "Your north star" },
+  { id: "now", label: "Where you are" },
+  { id: "go", label: "Where you’re going" },
+  { id: "stated", label: "Your statement" },
+];
+/** Filled in when the step picker jumps past a question she hasn't answered. */
+const SAMPLE_ROLE = "Director of Marketing";
 
 /** Erik Lite: on the three screens before Continue, the way on is a smaller button on the right
  *  with Previous, a text link, on the left. They sit under the content, not pinned to the foot
@@ -385,22 +398,23 @@ const COPY = {
   /** While ExecEngine writes her north star, after Continue. */
   /** Under her statement: into the Main Hub. */
   start: "Get started",
-  /** Her story so far, optional, on the screen about where she is now: LinkedIn screenshots or her
-   *  resume, whichever tells her story best. LinkedIn first. */
+  /** Her story so far, optional, on the screen about where she is now: LinkedIn screenshots, her
+   *  resume, or both. LinkedIn first. Once one is in, it says so; what ExecEngine read isn't shown. */
   story: {
     ask: "Add your story so far",
     why: "Your LinkedIn profile or your resume: whichever tells the best story of you and your path to date.",
     privacy: "Only you and ExecEngine see it. Your company never does.",
-    read: "Three things stand out:",
     remove: "Remove",
+    uploaded: "Uploaded",
     /** The prototype reads nothing: choosing one "attaches" a sample. */
     kinds: {
       linkedin: {
         choose: "LinkedIn screenshots",
         note: "Several at once",
         files: ["LinkedIn profile 1.png", "LinkedIn profile 2.png", "LinkedIn profile 3.png"],
-        added: "3 screenshots of your LinkedIn profile",
-        reading: "Reading your LinkedIn",
+        added: "3 LinkedIn screenshots",
+        reading: "Uploading your screenshots",
+        done: "Your LinkedIn screenshots are uploaded.",
         removeLabel: "Remove your LinkedIn screenshots",
       },
       resume: {
@@ -408,11 +422,12 @@ const COPY = {
         note: "PDF or Word",
         files: ["Resume.pdf"],
         added: "Resume.pdf",
-        reading: "Reading your resume",
+        reading: "Uploading your resume",
+        done: "Your resume is uploaded.",
         removeLabel: "Remove your resume",
       },
     },
-    /** What the sample gives: three lines for the card, the first going into her statement. */
+    /** What the sample gives ExecEngine. Not shown to her; the first line goes into her statement. */
     facts: [
       "Fourteen years in operations, the last five leading teams",
       "Led a 40-person team through a merger",
@@ -469,7 +484,19 @@ function reducedMotion(): boolean {
 /** Reading her story so far takes a little longer. */
 const READ_MS = 1600;
 
-export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: NorthStarAnswers) => void }) {
+export function NorthStar({
+  frame,
+  onDone,
+  jump,
+  onScreen,
+}: {
+  frame: Frame;
+  onDone: (answers: NorthStarAnswers) => void;
+  /** The step picker's jump to one of the four screens; a new `n` each time. */
+  jump?: { to: NorthScreen; n: number };
+  /** Told the screen showing, for the progress line and the step picker. */
+  onScreen?: (screen: NorthScreen) => void;
+}) {
   // On the web every screen splits: navy at the left with the map and what the step is for, the
   // question at the right. What ExecEngine gives her moves to the right on the intro.
   const { viewport } = useViewport();
@@ -501,11 +528,10 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   const [step, setStep] = useState<Step>("gathered");
   // While ExecEngine writes her north star, between Continue and the screen.
   const [thinking, setThinking] = useState(false);
-  // Her story so far: which she added, and which is being read.
-  const [story, setStory] = useState<StoryKind | null>(null);
+  // Her story so far: what she added (either or both), what is uploading, and what to announce.
+  const [story, setStory] = useState<StoryKind[]>([]);
   const [reading, setReading] = useState<StoryKind | null>(null);
-  const resumeBox = useRef<HTMLDivElement>(null);
-  const dropButton = useRef<HTMLButtonElement>(null);
+  const [storyNews, setStoryNews] = useState("");
   // Steps 5 and 6: her statement once she has gone deeper or edited it, the answers going deeper
   // gave, and the drawer that asks them (a new round each time it opens).
   const [shaped, setShaped] = useState<string | null>(null);
@@ -527,6 +553,29 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   const typed = dirText.trim();
   const direction = joinDirections([...picks, ...(typed ? [typed] : [])]);
   const source: NorthStarAnswers["source"] = !typed || typed === suggested ? "prompted" : "free";
+  // The step picker's jump, taken as it arrives: questions it passes that she left empty get a
+  // sample answer, so the screen it opens has what it needs.
+  const [seenJump, setSeenJump] = useState(0);
+  if (jump && jump.n !== seenJump) {
+    setSeenJump(jump.n);
+    if (jump.to !== "intro" && jump.to !== "now" && !role) setRoleText(SAMPLE_ROLE);
+    if (jump.to === "stated" && !direction) setPicks([DIRECTION_PROMPTS_C1[1].text]);
+    setThinking(false);
+    setAgentOpen(false);
+    setRefineOpen(false);
+    if (jump.to === "stated") {
+      setTalking(true);
+      setStep("done");
+    } else {
+      setTalking(false);
+      setStage(jump.to);
+    }
+  }
+  const screen: NorthScreen = talking ? "stated" : stage;
+  useEffect(() => {
+    onScreen?.(screen);
+  }, [screen, onScreen]);
+
   const togglePick = (text: string) => setPicks((all) => (all.includes(text) ? all.filter((t) => t !== text) : [...all, text]));
   const showMoreButton = useRef<HTMLButtonElement>(null);
 
@@ -550,18 +599,22 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   /** A stand-in for the file picker: the prototype reads nothing, so choosing "attaches" a sample. */
   function addStory(kind: StoryKind) {
     setReading(kind);
+    setStoryNews(COPY.story.kinds[kind].reading);
     const done = () => {
       setReading(null);
-      setStory(kind);
-      window.requestAnimationFrame(() => resumeBox.current?.focus());
+      setStory((all) => STORY_KINDS.filter((k) => k === kind || all.includes(k)));
+      setStoryNews(COPY.story.kinds[kind].done);
+      // Its tile now says it is in; focus goes to its Remove, the button in its place.
+      window.requestAnimationFrame(() => document.getElementById(`north-story-${kind}`)?.focus());
     };
     if (reducedMotion()) return done();
     window.setTimeout(done, READ_MS);
   }
 
-  function removeStory() {
-    setStory(null);
-    window.requestAnimationFrame(() => dropButton.current?.focus());
+  function removeStory(kind: StoryKind) {
+    setStory((all) => all.filter((k) => k !== kind));
+    setStoryNews("");
+    window.requestAnimationFrame(() => document.getElementById(`north-story-${kind}`)?.focus());
   }
 
   // The statement is the moment: the card comes into view and takes focus, so it is read whole.
@@ -580,7 +633,7 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   }, [talking, step, thinking]);
 
   // Her record, when she added her story so far, goes into her north star as it reads.
-  const record = story ? lowerFirst(COPY.story.facts[0]) : undefined;
+  const record = story.length ? lowerFirst(COPY.story.facts[0]) : undefined;
   const said = direction ? sharpenedFor({ role, direction, picks, typed, record }, deeper) : "";
   const statement = shaped ?? said;
   const stated = talking && !thinking && (step === "done" || step === "editing");
@@ -624,56 +677,68 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
       <p className="field__hint north__story-why" id="north-story-why">
         {S.why}
       </p>
-      <div aria-live="polite">
-        {story ? (
-          <div className="north__resume-read" ref={resumeBox} tabIndex={-1}>
-            <div className="north__resume-file">
-              <Icon name={STORY_ICONS[story]} />
-              <span className="north__resume-name">{S.kinds[story].added}</span>
-              <button type="button" className="link north__resume-remove" onClick={removeStory} aria-label={S.kinds[story].removeLabel}>
-                {S.remove}
-              </button>
-            </div>
-            <p className="north__resume-lead">{S.read}</p>
-            <ul className="north__facts">
-              {S.facts.map((fact, index) => (
-                <li key={fact} className="north__line north__line--quiet" style={{ "--i": index } as CSSProperties}>
-                  {fact}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : reading ? (
-          <p className="north__resume-reading">
-            {S.kinds[reading].reading}
-            <span aria-hidden="true" className="north__dots">
-              <span />
-              <span />
-              <span />
-            </span>
-          </p>
-        ) : null}
-      </div>
-      {story || reading ? null : (
-        <div className="north__upload north__upload--two">
-          {STORY_KINDS.map((kind, index) => (
-            <button
-              key={kind}
-              type="button"
-              ref={index === 0 ? dropButton : undefined}
-              className="north__drop north__drop--story"
-              aria-describedby="north-story-why"
-              onClick={() => addStory(kind)}
-            >
-              <Icon name={STORY_ICONS[kind]} />
-              <span className="north__drop-text">
-                <span className="north__drop-title">{S.kinds[kind].choose}</span>
-                <span className="north__drop-note">{S.kinds[kind].note}</span>
-              </span>
-            </button>
-          ))}
-        </div>
-      )}
+      {/* Each way in is a tile: a button to add it, Uploading while it goes, then Uploaded with
+          Remove. She can add either or both. */}
+      <ul className="north__upload north__upload--two">
+        {STORY_KINDS.map((kind) => {
+          const K = S.kinds[kind];
+          return (
+            <li key={kind} className="north__story-slot">
+              {story.includes(kind) ? (
+                <div className="north__drop north__drop--story north__drop--added">
+                  <Icon name={STORY_ICONS[kind]} />
+                  <span className="north__drop-text">
+                    <span className="north__drop-title">{K.added}</span>
+                    <span className="north__drop-done">
+                      <Icon name="check" size={16} />
+                      <span className="north__drop-done-word">{S.uploaded}</span>
+                    </span>
+                  </span>
+                  <button
+                    type="button"
+                    id={`north-story-${kind}`}
+                    className="link north__resume-remove"
+                    onClick={() => removeStory(kind)}
+                    aria-label={K.removeLabel}
+                  >
+                    {S.remove}
+                  </button>
+                </div>
+              ) : reading === kind ? (
+                <p className="north__drop north__drop--story north__drop--reading">
+                  <Icon name={STORY_ICONS[kind]} />
+                  <span className="north__drop-text">
+                    <span className="north__drop-title">{K.reading}</span>
+                    <span aria-hidden="true" className="north__dots">
+                      <span />
+                      <span />
+                      <span />
+                    </span>
+                  </span>
+                </p>
+              ) : (
+                <button
+                  type="button"
+                  id={`north-story-${kind}`}
+                  className="north__drop north__drop--story"
+                  aria-describedby="north-story-why"
+                  disabled={reading !== null}
+                  onClick={() => addStory(kind)}
+                >
+                  <Icon name={STORY_ICONS[kind]} />
+                  <span className="north__drop-text">
+                    <span className="north__drop-title">{K.choose}</span>
+                    <span className="north__drop-note">{K.note}</span>
+                  </span>
+                </button>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <output className="u-visually-hidden" aria-live="polite">
+        {storyNews}
+      </output>
       <p className="north__privacy">
         <Icon name="lock" size={16} />
         {S.privacy}

@@ -24,7 +24,7 @@ import {
 } from "./shared";
 import { loopActions } from "@/lib/loop-store";
 import { conceptHref } from "@/lib/manifest";
-import { NorthStar } from "./NorthStar";
+import { NORTH_SCREENS, NorthStar, type NorthScreen } from "./NorthStar";
 import { saveNorthStar } from "../north-star";
 import { useStatusBarTone } from "@/lib/device-tone";
 import { useStepNav } from "@/lib/step-nav";
@@ -96,22 +96,32 @@ const GLOW_FOR: Partial<Record<PageId, SkyGlow>> = {
   verify: "bottom-right",
 };
 
-/** The progress line: how far through the pages she moves on through, Welcome excluded. The emailed
- *  code shows the fill of Account, the page it came from. */
-const PROGRESS_PAGES = PAGES.filter((page) => !page.aside && page.id !== "welcome").map((page) => page.id);
-function progressAt(id: PageId): number | undefined {
-  const at = PROGRESS_PAGES.indexOf(id === "verify" ? "account" : id);
-  return at < 0 ? undefined : (at + 1) / PROGRESS_PAGES.length;
+/** A screen as the step picker and the progress line count it: a page, or one of the north star's
+ *  four screens ("north:now"). */
+type ScreenId = Exclude<PageId, "north"> | `north:${NorthScreen}`;
+const screenOf = (page: PageId, north: NorthScreen): ScreenId => (page === "north" ? `north:${north}` : page);
+
+/** The progress line: how far through the screens she moves on through, Welcome excluded: Account,
+ *  then each of the north star's four. The emailed code shows the fill of Account, the page it
+ *  came from. */
+const NORTH_STEPS = NORTH_SCREENS.map((s) => ({ id: `north:${s.id}` as ScreenId, label: s.label }));
+const PROGRESS_SCREENS: ScreenId[] = ["account", ...NORTH_STEPS.map((s) => s.id)];
+function progressAt(id: ScreenId): number | undefined {
+  const at = PROGRESS_SCREENS.indexOf(id === "verify" ? "account" : id);
+  return at < 0 ? undefined : (at + 1) / PROGRESS_SCREENS.length;
 }
 
-const STEP_NAV = PAGES.filter((page) => !page.offBar).map((page) => ({ id: page.id, label: page.label }));
-/** Changing her direction later: her north star again. */
-const EDIT_STEP_NAV = STEP_NAV.filter((entry) => entry.id === "north");
+/** The step picker: Welcome, Account, then the north star screen by screen. */
+const STEP_NAV = [
+  ...PAGES.filter((page) => !page.offBar && page.id !== "north").map((page) => ({ id: page.id as ScreenId, label: page.label })),
+  ...NORTH_STEPS,
+];
+/** Changing her direction later: her north star again, screen by screen. */
+const EDIT_STEP_NAV = NORTH_STEPS;
 const pageIndex = (id: PageId) => PAGES.findIndex((page) => page.id === id);
-/** The step bar entry a page falls under: itself, or the last one before it. */
-function barEntry(id: PageId): PageId {
-  for (let i = pageIndex(id); i >= 0; i--) if (!PAGES[i].offBar) return PAGES[i].id;
-  return "welcome";
+/** The step bar entry a screen falls under: itself, or for the emailed code, Account. */
+function barEntry(id: ScreenId): ScreenId {
+  return id === "verify" ? "account" : id;
 }
 
 /**
@@ -139,6 +149,10 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
 
   // Changing her direction later opens on her north star.
   const [pageId, setPageId] = useState<PageId>(edit ? "north" : "welcome");
+  // Which of the north star's screens shows, as it reports it, and the step picker's jumps into it.
+  const [northScreen, setNorthScreen] = useState<NorthScreen>("intro");
+  const [northJump, setNorthJump] = useState<{ to: NorthScreen; n: number } | undefined>(undefined);
+  const screenId = screenOf(pageId, northScreen);
   const { viewport } = useViewport();
   // The welcome and the navy steps are navy edge to edge on a phone, so the status bar is too.
   useStatusBarTone((pageId === "welcome" || NAVY_PAGES.has(pageId)) && viewport !== "web" ? "inverse" : "default");
@@ -156,10 +170,12 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
     goTo(PAGES[Math.min(i, PAGES.length - 1)].id);
   };
 
-  useStepNav(edit ? EDIT_STEP_NAV : STEP_NAV, barEntry(pageId), (id) => {
-    const target = PAGES[pageIndex(id as PageId)];
+  useStepNav(edit ? EDIT_STEP_NAV : STEP_NAV, barEntry(screenId), (id) => {
+    const [page, north] = id.split(":") as [PageId, NorthScreen | undefined];
+    const target = PAGES[pageIndex(page)];
     flow.jumpTo(target.step);
     setPageId(target.id);
+    if (north) setNorthJump((j) => ({ to: north, n: (j?.n ?? 0) + 1 }));
   });
 
   // Focus moves to the new page's heading, never on first paint.
@@ -171,7 +187,7 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
   }, [pageId, headingId]);
 
   function frame(): Frame {
-    return { headingId, sky: true, glow: GLOW_FOR[pageId], progress: progressAt(pageId) };
+    return { headingId, sky: true, glow: GLOW_FOR[pageId], progress: progressAt(screenId) };
   }
 
   /** Into the Main Hub. */
@@ -246,7 +262,9 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
     case "north":
       return (
         <NorthStar
-          frame={{ headingId, progress: edit ? undefined : progressAt(pageId) }}
+          frame={{ headingId, progress: edit ? undefined : progressAt(screenId) }}
+          jump={northJump}
+          onScreen={setNorthScreen}
           onDone={(said) => {
             // Get started: her direction and role are saved, then the Main Hub.
             dispatch({ type: "set-direction", direction: said.direction, source: said.source });

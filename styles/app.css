@@ -27292,6 +27292,68 @@ output.spark-signals__said:empty {
   color: var(--color-text-secondary);
 }
 
+/* The two tiles are a list: either or both can be added. */
+ul.north__upload {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.north__story-slot {
+  display: flex;
+}
+
+.north__story-slot > * {
+  flex: 1;
+}
+
+/* Added: a solid tile that says so, with Remove. What was read isn't shown. */
+.north__drop--added,
+.north__drop--reading {
+  margin: 0;
+  color: var(--color-text-primary);
+  border-style: solid;
+  border-width: var(--border-width-thin);
+  border-color: var(--color-border);
+  cursor: default;
+}
+
+.north__drop--added:hover,
+.north__drop--reading:hover {
+  background-color: var(--color-surface-raised);
+}
+
+.north__drop--reading {
+  color: var(--color-text-secondary);
+}
+
+.north__drop-done {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.north__drop:disabled {
+  cursor: progress;
+}
+
+/* On the phone a tile is one row, so "Uploaded" is said by its tick alone and read aloud. */
+[data-viewport="mobile"] .guide.exec-split .north__drop-done-word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[data-viewport="mobile"] .guide.exec-split .north__drop--added .north__drop-text {
+  justify-content: flex-start;
+}
+
 /* Who sees it, under the choices: a lock and one line. */
 .north__privacy {
   display: flex;
