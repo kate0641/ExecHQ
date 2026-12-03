@@ -9,6 +9,7 @@ import { ToggleGroup } from "@/components/form/ToggleGroup";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { nextRole, useNorthStar, type NorthStarSaved, type StoryKind } from "@/flows/execengine/north-star";
+import { targetsFor } from "@/flows/execengine/signal-targets";
 import { useLoop } from "@/lib/loop-store";
 import { signalRows, withAdded } from "@/lib/presence";
 import { useAddedPresence, useBaseline, useCurrent } from "@/lib/presence-store";
@@ -231,8 +232,11 @@ function PresenceTabInner({
   // Her six signals. The sample's come from its Signal Picture. Through onboarding, each comes
   // from what she uploaded (LinkedIn or her resume) or what she has added, else it is not known
   // yet; her starting number is today's, as she started today.
+  // Through onboarding, her targets come from her aspired role and her goals as they stand now,
+  // so editing either above changes them. The sample keeps its own.
+  const targets = saved ? targetsFor(who.role, who.goals) : null;
   const signals = SIGNAL_SOURCES.map((s) => {
-    if (!saved) {
+    if (!saved || !targets) {
       const row = rows.find((r) => r.id === s.id);
       const now = row ? num(row.now) : s.fallback;
       const start = row ? num(row.then) : null;
@@ -241,13 +245,15 @@ function PresenceTabInner({
     const kind = saved.story.find((k) => STORY_SIGNALS[k][s.id] !== undefined);
     const now = typed[s.id] ?? (kind ? STORY_SIGNALS[kind][s.id]! : null);
     const from: StoryKind | "added" | null = typed[s.id] !== undefined ? "added" : (kind ?? null);
+    const goal = targets.goal[s.id];
     return {
       ...s,
+      goal,
       doMore: s.plain?.doMore ?? s.doMore,
       action: s.plain?.action ?? s.action,
       now,
       start: now,
-      share: now === null ? null : Math.min(1, now / s.goal),
+      share: now === null ? null : Math.min(1, now / goal),
       from,
     };
   });
@@ -391,6 +397,14 @@ function PresenceTabInner({
                 {saved && known.length < signals.length ? L.indexAboutSome(known.length) : L.indexAbout}
               </p>
               <p className="presence-signals__formula">{SD.equation}</p>
+              {targets ? (
+                <p className="presence-signals__formula">
+                  {targets.level ? L.targetsFor(who.role) : L.targetsTypical}
+                  {targets.raised.length
+                    ? L.targetsRaised(targets.raised.map((id) => SIGNAL_SOURCES.find((s) => s.id === id)!.label))
+                    : null}
+                </p>
+              ) : null}
             </div>
           </div>
 

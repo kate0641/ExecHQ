@@ -107,6 +107,30 @@ export const STORY_SIGNALS: Record<"linkedin" | "resume", Partial<Record<SignalS
   resume: { speaking: 2, podcast: 1, press: 1 },
 };
 
+export type TargetLevel = "senior-manager" | "director" | "vp" | "svp" | "executive";
+
+/**
+ * What each signal's target is for the level of her aspired role. VP matches the sample's fixed
+ * targets. A level higher calls for a bigger presence outside the company.
+ */
+export const SIGNAL_TARGETS: Record<TargetLevel, Record<SignalSourceId, number>> = {
+  "senior-manager": { linkedin: 800, podcast: 1, speaking: 1, writing: 6, events: 4, press: 1 },
+  director: { linkedin: 1500, podcast: 2, speaking: 2, writing: 8, events: 6, press: 3 },
+  vp: { linkedin: 2500, podcast: 4, speaking: 4, writing: 12, events: 8, press: 6 },
+  svp: { linkedin: 4000, podcast: 5, speaking: 6, writing: 12, events: 10, press: 8 },
+  executive: { linkedin: 6000, podcast: 6, speaking: 8, writing: 12, events: 12, press: 12 },
+};
+
+/** Words in her goals that raise a signal's target by half again. */
+export const GOAL_SIGNALS: Record<SignalSourceId, RegExp> = {
+  linkedin: /\b(known|visib|brand|reputation|profile|following|audience|linkedin)/i,
+  podcast: /\bpodcast/i,
+  speaking: /\b(speak|talk|keynote|stage|panel|present)/i,
+  writing: /\b(writ|blog|article|publish|posts?\b|thought leader)/i,
+  events: /\b(network|event|conference|meetup|community)/i,
+  press: /\b(press|media|quoted|journalist)/i,
+};
+
 export const SIGNAL_DATA_COPY = {
   heading: "Signal Data",
   indexLabel: "Signal Index",
@@ -187,6 +211,11 @@ export const PRESENCE_LAYOUT_COPY = {
    *  she is going if she skipped Goals. */
   readFor: (about: "goal" | "direction", said: string, first: string, second: string) =>
     `${about === "goal" ? "For your goal" : "For where you’re going"}, “${said}”, you’ll gain the most if you ${first} and ${second}. Those are where you are furthest from what it calls for.`,
+  /** Through onboarding: what her targets are set from. */
+  targetsFor: (role: string) => `Targets set for ${role}.`,
+  targetsTypical: "Targets set for a typical next step. Add your aspired role to fit them to you.",
+  targetsRaised: (signals: string[]) =>
+    ` Raised where your goals point: ${signals.length > 1 ? `${signals.slice(0, -1).join(", ")} and ${signals[signals.length - 1]}` : signals[0]}.`,
   readNeeds: "Add a few of your numbers and ExecEngine will say where your effort counts most. It needs at least two to compare.",
 };
 
