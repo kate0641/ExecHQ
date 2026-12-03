@@ -489,9 +489,12 @@ export function NorthStar({
   onDone,
   jump,
   onScreen,
+  initial,
 }: {
   frame: Frame;
   onDone: (answers: NorthStarAnswers) => void;
+  /** Revisiting her north star: what she said last time, filled in. */
+  initial?: Omit<NorthStarAnswers, "source">;
   /** The step picker's jump to one of the four screens; a new `n` each time. */
   jump?: { to: NorthScreen; n: number };
   /** Told the screen showing, for the progress line and the step picker. */
@@ -515,8 +518,8 @@ export function NorthStar({
     });
   };
   // Both answers are her words in a field; the options under each only fill the field in.
-  const [roleText, setRoleText] = useState("");
-  const [dirText, setDirText] = useState("");
+  const [roleText, setRoleText] = useState(initial?.role ?? "");
+  const [dirText, setDirText] = useState(initial?.direction ?? "");
   // The directions she tapped, as many as fit, in the order she tapped them.
   const [picks, setPicks] = useState<string[]>([]);
   const [showMore, setShowMore] = useState(false);
@@ -529,13 +532,14 @@ export function NorthStar({
   // While ExecEngine writes her north star, between Continue and the screen.
   const [thinking, setThinking] = useState(false);
   // Her story so far: what she added (either or both), what is uploading, and what to announce.
-  const [story, setStory] = useState<StoryKind[]>([]);
+  const [story, setStory] = useState<StoryKind[]>(initial?.story ?? []);
   const [reading, setReading] = useState<StoryKind | null>(null);
   const [storyNews, setStoryNews] = useState("");
   // Steps 5 and 6: her statement once she has gone deeper or edited it, the answers going deeper
   // gave, and the drawer that asks them (a new round each time it opens).
-  const [shaped, setShaped] = useState<string | null>(null);
-  const [sharpened, setSharpened] = useState<Record<string, string[]>>({});
+  // Revisiting, her statement stands as she left it until she changes where she is or is going.
+  const [shaped, setShaped] = useState<string | null>(initial?.statement ?? null);
+  const [sharpened, setSharpened] = useState<Record<string, string[]>>(initial?.deeper ?? {});
   const [refineOpen, setRefineOpen] = useState(false);
   // A new sheet each time it opens, starting from what she picked last time.
   const [round, setRound] = useState(0);
@@ -589,6 +593,7 @@ export function NorthStar({
   }, []);
 
   function handOver() {
+    if (initial && (role !== initial.role || direction !== initial.direction)) setShaped(null);
     // While ExecEngine writes, the constellation plays in a modal over her answers, blurred behind it.
     setStep("gathered");
     if (reducedMotion()) return land();

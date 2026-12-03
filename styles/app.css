@@ -20639,6 +20639,13 @@ ul.li-shares {
   margin: 0 var(--space-2xs) 0 0;
 }
 
+/* Onboarding's north star again, at the foot of the navy box. */
+.who-box__revisit {
+  align-self: flex-start;
+  margin-top: var(--space-xs);
+  font-size: var(--text-sm);
+}
+
 /* An aspired role ExecEngine suggested: its spark, then the line saying so. */
 .who-box__suggested {
   display: flex;

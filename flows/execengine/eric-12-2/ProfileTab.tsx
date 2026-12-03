@@ -8,6 +8,7 @@ import { NOTIFY_TOPICS } from "@/components/profile/NotificationsDetail";
 import { DeletionDetail } from "@/components/profile/DeletionDetail";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
+import { saveRoleToday, useRoleToday } from "@/flows/execengine/north-star";
 import { fullDate } from "@/lib/loop";
 import { loopActions, useLoop } from "@/lib/loop-store";
 import { fullName } from "@/mock/account";
@@ -44,7 +45,8 @@ function Group({ id, heading, children, after }: { id: string; heading: string; 
 /** Her name, email and title, edited where they sit. */
 function AccountForm({ onDone }: { onDone: (saved: boolean) => void }) {
   const account = useLoop().account;
-  const [v, setV] = useState({ name: account.name ?? "", lastName: account.lastName ?? "", email: account.email, jobTitle: account.jobTitle ?? "" });
+  const roleToday = useRoleToday();
+  const [v, setV] = useState({ name: account.name ?? "", lastName: account.lastName ?? "", email: account.email, jobTitle: roleToday });
   const [errors, setErrors] = useState<{ name?: string; lastName?: string; email?: string }>({});
   const form = useRef<HTMLFormElement>(null);
   // Edit opens the fields in place, with focus on the first.
@@ -67,7 +69,9 @@ function AccountForm({ onDone }: { onDone: (saved: boolean) => void }) {
         };
         setErrors(next);
         if (next.name || next.lastName || next.email) return;
-        loopActions.updateAccount({ name: v.name.trim(), lastName: v.lastName.trim(), email: v.email.trim(), jobTitle: v.jobTitle.trim() || undefined });
+        loopActions.updateAccount({ name: v.name.trim(), lastName: v.lastName.trim(), email: v.email.trim() });
+        // The same title Presence shows as her role today.
+        saveRoleToday(v.jobTitle.trim());
         onDone(true);
       }}
     >
@@ -98,6 +102,7 @@ function AccountForm({ onDone }: { onDone: (saved: boolean) => void }) {
 export function ProfileTab({ headingId, onPresence, onShowWelcome }: { headingId: string; onPresence: () => void; onShowWelcome: () => void }) {
   const loop = useLoop();
   const account = loop.account;
+  const roleToday = useRoleToday();
   const [editing, setEditing] = useState(false);
   const [saved, setSaved] = useState("");
   const [emailSaved, setEmailSaved] = useState("");
@@ -204,7 +209,7 @@ export function ProfileTab({ headingId, onPresence, onShowWelcome }: { headingId
                 {fullName(account) || P.noName}
               </Row>
               <Row label={C.account.email}>{account.email}</Row>
-              <Row label={C.account.title}>{account.jobTitle || <span className="settings-list__muted">{C.account.noTitle}</span>}</Row>
+              <Row label={C.account.title}>{roleToday || <span className="settings-list__muted">{C.account.noTitle}</span>}</Row>
             </>
           )}
         </Group>

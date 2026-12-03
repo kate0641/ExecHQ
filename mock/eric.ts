@@ -163,9 +163,11 @@ export const PRESENCE_LAYOUT_COPY = {
   who: "Who you are",
   where: "Where you stand",
   since: (date: string) => `Since ${date}`,
-  direction: "Your direction",
+  direction: "Your north star",
   aspiredRole: "Aspired role",
-  /** Her role today, under her direction. */
+  /** Onboarding's north star again, to rethink where she is going. */
+  revisit: "Revisit your north star",
+  /** Her role today, under her north star. */
   today: "Today",
   todayField: "Your role today",
   /** An aspired role ExecEngine suggested from her role today, until she changes it. */
@@ -226,7 +228,7 @@ export type WhoBoxId = "direction" | "goals" | "strengths" | "impact" | "obstacl
 
 export const WHO_TOPICS: Record<WhoBoxId, BoxTopic> = {
   direction: {
-    label: "ExecEngine: your direction",
+    label: "ExecEngine: your north star",
     opening: [
       "You want to take on a bigger leadership role, and the role you named is VP of Marketing: the campaigns and growth teams, with a seat in quarterly planning.",
       "That’s a clear destination. What would you like to look at?",
@@ -899,7 +901,7 @@ export const PROFILE_TAB_COPY = {
   lead: "Your account and your settings.",
   pointer: {
     heading: "Who you are lives on Presence",
-    body: "Your direction, goals, strengths, impact and obstacles, with Edit on each.",
+    body: "Your north star, goals, strengths, impact and obstacles, with Edit on each.",
     go: "Go to Presence",
   },
   account: { heading: "Your account", name: "Name", email: "Email", title: "Current title", noTitle: "Not added", editName: "Edit your account" },

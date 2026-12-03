@@ -423,14 +423,14 @@ export const prototypeConfig: PrototypeConfig = {
       sprint: 6,
       chrome: "app",
       description:
-        "The product: a rail of five tabs, Presence & Signal Data, Growth Advisor, Insights & Opportunities, Content Library and Profile. Designed for the web so far; the phone and tablet versions are to come.",
+        "The product: a rail of five tabs, Insights & Opportunities, Presence & Signal Data, Growth Advisor, Content Library and Profile. Designed for the web so far; the phone and tablet versions are to come.",
       concepts: [
         {
           slug: "eric-12-2",
           title: "Eric 12/2",
           status: "approved",
           summary:
-            "Eric's direction of 2 Dec, with Kate's edits of 3 Dec: a first-run welcome on Presence, a Pitch Builder that writes once she has chosen, deadlines and sources on Insights, and Add your own in the Content Library.",
+            "Eric's direction of 2 Dec, with Kate's edits of 3 Dec: a first-run welcome on Insights, a Pitch Builder that writes once she has chosen, deadlines and sources on Insights, and Add your own in the Content Library. Presence shows her north star and what she told onboarding, kept as she edits it, and her six signals as numbers she updates herself, with ExecEngine's read on what to do next and a reminder when a pitch lands elsewhere.",
         },
         {
           // Her onboarding (Kate, 3 Dec): Erik Lite's, copied here so his experiment stays as it
@@ -439,7 +439,7 @@ export const prototypeConfig: PrototypeConfig = {
           title: "Onboarding",
           from: { flowSlug: "onboarding", conceptSlug: "concept-3" },
           summary:
-            "Erik Lite's onboarding, now the Main Hub's: Welcome, Account, then her north star in three screens, where she is and where she wants to go, with Refine It. Get started goes into the Main Hub.",
+            "Erik Lite's onboarding, now the Main Hub's: Welcome, Account, then her north star in three screens, where she is and where she wants to go, with Refine It. Get started goes into the Main Hub. Revisit your north star, on Presence, opens it again filled in with her answers.",
         },
         {
           // A spot for it so it isn't forgotten (Kate, 3 Dec). Not designed yet.

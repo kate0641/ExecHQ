@@ -1,4 +1,5 @@
 import { useMemo, useSyncExternalStore } from "react";
+import { loopActions, useLoop } from "@/lib/loop-store";
 import { resetSignalReports } from "@/lib/signal-reports";
 
 /**
@@ -12,9 +13,9 @@ const STORAGE_KEY = "exechq-execengine-north-star";
 export type StoryKind = "linkedin" | "resume";
 
 export interface NorthStarSaved {
-  /** Her statement as onboarding closed it: Presence's Your direction. */
+  /** Her statement as onboarding closed it: Presence's Your north star. */
   statement: string;
-  /** Where she said she wants to go: Presence's aspired role. */
+  /** Where she said she wants to go, in onboarding's words. */
   direction: string;
   /** Her role today, as she typed it. */
   role: string;
@@ -26,19 +27,46 @@ export interface NorthStarSaved {
   /** Her story so far, as she uploaded it (either, both or neither): where Presence's first
    *  signal numbers come from. */
   story: StoryKind[];
+  /** The day she first finished onboarding: what her signals have grown since. Kept when she
+   *  revisits her north star. */
+  startedOn?: string;
+  /** The aspired role once she has set it on Presence; absent, ExecEngine suggests the next level
+   *  up from her role today. */
+  aspiredRole?: string;
+  /** What the aspired role means to her, from Presence. */
+  roleDetail?: string;
 }
 
 const listeners = new Set<() => void>();
 
-export function saveNorthStar(saved: NorthStarSaved) {
-  // A new onboarding starts her signals afresh from what she uploaded.
-  resetSignalReports("onboarded");
+function write(saved: NorthStarSaved) {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
   } catch {
     // Storage can be off; the Main Hub falls back to its sample.
   }
   for (const listener of listeners) listener();
+}
+
+/**
+ * Onboarding's Get started. A first time starts her signals afresh from what she uploaded, and
+ * from today. Revisiting her north star (`revisit`) keeps her numbers, the day she started, and
+ * the aspired role she set on Presence.
+ */
+export function saveNorthStar(saved: NorthStarSaved, { revisit = false }: { revisit?: boolean } = {}) {
+  const before = revisit ? parse(read()) : null;
+  if (!before) resetSignalReports("onboarded");
+  write(
+    before
+      ? { ...saved, startedOn: before.startedOn ?? saved.startedOn, aspiredRole: before.aspiredRole, roleDetail: before.roleDetail }
+      : saved
+  );
+}
+
+/** A change made on Presence, merged into what she has saved. Her signal numbers are left alone. */
+export function updateNorthStar(change: Partial<NorthStarSaved>) {
+  const before = parse(read());
+  if (before) write({ ...before, ...change });
 }
 
 function read(): string {
@@ -59,24 +87,47 @@ const strings = (value: unknown): string[] => (Array.isArray(value) ? value.filt
 /** What onboarding saved, or null before the browser is read or when she has not been through it. */
 export function useNorthStar(): NorthStarSaved | null {
   const raw = useSyncExternalStore(subscribe, read, () => "");
-  return useMemo(() => {
-    try {
-      const saved = JSON.parse(raw) as Partial<Record<keyof NorthStarSaved, unknown>>;
-      if (typeof saved.statement !== "string" || typeof saved.direction !== "string") return null;
-      return {
-        statement: saved.statement,
-        direction: saved.direction,
-        role: typeof saved.role === "string" ? saved.role : "",
-        goals: strings(saved.goals),
-        strengths: strings(saved.strengths),
-        impact: strings(saved.impact),
-        obstacles: strings(saved.obstacles),
-        story: strings(saved.story).filter((k): k is StoryKind => k === "linkedin" || k === "resume"),
-      };
-    } catch {
-      return null;
-    }
-  }, [raw]);
+  return useMemo(() => parse(raw), [raw]);
+}
+
+const optional = (value: unknown) => (typeof value === "string" ? value : undefined);
+
+function parse(raw: string): NorthStarSaved | null {
+  try {
+    const saved = JSON.parse(raw) as Partial<Record<keyof NorthStarSaved, unknown>>;
+    if (typeof saved.statement !== "string" || typeof saved.direction !== "string") return null;
+    return {
+      statement: saved.statement,
+      direction: saved.direction,
+      role: typeof saved.role === "string" ? saved.role : "",
+      goals: strings(saved.goals),
+      strengths: strings(saved.strengths),
+      impact: strings(saved.impact),
+      obstacles: strings(saved.obstacles),
+      story: strings(saved.story).filter((k): k is StoryKind => k === "linkedin" || k === "resume"),
+      startedOn: optional(saved.startedOn),
+      aspiredRole: optional(saved.aspiredRole),
+      roleDetail: optional(saved.roleDetail),
+    };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Her role today, one title wherever it shows: Profile's Current title and Presence's Today. Hers
+ * from onboarding once she has been through it, else the account's.
+ */
+export function useRoleToday(): string {
+  const saved = useNorthStar();
+  const account = useLoop().account;
+  return saved ? saved.role : (account.jobTitle ?? "");
+}
+
+/** A new role today, from Profile or Presence: written to both, so neither falls behind. */
+export function saveRoleToday(title: string) {
+  loopActions.updateAccount({ jobTitle: title || undefined });
+  updateNorthStar({ role: title });
 }
 
 /** The level above each, as ExecEngine suggests her next role. A director goes to VP, as most

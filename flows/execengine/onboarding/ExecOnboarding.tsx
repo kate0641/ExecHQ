@@ -22,10 +22,10 @@ import {
   type OnboardingFlow,
   type OnboardingStep,
 } from "./shared";
-import { loopActions } from "@/lib/loop-store";
+import { loopActions, useLoop } from "@/lib/loop-store";
 import { conceptHref } from "@/lib/manifest";
 import { NORTH_SCREENS, NorthStar, type NorthScreen } from "./NorthStar";
-import { saveNorthStar } from "../north-star";
+import { saveNorthStar, useNorthStar, type NorthStarSaved } from "../north-star";
 import { useStatusBarTone } from "@/lib/device-tone";
 import { useStepNav } from "@/lib/step-nav";
 import { useViewport } from "@/lib/viewport-context";
@@ -138,10 +138,13 @@ export function ExecOnboarding() {
 
 function OnboardingEntry() {
   const editing = useSearchParams().has("edit");
-  return <OnboardingGuide key={editing ? "edit" : "new"} edit={editing} />;
+  // Revisiting starts from what she said last time, once the browser is read.
+  const saved = useNorthStar();
+  return <OnboardingGuide key={editing ? (saved ? "revisit" : "edit") : "new"} edit={editing} saved={editing ? saved : null} />;
 }
 
-function OnboardingGuide({ edit }: { edit: boolean }) {
+function OnboardingGuide({ edit, saved }: { edit: boolean; saved: NorthStarSaved | null }) {
+  const loop = useLoop();
   const flow = useOnboardingFlow();
   const { state, dispatch } = flow;
   const headingId = useId();
@@ -265,6 +268,22 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
           frame={{ headingId, progress: edit ? undefined : progressAt(screenId) }}
           jump={northJump}
           onScreen={setNorthScreen}
+          initial={
+            saved
+              ? {
+                  role: saved.role,
+                  direction: saved.direction,
+                  story: saved.story,
+                  statement: saved.statement,
+                  // Refine It's four, those she answered.
+                  deeper: Object.fromEntries(
+                    Object.entries({ goals: saved.goals, strengths: saved.strengths, impact: saved.impact, obstacle: saved.obstacles }).filter(
+                      ([, items]) => items.length
+                    )
+                  ),
+                }
+              : undefined
+          }
           onDone={(said) => {
             // Get started: her direction and role are saved, then the Main Hub.
             dispatch({ type: "set-direction", direction: said.direction, source: said.source });
@@ -285,7 +304,8 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
               impact: said.deeper.impact ?? [],
               obstacles: said.deeper.obstacle ?? [],
               story: said.story,
-            });
+              startedOn: loop.today,
+            }, { revisit: Boolean(saved) });
             // Get started, or saving a change to it, goes into the Main Hub.
             goHome();
           }}

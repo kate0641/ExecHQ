@@ -1,13 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { shortCapsDate } from "@/components/dates";
 import { Input } from "@/components/form/Input";
 import { NumberField } from "@/components/form/NumberField";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
-import { nextRole, useNorthStar, type NorthStarSaved } from "@/flows/execengine/north-star";
+import { nextRole, saveRoleToday, updateNorthStar, useNorthStar, useRoleToday, type NorthStarSaved } from "@/flows/execengine/north-star";
 import { whenPhrase } from "@/lib/loop";
+import { conceptHref } from "@/lib/manifest";
 import { useLoop } from "@/lib/loop-store";
 import { noteWins, saveSignalReport, useNotedWins, useSignalReports } from "@/lib/signal-reports";
 import { signalRows, withAdded } from "@/lib/presence";
@@ -159,38 +161,44 @@ function PresenceTabInner({
   const current = useCurrent();
   const seeded = loop.homeState !== "first-return";
   const rows = signalRows(loop.today, withAdded(added), baseline, seeded, () => "", current);
-  // Through onboarding, she started the day she finished it: the snapshot's today.
-  const since = shortCapsDate(saved ? loop.today : loop.account.plan.startedOn);
+  // Through onboarding, she started the day she first finished it (never later than the dock's
+  // today, so a state set earlier still reads).
+  const startedOn = saved
+    ? saved.startedOn && saved.startedOn <= loop.today
+      ? saved.startedOn
+      : loop.today
+    : loop.account.plan.startedOn;
+  const since = shortCapsDate(startedOn);
 
-  // What she has said about herself: from onboarding when she went through it (her north star as
-  // her direction, her role today, the next level up from it as a suggested aspired role, Refine
-  // It's answers in the four boxes), else the sample. Edits hold for the visit.
-  const suggestion = saved ? nextRole(saved.role) : null;
-  const [who, setWho] = useState(
-    saved
-      ? {
-          direction: saved.statement,
-          today: saved.role,
-          role: suggestion ?? "",
-          suggested: Boolean(suggestion),
-          roleDetail: "",
-          goals: saved.goals,
-          strengths: saved.strengths,
-          impact: saved.impact,
-          obstacles: saved.obstacles,
-        }
-      : {
-          direction: loop.account.direction,
-          today: loop.account.jobTitle ?? "",
-          role: P.aspiredRole.role as string,
-          suggested: false,
-          roleDetail: P.aspiredRole.detail as string,
-          goals: [...P.goals.items] as string[],
-          strengths: [...P.strengths.items] as string[],
-          impact: [...P.impact.items] as string[],
-          obstacles: [...P.obstacles.items] as string[],
-        }
-  );
+  // What she has said about herself. Her role today is the one Profile shows, her job title. From
+  // onboarding when she went through it (her north star, the aspired role she set here or else the
+  // next level up from her role today as a suggestion, Refine It's answers in the four boxes), kept
+  // in the browser so edits here stick and onboarding's edit mode starts from them. Else the
+  // sample, whose edits hold for the visit.
+  const today = useRoleToday();
+  const [sample, setSample] = useState({
+    direction: loop.account.direction,
+    role: P.aspiredRole.role as string,
+    roleDetail: P.aspiredRole.detail as string,
+    goals: [...P.goals.items] as string[],
+    strengths: [...P.strengths.items] as string[],
+    impact: [...P.impact.items] as string[],
+    obstacles: [...P.obstacles.items] as string[],
+  });
+  const suggestion = saved && saved.aspiredRole === undefined ? nextRole(today) : null;
+  const who = saved
+    ? {
+        direction: saved.statement,
+        today,
+        role: saved.aspiredRole ?? suggestion ?? "",
+        suggested: Boolean(suggestion),
+        roleDetail: saved.roleDetail ?? "",
+        goals: saved.goals,
+        strengths: saved.strengths,
+        impact: saved.impact,
+        obstacles: saved.obstacles,
+      }
+    : { ...sample, today, suggested: false };
   const [editing, setEditing] = useState<WhoBoxId | null>(null);
   const [draft, setDraft] = useState<Record<string, string>>({});
 
@@ -203,19 +211,22 @@ function PresenceTabInner({
     );
   }
   function save(id: WhoBoxId) {
-    setWho((w) =>
-      id === "direction"
-        ? {
-            ...w,
-            direction: draft.direction.trim(),
-            today: draft.today.trim(),
-            role: draft.role.trim(),
-            // Still ExecEngine's suggestion only if she left it as it was.
-            suggested: w.suggested && draft.role.trim() === w.role,
-            roleDetail: draft.roleDetail.trim(),
-          }
-        : { ...w, [id]: lines(draft.list) }
-    );
+    if (id === "direction") {
+      const role = draft.role.trim();
+      const roleDetail = draft.roleDetail.trim();
+      const jobTitle = draft.today.trim();
+      // One role today, shared with Profile.
+      saveRoleToday(jobTitle);
+      if (saved)
+        updateNorthStar({
+          statement: draft.direction.trim(),
+          // Left as ExecEngine suggested it, it keeps following her role today.
+          aspiredRole: who.suggested && role === who.role ? undefined : role,
+          roleDetail,
+        });
+      else setSample((w) => ({ ...w, direction: draft.direction.trim(), role, roleDetail }));
+    } else if (saved) updateNorthStar({ [id]: lines(draft.list) });
+    else setSample((w) => ({ ...w, [id]: lines(draft.list) }));
     setEditing(null);
   }
   const cancel = () => setEditing(null);
@@ -294,7 +305,6 @@ function PresenceTabInner({
   // A win she logged elsewhere (a pitch that went well, a post she published) that her signals
   // don't show yet: one reminder at a time, newest first, until she adds it or sets it aside.
   const noted = useNotedWins(reportsFor);
-  const startedOn = saved ? loop.today : loop.account.plan.startedOn;
   const win = signalWins(loop.records, startedOn).find((w) => !noted.includes(w.id));
   const winSignal = win ? signals.find((s) => s.id === win.signal)! : null;
   const [adding, setAdding] = useState<string | null>(null);
@@ -411,6 +421,13 @@ function PresenceTabInner({
             <p className="who-box__detail">{L.noAspired}</p>
           )}
           {who.roleDetail ? <p className="who-box__detail">{who.roleDetail}</p> : null}
+          {saved ? (
+            // Onboarding's north star again, filled in with what she said; her numbers stay.
+            <Link className="link link--standalone who-box__revisit" href={`${conceptHref("execengine", "onboarding")}?edit=1`}>
+              {L.revisit}
+              <Icon name="chevron" size={16} />
+            </Link>
+          ) : null}
         </WhoBox>
         {listBox("goals", P.goals.heading)}
         {listBox("strengths", P.strengths.heading)}
