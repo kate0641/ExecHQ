@@ -4,21 +4,18 @@ import Link from "next/link";
 import { useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { shortCapsDate } from "@/components/dates";
 import { Checkbox } from "@/components/form/Checkbox";
-import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { Button } from "@/components/primitives/Button";
 import { Icon, type IconName } from "@/components/primitives/Icon";
-import { useBriefing } from "@/lib/briefing-store";
 import { daysBetween } from "@/lib/loop";
 import { useLoop } from "@/lib/loop-store";
 import { conceptHref } from "@/lib/manifest";
-import { publisherName, SUGGESTED_PUBLISHERS, TODAYS_READS, type BriefingRead } from "@/mock/briefing";
+import { publisherName, TODAYS_READS, type BriefingRead } from "@/mock/briefing";
 import { INSIGHTS_COPY as C, OPPORTUNITIES, type Opportunity, type OpportunityKind, type PitchTarget } from "@/mock/eric";
 
-const ALL = "all";
-const KINDS: readonly OpportunityKind[] = ["event", "podcast", "article"];
-const TABS = "eric-opportunities";
 const O = C.opportunities;
 const F = C.feed;
+/** How many cards the feed shows at once (Kate 3 Dec). */
+const AT_ONCE = 5;
 const KIND_ICON: Record<OpportunityKind, IconName> = { event: "calendar", podcast: "mic", article: "document" };
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -41,8 +38,8 @@ export const minutes = (read: BriefingRead) => {
 
 type Item = { read: BriefingRead } | { opp: Opportunity };
 
-/** A round icon button with its words in a tooltip and for screen readers: Save, Add to my
- *  deadlines, Contact and details. Pressed or open shows filled. */
+/** A round icon button with its words in a tooltip and for screen readers: Save, and Contact and
+ *  details. Pressed or open shows filled. */
 function IconToggle({
   icon,
   label,
@@ -82,67 +79,59 @@ function IconToggle({
 export type Deadline = { id: string; done: boolean };
 
 /**
- * Insights & Opportunities as a feed, like the Briefing (Eric 2 Dec; option A, Kate 2 Dec). Today's
- * reads from her sources and the opportunities matched to her goals in one ranked list, best match
- * first. Each card leads with what it gets her, then its name (option C, Kate 3 Dec). A read has
- * Read it and Save. An opportunity has one main button, Pitch this, which opens Growth Advisor on
- * the right target, then Add to my deadlines and its details and contact as icons, and how long is
- * left to pitch. At the right: her deadlines,
- * soonest first, each with Done and Remove, then her sources, each of which she can stop it using.
+ * Insights & Opportunities as a feed, like the Briefing (Eric 2 Dec; option A, Kate 2 Dec). Five
+ * cards at once, no filters (Kate 3 Dec): the opportunities matched to her goals and today's reads,
+ * taking turns, best match first. A note under the heading says what to do here and how it works.
+ * Reads stay for the day, opportunities with a deadline until it passes, the rest for the day; new
+ * ones arrive daily, and she can't dismiss one. Each card leads with what it gets her, then its
+ * name (option C). A read has Read it and Save; an opportunity has one main button, Pitch this,
+ * which opens Growth Advisor on the right target, then Save and its details and contact as icons,
+ * and how long is left to pitch. Saving keeps the card in the feed, marked saved: a read, or an
+ * opportunity with no deadline, goes to the Content Library; one with a deadline goes to Your
+ * deadlines, at the right, soonest first, each with Done and Remove. ExecEngine finds the sources
+ * itself, so there is no list of them.
  */
 export function InsightsTab({
   headingId,
-  initialKind,
   onPitch,
   welcome,
   saved,
   onToggleSave,
   deadlines,
   onDeadlines,
-  dropped,
-  onDropped,
 }: {
   headingId: string;
-  initialKind?: OpportunityKind;
   onPitch: (target: PitchTarget) => void;
   /** The welcome card, on her first visits: on top, since she lands here. */
   welcome?: ReactNode;
   /** What she saved, kept by the page so the Content Library shows it too. */
   saved: readonly string[];
   onToggleSave: (id: string) => void;
-  /** Her deadlines and the sources she stopped, kept by the page so they last across tabs. */
+  /** Her deadlines, kept by the page so they last across tabs. */
   deadlines: readonly Deadline[];
   onDeadlines: Dispatch<SetStateAction<Deadline[]>>;
-  dropped: readonly string[];
-  onDropped: Dispatch<SetStateAction<string[]>>;
 }) {
   const loop = useLoop();
-  const chosen = useBriefing().publishers;
-  const sources = (chosen?.length ? chosen : SUGGESTED_PUBLISHERS).filter((id) => !dropped.includes(id));
-  const reads = TODAYS_READS.filter((r) => !dropped.includes(r.publisherId));
-  const [lastDropped, setLastDropped] = useState<string | null>(null);
   const briefing = conceptHref("daily-briefing", "concept-2");
-  const [kind, setKind] = useState<string>(initialKind ?? ALL);
   const [open, setOpen] = useState<Record<string, boolean>>({});
-  const toggleSave = onToggleSave;
 
-  const opps = OPPORTUNITIES.filter((o) => kind === ALL || o.kind === kind).sort((a, b) => b.relevance - a.relevance);
-  // Like the Briefing: with everything shown, a read and an opportunity take turns until the reads run out.
+  // An opportunity whose deadline has passed has left the feed.
+  const opps = OPPORTUNITIES.filter((o) => !o.dueOn || o.dueOn >= loop.today).sort((a, b) => b.relevance - a.relevance);
+  // An opportunity and a read take turns, the best opportunity first, five in all.
   const items: Item[] = [];
-  if (kind === ALL) {
-    opps.forEach((opp, i) => {
-      if (reads[i]) items.push({ read: reads[i] });
-      items.push({ opp });
-    });
-  } else {
-    opps.forEach((opp) => items.push({ opp }));
-  }
+  opps.forEach((opp, i) => {
+    items.push({ opp });
+    if (TODAYS_READS[i]) items.push({ read: TODAYS_READS[i] });
+  });
+  items.splice(AT_ONCE);
   // Her deadlines, soonest first; the ones she has done after them.
   const mine = deadlines
     .map((d) => ({ ...d, opp: OPPORTUNITIES.find((o) => o.id === d.id) }))
     .filter((d): d is Deadline & { opp: Opportunity } => Boolean(d.opp))
     .sort((a, b) => time(a.opp.dueOn) - time(b.opp.dueOn));
   const onList = (id: string) => deadlines.some((d) => d.id === id);
+  // Saving an opportunity: one with a deadline goes to Your deadlines, one without to the Library.
+  const isSaved = (o: Opportunity) => (o.deadline ? onList(o.id) : saved.includes(o.id));
   const toggleDeadline = (id: string) =>
     onDeadlines((all) => (all.some((d) => d.id === id) ? all.filter((d) => d.id !== id) : [...all, { id, done: false }]));
   const setDone = (id: string, done: boolean) => onDeadlines((all) => all.map((d) => (d.id === id ? { ...d, done } : d)));
@@ -181,24 +170,12 @@ export function InsightsTab({
         <h2 className="eric-panel__heading" id={headingId}>
           Insights & Opportunities
         </h2>
-        <p className="eric-section__text">{F.lead(shortCapsDate(loop.today), sources.length)}</p>
+        <p className="eric-section__text">{F.lead(shortCapsDate(loop.today))}</p>
       </div>
-
-      <div className="insights-feed__controls">
-        <LibraryTabs
-          tabs={[
-            { id: ALL, label: O.all, count: OPPORTUNITIES.length + reads.length },
-            ...KINDS.map((k) => ({ id: k, label: O.kinds[k], count: OPPORTUNITIES.filter((o) => o.kind === k).length })),
-          ]}
-          value={kind}
-          onChange={setKind}
-          label={F.show}
-          idBase={TABS}
-        />
-      </div>
+      <p className="insights-feed__how">{F.how}</p>
 
       <div className="insights-feed__grid">
-        <div role="tabpanel" id={`${TABS}-panel`} aria-labelledby={`${TABS}-tab-${kind}`}>
+        <div>
           <ul className="insights-feed__list" aria-label={F.feedLabel}>
             {items.map((item) =>
               "read" in item ? (
@@ -216,7 +193,7 @@ export function InsightsTab({
                       pressed={saved.includes(item.read.id)}
                       label={saved.includes(item.read.id) ? F.saved : F.save}
                       name={F.saveName(item.read.title)}
-                      onClick={() => toggleSave(item.read.id)}
+                      onClick={() => onToggleSave(item.read.id)}
                     />
                   </div>
                 </li>
@@ -251,11 +228,11 @@ export function InsightsTab({
                       {F.pitch[item.opp.pitch]}
                     </Button>
                     <IconToggle
-                      icon={onList(item.opp.id) ? "check" : "calendar"}
-                      pressed={onList(item.opp.id)}
-                      label={onList(item.opp.id) ? F.onDeadlines : F.addDeadline}
-                      name={F.addDeadlineName(item.opp.name)}
-                      onClick={() => toggleDeadline(item.opp.id)}
+                      icon="bookmark"
+                      pressed={isSaved(item.opp)}
+                      label={item.opp.deadline ? (isSaved(item.opp) ? F.onDeadlines : F.saveDeadline) : isSaved(item.opp) ? F.saved : F.save}
+                      name={item.opp.deadline ? F.saveDeadlineName(item.opp.name) : F.saveName(item.opp.name)}
+                      onClick={() => (item.opp.deadline ? toggleDeadline(item.opp.id) : onToggleSave(item.opp.id))}
                     />
                     <IconToggle
                       icon="info"
@@ -279,7 +256,7 @@ export function InsightsTab({
           <p className="eric-section__text insights-feed__honest">{O.honest}</p>
         </div>
 
-        <aside className="insights-feed__aside" aria-label={`${F.deadlines}, ${F.sources}`}>
+        <aside className="insights-feed__aside" aria-label={F.deadlines}>
           <section className="eric-section card" aria-labelledby="feed-deadlines">
             <h3 className="eric-section__heading" id="feed-deadlines">
               {F.deadlines}
@@ -299,46 +276,6 @@ export function InsightsTab({
             )}
           </section>
 
-          <section className="eric-section card" aria-labelledby="feed-sources">
-            <h3 className="eric-section__heading" id="feed-sources">
-              {F.sources}
-            </h3>
-            <p className="eric-section__text">{F.sourcesAbout}</p>
-            <ul className="eric-section__chips">
-              {sources.map((id) => (
-                <li key={id} className="eric-section__chip feed-source">
-                  {publisherName(id)}
-                  <button
-                    type="button"
-                    className="feed-source__remove"
-                    onClick={() => {
-                      onDropped((all) => [...all, id]);
-                      setLastDropped(id);
-                    }}
-                  >
-                    <Icon name="close" size={16} />
-                    <span className="u-visually-hidden">{F.removeSource(publisherName(id))}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-            <p className="feed-source__said">
-              <output>{lastDropped && dropped.includes(lastDropped) ? F.sourceRemoved(publisherName(lastDropped)) : ""}</output>
-              {lastDropped && dropped.includes(lastDropped) ? (
-                <button
-                  type="button"
-                  className="link link--standalone"
-                  aria-label={F.undoName(publisherName(lastDropped))}
-                  onClick={() => {
-                    onDropped((all) => all.filter((x) => x !== lastDropped));
-                    setLastDropped(null);
-                  }}
-                >
-                  {F.undo}
-                </button>
-              ) : null}
-            </p>
-          </section>
         </aside>
       </div>
     </div>

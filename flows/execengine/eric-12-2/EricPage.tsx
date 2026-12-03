@@ -30,7 +30,7 @@ type Sent = PresenceGo | { tab: "library"; kind?: ArtifactKind } | { tab: "advis
  * has its own flow since 3 Dec. The logo heads a rail of five tabs: Insights & Opportunities, where
  * she lands, then Presence & Signal Data, Growth Advisor, Content Library and Profile. A folder named in the
  * address (`?folder=`) opens on the Content Library. What she does here lasts across the tabs:
- * what she saved, added, put on her deadlines and the sources she stopped. It is designed for the
+ * what she saved, added and put on her deadlines. It is designed for the
  * web so far; the phone and tablet versions are to come, and until then they say so.
  */
 function EricPageInner() {
@@ -47,10 +47,9 @@ function EricPageInner() {
   // What she saved in Insights: the Content Library lists it too.
   const [saved, setSaved] = useState<string[]>([]);
   const toggleSave = (id: string) => setSaved((all) => (all.includes(id) ? all.filter((x) => x !== id) : [id, ...all]));
-  // What she added to the library herself, her deadlines, and the sources she stopped.
+  // What she added to the library herself, and her deadlines.
   const [own, setOwn] = useState<OwnItem[]>([]);
   const [deadlines, setDeadlines] = useState<Deadline[]>([]);
-  const [dropped, setDropped] = useState<string[]>([]);
   // The box on top of Insights & Opportunities, in the state the dock picked. It can't be closed.
   const visit = useEricVisit();
   const [checkIn, setCheckIn] = useState(false);
@@ -148,7 +147,7 @@ function EricPageInner() {
             initialSpark={sent?.tab === "advisor" && "spark" in sent ? sent.spark : undefined}
           />
         ) : section.id === "insights" ? (
-          <InsightsTab key={(sent?.tab === "insights" && sent.kind) || "insights"} headingId="eric-panel-heading" initialKind={sent?.tab === "insights" ? sent.kind : undefined} onPitch={(target) => go({ tab: "advisor", target })} welcome={welcome} saved={saved} onToggleSave={toggleSave} deadlines={deadlines} onDeadlines={setDeadlines} dropped={dropped} onDropped={setDropped} />
+          <InsightsTab headingId="eric-panel-heading" onPitch={(target) => go({ tab: "advisor", target })} welcome={welcome} saved={saved} onToggleSave={toggleSave} deadlines={deadlines} onDeadlines={setDeadlines} />
         ) : section.id === "profile" ? (
           <ProfileTab headingId="eric-panel-heading" onPresence={() => go({ tab: "presence" })} />
         ) : section.id === "library" ? (

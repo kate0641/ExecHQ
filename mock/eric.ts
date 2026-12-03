@@ -712,8 +712,9 @@ export const INSIGHTS_COPY = {
   },
   /** The tab as a feed, like the Briefing (option A, Kate 2 Dec). */
   feed: {
-    lead: (date: string, sources: number) => `${date} · from ${sources} sources`,
-    show: "Show",
+    lead: (date: string) => `${date} · five picks for today`,
+    /** What she is meant to do here and how the feed works, under the heading (Kate 3 Dec). */
+    how: "Matched to where you’re heading. Pitch an opportunity or read an insight, and save what you want to keep: reads go to your Content Library, anything with a deadline to Your deadlines. Reads are here for today, opportunities with a deadline until it passes, and new picks arrive every morning.",
     feedLabel: "Today’s reads and opportunities",
     readKind: "Read",
     minutes: (n: number) => `${n} min`,
@@ -733,23 +734,17 @@ export const INSIGHTS_COPY = {
     /** Time left to pitch, from the dock's today to its deadline. */
     left: (days: number) => (days <= 0 ? "Due today" : days < 14 ? `${days} day${days === 1 ? "" : "s"}` : `${Math.floor(days / 7)} weeks`),
     toPitch: "to pitch",
-    /** An opportunity goes onto her deadlines, not into the Library (Kate 3 Dec). */
-    addDeadline: "Add to my deadlines",
+    /** Saving an opportunity with a deadline puts it on her deadlines, not in the Library (Kate 3 Dec). */
+    saveDeadline: "Save to Your deadlines",
     onDeadlines: "On your deadlines",
-    addDeadlineName: (title: string) => `Add to my deadlines: ${title}`,
+    saveDeadlineName: (title: string) => `Save to Your deadlines: ${title}`,
     deadlines: "Your deadlines",
-    deadlinesEmpty: "Nothing here yet. Add an opportunity to your deadlines and it shows here, soonest first.",
+    deadlinesEmpty: "Nothing here yet. Save an opportunity with a deadline and it shows here, soonest first.",
     done: "Done",
     doneName: (title: string) => `Done: ${title}`,
     remove: (title: string) => `Remove ${title} from your deadlines`,
     doneHeading: "Done",
     by: (date: string) => `By ${date}`,
-    sources: "Your sources",
-    sourcesAbout: "ExecEngine finds these from your goals and what you read. Remove one and it stops using it.",
-    removeSource: (name: string) => `Stop using ${name}`,
-    sourceRemoved: (name: string) => `ExecEngine won’t use ${name} any more.`,
-    undo: "Undo",
-    undoName: (name: string) => `Undo: use ${name} again`,
   },
 };
 

@@ -21130,19 +21130,18 @@ ul.li-shares {
   color: var(--color-text-secondary);
 }
 
-/* Insights as a feed, like the Briefing (option A): the filters, then the
-   feed at the left and her deadlines and sources at the right. */
+/* Insights as a feed, like the Briefing (option A): five cards at the left
+   and her deadlines at the right. */
 .eric-insights.insights-feed {
   gap: var(--space-lg);
   max-width: none;
 }
 
-.insights-feed__controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-md);
+/* Under the heading: what to do here and how the feed works. */
+.insights-feed__how {
+  max-width: 44rem;
+  margin: calc(var(--space-md) * -1) 0 0;
+  color: var(--color-text-secondary);
 }
 
 .insights-feed__grid {
@@ -21455,9 +21454,8 @@ ul.li-shares {
   border-top: var(--border-width-thin) solid var(--color-border);
 }
 
-/* Remove, and a source's X: a small round button, the target kept large. */
-.feed-deadlines__remove,
-.feed-source__remove {
+/* Remove: a small round button, the target kept large. */
+.feed-deadlines__remove {
   display: grid;
   place-items: center;
   inline-size: var(--button-target);
@@ -21470,39 +21468,14 @@ ul.li-shares {
   cursor: pointer;
 }
 
-.feed-deadlines__remove:hover,
-.feed-source__remove:hover {
+.feed-deadlines__remove:hover {
   background-color: var(--color-surface-hover);
   color: var(--color-text-primary);
 }
 
-.feed-deadlines__remove:focus-visible,
-.feed-source__remove:focus-visible {
+.feed-deadlines__remove:focus-visible {
   outline: var(--focus-ring);
   outline-offset: calc(var(--focus-ring-offset) * -1);
-}
-
-.feed-source {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  padding-inline-end: var(--space-2xs);
-}
-
-.feed-source__remove {
-  inline-size: var(--space-xl);
-  block-size: var(--space-xl);
-  margin: 0;
-}
-
-.feed-source__said {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-xs);
-  margin: 0;
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
 }
 
 /* Select: the platform's select dressed as the text field, chevron at the end. */
