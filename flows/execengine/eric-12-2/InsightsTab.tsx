@@ -30,7 +30,7 @@ const dueShort = (iso: string) => monthDay(iso).join(" ");
 const time = (iso?: string) => (iso ? new Date(`${iso}T00:00:00Z`).getTime() : Infinity);
 
 /** About 230 words a minute, rounded up. */
-const minutes = (read: BriefingRead) => {
+export const minutes = (read: BriefingRead) => {
   const words = read.body
     .flat()
     .map((part) => (typeof part === "string" ? part : part.text))

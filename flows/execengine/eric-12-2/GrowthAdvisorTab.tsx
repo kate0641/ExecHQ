@@ -28,12 +28,22 @@ type Draft = { title: string; paragraphs: string[]; version: number; changed?: s
  * right says what is still to choose. Then ExecEngine writes a full piece from her perspective and
  * her profile, not a template filled in, and she revises it in place.
  */
-export function GrowthAdvisorTab({ headingId, initialTarget }: { headingId: string; initialTarget?: PitchTarget }) {
-  const [target, setTarget] = useState<PitchTarget | "">(initialTarget ?? "");
+export function GrowthAdvisorTab({
+  headingId,
+  initialTarget,
+  initialSpark,
+}: {
+  headingId: string;
+  initialTarget?: PitchTarget;
+  /** A Spark she chose elsewhere (Today's moves on Insights): the builder opens filled in from it. */
+  initialSpark?: string;
+}) {
+  const sparked = SPARK_IDEAS.find((s) => s.id === initialSpark);
+  const [target, setTarget] = useState<PitchTarget | "">(sparked?.target ?? initialTarget ?? "");
   const [perspective, setPerspective] = useState("");
-  const [theme, setTheme] = useState("");
+  const [theme, setTheme] = useState(sparked?.theme ?? "");
   const [tone, setTone] = useState("");
-  const [format, setFormat] = useState("");
+  const [format, setFormat] = useState(sparked?.format ?? "");
   const [audience, setAudience] = useState("");
   const [tried, setTried] = useState(false);
   const [draft, setDraft] = useState<Draft | null>(null);

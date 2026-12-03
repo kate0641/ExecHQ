@@ -26,7 +26,7 @@ import { closeForThisVisit, useEricVisit } from "@/lib/eric-visit";
 const ERIC_TABS_ID = "eric-sections";
 
 /** Where a button sent her: the Pitch Builder on a target, opportunities of a kind, or a folder. */
-type Sent = PresenceGo | { tab: "library"; kind?: ArtifactKind };
+type Sent = PresenceGo | { tab: "library"; kind?: ArtifactKind } | { tab: "advisor"; spark: string };
 
 /**
  * ExecEngine, Eric 12/2: the product on the desktop. It began as the Playbook's web layout and
@@ -140,6 +140,11 @@ function EricPageInner() {
     <Welcome
       visit={visit.n}
       alert={alert}
+      moves={{
+        onPitch: (target) => go({ tab: "advisor", target }),
+        onSpark: (spark) => go({ tab: "advisor", spark }),
+        onSignals: () => go({ tab: "presence" }, "presence-where"),
+      }}
       onOpen={openPart}
       onClose={() => {
         closeForThisVisit();
@@ -185,7 +190,12 @@ function EricPageInner() {
         {section.id === "presence" ? (
           <PresenceTab headingId="eric-panel-heading" onGo={go} openWin={addWin} onOpenedWin={() => setAddWin(null)} />
         ) : section.id === "advisor" ? (
-          <GrowthAdvisorTab key={(sent?.tab === "advisor" && sent.target) || "advisor"} headingId="eric-panel-heading" initialTarget={sent?.tab === "advisor" ? sent.target : undefined} />
+          <GrowthAdvisorTab
+            key={(sent?.tab === "advisor" && ("spark" in sent ? sent.spark : sent.target)) || "advisor"}
+            headingId="eric-panel-heading"
+            initialTarget={sent?.tab === "advisor" && "target" in sent ? sent.target : undefined}
+            initialSpark={sent?.tab === "advisor" && "spark" in sent ? sent.spark : undefined}
+          />
         ) : section.id === "insights" ? (
           <InsightsTab key={(sent?.tab === "insights" && sent.kind) || "insights"} headingId="eric-panel-heading" initialKind={sent?.tab === "insights" ? sent.kind : undefined} onPitch={(target) => go({ tab: "advisor", target })} welcome={welcome} saved={saved} onToggleSave={toggleSave} deadlines={deadlines} onDeadlines={setDeadlines} dropped={dropped} onDropped={setDropped} />
         ) : section.id === "profile" ? (

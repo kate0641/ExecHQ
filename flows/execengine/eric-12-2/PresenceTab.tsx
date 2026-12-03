@@ -10,19 +10,17 @@ import { nextRole, saveRoleToday, updateNorthStar, useNorthStar, useRoleToday, t
 import { whenPhrase } from "@/lib/loop";
 import { useLoop } from "@/lib/loop-store";
 import { noteWins, saveSignalReport, useSignalReports } from "@/lib/signal-reports";
-import { signalRows, withAdded } from "@/lib/presence";
-import { useAddedPresence, useBaseline, useCurrent } from "@/lib/presence-store";
 import {
   PRESENCE_LAYOUT_COPY as L,
   PRESENCE_PROFILE as P,
   SIGNAL_DATA_COPY as SD,
   GOAL_SIGNALS,
   SIGNAL_SOURCES,
-  STORY_SIGNALS,
   type SignalSourceId,
   type WhoBoxId,
 } from "@/mock/eric";
 import { useOpenWin } from "./open-win";
+import { useSignalNumbers } from "./signal-numbers";
 import type { SignalWin } from "./signal-wins";
 
 const num = (s: string | number) => (typeof s === "number" ? s : Number(String(s).replace(/[^\d.-]/g, "")) || 0);
@@ -175,11 +173,6 @@ function PresenceTabInner({
   saved: NorthStarSaved | null;
 }) {
   const loop = useLoop();
-  const added = useAddedPresence();
-  const baseline = useBaseline();
-  const current = useCurrent();
-  const seeded = loop.homeState !== "first-return";
-  const rows = signalRows(loop.today, withAdded(added), baseline, seeded, () => "", current);
   // Through onboarding, she started the day she first finished it (never later than the dock's
   // today, so a state set earlier still reads).
   const startedOn = saved
@@ -271,31 +264,12 @@ function PresenceTabInner({
     wasUpdating.current = updating;
   }, [updating]);
 
-  // Her six signals, as counts. The sample's come from its Signal Picture. Through onboarding, each
-  // comes from what she uploaded (LinkedIn or her resume), else it is not added yet, and she
-  // started today. Either way, a number she reports replaces the one shown and her starting number
-  // stays, so what she has gained shows.
-  const signals = SIGNAL_SOURCES.map((s) => {
-    const own = mine[s.id] ?? {};
-    let base: { now: number | null; start: number | null };
-    if (!saved) {
-      const row = rows.find((r) => r.id === s.id);
-      base = { now: row ? num(row.now) : s.fallback, start: row ? num(row.then) : null };
-    } else {
-      const kind = saved.story.find((k) => STORY_SIGNALS[k][s.id] !== undefined);
-      const read = kind ? STORY_SIGNALS[kind][s.id]! : null;
-      base = { now: read, start: read };
-    }
-    const now = own.now ?? base.now;
-    const start = base.start ?? own.start ?? null;
-    return {
-      ...s,
-      ...(saved ? { doMore: s.plain?.doMore ?? s.doMore, action: s.plain?.action ?? s.action } : null),
-      now,
-      start,
-      grew: now !== null && start !== null ? Math.max(0, now - start) : 0,
-    };
-  });
+  // Her six signals, as counts (read with the box on Insights), in her words when she came
+  // through onboarding.
+  const signals = useSignalNumbers(saved).map((s) => ({
+    ...s,
+    ...(saved ? { doMore: s.plain?.doMore ?? s.doMore, action: s.plain?.action ?? s.action } : null),
+  }));
   // ExecEngine's read. It ties itself to her first goal (the sample's is set), or where she is
   // going if she skipped Goals, and suggests the two signals that most need her: first those her
   // goal points at that haven't moved since she started, then any that haven't moved, then those

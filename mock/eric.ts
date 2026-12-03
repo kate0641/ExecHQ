@@ -1008,11 +1008,24 @@ export const WELCOME_COPY = {
   heading: "Navigate your career path with intention.",
   body: "ExecEngine helps you build personalized momentum toward your goals, whether that’s a broader role, fresh insight, or a new way to share your expertise and perspective. Start with today’s moves below.",
   partsLabel: "The parts of ExecEngine",
-  /** Every visit after her first: one alert, then today's moves (still to come). */
+  /** Every visit after her first: one alert, then today's moves. */
   back: {
     heading: "Welcome back.",
-    movesSoon: "Today’s moves will show here.",
   },
+};
+
+/** Today's moves, under the alert (or the welcome on her first visit): a read, an opportunity and
+ *  a Spark, side by side, new each visit, then a line on how her signals have moved (option A,
+ *  Kate 3 Dec). */
+export const MOVES_COPY = {
+  heading: "Today’s moves",
+  spark: (target: string) => `Spark · ${target}`,
+  match: (kind: string, n: number) => `${kind} · ${n}% match`,
+  up: (label: string, by: number) => `${label} is up ${by.toLocaleString("en-US")} since you started.`,
+  still: (label: string) => `${label} hasn’t moved yet.`,
+  none: "Your signals haven’t moved since you started yet.",
+  empty: "Add your numbers to see where you stand.",
+  where: "See where you stand",
 };
 
 /* --- The alert the box leads with, one a visit --- */
