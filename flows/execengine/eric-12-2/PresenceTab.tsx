@@ -31,12 +31,14 @@ export type PresenceGo = (typeof SIGNAL_SOURCES)[number]["goTo"];
 
 /**
  * One box of Who you are: its heading, what she said, and Edit as a text link at the foot, which
- * opens the box to change in place.
+ * opens the box to change in place. Empty (she skipped it, or cleared it), the box is dashed and
+ * says why it is worth filling in, with an Add button in place of Edit.
  */
 function WhoBox({
   id,
   heading,
   navy,
+  empty,
   editing,
   onEdit,
   children,
@@ -45,6 +47,8 @@ function WhoBox({
   id: WhoBoxId;
   heading: string;
   navy?: boolean;
+  /** Nothing in it yet: the button that opens it, named for what it adds. */
+  empty?: { add: string };
   editing: boolean;
   onEdit: () => void;
   children: ReactNode;
@@ -59,7 +63,10 @@ function WhoBox({
     wasEditing.current = editing;
   }, [editing]);
   return (
-    <section className={["who-box", navy ? "who-box--navy" : "card"].filter(Boolean).join(" ")} aria-labelledby={headingId}>
+    <section
+      className={["who-box", navy ? "who-box--navy" : empty && !editing ? "who-box--empty" : "card"].filter(Boolean).join(" ")}
+      aria-labelledby={headingId}
+    >
       <div className="who-box__top">
         <h4 className="who-box__heading" id={headingId}>
           {heading}
@@ -70,10 +77,18 @@ function WhoBox({
       ) : (
         <>
           {children}
-          <button type="button" ref={editButton} className="link link--standalone who-box__edit" onClick={onEdit}>
-            {L.edit}
-            <span className="u-visually-hidden"> {heading}</span>
-          </button>
+          {empty ? (
+            // The catalogue's Button takes no ref, and focus comes back here when the editor closes.
+            <button type="button" ref={editButton} className="btn btn--secondary btn--sm who-box__add" onClick={onEdit}>
+              <Icon name="plus" size={16} />
+              {empty.add}
+            </button>
+          ) : (
+            <button type="button" ref={editButton} className="link link--standalone who-box__edit" onClick={onEdit}>
+              {L.edit}
+              <span className="u-visually-hidden"> {heading}</span>
+            </button>
+          )}
         </>
       )}
     </section>
@@ -115,7 +130,7 @@ function Editor({ children, onSave, onCancel, canSave }: { children: ReactNode; 
  * Signal Index, her six signals toward their goals or since she started, and ExecEngine's read with
  * buttons that start what it recommends.
  */
-export function PresenceTab(props: { headingId: string; onGo: (to: PresenceGo) => void; welcome?: ReactNode }) {
+export function PresenceTab(props: { headingId: string; onGo: (to: PresenceGo) => void }) {
   // What she told onboarding, once the browser is read; until then, or without it, the sample.
   const saved = useNorthStar();
   return <PresenceTabInner key={saved ? "saved" : "sample"} saved={saved} {...props} />;
@@ -124,12 +139,10 @@ export function PresenceTab(props: { headingId: string; onGo: (to: PresenceGo) =
 function PresenceTabInner({
   headingId,
   onGo,
-  welcome,
   saved,
 }: {
   headingId: string;
   onGo: (to: PresenceGo) => void;
-  welcome?: ReactNode;
   saved: NorthStarSaved | null;
 }) {
   const loop = useLoop();
@@ -203,6 +216,7 @@ function PresenceTabInner({
     <WhoBox
       id={id}
       heading={heading}
+      empty={who[id].length === 0 ? L.empty[id] : undefined}
       editing={editing === id}
       onEdit={() => edit(id)}
       editor={
@@ -212,7 +226,7 @@ function PresenceTabInner({
       }
     >
       {who[id].length === 0 ? (
-        <p className="eric-section__text">{L.notAdded}</p>
+        <p className="eric-section__text">{L.empty[id].why}</p>
       ) : id === "strengths" ? (
         <ul className="eric-section__chips">
           {who.strengths.map((s) => (
@@ -233,7 +247,6 @@ function PresenceTabInner({
 
   return (
     <div className="eric-presence eric-presence--sides">
-      {welcome}
       <h2 className="eric-panel__heading" id={headingId}>
         Presence & Signal Data
       </h2>

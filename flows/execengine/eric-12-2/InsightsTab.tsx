@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type Dispatch, type SetStateAction } from "react";
+import { useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { shortCapsDate } from "@/components/dates";
 import { Checkbox } from "@/components/form/Checkbox";
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
@@ -65,6 +65,7 @@ export function InsightsTab({
   headingId,
   initialKind,
   onPitch,
+  welcome,
   saved,
   onToggleSave,
   deadlines,
@@ -75,6 +76,8 @@ export function InsightsTab({
   headingId: string;
   initialKind?: OpportunityKind;
   onPitch: (target: PitchTarget) => void;
+  /** The welcome card, on her first visits: on top, since she lands here. */
+  welcome?: ReactNode;
   /** What she saved, kept by the page so the Content Library shows it too. */
   saved: readonly string[];
   onToggleSave: (id: string) => void;
@@ -144,6 +147,7 @@ export function InsightsTab({
 
   return (
     <div className="eric-insights insights-feed">
+      {welcome}
       <div className="studio__head">
         <h2 className="eric-panel__heading" id={headingId}>
           Insights & Opportunities

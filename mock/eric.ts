@@ -9,9 +9,9 @@ import type { IconName } from "@/components/primitives/Icon";
 export type EricTabId = "presence" | "advisor" | "insights" | "library" | "profile";
 
 export const ERIC_TABS: readonly { id: EricTabId; label: string; icon: IconName; detail: string }[] = [
+  { id: "insights", label: "Insights & Opportunities", icon: "lightbulb", detail: "Matched to your goals" },
   { id: "presence", label: "Presence & Signal Data", icon: "trend-up", detail: "Where you stand" },
   { id: "advisor", label: "Growth Advisor", icon: "spark", detail: "Pitches and Sparks" },
-  { id: "insights", label: "Insights & Opportunities", icon: "lightbulb", detail: "Matched to your goals" },
   { id: "library", label: "Content Library", icon: "folder", detail: "Everything you’ve made" },
   { id: "profile", label: "Profile", icon: "person", detail: "You and your settings" },
 ];
@@ -126,8 +126,25 @@ export const PRESENCE_LAYOUT_COPY = {
   cancel: "Cancel",
   perLine: "One per line",
   roleDetail: "What the role means to you",
-  /** A box she skipped in onboarding. Stage 3 of the onboarding work designs this properly. */
-  notAdded: "Not added yet.",
+  /** A box she left empty, in onboarding or since: why it is worth filling in, and a way to. */
+  empty: {
+    goals: {
+      why: "What you want from the next year or two. ExecEngine matches insights and opportunities to it.",
+      add: "Add your goals",
+    },
+    strengths: {
+      why: "What you’re best at. It shapes how ExecEngine pitches you and what it suggests you lead with.",
+      add: "Add your strengths",
+    },
+    impact: {
+      why: "Results you’ve led, with numbers where you have them. They’re the proof in everything ExecEngine drafts for you.",
+      add: "Add your impact",
+    },
+    obstacles: {
+      why: "What’s in the way right now, so ExecEngine knows where to start.",
+      add: "Add your obstacles",
+    },
+  },
   deeper: "Go deeper",
   deeperName: (box: string) => `Go deeper on ${box}`,
   signals: "Your signals",
@@ -850,7 +867,7 @@ export const PROFILE_TAB_COPY = {
   help: {
     heading: "Help",
     welcome: "The welcome",
-    welcomeBody: "What ExecEngine is and how its parts fit together, at the top of Presence.",
+    welcomeBody: "What ExecEngine is and how its parts fit together, at the top of Insights & Opportunities.",
   },
   data: {
     heading: "Your data",

@@ -20590,6 +20590,17 @@ ul.li-shares {
   align-self: flex-start;
 }
 
+/* A box she left empty: dashed, with why it matters and an Add button. */
+.who-box--empty {
+  padding: var(--space-md) var(--space-lg);
+  border: var(--border-width-medium) dashed var(--color-border-strong);
+  border-radius: var(--radius-card);
+}
+
+.who-box__add {
+  align-self: flex-start;
+}
+
 .who-box__editor {
   display: flex;
   flex-direction: column;

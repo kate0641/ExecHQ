@@ -54,13 +54,13 @@ export function useWelcome(): [boolean, () => void] {
   return [show, () => write(false)];
 }
 
-/** Profile's Show it again: back on Presence, counted from the start. */
+/** Profile's Show it again: back on Insights & Opportunities, counted from the start. */
 export const showWelcomeAgain = () => write(true);
 
 export const WELCOME_HEADING = "eric-welcome-heading";
 
 /**
- * What ExecEngine is, in Eric's words (2 Dec), above Presence & Signal Data on her first visits.
+ * What ExecEngine is, in Eric's words (2 Dec), above Insights & Opportunities on her first visits.
  * Each line of the list opens what it describes; Close hides it for good.
  */
 export function Welcome({ onOpen, onClose }: { onOpen: (part: WelcomePart) => void; onClose: () => void }) {

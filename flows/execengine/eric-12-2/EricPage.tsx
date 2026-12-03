@@ -26,8 +26,8 @@ type Sent = PresenceGo | { tab: "library"; kind?: ArtifactKind };
 
 /**
  * ExecEngine, Eric 12/2: the product on the desktop. It began as the Playbook's web layout and
- * has its own flow since 3 Dec. The logo heads a rail of five tabs: Presence & Signal Data,
- * Growth Advisor, Insights & Opportunities, Content Library and Profile. A folder named in the
+ * has its own flow since 3 Dec. The logo heads a rail of five tabs: Insights & Opportunities, where
+ * she lands, then Presence & Signal Data, Growth Advisor, Content Library and Profile. A folder named in the
  * address (`?folder=`) opens on the Content Library. What she does here lasts across the tabs:
  * what she saved, added, put on her deadlines and the sources she stopped. It is designed for the
  * web so far; the phone and tablet versions are to come, and until then they say so.
@@ -38,7 +38,7 @@ function EricPageInner() {
   const params = useSearchParams();
   const asked = params.get("folder") as ArtifactKind | null;
   const known = asked && TOOL_ORDER.includes(asked) ? asked : null;
-  const [ericTab, setEricTab] = useState<EricTabId>(known ? "library" : "presence");
+  const [ericTab, setEricTab] = useState<EricTabId>(known ? "library" : "insights");
   // The rail closes to its icons, so the tab's content gets the width.
   const [railOpen, setRailOpen] = useState(true);
   // Where a button on Presence sent her: the Pitch Builder on a target, or opportunities of a kind.
@@ -50,7 +50,7 @@ function EricPageInner() {
   const [own, setOwn] = useState<OwnItem[]>([]);
   const [deadlines, setDeadlines] = useState<Deadline[]>([]);
   const [dropped, setDropped] = useState<string[]>([]);
-  // The welcome: her first visits, until she closes it.
+  // The welcome: her first visits, until she closes it, on top of Insights & Opportunities.
   const [welcomeShown, closeWelcome] = useWelcome();
 
   /** A button opens another tab, set up for it, and focus moves to its heading, or to the part of
@@ -78,6 +78,17 @@ function EricPageInner() {
     else if (part === "positioning") go({ tab: "library", kind: "positioning" });
     else go({ tab: "insights" });
   }
+
+  // On top of Insights & Opportunities, where she lands.
+  const welcome = welcomeShown ? (
+    <Welcome
+      onOpen={openPart}
+      onClose={() => {
+        closeWelcome();
+        setArrived((n) => ({ n: n.n + 1, id: "eric-panel-heading" }));
+      }}
+    />
+  ) : null;
 
   const section = ERIC_TABS.find((t) => t.id === ericTab) ?? ERIC_TABS[0];
 
@@ -114,32 +125,18 @@ function EricPageInner() {
       </div>
       <div role="tabpanel" id={`${ERIC_TABS_ID}-panel`} aria-labelledby={`${ERIC_TABS_ID}-tab-${section.id}`} className="eric-panel">
         {section.id === "presence" ? (
-          <PresenceTab
-            headingId="eric-panel-heading"
-            onGo={go}
-            welcome={
-              welcomeShown ? (
-                <Welcome
-                  onOpen={openPart}
-                  onClose={() => {
-                    closeWelcome();
-                    setArrived((n) => ({ n: n.n + 1, id: "eric-panel-heading" }));
-                  }}
-                />
-              ) : null
-            }
-          />
+          <PresenceTab headingId="eric-panel-heading" onGo={go} />
         ) : section.id === "advisor" ? (
           <GrowthAdvisorTab key={(sent?.tab === "advisor" && sent.target) || "advisor"} headingId="eric-panel-heading" initialTarget={sent?.tab === "advisor" ? sent.target : undefined} />
         ) : section.id === "insights" ? (
-          <InsightsTab key={(sent?.tab === "insights" && sent.kind) || "insights"} headingId="eric-panel-heading" initialKind={sent?.tab === "insights" ? sent.kind : undefined} onPitch={(target) => go({ tab: "advisor", target })} saved={saved} onToggleSave={toggleSave} deadlines={deadlines} onDeadlines={setDeadlines} dropped={dropped} onDropped={setDropped} />
+          <InsightsTab key={(sent?.tab === "insights" && sent.kind) || "insights"} headingId="eric-panel-heading" initialKind={sent?.tab === "insights" ? sent.kind : undefined} onPitch={(target) => go({ tab: "advisor", target })} welcome={welcome} saved={saved} onToggleSave={toggleSave} deadlines={deadlines} onDeadlines={setDeadlines} dropped={dropped} onDropped={setDropped} />
         ) : section.id === "profile" ? (
           <ProfileTab
             headingId="eric-panel-heading"
             onPresence={() => go({ tab: "presence" })}
             onShowWelcome={() => {
               showWelcomeAgain();
-              go({ tab: "presence" }, WELCOME_HEADING);
+              go({ tab: "insights" }, WELCOME_HEADING);
             }}
           />
         ) : section.id === "library" ? (
