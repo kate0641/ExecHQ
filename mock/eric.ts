@@ -1006,26 +1006,51 @@ export const LIBRARY_PANE_COPY = {
 export const WELCOME_COPY = {
   close: "Close until your next visit",
   heading: "Navigate your career path with intention.",
-  body: "ExecEngine helps you build personalized momentum toward your goals, whether that’s a broader role, fresh insight, or a new way to share your expertise and perspective. Start with today’s moves below.",
+  body: "ExecEngine helps you build personalized momentum toward your goals, whether that’s a broader role, fresh insight, or a new way to share your expertise and perspective. Here’s what each part does.",
   partsLabel: "The parts of ExecEngine",
-  /** Every visit after her first: one alert, then today's moves. */
-  back: {
-    heading: "Welcome back.",
-  },
+  /** On her first visit, a card for each part: what it is, and the first thing she would do there
+   *  (Kate 3 Dec). */
+  parts: {
+    insights: { text: "Reads, events, podcasts and posts picked for where you want to go, new each day.", go: "Read and find stages to pitch" },
+    presence: { text: "Your north star, what you bring, and the numbers that show you’re being seen.", go: "See where you stand" },
+    advisor: { text: "Turns an opportunity or an idea into a pitch or a post in your own words.", go: "Write your first pitch" },
+    library: { text: "Everything you’ve made and saved, and anything of your own you add.", go: "Keep what you make" },
+  } as Record<Exclude<EricTabId, "profile">, { text: string; go: string }>,
 };
 
-/** Today's moves, under the alert (or the welcome on her first visit): a read, an opportunity and
- *  a Spark, side by side, new each visit, then a line on how her signals have moved (option A,
- *  Kate 3 Dec). */
-export const MOVES_COPY = {
-  heading: "Today’s moves",
-  spark: (target: string) => `Spark · ${target}`,
-  match: (kind: string, n: number) => `${kind} · ${n}% match`,
-  up: (label: string, by: number) => `${label} is up ${by.toLocaleString("en-US")} since you started.`,
-  still: (label: string) => `${label} hasn’t moved yet.`,
-  none: "Your signals haven’t moved since you started yet.",
-  empty: "Add your numbers to see where you stand.",
-  where: "See where you stand",
+/**
+ * Every visit after her first, the box tells a short story (option A, Kate 3 Dec): hello by name,
+ * where she is heading from her role today, the last thing she did, then the one thing to do today
+ * and what it gets her. It can't be closed; Not now brings the next thing. Then a way down to the
+ * feed.
+ */
+export const STORY_COPY = {
+  heading: (name: string) => (name ? `Hi ${name}, here’s what to do today.` : "Here’s what to do today."),
+  from: (today: string, aim: string) => `You’re working your way from ${today} to ${aim}.`,
+  /** The last thing she did, in the sample: the pitch the sample win says landed today. Its
+   *  opportunity isn't offered again. */
+  last: "On Monday you pitched the Marketing Leaders podcast.",
+  lastOpportunity: "marketing-leaders-podcast",
+  today: "Today,",
+  notNow: "Not now",
+  notNowName: (what: string) => `Not now: ${what}`,
+  more: "Want more?",
+  browse: "Browse your insights and opportunities below",
+  /** Each kind of next thing: what to do, in the sentence, and why. */
+  pitch: {
+    Stages: (name: string) => `pitch a talk to ${name}`,
+    Shows: (name: string) => `pitch yourself as a guest on ${name}`,
+    "LinkedIn post": (name: string) => `write a reply post to ${name}`,
+    Press: (name: string) => `pitch ${name}`,
+  } as Record<PitchTarget, (name: string) => string>,
+  due: (deadline: string) => deadline.replace(/ (\d{4})$/, ""),
+  win: {
+    what: (name: string, signal: string) => `add ${name.replace(/^your pitch to /, "")} to your ${signal}`,
+    whyPitch: (when: string) => `Your pitch landed ${when}, so your signals should show it.`,
+    whyPost: (when: string) => `You published it ${when}, so your signals should show it.`,
+  },
+  checkin: { what: "do your weekly check-in", why: "A few minutes keeps everything ExecEngine picks matched to where you’re heading." },
+  news: { what: "see what’s new in your Content Library", why: "You can now add your own work: a talk you gave, a podcast you were on, or something you wrote elsewhere." },
 };
 
 /* --- The alert the box leads with, one a visit --- */

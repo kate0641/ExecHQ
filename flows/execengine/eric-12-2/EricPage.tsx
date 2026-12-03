@@ -10,17 +10,14 @@ import { TITLE_ID, usePlaybookPage } from "@/flows/playbook/usePlaybookPage";
 import { useViewport } from "@/lib/viewport-context";
 import type { ArtifactKind } from "@/mock/loop";
 import { TOOL_ORDER } from "@/mock/playbook";
-import { ALERT_COPY, ALERT_ORDER, ERIC_COPY, ERIC_TABS, INSIGHTS_COPY, OPPORTUNITIES, SIGNAL_DATA_COPY, VISIT_ALERTS, type EricAlertKind, type EricTabId } from "@/mock/eric";
-import { whenPhrase } from "@/lib/loop";
-import { useLoop } from "@/lib/loop-store";
-import { useOpenWin } from "./open-win";
+import { ERIC_COPY, ERIC_TABS, type EricTabId } from "@/mock/eric";
 import type { OwnItem } from "./AddOwn";
 import { GrowthAdvisorTab } from "./GrowthAdvisorTab";
 import { InsightsTab, type Deadline } from "./InsightsTab";
 import { LibraryTab } from "./LibraryTab";
 import { PresenceTab, type PresenceGo } from "./PresenceTab";
 import { ProfileTab } from "./ProfileTab";
-import { CheckIn, Welcome, type TopAlert } from "./Welcome";
+import { CheckIn, Welcome } from "./Welcome";
 import { closeForThisVisit, useEricVisit } from "@/lib/eric-visit";
 
 const ERIC_TABS_ID = "eric-sections";
@@ -54,26 +51,13 @@ function EricPageInner() {
   const [own, setOwn] = useState<OwnItem[]>([]);
   const [deadlines, setDeadlines] = useState<Deadline[]>([]);
   const [dropped, setDropped] = useState<string[]>([]);
-  // The box on top of Insights & Opportunities: every visit, until she closes it for that visit.
+  // The box on top of Insights & Opportunities, every visit. Her first visit's can be closed until the next.
   const visit = useEricVisit();
-  // The alert it leads with after her first visit: the most urgent open on this visit. Once she
-  // acts on one, the next leads.
-  const loop = useLoop();
-  const openWin = useOpenWin();
-  const [acted, setActed] = useState<EricAlertKind[]>([]);
   const [checkIn, setCheckIn] = useState(false);
-  // A win she chose to add here: Presence opens its form with it.
+  // What she did or put off from the box on this visit: the next thing takes its place.
+  const [passed, setPassed] = useState<string[]>([]);
+  // A win she chose to add from the box: Presence opens its form with it.
   const [addWin, setAddWin] = useState<string | null>(null);
-  const alertKind =
-    visit && visit.n > 1
-      ? ALERT_ORDER.find(
-          (kind) =>
-            VISIT_ALERTS[(visit.n - 2) % VISIT_ALERTS.length].includes(kind) &&
-            !acted.includes(kind) &&
-            (kind !== "win" || openWin.win)
-        )
-      : undefined;
-  const act = (kind: EricAlertKind) => setActed((all) => [...all, kind]);
 
   /** A button opens another tab, set up for it, and focus moves to its heading, or to the part of
    *  it the button named. */
@@ -101,49 +85,18 @@ function EricPageInner() {
     else go({ tab: "insights" });
   }
 
-  let alert: TopAlert | null = null;
-  if (alertKind === "deadline") {
-    const due = OPPORTUNITIES.find((o) => o.id === ALERT_COPY.deadline.opportunity)!;
-    const action = INSIGHTS_COPY.feed.pitch[due.pitch];
-    alert = {
-      kind: "deadline",
-      text: ALERT_COPY.deadline.text(due.name, due.deadline ?? ""),
-      actions: [{ label: action, name: INSIGHTS_COPY.feed.pitchName(action, due.name), primary: true, onClick: () => (act("deadline"), go({ tab: "advisor", target: due.pitch })) }],
-    };
-  } else if (alertKind === "win" && openWin.win) {
-    const win = openWin.win;
-    const SD = SIGNAL_DATA_COPY;
-    alert = {
-      kind: "win",
-      text: win.kind === "post" ? SD.winPost(win.name, whenPhrase(win.on, loop.today)) : SD.winPitch(win.name, whenPhrase(win.on, loop.today), openWin.signal),
-      actions: [
-        { label: SD.addIt, name: SD.addItName(openWin.signal), primary: true, onClick: () => (setAddWin(win.id), go({ tab: "presence" }, "presence-where")) },
-        { label: SD.notNow, name: SD.notNowName(openWin.signal), onClick: openWin.setAside },
-      ],
-    };
-  } else if (alertKind === "checkin") {
-    alert = {
-      kind: "checkin",
-      text: ALERT_COPY.checkin.text,
-      actions: [{ label: ALERT_COPY.checkin.action, primary: true, onClick: () => (act("checkin"), setCheckIn(true)) }],
-    };
-  } else if (alertKind === "news") {
-    alert = {
-      kind: "news",
-      text: ALERT_COPY.news.text,
-      actions: [{ label: ALERT_COPY.news.action, primary: true, onClick: () => (act("news"), go({ tab: "library" })) }],
-    };
-  }
-
   // On top of Insights & Opportunities, where she lands.
   const welcome = visit && !visit.closed ? (
     <Welcome
       visit={visit.n}
-      alert={alert}
-      moves={{
+      actions={{
         onPitch: (target) => go({ tab: "advisor", target }),
-        onSpark: (spark) => go({ tab: "advisor", spark }),
-        onSignals: () => go({ tab: "presence" }, "presence-where"),
+        onAddWin: (win) => (setAddWin(win), go({ tab: "presence" }, "presence-where")),
+        onCheckIn: () => setCheckIn(true),
+        onNews: () => go({ tab: "library" }),
+        onBrowse: () => setArrived((n) => ({ n: n.n + 1, id: "eric-panel-heading" })),
+        passed,
+        onPassed: setPassed,
       }}
       onOpen={openPart}
       onClose={() => {

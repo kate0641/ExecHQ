@@ -1,62 +1,65 @@
 "use client";
 
-import Link from "next/link";
 import { Sheet } from "@/components/layout/Sheet";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
-import { useNorthStar } from "@/flows/execengine/north-star";
-import { conceptHref } from "@/lib/manifest";
-import { publisherName, TODAYS_READS } from "@/mock/briefing";
+import { nextRole, useNorthStar, useRoleToday } from "@/flows/execengine/north-star";
+import { whenPhrase } from "@/lib/loop";
+import { useLoop } from "@/lib/loop-store";
 import {
   ALERT_COPY,
+  ALERT_ORDER,
   CHECK_IN_COPY,
   ERIC_TABS,
   INSIGHTS_COPY,
-  MOVES_COPY as M,
   OPPORTUNITIES,
-  SPARK_IDEAS,
-  SPARKS_COPY,
+  PRESENCE_PROFILE,
+  STORY_COPY as S,
+  VISIT_ALERTS,
   WELCOME_COPY as C,
-  type EricAlertKind,
   type EricTabId,
+  type Opportunity,
   type PitchTarget,
 } from "@/mock/eric";
-import { minutes } from "./InsightsTab";
-import { useSignalNumbers } from "./signal-numbers";
+import { useOpenWin } from "./open-win";
 
 export const WELCOME_HEADING = "eric-welcome-heading";
 
-/** What the box leads with on a visit after her first: its kind, what it says, what she can do. */
-export interface TopAlert {
-  kind: EricAlertKind;
-  text: string;
-  actions: { label: string; name?: string; primary?: boolean; onClick: () => void }[];
+/** The parts the welcome explains: every tab but Profile, in the rail's order. */
+const PARTS = ERIC_TABS.filter((tab): tab is (typeof ERIC_TABS)[number] & { id: Exclude<EricTabId, "profile"> } => tab.id !== "profile");
+
+/** Where the story's one thing sends her. */
+export interface StoryActions {
+  onPitch: (target: PitchTarget) => void;
+  /** Presence's form, with the win's signal raised by one. */
+  onAddWin: (winId: string) => void;
+  onCheckIn: () => void;
+  onNews: () => void;
+  /** Down to the feed under the box. */
+  onBrowse: () => void;
+  /** What she did or put off on this visit, by id, kept by the page so it lasts across its tabs. */
+  passed: string[];
+  onPassed: (update: (all: string[]) => string[]) => void;
 }
 
-/** The parts the welcome links to: every tab but Profile, in the rail's order. */
-const PARTS = ERIC_TABS.filter((tab) => tab.id !== "profile");
-
 /**
- * The box at the top of Insights & Opportunities, on every visit, with what that visit brings
- * (Kate 3 Dec). On her first, what ExecEngine is, in Eric's words (2 Dec), with one row of links to
- * each part of it. After that, what is new since she was last here. Close hides it until her next
- * visit.
+ * The box at the top of Insights & Opportunities, on every visit (Kate 3 Dec). On her first, what
+ * ExecEngine is, in Eric's words (2 Dec), and a card for each part saying what it is and what she
+ * does there; Close hides it until her next visit. After that, a short story with the one thing to
+ * do today, which she can't close.
  */
 export function Welcome({
   visit,
-  alert,
   onOpen,
   onClose,
-  moves,
+  actions,
 }: {
   visit: number;
-  alert: TopAlert | null;
   onOpen: (part: EricTabId) => void;
   onClose: () => void;
-  /** Where today's moves send her. */
-  moves: MoveActions;
+  actions: StoryActions;
 }) {
-  const first = visit <= 1;
+  if (visit > 1) return <TodayStory visit={visit} {...actions} />;
   return (
     <section className="eric-welcome" aria-labelledby={WELCOME_HEADING}>
       <button type="button" className="eric-welcome__close" onClick={onClose}>
@@ -64,50 +67,146 @@ export function Welcome({
         <span className="u-visually-hidden">{C.close}</span>
       </button>
       <h2 className="eric-welcome__heading" id={WELCOME_HEADING}>
-        {first ? C.heading : C.back.heading}
+        {C.heading}
       </h2>
-      {first ? (
-        <>
-          <p className="eric-welcome__body">{C.body}</p>
-          <ul className="eric-welcome__parts" aria-label={C.partsLabel}>
-            {PARTS.map((part) => (
-              <li key={part.id}>
-                <button type="button" className="eric-welcome__part" onClick={() => onOpen(part.id)}>
-                  <Icon name={part.icon} size={18} className="eric-welcome__part-icon" />
-                  {part.label}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : (
-        <>
-          {alert ? (
-            <section className="eric-alert" aria-labelledby="eric-alert-label">
-              <span className="eric-alert__icon" aria-hidden="true">
-                <Icon name={ALERT_COPY.icon[alert.kind]} size={20} />
+      <p className="eric-welcome__body">{C.body}</p>
+      <ul className="eric-welcome__parts" aria-label={C.partsLabel}>
+        {PARTS.map((part) => (
+          <li key={part.id}>
+            <button type="button" className="eric-welcome__part" onClick={() => onOpen(part.id)}>
+              <span className="eric-welcome__part-icon" aria-hidden="true">
+                <Icon name={part.icon} size={20} />
               </span>
-              <div className="eric-alert__body">
-                <h3 className="eric-alert__label" id="eric-alert-label">
-                  {ALERT_COPY.label[alert.kind]}
-                </h3>
-                <p className="eric-alert__text">{alert.text}</p>
-              </div>
-              <div className="eric-alert__actions">
-                {alert.actions.map((a) => (
-                  <Button key={a.label} variant={a.primary ? "primary" : "secondary"} size="sm" onClick={a.onClick}>
-                    {a.label}
-                    {a.name ? <span className="u-visually-hidden">{a.name.slice(a.label.length)}</span> : null}
-                  </Button>
-                ))}
-              </div>
-            </section>
-          ) : null}
-        </>
-      )}
-      <TodaysMoves visit={visit} {...moves} />
+              <span className="eric-welcome__part-name">{part.label}</span>
+              <span className="eric-welcome__part-text">{C.parts[part.id].text}</span>
+              <span className="eric-welcome__part-go">
+                {C.parts[part.id].go}
+                <Icon name="arrow-right" size={16} />
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
     </section>
   );
+}
+
+/** One thing she could do today: the words that finish "Today, …", why, and the button. */
+interface NextThing {
+  id: string;
+  what: string;
+  why: string;
+  due?: string;
+  action: string;
+  onDo: () => void;
+  /** Not now, beyond moving on: a win is set aside in Presence too. */
+  onNotNow?: () => void;
+}
+
+/**
+ * Every visit after her first (option A, Kate 3 Dec): hello by name, where she is heading from her
+ * role today, the last thing she did, then the one thing to do today and what it gets her. Most
+ * urgent first: a deadline coming up, a win to add to her signals, her weekly check-in, news from
+ * ExecEngine, then the opportunities that fit her best. Not now, or doing it, brings the next.
+ */
+function TodayStory({ visit, onPitch, onAddWin, onCheckIn, onNews, onBrowse, passed, onPassed }: { visit: number } & StoryActions) {
+  const loop = useLoop();
+  const saved = useNorthStar();
+  const today = useRoleToday();
+  const aim = saved ? (saved.aspiredRole ?? nextRole(today) ?? "") : PRESENCE_PROFILE.aspiredRole.role;
+  const openWin = useOpenWin();
+
+  const open = VISIT_ALERTS[(visit - 2) % VISIT_ALERTS.length];
+  const things: NextThing[] = [];
+  for (const kind of ALERT_ORDER) {
+    if (!open.includes(kind)) continue;
+    if (kind === "deadline") {
+      const due = OPPORTUNITIES.find((o) => o.id === ALERT_COPY.deadline.opportunity)!;
+      things.push({ id: due.id, what: S.pitch[due.pitch](storyName(due)), why: storyWhy(due.value), due: due.deadline ? S.due(due.deadline) : undefined, action: INSIGHTS_COPY.feed.pitch[due.pitch], onDo: () => onPitch(due.pitch) });
+    } else if (kind === "win" && openWin.win) {
+      const win = openWin.win;
+      const when = whenPhrase(win.on, loop.today);
+      things.push({
+        id: win.id,
+        what: S.win.what(win.name, openWin.signal),
+        why: win.kind === "post" ? S.win.whyPost(when) : S.win.whyPitch(when),
+        action: "Add it",
+        onDo: () => onAddWin(win.id),
+        onNotNow: openWin.setAside,
+      });
+    } else if (kind === "checkin") {
+      things.push({ id: "checkin", what: S.checkin.what, why: S.checkin.why, action: ALERT_COPY.checkin.action, onDo: onCheckIn });
+    } else if (kind === "news") {
+      things.push({ id: "news", what: S.news.what, why: S.news.why, action: ALERT_COPY.news.action, onDo: onNews });
+    }
+  }
+  // Then the opportunities that fit her best, so there is always something to do.
+  for (const o of [...OPPORTUNITIES].sort((a, b) => b.relevance - a.relevance)) {
+    if (o.id === S.lastOpportunity || things.some((t) => t.id === o.id)) continue;
+    things.push({ id: o.id, what: S.pitch[o.pitch](storyName(o)), why: storyWhy(o.value), action: INSIGHTS_COPY.feed.pitch[o.pitch], onDo: () => onPitch(o.pitch) });
+  }
+  const thing = things.find((t) => !passed.includes(t.id)) ?? things[0];
+  // Past the last one, the first comes round again.
+  const pass = (id: string) =>
+    onPassed((all) => (things.every((t) => t.id === id || all.includes(t.id)) ? [] : [...all, id]));
+
+  return (
+    <section className="eric-welcome eric-story" aria-labelledby={WELCOME_HEADING}>
+      <h2 className="eric-welcome__heading" id={WELCOME_HEADING}>
+        {S.heading(loop.account.name ?? "")}
+      </h2>
+      <p className="eric-story__tell" aria-live="polite">
+        {today && aim ? `${S.from(today, aim)} ` : null}
+        {S.last} {S.today} <strong className="eric-story__what">{thing.what}</strong>. {thing.why}
+      </p>
+      <div className="eric-story__actions">
+        <Button
+          variant="primary"
+          onClick={() => {
+            pass(thing.id);
+            thing.onDo();
+          }}
+        >
+          {thing.action}
+        </Button>
+        <button
+          type="button"
+          className="eric-story__not-now"
+          onClick={() => {
+            thing.onNotNow?.();
+            pass(thing.id);
+          }}
+        >
+          {S.notNow}
+          <span className="u-visually-hidden">{S.notNowName(thing.what).slice(S.notNow.length)}</span>
+        </button>
+        {thing.due ? <span className="eric-story__due">{thing.due}</span> : null}
+      </div>
+      <p className="eric-story__more">
+        {S.more}{" "}
+        <button type="button" className="eric-story__browse" onClick={onBrowse}>
+          {S.browse}
+          <Icon name="arrow-down" size={16} />
+        </button>
+      </p>
+    </section>
+  );
+}
+
+/** An opportunity's name as it reads mid-sentence: "the AdTech Measurement Forum", a post by its
+ *  first line, a column as the outlet's ("Commercial Leader Quarterly’s opinion column"). */
+function storyName(o: Opportunity): string {
+  if (o.kind === "event" && !/^The /.test(o.name)) return `the ${o.name}`;
+  if (o.name.startsWith("“")) return o.name.replace(/^“([^.”]+)\..*”$/, "“$1”");
+  return o.name.replace(/^The /, "the ").replace(/: /, "’s ");
+}
+
+/** What it is worth to her, as a sentence: "It’s a stage…", "It puts you…". */
+function storyWhy(value: string): string {
+  const lower = value.charAt(0).toLowerCase() + value.slice(1);
+  if (/^Its /.test(value)) return `${value}.`;
+  if (/^(Puts|Builds|Gives|Makes|Gets) /.test(value)) return `It ${lower}.`;
+  return `It’s ${lower}.`;
 }
 
 export const CHECK_IN_HEADING = "eric-check-in-heading";
@@ -120,11 +219,8 @@ export function CheckIn({ open, onClose }: { open: boolean; onClose: () => void 
       onClose={onClose}
       label={CHECK_IN_COPY.label}
       className="sheet--modal eric-check-in"
-      // The alert that opened it has given way to the next one: focus goes to that one's button,
-      // else the box's Close.
-      returnFocusTo={() =>
-        document.querySelector<HTMLElement>(".eric-alert__actions button") ?? document.querySelector<HTMLElement>(".eric-welcome__close")
-      }
+      // The thing that opened it has given way to the next one: focus goes to that one's button.
+      returnFocusTo={() => document.querySelector<HTMLElement>(".eric-story__actions button")}
     >
       <button type="button" className="lite-modal__close" title={CHECK_IN_COPY.close} onClick={onClose}>
         <Icon name="close" size={20} />
@@ -136,97 +232,5 @@ export function CheckIn({ open, onClose }: { open: boolean; onClose: () => void 
       </h2>
       <p className="eric-check-in__soon">{CHECK_IN_COPY.soon}</p>
     </Sheet>
-  );
-}
-
-export interface MoveActions {
-  onPitch: (target: PitchTarget) => void;
-  onSpark: (id: string) => void;
-  onSignals: () => void;
-}
-
-/** The read, the opportunity and the Spark for a visit: each list in turn, new each visit. The
- *  opportunity the deadline alert is about is left out, so the box never says it twice. */
-function movesFor(visit: number) {
-  const at = <T,>(list: readonly T[]) => list[(visit - 1) % list.length];
-  const opportunities = [...OPPORTUNITIES]
-    .filter((o) => o.id !== ALERT_COPY.deadline.opportunity)
-    .sort((a, b) => b.relevance - a.relevance);
-  return { read: at(TODAYS_READS), opportunity: at(opportunities), spark: at(SPARK_IDEAS) };
-}
-
-/**
- * Today's moves (option A, Kate 3 Dec): a read, an opportunity and a Spark side by side, each with
- * why it is for her and one thing to do, then a line on how her signals have moved since she
- * started, with a way to Presence.
- */
-function TodaysMoves({ visit, onPitch, onSpark, onSignals }: { visit: number } & MoveActions) {
-  const { read, opportunity, spark } = movesFor(visit);
-  const pitch = INSIGHTS_COPY.feed.pitch[opportunity.pitch];
-  const F = INSIGHTS_COPY.feed;
-
-  // How her signals have moved: the one that has grown most, and one that hasn't moved.
-  const signals = useSignalNumbers(useNorthStar());
-  const known = signals.filter((s) => s.now !== null);
-  const grown = known.filter((s) => s.grew > 0).sort((a, b) => b.grew - a.grew)[0];
-  const still = known.find((s) => s.grew === 0);
-  const moved = !known.length
-    ? M.empty
-    : grown
-      ? [M.up(grown.label, grown.grew), still ? M.still(still.label) : ""].filter(Boolean).join(" ")
-      : M.none;
-
-  return (
-    <section className="eric-moves" aria-labelledby="eric-moves-heading">
-      <h3 className="eric-moves__heading" id="eric-moves-heading">
-        {M.heading}
-      </h3>
-      <ul className="eric-moves__list">
-        <li className="eric-move">
-          <span className="eric-move__kind">
-            <Icon name="book" size={18} />
-            {F.readKind} · {publisherName(read.publisherId)} · {F.minutes(minutes(read))}
-          </span>
-          <h4 className="eric-move__title">{read.title}</h4>
-          <p className="eric-move__why">{read.reason}</p>
-          <Link href={conceptHref("daily-briefing", "concept-2")} className="btn btn--secondary btn--sm eric-move__go" aria-label={F.readItName(read.title)}>
-            {F.readIt}
-          </Link>
-        </li>
-        <li className="eric-move">
-          <span className="eric-move__kind">
-            <Icon name={opportunity.kind === "podcast" ? "mic" : opportunity.kind === "event" ? "calendar" : "document"} size={18} />
-            {M.match(INSIGHTS_COPY.opportunities.kindShort[opportunity.kind], opportunity.relevance)}
-          </span>
-          <h4 className="eric-move__title">{opportunity.name}</h4>
-          <p className="eric-move__why">{opportunity.value}</p>
-          <Button variant="primary" size="sm" className="eric-move__go" onClick={() => onPitch(opportunity.pitch)}>
-            {pitch}
-            <span className="u-visually-hidden">{F.pitchName(pitch, opportunity.name).slice(pitch.length)}</span>
-          </Button>
-        </li>
-        <li className="eric-move">
-          <span className="eric-move__kind">
-            <Icon name="spark" size={18} />
-            {M.spark(spark.target)}
-          </span>
-          <h4 className="eric-move__title">{spark.title}</h4>
-          <p className="eric-move__why">{spark.why}</p>
-          <Button variant="primary" size="sm" className="eric-move__go" onClick={() => onSpark(spark.id)}>
-            {SPARKS_COPY.build}
-            <span className="u-visually-hidden">: {spark.title}</span>
-          </Button>
-        </li>
-      </ul>
-      <p className="eric-moves__signals">
-        <span className="eric-moves__signals-icon" aria-hidden="true">
-          <Icon name="trend-up" size={18} />
-        </span>
-        <span>{moved}</span>
-        <button type="button" className="eric-moves__where" onClick={onSignals}>
-          {M.where}
-        </button>
-      </p>
-    </section>
   );
 }
