@@ -165,8 +165,6 @@ export const PRESENCE_LAYOUT_COPY = {
   since: (date: string) => `Since ${date}`,
   direction: "Your north star",
   aspiredRole: "Aspired role",
-  /** Onboarding's north star again, to rethink where she is going. */
-  revisit: "Revisit your north star",
   /** Her role today, under her north star. */
   today: "Today",
   todayField: "Your role today",

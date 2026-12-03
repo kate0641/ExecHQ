@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { shortCapsDate } from "@/components/dates";
 import { Input } from "@/components/form/Input";
@@ -9,7 +8,6 @@ import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { nextRole, saveRoleToday, updateNorthStar, useNorthStar, useRoleToday, type NorthStarSaved } from "@/flows/execengine/north-star";
 import { whenPhrase } from "@/lib/loop";
-import { conceptHref } from "@/lib/manifest";
 import { useLoop } from "@/lib/loop-store";
 import { noteWins, saveSignalReport, useNotedWins, useSignalReports } from "@/lib/signal-reports";
 import { signalRows, withAdded } from "@/lib/presence";
@@ -437,13 +435,6 @@ function PresenceTabInner({
             <p className="who-box__detail">{L.noAspired}</p>
           )}
           {who.roleDetail ? <p className="who-box__detail">{who.roleDetail}</p> : null}
-          {saved ? (
-            // Onboarding's north star again, filled in with what she said; her numbers stay.
-            <Link className="link link--standalone who-box__revisit" href={`${conceptHref("execengine", "onboarding")}?edit=1`}>
-              {L.revisit}
-              <Icon name="chevron" size={16} />
-            </Link>
-          ) : null}
         </div>
       </WhoBox>
 

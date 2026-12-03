@@ -439,7 +439,7 @@ export const prototypeConfig: PrototypeConfig = {
           title: "Onboarding",
           from: { flowSlug: "onboarding", conceptSlug: "concept-3" },
           summary:
-            "Erik Lite's onboarding, now the Main Hub's: Welcome, Account, then her north star in three screens, where she is and where she wants to go, with Refine It. Get started goes into the Main Hub. Revisit your north star, on Presence, opens it again filled in with her answers.",
+            "Erik Lite's onboarding, now the Main Hub's: Welcome, Account, then her north star in three screens, where she is and where she wants to go, with Refine It. Get started goes into the Main Hub.",
         },
         {
           // A spot for it so it isn't forgotten (Kate, 3 Dec). Not designed yet.
