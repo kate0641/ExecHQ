@@ -12,7 +12,7 @@ import { saveRoleToday, useRoleToday } from "@/flows/execengine/north-star";
 import { fullDate } from "@/lib/loop";
 import { loopActions, useLoop } from "@/lib/loop-store";
 import { fullName } from "@/mock/account";
-import { ACCESS_CODE, ERIC_TABS, PROFILE_TAB_COPY as C, WELCOME_COPY } from "@/mock/eric";
+import { ACCESS_CODE, ERIC_TABS, PROFILE_TAB_COPY as C } from "@/mock/eric";
 import { PROFILE_COPY as P } from "@/mock/profile";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -95,11 +95,11 @@ function AccountForm({ onDone }: { onDone: (saved: boolean) => void }) {
 
 /**
  * Profile as a settings list (Eric 2 Dec; option A, Kate 2 Dec). Who she is lives on Presence, where
- * each box has Edit, so here one line points there. Below, five groups of rows, label,
+ * each box has Edit, so here one line points there. Below, four groups of rows, label,
  * value and action: her account (edited in place), email, her organization with its access code,
- * help (the welcome, shown again), and her data (download, sign out, delete, which asks first).
+ * and her data (download, sign out, delete, which asks first).
  */
-export function ProfileTab({ headingId, onPresence, onShowWelcome }: { headingId: string; onPresence: () => void; onShowWelcome: () => void }) {
+export function ProfileTab({ headingId, onPresence }: { headingId: string; onPresence: () => void }) {
   const loop = useLoop();
   const account = loop.account;
   const roleToday = useRoleToday();
@@ -269,20 +269,6 @@ export function ProfileTab({ headingId, onPresence, onShowWelcome }: { headingId
               <span className="settings-list__muted settings-list__line">{P.organization.noneLead}</span>
             </Row>
           )}
-        </Group>
-
-        <Group id="settings-help" heading={C.help.heading}>
-          <Row
-            label={C.help.welcome}
-            end={
-              <Button variant="secondary" size="sm" onClick={onShowWelcome}>
-                {WELCOME_COPY.showAgain}
-                <span className="u-visually-hidden">: {C.help.welcome}</span>
-              </Button>
-            }
-          >
-            <span className="settings-list__muted">{C.help.welcomeBody}</span>
-          </Row>
         </Group>
 
         <Group

@@ -918,11 +918,6 @@ export const PROFILE_TAB_COPY = {
     last4Name: (last4: string) => `ending ${last4}`,
     from: "It linked your account to the program when you signed up.",
   },
-  help: {
-    heading: "Help",
-    welcome: "The welcome",
-    welcomeBody: "What ExecEngine is and how its parts fit together, at the top of Insights & Opportunities.",
-  },
   data: {
     heading: "Your data",
     download: "Download your data",
@@ -1006,21 +1001,11 @@ export const LIBRARY_PANE_COPY = {
   question: (q: string) => `[${q}]`,
 };
 
-/** What ExecEngine is, in Eric's words (2 Dec), above Presence on her first visits, like a
- *  tutorial (Kate 3 Dec). Each line of the list opens the part of ExecEngine it describes. */
+/** What ExecEngine is, in Eric's words (2 Dec), at the top of Insights & Opportunities on her
+ *  first visit, above her first moves. One row of links, one per part, in the rail's order. */
 export const WELCOME_COPY = {
   close: "Close the welcome",
-  showAgain: "Show it again",
   heading: "Navigate your career path with intention.",
-  body: "ExecEngine helps you build personalized momentum toward your goals, whether that’s a broader role, fresh insight, or a new way to share your expertise and perspective.",
-  lead: "Everything comes together in one gameplan that evolves as you grow:",
-  parts: [
-    { id: "signals", before: "Presence and signals", after: " show where you stand today.", icon: "trend-up" },
-    { id: "goals", before: "Growth goals", after: " define where you’re headed.", icon: "target" },
-    { id: "positioning", before: "Your positioning statement", after: " shapes what you want to be known for.", icon: "person" },
-    { id: "insights", before: "Insights", after: " keep your perspective sharp, with ideas and new opportunities to expand your presence.", icon: "lightbulb" },
-  ] as const satisfies readonly { id: string; before: string; after: string; icon: IconName }[],
-  closing: "Every step you take feeds back into your gameplan, so it gets sharper as you do.",
+  body: "ExecEngine helps you build personalized momentum toward your goals, whether that’s a broader role, fresh insight, or a new way to share your expertise and perspective. Start with today’s moves below.",
+  partsLabel: "The parts of ExecEngine",
 };
-
-export type WelcomePart = (typeof WELCOME_COPY.parts)[number]["id"];

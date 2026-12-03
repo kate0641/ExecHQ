@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { Icon } from "@/components/primitives/Icon";
-import { WELCOME_COPY as C, type WelcomePart } from "@/mock/eric";
+import { ERIC_TABS, WELCOME_COPY as C, type EricTabId } from "@/mock/eric";
 
 /* The welcome is a first-run card, like a tutorial (Kate 3 Dec). It shows on her first few visits,
    until she closes it, and then not again. Kept in the browser: whether she closed it, and how many
@@ -54,16 +54,16 @@ export function useWelcome(): [boolean, () => void] {
   return [show, () => write(false)];
 }
 
-/** Profile's Show it again: back on Insights & Opportunities, counted from the start. */
-export const showWelcomeAgain = () => write(true);
-
 export const WELCOME_HEADING = "eric-welcome-heading";
 
+/** The parts the welcome links to: every tab but Profile, in the rail's order. */
+const PARTS = ERIC_TABS.filter((tab) => tab.id !== "profile");
+
 /**
- * What ExecEngine is, in Eric's words (2 Dec), above Insights & Opportunities on her first visits.
- * Each line of the list opens what it describes; Close hides it for good.
+ * What ExecEngine is, in Eric's words (2 Dec), above Insights & Opportunities on her first visit.
+ * One row of links opens each part of ExecEngine; Close hides it.
  */
-export function Welcome({ onOpen, onClose }: { onOpen: (part: WelcomePart) => void; onClose: () => void }) {
+export function Welcome({ onOpen, onClose }: { onOpen: (part: EricTabId) => void; onClose: () => void }) {
   return (
     <section className="eric-welcome" aria-labelledby={WELCOME_HEADING}>
       <button type="button" className="eric-welcome__close" onClick={onClose}>
@@ -74,23 +74,16 @@ export function Welcome({ onOpen, onClose }: { onOpen: (part: WelcomePart) => vo
         {C.heading}
       </h2>
       <p className="eric-welcome__body">{C.body}</p>
-      <p className="eric-welcome__lead">{C.lead}</p>
-      <ul className="eric-welcome__parts">
-        {C.parts.map((part) => (
+      <ul className="eric-welcome__parts" aria-label={C.partsLabel}>
+        {PARTS.map((part) => (
           <li key={part.id}>
             <button type="button" className="eric-welcome__part" onClick={() => onOpen(part.id)}>
-              <span className="eric-welcome__icon" aria-hidden="true">
-                <Icon name={part.icon} size={20} />
-              </span>
-              <span>
-                <b className="eric-welcome__name">{part.before}</b>
-                {part.after}
-              </span>
+              <Icon name={part.icon} size={18} className="eric-welcome__part-icon" />
+              {part.label}
             </button>
           </li>
         ))}
       </ul>
-      <p className="eric-welcome__closing">{C.closing}</p>
     </section>
   );
 }

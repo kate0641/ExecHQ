@@ -10,14 +10,14 @@ import { TITLE_ID, usePlaybookPage } from "@/flows/playbook/usePlaybookPage";
 import { useViewport } from "@/lib/viewport-context";
 import type { ArtifactKind } from "@/mock/loop";
 import { TOOL_ORDER } from "@/mock/playbook";
-import { ERIC_COPY, ERIC_TABS, type EricTabId, type WelcomePart } from "@/mock/eric";
+import { ERIC_COPY, ERIC_TABS, type EricTabId } from "@/mock/eric";
 import type { OwnItem } from "./AddOwn";
 import { GrowthAdvisorTab } from "./GrowthAdvisorTab";
 import { InsightsTab, type Deadline } from "./InsightsTab";
 import { LibraryTab } from "./LibraryTab";
 import { PresenceTab, type PresenceGo } from "./PresenceTab";
 import { ProfileTab } from "./ProfileTab";
-import { showWelcomeAgain, useWelcome, Welcome, WELCOME_HEADING } from "./Welcome";
+import { useWelcome, Welcome } from "./Welcome";
 
 const ERIC_TABS_ID = "eric-sections";
 
@@ -71,11 +71,11 @@ function EricPageInner() {
     target.scrollIntoView({ block: "center", behavior: "smooth" });
   }, [arrived]);
 
-  /** A line of the welcome opens what it describes. */
-  function openPart(part: WelcomePart) {
-    if (part === "signals") go({ tab: "presence" }, "presence-where");
-    else if (part === "goals") go({ tab: "presence" }, "who-goals-heading");
-    else if (part === "positioning") go({ tab: "library", kind: "positioning" });
+  /** A link in the welcome opens its part of ExecEngine. */
+  function openPart(part: EricTabId) {
+    if (part === "presence") go({ tab: "presence" });
+    else if (part === "advisor") go({ tab: "advisor" });
+    else if (part === "library") go({ tab: "library" });
     else go({ tab: "insights" });
   }
 
@@ -131,14 +131,7 @@ function EricPageInner() {
         ) : section.id === "insights" ? (
           <InsightsTab key={(sent?.tab === "insights" && sent.kind) || "insights"} headingId="eric-panel-heading" initialKind={sent?.tab === "insights" ? sent.kind : undefined} onPitch={(target) => go({ tab: "advisor", target })} welcome={welcome} saved={saved} onToggleSave={toggleSave} deadlines={deadlines} onDeadlines={setDeadlines} dropped={dropped} onDropped={setDropped} />
         ) : section.id === "profile" ? (
-          <ProfileTab
-            headingId="eric-panel-heading"
-            onPresence={() => go({ tab: "presence" })}
-            onShowWelcome={() => {
-              showWelcomeAgain();
-              go({ tab: "insights" }, WELCOME_HEADING);
-            }}
-          />
+          <ProfileTab headingId="eric-panel-heading" onPresence={() => go({ tab: "presence" })} />
         ) : section.id === "library" ? (
           <LibraryTab
             headingId="eric-panel-heading"
