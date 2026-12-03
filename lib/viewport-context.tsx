@@ -45,7 +45,25 @@ function isViewport(value: unknown): value is Viewport {
 const listeners = new Set<() => void>();
 let cached: Viewport | null = null;
 
+/**
+ * A shared link can name its viewport (`?viewport=web`), so a page meant for the desktop opens on
+ * it for someone who has never chosen. It becomes their choice, as if they had picked it in the
+ * dock, the way the hub's web links do.
+ */
+function readLinkedViewport(): Viewport | null {
+  const linked = new URLSearchParams(window.location.search).get("viewport");
+  if (!isViewport(linked)) return null;
+  try {
+    window.localStorage.setItem(STORAGE_KEY, linked);
+  } catch {
+    // Not being able to persist is not worth failing over.
+  }
+  return linked;
+}
+
 function readStoredViewport(): Viewport {
+  const linked = readLinkedViewport();
+  if (linked) return linked;
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (isViewport(stored)) return stored;
