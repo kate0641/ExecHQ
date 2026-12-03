@@ -22,6 +22,12 @@ export const ERIC_COPY = {
   openRail: "Open the menu",
   /** A tab whose content has not been given yet. */
   comingNext: (tab: string) => `${tab} comes next. Its content is on its way.`,
+  /** On the phone and tablet, until those versions are designed (Kate 3 Dec). */
+  notYet: {
+    heading: "Main Hub",
+    body: (size: string) => `The ${size} version of the Main Hub is still to design. For now it’s on the web layout.`,
+    show: "Show it on web",
+  },
 };
 
 /** The Presence & Signal Data tab: who she is and where she is heading, in her own words. */

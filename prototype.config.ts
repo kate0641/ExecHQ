@@ -421,13 +421,13 @@ export const prototypeConfig: PrototypeConfig = {
       title: "Main Hub",
       sprint: 6,
       chrome: "app",
-      webOnly: true,
       description:
-        "The product on the desktop: a rail of five tabs, Presence & Signal Data, Growth Advisor, Insights & Opportunities, Content Library and Profile.",
+        "The product: a rail of five tabs, Presence & Signal Data, Growth Advisor, Insights & Opportunities, Content Library and Profile. Designed for the web so far; the phone and tablet versions are to come.",
       concepts: [
         {
           slug: "eric-12-2",
           title: "Eric 12/2",
+          status: "approved",
           summary:
             "Eric's direction of 2 Dec, with Kate's edits of 3 Dec: a first-run welcome on Presence, a Pitch Builder that writes once she has chosen, deadlines and sources on Insights, and Add your own in the Content Library.",
         },

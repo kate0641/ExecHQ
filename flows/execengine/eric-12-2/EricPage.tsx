@@ -3,9 +3,11 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
+import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { Logo } from "@/components/primitives/Logo";
 import { TITLE_ID, usePlaybookPage } from "@/flows/playbook/usePlaybookPage";
+import { useViewport } from "@/lib/viewport-context";
 import type { ArtifactKind } from "@/mock/loop";
 import { TOOL_ORDER } from "@/mock/playbook";
 import { ERIC_COPY, ERIC_TABS, type EricTabId, type WelcomePart } from "@/mock/eric";
@@ -27,7 +29,8 @@ type Sent = PresenceGo | { tab: "library"; kind?: ArtifactKind };
  * has its own flow since 3 Dec. The logo heads a rail of five tabs: Presence & Signal Data,
  * Growth Advisor, Insights & Opportunities, Content Library and Profile. A folder named in the
  * address (`?folder=`) opens on the Content Library. What she does here lasts across the tabs:
- * what she saved, added, put on her deadlines and the sources she stopped.
+ * what she saved, added, put on her deadlines and the sources she stopped. It is designed for the
+ * web so far; the phone and tablet versions are to come, and until then they say so.
  */
 function EricPageInner() {
   // Her drafts, and where each opens, are the Playbook's.
@@ -164,11 +167,32 @@ function EricPageInner() {
   );
 }
 
+/** The phone and tablet, until their versions are designed: what this is, and a way to the web
+ *  layout from where she is. */
+function NotYet() {
+  const { viewport, setViewport } = useViewport();
+  const N = ERIC_COPY.notYet;
+  return (
+    // The Main Hub's class hides the navigation and the chat bar here too: no chat in V1.
+    <div className="destination-stub playbook-page--eric">
+      <h1 className="destination-stub__heading">{N.heading}</h1>
+      <p className="destination-stub__body">{N.body(viewport === "tablet" ? "tablet" : "phone")}</p>
+      <Button variant="secondary" onClick={() => setViewport("web")}>
+        {N.show}
+      </Button>
+    </div>
+  );
+}
+
+function EricPageSized() {
+  return useViewport().viewport === "web" ? <EricPageInner /> : <NotYet />;
+}
+
 // `?folder=` is read from the address, which needs a Suspense boundary or a full page load stays blank.
 export function EricPage() {
   return (
     <Suspense fallback={null}>
-      <EricPageInner />
+      <EricPageSized />
     </Suspense>
   );
 }
