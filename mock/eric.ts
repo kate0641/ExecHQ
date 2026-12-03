@@ -120,6 +120,13 @@ export const PRESENCE_LAYOUT_COPY = {
   since: (date: string) => `Since ${date}`,
   direction: "Your direction",
   aspiredRole: "Aspired role",
+  /** Her role today, under her direction. */
+  today: "Today",
+  todayField: "Your role today",
+  /** An aspired role ExecEngine suggested from her role today, until she changes it. */
+  suggested: "Suggested from your role today. Edit it if it’s not right.",
+  /** No aspired role: ExecEngine couldn't suggest one from her title. */
+  noAspired: "Add the role you’re aiming for, so ExecEngine knows what to work toward.",
   edit: "Edit",
   editName: (box: string) => `Edit ${box}`,
   save: "Save",

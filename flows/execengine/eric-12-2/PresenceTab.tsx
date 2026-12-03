@@ -7,7 +7,7 @@ import { Input } from "@/components/form/Input";
 import { ToggleGroup } from "@/components/form/ToggleGroup";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
-import { useNorthStar, type NorthStarSaved } from "@/flows/execengine/north-star";
+import { nextRole, useNorthStar, type NorthStarSaved } from "@/flows/execengine/north-star";
 import { useLoop } from "@/lib/loop-store";
 import { signalRows, withAdded } from "@/lib/presence";
 import { useAddedPresence, useBaseline, useCurrent } from "@/lib/presence-store";
@@ -154,13 +154,16 @@ function PresenceTabInner({
   const since = shortCapsDate(loop.account.plan.startedOn);
 
   // What she has said about herself: from onboarding when she went through it (her north star as
-  // her direction, where she wants to go as her aspired role, Refine It's answers in the four
-  // boxes), else the sample. Edits hold for the visit.
+  // her direction, her role today, the next level up from it as a suggested aspired role, Refine
+  // It's answers in the four boxes), else the sample. Edits hold for the visit.
+  const suggestion = saved ? nextRole(saved.role) : null;
   const [who, setWho] = useState(
     saved
       ? {
           direction: saved.statement,
-          role: saved.direction,
+          today: saved.role,
+          role: suggestion ?? "",
+          suggested: Boolean(suggestion),
           roleDetail: "",
           goals: saved.goals,
           strengths: saved.strengths,
@@ -169,7 +172,9 @@ function PresenceTabInner({
         }
       : {
           direction: loop.account.direction,
+          today: loop.account.jobTitle ?? "",
           role: P.aspiredRole.role as string,
+          suggested: false,
           roleDetail: P.aspiredRole.detail as string,
           goals: [...P.goals.items] as string[],
           strengths: [...P.strengths.items] as string[],
@@ -185,14 +190,22 @@ function PresenceTabInner({
     setEditing(id);
     setDraft(
       id === "direction"
-        ? { direction: who.direction, role: who.role, roleDetail: who.roleDetail }
+        ? { direction: who.direction, today: who.today, role: who.role, roleDetail: who.roleDetail }
         : { list: who[id].join("\n") }
     );
   }
   function save(id: WhoBoxId) {
     setWho((w) =>
       id === "direction"
-        ? { ...w, direction: draft.direction.trim(), role: draft.role.trim(), roleDetail: draft.roleDetail.trim() }
+        ? {
+            ...w,
+            direction: draft.direction.trim(),
+            today: draft.today.trim(),
+            role: draft.role.trim(),
+            // Still ExecEngine's suggestion only if she left it as it was.
+            suggested: w.suggested && draft.role.trim() === w.role,
+            roleDetail: draft.roleDetail.trim(),
+          }
         : { ...w, [id]: lines(draft.list) }
     );
     setEditing(null);
@@ -264,16 +277,34 @@ function PresenceTabInner({
           editing={editing === "direction"}
           onEdit={() => edit("direction")}
           editor={
-            <Editor onSave={() => save("direction")} onCancel={cancel} canSave={Boolean(draft.direction?.trim() && draft.role?.trim())}>
+            <Editor onSave={() => save("direction")} onCancel={cancel} canSave={Boolean(draft.direction?.trim())}>
               <Input label={L.direction} {...field("direction")} />
+              <Input label={L.todayField} {...field("today")} />
               <Input label={L.aspiredRole} {...field("role")} />
               <Input multiline label={L.roleDetail} {...field("roleDetail")} />
             </Editor>
           }
         >
           <q className="who-box__quote">{who.direction}</q>
+          {who.today ? (
+            <p className="who-box__today">
+              <span className="who-box__label">{L.today}</span> {who.today}
+            </p>
+          ) : null}
           <p className="who-box__label">{L.aspiredRole}</p>
-          <p className="who-box__role">{who.role}</p>
+          {who.role ? (
+            <>
+              <p className="who-box__role">{who.role}</p>
+              {who.suggested ? (
+                <p className="who-box__detail who-box__suggested">
+                  <Icon name="spark" size={16} />
+                  {L.suggested}
+                </p>
+              ) : null}
+            </>
+          ) : (
+            <p className="who-box__detail">{L.noAspired}</p>
+          )}
           {who.roleDetail ? <p className="who-box__detail">{who.roleDetail}</p> : null}
         </WhoBox>
         {listBox("goals", P.goals.heading)}

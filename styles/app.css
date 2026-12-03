@@ -20656,6 +20656,28 @@ ul.li-shares {
   line-height: var(--leading-normal);
 }
 
+/* Her role today, under her direction: a label and her title on one line. */
+.who-box__today {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--text-sm);
+}
+
+.who-box__today > .who-box__label {
+  margin: 0 var(--space-2xs) 0 0;
+}
+
+/* An aspired role ExecEngine suggested: its spark, then the line saying so. */
+.who-box__suggested {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+}
+
+.who-box__suggested > svg {
+  flex: none;
+  margin-top: var(--space-3xs);
+}
+
 .who-box--navy .link,
 .who-box--navy .link:visited {
   color: var(--color-text-inverse);

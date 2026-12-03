@@ -68,3 +68,30 @@ export function useNorthStar(): NorthStarSaved | null {
     }
   }, [raw]);
 }
+
+/** The level above each, as ExecEngine suggests her next role. A director goes to VP, as most
+ *  companies at this level skip senior director when they promote. */
+const NEXT_LEVEL: [RegExp, string][] = [
+  [/^(senior vice president|svp)\b/i, "EVP"],
+  [/^(vice president|vp)\b/i, "SVP"],
+  [/^(senior|sr\.?) director\b/i, "VP"],
+  [/^director\b/i, "VP"],
+  [/^head\b/i, "VP"],
+  [/^(senior|sr\.?) manager\b/i, "Director"],
+  [/^manager\b/i, "Senior Manager"],
+];
+
+/**
+ * The role ExecEngine suggests she aims for: the next level up from her role today, in her
+ * function as she wrote it ("Director of Marketing" → "VP of Marketing", "Senior Director,
+ * Campaigns" → "VP, Campaigns"). Null for a title it can't read, the C-suite included, so the
+ * aspired role starts empty for her to add.
+ */
+export function nextRole(today: string): string | null {
+  const title = today.trim();
+  for (const [level, next] of NEXT_LEVEL) {
+    const match = title.match(level);
+    if (match) return `${next}${title.slice(match[0].length)}`;
+  }
+  return null;
+}
