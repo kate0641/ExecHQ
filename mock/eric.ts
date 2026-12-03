@@ -1057,6 +1057,15 @@ export const ALERT_COPY = {
   },
 };
 
+/** A win for the prototype, so a reviewer sees Presence and the box ask about one: used when she
+ *  has no win of her own waiting. Dated the dock's today; the dock's reset brings it back. */
+export const SAMPLE_WIN = {
+  id: "sample-win-podcast",
+  signal: "podcast" as SignalSourceId,
+  name: "your pitch to the Marketing Leaders podcast",
+  kind: "pitch" as const,
+};
+
 /** The weekly check-in: a modal over whatever page she is on. Its questions are still to come. */
 export const CHECK_IN_COPY = {
   label: "Weekly check-in",
