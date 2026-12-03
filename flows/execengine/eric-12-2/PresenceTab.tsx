@@ -48,6 +48,7 @@ function WhoBox({
   id,
   heading,
   navy,
+  banner,
   empty,
   editing,
   onEdit,
@@ -57,6 +58,8 @@ function WhoBox({
   id: WhoBoxId;
   heading: string;
   navy?: boolean;
+  /** Her north star across the top of the page, above both columns: its heading one level up. */
+  banner?: boolean;
   /** Nothing in it yet: the button that opens it, named for what it adds. */
   empty?: { add: string };
   editing: boolean;
@@ -74,13 +77,25 @@ function WhoBox({
   }, [editing]);
   return (
     <section
-      className={["who-box", navy ? "who-box--navy" : empty && !editing ? "who-box--empty" : "card"].filter(Boolean).join(" ")}
+      className={[
+        "who-box",
+        navy ? "who-box--navy" : empty && !editing ? "who-box--empty" : "card",
+        banner && !editing ? "who-box--banner" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
       aria-labelledby={headingId}
     >
       <div className="who-box__top">
-        <h4 className="who-box__heading" id={headingId}>
-          {heading}
-        </h4>
+        {banner ? (
+          <h3 className="who-box__heading" id={headingId}>
+            {heading}
+          </h3>
+        ) : (
+          <h4 className="who-box__heading" id={headingId}>
+            {heading}
+          </h4>
+        )}
       </div>
       {editing ? (
         editor
@@ -134,11 +149,11 @@ function Editor({ children, onSave, onCancel, canSave }: { children: ReactNode; 
 }
 
 /**
- * Presence & Signal Data, side by side (Eric 2 Dec; option B, Kate 2 Dec). Who you are at the left:
- * her direction and aspired role in navy, then her goals, strengths, impact and obstacles, each box
- * with Edit. No chat in V1 (Kate 3 Dec), so no Go deeper. Where you stand at the right: the
- * Signal Index, her six signals toward their goals or since she started, and ExecEngine's read with
- * buttons that start what it recommends.
+ * Presence & Signal Data. Her north star across the top in navy: her statement at the left, her
+ * role today and aspired role at the right. Under it, Where you stand in the wide column: her six
+ * signals as numbers she updates, beside ExecEngine's read with buttons that start what it
+ * recommends. Who you are in the narrow column: her goals, strengths, impact and obstacles, each
+ * box with Edit. No chat in V1, so no Go deeper.
  */
 export function PresenceTab(props: { headingId: string; onGo: (to: PresenceGo) => void }) {
   // What she told onboarding, once the browser is read; until then, or without it, the sample.
@@ -374,33 +389,34 @@ function PresenceTabInner({
   );
 
   return (
-    <div className="eric-presence eric-presence--sides">
+    <div className="eric-presence eric-presence--banner">
       <h2 className="eric-panel__heading" id={headingId}>
         Presence & Signal Data
       </h2>
 
-      <section className="presence-col" aria-labelledby="presence-who">
-        <div className="presence-col__head">
-          <h3 className="presence-col__heading" id="presence-who">
-            {L.who}
-          </h3>
-        </div>
-        <WhoBox
-          id="direction"
-          heading={L.direction}
-          navy
-          editing={editing === "direction"}
-          onEdit={() => edit("direction")}
-          editor={
-            <Editor onSave={() => save("direction")} onCancel={cancel} canSave={Boolean(draft.direction?.trim())}>
-              <Input label={L.direction} {...field("direction")} />
-              <Input label={L.todayField} {...field("today")} />
-              <Input label={L.aspiredRole} {...field("role")} />
-              <Input multiline label={L.roleDetail} {...field("roleDetail")} />
-            </Editor>
-          }
-        >
+      {/* Her north star across the top, Where you stand in the wide column under it, the four
+          boxes of Who you are in the narrow one. */}
+      <WhoBox
+        id="direction"
+        heading={L.direction}
+        navy
+        banner
+        editing={editing === "direction"}
+        onEdit={() => edit("direction")}
+        editor={
+          <Editor onSave={() => save("direction")} onCancel={cancel} canSave={Boolean(draft.direction?.trim())}>
+            <Input label={L.direction} {...field("direction")} />
+            <Input label={L.todayField} {...field("today")} />
+            <Input label={L.aspiredRole} {...field("role")} />
+            <Input multiline label={L.roleDetail} {...field("roleDetail")} />
+          </Editor>
+        }
+      >
+        {/* Her statement at the left; where she is and where she is going at the right. */}
+        <div className="who-box__banner-main">
           <q className="who-box__quote">{who.direction}</q>
+        </div>
+        <div className="who-box__banner-side">
           {who.today ? (
             <p className="who-box__today">
               <span className="who-box__label">{L.today}</span> {who.today}
@@ -428,14 +444,10 @@ function PresenceTabInner({
               <Icon name="chevron" size={16} />
             </Link>
           ) : null}
-        </WhoBox>
-        {listBox("goals", P.goals.heading)}
-        {listBox("strengths", P.strengths.heading)}
-        {listBox("impact", P.impact.heading)}
-        {listBox("obstacles", P.obstacles.heading)}
-      </section>
+        </div>
+      </WhoBox>
 
-      <section className="presence-col" aria-labelledby="presence-where">
+      <section className="presence-col presence-col--where" aria-labelledby="presence-where">
         <div className="presence-col__head">
           <h3 className="presence-col__heading" id="presence-where">
             {L.where}
@@ -576,6 +588,18 @@ function PresenceTabInner({
             </p>
           ) : null}
         </section>
+      </section>
+
+      <section className="presence-col presence-col--who" aria-labelledby="presence-who">
+        <div className="presence-col__head">
+          <h3 className="presence-col__heading" id="presence-who">
+            {L.who}
+          </h3>
+        </div>
+        {listBox("goals", P.goals.heading)}
+        {listBox("strengths", P.strengths.heading)}
+        {listBox("impact", P.impact.heading)}
+        {listBox("obstacles", P.obstacles.heading)}
       </section>
     </div>
   );
