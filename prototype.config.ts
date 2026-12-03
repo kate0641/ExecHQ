@@ -430,7 +430,7 @@ export const prototypeConfig: PrototypeConfig = {
           title: "Eric 12/2",
           status: "approved",
           summary:
-            "Eric's direction of 2 Dec, with Kate's edits of 3 Dec: a box at the top of Insights every visit (on her first, a card for each part of ExecEngine; after that, hello by name and a short story: where she's heading from her role today, the last thing she did, and the one thing to do today and what it gets her), feed cards that lead with what each gets her, a Pitch Builder that writes once she has chosen, deadlines and sources on Insights, and Add your own in the Content Library. Presence shows her north star and what she told onboarding, kept as she edits it, and her six signals as numbers she updates herself, with ExecEngine's read on what to do next and a reminder when a pitch lands elsewhere.",
+            "Eric's direction of 2 Dec, with Kate's edits of 3 Dec: a box at the top of Insights that tells her a short story by name, in six states the dock's numbers pick (her first visit, explaining ExecEngine; a deadline coming up; a win to add; her weekly check-in; an everyday day; caught up), each with the one thing to do today and what it gets her, feed cards that lead with what each gets her, a Pitch Builder that writes once she has chosen, deadlines and sources on Insights, and Add your own in the Content Library. Presence shows her north star and what she told onboarding, kept as she edits it, and her six signals as numbers she updates herself, with ExecEngine's read on what to do next and a reminder when a pitch lands elsewhere.",
         },
         {
           // Her onboarding (Kate, 3 Dec): Erik Lite's, copied here so his experiment stays as it

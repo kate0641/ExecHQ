@@ -1024,21 +1024,44 @@ export const WELCOME_COPY = {
 };
 
 /**
- * Every visit after her first, the box tells a short story (option A, Kate 3 Dec): hello by name,
- * where she is heading from her role today, the last thing she did, then the one thing to do today
- * and what it gets her. It can't be closed; Not now brings the next thing. Then a way down to the
- * feed.
+ * The box tells a short story, in six states the dock picks (option A, Kate 3 Dec). Her first visit
+ * explains ExecEngine to her; every other greets her by name with where she's heading, what has
+ * happened, then the one thing to do today and what it gets her. Caught up is when she has done or
+ * put off everything. Each ends with a way down to the feed.
  */
 export const STORY_COPY = {
   heading: (name: string) => (name ? `Hi ${name}, here’s what to do today.` : "Here’s what to do today."),
+  welcomeHeading: (name: string) => (name ? `Hi ${name}, welcome to ExecEngine.` : "Welcome to ExecEngine."),
+  caughtUpHeading: (name: string) => (name ? `That’s everything for today, ${name}.` : "That’s everything for today."),
   from: (today: string, aim: string) => `You’re working your way from ${today} to ${aim}.`,
-  /** The last thing she did, in the sample: the pitch the sample win says landed today. Its
-   *  opportunity isn't offered again. */
+  /** Her first visit: what she told onboarding, then what each part of ExecEngine does for her,
+   *  each part's name opening it. */
+  told: (today: string, aim: string) => `You told us you’re a ${today}, working toward ${aim}.`,
+  parts: [
+    "Every day ExecEngine finds reads and stages that fit where you’re going in ",
+    { part: "insights" },
+    ", helps you pitch them in your own words in the ",
+    { part: "advisor" },
+    ", counts how you’re being seen in ",
+    { part: "presence" },
+    ", and keeps what you make in your ",
+    { part: "library" },
+    ".",
+  ] as readonly (string | { part: Exclude<EricTabId, "profile"> })[],
+  start: "To start,",
+  /** The last thing she did, in the sample: the pitch the sample win says landed. Its opportunity
+   *  isn't offered again. */
   last: "On Monday you pitched the Marketing Leaders podcast.",
   lastOpportunity: "marketing-leaders-podcast",
+  /** What has happened, leading each state's story. */
+  deadline: "A deadline is coming up.",
+  checkinDue: "It’s been a week since your last check-in.",
   today: "Today,",
+  /** After good news that happened today, so "today" isn't said twice. */
+  next: "Next,",
   notNow: "Not now",
   notNowName: (what: string) => `Not now: ${what}`,
+  caughtUp: "You’ve done or put off everything ExecEngine had for you. Come back tomorrow for more.",
   more: "Want more?",
   browse: "Browse your insights and opportunities below",
   /** Each kind of next thing: what to do, in the sentence, and why. */
@@ -1050,12 +1073,13 @@ export const STORY_COPY = {
   } as Record<PitchTarget, (name: string) => string>,
   due: (deadline: string) => deadline.replace(/ (\d{4})$/, ""),
   win: {
+    landed: (name: string, when: string) => `Good news: ${name} landed ${when}.`,
+    published: (when: string) => `Good news: you published a post ${when}.`,
     what: (name: string, signal: string) => `add ${name.replace(/^your pitch to /, "")} to your ${signal}`,
-    whyPitch: (when: string) => `Your pitch landed ${when}, so your signals should show it.`,
-    whyPost: (when: string) => `You published it ${when}, so your signals should show it.`,
+    why: "That way your signals show it.",
+    action: "Add it",
   },
   checkin: { what: "do your weekly check-in", why: "A few minutes keeps everything ExecEngine picks matched to where you’re heading." },
-  news: { what: "see what’s new in your Content Library", why: "You can now add your own work: a talk you gave, a podcast you were on, or something you wrote elsewhere." },
 };
 
 /* --- The alert the box leads with, one a visit --- */

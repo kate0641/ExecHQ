@@ -51,11 +51,15 @@ function EricPageInner() {
   const [own, setOwn] = useState<OwnItem[]>([]);
   const [deadlines, setDeadlines] = useState<Deadline[]>([]);
   const [dropped, setDropped] = useState<string[]>([]);
-  // The box on top of Insights & Opportunities, every visit. Her first visit's can be closed until the next.
+  // The box on top of Insights & Opportunities, in the state the dock picked. Her first visit's can
+  // be closed until the next page load.
   const visit = useEricVisit();
   const [checkIn, setCheckIn] = useState(false);
-  // What she did or put off from the box on this visit: the next thing takes its place.
-  const [passed, setPassed] = useState<string[]>([]);
+  // What she did or put off from the box in the state the dock picked: the next thing takes its
+  // place. A new pick starts again.
+  const [passedIn, setPassedIn] = useState<{ state: string | null; ids: string[] }>({ state: null, ids: [] });
+  const passed = passedIn.state === visit?.state ? passedIn.ids : [];
+  const setPassed = (update: (all: string[]) => string[]) => setPassedIn({ state: visit?.state ?? null, ids: update(passed) });
   // A win she chose to add from the box: Presence opens its form with it.
   const [addWin, setAddWin] = useState<string | null>(null);
 
@@ -88,12 +92,11 @@ function EricPageInner() {
   // On top of Insights & Opportunities, where she lands.
   const welcome = visit && !visit.closed ? (
     <Welcome
-      visit={visit.n}
+      state={visit.state}
       actions={{
         onPitch: (target) => go({ tab: "advisor", target }),
         onAddWin: (win) => (setAddWin(win), go({ tab: "presence" }, "presence-where")),
         onCheckIn: () => setCheckIn(true),
-        onNews: () => go({ tab: "library" }),
         onBrowse: () => setArrived((n) => ({ n: n.n + 1, id: "eric-panel-heading" })),
         passed,
         onPassed: setPassed,

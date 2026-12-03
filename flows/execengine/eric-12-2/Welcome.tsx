@@ -8,25 +8,21 @@ import { whenPhrase } from "@/lib/loop";
 import { useLoop } from "@/lib/loop-store";
 import {
   ALERT_COPY,
-  ALERT_ORDER,
   CHECK_IN_COPY,
   ERIC_TABS,
   INSIGHTS_COPY,
   OPPORTUNITIES,
   PRESENCE_PROFILE,
   STORY_COPY as S,
-  VISIT_ALERTS,
   WELCOME_COPY as C,
   type EricTabId,
   type Opportunity,
   type PitchTarget,
 } from "@/mock/eric";
 import { useOpenWin } from "./open-win";
+import type { EricBoxState } from "@/lib/eric-visit";
 
 export const WELCOME_HEADING = "eric-welcome-heading";
-
-/** The parts the welcome explains: every tab but Profile, in the rail's order. */
-const PARTS = ERIC_TABS.filter((tab): tab is (typeof ERIC_TABS)[number] & { id: Exclude<EricTabId, "profile"> } => tab.id !== "profile");
 
 /** Where the story's one thing sends her. */
 export interface StoryActions {
@@ -34,61 +30,32 @@ export interface StoryActions {
   /** Presence's form, with the win's signal raised by one. */
   onAddWin: (winId: string) => void;
   onCheckIn: () => void;
-  onNews: () => void;
   /** Down to the feed under the box. */
   onBrowse: () => void;
-  /** What she did or put off on this visit, by id, kept by the page so it lasts across its tabs. */
+  /** What she did or put off in this state, by id, kept by the page so it lasts across its tabs. */
   passed: string[];
   onPassed: (update: (all: string[]) => string[]) => void;
 }
 
 /**
- * The box at the top of Insights & Opportunities, on every visit (Kate 3 Dec). On her first, what
- * ExecEngine is, in Eric's words (2 Dec), and a card for each part saying what it is and what she
- * does there; Close hides it until her next visit. After that, a short story with the one thing to
- * do today, which she can't close.
+ * The box at the top of Insights & Opportunities, a short story in each of six states the dock
+ * picks (Kate 3 Dec). Her first visit explains ExecEngine to her, each part named in it opening that
+ * part, then gives her a first thing to do; Close hides it until the next page load. The others
+ * greet her by name with what has happened and the one thing to do today, and can't be closed.
+ * Caught up is when there is nothing left.
  */
 export function Welcome({
-  visit,
+  state,
   onOpen,
   onClose,
   actions,
 }: {
-  visit: number;
+  state: EricBoxState;
   onOpen: (part: EricTabId) => void;
   onClose: () => void;
   actions: StoryActions;
 }) {
-  if (visit > 1) return <TodayStory visit={visit} {...actions} />;
-  return (
-    <section className="eric-welcome" aria-labelledby={WELCOME_HEADING}>
-      <button type="button" className="eric-welcome__close" onClick={onClose}>
-        <Icon name="close" size={20} />
-        <span className="u-visually-hidden">{C.close}</span>
-      </button>
-      <h2 className="eric-welcome__heading" id={WELCOME_HEADING}>
-        {C.heading}
-      </h2>
-      <p className="eric-welcome__body">{C.body}</p>
-      <ul className="eric-welcome__parts" aria-label={C.partsLabel}>
-        {PARTS.map((part) => (
-          <li key={part.id}>
-            <button type="button" className="eric-welcome__part" onClick={() => onOpen(part.id)}>
-              <span className="eric-welcome__part-icon" aria-hidden="true">
-                <Icon name={part.icon} size={20} />
-              </span>
-              <span className="eric-welcome__part-name">{part.label}</span>
-              <span className="eric-welcome__part-text">{C.parts[part.id].text}</span>
-              <span className="eric-welcome__part-go">
-                {C.parts[part.id].go}
-                <Icon name="arrow-right" size={16} />
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
+  return <TodayStory state={state} onOpen={onOpen} onClose={onClose} {...actions} />;
 }
 
 /** One thing she could do today: the words that finish "Today, …", why, and the button. */
@@ -103,61 +70,112 @@ interface NextThing {
   onNotNow?: () => void;
 }
 
-/**
- * Every visit after her first (option A, Kate 3 Dec): hello by name, where she is heading from her
- * role today, the last thing she did, then the one thing to do today and what it gets her. Most
- * urgent first: a deadline coming up, a win to add to her signals, her weekly check-in, news from
- * ExecEngine, then the opportunities that fit her best. Not now, or doing it, brings the next.
- */
-function TodayStory({ visit, onPitch, onAddWin, onCheckIn, onNews, onBrowse, passed, onPassed }: { visit: number } & StoryActions) {
+function TodayStory({
+  state,
+  onOpen,
+  onClose,
+  onPitch,
+  onAddWin,
+  onCheckIn,
+  onBrowse,
+  passed,
+  onPassed,
+}: { state: EricBoxState; onOpen: (part: EricTabId) => void; onClose: () => void } & StoryActions) {
   const loop = useLoop();
   const saved = useNorthStar();
   const today = useRoleToday();
   const aim = saved ? (saved.aspiredRole ?? nextRole(today) ?? "") : PRESENCE_PROFILE.aspiredRole.role;
+  const name = loop.account.name ?? "";
   const openWin = useOpenWin();
 
-  const open = VISIT_ALERTS[(visit - 2) % VISIT_ALERTS.length];
-  const things: NextThing[] = [];
-  for (const kind of ALERT_ORDER) {
-    if (!open.includes(kind)) continue;
-    if (kind === "deadline") {
-      const due = OPPORTUNITIES.find((o) => o.id === ALERT_COPY.deadline.opportunity)!;
-      things.push({ id: due.id, what: S.pitch[due.pitch](storyName(due)), why: storyWhy(due.value), due: due.deadline ? S.due(due.deadline) : undefined, action: INSIGHTS_COPY.feed.pitch[due.pitch], onDo: () => onPitch(due.pitch) });
-    } else if (kind === "win" && openWin.win) {
-      const win = openWin.win;
-      const when = whenPhrase(win.on, loop.today);
-      things.push({
-        id: win.id,
-        what: S.win.what(win.name, openWin.signal),
-        why: win.kind === "post" ? S.win.whyPost(when) : S.win.whyPitch(when),
-        action: "Add it",
-        onDo: () => onAddWin(win.id),
-        onNotNow: openWin.setAside,
-      });
-    } else if (kind === "checkin") {
-      things.push({ id: "checkin", what: S.checkin.what, why: S.checkin.why, action: ALERT_COPY.checkin.action, onDo: onCheckIn });
-    } else if (kind === "news") {
-      things.push({ id: "news", what: S.news.what, why: S.news.why, action: ALERT_COPY.news.action, onDo: onNews });
-    }
-  }
-  // Then the opportunities that fit her best, so there is always something to do.
-  for (const o of [...OPPORTUNITIES].sort((a, b) => b.relevance - a.relevance)) {
-    if (o.id === S.lastOpportunity || things.some((t) => t.id === o.id)) continue;
-    things.push({ id: o.id, what: S.pitch[o.pitch](storyName(o)), why: storyWhy(o.value), action: INSIGHTS_COPY.feed.pitch[o.pitch], onDo: () => onPitch(o.pitch) });
-  }
-  const thing = things.find((t) => !passed.includes(t.id)) ?? things[0];
-  // Past the last one, the first comes round again.
-  const pass = (id: string) =>
-    onPassed((all) => (things.every((t) => t.id === id || all.includes(t.id)) ? [] : [...all, id]));
+  const pitchThing = (o: Opportunity, withDue = false): NextThing => ({
+    id: o.id,
+    what: S.pitch[o.pitch](storyName(o)),
+    why: storyWhy(o.value),
+    due: withDue && o.deadline ? S.due(o.deadline) : undefined,
+    action: INSIGHTS_COPY.feed.pitch[o.pitch],
+    onDo: () => onPitch(o.pitch),
+  });
+  const best = [...OPPORTUNITIES].filter((o) => o.id !== S.lastOpportunity).sort((a, b) => b.relevance - a.relevance);
+  const dueSoon = OPPORTUNITIES.find((o) => o.id === ALERT_COPY.deadline.opportunity)!;
 
+  // What has happened, and the thing the state leads with.
+  // Her first visit says where she's heading in its opening; the others say it here.
+  let context = today && aim && state !== "welcome" ? S.from(today, aim) : "";
+  let lead: NextThing | null = null;
+  if (state === "deadline") {
+    context = [context, S.deadline].filter(Boolean).join(" ");
+    lead = pitchThing(dueSoon, true);
+  } else if (state === "win" && openWin.win) {
+    const win = openWin.win;
+    const when = whenPhrase(win.on, loop.today);
+    context = [context, win.kind === "post" ? S.win.published(when) : S.win.landed(win.name, when)].filter(Boolean).join(" ");
+    lead = { id: win.id, what: S.win.what(win.name, openWin.signal), why: S.win.why, action: S.win.action, onDo: () => onAddWin(win.id), onNotNow: openWin.setAside };
+  } else if (state === "checkin") {
+    context = [context, S.checkinDue].filter(Boolean).join(" ");
+    lead = { id: "checkin", what: S.checkin.what, why: S.checkin.why, action: ALERT_COPY.checkin.action, onDo: onCheckIn };
+  } else if (state === "everyday" || state === "win") {
+    context = [context, S.last].filter(Boolean).join(" ");
+    lead = pitchThing(best.find((o) => o.id !== dueSoon.id)!);
+  } else if (state === "welcome") {
+    lead = pitchThing(best[0], true);
+  }
+  // After it, the opportunities that fit her best; once she has passed them all, she is caught up.
+  const things = lead ? [lead, ...best.filter((o) => o.id !== lead.id).map((o) => pitchThing(o))] : [];
+  const thing = state === "caught-up" ? undefined : things.find((t) => !passed.includes(t.id));
+  const pass = (id: string) => onPassed((all) => [...all, id]);
+
+  const more = (
+    <p className="eric-story__more">
+      {S.more}{" "}
+      <button type="button" className="eric-story__browse" onClick={onBrowse}>
+        {S.browse}
+        <Icon name="arrow-down" size={16} />
+      </button>
+    </p>
+  );
+
+  if (!thing) {
+    return (
+      <section className="eric-welcome eric-story" aria-labelledby={WELCOME_HEADING}>
+        <h2 className="eric-welcome__heading" id={WELCOME_HEADING} tabIndex={-1}>
+          {S.caughtUpHeading(name)}
+        </h2>
+        <p className="eric-story__tell">{S.caughtUp}</p>
+        {more}
+      </section>
+    );
+  }
+
+  const welcome = state === "welcome";
   return (
     <section className="eric-welcome eric-story" aria-labelledby={WELCOME_HEADING}>
-      <h2 className="eric-welcome__heading" id={WELCOME_HEADING}>
-        {S.heading(loop.account.name ?? "")}
+      {welcome ? (
+        <button type="button" className="eric-welcome__close" onClick={onClose}>
+          <Icon name="close" size={20} />
+          <span className="u-visually-hidden">{C.close}</span>
+        </button>
+      ) : null}
+      <h2 className="eric-welcome__heading" id={WELCOME_HEADING} tabIndex={-1}>
+        {welcome ? S.welcomeHeading(name) : S.heading(name)}
       </h2>
+      {welcome ? (
+        <p className="eric-story__tell">
+          {today && aim ? `${S.told(today, aim)} ` : null}
+          {S.parts.map((bit, i) =>
+            typeof bit === "string" ? (
+              bit
+            ) : (
+              <button key={i} type="button" className="eric-story__part" onClick={() => onOpen(bit.part)}>
+                {ERIC_TABS.find((t) => t.id === bit.part)?.label}
+              </button>
+            )
+          )}
+        </p>
+      ) : null}
       <p className="eric-story__tell" aria-live="polite">
-        {today && aim ? `${S.from(today, aim)} ` : null}
-        {S.last} {S.today} <strong className="eric-story__what">{thing.what}</strong>. {thing.why}
+        {context ? `${context} ` : null}
+        {welcome ? S.start : state === "win" && lead?.id === thing.id ? S.next : S.today} <strong className="eric-story__what">{thing.what}</strong>. {thing.why}
       </p>
       <div className="eric-story__actions">
         <Button
@@ -175,6 +193,10 @@ function TodayStory({ visit, onPitch, onAddWin, onCheckIn, onNews, onBrowse, pas
           onClick={() => {
             thing.onNotNow?.();
             pass(thing.id);
+            // Past the last thing she is caught up, and Not now is gone: focus goes to the heading.
+            setTimeout(() => {
+              if (!document.querySelector(".eric-story__not-now")) document.getElementById(WELCOME_HEADING)?.focus();
+            });
           }}
         >
           {S.notNow}
@@ -182,13 +204,7 @@ function TodayStory({ visit, onPitch, onAddWin, onCheckIn, onNews, onBrowse, pas
         </button>
         {thing.due ? <span className="eric-story__due">{thing.due}</span> : null}
       </div>
-      <p className="eric-story__more">
-        {S.more}{" "}
-        <button type="button" className="eric-story__browse" onClick={onBrowse}>
-          {S.browse}
-          <Icon name="arrow-down" size={16} />
-        </button>
-      </p>
+      {more}
     </section>
   );
 }

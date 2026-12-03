@@ -1,22 +1,27 @@
 /**
- * Which visit to the Main Hub this is, and whether she closed the box at the top of Insights &
- * Opportunities on it. Every page load is a new visit, so a reviewer sees the box change by
- * reloading. The box comes back on every visit, with what that visit brings; Close hides it until
- * the next one.
+ * Which state the box at the top of Insights & Opportunities shows, picked by the reviewer in the
+ * dock (Kate 3 Dec), and whether she closed it. Six states: her first visit, where it explains
+ * ExecEngine; then a day led by a deadline, a win to add, her weekly check-in, or nothing urgent;
+ * and caught up, once she has done or put off everything. The first visit's box can be closed until
+ * the next page load.
  *
- * An external store read through useSyncExternalStore and mirrored to localStorage. The server, and
- * the first paint, take it as not known yet, so the box never flashes in and out. The dock's reset
- * starts again from visit one.
+ * An external store read through useSyncExternalStore. The pick is mirrored to localStorage, so a
+ * reload keeps it; closing is not. The server, and the first paint, take it as not known yet, so
+ * the box never flashes in and out. The dock's reset goes back to the first visit.
  */
 
 import { useSyncExternalStore } from "react";
 
-const KEY = "exechq.eric-visit";
+const KEY = "exechq.eric-box";
+
+export type EricBoxState = "welcome" | "deadline" | "win" | "checkin" | "everyday" | "caught-up";
+
+/** In the dock's order. */
+export const ERIC_BOX_STATES: readonly EricBoxState[] = ["welcome", "deadline", "win", "checkin", "everyday", "caught-up"];
 
 export interface EricVisit {
-  /** 1 on her first visit, counting up each page load. */
-  n: number;
-  /** Whether she closed the box on this visit. */
+  state: EricBoxState;
+  /** Whether she closed the first visit's box on this page load. */
   closed: boolean;
 }
 
@@ -26,29 +31,23 @@ let cached: EricVisit | null = null;
 function save(visit: EricVisit) {
   cached = visit;
   try {
-    window.localStorage.setItem(KEY, JSON.stringify(visit));
+    window.localStorage.setItem(KEY, visit.state);
   } catch {
     // Not being able to keep it is not worth failing over.
   }
   for (const listener of listeners) listener();
 }
 
-/** Read once a page load: the visit before this one, plus one, and the box open again. */
+/** Read once a page load: the state picked last, the box open again. */
 function arrive(): EricVisit {
-  let before = 0;
+  let stored: string | null = null;
   try {
-    const stored = JSON.parse(window.localStorage.getItem(KEY) ?? "null") as Partial<EricVisit> | null;
-    before = Number(stored?.n) || 0;
+    stored = window.localStorage.getItem(KEY);
   } catch {
-    before = 0;
+    stored = null;
   }
-  const visit = { n: before + 1, closed: false };
-  try {
-    window.localStorage.setItem(KEY, JSON.stringify(visit));
-  } catch {
-    // As above.
-  }
-  return visit;
+  const state = ERIC_BOX_STATES.find((s) => s === stored) ?? "welcome";
+  return { state, closed: false };
 }
 
 const subscribe = (listener: () => void) => {
@@ -56,7 +55,7 @@ const subscribe = (listener: () => void) => {
   return () => listeners.delete(listener);
 };
 
-/** This visit, or null until the browser has said (on the server and the first paint). */
+/** The box's state, or null until the browser has said (on the server and the first paint). */
 export function useEricVisit(): EricVisit | null {
   return useSyncExternalStore(
     subscribe,
@@ -65,12 +64,22 @@ export function useEricVisit(): EricVisit | null {
   );
 }
 
-/** Close the box until her next visit. */
-export function closeForThisVisit(): void {
-  save({ n: (cached ??= arrive()).n, closed: true });
+/** The dock's pick: the box shows that state, open. */
+export function pickBoxState(state: EricBoxState): void {
+  save({ state, closed: false });
 }
 
-/** The dock's reset: this page load becomes her first visit again. */
+/** The state showing now, for the dock: null on the server. */
+export function useBoxState(): EricBoxState | null {
+  return useEricVisit()?.state ?? null;
+}
+
+/** Close the first visit's box until the next page load. */
+export function closeForThisVisit(): void {
+  save({ state: (cached ??= arrive()).state, closed: true });
+}
+
+/** The dock's reset: back to her first visit. */
 export function resetEricVisit(): void {
-  save({ n: 1, closed: false });
+  save({ state: "welcome", closed: false });
 }

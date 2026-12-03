@@ -66,6 +66,14 @@ export function noteWins(who: ReportsFor, ids: string[]) {
   write({ ...stored, noted: { ...stored.noted, [who]: [...new Set([...noted, ...ids])] } });
 }
 
+/** Brings wins back to be asked about, as if neither added nor set aside: the dock does this for
+ *  the sample win when a reviewer picks the box's win state. */
+export function unnoteWins(ids: string[]) {
+  const stored = parse(read());
+  const noted = Object.fromEntries(Object.entries(stored.noted ?? {}).map(([who, list]) => [who, (list ?? []).filter((id) => !ids.includes(id))]));
+  write({ ...stored, noted });
+}
+
 export function saveSignalReport(who: ReportsFor, id: string, report: SignalReport) {
   const stored = parse(read());
   write({ ...stored, [who]: { ...stored[who], [id]: report } });
