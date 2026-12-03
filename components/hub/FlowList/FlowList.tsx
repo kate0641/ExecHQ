@@ -1,6 +1,7 @@
 import { ArchivedBadge, StatusBadge, Badge } from "@/components/primitives/Badge";
 import { TextLink } from "@/components/primitives/TextLink";
 import { archivedOn, conceptHref, conceptStatus, experimentalFlows, flowsBySprint, savedForLater } from "@/lib/manifest";
+import type { Concept, Flow } from "@/lib/manifest";
 import type { Spec } from "@/lib/specs";
 
 export interface FlowListProps {
@@ -9,7 +10,11 @@ export interface FlowListProps {
   /** Interaction specs keyed by flow slug. Only the full hub passes these. */
   specs?: Record<string, Spec>;
   /** Heading level for each flow title, so heading order stays correct. */
-  headingLevel?: 2 | 3 | 4;
+  headingLevel?: 2 | 3 | 4 | 5;
+  /** Only what is current, or only what is archived (`archivedOn`). Every
+   *  concept when left out, as in the dock's panel. A flow with nothing left
+   *  to show is left out. */
+  show?: "current" | "archived";
 }
 
 /**
@@ -27,12 +32,21 @@ export interface FlowListProps {
  * Experiments (`experimental`) come last, in a section of their own, each
  * page tagged Experimental in place of a status.
  */
-export function FlowList({ compact = false, specs, headingLevel = 3 }: FlowListProps) {
+export function FlowList({ compact = false, specs, headingLevel = 3, show }: FlowListProps) {
   const FlowHeading = `h${headingLevel}` as const;
-  const SprintHeading = `h${(headingLevel - 1) as 2 | 3}` as const;
-  const groups = flowsBySprint();
-  const later = savedForLater();
-  const experiments = experimentalFlows();
+  const SprintHeading = `h${(headingLevel - 1) as 2 | 3 | 4}` as const;
+  const keep = (flow: Flow, concept: Concept) => !show || (show === "archived") === Boolean(archivedOn(flow, concept));
+  const shown = (flow: Flow) => ({ ...flow, concepts: flow.concepts.filter((concept) => keep(flow, concept)) });
+  const groups = flowsBySprint()
+    .map(({ sprint, flows: list }) => ({
+      sprint,
+      flows: list.map(shown).filter((flow) => flow.concepts.some((concept) => !concept.savedFor)),
+    }))
+    .filter(({ flows: list }) => list.length > 0);
+  const later = savedForLater()
+    .map(({ version, items }) => ({ version, items: items.filter(({ flow, concept }) => keep(flow, concept)) }))
+    .filter(({ items }) => items.length > 0);
+  const experiments = experimentalFlows().map(shown).filter((flow) => flow.concepts.length > 0);
 
   return (
     <div className={`flow-list${compact ? " flow-list--compact" : ""}`}>

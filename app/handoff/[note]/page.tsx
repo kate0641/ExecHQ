@@ -31,7 +31,7 @@ export default async function HandoffNotePage({ params }: { params: Promise<{ no
       title={`${note.title}: dev handoff`}
       intro={
         <p>
-          <TextLink href="/#handoff" tone="standalone">
+          <TextLink href={note.archivedOn ? "/#archive" : "/#briefs"} tone="standalone">
             Back to the file hub
           </TextLink>
         </p>

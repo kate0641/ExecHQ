@@ -31,7 +31,7 @@ export default async function PlanBriefPage({ params }: { params: Promise<{ brie
       title={brief.template ? `${brief.title}: plan brief` : brief.title}
       intro={
         <p>
-          <TextLink href="/#plan-briefs" tone="standalone">
+          <TextLink href={brief.archivedOn ? "/#archive" : "/#briefs"} tone="standalone">
             Back to the file hub
           </TextLink>
         </p>

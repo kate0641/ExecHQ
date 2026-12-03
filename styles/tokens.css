@@ -592,6 +592,7 @@
   --dock-width: 38px;
   --dock-control: 30px;
   --hub-panel-width: 420px;
+  --hub-archive-width: 720px; /* the hub's Archive drawer, which holds longer lists */
   --feedback-dot: 8px;
   --feedback-dot-halo: 3px;
   --content-measure: 68ch;

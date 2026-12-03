@@ -1870,6 +1870,74 @@ button.link {
   padding: var(--space-lg);
 }
 
+/* The hub's Archive: a button at the foot of the hub opening a wider panel. */
+
+.hub-panel--wide {
+  width: min(var(--hub-archive-width), 100%);
+}
+
+.hub-archive__open {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  max-width: var(--hub-panel-width);
+  padding: var(--space-md);
+  text-align: left;
+  background-color: var(--color-surface);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+  color: var(--color-text-primary);
+}
+
+.hub-archive__open:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.hub-archive__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-sunken);
+  color: var(--color-text-secondary);
+}
+
+.hub-archive__text {
+  display: grid;
+  gap: var(--space-3xs);
+  flex: 1;
+}
+
+.hub-archive__title {
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+}
+
+.hub-archive__count {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.hub-archive__lead {
+  margin-bottom: var(--space-lg);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.hub-archive__section + .hub-archive__section {
+  margin-top: var(--space-xl);
+}
+
+.hub-archive__heading {
+  margin-bottom: var(--space-sm);
+  padding-bottom: var(--space-xs);
+  font-size: var(--text-lg);
+  border-bottom: var(--border-width-medium) solid var(--color-text-primary);
+}
+
 /* Flow list — shared by the hub page and the panel. */
 
 .flow-list {
