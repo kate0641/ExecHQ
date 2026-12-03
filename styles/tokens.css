@@ -550,6 +550,8 @@
   --shadow-md: 0 4px 12px rgb(var(--shadow-rgb) / 0.1), 0 1px 3px rgb(var(--shadow-rgb) / 0.06);
   --shadow-lg: 0 12px 32px rgb(var(--shadow-rgb) / 0.14), 0 2px 8px rgb(var(--shadow-rgb) / 0.06);
   --shadow-panel: 8px 0 40px rgb(var(--shadow-rgb) / 0.18);
+  /* The open rail's edge on the desktop Playbook: falls to the right only. */
+  --shadow-rail-edge: 6px 0 16px -12px rgb(var(--shadow-rgb) / 0.2);
   --shadow-device: 0 14px 34px rgb(var(--shadow-rgb) / 0.16);
 
   /* --- FOCUS --- */

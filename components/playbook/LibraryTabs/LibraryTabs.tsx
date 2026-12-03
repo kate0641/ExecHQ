@@ -1,12 +1,16 @@
 "use client";
 
 import { useRef, type KeyboardEvent } from "react";
+import { Icon, type IconName } from "@/components/primitives/Icon";
 
 export interface LibraryTab {
   id: string;
   label: string;
-  /** How many it holds, after the name. */
-  count: number;
+  /** How many it holds, after the name. Left out where a count means nothing (the Playbook's sections on web). */
+  count?: number;
+  /** An icon in the tool chip before the name, and a line under it (the Playbook's sections on web, Eric 12/2). */
+  icon?: IconName;
+  detail?: string;
 }
 
 export interface LibraryTabsProps {
@@ -75,8 +79,21 @@ export function LibraryTabs({ tabs, value, onChange, label, idBase, orientation 
             onClick={() => onChange(tab.id)}
             onKeyDown={(event) => move(event, i)}
           >
-            {tab.label}
-            <span className="library-tabs__count">{tab.count}</span>
+            {tab.icon ? (
+              <span className="tool-picker__disc library-tabs__disc" aria-hidden="true">
+                <Icon name={tab.icon} size={20} />
+              </span>
+            ) : null}
+            {tab.detail ? (
+              <span className="library-tabs__text">
+                <span className="library-tabs__name">{tab.label}</span>
+                <span className="u-visually-hidden">, </span>
+                <span className="library-tabs__detail">{tab.detail}</span>
+              </span>
+            ) : (
+              tab.label
+            )}
+            {tab.count !== undefined ? <span className="library-tabs__count">{tab.count}</span> : null}
           </button>
         );
       })}
