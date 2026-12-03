@@ -203,16 +203,23 @@ export const PRESENCE_LAYOUT_COPY = {
       : `${["", "One", "Two", "Three", "Four", "Five"][known]} of the six signals known so far, each as a share of what your goals call for, averaged. Add the rest to complete it.`,
   indexUnknown: "Not known yet",
   /** Where a number came from. */
-  from: { linkedin: "From your LinkedIn", resume: "From your resume", added: "Added by you" },
+  from: { linkedin: "From your LinkedIn", resume: "From your resume", added: "Added by you", updated: "Updated by you" },
   notKnown: "Not known yet",
   add: "Add",
-  addHint: "Your number as of today",
+  /** Updating a signal: her number today, and her target for it. */
+  updateName: (signal: string) => `Update ${signal}`,
+  numberToday: "Your number today",
+  numberHint: "As of today, counting everything so far",
+  target: "Your target",
+  targetHint: (suggested: string) => `ExecEngine suggests ${suggested}`,
   /** ExecEngine's read for someone who came through onboarding: from her first goal, or where
    *  she is going if she skipped Goals. */
   readFor: (about: "goal" | "direction", said: string, first: string, second: string) =>
     `${about === "goal" ? "For your goal" : "For where you’re going"}, “${said}”, you’ll gain the most if you ${first} and ${second}. Those are where you are furthest from what it calls for.`,
   /** Through onboarding: what her targets are set from. */
   targetsFor: (role: string) => `Targets set for ${role}.`,
+  targetsOwn: (signals: string[]) =>
+    ` Your own target for ${signals.length > 1 ? `${signals.slice(0, -1).join(", ")} and ${signals[signals.length - 1]}` : signals[0]}.`,
   targetsTypical: "Targets set for a typical next step. Add your aspired role to fit them to you.",
   targetsRaised: (signals: string[]) =>
     ` Raised where your goals point: ${signals.length > 1 ? `${signals.slice(0, -1).join(", ")} and ${signals[signals.length - 1]}` : signals[0]}.`,

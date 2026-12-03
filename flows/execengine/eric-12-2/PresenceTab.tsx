@@ -221,38 +221,45 @@ function PresenceTabInner({
     onChange: (event: { target: { value: string } }) => setDraft((d) => ({ ...d, [key]: event.target.value })),
   });
 
-  // The numbers she has added herself, for the visit, and the one she is adding.
-  const [typed, setTyped] = useState<Partial<Record<SignalSourceId, number>>>({});
-  const [adding, setAdding] = useState<SignalSourceId | null>(null);
-  const [addDraft, setAddDraft] = useState("");
-  const addButtons = useRef<Partial<Record<SignalSourceId, HTMLButtonElement | null>>>({});
+  // What she has reported herself, for the visit: a signal's number today, her own target for it,
+  // and, for one nothing else had a number for, where she started. And the one she is updating.
+  const [mine, setMine] = useState<Partial<Record<SignalSourceId, { now?: number; goal?: number; start?: number }>>>({});
+  const [updating, setUpdating] = useState<SignalSourceId | null>(null);
+  const [numDraft, setNumDraft] = useState({ now: "", goal: "" });
+  const updateButtons = useRef<Partial<Record<SignalSourceId, HTMLButtonElement | null>>>({});
   const rowNames = useRef<Partial<Record<SignalSourceId, HTMLSpanElement | null>>>({});
-  const addForm = useRef<HTMLFormElement>(null);
+  const updateForm = useRef<HTMLFormElement>(null);
 
-  // Her six signals. The sample's come from its Signal Picture. Through onboarding, each comes
-  // from what she uploaded (LinkedIn or her resume) or what she has added, else it is not known
-  // yet; her starting number is today's, as she started today.
   // Through onboarding, her targets come from her aspired role and her goals as they stand now,
   // so editing either above changes them. The sample keeps its own.
   const targets = saved ? targetsFor(who.role, who.goals) : null;
+  // Her six signals. The sample's come from its Signal Picture. Through onboarding, each comes
+  // from what she uploaded (LinkedIn or her resume), else it is not known yet, and she started
+  // today. Either way, a number she reports replaces the one shown and her starting number stays,
+  // and a target she sets replaces the suggested one.
   const signals = SIGNAL_SOURCES.map((s) => {
+    const own = mine[s.id] ?? {};
+    let base: { now: number | null; start: number | null; suggested: number; from: StoryKind | null };
     if (!saved || !targets) {
       const row = rows.find((r) => r.id === s.id);
-      const now = row ? num(row.now) : s.fallback;
-      const start = row ? num(row.then) : null;
-      return { ...s, now, start, share: Math.min(1, now / s.goal) as number | null, from: null };
+      base = { now: row ? num(row.now) : s.fallback, start: row ? num(row.then) : null, suggested: s.goal, from: null };
+    } else {
+      const kind = saved.story.find((k) => STORY_SIGNALS[k][s.id] !== undefined) ?? null;
+      const read = kind ? STORY_SIGNALS[kind][s.id]! : null;
+      base = { now: read, start: read, suggested: targets.goal[s.id], from: kind };
     }
-    const kind = saved.story.find((k) => STORY_SIGNALS[k][s.id] !== undefined);
-    const now = typed[s.id] ?? (kind ? STORY_SIGNALS[kind][s.id]! : null);
-    const from: StoryKind | "added" | null = typed[s.id] !== undefined ? "added" : (kind ?? null);
-    const goal = targets.goal[s.id];
+    const now = own.now ?? base.now;
+    const goal = own.goal ?? base.suggested;
+    const from: StoryKind | "added" | "updated" | null =
+      own.now === undefined ? base.from : base.now === null ? "added" : "updated";
     return {
       ...s,
+      ...(saved ? { doMore: s.plain?.doMore ?? s.doMore, action: s.plain?.action ?? s.action } : null),
       goal,
-      doMore: s.plain?.doMore ?? s.doMore,
-      action: s.plain?.action ?? s.action,
+      suggested: base.suggested,
+      ownGoal: own.goal !== undefined,
       now,
-      start: now,
+      start: base.start ?? own.start ?? (saved ? now : null),
       share: now === null ? null : Math.min(1, now / goal),
       from,
     };
@@ -269,18 +276,32 @@ function PresenceTabInner({
         ? L.readFor("goal", who.goals[0], first.doMore, second.doMore)
         : L.readFor("direction", saved.direction, first.doMore, second.doMore);
 
-  function startAdding(id: SignalSourceId) {
-    setAdding(id);
-    setAddDraft("");
-    // Opening, focus goes to the field.
-    window.requestAnimationFrame(() => addForm.current?.querySelector("input")?.focus());
+  function startUpdating(id: SignalSourceId) {
+    const signal = signals.find((x) => x.id === id)!;
+    setUpdating(id);
+    setNumDraft({ now: signal.now === null ? "" : String(signal.now), goal: String(signal.goal) });
+    // Opening, focus goes to her number.
+    window.requestAnimationFrame(() => updateForm.current?.querySelector("input")?.focus());
   }
-  // Closing the form puts focus on the row: on its name once added, else back on Add.
-  function stopAdding(id: SignalSourceId, value?: number) {
-    if (value !== undefined) setTyped((t) => ({ ...t, [id]: value }));
-    setAdding(null);
-    window.requestAnimationFrame(() => (value !== undefined ? rowNames.current[id] : addButtons.current[id])?.focus());
+  // Saving keeps a target only if it differs from the suggested one, so it goes on following her
+  // role and goals otherwise. Closing puts focus on the row: its name once saved, else its button.
+  function stopUpdating(id: SignalSourceId, save?: { now: number; goal: number }) {
+    if (save) {
+      const signal = signals.find((x) => x.id === id)!;
+      setMine((m) => ({
+        ...m,
+        [id]: {
+          now: save.now,
+          goal: save.goal === signal.suggested ? undefined : save.goal,
+          // A first number for a signal nothing else knew: where she started.
+          start: m[id]?.start ?? (signal.now === null ? save.now : undefined),
+        },
+      }));
+    }
+    setUpdating(null);
+    window.requestAnimationFrame(() => (save ? rowNames.current[id] : updateButtons.current[id])?.focus());
   }
+  const ownTargets = signals.filter((x) => x.ownGoal).map((x) => x.label);
 
   const listBox = (id: "goals" | "strengths" | "impact" | "obstacles", heading: string) => (
     <WhoBox
@@ -397,12 +418,13 @@ function PresenceTabInner({
                 {saved && known.length < signals.length ? L.indexAboutSome(known.length) : L.indexAbout}
               </p>
               <p className="presence-signals__formula">{SD.equation}</p>
-              {targets ? (
+              {targets || ownTargets.length ? (
                 <p className="presence-signals__formula">
-                  {targets.level ? L.targetsFor(who.role) : L.targetsTypical}
-                  {targets.raised.length
+                  {targets ? (targets.level ? L.targetsFor(who.role) : L.targetsTypical) : null}
+                  {targets?.raised.length
                     ? L.targetsRaised(targets.raised.map((id) => SIGNAL_SOURCES.find((s) => s.id === id)!.label))
                     : null}
+                  {ownTargets.length ? L.targetsOwn(ownTargets) : null}
                 </p>
               ) : null}
             </div>
@@ -434,35 +456,48 @@ function PresenceTabInner({
                   {s.from ? <span className="presence-signals__from">{L.from[s.from]}</span> : null}
                 </span>
               );
-              if (adding === s.id)
+              if (updating === s.id) {
+                const canSave = numDraft.now !== "" && num(numDraft.goal) > 0;
                 return (
                   <li key={s.id} className="presence-signals__row presence-signals__row--adding">
                     <form
-                      ref={addForm}
+                      ref={updateForm}
                       className="presence-signals__add"
+                      aria-labelledby={`signal-${s.id}-update`}
                       onSubmit={(event) => {
                         event.preventDefault();
-                        if (addDraft) stopAdding(s.id, num(addDraft));
+                        if (canSave) stopUpdating(s.id, { now: num(numDraft.now), goal: num(numDraft.goal) });
                       }}
                     >
+                      <h5 className="presence-signals__add-heading" id={`signal-${s.id}-update`}>
+                        {s.label}
+                      </h5>
                       <NumberField
-                        label={s.label}
-                        hint={L.addHint}
-                        value={addDraft}
-                        onChange={setAddDraft}
-                        size={s.goal >= 1000 ? "wide" : "compact"}
+                        label={L.numberToday}
+                        hint={L.numberHint}
+                        value={numDraft.now}
+                        onChange={(now) => setNumDraft((d) => ({ ...d, now }))}
+                        size={s.suggested >= 1000 ? "wide" : "compact"}
+                      />
+                      <NumberField
+                        label={L.target}
+                        hint={L.targetHint(fmt(s.suggested))}
+                        value={numDraft.goal}
+                        onChange={(goal) => setNumDraft((d) => ({ ...d, goal }))}
+                        size={s.suggested >= 1000 ? "wide" : "compact"}
                       />
                       <div className="who-box__actions">
-                        <Button type="submit" variant="primary" size="sm" disabled={!addDraft}>
+                        <Button type="submit" variant="primary" size="sm" disabled={!canSave}>
                           {L.save}
                         </Button>
-                        <Button type="button" variant="secondary" size="sm" onClick={() => stopAdding(s.id)}>
+                        <Button type="button" variant="secondary" size="sm" onClick={() => stopUpdating(s.id)}>
                           {L.cancel}
                         </Button>
                       </div>
                     </form>
                   </li>
                 );
+              }
               if (s.now === null)
                 return (
                   <li key={s.id} className="presence-signals__row">
@@ -470,18 +505,29 @@ function PresenceTabInner({
                     <span className="presence-signals__missing">
                       <span className="presence-signals__unknown">{L.notKnown}</span>
                       <button
-                      type="button"
-                      ref={(el) => void (addButtons.current[s.id] = el)}
-                      className="btn btn--secondary btn--sm"
-                      onClick={() => startAdding(s.id)}
-                    >
-                      <Icon name="plus" size={16} />
-                      {L.add}
-                      <span className="u-visually-hidden"> {s.label}</span>
+                        type="button"
+                        ref={(el) => void (updateButtons.current[s.id] = el)}
+                        className="btn btn--secondary btn--sm"
+                        onClick={() => startUpdating(s.id)}
+                      >
+                        <Icon name="plus" size={16} />
+                        {L.add}
+                        <span className="u-visually-hidden"> {s.label}</span>
                       </button>
                     </span>
                   </li>
                 );
+              const update = (
+                <button
+                  type="button"
+                  ref={(el) => void (updateButtons.current[s.id] = el)}
+                  className="btn btn--ghost btn--sm presence-signals__update"
+                  onClick={() => startUpdating(s.id)}
+                >
+                  <Icon name="pencil" size={16} />
+                  <span className="u-visually-hidden">{L.updateName(s.label)}</span>
+                </button>
+              );
               return (
                 <li key={s.id} className="presence-signals__row">
                   {name}
@@ -501,6 +547,7 @@ function PresenceTabInner({
                       </span>
                     </>
                   )}
+                  {update}
                 </li>
               );
             })}

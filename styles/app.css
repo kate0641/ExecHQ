@@ -20730,7 +20730,7 @@ ul.li-shares {
 
 .presence-signals__row {
   display: grid;
-  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) minmax(0, 7rem);
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) minmax(0, 7rem) auto;
   gap: var(--space-sm);
   align-items: center;
   padding-block: var(--space-xs);
@@ -20782,6 +20782,21 @@ ul.li-shares {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
+}
+
+.presence-signals__add-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+/* Update, at the end of a row: an icon button, named for the signal. */
+.presence-signals__update {
+  width: var(--icon-button-size);
+  height: var(--icon-button-size);
+  padding: 0;
+  border-radius: 50%;
 }
 
 .presence-read {
