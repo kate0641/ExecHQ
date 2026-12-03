@@ -728,6 +728,11 @@ export const INSIGHTS_COPY = {
     pitch: { Stages: "Pitch a talk", Shows: "Pitch yourself as a guest", "LinkedIn post": "Write a reply post", Press: "Pitch this" } as Record<PitchTarget, string>,
     pitchName: (action: string, title: string) => `${action}: ${title}`,
     due: (date: string) => `Due ${date}`,
+    /** How well it fits her, in words not a number (option C, Kate 3 Dec). */
+    matchWord: (n: number) => (n >= 85 ? "Strong match" : n >= 70 ? "Good match" : "Worth a look"),
+    /** Time left to pitch, from the dock's today to its deadline. */
+    left: (days: number) => (days <= 0 ? "Due today" : days < 14 ? `${days} day${days === 1 ? "" : "s"}` : `${Math.floor(days / 7)} weeks`),
+    toPitch: "to pitch",
     /** An opportunity goes onto her deadlines, not into the Library (Kate 3 Dec). */
     addDeadline: "Add to my deadlines",
     onDeadlines: "On your deadlines",

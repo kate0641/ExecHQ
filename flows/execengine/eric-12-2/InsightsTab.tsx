@@ -8,6 +8,7 @@ import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { Button } from "@/components/primitives/Button";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { useBriefing } from "@/lib/briefing-store";
+import { daysBetween } from "@/lib/loop";
 import { useLoop } from "@/lib/loop-store";
 import { conceptHref } from "@/lib/manifest";
 import { publisherName, SUGGESTED_PUBLISHERS, TODAYS_READS, type BriefingRead } from "@/mock/briefing";
@@ -26,7 +27,6 @@ const monthDay = (iso: string): [string, number] => {
   const d = new Date(`${iso}T00:00:00Z`);
   return [MONTHS[d.getUTCMonth()], d.getUTCDate()];
 };
-const dueShort = (iso: string) => monthDay(iso).join(" ");
 const time = (iso?: string) => (iso ? new Date(`${iso}T00:00:00Z`).getTime() : Infinity);
 
 /** About 230 words a minute, rounded up. */
@@ -41,12 +41,40 @@ export const minutes = (read: BriefingRead) => {
 
 type Item = { read: BriefingRead } | { opp: Opportunity };
 
-function SaveButton({ saved, title, onToggle }: { saved: boolean; title: string; onToggle: () => void }) {
+/** A round icon button with its words in a tooltip and for screen readers: Save, Add to my
+ *  deadlines, Contact and details. Pressed or open shows filled. */
+function IconToggle({
+  icon,
+  label,
+  name,
+  pressed,
+  expanded,
+  controls,
+  onClick,
+}: {
+  icon: IconName;
+  /** What it says on hover. */
+  label: string;
+  /** What it says to a screen reader, naming the card. */
+  name: string;
+  pressed?: boolean;
+  expanded?: boolean;
+  controls?: string;
+  onClick: () => void;
+}) {
   return (
-    <Button variant="secondary" size="sm" aria-pressed={saved} aria-label={F.saveName(title)} onClick={onToggle}>
-      <Icon name="bookmark" size={16} />
-      {saved ? F.saved : F.save}
-    </Button>
+    <button
+      type="button"
+      className="feed-card__icon"
+      title={label}
+      aria-label={name}
+      aria-pressed={pressed}
+      aria-expanded={expanded}
+      aria-controls={controls}
+      onClick={onClick}
+    >
+      <Icon name={icon} size={18} />
+    </button>
   );
 }
 
@@ -56,9 +84,10 @@ export type Deadline = { id: string; done: boolean };
 /**
  * Insights & Opportunities as a feed, like the Briefing (Eric 2 Dec; option A, Kate 2 Dec). Today's
  * reads from her sources and the opportunities matched to her goals in one ranked list, best match
- * first, each card saying why it is there. A read has Save to Library. An opportunity shows its
- * deadline and match, opens to its details and contact, and has Pitch this, which opens Growth
- * Advisor on the right target, and Add to my deadlines (Kate 3 Dec). At the right: her deadlines,
+ * first. Each card leads with what it gets her, then its name (option C, Kate 3 Dec). A read has
+ * Read it and Save. An opportunity has one main button, Pitch this, which opens Growth Advisor on
+ * the right target, then Add to my deadlines and its details and contact as icons, and how long is
+ * left to pitch. At the right: her deadlines,
  * soonest first, each with Done and Remove, then her sources, each of which she can stop it using.
  */
 export function InsightsTab({
@@ -173,53 +202,36 @@ export function InsightsTab({
           <ul className="insights-feed__list" aria-label={F.feedLabel}>
             {items.map((item) =>
               "read" in item ? (
-                <li key={item.read.id} className="feed-item">
-                  <span className="feed-item__kind feed-item__kind--read" aria-hidden="true">
-                    <Icon name="book" size={24} />
-                  </span>
-                  <div className="feed-item__body">
-                    <p className="eric-signal__label">
-                      {F.readKind} · {publisherName(item.read.publisherId)} · {F.minutes(minutes(item.read))}
-                    </p>
-                    <h3 className="feed-item__title feed-item__title--read">{item.read.title}</h3>
-                    <p className="eric-section__text">{item.read.standfirst}</p>
-                    <p className="feed-item__why">{item.read.reason}</p>
-                    <div className="feed-item__actions">
-                      <Link href={briefing} className="btn btn--secondary btn--sm" aria-label={F.readItName(item.read.title)}>
-                        {F.readIt}
-                      </Link>
-                      <SaveButton saved={saved.includes(item.read.id)} title={item.read.title} onToggle={() => toggleSave(item.read.id)} />
-                    </div>
+                <li key={item.read.id} className="feed-card feed-card--read">
+                  <h3 className="feed-card__gets">{item.read.reason}</h3>
+                  <p className="feed-card__what">
+                    <b>{item.read.title}</b> · {publisherName(item.read.publisherId)} · {F.minutes(minutes(item.read))}
+                  </p>
+                  <div className="feed-card__actions">
+                    <Link href={briefing} className="btn btn--secondary btn--md" aria-label={F.readItName(item.read.title)}>
+                      {F.readIt}
+                    </Link>
+                    <IconToggle
+                      icon="bookmark"
+                      pressed={saved.includes(item.read.id)}
+                      label={saved.includes(item.read.id) ? F.saved : F.save}
+                      name={F.saveName(item.read.title)}
+                      onClick={() => toggleSave(item.read.id)}
+                    />
                   </div>
                 </li>
               ) : (
-                <li key={item.opp.id} className="feed-item">
-                  <span className="feed-item__kind" aria-hidden="true">
-                    <Icon name={KIND_ICON[item.opp.kind]} size={24} />
-                  </span>
-                  <div className="feed-item__body">
-                    <div className="feed-item__top">
-                      <p className="eric-signal__label">
-                        {[O.kindShort[item.opp.kind], item.opp.date, item.opp.where].filter(Boolean).join(" · ")}
-                      </p>
-                      <span className="feed-item__pills">
-                        {item.opp.dueOn ? <span className="feed-pill feed-pill--due">{F.due(dueShort(item.opp.dueOn))}</span> : null}
-                        <span className="feed-pill feed-pill--match">
-                          <span className="u-visually-hidden">{O.relevance}: </span>
-                          {O.match(item.opp.relevance)}
-                        </span>
-                      </span>
-                    </div>
-                    <h3 className="feed-item__title">{item.opp.name}</h3>
+                <li key={item.opp.id} className="feed-card">
+                  <h3 className="feed-card__gets">{item.opp.value}</h3>
+                  <p className="feed-card__what">
+                    <b>{item.opp.name}</b> · {[O.kindShort[item.opp.kind], item.opp.date, item.opp.where, F.matchWord(item.opp.relevance)].filter(Boolean).join(" · ")}
+                  </p>
+                  <div className="feed-card__details" id={`facts-${item.opp.id}`} hidden={!open[item.opp.id]}>
                     <p className="eric-section__text">{item.opp.description}</p>
-                    <p className="feed-item__why">
-                      <b>{item.opp.value}.</b> {item.opp.why}
-                    </p>
-                    <dl className="opportunity__facts" id={`facts-${item.opp.id}`} hidden={!open[item.opp.id]}>
+                    <p className="feed-item__why">{item.opp.why}</p>
+                    <dl className="opportunity__facts">
                       {(
                         [
-                          [O.date, item.opp.date],
-                          [O.where, item.opp.where],
                           [O.deadline, item.opp.deadline],
                           [O.source, item.opp.source],
                           [O.contact, [item.opp.contact.person, item.opp.contact.route].filter(Boolean).join(" · ")],
@@ -227,43 +239,38 @@ export function InsightsTab({
                       )
                         .filter((f): f is [string, string] => Boolean(f[1]))
                         .map(([label, text]) => (
-                          <div key={label} className={label === O.contact || label === O.deadline ? "opportunity__wide" : undefined}>
+                          <div key={label} className="opportunity__wide">
                             <dt>{label}</dt>
                             <dd>{text}</dd>
                           </div>
                         ))}
                     </dl>
-                    <div className="feed-item__actions feed-item__actions--split">
-                      <span className="feed-item__actions">
-                        <Button
-                          size="sm"
-                          aria-label={F.pitchName(F.pitch[item.opp.pitch], item.opp.name)}
-                          onClick={() => onPitch(item.opp.pitch)}
-                        >
-                          {F.pitch[item.opp.pitch]}
-                        </Button>
-                        <Button
-                          variant="secondary"
-                          size="sm"
-                          aria-pressed={onList(item.opp.id)}
-                          aria-label={F.addDeadlineName(item.opp.name)}
-                          onClick={() => toggleDeadline(item.opp.id)}
-                        >
-                          <Icon name={onList(item.opp.id) ? "check" : "calendar"} size={16} />
-                          {onList(item.opp.id) ? F.onDeadlines : F.addDeadline}
-                        </Button>
+                  </div>
+                  <div className="feed-card__actions">
+                    <Button aria-label={F.pitchName(F.pitch[item.opp.pitch], item.opp.name)} onClick={() => onPitch(item.opp.pitch)}>
+                      {F.pitch[item.opp.pitch]}
+                    </Button>
+                    <IconToggle
+                      icon={onList(item.opp.id) ? "check" : "calendar"}
+                      pressed={onList(item.opp.id)}
+                      label={onList(item.opp.id) ? F.onDeadlines : F.addDeadline}
+                      name={F.addDeadlineName(item.opp.name)}
+                      onClick={() => toggleDeadline(item.opp.id)}
+                    />
+                    <IconToggle
+                      icon="info"
+                      expanded={Boolean(open[item.opp.id])}
+                      controls={`facts-${item.opp.id}`}
+                      label={open[item.opp.id] ? F.fewer : F.details}
+                      name={F.detailsName(item.opp.name)}
+                      onClick={() => setOpen((all) => ({ ...all, [item.opp.id]: !all[item.opp.id] }))}
+                    />
+                    {item.opp.dueOn ? (
+                      <span className="feed-card__left">
+                        <b>{F.left(daysBetween(loop.today, item.opp.dueOn))}</b>
+                        {F.toPitch}
                       </span>
-                      <button
-                        type="button"
-                        className="link link--standalone"
-                        aria-expanded={Boolean(open[item.opp.id])}
-                        aria-controls={`facts-${item.opp.id}`}
-                        onClick={() => setOpen((all) => ({ ...all, [item.opp.id]: !all[item.opp.id] }))}
-                      >
-                        {open[item.opp.id] ? F.fewer : F.details}
-                        <span className="u-visually-hidden">: {item.opp.name}</span>
-                      </button>
-                    </div>
+                    ) : null}
                   </div>
                 </li>
               )
