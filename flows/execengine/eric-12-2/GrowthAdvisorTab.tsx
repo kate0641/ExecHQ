@@ -26,8 +26,8 @@ const firstFormat = (t: PitchTarget) => B.format.options[t][0];
 type Draft = { title: string; paragraphs: string[]; version: number; changed?: string; note?: string };
 
 /**
- * Growth Advisor as a studio (Eric 2 Dec; option A, Kate 2 Dec). Sparks across the top, each of
- * which fills in the builder. Below, the Pitch Builder at the left and the draft at the right.
+ * Growth Advisor as a studio (Eric 2 Dec; option A, Kate 2 Dec). One Spark across the top, which
+ * fills in the builder and can be put away. Below, the Pitch Builder at the left and the draft at the right.
  *
  * Say it, then shape it (option 1, Kate 3 Dec): before the draft she gives two things, where it is
  * going (a Spark or an opportunity chooses it) and her point in a sentence. ExecEngine shows what it
@@ -52,6 +52,9 @@ export function GrowthAdvisorTab({
   initialFrom?: string;
 }) {
   const [spark, setSpark] = useState(() => SPARK_IDEAS.find((s) => s.id === initialSpark) ?? null);
+  // The Spark at the top, until she puts it away.
+  const [sparkShown, setSparkShown] = useState(true);
+  const shown = sparkShown ? SPARK_IDEAS[0] : null;
   const [forOpp, setForOpp] = useState(() => OPPORTUNITIES.find((o) => o.id === initialFrom) ?? null);
   const brief = forOpp ? OPPORTUNITY_BRIEFS[forOpp.id] : undefined;
   const to = forOpp ? B.forTo(forOpp.contact.person ?? forOpp.contact.route) : "";
@@ -163,6 +166,12 @@ export function GrowthAdvisorTab({
     requestAnimationFrame(() => perspectiveRef.current?.querySelector<HTMLElement>("textarea, input")?.focus());
   };
 
+  // Putting the Spark away sends focus to the builder's first choice, so it is never lost.
+  const putSparkAway = () => {
+    setSparkShown(false);
+    requestAnimationFrame(() => firstChip.current?.querySelector<HTMLElement>("input, button")?.focus());
+  };
+
   const swapStory = () => setTheme((t) => THEME_LIST[(THEME_LIST.indexOf(t) + 1) % THEME_LIST.length]);
   // Taking a chip out moves focus to what is left of the list, so it is never lost.
   const takeOut = (fn: () => void) => {
@@ -188,24 +197,46 @@ export function GrowthAdvisorTab({
         <p className="eric-section__text">{S.studioLead}</p>
       </div>
 
-      <section className="studio-sparks" aria-labelledby="sparks-heading">
-        <h3 className="eric-signal__label studio-sparks__heading" id="sparks-heading">
-          <Icon name="spark" size={16} />
-          {S.heading}: {S.lead}
-        </h3>
-        <ul className="studio-sparks__list">
-          {SPARK_IDEAS.map((spark) => (
-            <li key={spark.id}>
-              <button type="button" className="studio-spark" onClick={() => fromSpark(spark)}>
-                <span className="eric-signal__label">{spark.target}</span>
-                <b className="studio-spark__title">{spark.title}</b>
-                <span className="eric-section__text">{spark.why}</span>
-                <span className="u-visually-hidden">. {S.build}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {shown ? (
+        // One Spark at a time (option 2, Kate 3 Dec): the idea, why it matters to her, what it is built
+        // on and moves, and its first line. × puts it away.
+        <section className="studio-spark" aria-labelledby="spark-heading">
+          <div className="studio-spark__idea">
+            <p className="studio-spark__kicker">
+              <Icon name="spark" size={16} />
+              {S.label} · {shown.kind}
+            </p>
+            <h3 className="studio-spark__title" id="spark-heading">
+              {shown.title}
+            </h3>
+            <p className="studio-spark__why">{shown.why}</p>
+            <dl className="studio-spark__meta">
+              <div>
+                <dt>{S.builtOn}</dt>
+                <dd>
+                  <span className="studio-spark__chip">{shown.builtOn}</span>
+                </dd>
+              </div>
+              <div>
+                <dt>{shown.moves.label}</dt>
+                <dd>{shown.moves.text}</dd>
+              </div>
+            </dl>
+            <Button className="studio-spark__build" onClick={() => fromSpark(shown)}>
+              {S.build}
+              <Icon name="spark" size={16} />
+            </Button>
+          </div>
+          <figure className="studio-spark__opener">
+            <figcaption>{S.opener}</figcaption>
+            <blockquote>“{shown.opener}”</blockquote>
+          </figure>
+          <button type="button" className="studio-spark__close" onClick={putSparkAway}>
+            <Icon name="close" size={20} />
+            <span className="u-visually-hidden">{S.dismiss(shown.title)}</span>
+          </button>
+        </section>
+      ) : null}
 
       <div className="studio__work">
         <section className="eric-section card pitch-builder studio__builder" aria-labelledby="pitch-builder-heading">

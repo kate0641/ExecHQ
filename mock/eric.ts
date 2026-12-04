@@ -758,47 +758,71 @@ export function revise(paragraphs: string[], change: string): string[] {
   }
 }
 
-/** Sparks: ideas for growing her presence. Build this fills in the Pitch Builder. */
+/** Sparks: ideas only she could write, from her own results. Build this fills in the Pitch Builder. */
 export const SPARKS_COPY = {
-  heading: "Sparks",
-  lead: "Ideas for growing your presence, from your goals and your Signal Data.",
-  studioLead: "Start from a Spark, or build your own.",
+  label: "Your Spark",
+  studioLead: "Start from your Spark, or build your own.",
+  builtOn: "Built on",
+  opener: "It could open",
   build: "Build this",
   buildName: (title: string) => `Build this: ${title}`,
+  dismiss: (title: string) => `Not now: ${title}`,
 };
 
-export const SPARK_IDEAS: readonly { id: string; target: PitchTarget; title: string; why: string; theme: string; format: string }[] = [
+/**
+ * One Spark at a time (option 2, Kate 3 Dec): each is built on one of her results and says which goal it
+ * moves, or which obstacle it answers, with the first line already written. No targets, and no
+ * builder words on the card. Pitches for a real event, show or outlet start from the opportunity on
+ * Insights instead. The first is the one shown; the others open from elsewhere by id.
+ */
+export const SPARK_IDEAS: readonly {
+  id: string;
+  target: PitchTarget;
+  /** What it is and how long it takes, in her words. */
+  kind: string;
+  title: string;
+  why: string;
+  builtOn: string;
+  moves: { label: string; text: string };
+  opener: string;
+  theme: string;
+  format: string;
+}[] = [
   {
     id: "dashboard-post",
     target: "LinkedIn post",
+    kind: "A LinkedIn post · about 15 minutes",
     title: "Post the dashboard you stopped using",
-    why: "LinkedIn is half way to your goal. A story about what you stopped measuring is the kind of post that travels.",
+    why: "Your next move on Presence is to post more on LinkedIn. This is the story that shows strategy, not just delivery: you cut the numbers nobody acted on, and pipeline went up.",
+    builtOn: "+40% qualified pipeline",
+    moves: { label: "Moves you to", text: "Known for how AdTech campaigns are measured" },
+    opener: "We stopped reporting click-through rate last spring. Qualified pipeline went up 40% anyway.",
     theme: "Measuring what campaigns really do",
     format: "Story",
   },
   {
-    id: "summit-panel",
+    id: "one-calendar-talk",
     target: "Stages",
-    title: "Pitch a panel for an AdTech summit",
-    why: "Speaking is one of your two lowest signals. Spring calls for speakers open in January.",
-    theme: "Where AdTech is heading",
-    format: "Panel pitch",
+    kind: "A talk you could give · about 30 minutes",
+    title: "How three regions got onto one calendar",
+    why: "Speaking is your lowest signal, and this is the work people outside your team haven’t seen. It’s a leadership story more than a campaign one.",
+    builtOn: "One calendar, three regions",
+    moves: { label: "Answers", text: "“My work is seen as execution, not strategy”" },
+    opener: "The calendar was the easy part. Getting three teams to agree on what a good quarter looked like was the job.",
+    theme: "Leading through change",
+    format: "Talk abstract",
   },
   {
-    id: "podcast-guest",
-    target: "Shows",
-    title: "Be a guest on a marketing podcast",
-    why: "Two more interviews would complete your podcast goal, and hosts look for guests with a clear angle.",
-    theme: "Lessons from a turnaround",
-    format: "Guest pitch",
-  },
-  {
-    id: "trade-comment",
-    target: "Press",
-    title: "Offer a comment on campaign measurement",
-    why: "Trade press runs measurement stories most weeks. A ready comment is the quickest way in.",
-    theme: "Measuring what campaigns really do",
-    format: "Expert comment",
+    id: "two-managers-post",
+    target: "LinkedIn post",
+    kind: "A LinkedIn post · about 10 minutes",
+    title: "The two managers who now run their own teams",
+    why: "Leading a team of your own starts with being seen to grow people. Two promotions are proof most people never post about.",
+    builtOn: "2 people promoted",
+    moves: { label: "Moves you to", text: "Lead a team of my own within the next year" },
+    opener: "Neither of them was the obvious pick. Both kept asking why a campaign worked, not just whether it did.",
+    theme: "Building a team from within",
+    format: "Story",
   },
 ];
 
