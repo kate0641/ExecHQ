@@ -12,31 +12,20 @@ import { Icon } from "@/components/primitives/Icon";
 import { fullDate } from "@/lib/loop";
 import { loopActions, useLoop } from "@/lib/loop-store";
 import { fullName } from "@/mock/account";
-import { ACCESS_CODE, PROFILE_TAB_COPY as C } from "@/mock/eric";
+import { ACCESS_CODE, ERIC_TABS, PROFILE_TAB_COPY as C } from "@/mock/eric";
 import { PROFILE_COPY as P } from "@/mock/profile";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
 import { useHome } from "@/flows/execengine-mvp/store";
 import { saveRoleToday, useRoleToday } from "@/flows/execengine-mvp/north-star";
-import { useProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
+import { JOINED } from "@/flows/execengine-mvp/phone/home/home-days";
 import { sectionHref } from "@/flows/execengine-mvp/sections";
 
 /**
- * Profile on the phone, from Eric 12/2's settings list: one column. Who she is lives
- * on Presence, so one card points there. Then her account (edited in place; her title is the
- * same "today" Presence shows), her resume and LinkedIn, email, her organization with its access
- * code, and her data: download, and delete, which asks first. Sign out is a link of its own at the foot.
+ * Profile on the phone, the same as on the desktop in one column. Who she is lives on
+ * Presence, so one card points there. Then her account (edited in place; her title is the same
+ * "today" Presence shows), email, her organization with its access code, and her data: download,
+ * sign out, and delete, which asks first. Her resume and LinkedIn live in the Library only.
  */
-
-const COPY = {
-  eyebrow: "You and your settings",
-  pointerBody: "Your Positioning Statement, the role you’re aiming for and your answers to Who You Are, each with Edit.",
-  files: "Resume and LinkedIn",
-  filesCount: (n: number) => (n ? `${n} ${n === 1 ? "file" : "files"}` : "None added yet"),
-  filesGo: "View",
-  filesGoName: "View your resume and LinkedIn files in your Library",
-  editName: "Edit your account",
-  logOut: "Log Out",
-};
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -121,7 +110,6 @@ export function Profile() {
   useDayBar();
   const loop = useLoop();
   const home = useHome();
-  const files = useProfileFiles();
   const account = loop.account;
   const roleToday = useRoleToday();
   const [editing, setEditing] = useState(false);
@@ -169,26 +157,24 @@ export function Profile() {
   }
 
   return (
-    <div className="ehome eprof">
+    <div className="ehome eprof eprof--mvp">
       <header className="ehome__head">
-        <p className="ehome__eyebrow">
-          <Icon name="person" size={16} />
-          {COPY.eyebrow}
-        </p>
         <h1 className="ehome__greeting">{P.title}</h1>
         <p className="ehome__on-tap">{C.lead}</p>
       </header>
 
-      <Link className="eprof__pointer" href={sectionHref("presence")}>
+      <div className="eprof__pointer">
         <span className="eprof__disc" aria-hidden="true">
-          <Icon name="trend-up" size={20} />
+          <Icon name={ERIC_TABS[0].icon} size={20} />
         </span>
-        <span className="eprof__pointer-text">
+        <div className="eprof__pointer-text">
           <b>{C.pointer.heading}</b>
-          <span className="eprof__muted">{COPY.pointerBody}</span>
-        </span>
-        <Icon name="arrow-right" size={20} />
-      </Link>
+          <span className="eprof__muted">{C.pointer.body}</span>
+        </div>
+        <Link className="btn btn--secondary btn--sm eprof__pointer-go" href={sectionHref("presence")}>
+          {C.pointer.go}
+        </Link>
+      </div>
 
       <Group
         id="eprof-account"
@@ -225,16 +211,6 @@ export function Profile() {
             <Row label={C.account.name}>{fullName(account) || P.noName}</Row>
             <Row label={C.account.email}>{account.email}</Row>
             <Row label={C.account.title}>{roleToday || <span className="eprof__muted">{C.account.noTitle}</span>}</Row>
-            <Row
-              label={COPY.files}
-              end={
-                <Link className="link link--standalone" href={`${sectionHref("library")}&show=own`} aria-label={COPY.filesGoName}>
-                  {COPY.filesGo}
-                </Link>
-              }
-            >
-              <span className="eprof__muted">{COPY.filesCount(files.length)}</span>
-            </Row>
           </>
         )}
       </Group>
@@ -264,7 +240,7 @@ export function Profile() {
           <>
             <Row label={C.org.membership}>
               {account.org.name}
-              <span className="eprof__muted eprof__line">{C.org.joined(fullDate(account.org.joinedOn))}</span>
+              <span className="eprof__muted eprof__line">{C.org.joined(fullDate(JOINED))}</span>
             </Row>
             <Row label={C.accessCode.label}>
               <span className="eprof__code" aria-hidden="true">
@@ -301,6 +277,16 @@ export function Profile() {
           <span className="eprof__muted">{C.data.downloadBody}</span>
         </Row>
         <Row
+          label={P.rows.signOut}
+          end={
+            <Button variant="secondary" size="sm" onClick={() => end("signed-out")}>
+              {P.rows.signOut}
+            </Button>
+          }
+        >
+          <span className="eprof__muted">{C.data.signOutBody}</span>
+        </Row>
+        <Row
           label={P.rows.delete}
           tone="danger"
           end={
@@ -313,10 +299,6 @@ export function Profile() {
           <span className="eprof__muted">{C.data.deleteBody}</span>
         </Row>
       </Group>
-
-      <button type="button" className="link link--standalone eprof__sign-out" onClick={() => end("signed-out")}>
-        {COPY.logOut}
-      </button>
 
       <Sheet open={deleting} onClose={() => setDeleting(false)} label={P.delete.heading}>
         <DeletionDetail

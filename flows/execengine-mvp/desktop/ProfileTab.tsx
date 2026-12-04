@@ -9,6 +9,7 @@ import { DeletionDetail } from "@/components/profile/DeletionDetail";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { saveRoleToday, useRoleToday } from "@/flows/execengine-mvp/north-star";
+import { JOINED } from "@/flows/execengine-mvp/phone/home/home-days";
 import { fullDate } from "@/lib/loop";
 import { loopActions, useLoop } from "@/lib/loop-store";
 import { fullName } from "@/mock/account";
@@ -30,12 +31,15 @@ function Row({ label, children, end, tone }: { label: string; children: ReactNod
   );
 }
 
-function Group({ id, heading, children, after }: { id: string; heading: string; children: ReactNode; after?: ReactNode }) {
+function Group({ id, heading, children, after, end }: { id: string; heading: string; children: ReactNode; after?: ReactNode; end?: ReactNode }) {
   return (
     <section className="settings-list__group" aria-labelledby={id}>
-      <h3 className="settings-list__heading" id={id}>
-        {heading}
-      </h3>
+      <div className="settings-list__group-head">
+        <h3 className="settings-list__heading" id={id}>
+          {heading}
+        </h3>
+        {end}
+      </div>
       <div className="settings-list">{children}</div>
       {after}
     </section>
@@ -148,7 +152,7 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
   }
 
   return (
-    <div className="eric-profile">
+    <div className="eric-profile eric-profile--mvp">
       <div className="eric-profile__head">
         <h2 className="eric-panel__heading" id={headingId}>
           {P.title}
@@ -173,6 +177,22 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
         <Group
           id="settings-account"
           heading={C.account.heading}
+          end={
+            editing ? null : (
+              <button
+                type="button"
+                className="link link--standalone"
+                ref={editButton}
+                onClick={() => {
+                  setSaved("");
+                  setEditing(true);
+                }}
+              >
+                {P.account.edit}
+                <span className="u-visually-hidden"> your account</span>
+              </button>
+            )
+          }
           after={
             <output className="settings-list__said">
               {saved}
@@ -189,25 +209,7 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
             />
           ) : (
             <>
-              <Row
-                label={C.account.name}
-                end={
-                  <button
-                    type="button"
-                    className="link link--standalone"
-                    ref={editButton}
-                    onClick={() => {
-                      setSaved("");
-                      setEditing(true);
-                    }}
-                  >
-                    {P.account.edit}
-                    <span className="u-visually-hidden"> your account</span>
-                  </button>
-                }
-              >
-                {fullName(account) || P.noName}
-              </Row>
+              <Row label={C.account.name}>{fullName(account) || P.noName}</Row>
               <Row label={C.account.email}>{account.email}</Row>
               <Row label={C.account.title}>{roleToday || <span className="settings-list__muted">{C.account.noTitle}</span>}</Row>
             </>
@@ -247,7 +249,7 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
             <>
               <Row label={C.org.membership}>
                 {account.org.name}
-                <span className="settings-list__muted settings-list__line">{C.org.joined(fullDate(account.org.joinedOn))}</span>
+                <span className="settings-list__muted settings-list__line">{C.org.joined(fullDate(JOINED))}</span>
               </Row>
               <Row label={C.accessCode.label}>
                 <span className="settings-list__code" aria-hidden="true">

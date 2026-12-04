@@ -30006,6 +30006,14 @@ ul.north__upload {
   gap: var(--space-xs);
 }
 
+/* A group's heading with its action (Edit) at the right. */
+.settings-list__group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
 .settings-list__heading {
   margin: 0;
   font-family: var(--font-display);
@@ -32639,6 +32647,27 @@ ul.epres__file-rows {
 .eprof__actions {
   display: flex;
   gap: var(--space-sm);
+}
+
+/* ExecEngine MVP: the card to Presence, its button at the bottom right under the words. */
+.eprof--mvp .eprof__pointer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-sm);
+}
+
+.eprof--mvp .eprof__pointer-go {
+  grid-column: 1 / -1;
+  justify-self: end;
+}
+
+/* ExecEngine MVP: a message line with nothing to say takes no room, so every section sits
+   the same distance below the one before. */
+.eprof--mvp .eprof__said:empty,
+.eric-profile--mvp .settings-list__said:empty {
+  position: absolute;
+  min-block-size: 0;
 }
 
 /* Sign out, on its own at the foot of Profile. */

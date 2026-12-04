@@ -63,6 +63,13 @@ export const HOME_COPY = {
 
 /** Day 1 is the day after onboarding; the others count on from it. */
 export const START = "2026-12-03";
+/** The day she joined: the day before Day 1. */
+export const JOINED = (() => {
+  const d = new Date(`${START}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+})();
+
 export function dayDate(day: Day): string {
   const d = new Date(`${START}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + day - 1);
