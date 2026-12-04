@@ -141,7 +141,8 @@ export type Move =
   | { kind: "review"; title: string; body: string; time: string; action: string }
   | { kind: "opportunity"; eyebrow: string; opportunity: Opportunity }
   | { kind: "deadline"; title: string; body: string; action: string; opportunity: Opportunity }
-  | { kind: "win"; title: string; body: string; action: string };
+  /** A win pops up over Home the first time she sees it, then waits as a card. */
+  | { kind: "win"; id: string; title: string; body: string; action: string };
 
 export interface HomeDay {
   greeting: string;
@@ -219,6 +220,7 @@ export const HOME_DAYS: Record<Day, HomeDay> = {
       },
       {
         kind: "win",
+        id: "marketing-leaders-podcast",
         title: "A win to add",
         body: "Your guest spot on The Marketing Leaders podcast is confirmed. Add it to your Signal Picture so your momentum shows it.",
         action: "Add the win",

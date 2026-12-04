@@ -7,6 +7,7 @@ import { Input } from "@/components/form/Input";
 import { NumberField } from "@/components/form/NumberField";
 import { SignalPicture } from "@/components/homepage/SignalPicture";
 import { Sheet } from "@/components/layout/Sheet";
+import { Badge } from "@/components/primitives/Badge";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { nextRole, saveRoleToday, updateNorthStar, useNorthStar, useRoleToday, type NorthStarSaved } from "@/flows/execengine-mvp/north-star";
@@ -43,6 +44,10 @@ const lines = (text: string) =>
 
 type ListBoxId = Exclude<WhoBoxId, "direction">;
 
+/** Leadership impact starts from her resume: ExecEngine reads her results out of it, and the box
+ *  says so until she edits it. */
+const FROM_RESUME = "From your resume";
+
 /** The box across the top of Presence: her Positioning Statement, as Erik Lite names it. */
 const STATEMENT = "Your Positioning Statement";
 
@@ -58,6 +63,7 @@ function WhoBox({
   id,
   heading,
   sub,
+  tag,
   empty,
   onEdit,
   children,
@@ -65,6 +71,8 @@ function WhoBox({
   id: WhoBoxId;
   heading: string;
   sub?: string;
+  /** Where what's in it came from, when she didn't type it: her resume. */
+  tag?: string;
   /** Nothing in it yet: what it will do for her, an example, and the button that adds it. */
   empty?: { why: string; example: string; add: string };
   onEdit: () => void;
@@ -84,6 +92,11 @@ function WhoBox({
           </button>
         )}
       </div>
+      {tag && !empty ? (
+        <Badge icon="document" className="who-box__tag">
+          {tag}
+        </Badge>
+      ) : null}
       {empty ? (
         <>
           <p className="eric-section__text">{empty.why}</p>
@@ -197,9 +210,13 @@ function PresenceTabInner({
     roleDetail: P.aspiredRole.detail as string,
     goals: firstVisit ? [] : ([...P.goals.items] as string[]),
     strengths: firstVisit ? [] : ([...P.strengths.items] as string[]),
-    impact: firstVisit ? [] : ([...P.impact.items] as string[]),
+    // From her resume, on the first visit too: the one box ExecEngine fills in for her.
+    impact: [...P.impact.items] as string[],
     obstacles: firstVisit ? [] : ([...P.obstacles.items] as string[]),
   });
+  // The sample stands for someone who uploaded her resume, as the Library's files do.
+  const hasResume = saved ? saved.story.includes("resume") : true;
+  const [sampleImpactOwn, setSampleImpactOwn] = useState(false);
   const suggestion = saved && saved.aspiredRole === undefined ? nextRole(today) : null;
   const who = saved
     ? {
@@ -210,10 +227,11 @@ function PresenceTabInner({
         roleDetail: saved.roleDetail ?? "",
         goals: saved.goals,
         strengths: saved.strengths,
-        impact: saved.impact,
+        impact: saved.impact.length ? saved.impact : hasResume ? ([...P.impact.items] as string[]) : [],
         obstacles: saved.obstacles,
       }
     : { ...sample, today, suggested: false };
+  const impactFromResume = saved ? saved.impact.length === 0 && hasResume : !sampleImpactOwn;
   const [editing, setEditing] = useState<WhoBoxId | null>(null);
   const [draft, setDraft] = useState<Record<string, string>>({});
 
@@ -244,6 +262,7 @@ function PresenceTabInner({
       else setSample((w) => ({ ...w, direction: draft.direction.trim(), role, roleDetail }));
     } else if (saved) updateNorthStar({ [id]: lines(draft.list) });
     else setSample((w) => ({ ...w, [id]: lines(draft.list) }));
+    if (id === "impact" && !saved) setSampleImpactOwn(true);
     setEditing(null);
   }
   const cancel = () => setEditing(null);
@@ -384,6 +403,7 @@ function PresenceTabInner({
       id={id}
       heading={heading}
       sub={id === "strengths" ? L.strengthsSub : undefined}
+      tag={id === "impact" && impactFromResume ? FROM_RESUME : undefined}
       empty={who[id].length === 0 ? L.empty[id] : undefined}
       onEdit={() => edit(id)}
     >

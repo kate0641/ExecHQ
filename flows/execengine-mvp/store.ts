@@ -28,6 +28,8 @@ export interface HomeRecord {
   signals: Partial<Record<string, number>>;
   /** Wins she added to her signals, or set aside. */
   winsDone: string[];
+  /** Wins that have popped up on Home and that she answered, so they don't pop up again. */
+  winsSeen: string[];
   /** The role she's aiming for, once she has said; until then ExecEngine suggests one. */
   aspired?: string;
   /** Her role today, if she has changed it from her account's. */
@@ -41,7 +43,7 @@ export interface HomeRecord {
 /** A draft from the Workshop, kept for her Library. */
 export type SavedDraft = { id: string; target: string; title: string; paragraphs: string[]; /** The day she kept it. */ on?: number };
 
-const startOf = (day: Day): HomeRecord => ({ day, deadlines: DEADLINE_SEED[day].map((d) => ({ ...d })), saved: [...SEED_SAVED[day]], logs: {}, signals: {}, winsDone: [], drafts: SEED_DRAFTS[day].map((d) => ({ ...d })), own: [] });
+const startOf = (day: Day): HomeRecord => ({ day, deadlines: DEADLINE_SEED[day].map((d) => ({ ...d })), saved: [...SEED_SAVED[day]], logs: {}, signals: {}, winsDone: [], winsSeen: [], drafts: SEED_DRAFTS[day].map((d) => ({ ...d })), own: [] });
 const SERVER: HomeRecord = startOf(1);
 
 const listeners = new Set<() => void>();
@@ -115,6 +117,12 @@ export function saveSignals(numbers: Partial<Record<string, number>>, win?: stri
 export function setWinDone(id: string) {
   const was = read();
   write({ ...was, winsDone: [...was.winsDone, id] });
+}
+
+/** She answered a win's pop-up, either way: it stays a card in Your Next Moves. */
+export function seeWin(id: string) {
+  const was = read();
+  if (!was.winsSeen.includes(id)) write({ ...was, winsSeen: [...was.winsSeen, id] });
 }
 
 export function saveAspired(role: string) {

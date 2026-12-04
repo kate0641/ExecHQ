@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FeedCard } from "@/components/insights/FeedCard";
 import { CardCarousel } from "@/components/layout/CardCarousel";
+import { Badge } from "@/components/primitives/Badge";
 import { Button } from "@/components/primitives/Button";
+import { CloseButton } from "@/components/primitives/CloseButton";
+import { Sheet } from "@/components/layout/Sheet";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
 import { useViewport } from "@/lib/viewport-context";
@@ -16,7 +19,7 @@ import { useCheckIns } from "./check-in-store";
 import { useAwaiting } from "./awaiting";
 import { useDayBar } from "./day-bar";
 import { dayDate, HOME_COPY as C, HOME_DAYS, type DoneItem, type DoneKind, type Move } from "./home-days";
-import { setSubmitted, toggleDeadline, useHome } from "@/flows/execengine-mvp/store";
+import { seeWin, setSubmitted, toggleDeadline, useHome } from "@/flows/execengine-mvp/store";
 import { InsightsFeed } from "@/flows/execengine-mvp/phone/insights/InsightsFeed";
 import { PhonePresence } from "@/flows/execengine-mvp/phone/presence/PhonePresence";
 import { Workshop } from "@/flows/execengine-mvp/phone/workshop/Workshop";
@@ -146,7 +149,52 @@ export function HomeToday() {
 
       {checkInOpen ? <CheckInChat day={day} onClose={() => setCheckInOpen(false)} /> : null}
       {logging ? <LogChat item={logging} onClose={() => setLogging(null)} /> : null}
+
+      <WinPopUp moves={today.moves} />
     </div>
+  );
+}
+
+const WIN_COPY = {
+  later: "Not now",
+  close: "Close",
+};
+
+/** A win she hasn't answered pops up over Home a moment after she lands, rather than waiting in
+ *  the carousel to be found. Add the win takes her to her Signal Picture; Not now, the cross or
+ *  Escape leaves it as a card in Your Next Moves. Either way it doesn't pop up again. */
+function WinPopUp({ moves }: { moves: readonly Move[] }) {
+  const home = useHome();
+  const win = moves.find((m): m is Extract<Move, { kind: "win" }> => m.kind === "win" && !home.winsSeen.includes(m.id) && !home.winsDone.includes(m.id));
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    if (!win) return;
+    const t = window.setTimeout(() => setShown(true), 700);
+    return () => window.clearTimeout(t);
+  }, [win]);
+  if (!win) return null;
+  const done = () => {
+    setShown(false);
+    seeWin(win.id);
+  };
+  return (
+    <Sheet open={shown} onClose={done} label={win.title} size="modal" className="win-pop">
+      <CloseButton className="win-pop__close" label={WIN_COPY.close} onClick={done} />
+      <span className="win-pop__picture" aria-hidden="true">
+        <Icon name={MOVE_LOOK.win.icon} size={28} />
+      </span>
+      <Badge icon={MOVE_LOOK.win.icon}>{MOVE_LOOK.win.tag}</Badge>
+      <h2 className="win-pop__title">{win.title}</h2>
+      <p className="win-pop__body">{win.body}</p>
+      <div className="win-pop__actions">
+        <Link href={sectionHref("presence")} className="btn btn--primary btn--md" onClick={done}>
+          {win.action}
+        </Link>
+        <Button variant="ghost" onClick={done}>
+          {WIN_COPY.later}
+        </Button>
+      </div>
+    </Sheet>
   );
 }
 
