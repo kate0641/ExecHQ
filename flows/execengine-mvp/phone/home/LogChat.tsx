@@ -8,6 +8,8 @@ import { ChatMessage } from "@/components/chat/ChatMessage";
 import { QuickReplies } from "@/components/chat/QuickReplies";
 import { ConciergePanel } from "@/components/navigation/ConciergePanel";
 import { useViewport } from "@/lib/viewport-context";
+import { useDictation } from "@/flows/execengine-mvp/onboarding/shared/useDictation";
+import { VOICE } from "@/flows/execengine-mvp/voice-samples";
 import type { DoneItem, DoneKind } from "./home-days";
 import { saveLog } from "@/flows/execengine-mvp/store";
 
@@ -120,6 +122,7 @@ export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void
   // The question being asked; questions.length is the end; -1 is ExecEngine talking.
   const [at, setAt] = useState(-1);
   const [draft, setDraft] = useState("");
+  const dictation = useDictation(draft, setDraft, VOICE.log);
   const lines = useRef<{ ask: string; said: string }[]>([]);
   const nextId = useRef(0);
   const body = useRef<HTMLDivElement>(null);
@@ -243,7 +246,10 @@ export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void
                       onChange={setDraft}
                       placeholder={COPY.placeholder}
                       holdSend={typing || !question?.type}
+                      voice={{ listening: dictation.listening, onToggle: dictation.toggle }}
+                      micDisabled={typing || !question?.type}
                       onSend={(value) => {
+                        dictation.stop();
                         setDraft("");
                         if (value.trim()) answer(value.trim());
                       }}

@@ -4,6 +4,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { shortCapsDate } from "@/components/dates";
 import { Input } from "@/components/form/Input";
+import { MicButton } from "@/components/form/MicButton";
+import { useDictation } from "@/flows/execengine-mvp/onboarding/shared/useDictation";
+import { VOICE } from "@/flows/execengine-mvp/voice-samples";
 import { NumberField } from "@/components/form/NumberField";
 import { SignalPicture } from "@/components/homepage/SignalPicture";
 import { Sheet } from "@/components/layout/Sheet";
@@ -234,6 +237,8 @@ function PresenceTabInner({
   const impactFromResume = saved ? saved.impact.length === 0 && hasResume : !sampleImpactOwn;
   const [editing, setEditing] = useState<WhoBoxId | null>(null);
   const [draft, setDraft] = useState<Record<string, string>>({});
+  // Her statement can be said instead of typed.
+  const statementDictation = useDictation(draft.direction ?? "", (text) => setDraft((d) => ({ ...d, direction: text })), VOICE.northStar);
 
   const lastEdited = useRef<WhoBoxId | null>(null);
   function edit(id: WhoBoxId) {
@@ -246,6 +251,7 @@ function PresenceTabInner({
     );
   }
   function save(id: WhoBoxId) {
+    statementDictation.stop();
     if (id === "direction") {
       const role = draft.role.trim();
       const roleDetail = draft.roleDetail.trim();
@@ -265,7 +271,10 @@ function PresenceTabInner({
     if (id === "impact" && !saved) setSampleImpactOwn(true);
     setEditing(null);
   }
-  const cancel = () => setEditing(null);
+  const cancel = () => {
+    statementDictation.stop();
+    setEditing(null);
+  };
   const field = (key: string) => ({
     value: draft[key] ?? "",
     onChange: (event: { target: { value: string } }) => setDraft((d) => ({ ...d, [key]: event.target.value })),
@@ -488,7 +497,12 @@ function PresenceTabInner({
           <Input label={L.todayField} {...field("today")} />
           <Input label={L.headed} {...field("role")} />
           <Input multiline label={L.roleDetail} {...field("roleDetail")} />
-          <Input multiline label={L.statement} {...field("direction")} />
+          <Input
+            multiline
+            label={L.statement}
+            {...field("direction")}
+            adornment={<MicButton listening={statementDictation.listening} onToggle={statementDictation.toggle} />}
+          />
         </Editor>
       </Sheet>
 

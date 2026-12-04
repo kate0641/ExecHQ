@@ -2,11 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState, type ComponentProps, type CSSProperties } from "react";
 import { Input } from "@/components/form/Input";
+import { MicButton } from "@/components/form/MicButton";
 import { GuidePage } from "@/components/onboarding/GuidePage";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { FIRST_DIRECTIONS, MORE_DIRECTIONS } from "./directions";
 import { NorthStarAgent } from "./NorthStarAgent";
+import { useDictation } from "./shared/useDictation";
 import { AGENT_QUESTIONS } from "./deeper-questions";
 import { MOMENT_MS, NorthStarMoment } from "./NorthStarMoment";
 import { readFor, sharpenedFor } from "./north-read";
@@ -458,6 +460,7 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   // Both answers are her words in a field; the options under each only fill the field in.
   const [roleText, setRoleText] = useState("");
   const [dirText, setDirText] = useState("");
+  const dirDictation = useDictation(dirText, setDirText);
   // The directions she tapped, as many as fit, in the order she tapped them.
   const [picks, setPicks] = useState<string[]>([]);
   const [showMore, setShowMore] = useState(false);
@@ -789,6 +792,7 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
               placeholder={COPY.direction.placeholder}
               value={dirText}
               onChange={(event) => setDirText(event.target.value)}
+              adornment={<MicButton listening={dirDictation.listening} onToggle={dirDictation.toggle} />}
             />
             <fieldset className="north__suggest">
               <legend className="u-visually-hidden">{COPY.direction.suggestLabel}</legend>

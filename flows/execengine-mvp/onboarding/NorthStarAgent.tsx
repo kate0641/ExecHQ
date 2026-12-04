@@ -11,6 +11,7 @@ import { ConciergePanel } from "@/components/navigation/ConciergePanel";
 import { Icon } from "@/components/primitives/Icon";
 import { useViewport } from "@/lib/viewport-context";
 import { FIRST_DIRECTIONS, MORE_DIRECTIONS } from "./directions";
+import { useDictation } from "./shared/useDictation";
 
 /** Show me the options: every direction the page offers, Show more's included. */
 const ALL_DIRECTIONS = [...FIRST_DIRECTIONS, ...MORE_DIRECTIONS];
@@ -160,6 +161,7 @@ export function NorthStarAgent({
   const [at, setAt] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
   const [draft, setDraft] = useState("");
+  const dictation = useDictation(draft, setDraft);
   const nextId = useRef(0);
   const body = useRef<HTMLDivElement>(null);
 
@@ -339,7 +341,10 @@ export function NorthStarAgent({
                         onChange={setDraft}
                         placeholder={COPY.placeholder}
                         holdSend={typing}
+                        voice={{ listening: dictation.listening, onToggle: dictation.toggle }}
+                        micDisabled={typing}
                         onSend={(value) => {
+                          dictation.stop();
                           setDraft("");
                           answer(value);
                         }}

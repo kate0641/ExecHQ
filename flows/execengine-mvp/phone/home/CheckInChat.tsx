@@ -8,6 +8,8 @@ import { ChatMessage } from "@/components/chat/ChatMessage";
 import { QuickReplies } from "@/components/chat/QuickReplies";
 import { ConciergePanel } from "@/components/navigation/ConciergePanel";
 import { useViewport } from "@/lib/viewport-context";
+import { useDictation } from "@/flows/execengine-mvp/onboarding/shared/useDictation";
+import { VOICE } from "@/flows/execengine-mvp/voice-samples";
 import { AGENT_QUESTIONS, type OpenQuestion } from "@/flows/execengine-mvp/onboarding/deeper-questions";
 import { useNorthStar } from "@/flows/execengine-mvp/north-star";
 import { answersOn, saveCheckIn, useCheckIns, type Rating } from "./check-in-store";
@@ -135,6 +137,7 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
   const [at, setAt] = useState(-1);
   const [updating, setUpdating] = useState(false);
   const [draft, setDraft] = useState("");
+  const dictation = useDictation(draft, setDraft, VOICE.checkIn);
   const answers = useRef<Record<string, string>>({});
   const ratings = useRef<Record<string, Rating>>({});
   const feedback = useRef<string | undefined>(undefined);
@@ -360,7 +363,10 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
                       onChange={setDraft}
                       placeholder={COPY.placeholder}
                       holdSend={typing || !typeable}
+                      voice={{ listening: dictation.listening, onToggle: dictation.toggle }}
+                      micDisabled={typing || !typeable}
                       onSend={(value) => {
+                        dictation.stop();
                         setDraft("");
                         send(value);
                       }}

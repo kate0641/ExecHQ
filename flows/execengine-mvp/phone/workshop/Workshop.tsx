@@ -7,6 +7,7 @@ import { Badge } from "@/components/primitives/Badge";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { ChipGroup } from "@/components/form/ChipGroup";
 import { Input } from "@/components/form/Input";
+import { MicButton } from "@/components/form/MicButton";
 import { Select } from "@/components/form/Select";
 import { Sheet } from "@/components/layout/Sheet";
 import { Button } from "@/components/primitives/Button";
@@ -15,6 +16,8 @@ import { OPPORTUNITIES, PITCH_BUILDER as B, PITCH_TARGETS, pitchDraft, revise, t
 import { FORMATS, KIND_DETAILS, KINDS, kindOf, targetOf, type Kind } from "./kinds";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
 import { toggleDraft, useHome } from "@/flows/execengine-mvp/store";
+import { useDictation } from "@/flows/execengine-mvp/onboarding/shared/useDictation";
+import { VOICE } from "@/flows/execengine-mvp/voice-samples";
 
 /**
  * The Workshop, Eric 12/2's Growth Advisor on the phone, renamed. Four steps, one
@@ -137,6 +140,7 @@ export function Workshop() {
   const [theme, setTheme] = useState(known?.theme ?? "");
   const [source, setSource] = useState(opp ? listing(opp) : "");
   const [say, setSay] = useState("");
+  const sayDictation = useDictation(say, setSay, VOICE.say);
   const [tone, setTone] = useState("");
   const [audience, setAudience] = useState(known?.audience ?? "");
   // Other: an audience she names herself.
@@ -155,15 +159,18 @@ export function Workshop() {
   const [open, setOpen] = useState(false);
   const [changes, setChanges] = useState<string[]>([]);
   const [note, setNote] = useState("");
+  const noteDictation = useDictation(note, setNote, VOICE.note);
   const builder = useRef<HTMLElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
-  // Emptied, after a revise, the note shrinks back to a line.
+  // It grows with what she types or says; emptied, after a revise, it shrinks back to a line.
   const noteBox = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const box = noteBox.current?.querySelector("textarea");
-    if (box && !note) box.style.height = "";
+    if (!box) return;
+    box.style.height = "";
+    if (note) box.style.height = `${box.scrollHeight}px`;
   }, [note]);
 
   const done: Record<StepN, boolean> = {
@@ -237,6 +244,7 @@ export function Workshop() {
   }
 
   function reviseDraft() {
+    noteDictation.stop();
     if (!draft || (!changes.length && !note.trim())) return;
     setDraft({
       ...draft,
@@ -362,6 +370,7 @@ export function Workshop() {
             rows={6}
             value={say}
             onChange={(event) => setSay(event.target.value)}
+            adornment={<MicButton listening={sayDictation.listening} onToggle={sayDictation.toggle} />}
           />,
           COPY.sayMissing
         )}
@@ -423,13 +432,8 @@ export function Workshop() {
                     multiline
                     rows={1}
                     value={note}
-                    onChange={(event) => {
-                      // It grows with what she types.
-                      const box = event.currentTarget;
-                      box.style.height = "auto";
-                      box.style.height = `${box.scrollHeight}px`;
-                      setNote(event.target.value);
-                    }}
+                    onChange={(event) => setNote(event.target.value)}
+                    adornment={<MicButton listening={noteDictation.listening} onToggle={noteDictation.toggle} />}
                   />
                 </div>
                 <Button variant="secondary" onClick={reviseDraft} disabled={!changes.length && !note.trim()}>
