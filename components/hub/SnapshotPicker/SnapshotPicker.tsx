@@ -5,7 +5,10 @@ import { usePathname } from "next/navigation";
 import { ToggleGroup } from "@/components/form/ToggleGroup";
 import { Icon } from "@/components/primitives/Icon";
 import { getFlow, realPathFor } from "@/lib/manifest";
+import { ERIC_BOX_STATES, pickBoxState, useBoxState, type EricBoxState } from "@/lib/eric-visit";
 import { resetLoop, selectSnapshot, useLoop } from "@/lib/loop-store";
+import { unnoteWins } from "@/lib/signal-reports";
+import { SAMPLE_WIN } from "@/mock/eric";
 import { SNAPSHOT_IDS, SNAPSHOTS, type SnapshotId } from "@/mock/snapshots";
 
 /** What each option shows in the dock, where a word will not fit: the five
@@ -17,6 +20,18 @@ const SNAPSHOT_GLYPHS: Record<SnapshotId, string> = {
   "drafted-not-used": "3",
   "nothing-pending": "4",
   "just-answered": "5",
+};
+
+/** On the Main Hub the numbers pick the state of the box at the top of Insights & Opportunities
+ *  instead (Kate 3 Dec). */
+const MAIN_HUB = "/execengine/eric-12-2";
+const BOX_STATES: Record<EricBoxState, { label: string; description: string }> = {
+  welcome: { label: "First visit", description: "What ExecEngine is, with a card for each part." },
+  deadline: { label: "Deadline coming up", description: "The box leads with an opportunity whose deadline is close." },
+  win: { label: "A win to add", description: "The box leads with a pitch that landed, to add to her signals." },
+  checkin: { label: "Weekly check-in due", description: "The box leads with her weekly check-in." },
+  everyday: { label: "An everyday day", description: "Nothing urgent: the box leads with the opportunity that fits her best." },
+  "caught-up": { label: "Caught up", description: "She has done or put off everything for today." },
 };
 
 const DATE_FORMAT = new Intl.DateTimeFormat("en-GB", {
@@ -35,6 +50,8 @@ const DATE_FORMAT = new Intl.DateTimeFormat("en-GB", {
  * always tells the truth: answering a follow-up moves it to "Just answered" on
  * its own, and the live region says so.
  *
+ * On the Main Hub it picks the state of the box at the top of Insights & Opportunities instead.
+ *
  * Only on signed-in pages (the manifest's `app` chrome): nothing anywhere else
  * reads the Loop, so the control would do nothing there. The choice and every
  * change made in a snapshot are kept by `lib/loop-store.ts`.
@@ -43,10 +60,23 @@ export function SnapshotPicker() {
   const pathname = realPathFor(usePathname());
   const flow = getFlow(pathname.split("/")[1] ?? "");
   const loop = useLoop();
+  const box = useBoxState();
   const [announcement, setAnnouncement] = useState("");
   const resetHintId = useId();
 
   if (flow?.chrome !== "app") return null;
+  const mainHub = pathname.startsWith(MAIN_HUB);
+
+  const boxOptions = ERIC_BOX_STATES.map((id, i) => ({
+    value: id,
+    label: BOX_STATES[id].label,
+    icon: (
+      <span className="dock-picker__glyph" aria-hidden="true">
+        {i + 1}
+      </span>
+    ),
+    description: BOX_STATES[id].description,
+  }));
 
   const options = SNAPSHOT_IDS.map((id) => {
     const snapshot = SNAPSHOTS[id];
@@ -65,19 +95,37 @@ export function SnapshotPicker() {
   return (
     <div className="dock-picker">
       <span className="devtools__rule" aria-hidden="true" />
-      <ToggleGroup
-        label="Homepage state"
-        labelHidden
-        size="sm"
-        orientation="vertical"
-        iconOnly
-        options={options}
-        value={loop.homeState}
-        onChange={(next) => {
-          setAnnouncement("");
-          selectSnapshot(next as SnapshotId);
-        }}
-      />
+      {mainHub ? (
+        <ToggleGroup
+          label="State of the box on Insights"
+          labelHidden
+          size="sm"
+          orientation="vertical"
+          iconOnly
+          options={boxOptions}
+          value={box ?? "welcome"}
+          onChange={(next) => {
+            setAnnouncement("");
+            // The win state brings the sample win back, however it was dealt with before.
+            if (next === "win") unnoteWins([SAMPLE_WIN.id]);
+            pickBoxState(next as EricBoxState);
+          }}
+        />
+      ) : (
+        <ToggleGroup
+          label="Homepage state"
+          labelHidden
+          size="sm"
+          orientation="vertical"
+          iconOnly
+          options={options}
+          value={loop.homeState}
+          onChange={(next) => {
+            setAnnouncement("");
+            selectSnapshot(next as SnapshotId);
+          }}
+        />
+      )}
       <button
         type="button"
         className="devtools__reset"
@@ -105,7 +153,8 @@ export function SnapshotPicker() {
       {/* Always the state showing now, so any change — a pick, or an answer
           that moves the page on — is read out. */}
       <output className="u-visually-hidden">
-        {announcement || `Homepage state: ${SNAPSHOTS[loop.homeState].label}`}
+        {announcement ||
+          (mainHub ? `Box on Insights: ${BOX_STATES[box ?? "welcome"].label}` : `Homepage state: ${SNAPSHOTS[loop.homeState].label}`)}
       </output>
     </div>
   );

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { STATUS_LABELS, type Status } from "@/lib/manifest";
+import { STATUS_LABELS, archivedLabel, type Status } from "@/lib/manifest";
 
 /** `when` is a date or time in sentence case ("Oct 6", "This week"). */
 export type BadgeTone = "neutral" | "when" | Status;
@@ -31,6 +31,13 @@ export function StatusBadge({ status }: { status: Status }) {
       {STATUS_LABELS[status]}
     </Badge>
   );
+}
+
+/** Archived beside the status, never in place of it, so an approved page still
+ *  says it was approved. `on` is the ISO date it was archived; without one,
+ *  it is current and nothing shows. */
+export function ArchivedBadge({ on }: { on?: string }) {
+  return on ? <Badge>{archivedLabel(on)}</Badge> : null;
 }
 
 export default Badge;

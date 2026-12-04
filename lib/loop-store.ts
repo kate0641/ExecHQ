@@ -23,6 +23,7 @@ import { resetBriefing, useBriefingChanged } from "@/lib/briefing-store";
 import { resetPlaybook, usePlaybookChanged } from "@/lib/playbook-store";
 import { closeDirection } from "@/lib/direction-open";
 import { resetCheckIns, useAnyCheckIns } from "@/lib/stage-checkins";
+import { resetEricVisit } from "@/lib/eric-visit";
 import { resetPresence, useAddedPresence, useBaseline } from "@/lib/presence-store";
 import { reopenSparks, useDismissedSparks } from "@/lib/spark-dismissal";
 import { resetLinkedInExport } from "@/lib/linkedin-store";
@@ -56,6 +57,7 @@ import {
 } from "@/mock/snapshots";
 import { resetRoadmap, useRoadmapChanged } from "@/lib/plan-store";
 import { homeStateOf, type HomeStateId } from "@/mock/homepage";
+import { resetSignalReports } from "./signal-reports";
 
 const STORAGE_KEY = "exechq.loop";
 /** Bumped whenever the stored shape or the snapshots' starting data change,
@@ -204,6 +206,8 @@ export function resetLoop(): void {
   resetSignalNotices();
   resetLinkedInExport();
   resetPresence();
+  resetEricVisit();
+  resetSignalReports();
   resetRoadmap();
 }
 

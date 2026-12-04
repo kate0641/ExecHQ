@@ -38,10 +38,15 @@ export interface Concept {
    *  it "Saved for V2" (or whichever version) in place of its status, and it
    *  stays on `main`. Only Kate sets it. */
   savedFor?: string;
-  /** On an experimental flow: the real page this one starts as. Until the
-   *  experiment has its own copy in `flows/registry.tsx`, the real page is
-   *  shown. Either way it takes that page's chrome, header and place in the
-   *  navigation, and the experiment's own navigation around it. */
+  /** Superseded: the day it was archived (ISO date). Its status is kept, so
+   *  an approved page still reads Approved, with Archived beside it, and it
+   *  still opens. On a flow it covers every concept. Only Kate archives. */
+  archivedOn?: string;
+  /** The page this one starts as: it takes that page's chrome, header and
+   *  place in the navigation. On an experimental flow, until the experiment
+   *  has its own copy in `flows/registry.tsx`, the real page is shown, with
+   *  the experiment's own navigation around it. ExecEngine's onboarding uses
+   *  it for Onboarding's chrome. */
   from?: { flowSlug: string; conceptSlug: string };
 }
 
@@ -85,6 +90,9 @@ export interface Flow {
    *  `nav` is gone from the experiment. */
   experimental?: boolean;
   nav?: ExperimentNavItem[];
+  /** Superseded, the whole flow: the day it was archived (ISO date). See
+   *  `Concept.archivedOn`. */
+  archivedOn?: string;
   concepts: Concept[];
 }
 
@@ -107,6 +115,7 @@ export const prototypeConfig: PrototypeConfig = {
   flows: [
     {
       slug: "onboarding",
+      archivedOn: "2026-12-03",
       title: "Onboarding",
       sprint: 1,
       chrome: "minimal",
@@ -139,6 +148,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "login",
+      archivedOn: "2026-12-03",
       title: "Login",
       sprint: 2,
       chrome: "minimal",
@@ -157,6 +167,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "navigation",
+      archivedOn: "2026-12-03",
       title: "Navigation patterns",
       sprint: 2,
       chrome: "app",
@@ -175,6 +186,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "first-visit-tour",
+      archivedOn: "2026-12-03",
       title: "First-visit tour",
       sprint: 2,
       chrome: "app",
@@ -192,6 +204,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "homepage",
+      archivedOn: "2026-12-03",
       title: "Homepage",
       sprint: 2,
       chrome: "app",
@@ -210,6 +223,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "profile",
+      archivedOn: "2026-12-03",
       title: "Profile",
       sprint: 2,
       chrome: "app",
@@ -227,6 +241,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "plan",
+      archivedOn: "2026-12-03",
       title: "Plan",
       sprint: 3,
       chrome: "app",
@@ -248,6 +263,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "signals",
+      archivedOn: "2026-12-03",
       title: "Signal Picture",
       sprint: 3,
       chrome: "app",
@@ -269,6 +285,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "playbook",
+      archivedOn: "2026-12-03",
       title: "Playbook",
       sprint: 4,
       chrome: "app",
@@ -290,6 +307,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "playbook-flow",
+      archivedOn: "2026-12-03",
       title: "Playbook artifact flow",
       sprint: 4,
       chrome: "app",
@@ -307,6 +325,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "daily-briefing",
+      archivedOn: "2026-12-03",
       title: "Daily Briefing",
       sprint: 4,
       chrome: "app",
@@ -396,8 +415,45 @@ export const prototypeConfig: PrototypeConfig = {
       ],
     },
     {
+      // ExecEngine as approved to go forward on 3 Dec: the Main Hub, Eric 12/2, the product on
+      // the desktop.
+      // It began as the Playbook's web layout and has its own flow since 3 Dec.
+      slug: "execengine",
+      title: "Main Hub",
+      sprint: 6,
+      chrome: "app",
+      description:
+        "The product: a rail of five tabs, Insights & Opportunities, Presence & Signal Data, Growth Advisor, Content Library and Profile. Designed for the web so far; the phone and tablet versions are to come.",
+      concepts: [
+        {
+          slug: "eric-12-2",
+          title: "Eric 12/2",
+          status: "approved",
+          summary:
+            "Eric's direction of 2 Dec, with Kate's edits of 3 Dec: a box at the top of Insights that tells her a short story by name, in six states the dock's numbers pick (her first visit, explaining ExecEngine; a deadline coming up; a win to add; her weekly check-in; an everyday day; caught up), each with the one thing to do today and what it gets her, a note on how the feed works, Your deadlines as a strip, then six cards in a grid three across, each with a picture, what it gets her, a link to its own site and every detail showing, and a save that sends a read to the Content Library and anything with a deadline to Your deadlines, a Pitch Builder that writes once she has chosen, and Add your own in the Content Library. Presence shows her north star and what she told onboarding, kept as she edits it, and her six signals as numbers she updates herself, with ExecEngine's read on what to do next and a reminder when a pitch lands elsewhere.",
+        },
+        {
+          // Her onboarding (Kate, 3 Dec): Erik Lite's, copied here so his experiment stays as it
+          // was. It takes Onboarding's chrome, with no header, from the page it began as.
+          slug: "onboarding",
+          title: "Onboarding",
+          from: { flowSlug: "onboarding", conceptSlug: "concept-3" },
+          summary:
+            "Erik Lite's onboarding, now the Main Hub's: Welcome, Account, then her north star in three screens, where she is and where she wants to go, with Refine It. Get started goes into the Main Hub.",
+        },
+        {
+          // A spot for it so it isn't forgotten (Kate, 3 Dec). Not designed yet.
+          slug: "weekly-check-in",
+          title: "Weekly check-in",
+          summary:
+            "Not designed yet. Once a week her four Presence answers come back: has anything changed, and how did the week go? Proposed by Erik on 3 Dec; Eric agreed.",
+        },
+      ],
+    },
+    {
       // Kate, 2026-12-02: a whole copy of the product to cut down by hand.
       slug: "lite",
+      archivedOn: "2026-12-03",
       title: "ExecEngine Lite",
       sprint: 0,
       chrome: "app",
@@ -444,15 +500,15 @@ export const prototypeConfig: PrototypeConfig = {
       ],
       concepts: [
         { slug: "onboarding", title: "Onboarding", from: { flowSlug: "onboarding", conceptSlug: "concept-3" } },
-        { slug: "login", title: "Login", from: { flowSlug: "login", conceptSlug: "concept-1" } },
-        { slug: "home", title: "Home", from: { flowSlug: "homepage", conceptSlug: "concept-4b" } },
-        { slug: "tour", title: "First-visit tour", from: { flowSlug: "first-visit-tour", conceptSlug: "concept-1" } },
-        { slug: "plan", title: "Plan", from: { flowSlug: "plan", conceptSlug: "concept-3" } },
-        { slug: "signals", title: "Signal Picture", from: { flowSlug: "signals", conceptSlug: "concept-2" } },
-        { slug: "playbook", title: "Playbook", from: { flowSlug: "playbook", conceptSlug: "concept-2" } },
-        { slug: "playbook-flow", title: "Playbook artifact flow", from: { flowSlug: "playbook-flow", conceptSlug: "concept-3" } },
-        { slug: "briefing", title: "Daily Briefing", from: { flowSlug: "daily-briefing", conceptSlug: "concept-2" } },
-        { slug: "profile", title: "Profile", from: { flowSlug: "profile", conceptSlug: "concept-1" } },
+        { slug: "login", title: "Login", archivedOn: "2026-12-03", from: { flowSlug: "login", conceptSlug: "concept-1" } },
+        { slug: "home", title: "Home", archivedOn: "2026-12-03", from: { flowSlug: "homepage", conceptSlug: "concept-4b" } },
+        { slug: "tour", title: "First-visit tour", archivedOn: "2026-12-03", from: { flowSlug: "first-visit-tour", conceptSlug: "concept-1" } },
+        { slug: "plan", title: "Plan", archivedOn: "2026-12-03", from: { flowSlug: "plan", conceptSlug: "concept-3" } },
+        { slug: "signals", title: "Signal Picture", archivedOn: "2026-12-03", from: { flowSlug: "signals", conceptSlug: "concept-2" } },
+        { slug: "playbook", title: "Playbook", archivedOn: "2026-12-03", from: { flowSlug: "playbook", conceptSlug: "concept-2" } },
+        { slug: "playbook-flow", title: "Playbook artifact flow", archivedOn: "2026-12-03", from: { flowSlug: "playbook-flow", conceptSlug: "concept-3" } },
+        { slug: "briefing", title: "Daily Briefing", archivedOn: "2026-12-03", from: { flowSlug: "daily-briefing", conceptSlug: "concept-2" } },
+        { slug: "profile", title: "Profile", archivedOn: "2026-12-03", from: { flowSlug: "profile", conceptSlug: "concept-1" } },
       ],
     },
   ],

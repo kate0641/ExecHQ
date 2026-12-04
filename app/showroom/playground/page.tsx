@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { HubChrome } from "@/components/layout/HubChrome";
 import { Panel } from "@/components/layout/Panel";
-import { Badge, StatusBadge } from "@/components/primitives/Badge";
+import { ArchivedBadge, Badge, StatusBadge } from "@/components/primitives/Badge";
 import { getBuiltConceptKeys } from "@/flows/registry";
-import { conceptHref, conceptStatus, getConcept } from "@/lib/manifest";
+import { archivedOn, conceptHref, conceptStatus, getConcept } from "@/lib/manifest";
 import { FLOW_SCREENS } from "./flow-screens";
 import { ScreenFrames } from "./ScreenFrames";
 
@@ -54,6 +54,7 @@ export default function PlaygroundPage() {
                   ) : (
                     <StatusBadge status={conceptStatus(concept)} />
                   )}
+                  <ArchivedBadge on={archivedOn(flow, concept)} />
                 </span>
               </Link>
             </li>

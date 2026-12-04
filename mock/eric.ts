@@ -1,0 +1,1145 @@
+import type { IconName } from "@/components/primitives/Icon";
+
+/**
+ * Eric's 12/2 direction for the desktop Playbook: the page becomes ExecEngine's home on web, with
+ * five sections as tabs down the left. The words here are stand-ins written for Maya Chen (see
+ * `mock/account.ts`) until Eric's own content arrives.
+ */
+
+export type EricTabId = "presence" | "advisor" | "insights" | "library" | "profile";
+
+export const ERIC_TABS: readonly { id: EricTabId; label: string; icon: IconName; detail: string }[] = [
+  { id: "insights", label: "Insights & Opportunities", icon: "lightbulb", detail: "Matched to your goals" },
+  { id: "presence", label: "Presence & Signal Data", icon: "trend-up", detail: "Where you stand" },
+  { id: "advisor", label: "Growth Advisor", icon: "spark", detail: "Pitches and Sparks" },
+  { id: "library", label: "Content Library", icon: "folder", detail: "Everything you’ve made" },
+  { id: "profile", label: "Profile", icon: "person", detail: "You and your settings" },
+];
+
+export const ERIC_COPY = {
+  tabsLabel: "ExecEngine",
+  closeRail: "Close the menu",
+  openRail: "Open the menu",
+  /** A tab whose content has not been given yet. */
+  comingNext: (tab: string) => `${tab} comes next. Its content is on its way.`,
+  /** On the phone and tablet, until those versions are designed (Kate 3 Dec). */
+  notYet: {
+    heading: "Main Hub",
+    body: (size: string) => `The ${size} version of the Main Hub is still to design. For now it’s on the web layout.`,
+    show: "Show it on web",
+  },
+};
+
+/** The Presence & Signal Data tab: who she is and where she is heading, in her own words. */
+export const PRESENCE_PROFILE = {
+  goals: {
+    heading: "Goals",
+    items: [
+      "Lead a team of my own within the next year",
+      "Be the person the business asks about campaign performance",
+      "Be known outside the company for how AdTech campaigns are measured",
+    ],
+  },
+  aspiredRole: {
+    heading: "Aspired Role",
+    role: "VP of Marketing",
+    detail: "Leading the campaigns and growth teams, with a seat in the quarterly planning room.",
+  },
+  strengths: {
+    heading: "Core Strengths",
+    items: ["Setting strategy", "Getting people aligned", "Turning results around"],
+  },
+  impact: {
+    heading: "Leadership Impact",
+    items: [
+      "Grew qualified pipeline 40% in a year by moving spend to the channels that worked",
+      "Brought brand, demand and sales onto one campaign calendar across three regions",
+      "Mentored two campaign managers into senior roles",
+    ],
+  },
+  obstacles: {
+    heading: "Biggest Obstacles",
+    items: [
+      "My work is seen as execution, not strategy",
+      "Few people outside my team know what I have delivered",
+      "Little time to write or speak while running live campaigns",
+    ],
+  },
+} as const;
+
+export type SignalSourceId = "linkedin" | "podcast" | "speaking" | "writing" | "events" | "press";
+
+/**
+ * Her six signals, in Eric's order: what she has put out there, as counts she keeps up to date
+ * herself. No targets and no score; ExecEngine's read says what to do next. Where her Signal
+ * Picture already holds a number the sample uses it; Events attended is new and lives here.
+ */
+export const SIGNAL_SOURCES: readonly {
+  id: SignalSourceId;
+  label: string;
+  /** In a sentence: "post on LinkedIn". */
+  doMore: string;
+  /** Used when her Signal Picture has no number for it. */
+  fallback: number;
+  /** The button under ExecEngine's read when it suggests this one, and where it goes. */
+  action: string;
+  /** For someone who came through onboarding, where ExecEngine knows nothing of her field yet. */
+  plain?: { doMore: string; action: string };
+  goTo: { tab: "advisor"; target?: PitchTarget } | { tab: "insights"; kind?: OpportunityKind };
+}[] = [
+  { id: "linkedin", label: "LinkedIn followers", doMore: "post more on LinkedIn", fallback: 1240, action: "Write a LinkedIn post", goTo: { tab: "advisor", target: "LinkedIn post" } },
+  { id: "podcast", label: "Podcast interviews", doMore: "get onto a podcast or two", fallback: 1, action: "Pitch a podcast", goTo: { tab: "advisor", target: "Shows" } },
+  { id: "speaking", label: "Speaking opportunities", doMore: "take more speaking slots", fallback: 1, action: "Pitch a talk", goTo: { tab: "advisor", target: "Stages" } },
+  { id: "writing", label: "Blogs", doMore: "publish more of your own writing", fallback: 4, action: "Write a post", goTo: { tab: "advisor", target: "LinkedIn post" } },
+  { id: "events", label: "Events attended", doMore: "attend more events focused on AdTech", fallback: 2, action: "Find an AdTech event", plain: { doMore: "attend more events in your field", action: "Find an event" }, goTo: { tab: "insights", kind: "event" } },
+  { id: "press", label: "Press", doMore: "get quoted in the trade press", fallback: 2, action: "Pitch the trade press", goTo: { tab: "advisor", target: "Press" } },
+];
+
+/**
+ * What ExecEngine reads from each upload in onboarding, as her starting numbers: LinkedIn
+ * screenshots give her followers and her posts; her resume gives her talks, podcasts and press.
+ * Events attended is never in either, so she always adds it herself.
+ */
+export const STORY_SIGNALS: Record<"linkedin" | "resume", Partial<Record<SignalSourceId, number>>> = {
+  linkedin: { linkedin: 860, writing: 3 },
+  resume: { speaking: 2, podcast: 1, press: 1 },
+};
+
+/**
+ * Words in her goals (or her direction) that tie a signal to where she wants to go, so ExecEngine's
+ * read puts it first when it hasn't moved.
+ */
+export const GOAL_SIGNALS: Record<SignalSourceId, RegExp> = {
+  linkedin: /\b(known|visib|brand|reputation|profile|following|audience|linkedin)/i,
+  podcast: /\bpodcast/i,
+  speaking: /\b(speak|talk|keynote|stage|panel|present)/i,
+  writing: /\b(writ|blog|article|publish|posts?\b|thought leader)/i,
+  events: /\b(network|event|conference|meetup|community)/i,
+  press: /\b(press|media|quoted|journalist)/i,
+};
+
+const and = (items: string[]) =>
+  items.length > 1 ? `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}` : (items[0] ?? "");
+
+export const SIGNAL_DATA_COPY = {
+  heading: "Signal Data",
+  assessmentLabel: "ExecEngine’s read",
+  /** The sample's goal, which the read ties itself to. */
+  goal: "Be known outside the company for how AdTech campaigns are measured",
+  /** What the advice leads with: her goal, or where she is going if she skipped Goals. */
+  lead: (about: "goal" | "direction", said: string) =>
+    about === "goal" ? `For your goal, “${said}”` : `For where you’re going, “${said}”`,
+  advice: (lead: string, first: string, second: string) => `${lead}, your next steps are to ${first} and ${second}.`,
+  /** Why those two, when it is that they haven't moved. */
+  stillAll: (labels: string[]) =>
+    labels.length > 1 ? `Neither ${labels[0]} nor ${labels[1]} has moved since you started.` : `${labels[0]} hasn’t moved since you started.`,
+  /** Good-job callouts: right after she saves a gain, or for what has grown since she started. */
+  goodJob: "Good work.",
+  justGrew: (gains: { label: string; by: string; now: string }[]) =>
+    gains.length === 1
+      ? `${gains[0].label} went up by ${gains[0].by}, to ${gains[0].now}.`
+      : `${and(gains.map((g) => `${g.label} went up by ${g.by}`))}.`,
+  grewSince: (labels: string[], more: number) =>
+    `${and(more ? [...labels, `${more} more`] : labels)} ${labels.length + more > 1 ? "are" : "is"} up since you started.`,
+  /** A signal she hasn't added: the read asks for it, with a button that opens the form. */
+  missing: (labels: string[]) => `Add your ${and(labels)} too, so ExecEngine sees the whole picture.`,
+  addMissing: "Add your numbers",
+  needs: "Add a few of your numbers and ExecEngine will say where your effort counts most.",
+  /** A win she logged elsewhere that her signals don't show yet. */
+  winLabel: "To add to your signals",
+  winPitch: (name: string, when: string, signal: string) => `You said ${name} landed ${when}. Add it to ${signal}?`,
+  winPost: (name: string, when: string) => `You published ${name} ${when}. Add it to Blogs?`,
+  addIt: "Add it",
+  addItName: (signal: string) => `Add it to ${signal}`,
+  notNow: "Not now",
+  notNowName: (signal: string) => `Not now: don’t add it to ${signal}`,
+};
+
+/**
+ * Presence & Signal Data, laid out side by side (option B, Kate 2 Dec): Who you are at the left, a box
+ * each, every one with Edit and Go deeper; Where you stand at the right.
+ */
+export const PRESENCE_LAYOUT_COPY = {
+  who: "Who you are",
+  where: "Where you stand",
+  since: (date: string) => `Since ${date}`,
+  direction: "Your north star",
+  aspiredRole: "Aspired role",
+  /** Her role today, under her north star. */
+  today: "Today",
+  todayField: "Your role today",
+  /** An aspired role ExecEngine suggested from her role today, until she changes it. */
+  suggested: "Suggested from your role today. Edit it if it’s not right.",
+  /** No aspired role: ExecEngine couldn't suggest one from her title. */
+  noAspired: "Add the role you’re aiming for, so ExecEngine knows what to work toward.",
+  edit: "Edit",
+  editName: (box: string) => `Edit ${box}`,
+  save: "Save",
+  cancel: "Cancel",
+  perLine: "One per line",
+  roleDetail: "What the role means to you",
+  /** A box she left empty, in onboarding or since: why it is worth filling in, and a way to. */
+  empty: {
+    goals: {
+      why: "What you want from the next year or two. ExecEngine matches insights and opportunities to it.",
+      add: "Add your goals",
+    },
+    strengths: {
+      why: "What you’re best at. It shapes how ExecEngine pitches you and what it suggests you lead with.",
+      add: "Add your strengths",
+    },
+    impact: {
+      why: "Results you’ve led, with numbers where you have them. They’re the proof in everything ExecEngine drafts for you.",
+      add: "Add your impact",
+    },
+    obstacles: {
+      why: "What’s in the way right now, so ExecEngine knows where to start.",
+      add: "Add your obstacles",
+    },
+  },
+  deeper: "Go deeper",
+  deeperName: (box: string) => `Go deeper on ${box}`,
+  signals: "Your signals",
+  /** Her number has gone up since she started. */
+  grew: (by: string) => `+${by} since start`,
+  notAdded: "Not added yet",
+  /** One form for all six. */
+  update: "Update your numbers",
+  updateLead: "Your numbers as of today, counting everything so far.",
+  updated: "Your signals are updated.",
+};
+
+/** A conversation with ExecEngine about one of her boxes; the same shape as Lite's AgentTopic. */
+interface BoxTopic {
+  label: string;
+  opening: readonly string[];
+  replies: readonly { label: string; answer: readonly string[] }[];
+  typed: readonly string[];
+}
+
+const TYPED = [
+  "Good question. In the full product ExecEngine answers in its own words, from what you’ve told it and your plan.",
+  "For now, try one of the questions below.",
+];
+
+export type WhoBoxId = "direction" | "goals" | "strengths" | "impact" | "obstacles";
+
+export const WHO_TOPICS: Record<WhoBoxId, BoxTopic> = {
+  direction: {
+    label: "ExecEngine: your north star",
+    opening: [
+      "You want to take on a bigger leadership role, and the role you named is VP of Marketing: the campaigns and growth teams, with a seat in quarterly planning.",
+      "That’s a clear destination. What would you like to look at?",
+    ],
+    replies: [
+      {
+        label: "Is VP of Marketing the right next step?",
+        answer: [
+          "It fits what you’ve told me: you already set strategy and turn results around, which is most of that job.",
+          "The gap is visibility. A VP is chosen by people who have seen their thinking, not only their results.",
+        ],
+      },
+      {
+        label: "How far away is it?",
+        answer: [
+          "Further in how you’re seen than in what you can do. Your obstacles are about being read as execution.",
+          "Owning a planning conversation or two this year would close more of the distance than another strong quarter.",
+        ],
+      },
+      {
+        label: "Should I sharpen how I say it?",
+        answer: [
+          "Try naming the problem you want to own, not only the title: “lead marketing so every campaign can show what it earned.”",
+          "Use Edit on this box to change it, and your plan and Sparks follow.",
+        ],
+      },
+    ],
+    typed: TYPED,
+  },
+  goals: {
+    label: "ExecEngine: your goals",
+    opening: [
+      "You’ve set three goals: a team of your own within a year, being the person asked about campaign performance, and being known outside the company for AdTech measurement.",
+      "They build on each other. Where would you like to start?",
+    ],
+    replies: [
+      {
+        label: "Which goal matters most right now?",
+        answer: [
+          "Being the person asked about campaign performance. It’s inside your reach this quarter, and it makes the other two easier.",
+          "A team tends to follow being the one people already go to.",
+        ],
+      },
+      {
+        label: "Are these too broad?",
+        answer: [
+          "The third one is. “Known outside the company” is easier to act on with a number: two talks and a podcast by summer, say.",
+          "Your Signal Data already counts toward that, so a number makes it easier to see progress.",
+        ],
+      },
+      {
+        label: "What’s missing?",
+        answer: [
+          "A goal about who backs you. Most moves to VP have a sponsor who argued for them in the room.",
+          "You might add one: “Have a senior leader who would put my name forward.”",
+        ],
+      },
+    ],
+    typed: TYPED,
+  },
+  strengths: {
+    label: "ExecEngine: your core strengths",
+    opening: [
+      "You named setting strategy, getting people aligned and turning results around.",
+      "Those are leadership strengths, which is useful, because your obstacles say you’re seen for execution. What would you like to know?",
+    ],
+    replies: [
+      {
+        label: "How do I show these, not just say them?",
+        answer: [
+          "Tie each to one result people remember. Turning results around: the 40% pipeline year.",
+          "Then use that pairing everywhere: your LinkedIn summary, your talk bio, the way you open in planning.",
+        ],
+      },
+      {
+        label: "Which one sets me apart?",
+        answer: [
+          "Getting people aligned. Bringing brand, demand and sales onto one calendar across three regions is rare, and it’s what a VP spends their week on.",
+        ],
+      },
+      {
+        label: "Is there one I’m underselling?",
+        answer: [
+          "Measurement. Your goals are about it, but it isn’t on your list. If it’s how you want to be known, name it as a strength.",
+        ],
+      },
+    ],
+    typed: TYPED,
+  },
+  impact: {
+    label: "ExecEngine: your leadership impact",
+    opening: [
+      "Three results: pipeline up 40% in a year, one campaign calendar across three regions, and two managers mentored into senior roles.",
+      "Strong material. What would you like to do with it?",
+    ],
+    replies: [
+      {
+        label: "Which result should I lead with?",
+        answer: [
+          "The pipeline result for anyone senior: it has a number and it’s about money.",
+          "The mentoring result for anyone weighing you for a team of your own.",
+        ],
+      },
+      {
+        label: "Who knows about these?",
+        answer: [
+          "You said few people outside your team do. That’s the gap your Signal Data is measuring.",
+          "A short LinkedIn post on how the 40% happened would reach more people than a review cycle.",
+        ],
+      },
+      {
+        label: "How do I make them sound strategic?",
+        answer: [
+          "Say the decision before the result: “I moved spend to the channels that worked, and pipeline grew 40%.”",
+          "The decision is the strategy. The number proves it.",
+        ],
+      },
+    ],
+    typed: TYPED,
+  },
+  obstacles: {
+    label: "ExecEngine: your biggest obstacles",
+    opening: [
+      "You named three: being seen as execution rather than strategy, few people knowing what you delivered, and little time to write or speak.",
+      "The first two are the same problem from two sides. What would you like to look at?",
+    ],
+    replies: [
+      {
+        label: "Where do I start?",
+        answer: [
+          "With visibility. Being known for your results is what turns “execution” into “strategy” in other people’s heads.",
+          "One speaking slot this quarter would move more than anything else on your list.",
+        ],
+      },
+      {
+        label: "I really don’t have time",
+        answer: [
+          "Then reuse what you already make. The deck from your last campaign review is most of a talk abstract.",
+          "The Pitch Builder can turn it into one in a few minutes.",
+        ],
+      },
+      {
+        label: "Is there an obstacle I haven’t named?",
+        answer: [
+          "Possibly who decides. If the person who signs off promotions hasn’t seen your thinking, results alone may not carry it.",
+        ],
+      },
+    ],
+    typed: TYPED,
+  },
+};
+
+/* --- Growth Advisor: the Pitch Builder and Sparks --- */
+
+export type PitchTarget = "LinkedIn post" | "Stages" | "Shows" | "Press";
+
+export const PITCH_TARGETS: readonly PitchTarget[] = ["LinkedIn post", "Stages", "Shows", "Press"];
+
+export const PITCH_BUILDER = {
+  heading: "Pitch Builder",
+  lead: "Make your choices and add your perspective. ExecEngine writes a full draft from them and from what it knows about you.",
+  target: { label: "Where is it going?", details: { "LinkedIn post": "A post to your network", Stages: "A talk or panel", Shows: "A podcast or show", Press: "A journalist or outlet" } as Record<PitchTarget, string> },
+  perspective: {
+    label: "Your perspective",
+    hint: "What do you believe about this that others might not? A sentence or two in your own words.",
+    placeholder: "e.g. Most AdTech dashboards measure what’s easy to count, not what moves the business.",
+    missing: "Add your perspective, so the draft sounds like you.",
+  },
+  theme: { label: "Theme", options: ["Measuring what campaigns really do", "Where AdTech is heading", "Leading through change", "Building a team from within", "Lessons from a turnaround"] },
+  tone: { label: "Tone", options: ["Plain", "Confident", "Bold", "Warm", "Personal"] },
+  format: {
+    label: "Format",
+    first: "Choose where it’s going first",
+    options: {
+      "LinkedIn post": ["Short post", "Story", "Lessons list", "Question to my network"],
+      Stages: ["Talk abstract", "Panel pitch", "Workshop"],
+      Shows: ["Guest pitch", "Episode idea", "Talking points"],
+      Press: ["Expert comment", "Op-ed pitch", "Data story"],
+    } as Record<PitchTarget, readonly string[]>,
+  },
+  audience: { label: "Target audience", options: ["Marketing leaders", "AdTech peers", "Senior executives", "Event and show hosts", "Journalists", "People early in their careers"] },
+  choose: "Choose one",
+  build: "Write my draft",
+  rebuild: "Rewrite from these",
+  /** The draft's side before it is written: nothing is drafted until she has chosen (Kate 3 Dec). */
+  waiting: {
+    label: "Your draft",
+    heading: "Your draft is written once you’ve chosen",
+    body: "ExecEngine doesn’t fill in a template. It writes from your perspective and from what it knows about you: your goals, your strengths and the results you’ve had.",
+    checklist: "Still to choose",
+    done: "Chosen",
+    todo: "Not chosen yet",
+    perspective: "Your perspective",
+    ready: "Everything’s chosen. Write my draft when you’re ready.",
+  },
+  writing: "Writing your draft…",
+  /** What the draft drew on, under it. */
+  usedLabel: "Written from",
+  used: ["Your perspective", "Leadership Impact", "Core Strengths", "Your goals"],
+  missingChoices: "Choose where it’s going, a theme, a tone, a format and an audience.",
+  draftLabel: "Your draft",
+  feedback: {
+    label: "What should change?",
+    quick: "Quick changes",
+    options: ["Shorter", "More personal", "Add a number", "Stronger close"],
+    note: "Tell ExecEngine in your words",
+    placeholder: "e.g. Lead with the dashboard story",
+    revise: "Revise the draft",
+    typedNote: (note: string) => `Noted: “${note}”. In the full product ExecEngine rewrites from your note; here, the quick changes show how it works.`,
+  },
+  version: (n: number) => (n === 1 ? "First draft" : `Version ${n}`),
+  changed: (what: string) => `Changed: ${what}`,
+  startOver: "Start over",
+};
+
+export interface PitchInputs {
+  target: PitchTarget;
+  theme: string;
+  tone: string;
+  format: string;
+  audience: string;
+  perspective: string;
+}
+
+/**
+ * What ExecEngine knows about her that a draft can draw on, by theme: a story from her own work, the
+ * lesson in it, and a title. In the product the advisor writes the piece from her profile, her
+ * perspective and her choices, as a writer would, never by filling a template (Kate 3 Dec); these
+ * stand in for what it would write, so the prototype reads like a finished piece.
+ */
+const THEMES: Record<string, { topic: string; story: string; lesson: string; title: string; takeaways: readonly string[]; question: string }> = {
+  "Measuring what campaigns really do": {
+    topic: "how campaigns are measured",
+    story:
+      "Two years ago our weekly campaign dashboard had forty-one numbers on it. When I asked which of them had changed a decision that quarter, nobody could name one. We cut it to six, every one tied to qualified pipeline, and moved spend to the channels that were actually working. Qualified pipeline grew 40% in a year.",
+    lesson: "A number earns its place on the dashboard only if someone would act differently when it moves.",
+    title: "Fewer numbers, better decisions",
+    takeaways: [
+      "How to tell the numbers that drive decisions from the ones that only fill a slide",
+      "A simple test for cutting a dashboard down without losing the story",
+      "How to report to a CFO in plain words, and keep the budget",
+    ],
+    question: "Which number on your dashboard would you miss least?",
+  },
+  "Where AdTech is heading": {
+    topic: "where AdTech is heading",
+    story:
+      "Every quarter brings a new tool that promises to fix attribution. Running campaigns across three regions, I’ve watched the same pattern repeat: the tools change, but the questions the business asks don’t. What did this spend do, and what should we do next?",
+    lesson: "The next few years belong to the teams that can explain their numbers in plain words, whatever the tool.",
+    title: "AdTech after the hype",
+    takeaways: [
+      "Which of this year’s promises will still matter in three years",
+      "Why the questions the business asks are steadier than the tools",
+      "What to look for before you sign the next platform contract",
+    ],
+    question: "Which AdTech promise are you most sceptical of right now?",
+  },
+  "Leading through change": {
+    topic: "leading a team through change",
+    story:
+      "When we brought brand, demand and sales onto one campaign calendar across three regions, the calendar was the easy part. The hard part was getting three teams who had always been measured differently to agree on what a good quarter looked like.",
+    lesson: "Change sticks when people can see their own work in the new way of doing things.",
+    title: "One calendar, three regions",
+    takeaways: [
+      "How to get teams measured differently to agree on what good looks like",
+      "What to change first, and what to leave alone for a quarter",
+      "How to tell when a change has actually stuck",
+    ],
+    question: "What made the last big change on your team stick, or not?",
+  },
+  "Building a team from within": {
+    topic: "growing leaders from inside a team",
+    story:
+      "Two of the campaign managers I mentored now lead teams of their own. Neither was the obvious pick when we started. Both were the people who kept asking why a campaign had worked, not just whether it had.",
+    lesson: "The people who will lead next are usually already in the room. The job is to hand them real decisions early.",
+    title: "Growing leaders from inside your team",
+    takeaways: [
+      "How to spot the people ready for more before they ask",
+      "Which decisions to hand over first, and how to back them up",
+      "Why the best questions are a better signal than the best results",
+    ],
+    question: "Who gave you your first real decision, and what did it teach you?",
+  },
+  "Lessons from a turnaround": {
+    topic: "turning a team around",
+    story:
+      "When I took over the campaigns team, results had been flat for three quarters and confidence was lower than that. We stopped half our programmes, put the budget behind the few that were working, and reported honestly on both.",
+    lesson: "A turnaround starts the day someone says out loud what isn’t working.",
+    title: "What a turnaround taught me about honest reporting",
+    takeaways: [
+      "How to decide what to stop when everything feels important",
+      "Why honest reporting buys you more time, not less",
+      "The first ninety days of a turnaround, week by week",
+    ],
+    question: "What’s one thing your team should stop doing this quarter?",
+  },
+};
+
+/** Who it is for, as a line written to them. */
+const AUDIENCES: Record<string, string> = {
+  "Marketing leaders": "If you lead a marketing team, you’ve probably felt this too.",
+  "AdTech peers": "Anyone who works in AdTech will recognise this.",
+  "Senior executives": "For anyone running a business, this matters more than it looks.",
+  "Event and show hosts": "It’s a conversation your audience is already having.",
+  Journalists: "It’s a part of the story most coverage misses.",
+  "People early in their careers": "If you’re early in your career, it’s the lesson I wish I’d learned sooner.",
+};
+
+/** How it opens and closes, by tone. */
+const TONES: Record<string, { open: string; close: string }> = {
+  Plain: { open: "", close: "Happy to share more." },
+  Confident: { open: "I’ve seen this play out enough times to be sure of it. ", close: "I’d welcome the chance to make the case." },
+  Bold: { open: "Most of our industry has this backwards. ", close: "It’s time we said it plainly." },
+  Warm: { open: "Something I keep coming back to: ", close: "I’d love to hear how it looks from where you sit." },
+  Personal: { open: "This one is personal. ", close: "It changed how I lead, and I hope it’s useful to you." },
+};
+
+/** Her perspective as a sentence of its own: her words, finished with a full stop. */
+const said = (perspective: string) => {
+  const t = perspective.trim().replace(/[.!?]*$/, ".");
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
+
+/**
+ * A full draft from her choices, her perspective and her profile (the story and lesson for the theme,
+ * her role and results). Her perspective is the argument the piece makes, set in its own sentence,
+ * not a blank in someone else's. Stand-in for what the advisor writes.
+ */
+export function pitchDraft(i: PitchInputs): { title: string; paragraphs: string[] } {
+  const th = THEMES[i.theme] ?? THEMES["Measuring what campaigns really do"];
+  const tone = TONES[i.tone] ?? TONES.Plain;
+  const reader = AUDIENCES[i.audience] ?? "";
+  const view = said(i.perspective);
+  const me =
+    "I lead campaigns across three regions. In the last year that meant growing qualified pipeline 40%, bringing brand, demand and sales onto one calendar, and mentoring two managers into senior roles.";
+  switch (i.target) {
+    case "LinkedIn post": {
+      if (i.format === "Lessons list")
+        return {
+          title: `${th.title}: three lessons`,
+          paragraphs: [
+            `${tone.open}${view}`,
+            `Three things I’ve learned about ${th.topic}, running campaigns across three regions:`,
+            `1. ${th.lesson}`,
+            `2. ${th.takeaways[1]}. It sounds small. In practice it’s where most teams stall.`,
+            `3. ${th.takeaways[2]}. Get this right and the rest follows.`,
+            `${reader} ${th.question}`.trim(),
+          ],
+        };
+      if (i.format === "Question to my network")
+        return {
+          title: th.question,
+          paragraphs: [`${tone.open}${view}`, th.story, `${reader} So I’m curious: ${th.question.charAt(0).toLowerCase()}${th.question.slice(1)}`.trim()],
+        };
+      return {
+        title: th.title,
+        paragraphs: i.format === "Short post"
+          ? [`${tone.open}${view}`, th.lesson, `${reader} ${th.question}`.trim()]
+          : [`${tone.open}${th.story}`, `It taught me something I now say often: ${view.charAt(0).toLowerCase()}${view.slice(1)}`, th.lesson, `${reader} ${th.question}`.trim()],
+      };
+    }
+    case "Stages":
+      return {
+        title: `“${th.title}”: ${i.format === "Panel pitch" ? "a panel proposal" : i.format === "Workshop" ? "a workshop proposal" : "a talk abstract"}`,
+        paragraphs: [
+          `${tone.open}${view} ${i.format === "Workshop" ? "In this hands-on session" : i.format === "Panel pitch" ? "On this panel" : "In this talk"}, I’ll make that case from the inside.`,
+          th.story,
+          `${reader} ${i.format === "Workshop" ? "People will work through their own examples and leave with:" : "People will leave with:"}`.trim(),
+          ...th.takeaways.map((t) => `• ${t}`),
+          `About me: ${me} ${tone.close}`,
+        ],
+      };
+    case "Shows":
+      return {
+        title: i.format === "Talking points" ? `Talking points: ${th.title}` : `Guest pitch: ${th.title}`,
+        paragraphs: [
+          `${tone.open}I’d love to come on the show to talk about ${th.topic}. ${reader}`.trim(),
+          `${view} Here’s where that comes from: ${th.story.charAt(0).toLowerCase()}${th.story.slice(1)}`,
+          i.format === "Episode idea" ? `An episode on this could cover:` : `Three questions we could start from:`,
+          ...th.takeaways.map((t) => `• ${t}`),
+          `${me} ${tone.close}`,
+        ],
+      };
+    case "Press":
+      return {
+        title: i.format === "Op-ed pitch" ? `Op-ed pitch: ${th.title}` : i.format === "Data story" ? `Data story: ${th.title}` : `Comment on ${th.topic}`,
+        paragraphs: [
+          `${tone.open}If you’re covering ${th.topic}, I can offer ${i.format === "Expert comment" ? "a comment" : i.format === "Data story" ? "the numbers behind one team’s change" : "an op-ed"} from the campaign side. ${reader}`.trim(),
+          i.format === "Expert comment" ? `“${view} ${th.lesson}”` : `The argument: ${view} ${th.lesson}`,
+          th.story,
+          `${me} I can turn a quote around the same day.`,
+        ],
+      };
+  }
+}
+
+/** The quick changes, applied to a draft's paragraphs. */
+export function revise(paragraphs: string[], change: string): string[] {
+  switch (change) {
+    case "Shorter":
+      return paragraphs.length > 2 ? [paragraphs[0], paragraphs[paragraphs.length - 1]] : paragraphs;
+    case "More personal":
+      return [`I learned this the hard way. ${paragraphs[0]}`, ...paragraphs.slice(1)];
+    case "Add a number":
+      return [paragraphs[0], "In the first quarter alone, cost per qualified lead fell by a quarter.", ...paragraphs.slice(1)];
+    case "Stronger close":
+      return [...paragraphs.slice(0, -1), "If this is on your agenda, let’s talk."];
+    default:
+      return paragraphs;
+  }
+}
+
+/** Sparks: ideas for growing her presence. Build this fills in the Pitch Builder. */
+export const SPARKS_COPY = {
+  heading: "Sparks",
+  lead: "Ideas for growing your presence, from your goals and your Signal Data.",
+  studioLead: "Start from a Spark, or build your own.",
+  build: "Build this",
+  buildName: (title: string) => `Build this: ${title}`,
+};
+
+export const SPARK_IDEAS: readonly { id: string; target: PitchTarget; title: string; why: string; theme: string; format: string }[] = [
+  {
+    id: "dashboard-post",
+    target: "LinkedIn post",
+    title: "Post the dashboard you stopped using",
+    why: "LinkedIn is half way to your goal. A story about what you stopped measuring is the kind of post that travels.",
+    theme: "Measuring what campaigns really do",
+    format: "Story",
+  },
+  {
+    id: "summit-panel",
+    target: "Stages",
+    title: "Pitch a panel for an AdTech summit",
+    why: "Speaking is one of your two lowest signals. Spring calls for speakers open in January.",
+    theme: "Where AdTech is heading",
+    format: "Panel pitch",
+  },
+  {
+    id: "podcast-guest",
+    target: "Shows",
+    title: "Be a guest on a marketing podcast",
+    why: "Two more interviews would complete your podcast goal, and hosts look for guests with a clear angle.",
+    theme: "Lessons from a turnaround",
+    format: "Guest pitch",
+  },
+  {
+    id: "trade-comment",
+    target: "Press",
+    title: "Offer a comment on campaign measurement",
+    why: "Trade press runs measurement stories most weeks. A ready comment is the quickest way in.",
+    theme: "Measuring what campaigns really do",
+    format: "Expert comment",
+  },
+];
+
+/* --- Insights & Opportunities: like the Briefing, plus opportunities matched to her goals --- */
+
+export const INSIGHTS_COPY = {
+  articles: {
+    heading: "Articles from your sources",
+    lead: "From the sources you chose, matched to your interests.",
+    sources: "Your sources",
+    more: "Read them in the Briefing",
+  },
+  opportunities: {
+    heading: "Opportunities matched to your goals",
+    lead: "Picked for where you want to go, with how relevant each is and what it’s worth to you.",
+    tabs: "Kinds of opportunity",
+    all: "All",
+    kinds: { event: "Events and conferences", podcast: "Podcasts", article: "Articles and posts" } as Record<OpportunityKind, string>,
+    relevance: "Relevance",
+    match: (n: number) => `${n}% match`,
+    value: "Value to you",
+    why: "Why it fits",
+    date: "When",
+    where: "Where",
+    deadline: "Deadline",
+    contact: "Key contact",
+    source: "Source",
+    honest: "Picked by ExecEngine from your goals. Check the details before you reach out.",
+  },
+  /** The tab as a feed, like the Briefing (option A, Kate 2 Dec). */
+  feed: {
+    lead: (date: string) => `${date} · six picks for today`,
+    /** What she is meant to do here and how the feed works, under the heading (Kate 3 Dec). */
+    how: "Matched to where you’re heading. Pitch an opportunity or read an insight, and save what you want to keep: reads go to your Content Library, anything with a deadline to Your deadlines. Reads are here for today, opportunities with a deadline until it passes, and new picks arrive every morning.",
+    feedLabel: "Today’s reads and opportunities",
+    readKind: (minutes: number) => `Read · ${minutes} min`,
+    visit: "Visit site",
+    visitName: (title: string) => `Visit the site for ${title} (opens in a new tab)`,
+    whyFits: "Why it fits",
+    /** What she'd do with it, on its picture (Kate 3 Dec): the action, not the format. */
+    doTag: { Stages: "Speak", Shows: "Be a guest", "LinkedIn post": "Write a reply", Press: "Get in the press" } as Record<PitchTarget, string>,
+    facts: { when: "When", where: "Where", deadline: "Deadline", contact: "Key contact", source: "Published in" },
+    readIt: "Read it",
+    readItName: (title: string) => `Read it in the Briefing: ${title}`,
+    save: "Save to Library",
+    saved: "In your Library",
+    saveName: (title: string) => `Save to Library: ${title}`,
+    pitch: { Stages: "Pitch a talk", Shows: "Pitch yourself as a guest", "LinkedIn post": "Write a reply post", Press: "Pitch this" } as Record<PitchTarget, string>,
+    pitchName: (action: string, title: string) => `${action}: ${title}`,
+    /** How well it fits her, in words not a number (option C, Kate 3 Dec). */
+    matchWord: (n: number) => (n >= 85 ? "Strong match" : n >= 70 ? "Good match" : "Worth a look"),
+    /** Time left to pitch, from the dock's today to its deadline. */
+    left: (days: number) => (days <= 0 ? "Due today" : days < 14 ? `${days} day${days === 1 ? "" : "s"}` : `${Math.floor(days / 7)} weeks`),
+    toPitch: "to pitch",
+    /** Saving an opportunity with a deadline puts it on her deadlines, not in the Library (Kate 3 Dec). */
+    saveDeadline: "Save to Your deadlines",
+    onDeadlines: "On your deadlines",
+    saveDeadlineName: (title: string) => `Save to Your deadlines: ${title}`,
+    deadlines: "Your deadlines",
+    deadlinesEmpty: "Nothing here yet. Save an opportunity with a deadline and it shows here, soonest first.",
+    done: "Done",
+    remove: (title: string) => `Remove ${title} from your deadlines`,
+  },
+};
+
+export type OpportunityKind = "event" | "podcast" | "article";
+
+/** Each publication's own web site, for a read's Visit site. Stand-ins, like the publications. */
+export const PUBLISHER_SITES: Record<string, string> = {
+  marlow: "https://marlowreview.example",
+  calder: "https://calderquarterly.example",
+  ridgeline: "https://ridgelinejournal.example",
+  kestrel: "https://kestrelnotes.example",
+  halden: "https://haldendaily.example",
+  arden: "https://ardenfinancial.example",
+  thornbury: "https://thornburyreport.example",
+  grayson: "https://graysonweekly.example",
+  fieldwork: "https://fieldworkmarketing.example",
+  brandline: "https://brandline.example",
+  tessel: "https://tesselmedia.example",
+  oakmont: "https://oakmontcmo.example",
+};
+
+export interface Opportunity {
+  id: string;
+  kind: OpportunityKind;
+  name: string;
+  description: string;
+  /** 0 to 100: how closely it matches her goals. */
+  relevance: number;
+  /** What it is worth to her, in a phrase. */
+  value: string;
+  why: string;
+  date?: string;
+  where?: string;
+  deadline?: string;
+  source?: string;
+  contact: { person?: string; route: string };
+  /** Its own web page, opened from Visit site. */
+  site: string;
+  /** The deadline as a date, for sorting and the Deadlines coming up list. */
+  dueOn?: string;
+  /** Where Pitch this takes her in the Pitch Builder. */
+  pitch: PitchTarget;
+}
+
+/** Stand-ins, named after the outlets the Pitch Builder already knows where they overlap. */
+export const OPPORTUNITIES: readonly Opportunity[] = [
+  {
+    id: "adtech-measurement-forum",
+    kind: "event",
+    name: "AdTech Measurement Forum",
+    description: "A one-day forum for marketing and AdTech leaders on how campaigns are measured, with a call for short practitioner talks.",
+    relevance: 94,
+    value: "A stage in front of the exact audience your goal names",
+    why: "It is about campaign measurement, the thing you want to be known for.",
+    date: "Thu 18 March 2027",
+    where: "New York",
+    deadline: "Talk proposals due Fri 15 January 2027",
+    contact: { person: "Lena Ortiz, programme lead", route: "speakers@adtechforum.example" },
+    dueOn: "2027-01-15",
+    site: "https://adtechforum.example",
+    pitch: "Stages",
+  },
+  {
+    id: "commercial-strategy-summit",
+    kind: "event",
+    name: "The Commercial Strategy Summit",
+    description: "Two days for commercial and marketing leaders. Its planning and operations track takes 30-minute talks.",
+    relevance: 86,
+    value: "Puts you in a room with leaders two levels above you",
+    why: "Its planning track is the work you lead across three regions.",
+    date: "Tue 27 – Wed 28 April 2027",
+    where: "Chicago",
+    deadline: "Call for proposals closes Mon 1 February 2027",
+    contact: { route: "Call for proposals form, commercialstrategysummit.example/speak" },
+    dueOn: "2027-02-01",
+    site: "https://commercialstrategysummit.example",
+    pitch: "Stages",
+  },
+  {
+    id: "planning-leaders-conference",
+    kind: "event",
+    name: "The Planning Leaders Conference",
+    description: "Practitioner talks on planning that changed how a business runs. No consultants on stage.",
+    relevance: 71,
+    value: "An easier first stage: it wants people doing the work",
+    why: "Your one-calendar story across brand, demand and sales is the kind of talk it books.",
+    date: "Wed 9 June 2027",
+    where: "Online",
+    deadline: "Proposals reviewed each quarter; next review Wed 31 March 2027",
+    contact: { route: "speakers@planningleaders.example" },
+    dueOn: "2027-03-31",
+    site: "https://planningleaders.example",
+    pitch: "Stages",
+  },
+  {
+    id: "marketing-leaders-podcast",
+    kind: "podcast",
+    name: "The Marketing Leaders podcast",
+    description: "Weekly 40-minute conversations with marketing leaders on planning, budgets and building teams.",
+    relevance: 90,
+    value: "Its listeners are the marketing leaders your direction names",
+    why: "Two more interviews would complete your podcast goal, and it books guests with a clear angle.",
+    contact: { person: "Priya Shah, guest producer", route: "Guest form, marketingleaders.example/guests" },
+    site: "https://marketingleaders.example",
+    pitch: "Shows",
+  },
+  {
+    id: "signal-and-noise",
+    kind: "podcast",
+    name: "Signal & Noise",
+    description: "An AdTech show on what works and what doesn’t in paid media, with one practitioner guest an episode.",
+    relevance: 84,
+    value: "Builds your name inside AdTech, not only marketing",
+    why: "Its last season asked listeners for more guests who run campaigns, not sell tools.",
+    contact: { person: "Marcus Bell, host", route: "guests@signalandnoise.example" },
+    site: "https://signalandnoise.example",
+    pitch: "Shows",
+  },
+  {
+    id: "scope-and-scale",
+    kind: "podcast",
+    name: "Scope & Scale",
+    description: "Weekly interviews with operators about how work gets divided up as teams grow.",
+    relevance: 64,
+    value: "Practice for longer interviews, with a friendly audience",
+    why: "Your move from running campaigns to leading a team is its usual story.",
+    contact: { route: "bookings@scopeandscale.example" },
+    site: "https://scopeandscale.example",
+    pitch: "Shows",
+  },
+  {
+    id: "attribution-is-broken",
+    kind: "article",
+    name: "“Attribution is broken. Here’s what to measure instead.”",
+    description: "A widely shared post arguing that most campaign dashboards report activity, not results. The comments are full of marketing leaders.",
+    relevance: 92,
+    value: "A conversation to join where your view stands out",
+    why: "It is your perspective, said by someone else. A reply post puts your name next to it.",
+    source: "Fieldwork Marketing Weekly",
+    contact: { person: "Author: Sam Ruiz, Head of Growth", route: "On LinkedIn" },
+    site: "https://fieldworkmarketing.example/attribution-is-broken",
+    pitch: "LinkedIn post",
+  },
+  {
+    id: "commercial-leader-quarterly",
+    kind: "article",
+    name: "Commercial Leader Quarterly: opinion column",
+    description: "First-person pieces on running commercial teams, about 700 words. Read by senior commercial leaders.",
+    relevance: 80,
+    value: "Press for your Signal Data, and a byline execs read",
+    why: "Your pipeline turnaround is the kind of first-person lesson it runs.",
+    source: "Commercial Leader Quarterly",
+    contact: { person: "Dana Okafor, opinion editor", route: "opinion@commercialleader.example" },
+    site: "https://commercialleader.example/opinion",
+    pitch: "Press",
+  },
+  {
+    id: "cmo-letter-roundup",
+    kind: "article",
+    name: "The Oakmont CMO Letter: reader roundup on measurement",
+    description: "A monthly roundup that quotes readers on one question. February’s is how teams prove a campaign worked.",
+    relevance: 73,
+    value: "A quick quote in front of CMOs",
+    why: "A two-line answer could be your first press mention this year.",
+    source: "The Oakmont CMO Letter",
+    deadline: "Answers in by Fri 29 January 2027",
+    contact: { route: "letters@oakmontcmo.example" },
+    dueOn: "2027-01-29",
+    site: "https://oakmontcmo.example/roundup",
+    pitch: "Press",
+  },
+];
+
+/* --- Profile: her stated profile, then the Profile page without the Daily Briefing --- */
+
+/** Profile as a settings list (option A, Kate 2 Dec). Who she is lives on Presence; this is her
+ *  account and settings, four groups of rows. Words shared with the Profile page come from PROFILE_COPY. */
+export const PROFILE_TAB_COPY = {
+  lead: "Your account and your settings.",
+  pointer: {
+    heading: "Who you are lives on Presence",
+    body: "Your north star, goals, strengths, impact and obstacles, with Edit on each.",
+    go: "Go to Presence",
+  },
+  account: { heading: "Your account", name: "Name", email: "Email", title: "Current title", noTitle: "Not added", editName: "Edit your account" },
+  email: { heading: "Email" },
+  org: {
+    heading: "Your organization",
+    membership: "Membership",
+    joined: (date: string) => `Joined ${date}`,
+    sees: "What it sees",
+    private: "What stays private",
+  },
+  accessCode: {
+    label: "Access code",
+    /** Only the last four show: the code is the program's, not hers to pass on. */
+    masked: (last4: string) => `•••• •••• ${last4}`,
+    last4Name: (last4: string) => `ending ${last4}`,
+    from: "It linked your account to the program when you signed up.",
+  },
+  data: {
+    heading: "Your data",
+    download: "Download your data",
+    downloadBody: "Everything you’ve made and everything you told ExecEngine happened, as a PDF.",
+    downloadButton: "Download",
+    signOutBody: "On this browser.",
+    deleteBody: "Removes your plan and everything you’ve made.",
+    deleteButton: "Delete",
+  },
+};
+
+/** The code she signed up with: Maya's, from her program. Stand-in. */
+export const ACCESS_CODE = { last4: "7Q2K" };
+
+/** Content Library as a reading pane (option C, Kate 2 Dec): the list at the left, the one she chose
+ *  in full at the right, with its next step. */
+export const LIBRARY_PANE_COPY = {
+  heading: "Content Library",
+  lead: (n: number) => `${n} ${n === 1 ? "thing" : "things"} you’ve made, saved or added, newest first.`,
+  make: "Make something new",
+  search: "Search your library",
+  show: "Show",
+  saved: "Saved",
+  listLabel: "Your library",
+  noMatch: (q: string) => `Nothing matches “${q}”.`,
+  matches: (n: number) => `${n} ${n === 1 ? "match" : "matches"}`,
+  empty: "Nothing here yet. What you make in Growth Advisor, save in Insights or add yourself lands here.",
+  meta: { changed: "Last changed", savedOn: "Saved", went: "Where it went", plan: "In your plan", from: "From", status: "Status", version: "Version" },
+  savedStatus: "Saved from Insights",
+  /** The next step on its own page, by where it stands. */
+  next: {
+    drafted: "Finish it",
+    "in-progress": "Finish it",
+    ready: "Use it",
+    used: "Log what happened",
+    waiting: "Log what happened",
+    outcome: "Open it",
+    closed: "Open it",
+  } as Record<string, string>,
+  copy: "Copy text",
+  copied: "Copied to your clipboard",
+  openInsights: "Open in Insights",
+  /** Her own things: a file or a link, with tags and a note (Kate 3 Dec). */
+  add: {
+    button: "Add your own",
+    heading: "Add to your library",
+    lead: "Keep anything you want to come back to: a deck, a talk you gave, an article, a bio.",
+    kind: "What are you adding?",
+    file: "A file",
+    link: "A link",
+    choose: "Choose a file",
+    chooseAgain: "Choose another file",
+    noFile: "No file chosen",
+    fileMissing: "Choose a file to add.",
+    url: "Link",
+    urlHint: "Paste the web address.",
+    urlMissing: "Add the link.",
+    urlInvalid: "Check the link: it should start with http:// or https://.",
+    title: "Name",
+    titleHint: "Optional. We’ll use the file’s name or the link if you leave it.",
+    tags: "Tags",
+    tagsHint: "Optional. Separate them with commas, e.g. talks, measurement.",
+    note: "Note",
+    noteHint: "Optional. Why you’re keeping it, or what to do with it.",
+    later: "Later, ExecEngine will read what you add, and suggest how to use it.",
+    save: "Add to library",
+    cancel: "Cancel",
+    added: (title: string) => `Added “${title}” to your library.`,
+    tab: "Added by you",
+    pill: "Yours",
+    fileKind: "File",
+    linkKind: "Link",
+    meta: { added: "Added", kind: "Kind", file: "File", link: "Link", tags: "Tags" },
+    noNote: "No note.",
+    copyLink: "Copy link",
+    remove: "Remove",
+    removeName: (title: string) => `Remove ${title} from your library`,
+    removed: (title: string) => `Removed “${title}”.`,
+  },
+  onlyPreview: "The full draft opens in its builder.",
+  question: (q: string) => `[${q}]`,
+};
+
+/** The box at the top of Insights & Opportunities, on every visit. On her first, what ExecEngine
+ *  is, in Eric's words (2 Dec), with one row of links, one per part, in the rail's order. */
+export const WELCOME_COPY = {
+  heading: "Navigate your career path with intention.",
+  body: "ExecEngine helps you build personalized momentum toward your goals, whether that’s a broader role, fresh insight, or a new way to share your expertise and perspective. Here’s what each part does.",
+  partsLabel: "The parts of ExecEngine",
+  /** On her first visit, a card for each part: what it is, and the first thing she would do there
+   *  (Kate 3 Dec). */
+  parts: {
+    insights: { text: "Reads, events, podcasts and posts picked for where you want to go, new each day.", go: "Read and find stages to pitch" },
+    presence: { text: "Your north star, what you bring, and the numbers that show you’re being seen.", go: "See where you stand" },
+    advisor: { text: "Turns an opportunity or an idea into a pitch or a post in your own words.", go: "Write your first pitch" },
+    library: { text: "Everything you’ve made and saved, and anything of your own you add.", go: "Keep what you make" },
+  } as Record<Exclude<EricTabId, "profile">, { text: string; go: string }>,
+};
+
+/**
+ * After her first visit the box tells a short story, in the states the dock picks (option A, Kate
+ * 3 Dec): it greets her by name with where she's heading, what has happened, then the one thing to
+ * do today and what it gets her. Caught up is when she has done or
+ * put off everything. Each ends with a way down to the feed.
+ */
+export const STORY_COPY = {
+  heading: (name: string) => (name ? `Hi ${name}, here’s what to do today.` : "Here’s what to do today."),
+  caughtUpHeading: (name: string) => (name ? `That’s everything for today, ${name}.` : "That’s everything for today."),
+  from: (today: string, aim: string) => `You’re working your way from ${today} to ${aim}.`,
+  /** The last thing she did, in the sample: the pitch the sample win says landed. Its opportunity
+   *  isn't offered again. */
+  last: "On Monday you pitched the Marketing Leaders podcast.",
+  lastOpportunity: "marketing-leaders-podcast",
+  /** What has happened, leading each state's story. */
+  deadline: "A deadline is coming up.",
+  checkinDue: "It’s been a week since your last check-in.",
+  today: "Today,",
+  /** After good news that happened today, so "today" isn't said twice. */
+  next: "Next,",
+  notNow: "Not now",
+  notNowName: (what: string) => `Not now: ${what}`,
+  caughtUp: "You’ve done or put off everything ExecEngine had for you. Come back tomorrow for more.",
+  more: "Want more?",
+  browse: "Browse your insights and opportunities below",
+  /** Each kind of next thing: what to do, in the sentence, and why. */
+  pitch: {
+    Stages: (name: string) => `pitch a talk to ${name}`,
+    Shows: (name: string) => `pitch yourself as a guest on ${name}`,
+    "LinkedIn post": (name: string) => `write a reply post to ${name}`,
+    Press: (name: string) => `pitch ${name}`,
+  } as Record<PitchTarget, (name: string) => string>,
+  due: (deadline: string) => deadline.replace(/ (\d{4})$/, ""),
+  win: {
+    landed: (name: string, when: string) => `Good news: ${name} landed ${when}.`,
+    published: (when: string) => `Good news: you published a post ${when}.`,
+    what: (name: string, signal: string) => `add ${name.replace(/^your pitch to /, "")} to your ${signal}`,
+    why: "That way your signals show it.",
+    action: "Add it",
+  },
+  checkin: { what: "do your weekly check-in", why: "A few minutes keeps everything ExecEngine picks matched to where you’re heading." },
+};
+
+/* --- The alert the box leads with, one a visit --- */
+
+export type EricAlertKind = "deadline" | "win" | "checkin" | "news";
+
+/** Most urgent first: the box leads with the first of these open on a visit (Kate 3 Dec). */
+export const ALERT_ORDER: readonly EricAlertKind[] = ["deadline", "win", "checkin", "news"];
+
+/**
+ * Which alerts are open on each sample visit after her first, playing in turn and then again, so a
+ * reviewer sees each kind lead by reloading. A win shows only when she has one her signals don't
+ * show yet; otherwise the next one leads.
+ */
+export const VISIT_ALERTS: readonly (readonly EricAlertKind[])[] = [
+  ["deadline", "news"],
+  ["win", "checkin", "news"],
+  ["checkin", "news"],
+  ["news"],
+];
+
+export const ALERT_COPY = {
+  icon: { deadline: "clock", win: "trend-up", checkin: "check", news: "bell" } as Record<EricAlertKind, IconName>,
+  label: {
+    deadline: "Deadline coming up",
+    win: "To add to your signals",
+    checkin: "Your weekly check-in",
+    news: "New in ExecEngine",
+  } as Record<EricAlertKind, string>,
+  /** The opportunity on her deadlines that is due soonest, in the sample. */
+  deadline: {
+    opportunity: "adtech-measurement-forum",
+    text: (name: string, deadline: string) => `${name}: ${deadline.charAt(0).toLowerCase()}${deadline.slice(1)}.`,
+  },
+  checkin: {
+    text: "A few minutes on your north star, and how your week went.",
+    action: "Start your check-in",
+  },
+  news: {
+    text: "You can now add your own work to the Content Library: a talk you gave, a podcast you were on, or something you wrote elsewhere.",
+    action: "Open the Content Library",
+  },
+};
+
+/** A win for the prototype, so a reviewer sees Presence and the box ask about one: used when she
+ *  has no win of her own waiting. Dated the dock's today; the dock's reset brings it back. */
+export const SAMPLE_WIN = {
+  id: "sample-win-podcast",
+  signal: "podcast" as SignalSourceId,
+  name: "your pitch to the Marketing Leaders podcast",
+  kind: "pitch" as const,
+};
+
+/** The weekly check-in: a modal over whatever page she is on. Its questions are still to come. */
+export const CHECK_IN_COPY = {
+  label: "Weekly check-in",
+  kicker: "Weekly check-in",
+  title: "How did your week go?",
+  soon: "Coming soon. Each week ExecEngine will go back over your north star with you, your goals, strengths, impact and obstacles, and ask how your week went.",
+  close: "Close the check-in",
+};

@@ -17,41 +17,49 @@ export interface PlanBriefEntry {
   /** The template it briefs, for the plans. */
   template?: string;
   description: string;
+  /** Superseded: the day it was archived (ISO date). It still opens. */
+  archivedOn?: string;
 }
 
 /** In reading order: the shared rules first, then the five plans. */
 export const PLAN_BRIEFS: readonly PlanBriefEntry[] = [
   {
     slug: "shared",
+    archivedOn: "2026-12-03",
     title: "Rules for every plan",
     description: "The plan library, routing from onboarding, what to do when nothing matches, signals, and how the agent behaves on every plan.",
   },
   {
     slug: "step-up",
+    archivedOn: "2026-12-03",
     title: "Step Up",
     template: "Increase leadership scope",
     description: "For a strong contributor or manager seeking a broader leadership role.",
   },
   {
     slug: "make-your-mark",
+    archivedOn: "2026-12-03",
     title: "Make Your Mark",
     template: "Enhance overall executive presence",
     description: "For a leader who wants to be known for a point of view in their field.",
   },
   {
     slug: "make-the-move",
+    archivedOn: "2026-12-03",
     title: "Make the Move",
     template: "Prepare for a career inflection point",
     description: "For a specific moment ahead: a promotion conversation, a review, an internal interview.",
   },
   {
     slug: "lead-where-you-are",
+    archivedOn: "2026-12-03",
     title: "Lead Where You Are",
     template: "Strengthen influence and presence in your current organization",
     description: "For more weight and visibility inside the organization she is in.",
   },
   {
     slug: "find-your-next-direction",
+    archivedOn: "2026-12-03",
     title: "Find your next direction",
     template: "Explore and clarify a next direction",
     description: "For a move within the company, to another function or part of the business, or for someone who can't yet name what's next.",

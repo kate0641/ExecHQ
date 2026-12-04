@@ -105,6 +105,11 @@
   --color-surface-selected: var(--brand-blue-200);
   --color-surface-feature: var(--brand-blue-100);
   --color-surface-her-band: var(--brand-green-200);
+  /* Where a feed card's picture goes, tinted by what it is until it has one. */
+  --color-image-event: var(--brand-blue-200);
+  --color-image-podcast: var(--brand-blue-300);
+  --color-image-article: var(--brand-yellow-200);
+  --color-image-read: var(--brand-green-200);
   --color-text-on-her-band: var(--brand-green-800);
   --color-border-her-band: var(--brand-green-400);
   --color-question-line: var(--brand-green-500);
@@ -563,6 +568,8 @@
   --shadow-md: 0 4px 12px rgb(var(--shadow-rgb) / 0.1), 0 1px 3px rgb(var(--shadow-rgb) / 0.06);
   --shadow-lg: 0 12px 32px rgb(var(--shadow-rgb) / 0.14), 0 2px 8px rgb(var(--shadow-rgb) / 0.06);
   --shadow-panel: 8px 0 40px rgb(var(--shadow-rgb) / 0.18);
+  /* The open rail's edge on the desktop Playbook: falls to the right only. */
+  --shadow-rail-edge: 6px 0 16px -12px rgb(var(--shadow-rgb) / 0.2);
   --shadow-device: 0 14px 34px rgb(var(--shadow-rgb) / 0.16);
 
   /* --- FOCUS --- */
@@ -590,6 +597,7 @@
   --dock-width: 38px;
   --dock-control: 30px;
   --hub-panel-width: 420px;
+  --hub-archive-width: 720px; /* the hub's Archive drawer, which holds longer lists */
   --feedback-dot: 8px;
   --feedback-dot-halo: 3px;
   --content-measure: 68ch;

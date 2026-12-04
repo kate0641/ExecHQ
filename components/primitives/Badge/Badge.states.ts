@@ -8,7 +8,7 @@ export const badgeStates = defineComponentStates({
   status: "draft",
   flows: [],
   description:
-    "Status and metadata label, and a date tag in sentence case (when). The word is always present, so the badge never depends on color alone to carry meaning.",
+    "Status and metadata label, Archived beside a status (with its date), and a date tag in sentence case (when). The word is always present, so the badge never depends on color alone to carry meaning.",
   component: Badge,
   notApplicable: {
     ...NOT_INTERACTIVE,
@@ -23,5 +23,6 @@ export const badgeStates = defineComponentStates({
     { label: "Draft", props: { tone: "draft", srPrefix: "Status:", children: "Draft" } },
     { label: "In review", props: { tone: "in-review", srPrefix: "Status:", children: "In review" } },
     { label: "Approved", props: { tone: "approved", srPrefix: "Status:", children: "Approved" } },
+    { label: "Archived", props: { children: "Archived Dec 3" } },
   ],
 });

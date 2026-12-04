@@ -1,12 +1,12 @@
 import Link from "next/link";
+import { ArchiveDrawer } from "@/components/hub/ArchiveDrawer";
 import { FlowList } from "@/components/hub/FlowList";
-import { WebLink } from "@/components/hub/WebLink";
 import { HubChrome } from "@/components/layout/HubChrome";
-import { Badge } from "@/components/primitives/Badge";
+import { ArchivedBadge, Badge, StatusBadge } from "@/components/primitives/Badge";
 import { TextLink } from "@/components/primitives/TextLink";
 import { registry } from "@/components/registry";
 import { SHOWROOM_ROOMS } from "@/lib/hub-pages";
-import { conceptHref, experimentalFlows, flowHref, flows } from "@/lib/manifest";
+import { archivedOn, conceptHref, conceptStatus, flows, getFlow } from "@/lib/manifest";
 import { getBuiltConceptKeys } from "@/flows/registry";
 import { getSpec, type Spec } from "@/lib/specs";
 import { BUILDER_BRIEFS, getBuilderBrief } from "@/lib/builder-briefs";
@@ -21,69 +21,214 @@ export const metadata = {
 /**
  * The file hub — the prototype's home base.
  *
- * The index of flows and pages, plus the way in to the showroom's rooms where
- * the showroom is built. Where it is not, the Showroom section is left out
- * rather than linking to pages that 404.
+ * What is current comes first: ExecEngine (Eric 12/2) and Erik Lite's
+ * onboarding, approved to go forward on 3 Dec, then the flows still current
+ * with their specs. Then the way in to the showroom's rooms where the
+ * showroom is built (where it is not, that section is left out rather than
+ * linking to pages that 404). Everything archived (`archivedOn`) sits behind
+ * one button at the foot, in a drawer, and every link in it still opens.
  */
+/** A list of briefs or notes: title, its Archived badge if it has one, a line, and its link. */
+function DocList({
+  entries,
+  href,
+  linkLabel,
+  heading: Heading,
+}: {
+  entries: readonly { slug: string; title: string; description: string; archivedOn?: string }[];
+  href: (slug: string) => string;
+  linkLabel: (slug: string) => string;
+  heading: "h3" | "h4";
+}) {
+  return (
+    <div className="flow-list">
+      <ul className="flow-list__flows">
+        {entries.map((entry) => (
+          <li className="flow-list__flow" key={entry.slug}>
+            <div className="flow-list__flow-header">
+              <Heading className="flow-list__flow-title">{entry.title}</Heading>
+              <ArchivedBadge on={entry.archivedOn} />
+            </div>
+            <p className="flow-list__flow-description">{entry.description}</p>
+            <p className="flow-list__spec">
+              <TextLink href={href(entry.slug)} tone="standalone">
+                {linkLabel(entry.slug)}
+                <span className="u-visually-hidden"> for {entry.title}</span>
+              </TextLink>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const current = <T extends { archivedOn?: string }>(list: readonly T[]) => list.filter((entry) => !entry.archivedOn);
+const archived = <T extends { archivedOn?: string }>(list: readonly T[]) => list.filter((entry) => entry.archivedOn);
+
+const planBrief = (entry: (typeof PLAN_BRIEFS)[number]) => ({
+  ...entry,
+  description: entry.template ? `${entry.template}. ${entry.description}` : entry.description,
+});
+const builderBrief = (entry: (typeof BUILDER_BRIEFS)[number]) => ({
+  ...entry,
+  description: entry.makes ? `${entry.makes}. ${entry.description}` : entry.description,
+});
+const planLabel = (slug: string) =>
+  `${PLAN_BRIEFS.find((e) => e.slug === slug)?.template ? "Plan brief" : "Read the rules"}${getPlanBrief(slug)?.content ? "" : " (not yet written)"}`;
+const builderLabel = (slug: string) =>
+  `${BUILDER_BRIEFS.find((e) => e.slug === slug)?.makes ? "Builder brief" : "Read the rules"}${getBuilderBrief(slug)?.content ? "" : " (not yet written)"}`;
+
+/** The pages to review now, one row each in one table (option C, Kate 3 Dec): the page's name as its
+ *  link, one line on what it is, its status and its interaction spec. Grouped as ExecEngine December
+ *  2026, then the Admin Dashboard. Each row names a concept in the manifest; its status and link
+ *  come from there. `spec` is the flow whose spec it has, if any. */
+const CURRENT_PAGES: readonly {
+  title: string;
+  rows: readonly { flow: string; concept: string; name: string; line: string; spec?: string }[];
+}[] = [
+  {
+    title: "ExecEngine December 2026",
+    rows: [
+      { flow: "execengine", concept: "eric-12-2", name: "Main Hub", line: "The product: Insights, Presence, Growth Advisor, Content Library and Profile.", spec: "execengine" },
+      { flow: "execengine", concept: "onboarding", name: "Onboarding", line: "Welcome, Account, then her north star. Ends in the Main Hub." },
+      { flow: "execengine", concept: "weekly-check-in", name: "Weekly check\u2011in", line: "Not designed yet: her four Presence answers, once a week." },
+    ],
+  },
+  {
+    title: "Admin Dashboard",
+    rows: [
+      { flow: "enterprise", concept: "concept-1b", name: "Admin Dashboard", line: "What the program admin sees: the cohort, never a person.", spec: "enterprise" },
+      { flow: "enterprise", concept: "concept-3", name: "The weekly letter", line: "The dashboard as a Monday letter instead." },
+      { flow: "sponsor-profile", concept: "concept-1", name: "Admin profile", line: "The admin\u2019s own account, from the dashboard\u2019s header.", spec: "sponsor-profile" },
+      { flow: "sponsor-login", concept: "concept-1", name: "Admin login", line: "How an admin gets back in: emailed code, Google or Apple.", spec: "sponsor-login" },
+    ],
+  },
+];
+
+/** The table of pages to review. A row whose concept has left the manifest is left out. */
+function PageTable({ specs }: { specs: Record<string, Spec> }) {
+  return (
+    <table className="hub-pages">
+      <thead>
+        <tr>
+          <th scope="col">Page</th>
+          <th scope="col">What it is</th>
+          <th scope="col">Status</th>
+          <th scope="col">Spec</th>
+        </tr>
+      </thead>
+      {CURRENT_PAGES.map((group) => (
+        <tbody key={group.title}>
+          <tr>
+            <th scope="colgroup" colSpan={4} className="hub-pages__group">
+              {group.title}
+            </th>
+          </tr>
+          {group.rows.map((row) => {
+            const concept = getFlow(row.flow)?.concepts.find((c) => c.slug === row.concept);
+            if (!concept) return null;
+            const spec = row.spec ? specs[row.spec] : undefined;
+            const written = Boolean(spec?.content && !/Not yet written\.\s*$/.test(spec.content));
+            return (
+              <tr key={`${row.flow}/${row.concept}`}>
+                <th scope="row">
+                  <Link href={conceptHref(row.flow, row.concept)} className="hub-pages__link">
+                    {row.name}
+                  </Link>
+                </th>
+                <td className="hub-pages__line">{row.line}</td>
+                <td>
+                  {concept.savedFor ? (
+                    <Badge srPrefix="Status:">Saved for {concept.savedFor}</Badge>
+                  ) : (
+                    <StatusBadge status={conceptStatus(concept)} />
+                  )}
+                </td>
+                <td className="hub-pages__spec">
+                  {!row.spec ? (
+                    <>
+                      <span aria-hidden="true">{"\u2014"}</span>
+                      <span className="u-visually-hidden">No spec</span>
+                    </>
+                  ) : written ? (
+                    <TextLink href={`/specs/${row.spec}`} tone="standalone">
+                      Interaction spec
+                      <span className="u-visually-hidden"> for {row.name}</span>
+                    </TextLink>
+                  ) : (
+                    "Not yet written"
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      ))}
+    </table>
+  );
+}
+
 export default function HubPage() {
   const specs: Record<string, Spec> = Object.fromEntries(
     flows.map((flow) => [flow.slug, getSpec(flow.slug)])
   );
 
-  const conceptCount = flows.reduce((total, flow) => total + flow.concepts.length, 0);
   const counts: Record<string, string> = {
     "design-system": `${readTokens().length} tokens`,
     components: `${registry.length} components`,
     playground: `${getBuiltConceptKeys().length} built flows`,
   };
 
+  const oldPages = flows.reduce(
+    (total, flow) => total + flow.concepts.filter((concept) => archivedOn(flow, concept)).length,
+    0
+  );
+  const oldPlans = archived(PLAN_BRIEFS);
+  const oldBuilders = archived(BUILDER_BRIEFS);
+  const oldNotes = archived(HANDOFF_NOTES);
+  const currentBuilders = current(BUILDER_BRIEFS);
+  const currentPlans = current(PLAN_BRIEFS);
+  const currentNotes = current(HANDOFF_NOTES);
+  const archiveCount = oldPages + oldPlans.length + oldBuilders.length + oldNotes.length;
+
   return (
     <HubChrome
       page="hub"
       intro={
         <p>
-          Everything in this prototype is declared in <code>prototype.config.ts</code>.{" "}
-          {flows.length} flows and {conceptCount} concept pages, then the{" "}
-          <TextLink href="#plan-briefs">plan briefs</TextLink>, the{" "}
-          <TextLink href="#builder-briefs">builder briefs</TextLink> and the{" "}
-          <TextLink href="#handoff">dev handoff notes</TextLink>. Nothing here talks to a network.
+          ExecEngine as approved to go forward on 3 Dec, with its briefs, then the showroom.
+          Everything from before is in the archive at the foot of the page.
+          Everything is declared in <code>prototype.config.ts</code>, and nothing here talks to a
+          network.
         </p>
       }
     >
-      {/* Experiments first: a whole copy of the product to try ideas on, one tile each, opening
-          on its first page; then Eric 12/2, the starting point for Eric's direction, which opens
-          the Playbook on the desktop layout. */}
-      <section className="hub__section" aria-labelledby="experiments-title">
-        <h2 className="hub__section-title" id="experiments-title">
-          Experiments
+      <section className="hub__section" id="flows" aria-labelledby="flows-title">
+        <h2 className="hub__section-title" id="flows-title">
+          Flows and pages
         </h2>
-        <ul className="hub-tools">
-          {experimentalFlows().map((flow) => (
-            <li key={flow.slug}>
-              <Link href={flowHref(flow) ?? "/"} className="hub-tools__card">
-                <span className="t-eyebrow">Experimental</span>
-                <span className="hub-tools__card-title">{flow.title}</span>
-                <span className="hub-tools__card-description">{flow.description}</span>
-                <span className="hub-tools__card-count">
-                  <Badge srPrefix="Status:">Experimental</Badge>
-                </span>
-              </Link>
-            </li>
-          ))}
-          <li>
-            <WebLink href={conceptHref("playbook", "concept-2")} className="hub-tools__card">
-              <span className="t-eyebrow">Starting point</span>
-              <span className="hub-tools__card-title">Eric 12/2</span>
-              <span className="hub-tools__card-description">
-                The Playbook on the desktop layout, where the work on Eric’s direction starts.
-              </span>
-              <span className="hub-tools__card-count">
-                <Badge srPrefix="Opens on:">Desktop</Badge>
-              </span>
-            </WebLink>
-          </li>
-        </ul>
+        <p className="hub__section-intro t-measure">
+          Click a page&rsquo;s name to open it. ExecEngine as approved to go forward on 3 Dec, then
+          the Admin Dashboard.
+        </p>
+        <PageTable specs={specs} />
       </section>
+
+      {currentPlans.length + currentBuilders.length + currentNotes.length > 0 ? (
+        <section className="hub__section" id="briefs" aria-labelledby="briefs-title">
+          <h2 className="hub__section-title" id="briefs-title">
+            Briefs and handoff
+          </h2>
+          <p className="hub__section-intro t-measure">
+            The agent&rsquo;s background and the notes for the developers. Reference, like the
+            interaction specs, not product screens.
+          </p>
+          {currentPlans.length ? <DocList entries={currentPlans.map(planBrief)} href={(slug) => `/plans/${slug}`} linkLabel={planLabel} heading="h3" /> : null}
+          {currentBuilders.length ? <DocList entries={currentBuilders.map(builderBrief)} href={(slug) => `/builders/${slug}`} linkLabel={builderLabel} heading="h3" /> : null}
+          {currentNotes.length ? <DocList entries={currentNotes} href={(slug) => `/handoff/${slug}`} linkLabel={() => "Handoff note"} heading="h3" /> : null}
+        </section>
+      ) : null}
 
       {SHOWROOM_ROOMS.length > 0 ? (
         <section className="hub__section" aria-labelledby="tools-title">
@@ -106,115 +251,45 @@ export default function HubPage() {
         </section>
       ) : null}
 
-      <section className="hub__section" id="flows" aria-labelledby="flows-title">
-        <h2 className="hub__section-title" id="flows-title">
-          Flows and pages
+      <section className="hub__section hub-archive" id="archive" aria-labelledby="archive-title">
+        <h2 className="hub__section-title" id="archive-title">
+          Archive
         </h2>
-        <p className="hub__section-intro t-measure">
-          Every flow from the manifest, with its concepts linked underneath and
-          a link to its interaction spec, which opens on its own page. Adding a concept is one
-          entry in <code>prototype.config.ts</code>.
-        </p>
-        <FlowList specs={specs} headingLevel={4} />
-      </section>
-
-      <section className="hub__section" id="plan-briefs" aria-labelledby="plan-briefs-title">
-        <h2 className="hub__section-title" id="plan-briefs-title">
-          Plan briefs
-        </h2>
-        <p className="hub__section-intro t-measure">
-          The agent&rsquo;s background for each V1 plan: who it is for, its stages, the action
-          steps it can recommend and when, and the signals each stage leans on. Reference, like
-          the interaction specs, not product screens. One markdown file each in{" "}
-          <code>plans/</code>.
-        </p>
-        <div className="flow-list">
-          <ul className="flow-list__flows">
-            {PLAN_BRIEFS.map((entry) => (
-              <li className="flow-list__flow" key={entry.slug}>
-                <div className="flow-list__flow-header">
-                  <h3 className="flow-list__flow-title">{entry.title}</h3>
-                </div>
-                <p className="flow-list__flow-description">
-                  {entry.template ? `${entry.template}. ${entry.description}` : entry.description}
-                </p>
-                <p className="flow-list__spec">
-                  <TextLink href={`/plans/${entry.slug}`} tone="standalone">
-                    {entry.template ? "Plan brief" : "Read the rules"}
-                    <span className="u-visually-hidden"> for {entry.title}</span>
-                  </TextLink>
-                  {getPlanBrief(entry.slug)?.content ? null : (
-                    <span className="flow-list__spec-empty"> · not yet written</span>
-                  )}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="hub__section" id="builder-briefs" aria-labelledby="builder-briefs-title">
-        <h2 className="hub__section-title" id="builder-briefs-title">
-          Builder briefs
-        </h2>
-        <p className="hub__section-intro t-measure">
-          The agent&rsquo;s background for each Playbook builder: what it makes, what it asks, the
-          draft section by section, and how it is used and followed up. All four have the same
-          sections, because they share one workflow. Reference, like the plan briefs, not product
-          screens. One markdown file each in <code>builders/</code>.
-        </p>
-        <div className="flow-list">
-          <ul className="flow-list__flows">
-            {BUILDER_BRIEFS.map((entry) => (
-              <li className="flow-list__flow" key={entry.slug}>
-                <div className="flow-list__flow-header">
-                  <h3 className="flow-list__flow-title">{entry.title}</h3>
-                </div>
-                <p className="flow-list__flow-description">
-                  {entry.makes ? `${entry.makes}. ${entry.description}` : entry.description}
-                </p>
-                <p className="flow-list__spec">
-                  <TextLink href={`/builders/${entry.slug}`} tone="standalone">
-                    {entry.makes ? "Builder brief" : "Read the rules"}
-                    <span className="u-visually-hidden"> for {entry.title}</span>
-                  </TextLink>
-                  {getBuilderBrief(entry.slug)?.content ? null : (
-                    <span className="flow-list__spec-empty"> · not yet written</span>
-                  )}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="hub__section" id="handoff" aria-labelledby="handoff-title">
-        <h2 className="hub__section-title" id="handoff-title">
-          Dev handoff
-        </h2>
-        <p className="hub__section-intro t-measure">
-          Notes for the developers: how a design decision becomes a build rule, and what each
-          screen does. Reference, like the briefs, not product screens. One markdown file each in{" "}
-          <code>handoff/</code>.
-        </p>
-        <div className="flow-list">
-          <ul className="flow-list__flows">
-            {HANDOFF_NOTES.map((entry) => (
-              <li className="flow-list__flow" key={entry.slug}>
-                <div className="flow-list__flow-header">
-                  <h3 className="flow-list__flow-title">{entry.title}</h3>
-                </div>
-                <p className="flow-list__flow-description">{entry.description}</p>
-                <p className="flow-list__spec">
-                  <TextLink href={`/handoff/${entry.slug}`} tone="standalone">
-                    Handoff note
-                    <span className="u-visually-hidden"> for {entry.title}</span>
-                  </TextLink>
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ArchiveDrawer
+          count={archiveCount}
+          lead={
+            <p>
+              Superseded on 3 Dec by ExecEngine (Eric 12/2) and Erik Lite&rsquo;s onboarding. Each
+              keeps the status it had, so an approved page still says so, and every link still
+              opens. <code>main</code> as it was is kept on the <code>pre-rework</code> branch.
+            </p>
+          }
+        >
+          <section className="hub-archive__section" aria-labelledby="archive-flows">
+            <h3 className="hub-archive__heading" id="archive-flows">
+              Flows and pages
+            </h3>
+            <FlowList specs={specs} headingLevel={5} show="archived" />
+          </section>
+          <section className="hub-archive__section" aria-labelledby="archive-plans">
+            <h3 className="hub-archive__heading" id="archive-plans">
+              Plan briefs
+            </h3>
+            <DocList entries={oldPlans.map(planBrief)} href={(slug) => `/plans/${slug}`} linkLabel={planLabel} heading="h4" />
+          </section>
+          <section className="hub-archive__section" aria-labelledby="archive-builders">
+            <h3 className="hub-archive__heading" id="archive-builders">
+              Builder briefs
+            </h3>
+            <DocList entries={oldBuilders.map(builderBrief)} href={(slug) => `/builders/${slug}`} linkLabel={builderLabel} heading="h4" />
+          </section>
+          <section className="hub-archive__section" aria-labelledby="archive-handoff">
+            <h3 className="hub-archive__heading" id="archive-handoff">
+              Dev handoff notes
+            </h3>
+            <DocList entries={oldNotes} href={(slug) => `/handoff/${slug}`} linkLabel={() => "Handoff note"} heading="h4" />
+          </section>
+        </ArchiveDrawer>
       </section>
     </HubChrome>
   );

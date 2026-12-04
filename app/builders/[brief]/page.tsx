@@ -31,7 +31,7 @@ export default async function BuilderBriefPage({ params }: { params: Promise<{ b
       title={brief.makes ? `${brief.title}: builder brief` : brief.title}
       intro={
         <p>
-          <TextLink href="/#builder-briefs" tone="standalone">
+          <TextLink href={brief.archivedOn ? "/#archive" : "/#briefs"} tone="standalone">
             Back to the file hub
           </TextLink>
         </p>

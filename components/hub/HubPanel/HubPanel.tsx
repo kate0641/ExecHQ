@@ -6,6 +6,14 @@ export interface HubPanelProps {
   open: boolean;
   onClose: () => void;
   children: ReactNode;
+  /** The panel's heading. Defaults to the dock's Prototype hub. */
+  title?: string;
+  /** The close button's accessible name. */
+  closeLabel?: string;
+  /** Unique per panel, since two can be on one page (the hub's Archive and the dock's). */
+  titleId?: string;
+  /** Extra class on the dialog, e.g. `hub-panel--wide`. */
+  className?: string;
 }
 
 /**
@@ -21,7 +29,15 @@ export interface HubPanelProps {
  * those are unsupported the panel simply appears, which is fine, and
  * prefers-reduced-motion removes the transition entirely.
  */
-export function HubPanel({ open, onClose, children }: HubPanelProps) {
+export function HubPanel({
+  open,
+  onClose,
+  children,
+  title = "Prototype hub",
+  closeLabel = "Close the prototype hub",
+  titleId = "hub-panel-title",
+  className,
+}: HubPanelProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   // Backdrop click and Escape. Both listeners are attached to the element rather
@@ -66,16 +82,16 @@ export function HubPanel({ open, onClose, children }: HubPanelProps) {
 
   return (
     <dialog
-      className="hub-panel"
+      className={className ? `hub-panel ${className}` : "hub-panel"}
       ref={dialogRef}
-      aria-labelledby="hub-panel-title"
+      aria-labelledby={titleId}
       // Fires for Escape as well as dialog.close(), so state stays in step.
       onClose={onClose}
     >
       <div className="hub-panel__inner">
         <header className="hub-panel__header">
-          <h2 className="hub-panel__title" id="hub-panel-title">
-            Prototype hub
+          <h2 className="hub-panel__title" id={titleId}>
+            {title}
           </h2>
           <button
             type="button"
@@ -84,7 +100,7 @@ export function HubPanel({ open, onClose, children }: HubPanelProps) {
             ref={closeRef}
           >
             <span aria-hidden="true">×</span>
-            <span className="u-visually-hidden">Close the prototype hub</span>
+            <span className="u-visually-hidden">{closeLabel}</span>
           </button>
         </header>
         <div className="hub-panel__body">{children}</div>

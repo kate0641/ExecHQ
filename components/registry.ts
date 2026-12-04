@@ -30,6 +30,7 @@ import { textLinkStates } from "./primitives/TextLink/TextLink.states";
 import { wordmarkStates } from "./primitives/Wordmark/Wordmark.states";
 import { logoStates } from "./primitives/Logo/Logo.states";
 import { inputStates } from "./form/Input/Input.states";
+import { selectStates } from "./form/Select/Select.states";
 import { toggleGroupStates } from "./form/ToggleGroup/ToggleGroup.states";
 import { micButtonStates } from "./form/MicButton/MicButton.states";
 import { chipGroupStates } from "./form/ChipGroup/ChipGroup.states";
@@ -172,6 +173,7 @@ export const registry: RegisteredComponent[] = [
   wordmarkStates,
   logoStates,
   inputStates,
+  selectStates,
   toggleGroupStates,
   micButtonStates,
   chipGroupStates,

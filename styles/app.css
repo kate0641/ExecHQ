@@ -1870,6 +1870,74 @@ button.link {
   padding: var(--space-lg);
 }
 
+/* The hub's Archive: a button at the foot of the hub opening a wider panel. */
+
+.hub-panel--wide {
+  width: min(var(--hub-archive-width), 100%);
+}
+
+.hub-archive__open {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  max-width: var(--hub-panel-width);
+  padding: var(--space-md);
+  text-align: left;
+  background-color: var(--color-surface);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+  color: var(--color-text-primary);
+}
+
+.hub-archive__open:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.hub-archive__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-sunken);
+  color: var(--color-text-secondary);
+}
+
+.hub-archive__text {
+  display: grid;
+  gap: var(--space-3xs);
+  flex: 1;
+}
+
+.hub-archive__title {
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+}
+
+.hub-archive__count {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.hub-archive__lead {
+  margin-bottom: var(--space-lg);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.hub-archive__section + .hub-archive__section {
+  margin-top: var(--space-xl);
+}
+
+.hub-archive__heading {
+  margin-bottom: var(--space-sm);
+  padding-bottom: var(--space-xs);
+  font-size: var(--text-lg);
+  border-bottom: var(--border-width-medium) solid var(--color-text-primary);
+}
+
 /* Flow list — shared by the hub page and the panel. */
 
 .flow-list {
@@ -3798,6 +3866,10 @@ ol.concierge-list {
 .hub-tools__card-count {
   margin-top: auto;
   padding-top: var(--space-xs);
+  /* A status and Archived sit side by side. */
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
 }
 
 .hub__main {
@@ -3821,6 +3893,74 @@ ol.concierge-list {
 .hub__section-title {
   padding-bottom: var(--space-xs);
   border-bottom: var(--border-width-medium) solid var(--color-text-primary);
+}
+
+/* The pages to review, one table (option C, Kate 3 Dec): the name is the link, then one line,
+   the status and the spec, grouped under a tinted row. */
+.hub-pages {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-raised);
+}
+
+.hub-pages th,
+.hub-pages td {
+  padding: var(--space-sm) var(--space-md);
+  border-top: var(--border-width-thin) solid var(--color-border);
+  text-align: start;
+  vertical-align: middle;
+  font-size: var(--text-sm);
+}
+
+.hub-pages thead th {
+  border-top: 0;
+  background-color: var(--color-surface-sunken);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.hub-pages .hub-pages__group {
+  padding-block: var(--space-xs);
+  background-color: var(--color-surface);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-link);
+}
+
+.hub-pages__link {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-link);
+  text-decoration: underline;
+  text-underline-offset: var(--space-3xs);
+  white-space: nowrap;
+}
+
+.hub-pages__link:hover {
+  color: var(--color-text-link-hover);
+  text-decoration-thickness: var(--border-width-medium);
+}
+
+.hub-pages__link:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.hub-pages__line,
+.hub-pages__spec {
+  color: var(--color-text-secondary);
 }
 
 .hub__section-intro {
@@ -20073,6 +20213,1529 @@ ul.li-shares {
   min-width: 0;
 }
 
+/* --- Eric 12/2: the Playbook on web as ExecEngine's home --- */
+
+/* No chat in V1 (Kate 3 Dec): the Concierge's pill and the nav beside it
+   stay off this page. */
+.chrome:has(.playbook-page--eric) .app-nav,
+.prototype:has(.playbook-page--eric) .concierge-host {
+  display: none;
+}
+
+/* The logo in place of the title, then five sections as tabs. The page takes
+   more of the width, since the Presence tab carries a column of its own. */
+[data-viewport="web"] .playbook-page--eric {
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  max-width: 92rem;
+}
+
+.eric-logo {
+  display: flex;
+}
+
+/* The rail runs the height of the window, so Profile sits at its foot. The
+   button at its top right closes it to the icons alone; the names stay as
+   each tab's name for a screen reader. */
+.eric-rail {
+  height: calc(100dvh - var(--space-lg) - var(--space-3xl));
+  gap: var(--space-lg);
+}
+
+/* Open, the rail shows its edge: a hairline down its right with a soft
+   shadow falling onto the page beside it. */
+.playbook-page--eric:not(.is-rail-closed) .eric-rail {
+  padding-inline-end: var(--space-md);
+  border-inline-end: var(--border-width-thin) solid var(--color-border);
+  box-shadow: var(--shadow-rail-edge);
+}
+
+.eric-rail__head {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.eric-rail__toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--button-target);
+  height: var(--button-target);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.eric-rail__toggle:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-hover);
+}
+
+.eric-rail__toggle:active {
+  background-color: var(--color-surface-active);
+}
+
+.eric-rail__toggle:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.eric-tabs.library-tabs--column {
+  flex: 1;
+  position: static;
+}
+
+.eric-tabs .library-tabs__tab:last-child {
+  margin-top: auto;
+}
+
+[data-viewport="web"] .playbook-page--eric.is-rail-closed {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.is-rail-closed .eric-rail__head {
+  justify-content: center;
+}
+
+.is-rail-closed :is(.eric-logo, .library-tabs__detail) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.is-rail-closed .eric-tabs.library-tabs--column .library-tabs__tab {
+  justify-content: center;
+  padding: var(--space-xs);
+}
+
+/* Closed, each tab's name shows beside it on hover or focus. */
+.is-rail-closed .library-tabs__tab {
+  position: relative;
+}
+
+.is-rail-closed .library-tabs__text {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + var(--space-xs));
+  z-index: 2;
+  padding: var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.is-rail-closed .library-tabs__tab:is(:hover, :focus-visible) .library-tabs__text {
+  opacity: 1;
+}
+
+/* The rail's tabs: each its icon in the tool chip's dawn, its name and a
+   line on what's inside. The chosen one is a raised card with a border, set
+   heavier, so the fill is never the only cue. */
+.eric-tabs {
+  gap: var(--space-2xs);
+}
+
+.eric-tabs.library-tabs--column .library-tabs__tab {
+  justify-content: flex-start;
+  gap: var(--space-sm);
+  min-height: calc(var(--button-target) + var(--space-md));
+  padding: var(--space-xs) var(--space-sm) var(--space-xs) var(--space-xs);
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm-plus);
+}
+
+.eric-tabs.library-tabs--column .library-tabs__tab[aria-selected="true"] {
+  border-color: var(--color-border);
+  background-color: var(--color-surface-raised);
+  box-shadow: var(--shadow-sm);
+}
+
+.library-tabs__text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: var(--space-3xs);
+  min-width: 0;
+}
+
+.library-tabs__name {
+  line-height: var(--leading-snug);
+}
+
+.library-tabs__detail {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-snug);
+  color: var(--color-text-secondary);
+}
+
+.eric-panel {
+  min-width: 0;
+}
+
+.eric-panel__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.eric-coming {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* Presence / Signal Data: her sections and Signal Data at the left, her
+   direction and Signal Picture in a column at the top right. */
+.eric-presence {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  gap: var(--space-lg) var(--space-xl);
+  align-items: start;
+}
+
+.eric-presence > .eric-panel__heading {
+  grid-column: 1 / -1;
+}
+
+.eric-presence__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.eric-presence__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.eric-presence__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.eric-section {
+  gap: var(--space-xs);
+}
+
+/* An odd one out at the end takes the full width, so the grid has no hole. */
+.eric-presence__grid > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.eric-section__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.eric-section__text {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.eric-section__role {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.eric-section__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding-inline-start: var(--space-md);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.eric-section__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eric-section__chip {
+  padding: var(--space-3xs) var(--space-sm);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-sunken);
+  font-size: var(--text-sm);
+}
+
+/* Signal Data: the index as a ring with how it is worked out beside it, a
+   bar per signal, then ExecEngine's read. */
+.eric-signal {
+  gap: var(--space-md);
+}
+
+.eric-signal__top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.eric-signal__equation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-sunken);
+}
+
+.eric-signal__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.eric-signal__formula {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.eric-signal__rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eric-signal__row {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 11rem) minmax(0, 1fr) 3rem;
+  gap: var(--space-sm);
+  align-items: center;
+  padding-block: var(--space-xs);
+  border-bottom: var(--border-width-thin) solid var(--color-border);
+  font-size: var(--text-sm);
+}
+
+.eric-signal__name {
+  font-weight: var(--weight-semibold);
+}
+
+.eric-signal__count {
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.eric-signal__pct {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.eric-signal__read {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-note);
+}
+
+.eric-signal__read p {
+  margin: 0;
+  font-size: var(--text-sm-plus);
+  line-height: var(--leading-normal);
+}
+
+/* Presence side by side (option B): Who you are and Where you stand as two
+   equal columns, each under a heading ruled off in ink. */
+/* Banner: her north star across the top, then Where you stand wide and Who you are narrow. */
+.eric-presence--banner {
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+}
+
+.eric-presence--banner > .who-box--navy {
+  grid-column: 1 / -1;
+}
+
+/* The north star as a banner: her statement at the left, the roles at the right past a rule,
+   Edit under the statement. */
+.who-box.who-box--banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: var(--space-xl);
+  align-items: start;
+}
+
+.who-box--banner > .who-box__top,
+.who-box--banner > .who-box__banner-main,
+.who-box--banner > .who-box__edit {
+  grid-column: 1;
+}
+
+.who-box--banner > .who-box__edit {
+  justify-self: start;
+}
+
+.who-box--banner > .who-box__banner-side {
+  align-items: flex-start;
+  grid-column: 2;
+  grid-row: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-left: var(--space-lg);
+  border-left: var(--border-width-thin) solid var(--color-divider-on-inverse);
+}
+
+.who-box--banner .who-box__quote {
+  font-size: var(--text-xl);
+}
+
+.who-box--banner .who-box__banner-side > .who-box__today,
+.who-box--banner .who-box__banner-side > .who-box__label {
+  margin: 0;
+}
+
+.presence-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.presence-col__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-xs);
+  border-bottom: var(--border-width-thick) solid var(--color-text-primary);
+}
+
+.presence-col__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+/* A box of Who you are: heading and Go deeper across the top, Edit at the foot. */
+.who-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.who-box__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.who-box__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.who-box__edit {
+  align-self: flex-start;
+}
+
+/* A box she left empty: dashed, with why it matters and an Add button. */
+.who-box--empty {
+  padding: var(--space-md) var(--space-lg);
+  border: var(--border-width-medium) dashed var(--color-border-strong);
+  border-radius: var(--radius-card);
+}
+
+.who-box__add {
+  align-self: flex-start;
+}
+
+.who-box__editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.who-box__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+/* Her direction and aspired role, in navy, first. */
+.who-box--navy {
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+}
+
+.who-box--navy .who-box__heading,
+.who-box__label {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-inverse);
+}
+
+.who-box__label {
+  margin: var(--space-xs) 0 0;
+}
+
+.who-box__quote {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+}
+
+.who-box__role {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  color: var(--color-headline-on-inverse);
+}
+
+.who-box__detail {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+/* Her role today, under her direction: a label and her title on one line. */
+.who-box__today {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--text-sm);
+}
+
+.who-box__today > .who-box__label {
+  margin: 0 var(--space-2xs) 0 0;
+}
+
+/* An aspired role ExecEngine suggested: its spark, then the line saying so. */
+.who-box__suggested {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+}
+
+.who-box__suggested > svg {
+  flex: none;
+  margin-top: var(--space-3xs);
+}
+
+.who-box--navy .link,
+.who-box--navy .link:visited {
+  color: var(--color-text-inverse);
+}
+
+.who-box--navy .link:focus-visible,
+.who-box--navy .lite-task__icon:focus-visible {
+  outline-color: var(--color-text-inverse);
+}
+
+/* Editing on the navy, the fields keep their own light surface. */
+.who-box--navy .who-box__editor {
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-raised);
+  color: var(--color-text-primary);
+}
+
+/* Where you stand: the index with how it is worked out, then a row per signal. */
+.presence-signals {
+  gap: var(--space-sm);
+}
+
+.presence-signals__rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A signal: its name, what it has gained since she started, and her number today. */
+/* Each signal: its name with what it has grown under it, and her number at the right. */
+.presence-signals__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(3.5rem, auto);
+  column-gap: var(--space-sm);
+  align-items: center;
+  padding-block: var(--space-xs);
+  border-bottom: var(--border-width-thin) solid var(--color-border);
+  font-size: var(--text-sm);
+}
+
+.presence-signals__row:last-child {
+  border-bottom: 0;
+}
+
+.presence-signals__value {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.presence-signals__grew {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.presence-signals__unknown {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--color-text-secondary);
+}
+
+/* Update your numbers: all six as number fields. */
+.presence-signals__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.presence-read {
+  gap: var(--space-xs);
+}
+
+.presence-read h4 {
+  margin: 0;
+}
+
+/* Good work, at the top of the read: a gain she reported. */
+.presence-read__good {
+  display: flex;
+  gap: var(--space-2xs);
+  align-items: baseline;
+}
+
+.presence-read__good svg {
+  flex: none;
+  align-self: center;
+}
+
+/* A win she logged elsewhere, to add to her signals: a note above them. */
+.presence-win {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-raised);
+}
+
+.presence-win h4,
+.presence-win p {
+  margin: 0;
+}
+
+.presence-read__missing {
+  color: var(--color-text-secondary);
+}
+
+/* Growth Advisor: the Pitch Builder, a column of choices, then the draft
+   with its feedback; Sparks in the column at the right. */
+.pitch-builder {
+  gap: var(--space-lg);
+}
+
+.pitch-builder__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+}
+
+.pitch-builder__targets .chip-group__options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.pitch-builder__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-md);
+}
+
+.pitch-builder__missing {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.pitch-builder__missing:empty {
+  display: none;
+}
+
+.pitch-draft {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-top: var(--space-lg);
+  border-top: var(--border-width-thin) solid var(--color-border);
+}
+
+.pitch-draft__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.pitch-draft__label {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+.pitch-draft__label:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.pitch-draft__changed {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.pitch-draft__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-sunken);
+  font-size: var(--text-sm-plus);
+  line-height: var(--leading-relaxed);
+}
+
+.pitch-draft__body p {
+  margin: 0;
+}
+
+.pitch-draft__title {
+  font-weight: var(--weight-semibold);
+}
+
+.pitch-draft__feedback {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.pitch-draft__feedback > * {
+  align-self: stretch;
+}
+
+.pitch-draft__feedback > .btn {
+  align-self: flex-start;
+}
+
+.sparks__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.sparks__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sparks__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+  padding-block: var(--space-md);
+  border-top: var(--border-width-thin) solid var(--color-border);
+}
+
+.sparks__title {
+  font-size: var(--text-sm-plus);
+}
+
+/* Growth Advisor as a studio (option A): Sparks across the top, then the
+   builder at the left and the draft at the right, kept in view. */
+.studio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.studio__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.studio-sparks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.studio-sparks__heading {
+  margin: 0;
+}
+
+.studio-sparks__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.studio-spark {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  inline-size: 100%;
+  block-size: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-raised);
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard);
+}
+
+.studio-spark:hover {
+  border-color: var(--color-border-strong);
+  background-color: var(--color-surface-sunken);
+}
+
+.studio-spark:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.studio-spark__title {
+  font-size: var(--text-sm-plus);
+  line-height: var(--leading-snug);
+}
+
+.studio__work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.studio__shape {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.studio__actions {
+  justify-content: space-between;
+}
+
+.studio__actions .pitch-builder__missing:empty + .btn {
+  margin-inline-start: auto;
+}
+
+/* The draft's side stays in view while she works down the choices. */
+.studio__canvas {
+  position: sticky;
+  top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg) var(--space-lg);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-sunken);
+}
+
+.studio__doc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-raised);
+  font-size: var(--text-sm-plus);
+  line-height: var(--leading-relaxed);
+}
+
+.studio__doc p {
+  margin: 0;
+}
+
+.studio__doc--waiting {
+  border-style: dashed;
+}
+
+.studio__waiting-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+/* What is still to choose: a tick for each choice made. */
+.studio__checklist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2xs) var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.studio__checklist li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.studio__checklist li.is-done {
+  color: var(--color-text-primary);
+  font-weight: var(--weight-semibold);
+}
+
+.studio__writing {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-weight: var(--weight-semibold);
+}
+
+.studio__live-dot {
+  inline-size: var(--space-xs);
+  block-size: var(--space-xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio__writing .studio__live-dot {
+    animation: studio-pulse 0.9s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes studio-pulse {
+  from {
+    opacity: 0.3;
+  }
+}
+
+/* What the draft drew on, over it. */
+.studio__used {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+/* Insights as a feed, like the Briefing (option A): the note, Your deadlines
+   as a strip, then six cards in a grid. */
+.eric-insights.insights-feed {
+  gap: var(--space-lg);
+  max-width: none;
+}
+
+/* Under the heading: what to do here and how the feed works. */
+.insights-feed__how {
+  max-width: 44rem;
+  margin: calc(var(--space-md) * -1) 0 0;
+  color: var(--color-text-secondary);
+}
+
+/* Your deadlines as a strip above the grid (option A, Kate 3 Dec): each a pill with its date. */
+.feed-deadline-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+  padding: var(--space-xs) var(--space-md);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-raised);
+}
+
+.feed-deadline-strip__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+.feed-deadline-strip__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feed-deadline-strip__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding-inline-start: var(--space-sm);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-sunken);
+  font-size: var(--text-sm);
+}
+
+.feed-deadline-strip__item b {
+  font-weight: var(--weight-semibold);
+}
+
+.feed-deadline-strip__remove {
+  display: grid;
+  place-items: center;
+  inline-size: var(--button-target);
+  block-size: var(--button-target);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.feed-deadline-strip__remove:hover {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+.feed-deadline-strip__remove:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: calc(var(--focus-ring-offset) * -1);
+}
+
+/* Six cards, three across and two down. */
+.insights-feed__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.insights-feed__honest {
+  margin-top: calc(var(--space-sm) * -1);
+}
+
+/* A card with nothing hidden (option A, Kate 3 Dec): its picture, with what she'd do with it on
+   it; what it gets her; its name and Visit site; what it is; why it fits; its facts;
+   then its buttons, pinned to the foot so the rows line up. */
+.feed-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-raised);
+}
+
+.feed-card__media {
+  position: relative;
+}
+
+/* Where its own picture goes: a tint by kind and its icon until there is one. */
+.feed-card__image {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  color: var(--color-text-secondary);
+  background-color: var(--color-image-read);
+}
+
+.feed-card__image--event {
+  background-color: var(--color-image-event);
+}
+
+.feed-card__image--podcast {
+  background-color: var(--color-image-podcast);
+}
+
+.feed-card__image--article {
+  background-color: var(--color-image-article);
+}
+
+.feed-card__tags {
+  position: absolute;
+  inset: var(--space-sm) var(--space-sm) auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin: 0;
+}
+
+.feed-card__tag {
+  padding: var(--space-3xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-raised);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-primary);
+}
+
+.feed-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+}
+
+.feed-card__gets {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.feed-card__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3xs) var(--space-sm);
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.feed-card__name b {
+  font-weight: var(--weight-semibold);
+}
+
+.feed-card__visit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  color: var(--color-text-link);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: var(--space-3xs);
+}
+
+.feed-card__visit:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.feed-card__desc {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.feed-card__why {
+  margin: 0;
+  padding: var(--space-xs) var(--space-sm);
+  border-inline-start: var(--border-width-thick) solid var(--color-border-her-band);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background-color: var(--color-surface-her-band);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.feed-card__why b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-on-her-band);
+}
+
+.feed-card__facts {
+  display: grid;
+  gap: var(--space-2xs);
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.feed-card__facts div {
+  display: grid;
+  grid-template-columns: var(--space-md) minmax(0, 1fr);
+  gap: var(--space-xs);
+}
+
+.feed-card__facts dt {
+  padding-block-start: var(--space-3xs);
+  color: var(--color-text-secondary);
+}
+
+.feed-card__facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.feed-card__facts small {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.feed-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-block-start: auto;
+  padding-block-start: var(--space-xs);
+}
+
+.feed-card__icon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--button-target);
+  block-size: var(--button-target);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-sunken);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.feed-card__icon:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.feed-card__icon[aria-pressed="true"] {
+  background-color: var(--color-text-primary);
+  color: var(--color-surface-raised);
+}
+
+.feed-card__icon:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.feed-card__left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-inline-start: auto;
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: var(--color-text-secondary);
+}
+
+.feed-card__left b {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.feed-item {
+  display: grid;
+  grid-template-columns: var(--space-2xl) minmax(0, 1fr);
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-raised);
+}
+
+.feed-item__kind {
+  display: grid;
+  place-items: center;
+  inline-size: var(--space-2xl);
+  block-size: var(--space-2xl);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-sunken);
+  color: var(--color-text-primary);
+}
+
+.feed-item__kind--read {
+  background-color: var(--color-accent-soft);
+}
+
+.feed-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.feed-item__body .eric-signal__label {
+  margin: 0;
+}
+
+.feed-item__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.feed-item__pills {
+  display: inline-flex;
+  flex: none;
+  gap: var(--space-2xs);
+}
+
+.feed-pill {
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+.feed-pill--match {
+  background-color: var(--color-surface-note);
+  color: var(--color-text-primary);
+}
+
+.feed-pill--due {
+  background-color: var(--color-feedback-danger-surface);
+  color: var(--color-feedback-danger-text);
+}
+
+.feed-item__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+/* A read's title is set in the serif, as the Briefing sets it. */
+.feed-item__title--read {
+  font-family: var(--font-serif);
+  font-weight: var(--weight-regular);
+  font-size: var(--text-lg);
+}
+
+.feed-item__why {
+  margin: 0;
+  padding-inline-start: var(--space-sm);
+  border-inline-start: var(--border-width-thick) solid var(--color-surface-note);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.feed-item .opportunity__facts[hidden] {
+  display: none;
+}
+
+.feed-item .opportunity__facts > :not(.opportunity__wide) {
+  grid-column: auto;
+}
+
+.feed-item__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.feed-item__actions--split {
+  justify-content: space-between;
+}
+
+/* Select: the platform's select dressed as the text field, chevron at the end. */
+.select {
+  position: relative;
+}
+
+.select__control {
+  appearance: none;
+  padding-inline-end: calc(var(--space-md) + var(--space-lg));
+  cursor: pointer;
+}
+
+.select__control:disabled {
+  cursor: not-allowed;
+}
+
+.select__chevron {
+  position: absolute;
+  inset-inline-end: var(--space-md);
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+/* Insights / Opportunities: the Briefing's articles in a card, then the
+   opportunities as cards two to a row under their kinds as tabs. */
+.eric-insights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  max-width: 64rem;
+}
+
+.insights-articles {
+  gap: var(--space-md);
+}
+
+.insights-articles__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.insights-articles__sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.insights-opps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.insights-opps__heading {
+  font-size: var(--text-lg);
+}
+
+.insights-opps__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.opportunity {
+  gap: var(--space-xs);
+}
+
+.opportunity__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.opportunity__match {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.opportunity__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.opportunity__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs) var(--space-md);
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.opportunity__facts dt {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.opportunity__facts dd {
+  margin: 0;
+}
+
+/* Value, why, deadline and contact run long: the full width. When, where and
+   source sit side by side. */
+.opportunity__facts > :is(:nth-child(-n + 2), .opportunity__wide) {
+  grid-column: 1 / -1;
+}
+
+.opportunity__value {
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-note);
+}
+
 .library__search {
   flex: 0 1 20rem;
 }
@@ -25899,6 +27562,46 @@ output.spark-signals__said:empty {
   list-style: none;
 }
 
+/* Her story so far: LinkedIn screenshots or her resume, side by side, each
+   with what it takes. The line above says to pick whichever tells it best. */
+.north__story-why {
+  margin: 0;
+}
+
+.north__upload--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs);
+}
+
+.north__drop--story {
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-md) var(--space-sm);
+  text-align: center;
+}
+
+.north__drop-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+}
+
+.north__drop-title {
+  font-weight: var(--weight-semibold);
+}
+
+.north__drop-note {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+/* The two tiles are a list: either or both can be added. */
+ul.north__upload {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .north__file {
   padding: var(--space-sm) var(--space-md);
   border: var(--border-width-thin) solid var(--color-border);
@@ -25940,6 +27643,74 @@ output.spark-signals__said:empty {
   }
 }
 
+.north__story-slot {
+  display: flex;
+}
+
+.north__story-slot > * {
+  flex: 1;
+}
+
+/* Added: a solid tile that says so, with Remove. What was read isn't shown. */
+.north__drop--added,
+.north__drop--reading {
+  margin: 0;
+  color: var(--color-text-primary);
+  border-style: solid;
+  border-width: var(--border-width-thin);
+  border-color: var(--color-border);
+  cursor: default;
+}
+
+.north__drop--added:hover,
+.north__drop--reading:hover {
+  background-color: var(--color-surface-raised);
+}
+
+.north__drop--reading {
+  color: var(--color-text-secondary);
+}
+
+.north__drop-done {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.north__drop:disabled {
+  cursor: progress;
+}
+
+/* On the phone a tile is one row, so "Uploaded" is said by its tick alone and read aloud. */
+[data-viewport="mobile"] .guide.exec-split .north__drop-done-word {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[data-viewport="mobile"] .guide.exec-split .north__drop--added .north__drop-text {
+  justify-content: flex-start;
+}
+
+/* Who sees it, under the choices: a lock and one line. */
+.north__privacy {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: var(--space-2xs) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.north__privacy > svg {
+  flex: none;
+}
 
 /* The last page of onboarding, after Get started: her north star in the
    serif on the navy, then her first move in a white card, with its stage. */
@@ -27371,4 +29142,823 @@ output.spark-signals__said:empty {
 @keyframes north-moment-halo {
   0% { opacity: 0.5; transform: scale(0.2); }
   100% { opacity: 0; transform: scale(2.6); }
+}
+
+/* -----------------------------------------------------------------------------
+   Content Library as a reading pane (Eric 2 Dec, option C): the list at the
+   left, the one she chose in full at the right, like mail.
+   -------------------------------------------------------------------------- */
+.reading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.reading__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.reading__head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.reading__said {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.reading__said:empty {
+  display: none;
+}
+
+.reading__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 27.5rem) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.reading__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.reading__tabs {
+  flex-wrap: wrap;
+  overflow-x: visible;
+}
+
+.reading__tabs .library-tabs__tab {
+  padding: 0 var(--space-xs);
+}
+
+.reading__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reading-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  inline-size: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-raised);
+  font: inherit;
+  text-align: start;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.reading-row:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.reading-row[aria-current="true"] {
+  border-color: var(--color-border-strong);
+  border-inline-start-width: var(--border-width-thick);
+  background-color: var(--color-surface-selected);
+}
+
+.reading-row__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.reading-row__title {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.reading-row__lead {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.reading-pill {
+  flex: none;
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-sunken);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  color: var(--color-text-primary);
+}
+
+.reading-pill--saved {
+  background-color: var(--color-accent-soft);
+}
+
+.reading-pill--own {
+  background-color: var(--color-surface-raised);
+  border: var(--border-width-thin) solid var(--color-border);
+}
+
+.reading__none {
+  padding: var(--space-md) 0;
+}
+
+.reading-pane {
+  position: sticky;
+  top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+}
+
+.reading-pane__top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.reading-pane__disc {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--space-2xl);
+  block-size: var(--space-2xl);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-sunken);
+}
+
+.reading-pane__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.reading-pane__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm) var(--space-xl);
+  margin: 0;
+  padding-block: var(--space-sm);
+  border-block: var(--border-width-thin) solid var(--color-border);
+}
+
+.reading-pane__meta dt {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.reading-pane__meta dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.reading-pane__doc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-inline-size: 42rem;
+  font-size: var(--text-md);
+  line-height: var(--leading-relaxed);
+}
+
+.reading-pane__doc p,
+.reading-pane__doc ul {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.reading-pane__doc ul {
+  padding-inline-start: var(--space-lg);
+}
+
+.reading-pane__section {
+  margin: var(--space-xs) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.reading-pane__ask {
+  padding-inline: var(--space-3xs);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-surface-note);
+}
+
+.reading-pane__note {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.reading-pane__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.reading-pane__copied {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Add your own: a file or a link, a name, tags and a note, in a sheet. */
+.add-own {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.add-own__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.add-own__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.add-own__file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.add-own__file-name {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.add-own__file-name--error {
+  color: var(--color-danger);
+  font-weight: var(--weight-semibold);
+}
+
+.add-own__later {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.add-own__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* -----------------------------------------------------------------------------
+   Profile as a settings list (Eric 2 Dec, option A): who she is lives on
+   Presence; here, five groups of rows, label, value and action.
+   -------------------------------------------------------------------------- */
+.eric-profile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.eric-profile__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+}
+
+.eric-profile__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  max-inline-size: 48rem;
+}
+
+.settings-pointer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-sunken);
+}
+
+.settings-pointer__disc {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--space-2xl);
+  block-size: var(--space-2xl);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-raised);
+}
+
+.settings-pointer__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3xs);
+}
+
+.settings-list__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.settings-list__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+.settings-list {
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-raised);
+}
+
+.settings-list__row {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr) auto;
+  gap: var(--space-md);
+  align-items: center;
+  padding: var(--space-sm) var(--space-lg);
+  border-block-end: var(--border-width-thin) solid var(--color-border);
+}
+
+.settings-list__row:last-child {
+  border-block-end: 0;
+}
+
+.settings-list__key {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.settings-list__key--danger,
+.settings-list__danger {
+  color: var(--color-feedback-danger-text);
+}
+
+.settings-list__value {
+  min-width: 0;
+  font-size: var(--text-md);
+  overflow-wrap: anywhere;
+}
+
+.settings-list__muted {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.settings-list__line {
+  display: block;
+  margin-block-start: var(--space-3xs);
+}
+
+.settings-list__code {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+.settings-list__said {
+  display: block;
+  min-block-size: 1lh;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.settings-list__form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg) var(--space-lg);
+}
+
+.settings-list__wide {
+  grid-column: 1 / -1;
+}
+
+.settings-list__actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.settings-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  max-inline-size: 32rem;
+  padding-block: var(--space-2xl);
+}
+
+/* -----------------------------------------------------------------------------
+   The box at the top of Insights & Opportunities, on every visit. Her first:
+   what ExecEngine is, in Eric's words, and a card for each part; Close hides
+   it until her next visit. After that: a short story with one thing to do.
+   -------------------------------------------------------------------------- */
+.eric-welcome {
+  position: relative;
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg) var(--space-xl);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-sunken);
+}
+
+.eric-welcome__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.eric-welcome__body {
+  margin: 0;
+  max-inline-size: 48rem;
+  font-size: var(--text-md);
+  line-height: var(--leading-relaxed);
+}
+
+/* Her first visit: a card for each part of ExecEngine, four across. Each is one button: the part's
+   icon and name, what it is, and the first thing she would do there. */
+.eric-welcome__parts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin: var(--space-xs) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.eric-welcome__parts > li {
+  display: flex;
+}
+
+.eric-welcome__part {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-raised);
+  font: inherit;
+  text-align: start;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.eric-welcome__part:hover {
+  border-color: var(--color-border-strong);
+}
+
+.eric-welcome__part:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.eric-welcome__part-icon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--space-2xl);
+  block-size: var(--space-2xl);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-sunken);
+  color: var(--color-text-primary);
+}
+
+.eric-welcome__part-name {
+  margin-block-start: var(--space-2xs);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.eric-welcome__part-text {
+  flex: 1;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.eric-welcome__part-go {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding-block-start: var(--space-2xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+/* Every visit after her first: a short story with the one thing to do today. No close; Not now
+   brings the next thing. Then a way down to the feed. */
+.eric-story__tell {
+  margin: 0;
+  max-inline-size: 44rem;
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+}
+
+.eric-story__what {
+  font-weight: var(--weight-semibold);
+}
+
+.eric-story__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+  margin-block-start: var(--space-xs);
+}
+
+.eric-story__not-now,
+.eric-story__browse {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-block-size: var(--button-target);
+  padding: 0 var(--space-xs);
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.eric-story__browse {
+  padding: 0;
+}
+
+.eric-story__not-now:focus-visible,
+.eric-story__browse:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.eric-story__due {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.eric-story__more {
+  margin: var(--space-xs) 0 0;
+  padding-block-start: var(--space-sm);
+  border-block-start: var(--border-width-thin) solid var(--color-border);
+  font-size: var(--text-md);
+  color: var(--color-text-secondary);
+}
+
+/* The weekly check-in's frame, until its questions are built. */
+.eric-check-in .sheet__panel {
+  max-inline-size: 32rem;
+}
+
+.eric-check-in__soon {
+  margin: 0;
+  font-size: var(--text-md);
+  line-height: var(--leading-relaxed);
+}
+
+/* ---- The Main Hub's onboarding at each size (.exec-split on its account and north star screens;
+   Erik Lite's, which shares the north star's classes, is left as it was).
+   Web: split like the Welcome. The navy panel at the left holds the kicker, the title, the map and
+   what the step is for; the question and the way on sit at the right, in one column centred down
+   the page. Tablet: one column, wider, centred down the page. */
+[data-viewport="web"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-rows: auto 1fr auto auto 1fr;
+  gap: var(--space-xl) 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+}
+
+[data-viewport="web"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) > .guide__progress {
+  grid-column: 2;
+  grid-row: 1;
+  inline-size: auto;
+  margin: var(--space-xl) var(--space-2xl) 0;
+}
+
+[data-viewport="web"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) > .guide__head {
+  --color-text-primary: var(--color-text-inverse);
+  --color-text-secondary: var(--color-text-inverse-muted);
+  --color-eyebrow: var(--color-eyebrow-on-inverse);
+  position: static;
+  grid-column: 1;
+  grid-row: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: var(--space-3xl) var(--space-2xl);
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  border-radius: 0;
+  background-color: var(--color-surface-inverse);
+  color: var(--color-text-primary);
+}
+
+[data-viewport="web"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) > .guide__head .guide__title {
+  color: var(--color-headline-on-inverse);
+}
+
+[data-viewport="web"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) > .guide__head .guide__lede {
+  color: var(--color-text-inverse);
+}
+
+[data-viewport="web"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) > :is(.guide__body, .guide__actions) {
+  grid-column: 2;
+  justify-self: center;
+  width: calc(100% - 2 * var(--space-2xl));
+  max-width: 32rem;
+  margin: 0;
+}
+
+[data-viewport="web"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) > .guide__body {
+  grid-row: 3;
+}
+
+[data-viewport="web"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) > .guide__actions {
+  grid-row: 4;
+}
+
+/* The page has nothing under its actions: the last row's room stays under them. */
+[data-viewport="web"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) > .guide__actions .north-nav {
+  margin-top: 0;
+}
+
+/* What ExecEngine gives her, on the web intro's right: three lines, each led by its icon. */
+.exec-gives {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.exec-gives__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.exec-gives__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exec-gives__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-raised);
+  font-size: var(--text-md);
+}
+
+.exec-gives__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-2xl);
+  height: var(--space-2xl);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-sunken);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .exec-gives__item {
+    animation: lite-build-in var(--duration-slow) var(--easing-standard) both;
+    animation-delay: calc(200ms + var(--i, 0) * 120ms);
+  }
+}
+
+/* Tablet: a wider column than the phone's (44rem), in the middle of the page and centred down
+   it; the page's own colour, navy on the intro, fills the frame. The progress line stays at the
+   top. */
+[data-viewport="tablet"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) {
+  position: relative;
+  /* safe: a screen taller than the page starts at its top rather than being cut off there. */
+  justify-content: safe center;
+  max-width: none;
+  padding-inline: max(var(--space-lg), calc((100% - 44rem) / 2));
+}
+
+[data-viewport="tablet"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) > .guide__progress {
+  position: absolute;
+  inset: var(--space-2xl) max(var(--space-lg), calc((100% - 44rem) / 2)) auto;
+  inline-size: auto;
+}
+
+[data-viewport="tablet"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) > .guide__actions {
+  margin-top: 0;
+}
+
+/* Phone: every screen fits the 670px Safari leaves the page, with the way on in view. The
+   spacing is a little tighter, and the two ways to add her story are rows: icon, name, and what
+   each takes at the right. */
+[data-viewport="mobile"] .guide.exec-split {
+  gap: var(--space-md);
+}
+
+/* The north star's way on sits under its content rather than pinned, so its page keeps a little
+   room below it. */
+[data-viewport="mobile"] .guide.exec-split.north {
+  padding-bottom: var(--space-lg);
+}
+
+[data-viewport="mobile"] .guide.exec-split .north-map {
+  margin: var(--space-2xs) 0 var(--space-sm);
+}
+
+[data-viewport="mobile"] .guide.exec-split .north-nav {
+  margin-top: var(--space-xs);
+}
+
+[data-viewport="mobile"] .guide.exec-split .north__upload--two {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-viewport="mobile"] .guide.exec-split .north__drop--story {
+  flex-direction: row;
+  justify-content: flex-start;
+  padding: var(--space-sm) var(--space-sm);
+  text-align: start;
+}
+
+[data-viewport="mobile"] .guide.exec-split .north__drop-text {
+  flex: 1;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--space-xs);
+}
+
+/* Where she wants to go, on the phone: the questions closer together, and Go deeper's card keeps
+   only its title, which says what it does. */
+[data-viewport="mobile"] .guide.exec-split .north__questions {
+  gap: var(--space-md);
+}
+
+[data-viewport="mobile"] .guide.exec-split .north__deeper-note {
+  display: none;
 }
