@@ -5,11 +5,12 @@ import { Input } from "@/components/form/Input";
 import { GuidePage } from "@/components/onboarding/GuidePage";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
-import { DIRECTION_MORE_C3, DIRECTION_PROMPTS_C1 } from "@/mock/onboarding";
+import { FIRST_DIRECTIONS, MORE_DIRECTIONS } from "./directions";
 import { NorthStarAgent } from "./NorthStarAgent";
+import { AGENT_QUESTIONS } from "./deeper-questions";
 import { MOMENT_MS, NorthStarMoment } from "./NorthStarMoment";
-import { NorthStarRefine } from "./NorthStarRefine";
 import { readFor, sharpenedFor } from "./north-read";
+import { saveProfileFiles } from "@/flows/erik-lite/profile-files";
 
 /**
  * ExecEngine Lite: Your north star. The first thing she does after her account (Kate, 2 Dec):
@@ -27,13 +28,12 @@ import { readFor, sharpenedFor } from "./north-read";
 type Frame = Pick<ComponentProps<typeof GuidePage>, "headingId" | "progress">;
 
 /** What the plan gives her, said on this page and again when she lands on her plan. */
-export const PLAN_GIVES = ["Something to work on each day", "Insights to level up", "A check-in each week"] as const;
+export const PLAN_GIVES = ["Something to work on each day", "Insights to level up", "A check-in each week to adjust your trajectory"] as const;
 /** The icon in front of each, as bullets on this page. */
 const GIVES_ICONS = ["target", "lightbulb", "calendar"] as const;
 
 /** Where she can go: the five first, then the rest behind Show more. Not sure is left to go deeper. */
-const MORE_DIRECTIONS = DIRECTION_MORE_C3.filter((prompt) => prompt.id !== "unsure");
-const DIRECTIONS = [...DIRECTION_PROMPTS_C1, ...MORE_DIRECTIONS];
+const DIRECTIONS = [...FIRST_DIRECTIONS, ...MORE_DIRECTIONS];
 
 /** Her picks, then her own words, as one direction: "take on a bigger leadership role and be seen
  *  as an executive". */
@@ -73,18 +73,20 @@ function StageNav({
   onNext,
   disabled = false,
   onPrevious,
+  previousLabel = COPY.previous,
 }: {
   label: string;
   onNext: () => void;
   disabled?: boolean;
   onPrevious?: () => void;
+  previousLabel?: string;
 }) {
   return (
     <div className="north-nav">
       {onPrevious ? (
         <button type="button" className="link north-nav__back" onClick={onPrevious}>
           <Icon name="chevron-left" size={16} />
-          {COPY.previous}
+          {previousLabel}
         </button>
       ) : (
         <span />
@@ -130,9 +132,9 @@ interface DeeperQuestion {
 }
 
 const COPY = {
-  kicker: "Your north star",
+  kicker: "Your Positioning Statement",
   title: "Where you are, and where you’re going",
-  lede: "Your north star steers the guidance and insights I give you to help you get from where you are to where you want to go.",
+  lede: "Your Positioning Statement steers the guidance and insights I give you to help you get from where you are to where you want to go.",
   /** What the plan gives her, as tags under the lede. */
   planGives: PLAN_GIVES,
   optional: "Optional",
@@ -146,9 +148,9 @@ const COPY = {
   },
   go: {
     title: "Where do you want to go?",
-    lede: "This isn’t set in stone. It can and will change. We can also help you along if you are unsure.",
-    /** The field's label: the title above already asks the question. */
-    label: "In your words",
+    lede: "Tell me where you want to be next, or what kind of change you’d like to see in your career. I can also help you along if you are unsure.",
+    /** The field's label (Erik, 3 Dec). */
+    label: "What’s your current north star?",
   },
   role: {
     ask: "What’s your role today?",
@@ -361,18 +363,25 @@ const COPY = {
   cta: "Continue",
   /** While ExecEngine writes her north star, after Continue. */
   /** Under her statement: into her plan. */
-  start: "Get started",
+  /** Erik Lite (Erik, 3 Dec): under the statement, Previous to where she wants to go, and Looks Good. */
+  start: "Looks Good",
   /** Her resume, on the page with the two questions (Kate, 2 Dec), not asked in the conversation. */
   resume: {
-    ask: "Add your resume",
+    ask: "Upload (optional)",
     why: "ExecEngine reads it for what you’ve done, so your statement and your plan start from your record, not a blank page.",
-    choose: "Choose your resume",
-    note: "PDF or Word. Only you and ExecEngine see it.",
-    file: "Resume.pdf",
-    reading: "Reading your resume",
-    read: "Three things stand out:",
+    choose: "Choose files",
+    /** Once one is in, the same button adds the next (Erik, 3 Dec). */
+    addAnother: "Add another",
+    /** She says when she has added everything; only then is it read. */
+    done: "Done",
+    /** The prototype reads nothing: each choice "attaches" the next of these. */
+    samples: ["Resume.pdf", "LinkedIn profile 1.png", "LinkedIn profile 2.png", "LinkedIn profile 3.png"],
+    /** Once read: her files, each with a check, and nothing to change (Erik, 3 Dec). */
+    uploaded: "Uploaded",
+    uploadedLabel: "Your uploaded files",
+    note: "Upload a PDF of your resume and/or screenshots of your LinkedIn profile, whichever tells your story better.",
     remove: "Remove",
-    removeLabel: "Remove your resume",
+    removeLabel: (file: string) => `Remove ${file}`,
     label: "From your resume",
     /** What the sample resume gives: a tenure the statement uses, and three lines for the card. */
     tenure: "fourteen years in operations",
@@ -387,11 +396,11 @@ const COPY = {
     ask: "Want ExecEngine to build your plan from this and get started, or go deeper first?",
     // Erik Lite: it opens the chat, as Ask or go does elsewhere.
     deeper: "Refine It",
-    edit: "Edit it",
+    edit: "Edit",
     sharpened: "That’s your north star now. Build your plan from it, or keep going?",
     kept: "No change, then. Build your plan from it, or edit it?",
     edited: "Got it, in your words. Build your plan from it?",
-    editLabel: "Your north star, in your words",
+    editLabel: "Your Positioning Statement, in your words",
     save: "Save it",
     cancel: "Cancel",
     saidDeeper: "Go deeper",
@@ -399,7 +408,7 @@ const COPY = {
     saidSaved: "Saved my edit",
   },
   statement: {
-    label: "Your north star",
+    label: "Your Positioning Statement",
     usesLabel: "What it does",
     uses: [
       "Steers your plan: what you work on each day, and what ExecEngine brings you.",
@@ -412,29 +421,7 @@ function lowerFirst(text: string) {
   return text.charAt(0).toLowerCase() + text.slice(1);
 }
 
-/** A question as the advisor asks it in the drawer. */
-const asAgent = (q: DeeperQuestion) => ({
-  id: q.id,
-  ask: q.ask.replace(" Pick up to three.", ""),
-  options: q.options,
-  max: q.max,
-  react: (answer: string) => q.reacts[answer] ?? q.heard,
-});
 
-/** Eric's questions, for I can't decide. */
-const AGENT_QUESTIONS = COPY.deeper.questions.map(asAgent);
-
-/** Erik Lite: what Add Details asks about, in order. */
-const DETAIL_TOPICS = ["strengths", "impact", "obstacle"] as const;
-/** Their names on the Refine It sheet. */
-const REFINE_TOPICS: Record<(typeof DETAIL_TOPICS)[number], string> = {
-  strengths: "Core Strengths",
-  impact: "Leadership Impact",
-  obstacle: "Biggest Obstacles",
-};
-
-/** Every question going deeper can ask, Eric's first. */
-const ALL_DEEPER: DeeperQuestion[] = [...COPY.deeper.questions, ...COPY.deeper.broader];
 
 /** Her statement, in her voice: "I'm a director, with fourteen years in operations, and I want to
  *  take on a bigger leadership role." Without a role it starts from her record or her direction.
@@ -455,9 +442,6 @@ export function statementFor(role: string, direction: string, tenure?: string): 
 function reducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
-
-/** Reading a resume takes a little longer. */
-const READ_MS = 1600;
 
 export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: NorthStarAnswers) => void }) {
   // The two questions, open together; then the advisor's conversation.
@@ -485,19 +469,15 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   const [step, setStep] = useState<Step>("gathered");
   // While ExecEngine writes her north star, between Continue and the screen.
   const [thinking, setThinking] = useState(false);
-  const [resume, setResume] = useState(false);
-  const [reading, setReading] = useState(false);
-  const resumeBox = useRef<HTMLDivElement>(null);
+  // Erik Lite (Erik, 3 Dec): she adds as many files as she likes, then Done; each comes back with a check.
+  const [files, setFiles] = useState<string[]>([]);
+  const [upload, setUpload] = useState<"adding" | "read">("adding");
+  const resume = upload === "read";
+  const resumeBox = useRef<HTMLUListElement>(null);
   const dropButton = useRef<HTMLButtonElement>(null);
-  // Steps 5 and 6: her statement once she has gone deeper or edited it, the answers going deeper
-  // gave, and the drawer that asks them (a new round each time it opens).
+  // Her statement once she has edited it.
   const [shaped, setShaped] = useState<string | null>(null);
-  const [sharpened, setSharpened] = useState<Record<string, string[]>>({});
-  const [refineOpen, setRefineOpen] = useState(false);
-  // A new sheet each time it opens, starting from what she picked last time.
-  const [round, setRound] = useState(0);
   const card = useRef<HTMLElement>(null);
-  const deeperButton = useRef<HTMLButtonElement>(null);
 
   const role = roleText.trim();
   const deeperCard = useRef<HTMLButtonElement>(null);
@@ -524,28 +504,43 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
 
   function handOver() {
     // While ExecEngine writes, the constellation plays in a modal over her answers, blurred behind it.
+    // Written fresh each time, so after Previous an earlier edit doesn't hide what she changed.
+    setShaped(null);
     setStep("gathered");
     if (reducedMotion()) return land();
     setThinking(true);
     landTimer.current = window.setTimeout(land, MOMENT_MS);
   }
 
-  /** A stand-in for the file picker: the prototype reads nothing, so choosing "attaches" a sample. */
-  function addResume() {
-    setReading(true);
-    const done = () => {
-      setReading(false);
-      setResume(true);
-      window.requestAnimationFrame(() => resumeBox.current?.focus());
-    };
-    if (reducedMotion()) return done();
-    window.setTimeout(done, READ_MS);
+  /** A stand-in for the file picker: the prototype reads nothing, so choosing "attaches" the next sample. */
+  function addFile() {
+    setFiles((all) => {
+      const samples = COPY.resume.samples;
+      const next = samples.find((name) => !all.includes(name)) ?? `LinkedIn profile ${all.length}.png`;
+      return [...all, next];
+    });
   }
 
-  function removeResume() {
-    setResume(false);
-    window.requestAnimationFrame(() => dropButton.current?.focus());
+  /** Remove, before or after Done (Erik, 3 Dec). Once uploaded, focus stays on the list; with
+   *  the last one gone, she is back to choosing files. */
+  function removeFile(name: string) {
+    const left = files.filter((f) => f !== name);
+    setFiles(left);
+    if (upload === "read") saveProfileFiles(left);
+    if (left.length === 0) setUpload("adding");
+    window.requestAnimationFrame(() =>
+      (upload === "read" && left.length > 0 ? resumeBox.current : dropButton.current)?.focus(),
+    );
   }
+
+  /** Done: her files, each checked, and they take focus. */
+  function readFiles() {
+    setUpload("read");
+    // Kept for her Library and her Positioning Statement.
+    saveProfileFiles(files);
+    window.requestAnimationFrame(() => resumeBox.current?.focus());
+  }
+
 
   // The statement is the moment: the card comes into view and takes focus, so it is read whole.
   // Editing, the sentence's field takes focus.
@@ -567,31 +562,23 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   const said = direction ? sharpenedFor({ role, direction, picks, typed, record }, deeper) : "";
   const statement = shaped ?? said;
   const stated = talking && !thinking && (step === "done" || step === "editing");
-  // Erik Lite: Refine It asks Core Strengths, Leadership Impact and Biggest Obstacles, in that
-  // order, on one sheet (Erik, 2 Dec). Each can be left blank.
-  const refineQuestions = DETAIL_TOPICS.map((id) => ALL_DEEPER.find((q) => q.id === id)!).map((q) => ({
-    id: q.id,
-    topic: REFINE_TOPICS[q.id as (typeof DETAIL_TOPICS)[number]],
-    ask: q.ask.replace(" Pick up to three.", ""),
-    options: q.options,
-  }));
-
-  function openRefine() {
-    setRound((n) => n + 1);
-    setRefineOpen(true);
+  // Erik Lite (Erik, 3 Dec): Refine It is gone. Edit opens the statement in place, to change by hand.
+  const [draft, setDraft] = useState("");
+  function startEdit() {
+    setDraft(statement);
+    setStep("editing");
   }
-
-  /** Her north star written fresh from everything she has said, these answers included. */
-  function saveRefine(answers: Record<string, string[]>) {
-    const next = { ...sharpened };
-    for (const id of DETAIL_TOPICS) {
-      if (answers[id]?.length) next[id] = answers[id];
-      else delete next[id];
-    }
-    setSharpened(next);
-    setShaped(sharpenedFor({ role, direction, picks, typed, record }, { ...deeper, ...next }));
-    setRefineOpen(false);
+  function saveEdit() {
+    const text = draft.trim();
+    if (!text) return;
+    setShaped(text);
     setStep("done");
+  }
+  /** Previous: back to where she wants to go, with her answers as she left them. */
+  function goBack() {
+    setTalking(false);
+    setStep("gathered");
+    advance("go");
   }
 
   // Her resume, optional, on the screen about where she is now.
@@ -601,49 +588,61 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
         <h2 className="field__label" id="north-resume-label">
           {COPY.resume.ask}
         </h2>
-        <p className="field__hint">{COPY.optional}</p>
       </div>
       <div aria-live="polite">
-        {resume ? (
-          <div className="north__resume-read" ref={resumeBox} tabIndex={-1}>
-            <div className="north__resume-file">
-              <Icon name="document" />
-              <span className="north__resume-name">{COPY.resume.file}</span>
-              <button type="button" className="link north__resume-remove" onClick={removeResume} aria-label={COPY.resume.removeLabel}>
-                {COPY.resume.remove}
-              </button>
-            </div>
-            <p className="north__resume-lead">{COPY.resume.read}</p>
-            <ul className="north__facts">
-              {COPY.resume.facts.map((fact, index) => (
-                <li key={fact} className="north__line north__line--quiet" style={{ "--i": index } as CSSProperties}>
-                  {fact}
+        {upload === "read" ? (
+          <ul className="north__files" ref={resumeBox} tabIndex={-1} aria-label={COPY.resume.uploadedLabel}>
+            {files.map((name, index) => (
+              <li key={name} className="north__resume-file north__file north__file--done" style={{ "--i": index } as CSSProperties}>
+                <span className="north__file-check">
+                  <Icon name="check" />
+                  <span className="u-visually-hidden">{COPY.resume.uploaded}</span>
+                </span>
+                <Icon name={name.endsWith(".pdf") ? "document" : "image"} />
+                <span className="north__resume-name">{name}</span>
+                <button type="button" className="link north__resume-remove" onClick={() => removeFile(name)} aria-label={COPY.resume.removeLabel(name)}>
+                  {COPY.resume.remove}
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+      {upload === "adding" ? (
+        <div className="north__upload">
+          {files.length > 0 ? (
+            <ul className="north__files">
+              {files.map((name) => (
+                <li key={name} className="north__resume-file north__file">
+                  <Icon name={name.endsWith(".pdf") ? "document" : "image"} />
+                  <span className="north__resume-name">{name}</span>
+                  <button type="button" className="link north__resume-remove" onClick={() => removeFile(name)} aria-label={COPY.resume.removeLabel(name)}>
+                    {COPY.resume.remove}
+                  </button>
                 </li>
               ))}
             </ul>
-          </div>
-        ) : reading ? (
-          <p className="north__resume-reading">
-            {COPY.resume.reading}
-            <span aria-hidden="true" className="north__dots">
-              <span />
-              <span />
-              <span />
-            </span>
-          </p>
-        ) : null}
-      </div>
-      {resume || reading ? null : (
-        <div className="north__upload">
-          <button type="button" ref={dropButton} className="north__drop" aria-describedby="north-upload-note" onClick={addResume}>
-            <Icon name="upload" />
-            {COPY.resume.choose}
+          ) : null}
+          <button
+            type="button"
+            ref={dropButton}
+            className={`north__drop${files.length > 0 ? " north__drop--more" : ""}`}
+            aria-describedby="north-upload-note"
+            onClick={addFile}
+          >
+            <Icon name={files.length > 0 ? "plus" : "upload"} />
+            {files.length > 0 ? COPY.resume.addAnother : COPY.resume.choose}
           </button>
+          {files.length > 0 ? (
+            <Button variant="secondary" fullWidth onClick={readFiles}>
+              {COPY.resume.done}
+            </Button>
+          ) : null}
           <p className="north__note" id="north-upload-note">
             {COPY.resume.note}
           </p>
         </div>
-      )}
+      ) : null}
     </section>
   );
 
@@ -665,8 +664,13 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
       }
     : stated && step === "done"
       ? {
-          primaryLabel: COPY.start,
-          onPrimary: () => onDone({ role, direction, source, deeper: { ...deeper, ...sharpened }, resume, statement }),
+          foot: (
+            <StageNav
+              label={COPY.start}
+              onNext={() => onDone({ role, direction, source, deeper, resume, statement })}
+              onPrevious={goBack}
+            />
+          ),
         }
       : {};
 
@@ -711,13 +715,33 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
           <h2 className="north__label" id="north-statement-label">
             {COPY.statement.label}
           </h2>
-          <p className="north__statement" key={statement}>
+          {step === "editing" ? (
+            <div className="north__edit">
+              <Input
+                multiline
+                label={COPY.build.editLabel}
+                className="north__edit-field"
+                value={draft}
+                onChange={(event) => setDraft(event.target.value)}
+              />
+              <div className="north__edit-actions">
+                <Button variant="primary" onClick={saveEdit} disabled={!draft.trim()}>
+                  {COPY.build.save}
+                </Button>
+                <Button variant="secondary" onClick={() => setStep("done")}>
+                  {COPY.build.cancel}
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <p className="north__statement" key={statement}>
               {statement.split(" ").map((word, index) => (
                 <span key={index} style={{ "--i": index } as CSSProperties}>
                   {word}{" "}
                 </span>
               ))}
-          </p>
+            </p>
+          )}
           <h3 className="north__label">{COPY.statement.usesLabel}</h3>
           <ul className="north__uses">
             {COPY.statement.uses.map((use, index) => (
@@ -727,14 +751,11 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
             ))}
           </ul>
           {stated && step === "done" ? (
-            // Erik Lite: inside the box, at its foot, centred: Refine It, the one way to add to it
-            // here (Erik, 2 Dec). Get started is the button under the box.
+            // Erik Lite: inside the box, at its foot, centred: Edit (Erik, 3 Dec).
             <div className="north__statement-actions">
-              <button type="button" ref={deeperButton} className="north__deeper-link" aria-haspopup="dialog" onClick={openRefine}>
-                <span className="north__deeper-spark" aria-hidden="true">
-                  <Icon name="spark" size={16} />
-                </span>
-                {COPY.build.deeper}
+              <button type="button" className="link north__edit-link" onClick={startEdit}>
+                <Icon name="pencil" size={16} />
+                {COPY.build.edit}
               </button>
             </div>
           ) : null}
@@ -771,11 +792,11 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
             />
             <fieldset className="north__suggest">
               <legend className="u-visually-hidden">{COPY.direction.suggestLabel}</legend>
-              {(showMore ? DIRECTIONS : DIRECTION_PROMPTS_C1).map((prompt, index) => (
+              {(showMore ? DIRECTIONS : FIRST_DIRECTIONS).map((prompt, index) => (
                 <button
                   key={prompt.id}
                   type="button"
-                  className={index >= DIRECTION_PROMPTS_C1.length ? "choice-pill north__more-pill" : "choice-pill"}
+                  className={index >= FIRST_DIRECTIONS.length ? "choice-pill north__more-pill" : "choice-pill"}
                   aria-pressed={picks.includes(prompt.text)}
                   onClick={() => togglePick(prompt.text)}
                 >
@@ -829,20 +850,6 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
         </div>
       )}
 
-      {talking ? (
-        <>
-          {/* Refine It: three questions on a sheet from the foot of the screen (Erik, 2 Dec). */}
-          <NorthStarRefine
-            key={`refine-${round}`}
-            open={refineOpen}
-            questions={refineQuestions}
-            initial={sharpened}
-            onClose={() => setRefineOpen(false)}
-            onSave={saveRefine}
-            returnFocusTo={() => card.current}
-          />
-        </>
-      ) : null}
     </GuidePage>
   );
 }

@@ -71,6 +71,28 @@ const STRENGTHS: Record<string, { who: string; asset: string }> = {
 
 const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
+/** Erik Lite (Erik, 3 Dec): her own words mid-sentence. "I" stays a capital, and the full stop goes. */
+const inLine = (text: string) => {
+  const t = text.trim().replace(/[.!]+$/, "");
+  return /^I(\s|’|')/.test(t) ? t : lowerFirst(t);
+};
+/** Her own words as a sentence of their own. */
+const asSentence = (text: string) => {
+  const t = text.trim();
+  return /[.!?]$/.test(t) ? t : `${t}.`;
+};
+/** Her answers that aren't one of the options, i.e. typed in her own words. */
+const ownWords = (picks: readonly string[] | undefined, table: Record<string, unknown>) =>
+  (picks ?? []).filter((p) => !(p in table));
+const GROWTH_OPTIONS = new Set([
+  "Strategic thinking",
+  "Executive presence",
+  "Influence without authority",
+  "Building a stronger team",
+  "Commercial and financial sense",
+  "Speaking to the board and C-suite",
+]);
+
 function list(items: readonly string[]): string {
   return items.length > 1 ? `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}` : (items[0] ?? "");
 }
@@ -85,6 +107,21 @@ function first<T>(picks: readonly string[] | undefined, table: Record<string, T>
  * matters, the asset she has, and what her plan will lean on.
  */
 export function readFor(answers: Answers): string[] {
+  // Erik Lite: the questions are open, so most answers are her own words. Those are read back,
+  // briefly, rather than matched to a name.
+  const saidObstacle = ownWords(answers.obstacle, OBSTACLES)[0];
+  const saidGoal = ownWords(answers.success, GOALS)[0];
+  const saidImpact = ownWords(answers.impact, STRENGTHS)[0];
+  const saidGrowth = (answers.growth ?? []).some((g) => !GROWTH_OPTIONS.has(g));
+  if (saidObstacle || saidGoal || saidImpact || saidGrowth) {
+    const lines = ["Here’s my read."];
+    if (saidObstacle)
+      lines.push(`What’s in your way: ${inLine(saidObstacle)}. That’s more common at your level than it feels, and naming it is where a plan starts.`);
+    if (saidGoal) lines.push(`A year from now, success looks like this: ${inLine(saidGoal)}. That’s specific enough to plan around.`);
+    if (saidImpact) lines.push("Your leadership impact is the story to lead with, and most people at your level undersell it.");
+    if (saidGrowth) lines.push("Your growth goals tell me how we’ll get there, a little each day.");
+    return lines;
+  }
   const obstacle = first(answers.obstacle, OBSTACLES) ?? NO_OBSTACLE;
   const strength = first(answers.impact, STRENGTHS);
   const goal = first(answers.success, GOALS);
@@ -114,20 +151,20 @@ const DIRECTIONS: Record<string, Obstacle> = {
     insight: "Being seen as an executive is less about your results than how you talk about them: the why, the trade-offs, the bigger picture.",
     lever: "talking about my work the way executives do",
   },
-  "Nail an upcoming presentation": {
-    name: "one moment to land",
-    insight: "A big moment rewards preparation more than polish. Know the one thing you want the room to remember, and build everything around it.",
-    lever: "preparing for it around the one thing I want remembered",
+  "Get ready for my next big role": {
+    name: "getting ready for what’s next",
+    insight: "The next big role usually goes to someone who already looks ready for it. That means building the experience and the reputation before the opening, not after.",
+    lever: "building the experience and the reputation before the opening",
   },
   "Make a move within my company": {
     name: "moving inside",
     insight: "Moves inside a company happen through people more than postings. Someone on the other side has to know your name before a role opens.",
     lever: "getting known on the other side before a role opens",
   },
-  "Lead a bigger organization": {
-    name: "ready to run more",
-    insight: "Leading a bigger organization means leading through other leaders. The proof is doing that at the scale you have now.",
-    lever: "leading through other leaders at the scale I have now",
+  "Become a thought leader": {
+    name: "a voice worth following",
+    insight: "Thought leaders aren’t the people with the most opinions. They’re the ones with one clear point of view, shared often enough that people come to them for it.",
+    lever: "sharpening one point of view and sharing it often",
   },
   "Carry more weight where I am": {
     name: "more say, right where you are",
@@ -168,9 +205,9 @@ const NOW: Record<string, string> = {
   "Reach the C-suite within three years": "Now I’m aiming for the top table, within three years",
   "Take on a bigger leadership role": "Now I’m ready for more scope and a bigger leadership role",
   "Be seen as an executive": "Now I’m ready to be seen as an executive",
-  "Nail an upcoming presentation": "Now I have one big moment to land: an upcoming presentation",
+  "Get ready for my next big role": "Now I’m getting ready for my next big role",
   "Make a move within my company": "Now I’m ready to make my move within the company",
-  "Lead a bigger organization": "Now I’m ready to lead a bigger organization",
+  "Become a thought leader": "Now I’m ready to become a thought leader",
   "Carry more weight where I am": "Now I want to carry more weight, right where I am",
 };
 
@@ -224,6 +261,8 @@ export function sharpenedFor(
     lines.push(sentence(strength.asset.replace(/^you /, "I ").replace(/\byou\b/g, "me")));
   }
   if (base.record || strength) lines.push("My record speaks for itself.");
+  const saidImpact = ownWords(answers.impact, STRENGTHS)[0];
+  if (saidImpact) lines.push(asSentence(saidImpact));
   const core = answers.strengths ?? [];
   if (core.length) lines.push(`My core ${core.length > 1 ? "strengths are" : "strength is"} ${list(core.map(lowerFirst))}.`);
   const known = answers.known?.[0];
@@ -244,18 +283,24 @@ export function sharpenedFor(
   // What she has added.
   const goal = first(answers.success, GOALS);
   const when = answers.when?.[0];
+  const saidGoal = ownWords(answers.success, GOALS)[0];
   if (goal) lines.push(`A year from now, I’ll ${goal}.`);
+  else if (saidGoal) lines.push(`A year from now: ${inLine(saidGoal)}.`);
   else if (when && when !== "No set date") lines.push(`I want to get there ${lowerFirst(when)}.`);
   const obstacles = answers.obstacle ?? [];
   if (obstacles.length) {
     // Where she'll focus: the first of them ExecEngine has words for.
     const lever = obstacles.map((o) => OBSTACLES[o]?.lever).find(Boolean);
-    const held = list(obstacles.map((o) => HELD_BACK[o] ?? lowerFirst(o)));
+    const held = list(obstacles.map((o) => HELD_BACK[o] ?? inLine(o)));
     lines.push(`What’s held me back: ${held}.${lever ? ` So I’ll focus on ${lever}.` : ""}`);
   }
   const decides = answers.decides?.[0];
   if (decides && DECIDES[decides]) lines.push(`${DECIDES[decides]}, so that’s who I’ll bring along.`);
-  if (answers.growth?.length) lines.push(`I’m building my ${list(answers.growth.map(lowerFirst))}.`);
+  const growth = answers.growth ?? [];
+  const listed = growth.filter((g) => GROWTH_OPTIONS.has(g));
+  const typedGrowth = growth.filter((g) => !GROWTH_OPTIONS.has(g));
+  if (listed.length) lines.push(`I’m building my ${list(listed.map(lowerFirst))}.`);
+  if (typedGrowth.length) lines.push(`My growth goals: ${list(typedGrowth.map(inLine))}.`);
 
   return lines.join(" ");
 }
