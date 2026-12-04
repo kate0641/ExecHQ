@@ -26,6 +26,18 @@ export const isSection = (id: string | null): id is SectionId => SECTIONS.some((
 /** The MVP's one page. */
 export const MVP_HREF = conceptHref("execengine-mvp", "home");
 
+/**
+ * The Workshop, set up for what she is making: an opportunity (`opp`) or where it's going
+ * (`target`). `from` is the section that sent her, so the Workshop can offer the way back.
+ */
+export function workshopHref({ opp, target, from }: { opp?: string; target?: string; from?: SectionId }): string {
+  const query = [opp ? `opp=${encodeURIComponent(opp)}` : target ? `target=${encodeURIComponent(target)}` : "", from && from !== "advisor" ? `from=${from}` : ""]
+    .filter(Boolean)
+    .map((q) => `&${q}`)
+    .join("");
+  return `${sectionHref("advisor")}${query}`;
+}
+
 /** Where a section lives: the MVP's page, with the section named. */
 export function sectionHref(id: SectionId): string {
   return id === "home" ? MVP_HREF : `${MVP_HREF}?tab=${id}`;

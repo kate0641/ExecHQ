@@ -13,7 +13,7 @@ import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
 import { dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
 import { toggleDeadline, toggleSaved, useHome } from "@/flows/execengine-mvp/store";
 import { OpportunityTakeover } from "@/flows/execengine-mvp/phone/home/OpportunityCard";
-import { sectionHref } from "@/flows/execengine-mvp/sections";
+import { workshopHref } from "@/flows/execengine-mvp/sections";
 import { FEED_KINDS, feedOn, type FeedEntry, type FeedKind } from "./feed";
 
 /**
@@ -191,7 +191,7 @@ function FeedRow({
     else if (o.date) meta.push({ icon: "calendar", text: o.date });
     actions = (
       <>
-        <Link href={`${sectionHref("advisor")}&opp=${o.id}`} className="btn btn--primary btn--sm" aria-label={F.pitchName(F.pitch[o.pitch], o.name)}>
+        <Link href={workshopHref({ opp: o.id, from: "insights" })} className="btn btn--primary btn--sm" aria-label={F.pitchName(F.pitch[o.pitch], o.name)}>
           {F.pitch[o.pitch]}
         </Link>
         <button
@@ -217,7 +217,7 @@ function FeedRow({
     meta = [{ icon: "pencil", text: `${COPY.startFrom}: “${p.opener}”` }];
     actions = (
       <>
-        <Link href={`${sectionHref("advisor")}&target=${encodeURIComponent("LinkedIn post")}`} className="btn btn--primary btn--sm" aria-label={COPY.writeItName(p.title)}>
+        <Link href={workshopHref({ target: "LinkedIn post", from: "insights" })} className="btn btn--primary btn--sm" aria-label={COPY.writeItName(p.title)}>
           {COPY.writeIt}
         </Link>
         {save(p.title)}

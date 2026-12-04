@@ -8,7 +8,7 @@ import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { INSIGHTS_COPY, type Opportunity } from "@/mock/eric";
-import { sectionHref } from "@/flows/execengine-mvp/sections";
+import { workshopHref } from "@/flows/execengine-mvp/sections";
 import { photoOf } from "@/flows/execengine-mvp/photos";
 import { HOME_COPY as C } from "./home-days";
 import { toggleDeadline, toggleSaved, useHome } from "@/flows/execengine-mvp/store";
@@ -34,7 +34,7 @@ function ActionButtons({ o, more }: { o: Opportunity; more?: ReactNode }) {
   const isSaved = o.dueOn ? home.deadlines.some((d) => d.id === o.id) : home.saved.includes(o.id);
   return (
     <>
-      <Link href={`${sectionHref("advisor")}&opp=${o.id}`} className="btn btn--primary btn--md" aria-label={F.pitchName(F.pitch[o.pitch], o.name)}>
+      <Link href={workshopHref({ opp: o.id, from: "home" })} className="btn btn--primary btn--md" aria-label={F.pitchName(F.pitch[o.pitch], o.name)}>
         {F.pitch[o.pitch]}
       </Link>
       <button

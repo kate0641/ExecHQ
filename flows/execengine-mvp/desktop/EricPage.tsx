@@ -10,7 +10,7 @@ import { TITLE_ID } from "@/flows/playbook/usePlaybookPage";
 import { useLoop } from "@/lib/loop-store";
 import { ERIC_COPY } from "@/mock/eric";
 import { desktopDeadlines, replaceDeadlines, toggleSaved, useHome, type DesktopDeadline } from "@/flows/execengine-mvp/store";
-import { LISTED, isSection, sectionHref, type SectionId } from "@/flows/execengine-mvp/sections";
+import { LISTED, isSection, sectionHref, workshopHref, type SectionId } from "@/flows/execengine-mvp/sections";
 import { HomeToday } from "@/flows/execengine-mvp/phone/home/PhoneHome";
 import { initials } from "@/components/navigation/MenuBar";
 import { Workshop } from "@/flows/execengine-mvp/phone/workshop/Workshop";
@@ -56,8 +56,8 @@ export function DesktopFrame() {
     // The Workshop reads what it's for from the address, as on the phone: an opportunity
     // (`&opp=`) or where it's going (`&target=`).
     if (to.tab === "advisor") {
-      const query = to.from ? `&opp=${encodeURIComponent(to.from)}` : to.target ? `&target=${encodeURIComponent(to.target)}` : "";
-      router.push(`${sectionHref("advisor")}${query}`, { scroll: false });
+      const here = params.get("tab");
+      router.push(workshopHref({ opp: to.from, target: to.target, from: here && isSection(here) ? here : "home" }), { scroll: false });
     } else setEricTab(to.tab);
     const workshop = to.tab === "advisor" && focusId === "eric-panel-heading";
     setArrived((n) => ({ n: n.n + 1, id: workshop ? "ework-heading" : focusId }));

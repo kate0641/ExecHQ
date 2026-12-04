@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BuilderStep } from "@/components/playbook/BuilderStep";
@@ -16,6 +17,7 @@ import { OPPORTUNITIES, PITCH_BUILDER as B, PITCH_TARGETS, pitchDraft, revise, t
 import { FORMATS, KIND_DETAILS, KINDS, kindOf, targetOf, type Kind } from "./kinds";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
 import { toggleDraft, useHome } from "@/flows/execengine-mvp/store";
+import { SECTIONS, sectionHref } from "@/flows/execengine-mvp/sections";
 import { useDictation } from "@/flows/execengine-mvp/onboarding/shared/useDictation";
 import { VOICE } from "@/flows/execengine-mvp/voice-samples";
 
@@ -37,7 +39,6 @@ import { VOICE } from "@/flows/execengine-mvp/voice-samples";
 
 
 const COPY = {
-  used: ["Your perspective", "Leadership Impact", "Core Strengths", "Your goals"],
   eyebrow: "Workshop",
   builder: "Workshop",
   heading: "What will you put out there?",
@@ -46,7 +47,7 @@ const COPY = {
   steps: ["What’s it for?", "What’s it about?", "What do you want to say?", "Shape it"],
   kind: "What kind?",
   theme: "Theme",
-  themeHint: "In a few words.",
+  themeHint: "In a few words",
   themePlaceholder: "e.g. Growing a team from within",
   source: "Source or inspiration (optional)",
   sourceHint: "Paste the call for pitches, a link, or a post you’re answering.",
@@ -62,7 +63,9 @@ const COPY = {
   changeName: (step: string) => `Change: ${step}`,
   withSource: "with a source",
   other: "Other",
-  ownAudience: "Who is it for?",
+  ownAudience: "Who’s it for?",
+  ownTone: "What tone?",
+  ownTonePlaceholder: "e.g. Dry and a little funny",
   ownAudiencePlaceholder: "e.g. Heads of analytics",
   pitching: "Pitching",
   startFresh: "Start fresh",
@@ -71,16 +74,24 @@ const COPY = {
   open: "Open",
   openName: (title: string) => `Open your draft: ${title}`,
   draftFor: (name: string) => `For ${name}`,
-  usedSource: "Your source",
   keep: "Save to Library",
   kept: "Saved to Library",
   keptNote: "It’s in your Library, ready when you are.",
+  /** The draft's label: no version on the first, then which one it is. */
+  draftLabel: (n: number) => (n === 1 ? B.draftLabel : `${B.draftLabel} · Version ${n}`),
+  copy: "Copy",
+  copied: "Copied to your clipboard.",
+  copyName: (title: string) => `Copy your draft: ${title}`,
+  changeNote: "Anything else to change?",
+  /** Back to where she came from, when another page sent her here. */
+  back: (where: string) => `Back to ${where}`,
+  backLabel: "Back",
 };
 
 /** Step 3, said for what it's for: a post is her take, a pitch an idea and the story behind it. */
 const SAY: Record<Kind, { hint: string; placeholder: string }> = {
   Post: {
-    hint: "Your take, in your own words. As much or as little as you like.",
+    hint: "Your take, in your own words, as much or as little as you like",
     placeholder: "e.g. Most dashboards count what’s easy, not what moves the business…",
   },
   Pitch: {
@@ -132,6 +143,9 @@ export function Workshop() {
   const opp = OPPORTUNITIES.find((o) => o.id === params.get("opp"));
   const known = opp ? FROM_LISTING[opp.id] : undefined;
   const asked = params.get("target");
+  // The page that sent her here, when another one did: the way back.
+  const fromId = params.get("from");
+  const from = fromId && fromId !== "advisor" ? SECTIONS.find((sec) => sec.id === fromId) : undefined;
   const home = useHome();
 
   const firstTarget: Kind | "" = opp?.pitch ? kindOf(opp.pitch) : isTarget(asked) ? kindOf(asked) : KINDS.find((k) => k === asked) ?? "";
@@ -142,6 +156,10 @@ export function Workshop() {
   const [say, setSay] = useState("");
   const sayDictation = useDictation(say, setSay, VOICE.say);
   const [tone, setTone] = useState("");
+  // Other: a tone she names herself.
+  const [ownTone, setOwnTone] = useState("");
+  const otherTone = tone === COPY.other;
+  const toneIs = otherTone ? ownTone.trim() : tone;
   const [audience, setAudience] = useState(known?.audience ?? "");
   // Other: an audience she names herself.
   const [ownAudience, setOwnAudience] = useState("");
@@ -177,13 +195,13 @@ export function Workshop() {
     1: Boolean(target && format),
     2: Boolean(theme.trim()),
     3: Boolean(say.trim()),
-    4: Boolean(tone && audienceIs),
+    4: Boolean(toneIs && audienceIs),
   };
   const summary: Record<StepN, string> = {
     1: target ? `${target} · ${format}` : "",
     2: `${theme.trim()}${source.trim() ? ` · ${COPY.withSource}` : ""}`,
     3: clip(say.trim()),
-    4: [tone, audienceIs].filter(Boolean).join(" · "),
+    4: [toneIs, audienceIs].filter(Boolean).join(" · "),
   };
 
   /** Into view in the phone's own scroller, and focus on the step's heading. */
@@ -231,7 +249,7 @@ export function Workshop() {
   function build() {
     if (!target || !([1, 2, 3, 4] as StepN[]).every((n) => done[n])) return;
     const to = targetOf(target, format);
-    const written = pitchDraft({ target: to, theme: nearestTheme(theme), tone, format, audience: audienceIs, perspective: say });
+    const written = pitchDraft({ target: to, theme: nearestTheme(theme), tone: toneIs, format, audience: audienceIs, perspective: say });
     setWriting(true);
     setChanges([]);
     setNote("");
@@ -255,6 +273,17 @@ export function Workshop() {
     });
     setChanges([]);
     setNote("");
+  }
+
+  // Copy: the title and the draft, as text she can paste anywhere.
+  const [copied, setCopied] = useState(false);
+  const copyTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(copyTimer.current), []);
+  function copyDraft(d: Draft) {
+    void navigator.clipboard?.writeText([d.title, ...d.paragraphs].join("\n\n")).catch(() => undefined);
+    setCopied(true);
+    window.clearTimeout(copyTimer.current);
+    copyTimer.current = window.setTimeout(() => setCopied(false), 4000);
   }
 
   const kept = draft ? home.drafts.find((d) => d.id === draft.id) : undefined;
@@ -293,6 +322,14 @@ export function Workshop() {
 
   return (
     <div className="ehome ework">
+      {from ? (
+        <nav className="ework__back" aria-label={COPY.backLabel}>
+          <Link className="link" href={sectionHref(from.id)}>
+            <Icon name="chevron-left" size={16} />
+            {COPY.back(from.label)}
+          </Link>
+        </nav>
+      ) : null}
       <header className="ehome__head">
         <p className="ehome__eyebrow">
           <Icon name="spark" size={16} />
@@ -305,7 +342,8 @@ export function Workshop() {
       </header>
 
       <section className="ework__builder card" aria-labelledby="ework-builder" ref={builder}>
-        <h2 className="ehome__section-title" id="ework-builder">
+        {/* The page already says Workshop, over its question; the builder's heading is for screen readers. */}
+        <h2 className="u-visually-hidden" id="ework-builder">
           {COPY.builder}
         </h2>
         {opp ? (
@@ -378,7 +416,8 @@ export function Workshop() {
         {step(
           4,
           <>
-            <Select label={B.tone.label} placeholder={B.choose} options={B.tone.options} value={tone} onChange={(e) => setTone(e.target.value)} />
+            <Select label={B.tone.label} placeholder={B.choose} options={[...B.tone.options, COPY.other]} value={tone} onChange={(e) => setTone(e.target.value)} />
+            {otherTone ? <Input label={COPY.ownTone} placeholder={COPY.ownTonePlaceholder} value={ownTone} onChange={(event) => setOwnTone(event.target.value)} /> : null}
             <Select label={B.audience.label} placeholder={B.choose} options={[...B.audience.options, COPY.other]} value={audience} onChange={(e) => setAudience(e.target.value)} />
             {other ? <Input label={COPY.ownAudience} placeholder={COPY.ownAudiencePlaceholder} value={ownAudience} onChange={(event) => setOwnAudience(event.target.value)} /> : null}
           </>,
@@ -390,7 +429,7 @@ export function Workshop() {
         <section className="ework__waiting card" aria-labelledby="ework-draft">
           <p className="ehome-card__eyebrow" id="ework-draft">
             <Icon name="document" size={16} />
-            {B.draftLabel} · {B.version(draft.version)}
+            {COPY.draftLabel(draft.version)}
           </p>
           <p className="ework__waiting-title">{draft.title}</p>
           <Button variant="secondary" size="sm" ref={opener} aria-label={COPY.openName(draft.title)} onClick={() => setOpen(true)}>
@@ -403,9 +442,7 @@ export function Workshop() {
         {draft ? (
           <>
             <div className="ehome-takeover__bar ework-draft__bar">
-              <p className="ehome-card__eyebrow">
-                {B.draftLabel} · {B.version(draft.version)}
-              </p>
+              <p className="ehome-card__eyebrow">{COPY.draftLabel(draft.version)}</p>
               <CloseButton className="ehome-sheet__close" label={COPY.close} onClick={() => setOpen(false)} />
             </div>
             <div className="ehome-takeover__body">
@@ -419,15 +456,11 @@ export function Workshop() {
                   <p key={p}>{p}</p>
                 ))}
               </div>
-              <p className="ework-draft__used">
-                <Icon name="spark" size={16} />
-                {B.usedLabel}: {[...(draft.source ? [COPY.usedSource] : []), ...COPY.used].join(" · ")}
-              </p>
               <div className="ework-draft__revise">
                 <ChipGroup label={B.feedback.label} note={B.feedback.quick} options={B.feedback.options} value={changes} max={B.feedback.options.length} onChange={setChanges} />
                 <div className="ework-draft__note" ref={noteBox}>
                   <Input
-                    label={B.feedback.note}
+                    label={COPY.changeNote}
                     placeholder={B.feedback.placeholder}
                     multiline
                     rows={1}
@@ -450,7 +483,11 @@ export function Workshop() {
                 <Icon name={isKept ? "check" : "bookmark"} size={16} />
                 {isKept ? COPY.kept : COPY.keep}
               </Button>
-              <output className="ework-draft__kept">{isKept ? COPY.keptNote : ""}</output>
+              <Button variant="secondary" aria-label={COPY.copyName(draft.title)} onClick={() => copyDraft(draft)}>
+                <Icon name="copy" size={16} />
+                {COPY.copy}
+              </Button>
+              <output className="ework-draft__kept">{copied ? COPY.copied : isKept ? COPY.keptNote : ""}</output>
             </div>
           </>
         ) : null}

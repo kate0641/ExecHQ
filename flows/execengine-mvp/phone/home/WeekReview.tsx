@@ -6,7 +6,7 @@ import { LineChart } from "@/components/charts/LineChart";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
 import { Icon } from "@/components/primitives/Icon";
-import { sectionHref } from "@/flows/execengine-mvp/sections";
+import { workshopHref } from "@/flows/execengine-mvp/sections";
 import { POST_VIEWS, WEEK_DAYS, WEEK_MADE, WEEK_REVIEW_COPY as C } from "./week-review";
 
 /**
@@ -109,7 +109,7 @@ export function WeekReview({ open, onClose }: { open: boolean; onClose: () => vo
             </section>
           </div>
           <div className="ehome-takeover__foot">
-            <Link className="btn btn--primary btn--md" href={`${sectionHref("advisor")}&target=${encodeURIComponent("LinkedIn post")}`}>
+            <Link className="btn btn--primary btn--md" href={workshopHref({ target: "LinkedIn post", from: "home" })}>
               {C.ideaAction}
             </Link>
           </div>

@@ -18,7 +18,7 @@ import { addOwn, removeOwn, toggleDraft, toggleSaved, useHome, type LogEntry, ty
 import { LogChat } from "@/flows/execengine-mvp/phone/home/LogChat";
 import { feedItem, type FeedItem } from "@/flows/execengine-mvp/phone/insights/feed";
 import { profileFileId, removeProfileFile, useProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
-import { sectionHref } from "@/flows/execengine-mvp/sections";
+import { sectionHref, workshopHref } from "@/flows/execengine-mvp/sections";
 
 /**
  * The Content Library on the phone, from Eric 12/2's reading pane. One list, newest
@@ -222,7 +222,7 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
         <h1 className="ehome__greeting">{LIB_COPY.heading}</h1>
         <p className="ehome__on-tap">{LIB_COPY.lead(rows.length)}</p>
         <div className="elib__head-actions">
-          <Link className="btn btn--primary btn--sm" href={sectionHref("advisor")}>
+          <Link className="btn btn--primary btn--sm" href={workshopHref({ from: "library" })}>
             <Icon name="plus" size={16} />
             {LIB_COPY.make}
           </Link>
@@ -460,7 +460,7 @@ export function rowParts(
       );
       foot = (
         <>
-          <Link className="btn btn--primary btn--md" href={`${sectionHref("advisor")}&opp=${item.opp.id}`}>
+          <Link className="btn btn--primary btn--md" href={workshopHref({ opp: item.opp.id, from: "library" })}>
             {LIB_COPY.pitch}
           </Link>
           {removeButton}
@@ -477,7 +477,7 @@ export function rowParts(
       );
       foot = (
         <>
-          <Link className="btn btn--primary btn--md" href={`${sectionHref("advisor")}&target=${encodeURIComponent("LinkedIn post")}`}>
+          <Link className="btn btn--primary btn--md" href={workshopHref({ target: "LinkedIn post", from: "library" })}>
             {LIB_COPY.writeIt}
           </Link>
           {removeButton}

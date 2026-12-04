@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { PresenceTab, type PresenceGo } from "@/flows/execengine-mvp/desktop/PresenceTab";
-import { sectionHref } from "@/flows/execengine-mvp/sections";
+import { sectionHref, workshopHref } from "@/flows/execengine-mvp/sections";
 
 /**
  * Presence & Signal Data on the tablet and phone: the desktop's, in one column. Her Positioning
@@ -13,7 +13,7 @@ export function PhonePresence() {
   const router = useRouter();
   function go(to: PresenceGo) {
     if (to.tab === "insights") return router.push(sectionHref("insights"));
-    router.push(to.target ? `${sectionHref("advisor")}&target=${encodeURIComponent(to.target)}` : sectionHref("advisor"));
+    router.push(workshopHref({ target: to.target, from: "presence" }));
   }
   return (
     <div className="ehome mvp-presence">
