@@ -20,7 +20,6 @@ export interface FillFromFileProps {
     filledHeading: string;
     body: string;
     choose: string;
-    hint: string;
     reading: (fileName: string) => string;
     filled: (fileName: string) => string;
     undo: string;
@@ -40,7 +39,6 @@ export interface FillFromFileProps {
 export function FillFromFile({ status, fileName = "", onChoose, onUndo, labels, demo, className }: FillFromFileProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const headingId = useId();
-  const hintId = useId();
   return (
     <section className={["fill-file", className].filter(Boolean).join(" ")} aria-labelledby={headingId}>
       <div className="fill-file__top">
@@ -74,14 +72,10 @@ export function FillFromFile({ status, fileName = "", onChoose, onUndo, labels, 
               size="sm"
               className={["fill-file__choose", demo ? `is-${demo}` : null].filter(Boolean).join(" ")}
               onClick={() => inputRef.current?.click()}
-              aria-describedby={hintId}
             >
               <Icon name="upload" size={16} />
               {labels.choose}
             </Button>
-            <p className="fill-file__hint" id={hintId}>
-              {labels.hint}
-            </p>
           </>
         ) : null}
         <output className="fill-file__status" aria-live="polite">

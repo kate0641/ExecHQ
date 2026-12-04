@@ -205,7 +205,6 @@ export const FILL_FROM_FILE = {
   filledHeading: "Filled in for you",
   body: "Share a screenshot of your LinkedIn profile, your resume or a recent review, and ExecEngine fills in your core strengths and leadership impact. You can edit anything after.",
   choose: "Add a screenshot or file",
-  hint: "A picture, PDF or Word file.",
   reading: (file: string) => `Reading ${file}…`,
   filled: (file: string) => `Filled in from ${file}. Check your strengths and impact below, and edit anything that’s off.`,
   undo: "Undo",

@@ -20905,12 +20905,6 @@ ul.who-box__bullets {
   display: none;
 }
 
-.fill-file__hint {
-  margin: 0;
-  font-size: var(--text-xs);
-  color: var(--color-text-secondary);
-}
-
 .fill-file__undo {
   display: inline-flex;
   align-items: center;
@@ -20972,11 +20966,6 @@ ul.who-box__bullets {
 .eric-presence--mvp .who-box__add,
 .eric-presence--mvp .fill-file__choose {
   align-self: flex-end;
-}
-
-.eric-presence--mvp .fill-file__hint {
-  align-self: flex-end;
-  text-align: end;
 }
 
 /* Her direction and aspired role, in navy, first. */
