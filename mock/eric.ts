@@ -454,18 +454,24 @@ export const PITCH_BUILDER = {
   heading: "Pitch Builder",
   lead: "Say what you want to say. ExecEngine writes the rest from what it knows about you.",
   target: { label: "Where is it going?", details: { "LinkedIn post": "A post to your network", Stages: "A talk or panel", Shows: "A podcast or show", Press: "A journalist or outlet" } as Record<PitchTarget, string> },
-  /** Post or pitch (option 1, Kate 3 Dec): a post needs only her point; a pitch is always for a real opportunity. */
+  /** Post or pitch: a post needs only her point; a pitch also needs who it is for. */
   mode: { label: "What are you making?", post: "Write a post", pitch: "Pitch yourself" },
+  /** Who a pitch is for: her own words, or an example to start from. An opportunity she
+   *  taps on Insights arrives here already chosen. */
   who: {
     label: "Who’s it for?",
-    hint: "Opportunities matched to you on Insights.",
-    more: (n: number) => `Show all ${n}`,
-    fewer: "Show fewer",
-    missing: "Choose who it’s for.",
+    hint: "Name the event, show or person, or start from an example.",
+    placeholder: "e.g. The Planning Leaders Conference",
+    missing: "Say who it’s for.",
+    examples: "Or start from one of these",
+    own: "Someone else",
+    pitchingFor: "Pitching for",
+    change: "Change",
+    changeRest: " who it’s for",
     kinds: { event: "A talk", podcast: "A guest spot", article: "A column" } as Record<OpportunityKind, string>,
   },
-  /** Starting points for her point, each from one of her results: picking one fills the box. */
-  prompts: { label: "Or start from one of these", own: "In my own words", from: (result: string) => `From ${result}` },
+  /** Starting points for her point: each starts the sentence and she finishes it. */
+  prompts: { label: "Or start from one of these", own: "In my own words" },
   /** The end of every draft: copy it, keep it, or go back a version. */
   finish: {
     copy: "Copy",
@@ -569,30 +575,33 @@ const THEME_RESULTS: Record<string, string> = {
   "Lessons from a turnaround": "+40% qualified pipeline",
 };
 
-/** Starting points for "What's your point?", each from one of her results, and the story it brings. */
-export const POINT_PROMPTS: readonly { id: string; label: string; result: string; text: string; theme: string }[] = [
-  {
-    id: "stopped-reporting",
-    label: "The number we stopped reporting",
-    result: "+40% qualified pipeline",
-    text: "We stopped reporting click-through rate, and pipeline went up 40% anyway.",
-    theme: "Measuring what campaigns really do",
-  },
-  {
-    id: "one-good-quarter",
-    label: "Three teams, one good quarter",
-    result: "one calendar, three regions",
-    text: "Getting three teams to agree on what a good quarter looks like is harder than any calendar.",
-    theme: "Leading through change",
-  },
-  {
-    id: "real-decisions",
-    label: "Hand over real decisions early",
-    result: "2 people promoted",
-    text: "The people who’ll lead next are already on your team. Hand them real decisions early.",
-    theme: "Building a team from within",
-  },
+/** Starting points for "What's your point?": each starts the sentence and she finishes it. The story
+ *  it suggests is the one in her profile closest to that kind of point. */
+export const POINT_PROMPTS: readonly { id: string; label: string; text: string; theme: string }[] = [
+  { id: "get-wrong", label: "What people get wrong", text: "Most people in my field get this wrong: ", theme: "Measuring what campaigns really do" },
+  { id: "hard-lesson", label: "A lesson learned the hard way", text: "The hardest lesson I’ve learned is ", theme: "Lessons from a turnaround" },
+  { id: "heading", label: "Where things are heading", text: "In two years, my industry will ", theme: "Where AdTech is heading" },
+  { id: "differently", label: "What I’d do differently", text: "If I started again, I would ", theme: "Leading through change" },
 ];
+
+/** Who a pitch is for, as examples to start from: each fills the box. */
+export const WHO_EXAMPLES: readonly { id: string; label: string; text: string; format?: string }[] = [
+  { id: "conference", label: "A conference talk", text: "The organisers of a marketing conference" },
+  { id: "panel", label: "An industry panel", text: "The host of an industry panel", format: "Panel pitch" },
+  { id: "podcast", label: "A podcast", text: "The host of a business podcast" },
+  { id: "journalist", label: "A trade journalist", text: "A journalist who covers my industry" },
+];
+
+/** What kind of pitch she is writing, from who she says it is for. */
+export const pitchKind = (who: string): PitchTarget =>
+  /podcast|show|episode|radio|interview/i.test(who)
+    ? "Shows"
+    : /journalist|editor|reporter|press|magazine|newspaper|publication|column|outlet|newsletter/i.test(who)
+      ? "Press"
+      : "Stages";
+
+/** Who it is for, mid-sentence: "For the organisers of…", but "For Planning Leaders…". */
+export const forWho = (who: string) => `For ${/^(The|A|An) /.test(who) ? who.charAt(0).toLowerCase() + who.slice(1) : who}`;
 
 /** Who a piece is for when nothing else says, by where it is going. */
 export const DEFAULT_AUDIENCE: Record<PitchTarget, string> = {

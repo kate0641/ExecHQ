@@ -21203,19 +21203,10 @@ ul.who-box__bullets {
   align-items: start;
 }
 
-/* Who a pitch is for: the first few opportunities, then all of them. */
-.studio-who {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2xs);
-}
-
-.studio-who > fieldset {
-  align-self: stretch;
-}
-
-.studio-who__more {
+/* Putting aside the opportunity she came from Insights with. */
+.studio-for__change {
+  align-self: flex-start;
+  margin-top: var(--space-2xs);
   padding: 0;
   border: 0;
   background: none;
@@ -21228,16 +21219,16 @@ ul.who-box__bullets {
   cursor: pointer;
 }
 
-.studio-who__more:hover {
+.studio-for__change:hover {
   color: var(--color-text-link-hover);
 }
 
-.studio-who__more:focus-visible {
+.studio-for__change:focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
 }
 
-/* Her point, with starting points from her results under it. */
+/* Who it is for, and her point: a box in her own words, with starting points under it. */
 .studio-point {
   display: flex;
   flex-direction: column;

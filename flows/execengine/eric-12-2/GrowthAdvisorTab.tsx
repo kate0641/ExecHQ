@@ -13,7 +13,10 @@ import {
   SPARK_IDEAS,
   SPARKS_COPY as S,
   DEFAULT_AUDIENCE,
+  WHO_EXAMPLES,
+  forWho,
   pitchDraft,
+  pitchKind,
   revise,
   themeTitle,
   type PitchTarget,
@@ -23,9 +26,6 @@ import type { WrittenItem } from "./written";
 const one = (v: string) => (v ? [v] : []);
 const THEME_LIST = B.theme.options;
 const firstFormat = (t: PitchTarget) => B.format.options[t][0];
-/** What she can pitch for: every opportunity with someone to send it to (a reply post is a post). */
-const PITCHABLE = OPPORTUNITIES.filter((o) => o.pitch !== "LinkedIn post");
-const FIRST_FEW = 3;
 const oppLine = (o: (typeof OPPORTUNITIES)[number]) => [B.who.kinds[o.kind], o.deadline, o.contact.person ?? o.contact.route].filter(Boolean).join(" · ");
 
 type Mode = "post" | "pitch";
@@ -35,10 +35,11 @@ type Draft = { title: string; paragraphs: string[]; version: number; changed?: s
  * Growth Advisor as a studio (Eric 2 Dec; option A, Kate 2 Dec). One Spark across the top, which
  * fills in the builder and can be put away. Below, the builder at the left and the draft at the right.
  *
- * Post or pitch (option 1, Kate 3 Dec). A post needs only her point. A pitch always starts from who it
- * is for, an opportunity from Insights with its deadline and contact, so no pitch goes to nobody.
- * Under her point, three starting points from her results fill the box and bring their story with
- * them. ExecEngine shows what it will draw on (her story, the result it rests on, who it is for); she
+ * Post or pitch. A post needs only her point. A pitch also needs who it is for: she says it in her own
+ * words or starts from an example, and what she says decides the kind of pitch (a talk, a guest spot,
+ * a press pitch). An opportunity she taps on Insights arrives already chosen, and she can change it.
+ * Her point works the same way: her own words, or a starting point that begins the sentence for her
+ * to finish. ExecEngine shows what it will draw on (her story, the result it rests on, who it is for); she
  * can swap the story and take out the rest. Tone and format sit under the draft and rewrite it at
  * once. Every draft ends with Copy and Save to Content Library, and she can go back a version.
  */
@@ -70,8 +71,13 @@ export function GrowthAdvisorTab({
   const [mode, setMode] = useState<Mode>(!startTarget || startTarget === "LinkedIn post" ? "post" : "pitch");
   const brief = forOpp ? OPPORTUNITY_BRIEFS[forOpp.id] : undefined;
   const to = forOpp ? B.forTo(forOpp.contact.person ?? forOpp.contact.route) : "";
-  const target: PitchTarget | "" = mode === "post" ? "LinkedIn post" : forOpp && forOpp.pitch !== "LinkedIn post" ? forOpp.pitch : "";
-  const [showAll, setShowAll] = useState(false);
+  // Who a pitch is for, in her words. A pitch Spark starts from the example that matches it.
+  const [whoText, setWhoText] = useState(() =>
+    !forOpp && startTarget && startTarget !== "LinkedIn post" ? (WHO_EXAMPLES.find((e) => !e.format && pitchKind(e.text) === startTarget)?.text ?? "") : "",
+  );
+  const whoSaid = whoText.trim();
+  const target: PitchTarget | "" =
+    mode === "post" ? "LinkedIn post" : forOpp && forOpp.pitch !== "LinkedIn post" ? forOpp.pitch : whoSaid ? pitchKind(whoSaid) : "";
   const [perspective, setPerspective] = useState("");
   const [theme, setTheme] = useState(brief?.theme ?? spark?.theme ?? THEME_LIST[0]);
   const [tone, setTone] = useState(brief?.tone ?? "Plain");
@@ -96,25 +102,27 @@ export function GrowthAdvisorTab({
   const draftHeading = useRef<HTMLHeadingElement>(null);
   const firstChip = useRef<HTMLDivElement>(null);
   const perspectiveRef = useRef<HTMLDivElement>(null);
+  const whoRef = useRef<HTMLDivElement>(null);
   const drawOnRef = useRef<HTMLDivElement>(null);
 
   const who = audience ?? (target ? DEFAULT_AUDIENCE[target] : "");
-  const missingPerspective = tried && !perspective.trim();
+  // The starting point her point begins with, if any, and what she has added in her own words.
+  const prompt = POINT_PROMPTS.find((p) => perspective.startsWith(p.text.trimEnd()));
+  const ownWords = (prompt ? perspective.slice(prompt.text.trimEnd().length) : perspective).trim();
+  const missingPerspective = tried && !ownWords;
   const missingWho = tried && mode === "pitch" && !target;
   const D = B.drawOn;
   const result = D.result(theme);
-  // The prompt whose words are in the box, if she hasn't changed them.
-  const prompt = POINT_PROMPTS.find((p) => p.text === perspective.trim());
-  // The first few, and the one she chose if it is further down.
-  const few = PITCHABLE.slice(0, FIRST_FEW);
-  const chosenLater = forOpp && forOpp.pitch !== "LinkedIn post" && !few.some((o) => o.id === forOpp.id) ? [forOpp] : [];
-  const opps = showAll ? PITCHABLE : [...few, ...chosenLater];
+  const whoExample = WHO_EXAMPLES.find((e) => e.text === whoSaid);
+  // The format, kept to the ones this kind of pitch has.
+  const fmt = target ? (B.format.options[target].includes(format) ? format : firstFormat(target)) : "";
+  const forLine = forOpp ? B.forDraft(forOpp.name, to) : mode === "pitch" && whoSaid ? forWho(whoSaid) : "";
 
   const inputs = (over: Partial<{ tone: string; format: string; theme: string; audience: string; proof: boolean }> = {}) => ({
     target: target as PitchTarget,
     theme,
     tone,
-    format,
+    format: fmt,
     audience: who,
     perspective,
     proof,
@@ -131,7 +139,7 @@ export function GrowthAdvisorTab({
 
   const build = () => {
     setTried(true);
-    if (!perspective.trim() || !target) return;
+    if (!ownWords || !target) return;
     const next = pitchDraft(inputs());
     setDraft(null);
     setEarlier([]);
@@ -179,7 +187,7 @@ export function GrowthAdvisorTab({
     requestAnimationFrame(() => draftHeading.current?.focus());
   };
 
-  const draftText = (d: Draft) => [...(forOpp ? [B.forDraft(forOpp.name, to)] : []), d.title, ...d.paragraphs].join("\n\n");
+  const draftText = (d: Draft) => [...(forLine ? [forLine] : []), d.title, ...d.paragraphs].join("\n\n");
 
   const copy = async () => {
     if (!draft) return;
@@ -197,7 +205,7 @@ export function GrowthAdvisorTab({
       id: `written-${Date.now()}`,
       kind: mode === "pitch" ? "pitch" : "thought-leadership",
       title: draft.title,
-      forLine: forOpp ? `${forOpp.name} · ${to}` : undefined,
+      forLine: forOpp ? `${forOpp.name} · ${to}` : mode === "pitch" && whoSaid ? whoSaid : undefined,
       paragraphs: draft.paragraphs,
       savedOn: today,
     });
@@ -215,6 +223,7 @@ export function GrowthAdvisorTab({
     setForOpp(null);
     setSpark(null);
     setMode("post");
+    setWhoText("");
     setPerspective("");
     setTheme(THEME_LIST[0]);
     setTone("Plain");
@@ -235,35 +244,45 @@ export function GrowthAdvisorTab({
     clearDraft();
   };
 
-  const chooseOpp = (name: string) => {
-    const o = PITCHABLE.find((x) => x.name === name) ?? null;
-    setForOpp(o);
-    const b = o ? OPPORTUNITY_BRIEFS[o.id] : undefined;
-    setFormat(b?.format ?? (o ? firstFormat(o.pitch) : ""));
-    if (b) {
-      setTone(b.tone);
-      setAudience(b.audience);
-      if (!prompt) setTheme(b.theme);
-    } else setAudience(null);
+  /** An example of who it is for fills the box; "Someone else" empties it for her own words. */
+  const chooseWho = (label: string) => {
+    const e = WHO_EXAMPLES.find((x) => x.label === label);
+    setWhoText(e?.text ?? "");
+    if (e) setFormat(e.format ?? firstFormat(pitchKind(e.text)));
+    setAudience(null);
     clearDraft();
+    if (!e) requestAnimationFrame(() => whoRef.current?.querySelector<HTMLElement>("input, textarea")?.focus());
   };
 
+  /** The opportunity she came from Insights with, put aside: she says who it is for instead. */
+  const changeWho = () => {
+    setForOpp(null);
+    setAudience(null);
+    setFormat("");
+    clearDraft();
+    requestAnimationFrame(() => whoRef.current?.querySelector<HTMLElement>("input, textarea")?.focus());
+  };
+
+  /** A starting point begins the sentence and leaves the cursor at its end, for her to finish it. */
   const choosePrompt = (id: string) => {
     const p = POINT_PROMPTS.find((x) => x.id === id);
-    if (!p) {
-      setPerspective("");
-      requestAnimationFrame(() => perspectiveRef.current?.querySelector<HTMLElement>("textarea")?.focus());
-      return;
+    setPerspective(p?.text ?? "");
+    if (p) {
+      setTheme(p.theme);
+      setProof(true);
     }
-    setPerspective(p.text);
-    setTheme(p.theme);
-    setProof(true);
+    requestAnimationFrame(() => {
+      const box = perspectiveRef.current?.querySelector<HTMLTextAreaElement>("textarea");
+      box?.focus();
+      box?.setSelectionRange(box.value.length, box.value.length);
+    });
   };
 
   const fromSpark = (next: (typeof SPARK_IDEAS)[number]) => {
     setForOpp(null);
     setSpark(next);
     setMode(next.target === "LinkedIn post" ? "post" : "pitch");
+    setWhoText(next.target === "LinkedIn post" ? "" : (WHO_EXAMPLES.find((e) => !e.format && pitchKind(e.text) === next.target)?.text ?? ""));
     setTone("Plain");
     setAudience(null);
     setProof(true);
@@ -288,9 +307,9 @@ export function GrowthAdvisorTab({
 
   // Until the draft is written, what is still to give: a pitch needs who it is for, then her point.
   const W = B.waiting;
-  const checklist: [string, boolean][] = [...(mode === "pitch" ? [[W.where, Boolean(target)] as [string, boolean]] : []), [W.perspective, Boolean(perspective.trim())]];
+  const checklist: [string, boolean][] = [...(mode === "pitch" ? [[W.where, Boolean(target)] as [string, boolean]] : []), [W.perspective, Boolean(ownWords)]];
   // How full the ring is: who it is for is the first part of a pitch; her point fills the rest as she types.
-  const pointPart = Math.min(perspective.trim().length / 40, 1);
+  const pointPart = Math.min(ownWords.length / (prompt ? 25 : 40), 1);
   const fill = mode === "pitch" ? (target ? 0.4 : 0) + pointPart * 0.6 : pointPart;
   const used = [B.usedPoint, themeTitle(theme), ...(proof ? [result] : []), ...(who ? [D.audience(who)] : [])];
 
@@ -364,30 +383,38 @@ export function GrowthAdvisorTab({
             />
           </div>
 
-          {mode === "post" && forOpp ? (
-            // A reply post opened from an article on Insights: what it answers and who wrote it.
+          {forOpp ? (
+            // An opportunity she tapped on Insights: what it is and who it goes to. A pitch can change it.
             <div className="studio-for">
-              <span className="eric-signal__label">{B.forLabel}</span>
+              <span className="eric-signal__label">{mode === "post" ? B.forLabel : B.who.pitchingFor}</span>
               <b className="studio-for__name">{forOpp.name}</b>
-              <span className="studio-for__line">{to}</span>
-              <p className="eric-section__text">{B.forFilled}</p>
+              <span className="studio-for__line">{mode === "post" ? to : oppLine(forOpp)}</span>
+              {mode === "post" ? (
+                <p className="eric-section__text">{B.forFilled}</p>
+              ) : (
+                <button type="button" className="studio-for__change" onClick={changeWho}>
+                  {B.who.change}
+                  <span className="u-visually-hidden">{B.who.changeRest}</span>
+                </button>
+              )}
             </div>
-          ) : null}
-
-          {mode === "pitch" ? (
-            <div className="studio-who">
-              <ChipGroup
+          ) : mode === "pitch" ? (
+            <div ref={whoRef} className="studio-point">
+              <Input
                 label={B.who.label}
-                note={B.who.hint}
-                options={opps.map((o) => o.name)}
-                details={Object.fromEntries(opps.map((o) => [o.name, oppLine(o)]))}
-                value={one(forOpp?.name ?? "")}
-                onChange={(next) => chooseOpp(next[0] ?? "")}
+                hint={B.who.hint}
+                placeholder={B.who.placeholder}
+                value={whoText}
+                error={missingWho ? B.who.missing : undefined}
+                onChange={(event) => setWhoText(event.target.value)}
               />
-              <button type="button" className="studio-who__more" onClick={() => setShowAll((v) => !v)} aria-expanded={showAll}>
-                {showAll ? B.who.fewer : B.who.more(PITCHABLE.length)}
-              </button>
-              <output className="pitch-builder__missing">{missingWho ? B.who.missing : ""}</output>
+              <ChipGroup
+                label={B.who.examples}
+                options={[...WHO_EXAMPLES.map((e) => e.label), B.who.own]}
+                value={whoExample ? [whoExample.label] : whoSaid ? [B.who.own] : []}
+                onChange={(next) => chooseWho(next[0] ?? B.who.own)}
+                className="studio-prompts"
+              />
             </div>
           ) : null}
 
@@ -404,8 +431,7 @@ export function GrowthAdvisorTab({
             />
             <ChipGroup
               label={B.prompts.label}
-              options={[B.prompts.own, ...POINT_PROMPTS.map((p) => p.label)]}
-              details={Object.fromEntries(POINT_PROMPTS.map((p) => [p.label, B.prompts.from(p.result)]))}
+              options={[...POINT_PROMPTS.map((p) => p.label), B.prompts.own]}
               value={prompt ? [prompt.label] : perspective.trim() ? [B.prompts.own] : []}
               onChange={(next) => choosePrompt(POINT_PROMPTS.find((p) => p.label === next[0])?.id ?? "")}
               className="studio-prompts"
@@ -470,7 +496,7 @@ export function GrowthAdvisorTab({
                 {B.usedLabel}: {used.join(" · ")}
               </p>
               <div className="pitch-draft__body studio__doc">
-                {forOpp ? <p className="studio__doc-for">{B.forDraft(forOpp.name, to)}</p> : null}
+                {forLine ? <p className="studio__doc-for">{forLine}</p> : null}
                 <p className="pitch-draft__title">{draft.title}</p>
                 {draft.paragraphs.map((p) => (
                   <p key={p}>{p}</p>
@@ -495,7 +521,7 @@ export function GrowthAdvisorTab({
               <div className="pitch-draft__feedback">
                 <ChipGroup label={B.shape.tone} options={B.tone.options} value={one(tone)} onChange={(next) => reshape("tone", next[0] ?? "")} />
                 {target ? (
-                  <ChipGroup label={B.shape.format} options={B.format.options[target]} value={one(format)} onChange={(next) => reshape("format", next[0] ?? "")} />
+                  <ChipGroup label={B.shape.format} options={B.format.options[target]} value={one(fmt)} onChange={(next) => reshape("format", next[0] ?? "")} />
                 ) : null}
                 <ChipGroup label={B.feedback.label} note={B.feedback.quick} options={B.feedback.options} value={changes} max={B.feedback.options.length} onChange={setChanges} />
                 <Input label={B.feedback.note} placeholder={B.feedback.placeholder} value={note} onChange={(event) => setNote(event.target.value)} />
