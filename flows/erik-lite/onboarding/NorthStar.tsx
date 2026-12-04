@@ -6,9 +6,8 @@ import { GuidePage } from "@/components/onboarding/GuidePage";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { FIRST_DIRECTIONS, MORE_DIRECTIONS } from "./directions";
-import { NorthStarAgent } from "./NorthStarAgent";
+import { NorthStarAgent, type AgentQuestion } from "./NorthStarAgent";
 import { MOMENT_MS, NorthStarMoment } from "./NorthStarMoment";
-import { NorthStarRefine } from "./NorthStarRefine";
 import { readFor, sharpenedFor } from "./north-read";
 
 /**
@@ -72,18 +71,20 @@ function StageNav({
   onNext,
   disabled = false,
   onPrevious,
+  previousLabel = COPY.previous,
 }: {
   label: string;
   onNext: () => void;
   disabled?: boolean;
   onPrevious?: () => void;
+  previousLabel?: string;
 }) {
   return (
     <div className="north-nav">
       {onPrevious ? (
         <button type="button" className="link north-nav__back" onClick={onPrevious}>
           <Icon name="chevron-left" size={16} />
-          {COPY.previous}
+          {previousLabel}
         </button>
       ) : (
         <span />
@@ -129,9 +130,9 @@ interface DeeperQuestion {
 }
 
 const COPY = {
-  kicker: "Your north star",
+  kicker: "Your Positioning Statement",
   title: "Where you are, and where you’re going",
-  lede: "Your north star steers the guidance and insights I give you to help you get from where you are to where you want to go.",
+  lede: "Your Positioning Statement steers the guidance and insights I give you to help you get from where you are to where you want to go.",
   /** What the plan gives her, as tags under the lede. */
   planGives: PLAN_GIVES,
   optional: "Optional",
@@ -145,9 +146,9 @@ const COPY = {
   },
   go: {
     title: "Where do you want to go?",
-    lede: "This isn’t set in stone. It can and will change. We can also help you along if you are unsure.",
+    lede: "Tell me where you want to be next, or what kind of change you’d like to see in your career. I can also help you along if you are unsure.",
     /** The field's label (Erik, 3 Dec). */
-    label: "What’s your north star?",
+    label: "What’s your current north star?",
   },
   role: {
     ask: "What’s your role today?",
@@ -360,7 +361,8 @@ const COPY = {
   cta: "Continue",
   /** While ExecEngine writes her north star, after Continue. */
   /** Under her statement: into her plan. */
-  start: "Get started",
+  /** Erik Lite (Erik, 3 Dec): under the statement, Previous to where she wants to go, and Looks Good. */
+  start: "Looks Good",
   /** Her resume, on the page with the two questions (Kate, 2 Dec), not asked in the conversation. */
   resume: {
     ask: "Upload (optional)",
@@ -392,11 +394,11 @@ const COPY = {
     ask: "Want ExecEngine to build your plan from this and get started, or go deeper first?",
     // Erik Lite: it opens the chat, as Ask or go does elsewhere.
     deeper: "Refine It",
-    edit: "Edit it",
+    edit: "Edit",
     sharpened: "That’s your north star now. Build your plan from it, or keep going?",
     kept: "No change, then. Build your plan from it, or edit it?",
     edited: "Got it, in your words. Build your plan from it?",
-    editLabel: "Your north star, in your words",
+    editLabel: "Your Positioning Statement, in your words",
     save: "Save it",
     cancel: "Cancel",
     saidDeeper: "Go deeper",
@@ -404,7 +406,7 @@ const COPY = {
     saidSaved: "Saved my edit",
   },
   statement: {
-    label: "Your north star",
+    label: "Your Positioning Statement",
     usesLabel: "What it does",
     uses: [
       "Steers your plan: what you work on each day, and what ExecEngine brings you.",
@@ -417,29 +419,74 @@ function lowerFirst(text: string) {
   return text.charAt(0).toLowerCase() + text.slice(1);
 }
 
-/** A question as the advisor asks it in the drawer. */
-const asAgent = (q: DeeperQuestion) => ({
-  id: q.id,
-  ask: q.ask.replace(" Pick up to three.", ""),
-  options: q.options,
-  max: q.max,
-  react: (answer: string) => q.reacts[answer] ?? q.heard,
-});
 
-/** Eric's questions, for I can't decide. */
-const AGENT_QUESTIONS = COPY.deeper.questions.map(asAgent);
+/** ExecEngine's reply to her own words: the first that fits what she said, or its general one. */
+function replyTo(pairs: [RegExp, string][], general: string) {
+  return (answer: string) => pairs.find(([words]) => words.test(answer))?.[1] ?? general;
+}
 
-/** Erik Lite: what Add Details asks about, in order. */
-const DETAIL_TOPICS = ["strengths", "impact", "obstacle"] as const;
-/** Their names on the Refine It sheet. */
-const REFINE_TOPICS: Record<(typeof DETAIL_TOPICS)[number], string> = {
-  strengths: "Core Strengths",
-  impact: "Leadership Impact",
-  obstacle: "Biggest Obstacles",
-};
-
-/** Every question going deeper can ask, Eric's first. */
-const ALL_DEEPER: DeeperQuestion[] = [...COPY.deeper.questions, ...COPY.deeper.broader];
+/**
+ * Eric's questions, for I can't decide, open-ended (Erik, 3 Dec): no options to tap. ExecEngine
+ * asks, gives an example, and she answers in her own words, or skips. Each answer gets a reply.
+ */
+const AGENT_QUESTIONS: AgentQuestion[] = [
+  {
+    id: "obstacle",
+    ask: "What’s your biggest career obstacle right now?",
+    example: "I’m not being considered for board roles despite my experience",
+    options: [],
+    react: replyTo(
+      [
+        [/\b(board|considered|overlooked|passed over)/i, "That’s a frustrating spot, and a common one: the experience is there, but the people choosing don’t yet see you in that seat. That’s about visibility and positioning more than credentials, and both can be worked on."],
+        [/\b(visible|visibility|seen|noticed)/i, "That’s one of the most common blocks at your level. The work is usually strong; the people deciding just don’t see enough of it. Visibility moves faster than most things."],
+        [/\b(path|next level|stuck|plateau)/i, "That’s often because the next level isn’t a bigger version of your job, it’s a different one. Naming what it looks like is half the work."],
+        [/\b(day-to-day|busy|time|bandwidth|operational)/i, "Common for strong operators: being relied on can keep you where you are. Your plan can protect a little time each week for work that looks ahead."],
+      ],
+      "Thanks, that’s useful. Knowing what’s in the way tells me where your plan should start.",
+    ),
+  },
+  {
+    id: "success",
+    ask: "What does success look like in 12 months?",
+    example: "Named to one board, keynote at one major conference",
+    options: [],
+    react: replyTo(
+      [
+        [/\b(board|keynote|conference|speak)/i, "Good, that’s concrete. Board seats and stages tend to go to people already known for a point of view, so we’ll build that alongside the asks."],
+        [/\b(promot|role|title|vp|director|chief|c-suite)/i, "A clear goal. Twelve months is a real window for a step up, as long as the people who decide know you want it."],
+        [/\b(team|lead|scope|organization)/i, "Good. More scope usually follows people already acting at that size, so that’s where we’ll start."],
+      ],
+      "Good. That gives us something clear to aim at.",
+    ),
+  },
+  {
+    id: "growth",
+    ask: "What are your core growth goals?",
+    example: "Become a more respected event speaker, create content that generates meaningful engagement",
+    options: [],
+    react: replyTo(
+      [
+        [/\b(speak|speaker|content|engagement|writing|audience)/i, "Those go well together: content builds the audience, and speaking turns it into reputation. Both get better with steady practice, which is exactly what a daily plan is for."],
+        [/\b(strateg|presence|influence|executive)/i, "That’s what most separates the next level from this one, and it can be practised. I’ll build it into your daily moves."],
+      ],
+      "Good ones to grow. I’ll keep them in mind for your daily moves.",
+    ),
+  },
+  {
+    id: "impact",
+    ask: "How would you describe your leadership impact? (optional)",
+    example:
+      "I lead a team of 35 across 3 regions. Known for developing talent and driving cross-functional alignment — working on being more visible at the executive level.",
+    options: [],
+    react: replyTo(
+      [
+        [/\b(develop|talent|coach|mentor|grow)/i, "That’s exactly what senior leaders look for: someone who makes other people better. It’s worth saying out loud more often."],
+        [/\b(cross-functional|alignment|across)/i, "Connecting the business across teams is already an executive skill. It belongs at the front of your story."],
+      ],
+      "That’s a strong way to put it. It belongs in your positioning.",
+    ),
+  },
+];
 
 /** Her statement, in her voice: "I'm a director, with fourteen years in operations, and I want to
  *  take on a bigger leadership role." Without a role it starts from her record or her direction.
@@ -493,15 +540,9 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   const resume = upload === "read";
   const resumeBox = useRef<HTMLUListElement>(null);
   const dropButton = useRef<HTMLButtonElement>(null);
-  // Steps 5 and 6: her statement once she has gone deeper or edited it, the answers going deeper
-  // gave, and the drawer that asks them (a new round each time it opens).
+  // Her statement once she has edited it.
   const [shaped, setShaped] = useState<string | null>(null);
-  const [sharpened, setSharpened] = useState<Record<string, string[]>>({});
-  const [refineOpen, setRefineOpen] = useState(false);
-  // A new sheet each time it opens, starting from what she picked last time.
-  const [round, setRound] = useState(0);
   const card = useRef<HTMLElement>(null);
-  const deeperButton = useRef<HTMLButtonElement>(null);
 
   const role = roleText.trim();
   const deeperCard = useRef<HTMLButtonElement>(null);
@@ -528,6 +569,8 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
 
   function handOver() {
     // While ExecEngine writes, the constellation plays in a modal over her answers, blurred behind it.
+    // Written fresh each time, so after Previous an earlier edit doesn't hide what she changed.
+    setShaped(null);
     setStep("gathered");
     if (reducedMotion()) return land();
     setThinking(true);
@@ -543,9 +586,15 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
     });
   }
 
+  /** Remove, before or after Done (Erik, 3 Dec). Once uploaded, focus stays on the list; with
+   *  the last one gone, she is back to choosing files. */
   function removeFile(name: string) {
-    setFiles((all) => all.filter((f) => f !== name));
-    window.requestAnimationFrame(() => dropButton.current?.focus());
+    const left = files.filter((f) => f !== name);
+    setFiles(left);
+    if (left.length === 0) setUpload("adding");
+    window.requestAnimationFrame(() =>
+      (upload === "read" && left.length > 0 ? resumeBox.current : dropButton.current)?.focus(),
+    );
   }
 
   /** Done: her files, each checked, and they take focus. */
@@ -575,31 +624,23 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   const said = direction ? sharpenedFor({ role, direction, picks, typed, record }, deeper) : "";
   const statement = shaped ?? said;
   const stated = talking && !thinking && (step === "done" || step === "editing");
-  // Erik Lite: Refine It asks Core Strengths, Leadership Impact and Biggest Obstacles, in that
-  // order, on one sheet (Erik, 2 Dec). Each can be left blank.
-  const refineQuestions = DETAIL_TOPICS.map((id) => ALL_DEEPER.find((q) => q.id === id)!).map((q) => ({
-    id: q.id,
-    topic: REFINE_TOPICS[q.id as (typeof DETAIL_TOPICS)[number]],
-    ask: q.ask.replace(" Pick up to three.", ""),
-    options: q.options,
-  }));
-
-  function openRefine() {
-    setRound((n) => n + 1);
-    setRefineOpen(true);
+  // Erik Lite (Erik, 3 Dec): Refine It is gone. Edit opens the statement in place, to change by hand.
+  const [draft, setDraft] = useState("");
+  function startEdit() {
+    setDraft(statement);
+    setStep("editing");
   }
-
-  /** Her north star written fresh from everything she has said, these answers included. */
-  function saveRefine(answers: Record<string, string[]>) {
-    const next = { ...sharpened };
-    for (const id of DETAIL_TOPICS) {
-      if (answers[id]?.length) next[id] = answers[id];
-      else delete next[id];
-    }
-    setSharpened(next);
-    setShaped(sharpenedFor({ role, direction, picks, typed, record }, { ...deeper, ...next }));
-    setRefineOpen(false);
+  function saveEdit() {
+    const text = draft.trim();
+    if (!text) return;
+    setShaped(text);
     setStep("done");
+  }
+  /** Previous: back to where she wants to go, with her answers as she left them. */
+  function goBack() {
+    setTalking(false);
+    setStep("gathered");
+    advance("go");
   }
 
   // Her resume, optional, on the screen about where she is now.
@@ -615,12 +656,15 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
           <ul className="north__files" ref={resumeBox} tabIndex={-1} aria-label={COPY.resume.uploadedLabel}>
             {files.map((name, index) => (
               <li key={name} className="north__resume-file north__file north__file--done" style={{ "--i": index } as CSSProperties}>
-                <Icon name={name.endsWith(".pdf") ? "document" : "image"} />
-                <span className="north__resume-name">{name}</span>
                 <span className="north__file-check">
                   <Icon name="check" />
                   <span className="u-visually-hidden">{COPY.resume.uploaded}</span>
                 </span>
+                <Icon name={name.endsWith(".pdf") ? "document" : "image"} />
+                <span className="north__resume-name">{name}</span>
+                <button type="button" className="link north__resume-remove" onClick={() => removeFile(name)} aria-label={COPY.resume.removeLabel(name)}>
+                  {COPY.resume.remove}
+                </button>
               </li>
             ))}
           </ul>
@@ -682,8 +726,13 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
       }
     : stated && step === "done"
       ? {
-          primaryLabel: COPY.start,
-          onPrimary: () => onDone({ role, direction, source, deeper: { ...deeper, ...sharpened }, resume, statement }),
+          foot: (
+            <StageNav
+              label={COPY.start}
+              onNext={() => onDone({ role, direction, source, deeper, resume, statement })}
+              onPrevious={goBack}
+            />
+          ),
         }
       : {};
 
@@ -728,13 +777,33 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
           <h2 className="north__label" id="north-statement-label">
             {COPY.statement.label}
           </h2>
-          <p className="north__statement" key={statement}>
+          {step === "editing" ? (
+            <div className="north__edit">
+              <Input
+                multiline
+                label={COPY.build.editLabel}
+                className="north__edit-field"
+                value={draft}
+                onChange={(event) => setDraft(event.target.value)}
+              />
+              <div className="north__edit-actions">
+                <Button variant="primary" onClick={saveEdit} disabled={!draft.trim()}>
+                  {COPY.build.save}
+                </Button>
+                <Button variant="secondary" onClick={() => setStep("done")}>
+                  {COPY.build.cancel}
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <p className="north__statement" key={statement}>
               {statement.split(" ").map((word, index) => (
                 <span key={index} style={{ "--i": index } as CSSProperties}>
                   {word}{" "}
                 </span>
               ))}
-          </p>
+            </p>
+          )}
           <h3 className="north__label">{COPY.statement.usesLabel}</h3>
           <ul className="north__uses">
             {COPY.statement.uses.map((use, index) => (
@@ -744,14 +813,11 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
             ))}
           </ul>
           {stated && step === "done" ? (
-            // Erik Lite: inside the box, at its foot, centred: Refine It, the one way to add to it
-            // here (Erik, 2 Dec). Get started is the button under the box.
+            // Erik Lite: inside the box, at its foot, centred: Edit (Erik, 3 Dec).
             <div className="north__statement-actions">
-              <button type="button" ref={deeperButton} className="north__deeper-link" aria-haspopup="dialog" onClick={openRefine}>
-                <span className="north__deeper-spark" aria-hidden="true">
-                  <Icon name="spark" size={16} />
-                </span>
-                {COPY.build.deeper}
+              <button type="button" className="link north__edit-link" onClick={startEdit}>
+                <Icon name="pencil" size={16} />
+                {COPY.build.edit}
               </button>
             </div>
           ) : null}
@@ -846,20 +912,6 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
         </div>
       )}
 
-      {talking ? (
-        <>
-          {/* Refine It: three questions on a sheet from the foot of the screen (Erik, 2 Dec). */}
-          <NorthStarRefine
-            key={`refine-${round}`}
-            open={refineOpen}
-            questions={refineQuestions}
-            initial={sharpened}
-            onClose={() => setRefineOpen(false)}
-            onSave={saveRefine}
-            returnFocusTo={() => card.current}
-          />
-        </>
-      ) : null}
     </GuidePage>
   );
 }

@@ -9,7 +9,10 @@ import { QuickReplies } from "@/components/chat/QuickReplies";
 import { ConciergePanel } from "@/components/navigation/ConciergePanel";
 import { Icon } from "@/components/primitives/Icon";
 import { useViewport } from "@/lib/viewport-context";
-import { FIRST_DIRECTIONS } from "./directions";
+import { FIRST_DIRECTIONS, MORE_DIRECTIONS } from "./directions";
+
+/** Show me the options: every direction the page offers, Show more's included (Erik, 3 Dec). */
+const ALL_DIRECTIONS = [...FIRST_DIRECTIONS, ...MORE_DIRECTIONS];
 
 /**
  * ExecEngine Lite: I can't decide, go deeper (Kate, 2 Dec). The advisor opens in a drawer, the
@@ -29,6 +32,9 @@ export interface AgentQuestion {
   react?: (answer: string) => string;
   /** How many she can pick; any number unless said. */
   max?: number;
+  /** Erik Lite (Erik, 3 Dec): an open question has no options. ExecEngine gives this example
+   *  after asking, and she answers in her own words or skips. */
+  example?: string;
 }
 
 export interface AgentResult {
@@ -43,8 +49,10 @@ export type AgentMode = "direction" | "sharpen";
 const COUNT = ["", "One question", "Two questions", "Three questions", "Four questions", "Five questions"];
 
 /** A line of the conversation. A statement is her north star, shown as a card in the thread. */
-type Message = { id: number; from: "you" | "advisor"; text: string; statement?: boolean };
-type Line = string | { statement: string };
+/** Erik Lite (Erik, 3 Dec): a question, with its example, is set apart in a bordered box. */
+type Asked = { ask: string; example?: string };
+type Message = { id: number; from: "you" | "advisor"; text: string; statement?: boolean; question?: Asked };
+type Line = string | { statement: string } | { question: Asked };
 
 const COPY = {
   label: { direction: "ExecEngine: find your direction", sharpen: "ExecEngine: sharpen your north star" },
@@ -52,7 +60,7 @@ const COPY = {
   opening: {
     direction: (n: number) => [
       "Not knowing yet is more common than you’d think at this point in a career. Let’s work it out together.",
-      `${COUNT[n]}, and I’ll suggest a direction from what you tell me. Pick what fits, or say it your way.`,
+      `${COUNT[n]}, and I’ll suggest a direction from what you tell me. Answer in your own words, or skip any of them.`,
     ],
     sharpen: (n: number) => [
       "Good start. A few details will make your north star yours, not anyone’s.",
@@ -68,6 +76,7 @@ const COPY = {
   /** Before the suggestion or the sharpened statement. */
   wrap: "Thanks. That gives me a clear picture.",
   placeholder: "Answer in your words",
+  exampleLabel: "For example:",
   suggest: (direction: string) => `From what you’ve said, ExecEngine would point you here: “${direction}”.`,
   suggestAsk: "Want to use it as your direction? You can change it on the page.",
   sharpened: "Here’s your north star, rewritten with that in mind:",
@@ -88,9 +97,26 @@ const SUCCESS_POINTS: Record<string, string> = {
   "Moved to another part of the company": "Make a move within my company",
 };
 
+/** Erik Lite: her own words, read for where they point, first match wins. Every one is a
+ *  direction on the page, so it reads like a tapped one. */
+const WORDS_POINT: [RegExp, string][] = [
+  [/\b(board|keynote|speak|speaker|conference|content|thought leader|engagement|audience|publish|known for)/i, "Become a thought leader"],
+  [/\b(c-suite|ceo|coo|cfo|cmo|cto|chief|top table)\b/i, "Reach the C-suite within three years"],
+  [/\b(visible|visibility|seen|presence|noticed|recogni[sz]ed)/i, "Be seen as an executive"],
+  [/\b(move|transfer|another (team|function|part|division))/i, "Make a move within my company"],
+  [/\b(promot|next (role|level|step)|step up|ready)/i, "Get ready for my next big role"],
+  [/\b(influence|say in|weight|seat at)/i, "Carry more weight where I am"],
+];
+
 function suggestionFor(answers: Record<string, string[]>): string {
-  return SUCCESS_POINTS[answers.success?.[0] ?? ""] ?? "Take on a bigger leadership role";
+  const picked = SUCCESS_POINTS[answers.success?.[0] ?? ""];
+  if (picked) return picked;
+  const said = ["success", "obstacle", "growth", "impact"].flatMap((id) => answers[id] ?? []).join(" ");
+  return WORDS_POINT.find(([words]) => words.test(said))?.[1] ?? "Take on a bigger leadership role";
 }
+
+/** A question as ExecEngine asks it: the question, then its example when it has one. */
+const asked = (q: AgentQuestion): Line[] => [{ question: { ask: q.ask, example: q.example } }];
 
 /** A line with **bold** in it: the name ExecEngine gives where she is. */
 function withBold(text: string): ReactNode {
@@ -148,7 +174,9 @@ export function NorthStarAgent({
         ...lines.map((line) =>
           typeof line === "string"
             ? { id: nextId.current++, from: "advisor" as const, text: line }
-            : { id: nextId.current++, from: "advisor" as const, text: line.statement, statement: true }
+            : "question" in line
+              ? { id: nextId.current++, from: "advisor" as const, text: line.question.ask, question: line.question }
+              : { id: nextId.current++, from: "advisor" as const, text: line.statement, statement: true }
         ),
       ]);
       setTyping(false);
@@ -181,7 +209,7 @@ export function NorthStarAgent({
   useEffect(() => {
     if (!open || started.current) return;
     started.current = true;
-    advisor([...COPY.opening[mode](questions.length), questions[0].ask]);
+    advisor([...COPY.opening[mode](questions.length), ...asked(questions[0])]);
     // advisor is stable enough for a one-time start.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
@@ -244,7 +272,7 @@ export function NorthStarAgent({
     // it answers the first.
     const reaction = skipped ? COPY.skipped[at % COPY.skipped.length] : q.react?.(picks[0]);
     const then = () => {
-      if (following < questions.length) advisor([questions[following].ask], () => setAt(following));
+      if (following < questions.length) advisor(asked(questions[following]), () => setAt(following));
       // ExecEngine's read on what she said, then a beat, then what it makes of it.
       else
         advisor(read ? read(next) : [COPY.wrap], () =>
@@ -262,7 +290,7 @@ export function NorthStarAgent({
     if (at >= 0 && at < questions.length) return answerPicks([text.trim()], text.trim());
     setMessages((all) => [...all, { id: nextId.current++, from: "you", text }]);
     if (at === -1) {
-      const prompt = FIRST_DIRECTIONS.find((p) => p.label === text);
+      const prompt = ALL_DIRECTIONS.find((p) => p.label === text);
       leave(() => onUse({ direction: prompt?.text ?? text.trim(), answers }));
       return;
     }
@@ -282,7 +310,7 @@ export function NorthStarAgent({
     typing || at === -2
       ? []
       : at === -1
-        ? FIRST_DIRECTIONS.map((p) => ({ label: p.label }))
+        ? ALL_DIRECTIONS.map((p) => ({ label: p.label }))
         : at === questions.length
           ? [{ label: COPY.use }, { label: mode === "sharpen" ? COPY.keep : COPY.other, quiet: true }]
           : [];
@@ -322,7 +350,16 @@ export function NorthStarAgent({
                     <div className="concierge-thread" role="log" aria-label="Conversation">
                       {messages.map((m, i) => (
                         <ChatMessage key={m.id} from={m.from} lead={m.from === "advisor" && messages[i - 1]?.from !== "advisor"}>
-                          {m.statement ? (
+                          {m.question ? (
+                            <div className="north-agent__question">
+                              <p className="north-agent__question-ask">{m.question.ask}</p>
+                              {m.question.example ? (
+                                <p className="north-agent__question-example">
+                                  <strong>{COPY.exampleLabel}</strong> “{m.question.example}”
+                                </p>
+                              ) : null}
+                            </div>
+                          ) : m.statement ? (
                             <figure className="north-agent__statement">
                               <figcaption className="north-agent__statement-label">{COPY.statementLabel}</figcaption>
                               <blockquote>{m.text}</blockquote>
@@ -337,7 +374,15 @@ export function NorthStarAgent({
                       {typing ? <ChatMessage from="advisor" lead={messages[messages.length - 1]?.from !== "advisor"} typing /> : null}
                     </div>
                     {/* Her answers sit in the conversation, under the question, so the question stays in view. */}
-                    {asking ? (
+                    {/* An open question: she answers in the box below, or skips. */}
+                    {asking && !asking.options.length ? (
+                      <div className="north-agent__pick-actions" key={`open-${at}`}>
+                        <button type="button" className="choice-pill quick-replies__chip is-quiet" onClick={() => answerPicks([], COPY.skip)}>
+                          {COPY.skip}
+                        </button>
+                      </div>
+                    ) : null}
+                    {asking && asking.options.length ? (
                       <fieldset className="north-agent__pick" key={`pick-${at}`}>
                         <legend className="north-agent__hint">{asking.max ? COPY.pickUpTo(asking.max) : COPY.pickAny}</legend>
                         <div className="north-agent__cards">

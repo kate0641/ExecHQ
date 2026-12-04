@@ -27125,6 +27125,33 @@ output.spark-signals__said:empty {
   .north-agent__pick-actions { animation-delay: 250ms; }
 }
 
+/* Erik Lite (Erik, 3 Dec): each question, with its example, in a bordered box and in bold, so
+   it stands out from ExecEngine's replies around it. */
+.north-agent__question {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-width-medium) solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-raised);
+}
+
+.north-agent__question > p {
+  margin: 0;
+}
+
+.north-agent__question-ask {
+  font-weight: var(--weight-bold);
+  color: var(--color-text-primary);
+}
+
+.north-agent__question-example {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-secondary);
+}
+
 /* Her north star, as ExecEngine rewrites it: a card in the conversation, in the serif, so it reads
    as the moment rather than one more line. */
 .north-agent__statement {
