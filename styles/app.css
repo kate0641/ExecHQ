@@ -20956,6 +20956,29 @@ ul.who-box__bullets {
   gap: var(--space-xs);
 }
 
+/* ExecEngine MVP's Presence: a card's buttons sit at its bottom right; what it says stays at the left. */
+.eric-presence--mvp .presence-signals__foot {
+  align-items: flex-end;
+}
+
+.eric-presence--mvp .presence-signals__foot > p {
+  align-self: stretch;
+}
+
+.eric-presence--mvp .who-box__actions {
+  justify-content: flex-end;
+}
+
+.eric-presence--mvp .who-box__add,
+.eric-presence--mvp .fill-file__choose {
+  align-self: flex-end;
+}
+
+.eric-presence--mvp .fill-file__hint {
+  align-self: flex-end;
+  text-align: end;
+}
+
 /* Her direction and aspired role, in navy, first. */
 .who-box--navy {
   padding: var(--space-md) var(--space-lg);

@@ -33,6 +33,8 @@ import {
 import { FillFromFile, type FillFromFileStatus } from "@/components/presence/FillFromFile";
 import { StatementCard } from "@/components/presence/StatementCard";
 import { useOpenWin } from "./open-win";
+import { useHome } from "@/flows/execengine-mvp/store";
+import { dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
 import { useSignalNumbers } from "./signal-numbers";
 import { signalWins, type SignalWin } from "./signal-wins";
 
@@ -222,7 +224,9 @@ function PresenceTabInner({
       ? saved.startedOn
       : loop.today
     : loop.account.plan.startedOn;
-  const since = shortCapsDate(startedOn);
+  // Her Signal Picture counts from Day 1, the day after onboarding, as the rest of the MVP does.
+  const since = shortCapsDate(dayDate(1));
+  const day = useHome().day;
 
   // What she has said about herself. Her role today is the one Profile shows, her job title. From
   // onboarding when she went through it (her north star, the aspired role she set here or else the
@@ -530,7 +534,7 @@ function PresenceTabInner({
   const listHeading = (id: ListBoxId) => P[id].heading;
 
   return (
-    <div className="eric-presence eric-presence--banner">
+    <div className="eric-presence eric-presence--banner eric-presence--mvp">
       {asPage ? (
         <h1 className="ehome__greeting" id={headingId}>
           Presence & Signal Data
@@ -553,7 +557,8 @@ function PresenceTabInner({
         headed={who.role}
         roadLabels={{ today: L.today, headed: L.headed, noToday: L.noToday, noHeaded: L.noAspired }}
         latest={{ label: L.latest, text: latestStep }}
-        suggested={who.suggested ? L.suggested : undefined}
+        // Said on her first day only: by the next, the suggestion is simply where she's headed.
+        suggested={who.suggested && day === 1 ? L.suggested : undefined}
       />
 
       <Sheet open={editing === "direction"} onClose={cancel} label={STATEMENT} size="modal" className="north-star-edit"
@@ -697,12 +702,12 @@ function PresenceTabInner({
               <div className="presence-signals__foot">
                 <p className="eric-section__text">{SD.pictureEmpty}</p>
                 <div className="who-box__actions">
+                  <Button variant="ghost" size="sm" onClick={startAtZero}>
+                    {SD_ZERO.button}
+                  </Button>
                   <Button variant="secondary" size="sm" ref={updateButton} onClick={() => startUpdating()}>
                     <Icon name="plus" size={16} />
                     {SD.addMissing}
-                  </Button>
-                  <Button variant="ghost" size="sm" onClick={startAtZero}>
-                    {SD_ZERO.button}
                   </Button>
                 </div>
               </div>
@@ -722,7 +727,8 @@ function PresenceTabInner({
               ? {
                   label: SD.nextLabel,
                   title: `${first.doMore.charAt(0).toUpperCase()}${first.doMore.slice(1)}`,
-                  why: SD.nextWhy(aboutGoal ? "goal" : "direction", goalText, first.grew === 0 ? first.label : undefined),
+                  // Without a goal of her own, it quotes where she's headed, as the statement above names it.
+                  why: SD.nextWhy(aboutGoal ? "goal" : "direction", aboutGoal ? goalText : who.role || goalText, first.grew === 0 ? first.label : undefined),
                   onClick: () => onGo(first.goTo),
                   actionLabel: first.action,
                 }
@@ -740,8 +746,8 @@ function PresenceTabInner({
             {L.who}
           </h3>
         </div>
-        {listBox("goals", P.goals.heading)}
         <FillFromFile status={fill.status} fileName={fill.file} onChoose={fillFrom} onUndo={undoFill} labels={FILL_FROM_FILE} />
+        {listBox("goals", P.goals.heading)}
         {listBox("strengths", P.strengths.heading)}
         {listBox("impact", P.impact.heading)}
         {listBox("obstacles", P.obstacles.heading)}
