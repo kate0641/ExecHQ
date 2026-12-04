@@ -31,7 +31,8 @@ export interface MenuDrawerProps {
 
 /**
  * The drawer the menu button opens, from the left, over a scrim: the logo, a close button and
- * the pages. The page showing is marked. The caller makes it modal: focus in, Tab kept inside,
+ * the pages. The page showing is marked. Its close button is flat, not CloseButton: on the plain
+ * panel a raised circle would hardly show. The caller makes it modal: focus in, Tab kept inside,
  * Escape closes, the page behind inert.
  */
 export function MenuDrawer({ id, label, closeLabel, items, currentId, shown, onClose, onPick, inline, demo }: MenuDrawerProps) {
