@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BuilderChoices } from "@/components/playbook/BuilderChoices";
 import { BuilderStep } from "@/components/playbook/BuilderStep";
+import { DraftRing } from "@/components/playbook/DraftRing";
 import { Badge } from "@/components/primitives/Badge";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { ChipGroup } from "@/components/form/ChipGroup";
@@ -21,6 +22,7 @@ import { toggleDraft, useHome } from "@/flows/execengine-mvp/store";
 import { SECTIONS, sectionHref } from "@/flows/execengine-mvp/sections";
 import { useDictation } from "@/flows/execengine-mvp/onboarding/shared/useDictation";
 import { VOICE } from "@/flows/execengine-mvp/voice-samples";
+import { useViewport } from "@/lib/viewport-context";
 
 /**
  * The Workshop, Eric 12/2's Growth Advisor on the phone, renamed. Four steps, one
@@ -90,6 +92,11 @@ const COPY = {
   /** Back to where she came from, when another page sent her here. */
   back: (where: string) => `Back to ${where}`,
   backLabel: "Back",
+  /** The desktop's draft pane, before the draft is written. */
+  pane: "Your draft",
+  paneWait: "It fills as you answer. Your draft appears here.",
+  paneReady: "Ready to write.",
+  answered: (n: number) => `${n} of 4 steps answered`,
 };
 
 /** Step 3, said for what it's for: a post is her take, a pitch an idea and the story behind it. */
@@ -151,6 +158,8 @@ export function Workshop() {
   const fromId = params.get("from");
   const from = fromId && fromId !== "advisor" ? SECTIONS.find((sec) => sec.id === fromId) : undefined;
   const home = useHome();
+  // On the desktop the draft sits in a pane beside the builder; on the phone it opens over the page.
+  const desk = useViewport().viewport === "web";
 
   const firstTarget: Kind | "" = opp?.pitch ? kindOf(opp.pitch) : isTarget(asked) ? kindOf(asked) : KINDS.find((k) => k === asked) ?? "";
   const [target, setTarget] = useState<Kind | "">(firstTarget);
@@ -261,7 +270,7 @@ export function Workshop() {
       setWriting(false);
       setActive(0);
       setDraft({ id: `draft-${Date.now()}`, target: to, ...written, version: 1, for: opp?.name, source: Boolean(source.trim()) });
-      setOpen(true);
+      if (!desk) setOpen(true);
     }, 1200);
   }
 
@@ -299,6 +308,9 @@ export function Workshop() {
     .filter((n) => n !== active && (active === 0 || n < reached) && done[n] && summary[n])
     .map((n) => ({ step: n, question: COPY.steps[n - 1], value: summary[n] }));
 
+  // The ring on the desktop counts every step she has answered, the open one too once it is.
+  const answeredCount = ([1, 2, 3, 4] as StepN[]).filter((n) => done[n] && (n <= reached || active === 0)).length;
+
   /** The step she is on. The others show only as her answers above it. */
   const step = (n: StepN, body: ReactNode, missing: string) => {
     if (active !== n) return null;
@@ -331,6 +343,56 @@ export function Workshop() {
     );
   };
 
+  /** The draft and what she can do with it: in the sheet on the phone, in the pane on the desktop. */
+  const draftParts = (draft: Draft, Title: "h2" | "h3") => (
+    <>
+      <div className="ehome-takeover__body">
+        <Badge>{kindOf(draft.target)}</Badge>
+        <Title className="ehome-takeover__title">{draft.title}</Title>
+        {draft.for ? <p className="ework-draft__for">{COPY.draftFor(draft.for)}</p> : null}
+        {draft.changed ? <p className="ework-draft__changed">{B.changed(draft.changed)}</p> : null}
+        {draft.note ? <p className="ework-draft__changed">{B.feedback.typedNote(draft.note)}</p> : null}
+        <div className="ework-draft__doc">
+          {draft.paragraphs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </div>
+        <div className="ework-draft__revise">
+          <ChipGroup label={B.feedback.label} note={B.feedback.quick} options={B.feedback.options} value={changes} max={B.feedback.options.length} onChange={setChanges} />
+          <div className="ework-draft__note" ref={noteBox}>
+            <Input
+              label={COPY.changeNote}
+              placeholder={B.feedback.placeholder}
+              multiline
+              rows={1}
+              value={note}
+              onChange={(event) => setNote(event.target.value)}
+              adornment={<MicButton listening={noteDictation.listening} onToggle={noteDictation.toggle} />}
+            />
+          </div>
+          <Button variant="secondary" onClick={reviseDraft} disabled={!changes.length && !note.trim()}>
+            {B.feedback.revise}
+          </Button>
+        </div>
+      </div>
+      <div className="ehome-takeover__foot ework-draft__foot">
+        <Button
+          variant={isKept ? "secondary" : "primary"}
+          aria-pressed={isKept}
+          onClick={() => toggleDraft({ id: draft.id, target: draft.target, title: draft.title, paragraphs: draft.paragraphs })}
+        >
+          <Icon name={isKept ? "check" : "bookmark"} size={16} />
+          {isKept ? COPY.kept : COPY.keep}
+        </Button>
+        <Button variant="secondary" aria-label={COPY.copyName(draft.title)} onClick={() => copyDraft(draft)}>
+          <Icon name="copy" size={16} />
+          {COPY.copy}
+        </Button>
+        <output className="ework-draft__kept">{copied ? COPY.copied : isKept ? COPY.keptNote : ""}</output>
+      </div>
+    </>
+  );
+
   return (
     <div className="ehome ework">
       {from ? (
@@ -348,7 +410,8 @@ export function Workshop() {
         <p className="ehome__on-tap">{COPY.byline}</p>
       </header>
 
-      <section className="ework__builder card" aria-labelledby="ework-builder" ref={builder}>
+      <div className={desk ? `ework__split${draft ? " has-draft" : ""}` : "ework__single"}>
+      <section className="ework__builder" aria-labelledby="ework-builder" ref={builder}>
         {/* The page's headline already names it; the builder's heading is for screen readers. */}
         <h2 className="u-visually-hidden" id="ework-builder">
           {COPY.builder}
@@ -366,7 +429,7 @@ export function Workshop() {
           </p>
         ) : null}
 
-        <BuilderChoices choices={choices} onChange={(n) => change(n as StepN)} label={COPY.choices} changeName={COPY.choiceName} note={active === 0 ? COPY.choicesNote : undefined} />
+        <BuilderChoices choices={choices} current={active} total={4} onChange={(n) => change(n as StepN)} label={COPY.choices} changeName={COPY.choiceName} note={active === 0 ? COPY.choicesNote : undefined} />
 
         {step(
           1,
@@ -434,7 +497,33 @@ export function Workshop() {
         )}
       </section>
 
-      {draft && !open ? (
+      {desk ? (
+        <aside className="ework__pane" aria-labelledby="ework-pane-heading">
+          <h2 className="ework__pane-heading" id="ework-pane-heading">
+            {draft ? COPY.draftLabel(draft.version) : COPY.pane}
+          </h2>
+          {draft ? (
+            <div className="ework__pane-draft">{draftParts(draft, "h3")}</div>
+          ) : (
+            <div className="ework__pane-wait">
+              {writing ? (
+                <output className="studio__writing">
+                  <span className="studio__live-dot" aria-hidden="true" />
+                  {B.writing}
+                </output>
+              ) : (
+                <>
+                  <DraftRing value={answeredCount / 4} label={COPY.answered(answeredCount)} />
+                  <p>{answeredCount === 4 ? COPY.paneReady : COPY.paneWait}</p>
+                </>
+              )}
+            </div>
+          )}
+        </aside>
+      ) : null}
+      </div>
+
+      {draft && !open && !desk ? (
         <section className="ework__waiting card" aria-labelledby="ework-draft">
           <p className="ehome-card__eyebrow" id="ework-draft">
             <Icon name="document" size={16} />
@@ -447,57 +536,14 @@ export function Workshop() {
         </section>
       ) : null}
 
-      <Sheet open={open && draft !== null} onClose={() => setOpen(false)} label={B.draftLabel} size="full" className="ework-draft" returnFocusTo={() => opener.current ?? builder.current}>
+      <Sheet open={open && draft !== null && !desk} onClose={() => setOpen(false)} label={B.draftLabel} size="full" className="ework-draft" returnFocusTo={() => opener.current ?? builder.current}>
         {draft ? (
           <>
             <div className="ehome-takeover__bar ework-draft__bar">
               <p className="ehome-card__eyebrow">{COPY.draftLabel(draft.version)}</p>
               <CloseButton className="ehome-sheet__close" label={COPY.close} onClick={() => setOpen(false)} />
             </div>
-            <div className="ehome-takeover__body">
-              <Badge>{kindOf(draft.target)}</Badge>
-              <h2 className="ehome-takeover__title">{draft.title}</h2>
-              {draft.for ? <p className="ework-draft__for">{COPY.draftFor(draft.for)}</p> : null}
-              {draft.changed ? <p className="ework-draft__changed">{B.changed(draft.changed)}</p> : null}
-              {draft.note ? <p className="ework-draft__changed">{B.feedback.typedNote(draft.note)}</p> : null}
-              <div className="ework-draft__doc">
-                {draft.paragraphs.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </div>
-              <div className="ework-draft__revise">
-                <ChipGroup label={B.feedback.label} note={B.feedback.quick} options={B.feedback.options} value={changes} max={B.feedback.options.length} onChange={setChanges} />
-                <div className="ework-draft__note" ref={noteBox}>
-                  <Input
-                    label={COPY.changeNote}
-                    placeholder={B.feedback.placeholder}
-                    multiline
-                    rows={1}
-                    value={note}
-                    onChange={(event) => setNote(event.target.value)}
-                    adornment={<MicButton listening={noteDictation.listening} onToggle={noteDictation.toggle} />}
-                  />
-                </div>
-                <Button variant="secondary" onClick={reviseDraft} disabled={!changes.length && !note.trim()}>
-                  {B.feedback.revise}
-                </Button>
-              </div>
-            </div>
-            <div className="ehome-takeover__foot ework-draft__foot">
-              <Button
-                variant={isKept ? "secondary" : "primary"}
-                aria-pressed={isKept}
-                onClick={() => toggleDraft({ id: draft.id, target: draft.target, title: draft.title, paragraphs: draft.paragraphs })}
-              >
-                <Icon name={isKept ? "check" : "bookmark"} size={16} />
-                {isKept ? COPY.kept : COPY.keep}
-              </Button>
-              <Button variant="secondary" aria-label={COPY.copyName(draft.title)} onClick={() => copyDraft(draft)}>
-                <Icon name="copy" size={16} />
-                {COPY.copy}
-              </Button>
-              <output className="ework-draft__kept">{copied ? COPY.copied : isKept ? COPY.keptNote : ""}</output>
-            </div>
+            {draftParts(draft, "h2")}
           </>
         ) : null}
       </Sheet>

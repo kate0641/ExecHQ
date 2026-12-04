@@ -32,6 +32,7 @@ import { columnChartStates } from "./charts/ColumnChart/ColumnChart.states";
 import { lineChartStates } from "./charts/LineChart/LineChart.states";
 import { builderChoicesStates } from "./playbook/BuilderChoices/BuilderChoices.states";
 import { builderStepStates } from "./playbook/BuilderStep/BuilderStep.states";
+import { draftRingStates } from "./playbook/DraftRing/DraftRing.states";
 import { menuBarStates } from "./navigation/MenuBar/MenuBar.states";
 import { menuDrawerStates } from "./navigation/MenuDrawer/MenuDrawer.states";
 import { badgeStates } from "./primitives/Badge/Badge.states";
@@ -244,6 +245,7 @@ export const registry: RegisteredComponent[] = [
   lineChartStates,
   builderStepStates,
   builderChoicesStates,
+  draftRingStates,
   menuBarStates,
   menuDrawerStates,
   stepperStates,

@@ -31806,58 +31806,85 @@ ul.north__upload {
   outline-offset: var(--focus-ring-offset);
 }
 
-/* What she has chosen so far, pinned at the top of the builder while she answers the step she is on. */
+/* Over the Workshop's one open step: a bar of one part per step, then her answers as links. */
 .builder-choices {
-  min-inline-size: 0;
-  margin: 0;
-  padding-inline: 0;
-  border: 0;
   position: sticky;
   inset-block-start: 0;
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs);
-  padding-block: var(--space-sm);
-  background: var(--color-surface-raised);
-  border-block-end: var(--border-width-thin) solid var(--color-border);
+  gap: var(--space-sm);
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--space-sm) 0;
+  border: 0;
+  background: var(--color-surface);
+}
+
+.builder-choices__bar {
+  display: flex;
+  gap: var(--space-2xs);
+}
+
+.builder-choices__seg {
+  flex: 1;
+  block-size: var(--space-2xs);
+  border-radius: var(--radius-pill);
+  background: var(--color-border);
+}
+
+.builder-choices__seg.is-done {
+  background: var(--color-surface-inverse);
+}
+
+.builder-choices__seg.is-on {
+  background: var(--color-action-secondary-active);
 }
 
 .builder-choices__list {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-xs);
+  align-items: center;
+  gap: var(--space-2xs) var(--space-xs);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .builder-choices__list > li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
   min-inline-size: 0;
   max-inline-size: 100%;
 }
 
+/* A chevron between answers, read as a path from one to the next. */
+.builder-choices__list > li + li::before {
+  content: "›";
+  color: var(--color-text-muted);
+}
+
 .builder-choices__chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
   max-inline-size: 100%;
-  min-block-size: var(--space-xl);
-  padding: var(--space-3xs) var(--space-sm) var(--space-3xs) var(--space-3xs);
-  border: var(--border-width-thin) solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-sunken);
+  overflow: hidden;
+  padding: var(--space-3xs) var(--space-xs);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-feature);
   color: var(--color-text-primary);
   font: inherit;
   font-size: var(--text-sm);
-  text-align: start;
+  font-weight: var(--weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
   cursor: pointer;
 }
 
 .builder-choices__chip:hover,
 .builder-choices__chip.is-hover {
   background: var(--color-surface-hover);
-  border-color: var(--color-text-secondary);
+  text-decoration: underline;
 }
 
 .builder-choices__chip:active,
@@ -31871,31 +31898,84 @@ ul.north__upload {
   outline-offset: var(--focus-ring-offset);
 }
 
-.builder-choices__step {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  inline-size: var(--space-lg);
-  block-size: var(--space-lg);
-  border-radius: var(--radius-pill);
-  background: var(--color-surface-inverse);
-  color: var(--color-text-inverse);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-}
-
-.builder-choices__value {
-  min-inline-size: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .builder-choices__note {
   margin: 0;
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
+}
+
+/* Focus: no card round the builder; the open step's question set large. */
+.ework .ework__builder {
+  padding: 0;
+}
+
+.ework .ework__step {
+  padding-block-start: var(--space-sm);
+  border-block-start: 0;
+}
+
+.ework .ework__step-title {
+  font-size: var(--text-2xl);
+  line-height: var(--leading-tight);
+}
+
+/* The desktop: the builder on the left, the draft on the right. */
+.ework__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(18rem, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+/* Once the draft is written, the draft gets the wider column and her answers the narrow one. */
+.ework__split.has-draft {
+  grid-template-columns: minmax(16rem, 0.8fr) minmax(0, 1.5fr);
+}
+
+.ework__pane {
+  position: sticky;
+  inset-block-start: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-feature);
+}
+
+.ework__pane-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+.ework__pane-wait {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: var(--space-sm);
+  min-block-size: 18rem;
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  text-align: center;
+}
+
+.ework__pane-wait p {
+  margin: 0;
+  max-inline-size: 22ch;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.ework__pane-draft {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
 }
 
 .ework__step-label {
@@ -33011,8 +33091,9 @@ ul.ewr-tiles {
   margin: 0;
 }
 
+/* The Workshop takes the panel's width: the builder on the left, the draft pane beside it. */
 .mvp-desk__workshop {
-  max-width: var(--column-max-width);
+  max-width: none;
 }
 
 /* --- CloseButton: the one close button for every sheet, takeover and modal. A raised white
