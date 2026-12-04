@@ -174,7 +174,7 @@ const SD_ZERO = {
 
 /**
  * Presence & Signal Data. Her Positioning Statement across the top in navy: the sentence in her
- * words, then her role today, the role she is aiming for and the road between them, and her latest
+ * words, then her role today, an arrow and the role she is aiming for, and her latest
  * step under it. Edit opens it in a modal. Under it, Where you stand in the wide column: her six
  * signals as numbers she updates, then ExecEngine's read with buttons that start what it
  * recommends. Who you are in the narrow column: her goals, strengths, impact and obstacles, each

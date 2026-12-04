@@ -22,7 +22,7 @@ export const statementCardStates = defineComponentStates({
   status: "draft",
   flows: ["execengine-mvp"],
   description:
-    "Her Positioning Statement on a navy card: her sentence, her role today and the role she is aiming for with a dotted road between them that loops once like a bee in flight, and her latest step. The road draws itself in as the page opens; with reduced motion it is simply there. It shows no place on the road.",
+    "Her Positioning Statement on a navy card: her sentence, her role today, an arrow and the role she is aiming for on one line, and her latest step. On the phone the two roles spread across the card; wider, they sit together at the left. A long role wraps within its own side.",
   component: StatementCard,
   notApplicable: {
     disabled: "Edit is always there: her statement can always be changed.",

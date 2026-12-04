@@ -33120,59 +33120,35 @@ ul.ewr-tiles {
   line-height: var(--leading-snug);
 }
 
-/* Up and to the right: where she's headed sits at the top right, her role today at the bottom left,
-   and the road climbs between them. Today still comes first when read aloud. */
-.ns-road {
+/* Her role today, an arrow, and where she's headed, on one line. On the phone they spread across
+   the card, where she's headed at the right; on wider screens they sit together at the left. */
+.ns-arrow {
   display: flex;
-  flex-direction: column-reverse;
-  gap: var(--space-2xs);
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-sm);
 }
 
-.ns-road__end--to,
-.ns-road .north-star__end--to {
-  align-self: flex-end;
+.ns-arrow > .north-star__end {
+  flex: 0 1 auto;
 }
 
-.ns-road__path {
-  position: relative;
-  /* Start just over her role today; end just under the role she is aiming for. */
-  margin-inline: var(--space-2xs);
+.ns-arrow__icon {
+  flex: none;
+  margin-block-end: var(--border-width-thick);
+  color: var(--color-text-inverse-muted);
 }
 
-.ns-road__path svg {
-  display: block;
-  overflow: visible;
+[data-viewport="tablet"] .ns-arrow,
+[data-viewport="web"] .ns-arrow {
+  justify-content: flex-start;
+  gap: var(--space-lg);
 }
 
-.ns-road__dots {
-  fill: none;
-  stroke: var(--color-text-inverse-muted);
-  stroke-width: var(--border-width-thick);
-  stroke-linecap: round;
-  stroke-dasharray: 0 var(--space-sm);
-}
-
-.ns-road__reveal {
-  fill: none;
-  stroke: var(--color-text-inverse);
-  stroke-width: var(--space-md);
-  stroke-linecap: round;
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 1;
-  animation: ns-road-draw var(--duration-draw) var(--easing-standard) var(--duration-slow) forwards;
-}
-
-@keyframes ns-road-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ns-road__reveal {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
+[data-viewport="tablet"] .ns-arrow .north-star__end--to,
+[data-viewport="web"] .ns-arrow .north-star__end--to {
+  align-items: flex-start;
+  text-align: left;
 }
 
 /* ExecEngine MVP: Presence on the phone is the desktop's in one column. */
