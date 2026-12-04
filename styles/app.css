@@ -32245,3 +32245,224 @@ ul.ewr-tiles {
 .ewr__note--progress p {
   font-family: var(--font-serif);
 }
+
+/* -----------------------------------------------------------------------------
+   Erik Lite onboarding (Erik, 4 Dec): building her Positioning Statement. A map in
+   a modal: a dotted trail draws itself from where she is, a marker walks it, and an
+   X stamps gold where she's going.
+   -------------------------------------------------------------------------- */
+.pos-moment .sheet__scrim {
+  background-color: var(--color-overlay-soft);
+  backdrop-filter: var(--blur-scrim);
+}
+
+.pos-moment .sheet__panel {
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xl) var(--space-md);
+  background-color: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+  text-align: center;
+}
+
+.pos-moment__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  color: var(--color-text-inverse);
+}
+
+.pos-moment__title:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.pos-moment__sub {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-inverse-muted);
+}
+
+.pos-moment__map {
+  position: relative;
+  max-inline-size: 100%;
+}
+
+.pos-moment__map svg {
+  display: block;
+  overflow: visible;
+}
+
+.pos-moment__contour {
+  fill: none;
+  stroke: var(--color-text-inverse-muted);
+  stroke-width: 1;
+  opacity: 0.35;
+}
+
+.pos-moment__start {
+  fill: none;
+  stroke: var(--color-text-inverse);
+  stroke-width: 2;
+}
+
+.pos-moment__trail {
+  fill: none;
+  stroke: var(--color-text-inverse);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 8;
+}
+
+.pos-moment__reveal {
+  fill: none;
+  stroke: var(--color-text-inverse);
+  stroke-width: 8;
+}
+
+.pos-moment__x line {
+  stroke: var(--color-accent-on-inverse);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.pos-moment__halo {
+  fill: var(--color-accent-on-inverse);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* The marker walks the trail; at rest (and with reduced motion) it waits at the X. */
+.pos-moment__walker {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: var(--space-sm);
+  block-size: var(--space-sm);
+  border: var(--border-width-medium) solid var(--color-surface-inverse);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-text-inverse);
+  offset-rotate: 0deg;
+  offset-distance: 100%;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pos-moment__contour {
+    animation: lite-build-in var(--duration-slow) var(--easing-standard) both;
+  }
+
+  .pos-moment__start {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pos-moment-pop 350ms cubic-bezier(0.3, 1.6, 0.5, 1) 150ms both;
+  }
+
+  .pos-moment__reveal {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: pos-moment-draw 1400ms cubic-bezier(0.45, 0, 0.3, 1) 350ms forwards;
+  }
+
+  .pos-moment__walker {
+    animation: pos-moment-walk 1400ms cubic-bezier(0.45, 0, 0.3, 1) 350ms both;
+  }
+
+  .pos-moment__x line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: pos-moment-draw 180ms ease-out 1800ms forwards;
+  }
+
+  .pos-moment__x line + line {
+    animation-delay: 1960ms;
+  }
+
+  .pos-moment__halo {
+    animation: pos-moment-halo 1000ms ease-out 2050ms both;
+  }
+
+  .pos-moment__sub {
+    animation: lite-build-in var(--duration-slow) var(--easing-standard) 500ms both;
+  }
+}
+
+@keyframes pos-moment-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes pos-moment-pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+@keyframes pos-moment-walk {
+  0% { offset-distance: 0%; opacity: 1; }
+  92% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes pos-moment-halo {
+  0% { opacity: 0.55; transform: scale(0.2); }
+  100% { opacity: 0; transform: scale(2.6); }
+}
+
+/* Her Positioning Statement, as Presence shows it: the dark card, Edit at its top right, her
+   statement in the serif and her role under it; what it does follows in the why-this band. */
+.north-pos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.north-pos:focus-visible {
+  outline: var(--border-width-medium) solid var(--color-focus);
+  outline-offset: var(--border-width-medium);
+  border-radius: var(--radius-card);
+}
+
+/* Each word its own box, so it can rise into place; the space after it is kept. */
+.north-pos__quote > span {
+  display: inline-block;
+  white-space: pre;
+}
+
+.north-pos .feed-card__why ul {
+  display: grid;
+  gap: var(--space-2xs);
+  margin: var(--space-3xs) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .north-pos__card {
+    animation: north-close 480ms var(--easing-standard) both;
+  }
+
+  .north-pos__quote > span {
+    animation: north-word 360ms var(--easing-standard) both;
+    animation-delay: calc(240ms + var(--i) * 55ms);
+  }
+
+  .north-pos__card .epres__roles,
+  .north-pos__card .epres__files,
+  .north-pos .feed-card__why {
+    animation: lite-build-in var(--duration-slow) var(--easing-standard) both;
+    animation-delay: calc(1300ms + var(--i, 0) * 160ms);
+  }
+}
+
+/* Her files on the onboarding card: chips like Presence's, but not links yet (her Library comes later). */
+.north-pos__file {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  padding: var(--space-3xs) var(--space-sm);
+  border: var(--border-width-thin) solid var(--color-text-inverse-muted);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+}

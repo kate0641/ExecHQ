@@ -265,7 +265,7 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
             // Changing it from the Plan goes back to the Plan.
             if (edit) return router.push(toLite(EDIT_FLOW_COPY.backTo));
             setNorthSaid({ statement: said.statement, direction: said.direction });
-            // Erik Lite (Erik, 3 Dec): Looks Good goes to Home on Day 1, not to the plan. What she
+            // Erik Lite (Erik, 3 Dec): Ready to Go (was Looks Good) goes to Home on Day 1, not to the plan. What she
             // told go deeper comes back in her first weekly check-in, to check.
             seedCheckIn(Object.fromEntries(Object.entries(said.deeper).map(([id, all]) => [id, all.join(", ")]).filter(([, a]) => a)));
             router.push(sectionHref("home"));
