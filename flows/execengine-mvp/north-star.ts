@@ -1,6 +1,6 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { loopActions, useLoop } from "@/lib/loop-store";
-import { resetSignalReports } from "@/lib/signal-reports";
+import { resetSignalReports } from "@/flows/execengine-mvp/signal-reports";
 
 /**
  * ExecEngine MVP: her Positioning Statement and what she told onboarding, read by Presence on the

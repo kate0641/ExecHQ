@@ -2,7 +2,7 @@
 
 import { useNorthStar } from "@/flows/execengine-mvp/north-star";
 import { useLoop } from "@/lib/loop-store";
-import { noteWins, useNotedWins } from "@/lib/signal-reports";
+import { noteWins, useNotedWins } from "@/flows/execengine-mvp/signal-reports";
 import { SAMPLE_WIN, SIGNAL_SOURCES } from "@/mock/eric";
 import { signalWins, type SignalWin } from "./signal-wins";
 

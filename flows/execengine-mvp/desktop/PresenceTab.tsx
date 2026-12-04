@@ -12,7 +12,7 @@ import { nextRole, saveRoleToday, updateNorthStar, useNorthStar, useRoleToday, t
 import { useEricVisit } from "@/lib/eric-visit";
 import { whenPhrase } from "@/lib/loop";
 import { useLoop } from "@/lib/loop-store";
-import { noteWins, saveSignalReport, useSignalReports } from "@/lib/signal-reports";
+import { noteWins, saveSignalReport, useSignalReports } from "@/flows/execengine-mvp/signal-reports";
 import {
   PRESENCE_LAYOUT_COPY as L,
   PRESENCE_PROFILE as P,

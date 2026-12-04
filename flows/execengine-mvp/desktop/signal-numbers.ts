@@ -4,7 +4,7 @@ import type { NorthStarSaved } from "@/flows/execengine-mvp/north-star";
 import { signalRows, withAdded } from "@/lib/presence";
 import { useAddedPresence, useBaseline, useCurrent } from "@/lib/presence-store";
 import { useLoop } from "@/lib/loop-store";
-import { useSignalReports } from "@/lib/signal-reports";
+import { useSignalReports } from "@/flows/execengine-mvp/signal-reports";
 import { SIGNAL_SOURCES, STORY_SIGNALS } from "@/mock/eric";
 
 const num = (s: string | number) => (typeof s === "number" ? s : Number(String(s).replace(/[^\d.-]/g, "")) || 0);
