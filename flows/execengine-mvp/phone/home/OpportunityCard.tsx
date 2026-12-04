@@ -18,8 +18,7 @@ const KIND_ICON: Record<Opportunity["kind"], IconName> = { event: "calendar", po
 function Tag({ o, top }: { o: Opportunity; top?: boolean }) {
   return (
     <p className="feed-card__tags">
-      <Badge className={top ? "ehome-move__top" : undefined}>
-        {top ? <Icon name="star" size={14} /> : null}
+      <Badge icon={top ? "star" : undefined}>
         {top ? C.topMove : F.matchWord(o.relevance)}
       </Badge>
     </p>

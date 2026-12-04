@@ -506,11 +506,10 @@ function Stamp({ entry }: { entry: FeedEntry }) {
   const look = FEED_KINDS.find((k) => k.id === entry.item.kind)!;
   return (
     <p className="efeed__stamp feed-card__stamp">
-      <span className={`efeed__kind efeed__kind--${entry.item.kind}`}>
-        <Icon name={look.icon} size={14} />
+      <Badge icon={look.icon}>
         <span className="u-visually-hidden">{FEED.came(look.label)}</span>
         <span aria-hidden="true">{look.label}</span>
-      </span>
+      </Badge>
       <time dateTime={entry.on}>{entry.at}</time>
     </p>
   );

@@ -728,6 +728,7 @@ button.link {
   letter-spacing: var(--type-eyebrow-tracking);
   display: inline-flex;
   align-items: center;
+  gap: var(--space-3xs);
   padding: var(--space-3xs) var(--space-xs);
   border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-pill);

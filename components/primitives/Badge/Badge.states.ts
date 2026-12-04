@@ -19,6 +19,7 @@ export const badgeStates = defineComponentStates({
   },
   variants: [
     { label: "Neutral", props: { children: "Web only" } },
+    { label: "With an icon", props: { icon: "star", children: "Top Move" } },
     { label: "When", props: { tone: "when", children: "Oct 6" } },
     { label: "Draft", props: { tone: "draft", srPrefix: "Status:", children: "Draft" } },
     { label: "In review", props: { tone: "in-review", srPrefix: "Status:", children: "In review" } },

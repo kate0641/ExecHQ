@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { Badge } from "@/components/primitives/Badge";
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { Button } from "@/components/primitives/Button";
@@ -280,10 +281,7 @@ function FeedRow({
   return (
     <li className={`efeed__item efeed__item--${item.kind}`}>
       <p className="efeed__stamp">
-        <span className={`efeed__kind efeed__kind--${item.kind}`}>
-          <Icon name={look.icon} size={14} />
-          {look.label}
-        </span>
+        <Badge icon={look.icon}>{look.label}</Badge>
         <time dateTime={entry.on}>{entry.at}</time>
         {match ? <span className="efeed__match">{match}</span> : null}
       </p>
