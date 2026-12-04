@@ -222,15 +222,15 @@ export function GrowthAdvisorTab({
                 <dd>{shown.moves.text}</dd>
               </div>
             </dl>
-            <Button className="studio-spark__build" onClick={() => fromSpark(shown)}>
-              {S.build}
-              <Icon name="spark" size={16} />
-            </Button>
           </div>
           <figure className="studio-spark__opener">
             <figcaption>{S.opener}</figcaption>
             <blockquote>“{shown.opener}”</blockquote>
           </figure>
+          <Button className="studio-spark__build" onClick={() => fromSpark(shown)}>
+            {S.build}
+            <Icon name="spark" size={16} />
+          </Button>
           <button type="button" className="studio-spark__close" onClick={putSparkAway}>
             <Icon name="close" size={20} />
             <span className="u-visually-hidden">{S.dismiss(shown.title)}</span>

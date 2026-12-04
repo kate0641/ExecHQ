@@ -778,7 +778,7 @@ export const SPARKS_COPY = {
 export const SPARK_IDEAS: readonly {
   id: string;
   target: PitchTarget;
-  /** What it is and how long it takes, in her words. */
+  /** What it is, in her words. */
   kind: string;
   title: string;
   why: string;
@@ -791,7 +791,7 @@ export const SPARK_IDEAS: readonly {
   {
     id: "dashboard-post",
     target: "LinkedIn post",
-    kind: "A LinkedIn post · about 15 minutes",
+    kind: "A LinkedIn post",
     title: "Post the dashboard you stopped using",
     why: "Your next move on Presence is to post more on LinkedIn. This is the story that shows strategy, not just delivery: you cut the numbers nobody acted on, and pipeline went up.",
     builtOn: "+40% qualified pipeline",
@@ -803,7 +803,7 @@ export const SPARK_IDEAS: readonly {
   {
     id: "one-calendar-talk",
     target: "Stages",
-    kind: "A talk you could give · about 30 minutes",
+    kind: "A talk you could give",
     title: "How three regions got onto one calendar",
     why: "Speaking is your lowest signal, and this is the work people outside your team haven’t seen. It’s a leadership story more than a campaign one.",
     builtOn: "One calendar, three regions",
@@ -815,7 +815,7 @@ export const SPARK_IDEAS: readonly {
   {
     id: "two-managers-post",
     target: "LinkedIn post",
-    kind: "A LinkedIn post · about 10 minutes",
+    kind: "A LinkedIn post",
     title: "The two managers who now run their own teams",
     why: "Leading a team of your own starts with being seen to grow people. Two promotions are proof most people never post about.",
     builtOn: "2 people promoted",

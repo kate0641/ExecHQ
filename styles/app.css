@@ -21139,8 +21139,10 @@ ul.who-box__bullets {
   background-color: var(--color-surface-quiet-on-inverse);
 }
 
+/* Build this at the foot of the band, on the right. */
 .studio-spark__build {
-  margin-block-start: var(--space-sm);
+  grid-column: 1 / -1;
+  justify-self: end;
 }
 
 .studio-spark__opener {
