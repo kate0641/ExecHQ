@@ -273,7 +273,7 @@ export function Workshop() {
       setActive(0);
       const made: Draft = { id: `draft-${Date.now()}`, target: to, ...written, version: 1, for: opp?.name, source: Boolean(source.trim()) };
       setDraft(made);
-      saveDraft({ id: made.id, target: made.target, title: made.title, paragraphs: made.paragraphs });
+      saveDraft({ id: made.id, target: made.target, title: made.title, paragraphs: made.paragraphs, opp: opp?.id });
       setSavedShown(true);
       if (!desk) setOpen(true);
     }, 1200);
@@ -291,7 +291,7 @@ export function Workshop() {
     };
     setDraft(next);
     // The Library keeps the latest version.
-    saveDraft({ id: next.id, target: next.target, title: next.title, paragraphs: next.paragraphs });
+    saveDraft({ id: next.id, target: next.target, title: next.title, paragraphs: next.paragraphs, opp: opp?.id });
     setChanges([]);
     setNote("");
   }

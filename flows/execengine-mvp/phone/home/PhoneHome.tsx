@@ -20,7 +20,10 @@ import { useCheckIns } from "./check-in-store";
 import { useAwaiting } from "./awaiting";
 import { useDayBar } from "./day-bar";
 import { dayDate, HOME_COPY as C, HOME_DAYS, type DoneItem, type DoneKind, type Move } from "./home-days";
-import { seeWin, setSubmitted, toggleDeadline, useHome } from "@/flows/execengine-mvp/store";
+import { seeWin, setSubmitted, setWinDone, toggleDeadline, useHome } from "@/flows/execengine-mvp/store";
+import { useNorthStar } from "@/flows/execengine-mvp/north-star";
+import { noteWins, saveSignalReport, useSignalReports } from "@/flows/execengine-mvp/signal-reports";
+import { useSignalNumbers } from "@/flows/execengine-mvp/desktop/signal-numbers";
 import { InsightsFeed } from "@/flows/execengine-mvp/phone/insights/InsightsFeed";
 import { PhonePresence } from "@/flows/execengine-mvp/phone/presence/PhonePresence";
 import { Workshop } from "@/flows/execengine-mvp/phone/workshop/Workshop";
@@ -55,6 +58,8 @@ export function HomeToday() {
   const today = HOME_DAYS[day];
   const date = dayDate(day);
   const awaiting = useAwaiting();
+  const home = useHome();
+  const addWin = useAddWin();
   // On the desktop: the moves side by side, then Upcoming and Awaiting Feedback, one under the other.
   const desk = useViewport().viewport === "web";
   const moveCards = today.moves.map((move, i) => (
@@ -62,8 +67,9 @@ export function HomeToday() {
       key={i}
       move={move}
       date={date}
-      done={move.kind === "check-in" && record.doneDays.includes(day)}
+      done={(move.kind === "check-in" && record.doneDays.includes(day)) || (move.kind === "win" && home.winsDone.includes(move.id))}
       onCheckIn={() => setCheckInOpen(true)}
+      onAddWin={addWin}
       onReview={() => setReviewOpen(true)}
       onDetails={(o, top) => setDetails({ o, top })}
     />
@@ -157,7 +163,7 @@ export function HomeToday() {
       {checkInOpen ? <CheckInChat day={day} onClose={() => setCheckInOpen(false)} /> : null}
       {logging ? <LogChat item={logging} onClose={() => setLogging(null)} /> : null}
 
-      <WinPopUp moves={today.moves} />
+      <WinPopUp moves={today.moves} onAdd={addWin} />
     </div>
   );
 }
@@ -167,12 +173,31 @@ const WIN_COPY = {
   close: "Close",
 };
 
+type WinMove = Extract<Move, { kind: "win" }>;
+
+/** Add the win: one more on the signal it counts towards, in her Signal Picture, with nothing
+ *  for her to fill in. It then shows there, and the win is done on Home. */
+function useAddWin() {
+  const saved = useNorthStar();
+  const who = saved ? "onboarded" : "sample";
+  const signals = useSignalNumbers(saved);
+  const mine = useSignalReports(who);
+  return (win: WinMove) => {
+    const s = signals.find((x) => x.id === win.signal);
+    if (s) saveSignalReport(who, s.id, { now: (s.now ?? 0) + 1, start: mine[s.id]?.start ?? (s.now === null ? 0 : undefined) });
+    noteWins(who, win.reminder ? [win.id, win.reminder] : [win.id]);
+    setWinDone(win.id);
+    seeWin(win.id);
+  };
+}
+
 /** A win she hasn't answered pops up over Home a moment after she lands, rather than waiting in
- *  the carousel to be found. Add the win takes her to her Signal Picture; Not now, the cross or
- *  Escape leaves it as a card in Your Next Moves. Either way it doesn't pop up again. */
-function WinPopUp({ moves }: { moves: readonly Move[] }) {
+ *  the carousel to be found. Add the win adds it to her Signal Picture and takes her there to see
+ *  it; Not now, the cross or Escape leaves it as a card in Your Next Moves. Either way it doesn't
+ *  pop up again. */
+function WinPopUp({ moves, onAdd }: { moves: readonly Move[]; onAdd: (win: WinMove) => void }) {
   const home = useHome();
-  const win = moves.find((m): m is Extract<Move, { kind: "win" }> => m.kind === "win" && !home.winsSeen.includes(m.id) && !home.winsDone.includes(m.id));
+  const win = moves.find((m): m is WinMove => m.kind === "win" && !home.winsSeen.includes(m.id) && !home.winsDone.includes(m.id));
   const [shown, setShown] = useState(false);
   useEffect(() => {
     if (!win) return;
@@ -194,12 +219,19 @@ function WinPopUp({ moves }: { moves: readonly Move[] }) {
       <h2 className="win-pop__title">{win.title}</h2>
       <p className="win-pop__body">{win.body}</p>
       <div className="win-pop__actions">
-        <Link href={sectionHref("presence")} className="btn btn--primary btn--md" onClick={done}>
-          {win.action}
-        </Link>
         <Button variant="ghost" onClick={done}>
           {WIN_COPY.later}
         </Button>
+        <Link
+          href={sectionHref("presence")}
+          className="btn btn--primary btn--md"
+          onClick={() => {
+            setShown(false);
+            onAdd(win);
+          }}
+        >
+          {win.action}
+        </Link>
       </div>
     </Sheet>
   );
@@ -283,6 +315,7 @@ function MoveCard({
   date,
   done,
   onCheckIn,
+  onAddWin,
   onReview,
   onDetails,
 }: {
@@ -290,6 +323,7 @@ function MoveCard({
   date: string;
   done: boolean;
   onCheckIn: () => void;
+  onAddWin: (win: WinMove) => void;
   onReview: () => void;
   onDetails: (o: Opportunity, top: boolean) => void;
 }) {
@@ -320,18 +354,28 @@ function MoveCard({
                 <span className="north__file-check" aria-hidden="true">
                   <Icon name="check" />
                 </span>
-                {C.done}
+                {move.kind === "win" ? C.winAdded : C.done}
               </p>
-              <button type="button" className="link" onClick={onCheckIn}>
-                {C.again}
-              </button>
+              {move.kind === "win" ? (
+                <Link className="link" href={sectionHref("presence")}>
+                  {C.seeWin}
+                </Link>
+              ) : (
+                <button type="button" className="link" onClick={onCheckIn}>
+                  {C.again}
+                </button>
+              )}
             </>
           ) : move.kind === "check-in" || move.kind === "review" ? (
             <Button variant="primary" onClick={move.kind === "review" ? onReview : onCheckIn} aria-haspopup="dialog">
               {move.action}
             </Button>
           ) : (
-            <Link href={sectionHref(move.kind === "deadline" ? "advisor" : "presence")} className="btn btn--primary btn--md">
+            <Link
+              href={sectionHref(move.kind === "deadline" ? "advisor" : "presence")}
+              className="btn btn--primary btn--md"
+              onClick={move.kind === "win" ? () => onAddWin(move) : undefined}
+            >
               {move.action}
             </Link>
           )}

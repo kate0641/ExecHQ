@@ -51,6 +51,7 @@ export const LIB_COPY = {
   removed: (title: string) => `Removed “${title}” from your Library.`,
   awaiting: "Awaiting feedback",
   logged: "What you logged",
+  yourDraft: "Your draft",
   nothingSaid: "Logged, with every question skipped.",
   draftOf: (target: string, on?: number) => `Draft · ${target}${on ? ` · kept Day ${on}` : ""}`,
   pitch: "Pitch this",
@@ -85,7 +86,7 @@ const TARGET_ICON: Record<string, IconName> = { "LinkedIn post": "linkedin", Sta
 /** One row: what it is, and what it holds for its full view. */
 export type Row = { id: string; filter: Exclude<Filter, "all">; icon: IconName; eyebrow: string; title: string; lead: string } & (
   | { kind: "draft"; draft: SavedDraft }
-  | { kind: "done"; done: DoneItem; log?: LogEntry }
+  | { kind: "done"; done: DoneItem; log?: LogEntry; /** The draft she wrote for it, kept with it. */ draft?: SavedDraft }
   | { kind: "saved"; item: FeedItem }
   | { kind: "own"; own: OwnItem }
   | { kind: "profile"; name: string }
@@ -116,6 +117,10 @@ export function useLibraryRows(): Row[] {
   const home = useHome();
   const awaiting = useAwaiting();
   const files = useProfileFiles();
+  // A draft she sent goes with what she sent: one entry, out of Drafts and into Awaiting Feedback,
+  // then Logged, with what she logs about it under the draft.
+  const draftFor = (done: DoneItem) => home.drafts.find((d) => d.id === done.draft || (d.opp !== undefined && done.id === `submitted-${d.opp}`));
+  const sent = new Set(awaiting.map((done) => draftFor(done)?.id).filter(Boolean));
   return [
     ...files.map(
       (name): Row => ({
@@ -141,7 +146,7 @@ export function useLibraryRows(): Row[] {
         lead: own.note || own.tags.join(" · ") || own.source,
       })
     ),
-    ...home.drafts.map(
+    ...home.drafts.filter((draft) => !sent.has(draft.id)).map(
       (draft): Row => ({
         id: draft.id,
         filter: "drafts",
@@ -161,6 +166,7 @@ export function useLibraryRows(): Row[] {
         kind: "done",
         done,
         log,
+        draft: draftFor(done),
         icon: DONE_ICON[done.kind],
         eyebrow: done.detail,
         title: done.title,
@@ -380,7 +386,8 @@ export function rowParts(
       </>
     );
   } else if (row.kind === "done") {
-    body = row.log ? (
+    const draft = row.draft;
+    const status = row.log ? (
       <div className="elib-view__log">
         <h3 className="elib-view__sub">{LIB_COPY.logged}</h3>
         {row.log.lines.length ? (
@@ -399,7 +406,33 @@ export function rowParts(
     ) : (
       <p className="ehome-takeover__desc">{LIB_COPY.awaiting}. Log how it went, and it’s kept here with it.</p>
     );
-    foot = row.log ? null : <Button onClick={() => onLog(row.done)}>{LIB_COPY.logIt}</Button>;
+    body = draft ? (
+      <>
+        {status}
+        <div className="elib-view__draft">
+          <h3 className="elib-view__sub">{LIB_COPY.yourDraft}</h3>
+          <p className="elib-view__draft-title">{draft.title}</p>
+          <div className="ework-draft__doc">
+            {draft.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </div>
+      </>
+    ) : (
+      status
+    );
+    const copyDraft = draft ? (
+      <Button variant={row.log ? "primary" : "secondary"} onClick={() => onCopy(`${draft.title}\n\n${draft.paragraphs.join("\n\n")}`)}>
+        {LIB_COPY.copy}
+      </Button>
+    ) : null;
+    foot = row.log ? copyDraft : (
+      <>
+        {copyDraft}
+        <Button onClick={() => onLog(row.done)}>{LIB_COPY.logIt}</Button>
+      </>
+    );
   } else if (row.kind === "profile") {
     body = <p className="ehome-takeover__desc">{LIB_COPY.profileBody}</p>;
     foot = (

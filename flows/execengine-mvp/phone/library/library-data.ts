@@ -10,13 +10,26 @@ import type { SavedDraft } from "@/flows/execengine-mvp/store";
 
 const draft = (id: string, on: number, i: PitchInputs): SavedDraft & { on: number } => ({ id, on, target: i.target, ...pitchDraft(i) });
 
-const TALK = draft("seed-talk-measurement", 6, {
-  target: "Stages",
-  format: "Talk abstract",
+// Written for the AdTech Measurement Forum's call for talks: marked submitted, it goes with it.
+const TALK = {
+  ...draft("seed-talk-measurement", 6, {
+    target: "Stages",
+    format: "Talk abstract",
+    theme: "Measuring what campaigns really do",
+    tone: "Confident",
+    audience: "AdTech peers",
+    perspective: "We cut three dashboards and our campaigns got better",
+  }),
+  opp: "adtech-measurement-forum",
+};
+// The guest pitch she sent The Marketing Leaders podcast on Day 5, waiting in Awaiting Feedback.
+const PODCAST = draft("seed-guest-podcast", 4, {
+  target: "Shows",
+  format: "Guest pitch",
   theme: "Measuring what campaigns really do",
-  tone: "Confident",
-  audience: "AdTech peers",
-  perspective: "We cut three dashboards and our campaigns got better",
+  tone: "Warm",
+  audience: "Marketing leaders",
+  perspective: "We stopped counting clicks and started counting what changed",
 });
 const GUEST = draft("seed-guest-team", 16, {
   target: "Shows",
@@ -39,8 +52,8 @@ const OPED = draft("seed-oped-regions", 19, {
 export const SEED_DRAFTS: Record<Day, (SavedDraft & { on: number })[]> = {
   1: [],
   3: [],
-  7: [TALK],
-  20: [OPED, GUEST, TALK],
+  7: [TALK, PODCAST],
+  20: [OPED, GUEST, TALK, PODCAST],
 };
 
 /** What she had saved from the feed, newest first: reads, pitches, posts and events by id. */

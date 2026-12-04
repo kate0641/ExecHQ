@@ -32147,6 +32147,19 @@ ul.elib__list {
   align-self: stretch;
 }
 
+/* The draft she sent, under what she logged about it, set off by a rule. */
+.elib-view__draft {
+  align-self: stretch;
+  margin-block-start: var(--space-md);
+  padding-block-start: var(--space-md);
+  border-block-start: var(--border-width-thin) solid var(--color-border);
+}
+
+.elib-view__draft-title {
+  margin: var(--space-2xs) 0 var(--space-xs);
+  font-weight: var(--weight-semibold);
+}
+
 .elib-view__log dl {
   display: flex;
   flex-direction: column;
@@ -33145,10 +33158,12 @@ ul.ewr-tiles {
   color: var(--color-text-secondary);
 }
 
+/* Not now at the left, Add the win at the bottom right. */
 .win-pop__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-xs);
   margin-block-start: var(--space-xs);
 }

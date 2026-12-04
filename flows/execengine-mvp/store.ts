@@ -41,7 +41,17 @@ export interface HomeRecord {
 }
 
 /** A draft from the Workshop, kept for her Library. */
-export type SavedDraft = { id: string; target: string; title: string; paragraphs: string[]; /** The day she kept it. */ on?: number };
+export type SavedDraft = {
+  id: string;
+  target: string;
+  title: string;
+  paragraphs: string[];
+  /** The day she kept it. */
+  on?: number;
+  /** The opportunity she wrote it for, from its Pitch button. Once she marks that pitch submitted,
+   *  the draft and what she logs about it are one entry in her Library. */
+  opp?: string;
+};
 
 const startOf = (day: Day): HomeRecord => ({ day, deadlines: DEADLINE_SEED[day].map((d) => ({ ...d })), saved: [...SEED_SAVED[day]], logs: {}, signals: {}, winsDone: [], winsSeen: [], drafts: SEED_DRAFTS[day].map((d) => ({ ...d })), own: [] });
 const SERVER: HomeRecord = startOf(1);

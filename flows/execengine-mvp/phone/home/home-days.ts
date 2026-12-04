@@ -1,5 +1,5 @@
 import { WEEK_REVIEW_COPY } from "./week-review";
-import { LISTEN_WATCH, OPPORTUNITIES, PUBLISHER_SITES, type Opportunity } from "@/mock/eric";
+import { LISTEN_WATCH, OPPORTUNITIES, PUBLISHER_SITES, SAMPLE_WIN, type Opportunity } from "@/mock/eric";
 import { publisherName, TODAYS_READS } from "@/mock/briefing";
 
 /**
@@ -21,12 +21,14 @@ export const HOME_COPY = {
   insightLabel: "Insight of the day",
   /** What she does with the insight of the day, by what it is: read it, listen, or watch. */
   take: { read: "Read it", listen: "Listen", watch: "Watch" },
-  takeName: { read: "Read", listen: "Listen to", watch: "Watch" },
+  takeName: { read: "Read it:", listen: "Listen to", watch: "Watch" },
   takeAll: (verb: string, title: string, length?: string) => `${verb} ${title}${length ? `, ${length}` : ""} (opens in a new tab)`,
   moreInsights: "View more insights",
   movesHeading: "Your Next Moves",
   movesLabel: "Your next moves, one card at a time",
   done: "Done",
+  winAdded: "Added to your Signal Picture",
+  seeWin: "See it",
   doneFor: (what: string) => `${what}: done`,
   again: "Look back over it",
   dayLabel: (day: Day) => `Day ${day}`,
@@ -75,6 +77,8 @@ export interface DoneItem {
   title: string;
   /** What it was, and when, in a line. */
   detail: string;
+  /** The draft she wrote for it in the Workshop, by id, when there is one. */
+  draft?: string;
 }
 
 /** What she has on My Deadlines on each day: opportunities she saved, and whether she has sent it. */
@@ -102,6 +106,7 @@ const PITCH_PODCAST: DoneItem = {
   kind: "pitch",
   title: "Guest pitch to The Marketing Leaders podcast",
   detail: "Pitch · sent Day 5",
+  draft: "seed-guest-podcast",
 };
 const EVENT_BREAKFAST: DoneItem = {
   id: "event-measurement-breakfast",
@@ -141,8 +146,9 @@ export type Move =
   | { kind: "review"; title: string; body: string; action: string }
   | { kind: "opportunity"; eyebrow: string; opportunity: Opportunity }
   | { kind: "deadline"; title: string; body: string; action: string; opportunity: Opportunity }
-  /** A win pops up over Home the first time she sees it, then waits as a card. */
-  | { kind: "win"; id: string; title: string; body: string; action: string };
+  /** A win pops up over Home the first time she sees it, then waits as a card. Add the win adds
+   *  one to the signal it counts towards. */
+  | { kind: "win"; id: string; title: string; body: string; action: string; signal: string; /** The same win's reminder on Presence, set aside once she adds it here. */ reminder?: string };
 
 export interface HomeDay {
   greeting: string;
@@ -235,6 +241,8 @@ export const HOME_DAYS: Record<Day, HomeDay> = {
         title: "A win to add",
         body: "Your guest spot on The Marketing Leaders podcast is confirmed. Add it to your Signal Picture so your momentum shows it.",
         action: "Add the win",
+        signal: SAMPLE_WIN.signal,
+        reminder: SAMPLE_WIN.id,
       },
       { kind: "opportunity", eyebrow: "Today’s top move", opportunity: opp("signal-and-noise") },
     ],
