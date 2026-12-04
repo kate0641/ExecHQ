@@ -32466,3 +32466,468 @@ ul.ewr-tiles {
   border-radius: var(--radius-pill);
   font-size: var(--text-sm);
 }
+
+/* Erik Lite's welcome on web (Erik, 4 Dec): not split across two panels, which broke the message
+   apart, but the phone's dark cover, larger and centred, with Get started right under its words. */
+[data-viewport="web"] .erik-welcome.guide--cover > * {
+  max-width: 44rem;
+  text-align: center;
+}
+
+[data-viewport="web"] .erik-welcome .guide__head {
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+[data-viewport="web"] .erik-welcome .guide__wordmark {
+  justify-content: center;
+  margin-bottom: var(--space-sm);
+}
+
+[data-viewport="web"] .erik-welcome .guide__title {
+  font-size: var(--type-display-size);
+  line-height: var(--type-display-leading);
+}
+
+[data-viewport="web"] .erik-welcome .guide__lede {
+  font-size: var(--text-xl);
+}
+
+[data-viewport="web"] .erik-welcome .guide__body {
+  margin-block: var(--space-lg) 0;
+}
+
+[data-viewport="web"] .erik-welcome .guide__quote {
+  font-size: var(--type-editorial-size-md);
+}
+
+[data-viewport="web"] .erik-welcome .guide__actions {
+  margin-block: var(--space-xl) auto;
+}
+
+[data-viewport="web"] .erik-welcome .step-actions__row {
+  justify-content: center;
+}
+
+/* Erik Lite's login on web (Erik, 4 Dec): like its onboarding welcome, one screen, not two panels.
+   The dark page edge to edge; the wordmark and its serif line centred over the form, which sits on
+   a white sheet in the middle. */
+[data-viewport="web"] .erik-login.welcome:not(:where([data-viewport="mobile"] *)) {
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-2xl) var(--space-xl);
+}
+
+[data-viewport="web"] .erik-login .welcome__hero:not(:where([data-viewport="mobile"] *)) {
+  flex: none;
+  /* Stretched: the hero measures its own width (container-type), so it can't shrink to fit. */
+  align-self: stretch;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-block-start: auto;
+  padding: 0 0 var(--space-lg);
+  text-align: center;
+}
+
+[data-viewport="web"] .erik-login .welcome__hero:not(:where([data-viewport="mobile"] *))::before,
+[data-viewport="web"] .erik-login .welcome__hero:not(:where([data-viewport="mobile"] *))::after {
+  display: none;
+}
+
+[data-viewport="web"] .erik-login .welcome__quote:not(:where([data-viewport="mobile"] *)) {
+  max-width: none;
+  font-size: var(--type-editorial-size-md);
+}
+
+[data-viewport="web"] .erik-login .welcome__sheet:not(:where([data-viewport="mobile"] *)) {
+  flex: none;
+  width: 100%;
+  max-width: 36rem;
+  margin-block-end: auto;
+  padding: var(--space-xl);
+  border-radius: var(--radius-xl);
+}
+
+[data-viewport="web"] .erik-login .welcome__body:not(:where([data-viewport="mobile"] *)) {
+  margin-block: 0;
+}
+
+/* Erik Lite's Positioning Statement pages on web (Erik, 4 Dec): not a phone-width column in the
+   middle of the monitor but the whole window. The dark header bleeds edge to edge, the type is
+   set larger, and the content under it holds a wide column inside the full-width page. Each
+   child's inline padding does the centring, so its background still runs to the edges. */
+[data-viewport="web"] .guide.erik-north:not(:where([data-viewport="mobile"] *)) {
+  --north-column: 30rem;
+  --north-gutter: max(var(--space-2xl), calc(50% - var(--north-column)));
+  position: relative;
+  max-width: none;
+  padding: 0 0 var(--space-3xl);
+  gap: var(--space-2xl);
+}
+
+[data-viewport="web"] .guide.erik-north:not(:where([data-viewport="mobile"] *)) > * {
+  padding-inline: var(--north-gutter);
+}
+
+[data-viewport="web"] .erik-north .guide__progress:not(:where([data-viewport="mobile"] *)) {
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+}
+
+[data-viewport="web"] .erik-north .guide__head:not(:where([data-viewport="mobile"] *)) {
+  margin: 0;
+  padding-block: var(--space-3xl);
+  border-radius: 0;
+}
+
+[data-viewport="web"] .erik-north .guide__title:not(:where([data-viewport="mobile"] *)) {
+  font-size: var(--type-display-size);
+  line-height: var(--type-display-leading);
+}
+
+[data-viewport="web"] .erik-north .guide__head .guide__lede:not(:where([data-viewport="mobile"] *)) {
+  max-width: 40rem;
+  font-size: var(--text-xl);
+  line-height: var(--leading-normal);
+}
+
+[data-viewport="web"] .erik-north .north-map:not(:where([data-viewport="mobile"] *)) {
+  max-width: 28rem;
+  margin-block: var(--space-md) var(--space-lg);
+}
+
+[data-viewport="web"] .erik-north .north__gives:not(:where([data-viewport="mobile"] *)) {
+  gap: var(--space-xs);
+  margin-block-start: var(--space-md);
+}
+
+[data-viewport="web"] .erik-north .north__gives > li:not(:where([data-viewport="mobile"] *)) {
+  font-size: var(--text-lg);
+}
+
+/* The way on keeps to the same column; stronger than the rule that unpins it on these screens. */
+[data-viewport="web"] .guide.north.erik-north.erik-north:not(:where([data-viewport="mobile"] *)) > .guide__actions {
+  padding-inline: var(--north-gutter);
+}
+
+/* The intro is all header, the whole window dark: its copy and Next sit in the middle, together. */
+[data-viewport="web"] .guide.erik-north.north--intro:not(:where([data-viewport="mobile"] *)) {
+  justify-content: center;
+  gap: 0;
+}
+
+[data-viewport="web"] .guide.erik-north.north--intro:not(:where([data-viewport="mobile"] *)) > .guide__progress {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+}
+
+[data-viewport="web"] .guide.erik-north.north--intro:not(:where([data-viewport="mobile"] *)) > .guide__head {
+  margin: 0;
+  padding-block: 0;
+}
+
+/* After Continue her statement is the screen: the dark card becomes the band at the top, edge to
+   edge like the header on the screens before, its words in the same column; what it does and the
+   way on follow under it. Percentages resolve against the full-width page here, as they do above. */
+[data-viewport="web"] .guide.erik-north.north--stated:not(:where([data-viewport="mobile"] *)) > .guide__body {
+  padding-inline: 0;
+}
+
+[data-viewport="web"] .erik-north .north-pos:not(:where([data-viewport="mobile"] *)) {
+  gap: var(--space-xl);
+}
+
+[data-viewport="web"] .erik-north .north-pos__card:not(:where([data-viewport="mobile"] *)) {
+  gap: var(--space-md);
+  padding: var(--space-3xl) var(--north-gutter);
+  border-radius: 0;
+}
+
+[data-viewport="web"] .erik-north .north-pos .feed-card__why:not(:where([data-viewport="mobile"] *)) {
+  margin-inline: var(--north-gutter);
+}
+
+[data-viewport="web"] .erik-north .north-pos__quote:not(:where([data-viewport="mobile"] *)) {
+  max-width: 44rem;
+  font-size: var(--text-3xl);
+}
+
+[data-viewport="web"] .erik-north .north-pos .feed-card__why:not(:where([data-viewport="mobile"] *)) {
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--text-md);
+}
+
+/* The card's focus ring sits inside the band, which runs to the window's edges. */
+[data-viewport="web"] .erik-north .north-pos:focus-visible:not(:where([data-viewport="mobile"] *)) {
+  outline-offset: calc(-1 * var(--border-width-thick));
+  border-radius: 0;
+}
+
+/* Erik Lite's onboarding progress (Erik, 4 Dec): three named parts across the top of the page, on
+   the dark of the header under it, each with a thick bar. Done and current are filled; the current
+   name is bold, the ones to come muted. */
+.lite-steps {
+  flex: none;
+  padding: var(--space-sm) var(--space-lg) var(--space-md);
+  background-color: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+}
+
+.lite-steps__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lite-steps__step {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-2xs);
+}
+
+.lite-steps__name {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-text-inverse-muted);
+}
+
+.lite-steps__step.is-done .lite-steps__name,
+.lite-steps__step.is-now .lite-steps__name {
+  color: var(--color-text-inverse);
+}
+
+.lite-steps__step.is-now .lite-steps__name {
+  font-weight: var(--weight-bold);
+}
+
+.lite-steps__bar {
+  display: block;
+  block-size: var(--space-2xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-border-inverse);
+}
+
+.lite-steps__step.is-done .lite-steps__bar,
+.lite-steps__step.is-now .lite-steps__bar {
+  background-color: var(--color-accent-on-inverse);
+}
+
+/* On web it keeps to the page's column, and the dark runs edge to edge. */
+[data-viewport="web"] .lite-steps:not(:where([data-viewport="mobile"] *)) {
+  padding: var(--space-lg) max(var(--space-2xl), calc(50% - 30rem)) var(--space-md);
+}
+
+[data-viewport="web"] .lite-steps__list:not(:where([data-viewport="mobile"] *)) {
+  gap: var(--space-md);
+}
+
+[data-viewport="web"] .lite-steps__name:not(:where([data-viewport="mobile"] *)) {
+  font-size: var(--text-sm);
+}
+
+[data-viewport="web"] .lite-steps__bar:not(:where([data-viewport="mobile"] *)) {
+  block-size: var(--space-xs);
+}
+
+/* Erik Lite's account on web (Erik, 4 Dec): the header runs the page's full column, but Google,
+   Apple and the two fields keep to a form's width, centred under it, with Continue centred too. */
+[data-viewport="web"] .erik-account .lite-account:not(:where([data-viewport="mobile"] *)) {
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+[data-viewport="web"] .erik-account > .guide__actions .step-actions__row:not(:where([data-viewport="mobile"] *)) {
+  justify-content: center;
+}
+
+/* Erik Lite's header map (Erik, 4 Dec): the trail to an X, as in Building your Positioning
+   Statement. Intro: still. Where you are now: the start pulses. Where you want to go: the trail
+   draws from the start, then the X pulses. Reduced motion: all of it drawn, nothing pulsing. */
+.trail-map {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 18rem;
+  block-size: auto;
+  margin: var(--space-sm) 0 var(--space-md);
+  overflow: visible;
+}
+
+.trail-map__trail {
+  fill: none;
+  stroke: var(--color-map-track);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 6;
+}
+
+.trail-map__reveal {
+  fill: none;
+  stroke: var(--color-text-inverse);
+  stroke-width: 8;
+}
+
+.trail-map__start {
+  fill: var(--color-surface-inverse);
+  stroke: var(--color-map-dot);
+  stroke-width: 2;
+}
+
+.trail-map__x line {
+  stroke: var(--color-map-line);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.trail-map__pulse {
+  fill: var(--color-map-pulse);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+[data-viewport="web"] .trail-map:not(:where([data-viewport="mobile"] *)) {
+  max-inline-size: 26rem;
+  margin-block: var(--space-md) var(--space-lg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trail-map--now .trail-map__pulse--start {
+    animation: trail-map-pulse 1.8s ease-out 400ms infinite;
+  }
+
+  .trail-map--go .trail-map__reveal {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: trail-map-draw 1100ms cubic-bezier(0.45, 0, 0.3, 1) 350ms forwards;
+  }
+
+  .trail-map--go .trail-map__x {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: trail-map-stamp 420ms cubic-bezier(0.3, 1.6, 0.5, 1) 1400ms both;
+  }
+
+  .trail-map--go .trail-map__pulse--end {
+    animation: trail-map-pulse 1.8s ease-out 1700ms infinite;
+  }
+}
+
+@keyframes trail-map-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes trail-map-stamp {
+  0% { transform: scale(0.4); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+
+@keyframes trail-map-pulse {
+  0% { opacity: 0.9; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(3); }
+}
+
+/* Erik Lite on web (Erik, 4 Dec): the questions and the way on under the Positioning Statement
+   headers keep to the Account page's form width, centred, so every page reads the same. */
+[data-viewport="web"] .erik-north.north--now .north__stage:not(:where([data-viewport="mobile"] *)),
+[data-viewport="web"] .erik-north.north--go .north__stage:not(:where([data-viewport="mobile"] *)),
+[data-viewport="web"] .erik-north.north--now .north-nav:not(:where([data-viewport="mobile"] *)),
+[data-viewport="web"] .erik-north.north--go .north-nav:not(:where([data-viewport="mobile"] *)) {
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+/* Erik Lite, page to page (Erik, 4 Dec): smoother than each screen flying in from the right. The
+   dark header stays put, so only what changes moves: its words rise softly into place, then the
+   questions and the way on under them. The intro's bullets and Next follow quickly, not after a
+   pause, now its map no longer draws. The steps bar's fill grows into the next part. */
+.lite-steps__bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.lite-steps__step.is-done .lite-steps__bar,
+.lite-steps__step.is-now .lite-steps__bar {
+  background-color: var(--color-border-inverse);
+}
+
+.lite-steps__bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--color-accent-on-inverse);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.lite-steps__step.is-done .lite-steps__bar::after,
+.lite-steps__step.is-now .lite-steps__bar::after {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The part she has just reached fills in from the left, whether the bar is new (Account to
+     Positioning Statement) or the same one moving on (to Your Future). */
+  .lite-steps__step.is-now .lite-steps__bar::after {
+    animation: lite-steps-fill 700ms var(--easing-standard) 150ms both;
+  }
+
+  .guide.erik-north .guide__head,
+  .guide.erik-north.north--now .guide__head,
+  .guide.erik-north.north--go .guide__head {
+    animation: none;
+  }
+
+  .guide.erik-north .guide__head > * {
+    animation: erik-rise 520ms var(--easing-standard) both;
+  }
+
+  .guide.erik-north .guide__head > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+
+  .guide.erik-north .guide__head > :nth-child(n + 3) {
+    animation-delay: 140ms;
+  }
+
+  .guide.erik-north.north--now .north__stage,
+  .guide.erik-north.north--go .north__stage,
+  .guide.erik-north.north--now .guide__actions,
+  .guide.erik-north.north--go .guide__actions,
+  .guide.erik-account > .guide__body,
+  .guide.erik-account > .guide__actions {
+    animation: erik-rise 560ms var(--easing-standard) 200ms both;
+  }
+
+  .guide.erik-north.north--intro .north__gives > li {
+    animation: erik-rise 480ms var(--easing-standard) both;
+    animation-delay: calc(260ms + var(--i, 0) * 90ms);
+  }
+
+  .guide.erik-north.north--intro .north-nav .btn {
+    animation: erik-rise 480ms var(--easing-standard) 560ms both;
+  }
+}
+
+@keyframes lite-steps-fill {
+  from { transform: scaleX(0); }
+}
+
+@keyframes erik-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-sm));
+  }
+}

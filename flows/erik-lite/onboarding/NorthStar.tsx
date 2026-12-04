@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ComponentProps, type CSSProperties } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type ComponentProps, type CSSProperties } from "react";
 import { Input } from "@/components/form/Input";
 import { GuidePage } from "@/components/onboarding/GuidePage";
 import { Button } from "@/components/primitives/Button";
@@ -8,6 +8,7 @@ import { Icon } from "@/components/primitives/Icon";
 import { FIRST_DIRECTIONS, MORE_DIRECTIONS } from "./directions";
 import { NorthStarAgent } from "./NorthStarAgent";
 import { AGENT_QUESTIONS } from "./deeper-questions";
+import { LiteSteps } from "./LiteSteps";
 import { POSITIONING_MOMENT_MS, PositioningMoment } from "./PositioningMoment";
 import { readFor, sharpenedFor } from "./north-read";
 import { saveProfileFiles } from "@/flows/erik-lite/profile-files";
@@ -101,13 +102,35 @@ function StageNav({
 
 /** The map in the dark header: where she is, the line, where she is going. Decorative: each
  *  screen's title says the same thing in words. */
-function NorthMap() {
+/** Erik Lite (Erik, 4 Dec): the header's map, the trail to an X from Building your Positioning
+ *  Statement, in place of two dots on a straight line. The intro shows it still: the start, the
+ *  trail and the X. Where you are now pulses the start. Where you want to go draws the trail from
+ *  the start, then pulses the X. Drawn at this size; the SVG scales with the header. */
+const TRAIL_W = 240;
+const TRAIL_H = 56;
+const TRAIL_PATH = "M10 44 C40 46 44 22 78 22 S118 40 140 30 S176 8 222 12";
+const TRAIL_START = { x: 10, y: 44 };
+const TRAIL_END = { x: 222, y: 12 };
+const TRAIL_ARM = 6;
+
+function TrailMap({ stage }: { stage: Stage }) {
+  const mask = `trail-map-${useId().replace(/:/g, "")}`;
   return (
-    <div className="north-map" aria-hidden="true">
-      <span className="north-map__dot north-map__dot--from" />
-      <span className="north-map__line" />
-      <span className="north-map__dot north-map__dot--to" />
-    </div>
+    <svg className={`trail-map trail-map--${stage}`} viewBox={`0 0 ${TRAIL_W} ${TRAIL_H}`} aria-hidden="true">
+      <defs>
+        <mask id={mask} maskUnits="userSpaceOnUse" x={0} y={0} width={TRAIL_W} height={TRAIL_H}>
+          <path className="trail-map__reveal" d={TRAIL_PATH} pathLength={1} />
+        </mask>
+      </defs>
+      <path className="trail-map__trail" d={TRAIL_PATH} mask={`url(#${mask})`} />
+      <circle className="trail-map__pulse trail-map__pulse--start" cx={TRAIL_START.x} cy={TRAIL_START.y} r={5} />
+      <circle className="trail-map__start" cx={TRAIL_START.x} cy={TRAIL_START.y} r={5} />
+      <circle className="trail-map__pulse trail-map__pulse--end" cx={TRAIL_END.x} cy={TRAIL_END.y} r={8} />
+      <g className="trail-map__x">
+        <line x1={TRAIL_END.x - TRAIL_ARM} y1={TRAIL_END.y - TRAIL_ARM} x2={TRAIL_END.x + TRAIL_ARM} y2={TRAIL_END.y + TRAIL_ARM} />
+        <line x1={TRAIL_END.x + TRAIL_ARM} y1={TRAIL_END.y - TRAIL_ARM} x2={TRAIL_END.x - TRAIL_ARM} y2={TRAIL_END.y + TRAIL_ARM} />
+      </g>
+    </svg>
   );
 }
 
@@ -452,7 +475,8 @@ function reducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: NorthStarAnswers) => void }) {
+/** `steps`: the labelled progress across the top (Erik, 4 Dec); left off when she changes it later. */
+export function NorthStar({ frame, onDone, steps = false }: { frame: Frame; onDone: (answers: NorthStarAnswers) => void; steps?: boolean }) {
   // The two questions, open together; then the advisor's conversation.
   const [talking, setTalking] = useState(false);
   // Erik Lite: the intro, then where she is now, then where she wants to go.
@@ -685,6 +709,10 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
       : {};
 
   return (
+    <>
+    {/* Positioning Statement: the intro and where she is now; Your Future: where she wants to go,
+        and the statement it builds. */}
+    {steps ? <LiteSteps at={talking || stage === "go" ? 2 : 1} /> : null}
     <GuidePage
       // A new screen remounts, so its head and body fly in from the right. The key comes before
       // the spread, or React reads the children as an unkeyed list.
@@ -695,12 +723,13 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
       // Before Continue the body copy is drawn under the map, below the headline (headFoot).
       lede={talking ? COPY.lede : undefined}
       // Erik Lite: after Continue, no dark header; the north star's box is the screen.
-      className={talking ? "north north--stated" : `north north--${stage}`}
+      // erik-north: full-bleed and larger on web (Erik, 4 Dec).
+      className={talking ? "north erik-north north--stated" : `north erik-north north--${stage}`}
       headFoot={
         <>
           {talking ? null : (
             <>
-              <NorthMap />
+              <TrailMap stage={stage} />
               <p className="guide__lede">{stage === "intro" ? COPY.lede : COPY[stage].lede}</p>
             </>
           )}
@@ -886,5 +915,6 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
       )}
 
     </GuidePage>
+    </>
   );
 }

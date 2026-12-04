@@ -13,7 +13,6 @@ import { SignInEmail } from "@/components/login/SignInEmail";
 import { DetailPanel } from "@/components/profile/DetailPanel";
 import { GuidePage, type SkyGlow } from "@/components/onboarding/GuidePage";
 import { Notice } from "@/components/onboarding/Notice";
-import { WelcomeSplit } from "@/components/onboarding/WelcomeSplit";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import {
@@ -23,19 +22,17 @@ import {
   type OnboardingStep,
 } from "@/flows/erik-lite/onboarding/shared";
 import { loopActions } from "@/lib/loop-store";
-import { useLiteLoop } from "@/flows/erik-lite/records";
 import { liteHref, toLite } from "@/flows/erik-lite/href";
 import { seedCheckIn } from "@/flows/erik-lite/home/check-in-store";
 import { startDay } from "@/flows/erik-lite/home/home-store";
 import { sectionHref } from "@/flows/erik-lite/sections";
 import { NorthStar } from "./NorthStar";
-import { saveNorthStar, type NorthStarSaved } from "@/flows/erik-lite/plan/welcome";
-import { PlanReady } from "./PlanReady";
+import { saveNorthStar } from "@/flows/erik-lite/plan/welcome";
+import { LiteSteps } from "./LiteSteps";
 import { useStatusBarTone } from "@/lib/device-tone";
 import { useStepNav } from "@/lib/step-nav";
 import { useViewport } from "@/lib/viewport-context";
 import {
-  DONE_C1,
   EDIT_FLOW_COPY,
   GUIDE_C3,
   SIGNUP_PROVIDER_ACCOUNTS,
@@ -59,7 +56,8 @@ import {
  * Pages map to the shared step they belong to, so a step-bar jump fills in everything before it.
  */
 // Erik Lite: no What ExecEngine is page (Erik, 2 Dec); the welcome goes straight to Account.
-type PageId = "welcome" | "account" | "verify" | "north" | "ready";
+// Erik Lite (Erik, 4 Dec): no Your plan page either; Ready to Go goes to Day 1 Home.
+type PageId = "welcome" | "account" | "verify" | "north";
 
 interface Page {
   id: PageId;
@@ -83,13 +81,8 @@ const PAGES: Page[] = [
   // confirmed theirs, so Account moves past it (2026-10-08).
   { id: "verify", label: "Check your email", step: "account", offBar: true, aside: true },
   // Lite: her north star, as a conversation (Kate, 2 Dec): where she is and where she's going.
-  { id: "north", label: "Your north star", step: "direction" },
-  // Lite: the end of onboarding, after Get started: her plan and its first move (Kate, 2 Dec).
-  // Everything the real onboarding asks after this is cut from Lite.
-  { id: "ready", label: "Your plan", step: "plan" },
+  { id: "north", label: "Positioning Statement", step: "direction" },
 ];
-/** Steps with no drawer, flooded navy so the flow alternates quiet screens with ExecEngine moments. */
-const NAVY_PAGES = new Set<string>(["ready"]);
 
 type Frame = Pick<ComponentProps<typeof GuidePage>, "headingId" | "part" | "file" | "sky" | "glow" | "progress">;
 
@@ -98,14 +91,6 @@ const GLOW_FOR: Partial<Record<PageId, SkyGlow>> = {
   account: "top-right",
   verify: "bottom-right",
 };
-
-/** The progress line: how far through the pages she moves on through, Welcome excluded. The emailed
- *  code shows the fill of Account, the page it came from. */
-const PROGRESS_PAGES = PAGES.filter((page) => !page.aside && page.id !== "welcome").map((page) => page.id);
-function progressAt(id: PageId): number | undefined {
-  const at = PROGRESS_PAGES.indexOf(id === "verify" ? "account" : id);
-  return at < 0 ? undefined : (at + 1) / PROGRESS_PAGES.length;
-}
 
 const STEP_NAV = PAGES.filter((page) => !page.offBar).map((page) => ({ id: page.id, label: page.label }));
 /** Changing her direction from the Plan: her north star again. */
@@ -136,7 +121,6 @@ function OnboardingEntry() {
 
 function OnboardingGuide({ edit }: { edit: boolean }) {
   const flow = useOnboardingFlow();
-  const loop = useLiteLoop();
   const { state, dispatch } = flow;
   const headingId = useId();
   const router = useRouter();
@@ -144,10 +128,9 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
   // Changing her direction from the Plan opens on her north star.
   const [pageId, setPageId] = useState<PageId>(edit ? "north" : "welcome");
   const { viewport } = useViewport();
-  // The welcome and the navy steps are navy edge to edge on a phone, so the status bar is too.
-  useStatusBarTone((pageId === "welcome" || NAVY_PAGES.has(pageId)) && viewport !== "web" ? "inverse" : "default");
-  // Lite: her north star as Get started left it, for the last page.
-  const [northSaid, setNorthSaid] = useState<NorthStarSaved | null>(null);
+  // Every page opens dark on a phone, the welcome edge to edge and the rest under the dark steps
+  // bar (Erik, 4 Dec), so the status bar is too.
+  useStatusBarTone(viewport !== "web" ? "inverse" : "default");
 
   /** Moves on, keeping the shared flow's step in step with the page. */
   function goTo(id: PageId) {
@@ -177,12 +160,7 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
   }, [pageId, headingId]);
 
   function frame(): Frame {
-    return { headingId, sky: true, glow: GLOW_FOR[pageId], progress: progressAt(pageId) };
-  }
-
-  /** Home, with its first-visit tour. */
-  function goHome() {
-    router.push(toLite(`${DONE_C1.homeHref}?tour=1`));
+    return { headingId, sky: true, glow: GLOW_FOR[pageId] };
   }
 
   switch (pageId) {
@@ -196,23 +174,9 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
           </Link>
         </p>
       );
-      // On web the welcome splits, as Login's does: the wordmark and the serif
-      // line on a dark panel, the statement and the way in on the sheet.
-      if (viewport === "web")
-        return (
-          <WelcomeSplit
-            quote={GUIDE_C3.welcome.quote}
-            title={GUIDE_C3.welcome.title}
-            description={GUIDE_C3.welcome.lede}
-            headingId={headingId}
-            primaryLabel={GUIDE_C3.welcome.cta}
-            onPrimary={next}
-            footer={logIn}
-            centred
-            // Erik Lite: Get started pulses (styles/app.css, .erik-welcome).
-            className="erik-welcome"
-          />
-        );
+      // Erik Lite (Erik, 4 Dec): one screen on web too, not split. Splitting the statement from its
+      // serif line across two panels broke the message apart; on web it is the phone's dark cover,
+      // larger and centred (styles/app.css, [data-viewport="web"] .erik-welcome).
       return (
         <GuidePage
           cover
@@ -252,7 +216,8 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
     case "north":
       return (
         <NorthStar
-          frame={{ headingId, progress: edit ? undefined : progressAt(pageId) }}
+          frame={{ headingId }}
+          steps={!edit}
           onDone={(said) => {
             // Get started (Kate, 2 Dec): her direction and role are saved, then her plan.
             dispatch({ type: "set-direction", direction: said.direction, source: said.source });
@@ -265,7 +230,6 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
             saveNorthStar({ statement: said.statement, direction: said.direction });
             // Changing it from the Plan goes back to the Plan.
             if (edit) return router.push(toLite(EDIT_FLOW_COPY.backTo));
-            setNorthSaid({ statement: said.statement, direction: said.direction });
             // Erik Lite (Erik, 3 Dec): Ready to Go (was Looks Good) goes to Home on Day 1, not to the plan,
             // whatever day the reviewer last left Home on (Erik, 4 Dec). What she told go deeper comes
             // back in her first weekly check-in, to check.
@@ -276,16 +240,6 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
         />
       );
 
-    case "ready":
-      return (
-        <PlanReady
-          frame={{ headingId }}
-          statement={northSaid?.statement ?? ""}
-          direction={northSaid?.direction ?? loop.account.direction}
-          onWork={(href) => router.push(href ?? liteHref("plan", "concept-3"))}
-          onHome={goHome}
-        />
-      );
   }
 }
 
@@ -381,8 +335,11 @@ function AccountPage({
   // (Kate, 2026-12-02). Continue stays pinned at the page's foot.
   return (
     <>
+      <LiteSteps at={0} />
       <GuidePage
         {...frame}
+        // Erik Lite (Erik, 4 Dec): the dark header the Positioning Statement pages open with.
+        className="north erik-north erik-account"
         kicker={c.kicker}
         title={c.title}
         primaryLabel={c.cta}
