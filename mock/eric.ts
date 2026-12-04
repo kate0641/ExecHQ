@@ -1108,11 +1108,7 @@ export const STORY_COPY = {
   today: "Today,",
   /** After good news that happened today, so "today" isn't said twice. */
   next: "Next,",
-  notNow: "Not now",
-  notNowName: (what: string) => `Not now: ${what}`,
-  caughtUp: "You’ve done or put off everything ExecEngine had for you. Come back tomorrow for more.",
-  more: "Want more?",
-  browse: "Browse your insights and opportunities below",
+  caughtUp: "You’ve done everything ExecEngine had for you today. Come back tomorrow for more.",
   /** Each kind of next thing: what to do, in the sentence, and why. */
   pitch: {
     Stages: (name: string) => `pitch a talk to ${name}`,

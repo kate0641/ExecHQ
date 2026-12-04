@@ -2,7 +2,7 @@
  * Which state the box at the top of Insights & Opportunities shows, picked by the reviewer in the
  * dock (Kate 3 Dec). Six states: her first visit, where it explains ExecEngine; then a day led by a
  * deadline, a win to add, her weekly check-in, or nothing urgent; and caught up, once she has done
- * or put off everything. The box can't be closed.
+ * everything. The box can't be closed.
  *
  * An external store read through useSyncExternalStore. The pick is mirrored to localStorage, so a
  * reload keeps it. The server, and the first paint, take it as not known yet, so

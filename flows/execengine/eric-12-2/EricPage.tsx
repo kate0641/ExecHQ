@@ -53,7 +53,7 @@ function EricPageInner() {
   // The box on top of Insights & Opportunities, in the state the dock picked. It can't be closed.
   const visit = useEricVisit();
   const [checkIn, setCheckIn] = useState(false);
-  // What she did or put off from the box in the state the dock picked: the next thing takes its
+  // What she did from the box in the state the dock picked: the next thing takes its
   // place. A new pick starts again.
   const [passedIn, setPassedIn] = useState<{ state: string | null; ids: string[] }>({ state: null, ids: [] });
   const passed = passedIn.state === visit?.state ? passedIn.ids : [];
@@ -95,7 +95,6 @@ function EricPageInner() {
         onPitch: (target) => go({ tab: "advisor", target }),
         onAddWin: (win) => (setAddWin(win), go({ tab: "presence" }, "presence-where")),
         onCheckIn: () => setCheckIn(true),
-        onBrowse: () => setArrived((n) => ({ n: n.n + 1, id: "eric-panel-heading" })),
         passed,
         onPassed: setPassed,
       }}

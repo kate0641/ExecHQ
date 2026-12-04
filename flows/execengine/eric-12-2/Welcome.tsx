@@ -30,9 +30,7 @@ export interface StoryActions {
   /** Presence's form, with the win's signal raised by one. */
   onAddWin: (winId: string) => void;
   onCheckIn: () => void;
-  /** Down to the feed under the box. */
-  onBrowse: () => void;
-  /** What she did or put off in this state, by id, kept by the page so it lasts across its tabs. */
+  /** What she did in this state, by id, kept by the page so it lasts across its tabs. */
   passed: string[];
   onPassed: (update: (all: string[]) => string[]) => void;
 }
@@ -41,7 +39,8 @@ export interface StoryActions {
  * The box at the top of Insights & Opportunities, in six states the dock picks (Kate 3 Dec). Her
  * first visit says what ExecEngine is, in Eric's words, with a card for each part: what it is and
  * the first thing she'd do there. The others tell a short story by name: what has happened and the
- * one thing to do today. None of them can be closed. Caught up is when there is nothing left.
+ * one thing to do today, with its button at the bottom right. None of them can be closed or put
+ * off (Kate 3 Dec). Caught up is when there is nothing left.
  */
 export function Welcome({
   state,
@@ -91,8 +90,6 @@ interface NextThing {
   due?: string;
   action: string;
   onDo: () => void;
-  /** Not now, beyond moving on: a win is set aside in Presence too. */
-  onNotNow?: () => void;
 }
 
 function TodayStory({
@@ -100,7 +97,6 @@ function TodayStory({
   onPitch,
   onAddWin,
   onCheckIn,
-  onBrowse,
   passed,
   onPassed,
 }: { state: EricBoxState } & StoryActions) {
@@ -132,7 +128,7 @@ function TodayStory({
     const win = openWin.win;
     const when = whenPhrase(win.on, loop.today);
     context = [context, win.kind === "post" ? S.win.published(when) : S.win.landed(win.name, when)].filter(Boolean).join(" ");
-    lead = { id: win.id, what: S.win.what(win.name, openWin.signal), why: S.win.why, action: S.win.action, onDo: () => onAddWin(win.id), onNotNow: openWin.setAside };
+    lead = { id: win.id, what: S.win.what(win.name, openWin.signal), why: S.win.why, action: S.win.action, onDo: () => onAddWin(win.id) };
   } else if (state === "checkin") {
     context = [context, S.checkinDue].filter(Boolean).join(" ");
     lead = { id: "checkin", what: S.checkin.what, why: S.checkin.why, action: ALERT_COPY.checkin.action, onDo: onCheckIn };
@@ -140,20 +136,10 @@ function TodayStory({
     context = [context, S.last].filter(Boolean).join(" ");
     lead = pitchThing(best.find((o) => o.id !== dueSoon.id)!);
   }
-  // After it, the opportunities that fit her best; once she has passed them all, she is caught up.
+  // After it, the opportunities that fit her best; once she has done them all, she is caught up.
   const things = lead ? [lead, ...best.filter((o) => o.id !== lead.id).map((o) => pitchThing(o))] : [];
   const thing = state === "caught-up" ? undefined : things.find((t) => !passed.includes(t.id));
   const pass = (id: string) => onPassed((all) => [...all, id]);
-
-  const more = (
-    <p className="eric-story__more">
-      {S.more}{" "}
-      <button type="button" className="eric-story__browse" onClick={onBrowse}>
-        {S.browse}
-        <Icon name="arrow-down" size={16} />
-      </button>
-    </p>
-  );
 
   if (!thing) {
     return (
@@ -162,7 +148,6 @@ function TodayStory({
           {S.caughtUpHeading(name)}
         </h2>
         <p className="eric-story__tell">{S.caughtUp}</p>
-        {more}
       </section>
     );
   }
@@ -176,7 +161,9 @@ function TodayStory({
         {context ? `${context} ` : null}
         {state === "win" && lead?.id === thing.id ? S.next : S.today} <strong className="eric-story__what">{thing.what}</strong>. {thing.why}
       </p>
+      {/* The deadline at the left, the one button at the bottom right (Kate 3 Dec). No Not now. */}
       <div className="eric-story__actions">
+        {thing.due ? <span className="eric-story__due">{thing.due}</span> : null}
         <Button
           variant="primary"
           onClick={() => {
@@ -186,24 +173,7 @@ function TodayStory({
         >
           {thing.action}
         </Button>
-        <button
-          type="button"
-          className="eric-story__not-now"
-          onClick={() => {
-            thing.onNotNow?.();
-            pass(thing.id);
-            // Past the last thing she is caught up, and Not now is gone: focus goes to the heading.
-            setTimeout(() => {
-              if (!document.querySelector(".eric-story__not-now")) document.getElementById(WELCOME_HEADING)?.focus();
-            });
-          }}
-        >
-          {S.notNow}
-          <span className="u-visually-hidden">{S.notNowName(thing.what).slice(S.notNow.length)}</span>
-        </button>
-        {thing.due ? <span className="eric-story__due">{thing.due}</span> : null}
       </div>
-      {more}
     </section>
   );
 }

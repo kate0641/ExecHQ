@@ -31,7 +31,7 @@ const BOX_STATES: Record<EricBoxState, { label: string; description: string }> =
   win: { label: "A win to add", description: "The box leads with a pitch that landed, to add to her signals." },
   checkin: { label: "Weekly check-in due", description: "The box leads with her weekly check-in." },
   everyday: { label: "An everyday day", description: "Nothing urgent: the box leads with the opportunity that fits her best." },
-  "caught-up": { label: "Caught up", description: "She has done or put off everything for today." },
+  "caught-up": { label: "Caught up", description: "She has done everything for today." },
 };
 
 const DATE_FORMAT = new Intl.DateTimeFormat("en-GB", {
