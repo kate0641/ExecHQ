@@ -883,7 +883,7 @@ button.link {
 }
 
 .field__control--adorned {
-  padding-bottom: calc(var(--space-2xl) + var(--space-xs));
+  padding-bottom: calc(var(--icon-button-size-in-field) + var(--space-sm));
   /* The resize grip would sit under the adornment. */
   resize: none;
 }
@@ -893,13 +893,30 @@ button.link {
   inset: auto var(--space-xs) var(--space-xs) var(--space-md);
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: var(--space-sm);
   pointer-events: none;
 }
 
 .field__adornment > * {
   pointer-events: auto;
+}
+
+/* The mic in a field is the chat composer's: no edge of its own, 32px, at the bottom right. */
+.field__adornment .mic-button {
+  width: var(--icon-button-size-in-field);
+  height: var(--icon-button-size-in-field);
+  border-color: transparent;
+  background-color: transparent;
+}
+
+.field__adornment .mic-button:hover:not(:disabled) {
+  background-color: var(--color-surface-hover);
+}
+
+.field__adornment .mic-button[aria-pressed="true"] {
+  border-color: var(--color-surface-inverse);
+  background-color: var(--color-surface-inverse);
 }
 
 .field__control--error {
@@ -31839,32 +31856,6 @@ ul.north__upload {
 
 .ework-draft__kept:empty {
   display: none;
-}
-
-/* ExecEngine MVP's Workshop: the mic in a field is the chat's mic, as in the check-in, Log what
-   happened and onboarding: no edge of its own, 32px, at the field's bottom right. */
-.ework--mvp .field__adornment {
-  justify-content: flex-end;
-}
-
-.ework--mvp .field__adornment .mic-button {
-  width: var(--icon-button-size-in-field);
-  height: var(--icon-button-size-in-field);
-  border-color: transparent;
-  background-color: transparent;
-}
-
-.ework--mvp .field__adornment .mic-button:hover:not(:disabled) {
-  background-color: var(--color-surface-hover);
-}
-
-.ework--mvp .field__adornment .mic-button[aria-pressed="true"] {
-  border-color: var(--color-surface-inverse);
-  background-color: var(--color-surface-inverse);
-}
-
-.ework--mvp .field__control--adorned {
-  padding-bottom: calc(var(--icon-button-size-in-field) + var(--space-sm));
 }
 
 /* ExecEngine MVP's Workshop. No line above the first step: the card's edge is enough. */
