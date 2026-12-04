@@ -9,6 +9,7 @@ import { Sheet } from "@/components/layout/Sheet";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { nextRole, saveRoleToday, updateNorthStar, useNorthStar, useRoleToday, type NorthStarSaved } from "@/flows/execengine/north-star";
+import { useEricVisit } from "@/lib/eric-visit";
 import { whenPhrase } from "@/lib/loop";
 import { useLoop } from "@/lib/loop-store";
 import { noteWins, saveSignalReport, useSignalReports } from "@/lib/signal-reports";
@@ -136,7 +137,12 @@ function Editor({ children, onSave, onCancel, canSave }: { children: ReactNode; 
 export function PresenceTab(props: { headingId: string; onGo: (to: PresenceGo) => void; openWin?: string | null; onOpenedWin?: () => void }) {
   // What she told onboarding, once the browser is read; until then, or without it, the sample.
   const saved = useNorthStar();
-  return <PresenceTabInner key={saved ? "saved" : "sample"} saved={saved} {...props} />;
+  // On her first visit (the dock's first state), the sample has told ExecEngine nothing about
+  // herself yet, so the four cards of Who you are show what filling them in will do.
+  const firstVisit = useEricVisit()?.state === "welcome";
+  return (
+    <PresenceTabInner key={saved ? "saved" : firstVisit ? "first-visit" : "sample"} saved={saved} firstVisit={firstVisit} {...props} />
+  );
 }
 
 function PresenceTabInner({
@@ -145,6 +151,7 @@ function PresenceTabInner({
   openWin,
   onOpenedWin,
   saved,
+  firstVisit,
 }: {
   headingId: string;
   onGo: (to: PresenceGo) => void;
@@ -152,6 +159,7 @@ function PresenceTabInner({
   openWin?: string | null;
   onOpenedWin?: () => void;
   saved: NorthStarSaved | null;
+  firstVisit: boolean;
 }) {
   const loop = useLoop();
   // Through onboarding, she started the day she first finished it (never later than the dock's
@@ -173,10 +181,10 @@ function PresenceTabInner({
     direction: loop.account.direction,
     role: P.aspiredRole.role as string,
     roleDetail: P.aspiredRole.detail as string,
-    goals: [...P.goals.items] as string[],
-    strengths: [...P.strengths.items] as string[],
-    impact: [...P.impact.items] as string[],
-    obstacles: [...P.obstacles.items] as string[],
+    goals: firstVisit ? [] : ([...P.goals.items] as string[]),
+    strengths: firstVisit ? [] : ([...P.strengths.items] as string[]),
+    impact: firstVisit ? [] : ([...P.impact.items] as string[]),
+    obstacles: firstVisit ? [] : ([...P.obstacles.items] as string[]),
   });
   const suggestion = saved && saved.aspiredRole === undefined ? nextRole(today) : null;
   const who = saved
@@ -257,7 +265,10 @@ function PresenceTabInner({
   // where she is going if she skipped Goals, and suggests the signal that most needs her: first one
   // her goal points at that hasn't moved since she started, then any that hasn't moved, then the
   // one grown least. A signal she hasn't added is asked for, not suggested.
-  const goalText = saved ? (who.goals[0] ?? saved.direction) : SD.goal;
+  // On her first visit she has no goals yet: where she is going stands in, until she adds one.
+  const ownGoals = Boolean(saved) || firstVisit;
+  const aboutGoal = !ownGoals || Boolean(who.goals[0]);
+  const goalText = ownGoals ? (who.goals[0] ?? (saved ? saved.direction : who.direction)) : SD.goal;
   const known = signals.filter((s): s is typeof s & { now: number } => s.now !== null);
   const missing = signals.filter((s) => s.now === null);
   const pointsAt = (s: (typeof signals)[number]) => GOAL_SIGNALS[s.id].test(goalText);
@@ -595,7 +606,7 @@ function PresenceTabInner({
               ? {
                   label: SD.nextLabel,
                   title: `${first.doMore.charAt(0).toUpperCase()}${first.doMore.slice(1)}`,
-                  why: SD.nextWhy(saved && !who.goals[0] ? "direction" : "goal", goalText, first.grew === 0 ? first.label : undefined),
+                  why: SD.nextWhy(aboutGoal ? "goal" : "direction", goalText, first.grew === 0 ? first.label : undefined),
                   onClick: () => onGo(first.goTo),
                   actionLabel: first.action,
                 }

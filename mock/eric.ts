@@ -185,7 +185,7 @@ export const SIGNAL_DATA_COPY = {
   /** The read, as one next move: what to do, and why, tied to her goal. */
   nextLabel: "A next move",
   nextWhy: (about: "goal" | "direction", said: string, still?: string) =>
-    `${about === "goal" ? "It moves your goal" : "It moves you toward where you’re going"}: “${said}”.${still ? ` ${still} hasn’t moved since you started.` : ""}`,
+    `${about === "goal" ? "It moves your goal" : "It moves you toward where you’re going"}: “${said.replace(/[.!?]$/, "")}”.${still ? ` ${still} hasn’t moved since you started.` : ""}`,
   addIt: "Add it",
   addItName: (signal: string) => `Add it to ${signal}`,
   notNow: "Not now",
