@@ -87,7 +87,7 @@ export function InsightsFeed() {
   };
 
   return (
-    <div className="ehome efeed">
+    <div className="ehome efeed efeed--mvp">
       <header className="ehome__head">
         <p className="ehome__eyebrow">
           <Icon name="lightbulb" size={16} />
@@ -164,6 +164,7 @@ function FeedRow({
   let meta: { icon: "clock" | "calendar" | "pin" | "pencil"; text: string }[] = [];
   let match: string | undefined;
   let actions: React.ReactNode;
+  let saveIt: React.ReactNode;
 
   if (item.kind === "read") {
     const r = item.read;
@@ -177,9 +178,9 @@ function FeedRow({
           {COPY.readIt}
           <Icon name="external-link" size={14} />
         </a>
-        {save(r.title)}
       </>
     );
+    saveIt = save(r.title);
   } else if (item.kind === "pitch") {
     const o = item.opp;
     const onList = home.deadlines.some((d) => d.id === o.id);
@@ -189,25 +190,27 @@ function FeedRow({
     match = F.matchWord(o.relevance);
     if (o.deadline) meta.push({ icon: "clock", text: o.deadline });
     else if (o.date) meta.push({ icon: "calendar", text: o.date });
+    saveIt = (
+      <button
+        type="button"
+        className="feed-card__icon efeed__save"
+        title={o.dueOn ? (isSaved ? COPY.onDeadlines : COPY.saveDeadline) : isSaved ? COPY.saved : COPY.save}
+        aria-label={o.dueOn ? COPY.saveDeadlineName(o.name) : COPY.saveName(o.name)}
+        aria-pressed={isSaved}
+        onClick={() => (o.dueOn ? toggleDeadline(o.id) : toggleSaved(o.id))}
+      >
+        <Icon name={o.dueOn ? "calendar" : "bookmark"} size={18} />
+      </button>
+    );
     actions = (
       <>
-        <Link href={workshopHref({ opp: o.id, from: "insights" })} className="btn btn--primary btn--sm" aria-label={F.pitchName(F.pitch[o.pitch], o.name)}>
-          {F.pitch[o.pitch]}
-        </Link>
-        <button
-          type="button"
-          className="feed-card__icon efeed__save"
-          title={o.dueOn ? (isSaved ? COPY.onDeadlines : COPY.saveDeadline) : isSaved ? COPY.saved : COPY.save}
-          aria-label={o.dueOn ? COPY.saveDeadlineName(o.name) : COPY.saveName(o.name)}
-          aria-pressed={isSaved}
-          onClick={() => (o.dueOn ? toggleDeadline(o.id) : toggleSaved(o.id))}
-        >
-          <Icon name={o.dueOn ? "calendar" : "bookmark"} size={18} />
-        </button>
         <button type="button" className="link ehome__more ehome-move__more" aria-haspopup="dialog" aria-label={COPY.detailsName(o.name)} onClick={() => onDetails(o)}>
           {COPY.details}
           <Icon name="chevron" size={16} />
         </button>
+        <Link href={workshopHref({ opp: o.id, from: "insights" })} className="btn btn--primary btn--sm" aria-label={F.pitchName(F.pitch[o.pitch], o.name)}>
+          {F.pitch[o.pitch]}
+        </Link>
       </>
     );
   } else if (item.kind === "post") {
@@ -220,9 +223,9 @@ function FeedRow({
         <Link href={workshopHref({ target: "LinkedIn post", from: "insights" })} className="btn btn--primary btn--sm" aria-label={COPY.writeItName(p.title)}>
           {COPY.writeIt}
         </Link>
-        {save(p.title)}
       </>
     );
+    saveIt = save(p.title);
   } else {
     const ev = item.event;
     title = ev.name;
@@ -237,9 +240,9 @@ function FeedRow({
           {COPY.visit}
           <Icon name="external-link" size={14} />
         </a>
-        {save(ev.name)}
       </>
     );
+    saveIt = save(ev.name);
   }
 
   return (
@@ -248,6 +251,7 @@ function FeedRow({
         <Badge icon={look.icon}>{look.label}</Badge>
         <time dateTime={entry.on}>{entry.at}</time>
         {match ? <span className="efeed__match">{match}</span> : null}
+        {saveIt}
       </p>
       <h3 className="efeed__title">{title}</h3>
       {source ? <p className="efeed__source">{source}</p> : null}

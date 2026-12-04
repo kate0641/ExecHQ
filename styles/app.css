@@ -31378,6 +31378,34 @@ ul.north__upload {
   align-self: stretch;
 }
 
+/* ExecEngine MVP's feed: Save at the top right of each pick, on its stamp line; its button at the
+   bottom right, with More details just before it. */
+.efeed--mvp .efeed__match {
+  margin-inline-start: 0;
+}
+
+.efeed--mvp .efeed__match::before {
+  content: "· ";
+  font-weight: var(--weight-regular);
+  color: var(--color-text-secondary);
+}
+
+.efeed--mvp .efeed__save {
+  margin-inline-start: auto;
+  margin-block: calc(var(--space-xs) * -1);
+}
+
+.efeed--mvp .efeed__actions {
+  justify-content: flex-end;
+}
+
+/* The desktop's deadlines on Insights, as on Home: a card's button at its bottom right, the button
+   last. */
+.mvp-desk .ehome-deadline__actions {
+  align-self: stretch;
+  justify-content: flex-end;
+}
+
 
 /* As in Safari: while Erik Lite's bar is tucked away, the address bar shrinks to a line of small
    text and the toolbar drops off the foot, giving the page the room (Erik, 3 Dec). Only on Erik
