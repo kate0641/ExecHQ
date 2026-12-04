@@ -29658,13 +29658,6 @@ ul.north__upload {
   margin-block-start: var(--space-xs);
 }
 
-.eric-story__due {
-  margin-inline-end: auto;
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  color: var(--color-text-secondary);
-}
-
 /* The weekly check-in's frame, until its questions are built. */
 .eric-check-in .sheet__panel {
   max-inline-size: 32rem;

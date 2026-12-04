@@ -1097,13 +1097,21 @@ export const WELCOME_COPY = {
 export const STORY_COPY = {
   heading: (name: string) => (name ? `Hi ${name}, here’s what to do today.` : "Here’s what to do today."),
   caughtUpHeading: (name: string) => (name ? `That’s everything for today, ${name}.` : "That’s everything for today."),
-  from: (today: string, aim: string) => `You’re working your way from ${today} to ${aim}.`,
   /** The last thing she did, in the sample: the pitch the sample win says landed. Its opportunity
    *  isn't offered again. */
   last: "On Monday you pitched the Marketing Leaders podcast.",
   lastOpportunity: "marketing-leaders-podcast",
-  /** What has happened, leading each state's story. */
-  deadline: "A deadline is coming up.",
+  /** What has happened leads each state's story, so no two open alike (Kate 3 Dec). Her aim comes
+   *  in only where it says why the thing matters. */
+  deadline: (name: string, day: string) => `Proposals for ${name} close ${day}.`,
+  /** The pitch with its name already said: after the deadline's news. */
+  pitchIt: {
+    Stages: "pitch a talk",
+    Shows: "pitch yourself as a guest",
+    "LinkedIn post": "write your reply post",
+    Press: "send your pitch",
+  } as Record<PitchTarget, string>,
+  toward: (why: string, aim: string) => `${why.replace(/\.$/, "")}, a step toward ${aim}.`,
   checkinDue: "It’s been a week since your last check-in.",
   today: "Today,",
   /** After good news that happened today, so "today" isn't said twice. */
@@ -1116,7 +1124,6 @@ export const STORY_COPY = {
     "LinkedIn post": (name: string) => `write a reply post to ${name}`,
     Press: (name: string) => `pitch ${name}`,
   } as Record<PitchTarget, (name: string) => string>,
-  due: (deadline: string) => deadline.replace(/ (\d{4})$/, ""),
   win: {
     landed: (name: string, when: string) => `Good news: ${name} landed ${when}.`,
     published: (when: string) => `Good news: you published a post ${when}.`,

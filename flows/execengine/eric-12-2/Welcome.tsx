@@ -87,7 +87,6 @@ interface NextThing {
   id: string;
   what: string;
   why: string;
-  due?: string;
   action: string;
   onDo: () => void;
 }
@@ -107,34 +106,35 @@ function TodayStory({
   const name = loop.account.name ?? "";
   const openWin = useOpenWin();
 
-  const pitchThing = (o: Opportunity, withDue = false): NextThing => ({
+  const pitchThing = (o: Opportunity): NextThing => ({
     id: o.id,
     what: S.pitch[o.pitch](storyName(o)),
     why: storyWhy(o.value),
-    due: withDue && o.deadline ? S.due(o.deadline) : undefined,
     action: INSIGHTS_COPY.feed.pitch[o.pitch],
     onDo: () => onPitch(o.pitch),
   });
   const best = [...OPPORTUNITIES].filter((o) => o.id !== S.lastOpportunity).sort((a, b) => b.relevance - a.relevance);
   const dueSoon = OPPORTUNITIES.find((o) => o.id === ALERT_COPY.deadline.opportunity)!;
 
-  // What has happened, and the thing the state leads with.
-  let context = today && aim ? S.from(today, aim) : "";
+  // What has happened opens the story, so each state starts with its own news (Kate 3 Dec), then
+  // the thing it leads with. Her aim comes in only where it says why the thing matters.
+  let context = "";
   let lead: NextThing | null = null;
-  if (state === "deadline") {
-    context = [context, S.deadline].filter(Boolean).join(" ");
-    lead = pitchThing(dueSoon, true);
+  if (state === "deadline" && dueSoon.dueOn) {
+    context = S.deadline(storyName(dueSoon), longDay(dueSoon.dueOn));
+    lead = { ...pitchThing(dueSoon), what: S.pitchIt[dueSoon.pitch] };
   } else if (state === "win" && openWin.win) {
     const win = openWin.win;
     const when = whenPhrase(win.on, loop.today);
-    context = [context, win.kind === "post" ? S.win.published(when) : S.win.landed(win.name, when)].filter(Boolean).join(" ");
+    context = win.kind === "post" ? S.win.published(when) : S.win.landed(win.name, when);
     lead = { id: win.id, what: S.win.what(win.name, openWin.signal), why: S.win.why, action: S.win.action, onDo: () => onAddWin(win.id) };
   } else if (state === "checkin") {
-    context = [context, S.checkinDue].filter(Boolean).join(" ");
+    context = S.checkinDue;
     lead = { id: "checkin", what: S.checkin.what, why: S.checkin.why, action: ALERT_COPY.checkin.action, onDo: onCheckIn };
   } else if (state === "everyday" || state === "win") {
-    context = [context, S.last].filter(Boolean).join(" ");
-    lead = pitchThing(best.find((o) => o.id !== dueSoon.id)!);
+    context = S.last;
+    const o = best.find((b) => b.id !== dueSoon.id)!;
+    lead = { ...pitchThing(o), why: aim ? S.toward(storyWhy(o.value), aim) : storyWhy(o.value) };
   }
   // After it, the opportunities that fit her best; once she has done them all, she is caught up.
   const things = lead ? [lead, ...best.filter((o) => o.id !== lead.id).map((o) => pitchThing(o))] : [];
@@ -161,9 +161,8 @@ function TodayStory({
         {context ? `${context} ` : null}
         {state === "win" && lead?.id === thing.id ? S.next : S.today} <strong className="eric-story__what">{thing.what}</strong>. {thing.why}
       </p>
-      {/* The deadline at the left, the one button at the bottom right (Kate 3 Dec). No Not now. */}
+      {/* The one button at the bottom right (Kate 3 Dec). No Not now. */}
       <div className="eric-story__actions">
-        {thing.due ? <span className="eric-story__due">{thing.due}</span> : null}
         <Button
           variant="primary"
           onClick={() => {
@@ -184,6 +183,14 @@ function storyName(o: Opportunity): string {
   if (o.kind === "event" && !/^The /.test(o.name)) return `the ${o.name}`;
   if (o.name.startsWith("“")) return o.name.replace(/^“([^.”]+)\..*”$/, "“$1”");
   return o.name.replace(/^The /, "the ").replace(/: /, "’s ");
+}
+
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+/** "2027-01-15" → "Fri 15 January". */
+function longDay(iso: string): string {
+  const d = new Date(`${iso}T00:00:00Z`);
+  return `${DAY_NAMES[d.getUTCDay()]} ${d.getUTCDate()} ${MONTH_NAMES[d.getUTCMonth()]}`;
 }
 
 /** What it is worth to her, as a sentence: "It’s a stage…", "It puts you…". */
