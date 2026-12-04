@@ -1,5 +1,5 @@
 import { WEEK_REVIEW_COPY } from "./week-review";
-import { OPPORTUNITIES, type Opportunity } from "@/mock/eric";
+import { LISTEN_WATCH, OPPORTUNITIES, PUBLISHER_SITES, type Opportunity } from "@/mock/eric";
 import { publisherName, TODAYS_READS } from "@/mock/briefing";
 
 /**
@@ -19,8 +19,10 @@ export const HOME_COPY = {
   sourceFact: "Source",
   onTap: "Here’s what’s on tap:",
   insightLabel: "Insight of the day",
-  read: "Read",
-  readName: (title: string) => `Read ${title}`,
+  /** What she does with the insight of the day, by what it is: read it, listen, or watch. */
+  take: { read: "Read", listen: "Listen", watch: "Watch" },
+  takeName: { read: "Read", listen: "Listen to", watch: "Watch" },
+  takeAll: (verb: string, title: string, length?: string) => `${verb} ${title}${length ? `, ${length}` : ""} (opens in a new tab)`,
   moreInsights: "View more insights",
   movesHeading: "Your Next Moves",
   movesLabel: "Your next moves, one card at a time",
@@ -148,15 +150,29 @@ export interface HomeDay {
   greeting: string;
   /** A line under the greeting, when the day has one. */
   note?: string;
-  insight: { quote: string; title: string; source: string };
+  /** One a day: something to read, a podcast to listen to, or a talk to watch. */
+  insight: Insight;
   moves: Move[];
 }
 
 const opp = (id: string) => OPPORTUNITIES.find((o) => o.id === id) ?? OPPORTUNITIES[0];
-const insight = (i: number) => {
+export interface Insight {
+  medium: "read" | "listen" | "watch";
+  quote: string;
+  title: string;
+  source: string;
+  /** How long it runs, for a podcast or a talk. */
+  length?: string;
+  /** Where it is: the publication, the episode or the talk. Opens in a new tab. */
+  href: string;
+}
+
+const insight = (i: number): Insight => {
   const read = TODAYS_READS[i] ?? TODAYS_READS[0];
-  return { quote: read.passage, title: read.title, source: publisherName(read.publisherId) };
+  return { medium: "read", quote: read.passage, title: read.title, source: publisherName(read.publisherId), href: PUBLISHER_SITES[read.publisherId] };
 };
+const listen: Insight = { medium: "listen", ...LISTEN_WATCH.listen };
+const watch: Insight = { medium: "watch", ...LISTEN_WATCH.watch };
 
 const CHECK_IN_FIRST: Move = {
   kind: "check-in",
@@ -182,7 +198,7 @@ export const HOME_DAYS: Record<Day, HomeDay> = {
   },
   3: {
     greeting: `Welcome back, ${HOME_COPY.name}.`,
-    insight: insight(1),
+    insight: listen,
     moves: [
       { kind: "opportunity", eyebrow: "Today’s top move", opportunity: opp("attribution-is-broken") },
       { kind: "opportunity", eyebrow: "Also a strong match", opportunity: opp("marketing-leaders-podcast") },
@@ -192,7 +208,7 @@ export const HOME_DAYS: Record<Day, HomeDay> = {
   7: {
     greeting: `It’s been a week, ${HOME_COPY.name}.`,
     note: "Time to look back, and set up the week ahead.",
-    insight: insight(2),
+    insight: watch,
     moves: [
       {
         kind: "check-in",

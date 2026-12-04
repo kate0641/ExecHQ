@@ -985,6 +985,27 @@ export const PUBLISHER_SITES: Record<string, string> = {
   oakmont: "https://oakmontcmo.example",
 };
 
+/**
+ * Insights of the day she listens to or watches, beside the reads: a podcast episode and a talk,
+ * each with the line worth stopping on and a link out to it. Stand-ins, like the publications.
+ */
+export const LISTEN_WATCH = {
+  listen: {
+    quote: "Nobody hands you scope for doing your job well. They hand it to you for making the next problem yours before anyone asks.",
+    title: "Making the case for a bigger remit",
+    source: "Signal & Noise",
+    length: "32 min",
+    href: "https://signalandnoise.example/episodes/bigger-remit",
+  },
+  watch: {
+    quote: "The plan sales trusts isn’t the most accurate one. It’s the one they helped write.",
+    title: "Planning that sales actually trusts",
+    source: "Commercial Strategy Summit 2026",
+    length: "18 min",
+    href: "https://commercialstrategysummit.example/talks/planning-sales-trusts",
+  },
+} as const;
+
 export interface Opportunity {
   id: string;
   kind: OpportunityKind;

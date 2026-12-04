@@ -30315,6 +30315,18 @@ ul.north__upload {
   color: var(--color-text-inverse);
 }
 
+/* Read, Listen or Watch: what it is, how long, and that it goes out to the source. */
+.ehome__take {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.ehome__take-length {
+  color: var(--color-text-inverse-muted);
+  font-weight: var(--weight-regular);
+}
+
 .ehome__more {
   display: inline-flex;
   align-items: center;

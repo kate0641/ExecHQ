@@ -40,6 +40,8 @@ import { OpportunityCard, OpportunityTakeover } from "./OpportunityCard";
  */
 
 const F = INSIGHTS_COPY.feed;
+/** The insight of the day's link, by what she does with it. */
+const INSIGHT_ICON: Record<"read" | "listen" | "watch", IconName> = { read: "book", listen: "mic", watch: "video" };
 const DONE_ICON: Record<DoneKind, IconName> = { pitch: "send", post: "linkedin", event: "people" };
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const oppById = (id: string) => OPPORTUNITIES.find((o) => o.id === id);
@@ -87,9 +89,18 @@ export function HomeToday() {
           </figcaption>
         </figure>
         <div className="ehome__insight-links">
-          <Link className="link" href={sectionHref("insights")} aria-label={C.readName(today.insight.title)}>
-            {C.read}
-          </Link>
+          <a
+            className="link ehome__take"
+            href={today.insight.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={C.takeAll(C.takeName[today.insight.medium], today.insight.title, today.insight.length)}
+          >
+            <Icon name={INSIGHT_ICON[today.insight.medium]} size={16} />
+            {C.take[today.insight.medium]}
+            {today.insight.length ? <span className="ehome__take-length">{` · ${today.insight.length}`}</span> : null}
+            <Icon name="external-link" size={14} />
+          </a>
           <Link className="link ehome__more" href={`${sectionHref("insights")}&show=read`}>
             {C.moreInsights}
             <Icon name="chevron" size={16} />
