@@ -26,6 +26,7 @@ import { loopActions } from "@/lib/loop-store";
 import { useLiteLoop } from "@/flows/erik-lite/records";
 import { liteHref, toLite } from "@/flows/erik-lite/href";
 import { seedCheckIn } from "@/flows/erik-lite/home/check-in-store";
+import { startDay } from "@/flows/erik-lite/home/home-store";
 import { sectionHref } from "@/flows/erik-lite/sections";
 import { NorthStar } from "./NorthStar";
 import { saveNorthStar, type NorthStarSaved } from "@/flows/erik-lite/plan/welcome";
@@ -265,8 +266,10 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
             // Changing it from the Plan goes back to the Plan.
             if (edit) return router.push(toLite(EDIT_FLOW_COPY.backTo));
             setNorthSaid({ statement: said.statement, direction: said.direction });
-            // Erik Lite (Erik, 3 Dec): Ready to Go (was Looks Good) goes to Home on Day 1, not to the plan. What she
-            // told go deeper comes back in her first weekly check-in, to check.
+            // Erik Lite (Erik, 3 Dec): Ready to Go (was Looks Good) goes to Home on Day 1, not to the plan,
+            // whatever day the reviewer last left Home on (Erik, 4 Dec). What she told go deeper comes
+            // back in her first weekly check-in, to check.
+            startDay(1);
             seedCheckIn(Object.fromEntries(Object.entries(said.deeper).map(([id, all]) => [id, all.join(", ")]).filter(([, a]) => a)));
             router.push(sectionHref("home"));
           }}

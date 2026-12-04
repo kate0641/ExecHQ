@@ -363,9 +363,11 @@ const COPY = {
   cta: "Continue",
   /** While ExecEngine writes her north star, after Continue. */
   /** Under her statement: into her plan. */
-  /** Erik Lite: under the statement, Previous to where she wants to go, and Ready to Go (Erik, 4 Dec;
+  /** Erik Lite: under the statement, Rework to where she wants to go, and Ready to Go (Erik, 4 Dec;
    *  it was Looks Good). */
   start: "Ready to Go",
+  /** Erik Lite (Erik, 4 Dec): beside it, back to where she wants to go, to rework her answers. */
+  rework: "Rework",
   /** Her resume, on the page with the two questions (Kate, 2 Dec), not asked in the conversation. */
   resume: {
     ask: "Upload (optional)",
@@ -581,7 +583,7 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
     setShaped(text);
     setStep("done");
   }
-  /** Previous: back to where she wants to go, with her answers as she left them. */
+  /** Rework (was Previous): back to where she wants to go, with her answers as she left them. */
   function goBack() {
     setTalking(false);
     setStep("gathered");
@@ -676,6 +678,7 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
               label={COPY.start}
               onNext={() => onDone({ role, direction, source, deeper, resume, statement })}
               onPrevious={goBack}
+              previousLabel={COPY.rework}
             />
           ),
         }
