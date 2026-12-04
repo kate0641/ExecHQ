@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChipGroup } from "@/components/form/ChipGroup";
 import { Input } from "@/components/form/Input";
-import { Select } from "@/components/form/Select";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import {
@@ -13,26 +12,31 @@ import {
   PITCH_TARGETS,
   SPARK_IDEAS,
   SPARKS_COPY as S,
+  DEFAULT_AUDIENCE,
   pitchDraft,
   revise,
+  themeTitle,
   type PitchTarget,
 } from "@/mock/eric";
 
 const one = (v: string) => (v ? [v] : []);
+const THEME_LIST = B.theme.options;
+const firstFormat = (t: PitchTarget) => B.format.options[t][0];
 
 type Draft = { title: string; paragraphs: string[]; version: number; changed?: string; note?: string };
 
 /**
  * Growth Advisor as a studio (Eric 2 Dec; option A, Kate 2 Dec). Sparks across the top, each of
- * which fills in the builder. Below, the Pitch Builder's choices at the left (where it is going as
- * four tiles, her perspective, then theme, tone, format and audience as drop-downs) and the draft at
- * the right. Nothing is drafted until she has chosen and asked for it (Kate 3 Dec): until then the
- * right says what is still to choose. Then ExecEngine writes a full piece from her perspective and
- * her profile, not a template filled in, and she revises it in place.
+ * which fills in the builder. Below, the Pitch Builder at the left and the draft at the right.
+ *
+ * Say it, then shape it (option 1, Kate 3 Dec): before the draft she gives two things, where it is
+ * going (a Spark or an opportunity chooses it) and her point in a sentence. ExecEngine shows what it
+ * will draw on from Who you are, her story, her result and who it is for: she can swap the story and
+ * take out the others. Tone and format are no longer slots to fill before a word is written: they sit
+ * under the draft and rewrite it at once, with the quick changes and her own note.
  *
  * Opened from an opportunity (Draft my proposal, and the like), the builder says what it is for and
- * fills in every choice from it, so she only adds her perspective (Kate 3 Dec, from the weekly call).
- * The draft is headed with the opportunity and who it goes to.
+ * sets itself up from it, so she only adds her point (Kate 3 Dec, from the weekly call).
  */
 export function GrowthAdvisorTab({
   headingId,
@@ -47,16 +51,19 @@ export function GrowthAdvisorTab({
   /** An opportunity she chose to draft for: the builder opens filled in from it. */
   initialFrom?: string;
 }) {
-  const sparked = SPARK_IDEAS.find((s) => s.id === initialSpark);
+  const [spark, setSpark] = useState(() => SPARK_IDEAS.find((s) => s.id === initialSpark) ?? null);
   const [forOpp, setForOpp] = useState(() => OPPORTUNITIES.find((o) => o.id === initialFrom) ?? null);
   const brief = forOpp ? OPPORTUNITY_BRIEFS[forOpp.id] : undefined;
   const to = forOpp ? B.forTo(forOpp.contact.person ?? forOpp.contact.route) : "";
-  const [target, setTarget] = useState<PitchTarget | "">(forOpp?.pitch ?? sparked?.target ?? initialTarget ?? "");
+  const startTarget = forOpp?.pitch ?? spark?.target ?? initialTarget ?? "";
+  const [target, setTarget] = useState<PitchTarget | "">(startTarget);
   const [perspective, setPerspective] = useState("");
-  const [theme, setTheme] = useState(brief?.theme ?? sparked?.theme ?? "");
-  const [tone, setTone] = useState(brief?.tone ?? "");
-  const [format, setFormat] = useState(brief?.format ?? sparked?.format ?? "");
-  const [audience, setAudience] = useState(brief?.audience ?? "");
+  const [theme, setTheme] = useState(brief?.theme ?? spark?.theme ?? THEME_LIST[0]);
+  const [tone, setTone] = useState(brief?.tone ?? "Plain");
+  const [format, setFormat] = useState(brief?.format ?? spark?.format ?? (startTarget ? firstFormat(startTarget) : ""));
+  // Who it is for: the opportunity's audience, else the usual one for where it is going. "" = taken out.
+  const [audience, setAudience] = useState<string | null>(brief?.audience ?? null);
+  const [proof, setProof] = useState(true);
   const [tried, setTried] = useState(false);
   const [draft, setDraft] = useState<Draft | null>(null);
   // A moment while ExecEngine writes; then the draft, and focus on its heading.
@@ -70,15 +77,29 @@ export function GrowthAdvisorTab({
   const draftHeading = useRef<HTMLHeadingElement>(null);
   const firstChip = useRef<HTMLDivElement>(null);
   const perspectiveRef = useRef<HTMLDivElement>(null);
+  const drawOnRef = useRef<HTMLDivElement>(null);
 
-  const chosen = Boolean(target && theme && tone && format && audience);
+  const who = audience ?? (target ? DEFAULT_AUDIENCE[target] : "");
   const missingPerspective = tried && !perspective.trim();
-  const missingChoices = tried && !chosen;
+  const missingChoices = tried && !target;
+  const D = B.drawOn;
+
+  const inputs = (over: Partial<{ tone: string; format: string; theme: string; audience: string; proof: boolean }> = {}) => ({
+    target: target as PitchTarget,
+    theme,
+    tone,
+    format,
+    audience: who,
+    perspective,
+    proof,
+    outlet: forOpp?.kind === "podcast" ? forOpp.name : undefined,
+    ...over,
+  });
 
   const build = () => {
     setTried(true);
-    if (!(chosen && perspective.trim()) || !target) return;
-    const next = pitchDraft({ target, theme, tone, format, audience, perspective, outlet: forOpp?.kind === "podcast" ? forOpp.name : undefined });
+    if (!perspective.trim() || !target) return;
+    const next = pitchDraft(inputs());
     setDraft(null);
     setWriting(true);
     setChanges([]);
@@ -90,13 +111,22 @@ export function GrowthAdvisorTab({
     }, 1200);
   };
 
+  /** Tone or format under the draft: rewritten at once, as a new version. */
+  const reshape = (what: "tone" | "format", value: string) => {
+    if (!value || !draft) return;
+    if (what === "tone") setTone(value);
+    else setFormat(value);
+    const next = pitchDraft(inputs({ [what]: value }));
+    setDraft({ ...next, version: draft.version + 1, changed: B.shape.rewritten(`${value.toLowerCase()} ${what === "tone" ? "tone" : ""}`.trim()) });
+  };
+
   const reviseDraft = () => {
     if (!draft || (!changes.length && !note.trim())) return;
     setDraft({
       ...draft,
       paragraphs: changes.reduce(revise, draft.paragraphs),
       version: draft.version + 1,
-      changed: changes.length ? changes.join(", ").toLowerCase() : undefined,
+      changed: changes.length ? B.changed(changes.join(", ").toLowerCase()) : undefined,
       note: note.trim() || undefined,
     });
     setChanges([]);
@@ -106,40 +136,48 @@ export function GrowthAdvisorTab({
 
   const startOver = () => {
     setForOpp(null);
+    setSpark(null);
     setTarget("");
     setPerspective("");
-    setTheme("");
-    setTone("");
+    setTheme(THEME_LIST[0]);
+    setTone("Plain");
     setFormat("");
-    setAudience("");
+    setAudience(null);
+    setProof(true);
     setTried(false);
     setDraft(null);
     requestAnimationFrame(() => firstChip.current?.querySelector<HTMLElement>("input, button")?.focus());
   };
 
-  const fromSpark = (spark: (typeof SPARK_IDEAS)[number]) => {
+  const fromSpark = (next: (typeof SPARK_IDEAS)[number]) => {
     setForOpp(null);
-    setTone("");
-    setAudience("");
-    setTarget(spark.target);
-    setTheme(spark.theme);
-    setFormat(spark.format);
+    setSpark(next);
+    setTone("Plain");
+    setAudience(null);
+    setProof(true);
+    setTarget(next.target);
+    setTheme(next.theme);
+    setFormat(next.format);
     setDraft(null);
     setTried(false);
     requestAnimationFrame(() => perspectiveRef.current?.querySelector<HTMLElement>("textarea, input")?.focus());
   };
 
-  // Until the draft is written, what is still to choose.
+  const swapStory = () => setTheme((t) => THEME_LIST[(THEME_LIST.indexOf(t) + 1) % THEME_LIST.length]);
+  // Taking a chip out moves focus to what is left of the list, so it is never lost.
+  const takeOut = (fn: () => void) => {
+    fn();
+    requestAnimationFrame(() => drawOnRef.current?.querySelector<HTMLElement>("button")?.focus());
+  };
+
+  // Until the draft is written, what is still to give.
   const W = B.waiting;
   const checklist: [string, boolean][] = [
     [B.target.label, Boolean(target)],
     [W.perspective, Boolean(perspective.trim())],
-    [B.theme.label, Boolean(theme)],
-    [B.tone.label, Boolean(tone)],
-    [B.format.label, Boolean(format)],
-    [B.audience.label, Boolean(audience)],
   ];
   const ready = checklist.every(([, done]) => done);
+  const used = [B.usedPoint, themeTitle(theme), ...(proof ? [D.result] : []), ...(who ? [D.audience(who)] : [])];
 
   return (
     <div className="studio">
@@ -196,8 +234,9 @@ export function GrowthAdvisorTab({
               details={B.target.details}
               value={one(target)}
               onChange={(next) => {
-                setTarget((next[0] as PitchTarget) ?? "");
-                setFormat("");
+                const t = (next[0] as PitchTarget) ?? "";
+                setTarget(t);
+                setFormat(t ? firstFormat(t) : "");
               }}
               className="pitch-builder__targets"
             />
@@ -206,7 +245,7 @@ export function GrowthAdvisorTab({
           <div ref={perspectiveRef}>
             <Input
               label={B.perspective.label}
-              hint={brief?.ask ?? B.perspective.hint}
+              hint={brief?.ask ?? (spark ? B.perspective.fromSpark(spark.title) : B.perspective.hint)}
               placeholder={B.perspective.placeholder}
               multiline
               rows={3}
@@ -216,18 +255,35 @@ export function GrowthAdvisorTab({
             />
           </div>
 
-          <div className="studio__shape">
-            <Select label={B.theme.label} placeholder={B.choose} options={B.theme.options} value={theme} onChange={(e) => setTheme(e.target.value)} />
-            <Select label={B.tone.label} placeholder={B.choose} options={B.tone.options} value={tone} onChange={(e) => setTone(e.target.value)} />
-            <Select
-              label={B.format.label}
-              placeholder={target ? B.choose : B.format.first}
-              options={target ? B.format.options[target] : []}
-              disabled={!target}
-              value={format}
-              onChange={(e) => setFormat(e.target.value)}
-            />
-            <Select label={B.audience.label} placeholder={B.choose} options={B.audience.options} value={audience} onChange={(e) => setAudience(e.target.value)} />
+          <div className="studio-draw" ref={drawOnRef}>
+            <p className="studio-draw__label">{D.label}</p>
+            <ul className="studio-draw__list">
+              <li>
+                {D.story(themeTitle(theme))}
+                <button type="button" className="studio-draw__act studio-draw__act--text" onClick={swapStory}>
+                  {D.swap}
+                  <span className="u-visually-hidden">{D.swapRest}</span>
+                </button>
+              </li>
+              {proof ? (
+                <li>
+                  {D.result}
+                  <button type="button" className="studio-draw__act" onClick={() => takeOut(() => setProof(false))}>
+                    <Icon name="close" size={16} />
+                    <span className="u-visually-hidden">{D.remove(D.result)}</span>
+                  </button>
+                </li>
+              ) : null}
+              {who ? (
+                <li>
+                  {D.audience(who)}
+                  <button type="button" className="studio-draw__act" onClick={() => takeOut(() => setAudience(""))}>
+                    <Icon name="close" size={16} />
+                    <span className="u-visually-hidden">{D.remove(D.audience(who).toLowerCase())}</span>
+                  </button>
+                </li>
+              ) : null}
+            </ul>
           </div>
 
           <div className="pitch-builder__actions studio__actions">
@@ -250,11 +306,11 @@ export function GrowthAdvisorTab({
                   {B.startOver}
                 </Button>
               </div>
-              {draft.changed ? <p className="pitch-draft__changed">{B.changed(draft.changed)}</p> : null}
+              <output className="pitch-draft__changed">{draft.changed ?? ""}</output>
               {draft.note ? <p className="pitch-draft__changed">{B.feedback.typedNote(draft.note)}</p> : null}
               <p className="studio__used">
                 <Icon name="spark" size={16} />
-                {B.usedLabel}: {B.used.join(" · ")}
+                {B.usedLabel}: {used.join(" · ")}
               </p>
               <div className="pitch-draft__body studio__doc">
                 {forOpp ? <p className="studio__doc-for">{B.forDraft(forOpp.name, to)}</p> : null}
@@ -264,6 +320,10 @@ export function GrowthAdvisorTab({
                 ))}
               </div>
               <div className="pitch-draft__feedback">
+                <ChipGroup label={B.shape.tone} options={B.tone.options} value={one(tone)} onChange={(next) => reshape("tone", next[0] ?? "")} />
+                {target ? (
+                  <ChipGroup label={B.shape.format} options={B.format.options[target]} value={one(format)} onChange={(next) => reshape("format", next[0] ?? "")} />
+                ) : null}
                 <ChipGroup label={B.feedback.label} note={B.feedback.quick} options={B.feedback.options} value={changes} max={B.feedback.options.length} onChange={setChanges} />
                 <Input label={B.feedback.note} placeholder={B.feedback.placeholder} value={note} onChange={(event) => setNote(event.target.value)} />
                 <Button variant="secondary" onClick={reviseDraft} disabled={!changes.length && !note.trim()}>

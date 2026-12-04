@@ -452,18 +452,30 @@ export const PITCH_TARGETS: readonly PitchTarget[] = ["LinkedIn post", "Stages",
 
 export const PITCH_BUILDER = {
   heading: "Pitch Builder",
-  lead: "Make your choices and add your perspective. ExecEngine writes a full draft from them and from what it knows about you.",
+  lead: "Say what you want to say. ExecEngine writes the rest from what it knows about you.",
   target: { label: "Where is it going?", details: { "LinkedIn post": "A post to your network", Stages: "A talk or panel", Shows: "A podcast or show", Press: "A journalist or outlet" } as Record<PitchTarget, string> },
   /** Opened from an opportunity: what it is for, filled in from it (Kate 3 Dec, from the weekly call). */
   forLabel: "Pitching for",
   forTo: (who: string) => `To ${who}`,
-  forFilled: "ExecEngine filled in the choices from this opportunity and what it knows about you. Add your perspective, then check them.",
+  forFilled: "ExecEngine set this up from the opportunity and what it knows about you. Add your point.",
   forDraft: (name: string, to: string) => `For ${name} · ${to}`,
   perspective: {
-    label: "Your perspective",
-    hint: "What do you believe about this that others might not? A sentence or two in your own words.",
+    label: "What’s your point?",
+    hint: "One or two sentences, in your own words: what you believe that others might not.",
+    fromSpark: (title: string) => `One or two sentences, in your own words. From your Spark: ${title.charAt(0).toLowerCase()}${title.slice(1)}.`,
     placeholder: "e.g. Most AdTech dashboards measure what’s easy to count, not what moves the business.",
-    missing: "Add your perspective, so the draft sounds like you.",
+    missing: "Add your point, so the draft sounds like you.",
+  },
+  /** What the draft leans on from Who you are, shown before it is written: she can swap the story
+   *  and take out the result or the audience (option 1, Kate 3 Dec). */
+  drawOn: {
+    label: "ExecEngine will draw on",
+    story: (title: string) => `Your story: ${title}`,
+    swap: "Swap",
+    swapRest: " story",
+    result: "+40% qualified pipeline",
+    audience: (who: string) => `For ${who.charAt(0).toLowerCase()}${who.slice(1)}`,
+    remove: (what: string) => `Don’t use ${what}`,
   },
   theme: { label: "Theme", options: ["Measuring what campaigns really do", "Where AdTech is heading", "Leading through change", "Building a team from within", "Lessons from a turnaround"] },
   tone: { label: "Tone", options: ["Plain", "Confident", "Bold", "Warm", "Personal"] },
@@ -481,22 +493,24 @@ export const PITCH_BUILDER = {
   choose: "Choose one",
   build: "Write my draft",
   rebuild: "Rewrite from these",
-  /** The draft's side before it is written: nothing is drafted until she has chosen (Kate 3 Dec). */
+  /** The draft's side before it is written: two things to give, then it writes (option 1, Kate 3 Dec). */
   waiting: {
     label: "Your draft",
-    heading: "Your draft is written once you’ve chosen",
-    body: "ExecEngine doesn’t fill in a template. It writes from your perspective and from what it knows about you: your goals, your strengths and the results you’ve had.",
-    checklist: "Still to choose",
-    done: "Chosen",
-    todo: "Not chosen yet",
-    perspective: "Your perspective",
-    ready: "Everything’s chosen. Write my draft when you’re ready.",
+    heading: "Your draft appears as soon as you’ve said your point",
+    body: "ExecEngine doesn’t fill in a template. It writes from your point and from what it knows about you: your goals, your strengths and the results you’ve had. Tone and format are yours to change once you can read it.",
+    checklist: "Still to give",
+    done: "Done",
+    todo: "Not yet",
+    perspective: "Your point",
+    ready: "That’s all it needs. Write my draft when you’re ready.",
   },
   writing: "Writing your draft…",
   /** What the draft drew on, under it. */
   usedLabel: "Written from",
-  used: ["Your perspective", "Leadership Impact", "Core Strengths", "Your goals"],
-  missingChoices: "Choose where it’s going, a theme, a tone, a format and an audience.",
+  usedPoint: "Your point",
+  missingChoices: "Choose where it’s going.",
+  /** Under the draft: each one rewrites it at once. */
+  shape: { tone: "Tone", format: "Format", rewritten: (what: string) => `Rewritten: ${what}` },
   draftLabel: "Your draft",
   feedback: {
     label: "What should change?",
@@ -521,7 +535,20 @@ export interface PitchInputs {
   perspective: string;
   /** The opportunity it is for, when she came from one: a show's pitch names the show. */
   outlet?: string;
+  /** False when she took her results out: the draft names only her role. */
+  proof?: boolean;
 }
+
+/** Who a piece is for when nothing else says, by where it is going. */
+export const DEFAULT_AUDIENCE: Record<PitchTarget, string> = {
+  "LinkedIn post": "Marketing leaders",
+  Stages: "Event and show hosts",
+  Shows: "Event and show hosts",
+  Press: "Journalists",
+};
+
+/** The story a theme tells, as the builder names it. */
+export const themeTitle = (theme: string) => THEMES[theme]?.title ?? theme;
 
 /**
  * What ExecEngine knows about her that a draft can draw on, by theme: a story from her own work, the
@@ -529,12 +556,13 @@ export interface PitchInputs {
  * perspective and her choices, as a writer would, never by filling a template (Kate 3 Dec); these
  * stand in for what it would write, so the prototype reads like a finished piece.
  */
-const THEMES: Record<string, { topic: string; story: string; lesson: string; title: string; takeaways: readonly string[]; question: string }> = {
+const THEMES: Record<string, { topic: string; story: string; lesson: string; lessons: readonly [string, string]; title: string; takeaways: readonly string[]; question: string }> = {
   "Measuring what campaigns really do": {
     topic: "how campaigns are measured",
     story:
       "Two years ago our weekly campaign dashboard had forty-one numbers on it. When I asked which of them had changed a decision that quarter, nobody could name one. We cut it to six, every one tied to qualified pipeline, and moved spend to the channels that were actually working. Qualified pipeline grew 40% in a year.",
     lesson: "A number earns its place on the dashboard only if someone would act differently when it moves.",
+    lessons: ["Cut the numbers nobody acts on. The ones left get read.", "Report to the CFO in pipeline, not clicks, and the budget conversation gets shorter."],
     title: "Fewer numbers, better decisions",
     takeaways: [
       "How to tell the numbers that drive decisions from the ones that only fill a slide",
@@ -548,6 +576,7 @@ const THEMES: Record<string, { topic: string; story: string; lesson: string; tit
     story:
       "Every quarter brings a new tool that promises to fix attribution. Running campaigns across three regions, I’ve watched the same pattern repeat: the tools change, but the questions the business asks don’t. What did this spend do, and what should we do next?",
     lesson: "The next few years belong to the teams that can explain their numbers in plain words, whatever the tool.",
+    lessons: ["The tools change every quarter. The questions the business asks don’t.", "Before you sign the next platform contract, ask what decision it will change."],
     title: "AdTech after the hype",
     takeaways: [
       "Which of this year’s promises will still matter in three years",
@@ -561,6 +590,7 @@ const THEMES: Record<string, { topic: string; story: string; lesson: string; tit
     story:
       "When we brought brand, demand and sales onto one campaign calendar across three regions, the calendar was the easy part. The hard part was getting three teams who had always been measured differently to agree on what a good quarter looked like.",
     lesson: "Change sticks when people can see their own work in the new way of doing things.",
+    lessons: ["Agree what a good quarter looks like before you change how the work is done.", "Leave something alone for a quarter. Not everything has to move at once."],
     title: "One calendar, three regions",
     takeaways: [
       "How to get teams measured differently to agree on what good looks like",
@@ -574,6 +604,7 @@ const THEMES: Record<string, { topic: string; story: string; lesson: string; tit
     story:
       "Two of the campaign managers I mentored now lead teams of their own. Neither was the obvious pick when we started. Both were the people who kept asking why a campaign had worked, not just whether it had.",
     lesson: "The people who will lead next are usually already in the room. The job is to hand them real decisions early.",
+    lessons: ["The best signal isn’t the best result. It’s the person who keeps asking why it worked.", "Back their first decision in public, even when you’d have made a different one."],
     title: "Growing leaders from inside your team",
     takeaways: [
       "How to spot the people ready for more before they ask",
@@ -587,6 +618,7 @@ const THEMES: Record<string, { topic: string; story: string; lesson: string; tit
     story:
       "When I took over the campaigns team, results had been flat for three quarters and confidence was lower than that. We stopped half our programmes, put the budget behind the few that were working, and reported honestly on both.",
     lesson: "A turnaround starts the day someone says out loud what isn’t working.",
+    lessons: ["Stopping half the work was harder than starting anything new, and it mattered more.", "Honest reporting buys you more time, not less."],
     title: "What a turnaround taught me about honest reporting",
     takeaways: [
       "How to decide what to stop when everything feels important",
@@ -628,12 +660,27 @@ const said = (perspective: string) => {
  * not a blank in someone else's. Stand-in for what the advisor writes.
  */
 export function pitchDraft(i: PitchInputs): { title: string; paragraphs: string[] } {
+  const draft = writePitch(i);
+  const open = (TONES[i.tone] ?? TONES.Plain).open;
+  if (!open.endsWith(": ")) return draft;
+  // An opener that ends in a colon runs on into the sentence after it, in lower case ("I" stays).
+  const runOn = (p: string) => {
+    if (!p.startsWith(open)) return p;
+    const rest = p.slice(open.length);
+    return /^I\b|^I’/.test(rest) ? p : open + rest.charAt(0).toLowerCase() + rest.slice(1);
+  };
+  return { ...draft, paragraphs: draft.paragraphs.map(runOn) };
+}
+
+function writePitch(i: PitchInputs): { title: string; paragraphs: string[] } {
   const th = THEMES[i.theme] ?? THEMES["Measuring what campaigns really do"];
   const tone = TONES[i.tone] ?? TONES.Plain;
   const reader = AUDIENCES[i.audience] ?? "";
   const view = said(i.perspective);
   const me =
-    "I lead campaigns across three regions. In the last year that meant growing qualified pipeline 40%, bringing brand, demand and sales onto one calendar, and mentoring two managers into senior roles.";
+    i.proof === false
+      ? "I lead campaigns across three regions."
+      : "I lead campaigns across three regions. In the last year that meant growing qualified pipeline 40%, bringing brand, demand and sales onto one calendar, and mentoring two managers into senior roles.";
   switch (i.target) {
     case "LinkedIn post": {
       if (i.format === "Lessons list")
@@ -643,8 +690,8 @@ export function pitchDraft(i: PitchInputs): { title: string; paragraphs: string[
             `${tone.open}${view}`,
             `Three things I’ve learned about ${th.topic}, running campaigns across three regions:`,
             `1. ${th.lesson}`,
-            `2. ${th.takeaways[1]}. It sounds small. In practice it’s where most teams stall.`,
-            `3. ${th.takeaways[2]}. Get this right and the rest follows.`,
+            `2. ${th.lessons[0]}`,
+            `3. ${th.lessons[1]}`,
             `${reader} ${th.question}`.trim(),
           ],
         };

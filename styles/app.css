@@ -21109,10 +21109,60 @@ ul.who-box__bullets {
   align-items: start;
 }
 
-.studio__shape {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-md);
+/* What the draft will lean on from Who you are: chips she can swap or take out. */
+.studio-draw__label {
+  margin: 0 0 var(--space-2xs);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+ul.studio-draw__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0;
+}
+
+.studio-draw__list > li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  padding: var(--space-3xs) var(--space-3xs) var(--space-3xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-soft);
+  font-size: var(--text-sm);
+}
+
+.studio-draw__act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 1.75rem;
+  min-block-size: 1.75rem;
+  padding: 0 var(--space-2xs);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.studio-draw__act--text {
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.studio-draw__act:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.studio-draw__act:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: 1px;
 }
 
 .studio__actions {
