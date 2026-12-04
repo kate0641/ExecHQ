@@ -31733,6 +31733,23 @@ ul.north__upload {
   grid-column: 1 / -1;
 }
 
+/* The saved card shows over the draft, which on the phone is a sheet, a layer up. */
+.saved-notice.ework__saved-notice {
+  z-index: calc(var(--z-scrim) + 1);
+}
+
+/* Every draft is saved as it's written: said under Copy and Share, not a button. */
+.ework-draft__saved {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
 .ework-draft__kept {
   font-size: var(--text-xs);
   text-align: center;

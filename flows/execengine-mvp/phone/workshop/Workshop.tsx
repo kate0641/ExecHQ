@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BuilderStep } from "@/components/playbook/BuilderStep";
 import { DraftRing } from "@/components/playbook/DraftRing";
+import { SavedNotice } from "@/components/playbook/SavedNotice";
 import { Badge } from "@/components/primitives/Badge";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { ChipGroup } from "@/components/form/ChipGroup";
@@ -14,10 +15,11 @@ import { Select } from "@/components/form/Select";
 import { Sheet } from "@/components/layout/Sheet";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
+import { SAVED_NOTICE_COPY } from "@/mock/playbook";
 import { OPPORTUNITIES, PITCH_BUILDER as B, PITCH_TARGETS, pitchDraft, revise, type Opportunity, type PitchTarget } from "@/mock/eric";
 import { FORMATS, KIND_DETAILS, KINDS, kindOf, targetOf, type Kind } from "./kinds";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
-import { toggleDraft, useHome } from "@/flows/execengine-mvp/store";
+import { saveDraft } from "@/flows/execengine-mvp/store";
 import { SECTIONS, sectionHref } from "@/flows/execengine-mvp/sections";
 import { useDictation } from "@/flows/execengine-mvp/onboarding/shared/useDictation";
 import { VOICE } from "@/flows/execengine-mvp/voice-samples";
@@ -29,7 +31,7 @@ import { useViewport } from "@/lib/viewport-context";
  * and what kind). What it's about (a theme in her words, and a source or inspiration if there is
  * one: a call for pitches, an article she's answering). What she wants to say, as long as she
  * likes. Then its tone and audience, and ExecEngine writes it. The draft opens full screen, to
- * read, revise and keep in her Library.
+ * read and revise. Every draft is saved to her Library as it is written.
  *
  * What it's for is one of three: a post, a pitch (to a stage or a show) or press. The kind under
  * it says which; a pitch's kind decides whether the draft is for a stage or a show.
@@ -76,13 +78,16 @@ const COPY = {
   open: "Open",
   openName: (title: string) => `Open your draft: ${title}`,
   draftFor: (name: string) => `For ${name}`,
-  keep: "Save to Library",
-  kept: "Saved to Library",
-  keptNote: "It’s in your Library, ready when you are.",
+  /** Every draft is saved to the Library as it's written, and again when it's revised. */
+  saved: "Saved to your Library",
   /** The draft's label: no version on the first, then which one it is. */
   draftLabel: (n: number) => (n === 1 ? B.draftLabel : `${B.draftLabel} · Version ${n}`),
   copy: "Copy",
   copied: "Copied to your clipboard.",
+  share: "Share",
+  shareName: (title: string) => `Share your draft: ${title}`,
+  /** Where the browser can't open its share menu, the draft is copied instead. */
+  shareCopied: "Copied. Paste it wherever you’re sharing it.",
   copyName: (title: string) => `Copy your draft: ${title}`,
   changeNote: "Anything else to change?",
   /** Back to where she came from, when another page sent her here. */
@@ -153,7 +158,6 @@ export function Workshop() {
   // The page that sent her here, when another one did: the way back.
   const fromId = params.get("from");
   const from = fromId && fromId !== "advisor" ? SECTIONS.find((sec) => sec.id === fromId) : undefined;
-  const home = useHome();
   // On the desktop the draft sits in a pane beside the builder; on the phone it opens over the page.
   const desk = useViewport().viewport === "web";
 
@@ -184,6 +188,8 @@ export function Workshop() {
   const [writing, setWriting] = useState(false);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [open, setOpen] = useState(false);
+  // The little card that says a new draft is saved, as in the original Playbook.
+  const [savedShown, setSavedShown] = useState(false);
   const [changes, setChanges] = useState<string[]>([]);
   const [note, setNote] = useState("");
   const noteDictation = useDictation(note, setNote, VOICE.note);
@@ -265,7 +271,10 @@ export function Workshop() {
     timer.current = window.setTimeout(() => {
       setWriting(false);
       setActive(0);
-      setDraft({ id: `draft-${Date.now()}`, target: to, ...written, version: 1, for: opp?.name, source: Boolean(source.trim()) });
+      const made: Draft = { id: `draft-${Date.now()}`, target: to, ...written, version: 1, for: opp?.name, source: Boolean(source.trim()) };
+      setDraft(made);
+      saveDraft({ id: made.id, target: made.target, title: made.title, paragraphs: made.paragraphs });
+      setSavedShown(true);
       if (!desk) setOpen(true);
     }, 1200);
   }
@@ -273,30 +282,41 @@ export function Workshop() {
   function reviseDraft() {
     noteDictation.stop();
     if (!draft || (!changes.length && !note.trim())) return;
-    setDraft({
+    const next: Draft = {
       ...draft,
       paragraphs: changes.reduce(revise, draft.paragraphs),
       version: draft.version + 1,
       changed: changes.length ? changes.join(", ").toLowerCase() : undefined,
       note: note.trim() || undefined,
-    });
+    };
+    setDraft(next);
+    // The Library keeps the latest version.
+    saveDraft({ id: next.id, target: next.target, title: next.title, paragraphs: next.paragraphs });
     setChanges([]);
     setNote("");
   }
 
   // Copy: the title and the draft, as text she can paste anywhere.
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState("");
   const copyTimer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(copyTimer.current), []);
-  function copyDraft(d: Draft) {
+  function copyDraft(d: Draft, said: string = COPY.copied) {
     void navigator.clipboard?.writeText([d.title, ...d.paragraphs].join("\n\n")).catch(() => undefined);
-    setCopied(true);
+    setCopied(said);
     window.clearTimeout(copyTimer.current);
-    copyTimer.current = window.setTimeout(() => setCopied(false), 4000);
+    copyTimer.current = window.setTimeout(() => setCopied(""), 4000);
+  }
+  // Share: the browser's own share menu where there is one (the phone's), so she can send it to
+  // LinkedIn, a message or an email; elsewhere it copies the draft.
+  function shareDraft(d: Draft) {
+    const text = [d.title, ...d.paragraphs].join("\n\n");
+    if (typeof navigator.share === "function") {
+      navigator.share({ title: d.title, text }).catch(() => undefined);
+      return;
+    }
+    copyDraft(d, COPY.shareCopied);
   }
 
-  const kept = draft ? home.drafts.find((d) => d.id === draft.id) : undefined;
-  const isKept = Boolean(draft && kept && kept.paragraphs.join() === draft.paragraphs.join());
 
   // The ring on the desktop counts every step she has answered, the open one too once it is.
   const answeredCount = ([1, 2, 3, 4] as StepN[]).filter((n) => done[n] && (n <= reached || active === 0)).length;
@@ -365,19 +385,19 @@ export function Workshop() {
         </div>
       </div>
       <div className="ehome-takeover__foot ework-draft__foot">
-        <Button
-          variant={isKept ? "secondary" : "primary"}
-          aria-pressed={isKept}
-          onClick={() => toggleDraft({ id: draft.id, target: draft.target, title: draft.title, paragraphs: draft.paragraphs })}
-        >
-          <Icon name={isKept ? "check" : "bookmark"} size={16} />
-          {isKept ? COPY.kept : COPY.keep}
-        </Button>
         <Button variant="secondary" aria-label={COPY.copyName(draft.title)} onClick={() => copyDraft(draft)}>
           <Icon name="copy" size={16} />
           {COPY.copy}
         </Button>
-        <output className="ework-draft__kept">{copied ? COPY.copied : isKept ? COPY.keptNote : ""}</output>
+        <Button variant="secondary" aria-label={COPY.shareName(draft.title)} onClick={() => shareDraft(draft)}>
+          <Icon name="share" size={16} />
+          {COPY.share}
+        </Button>
+        <p className="ework-draft__saved">
+          <Icon name="check" size={16} />
+          {COPY.saved}
+        </p>
+        <output className="ework-draft__kept">{copied}</output>
       </div>
     </>
   );
@@ -536,6 +556,17 @@ export function Workshop() {
           </>
         ) : null}
       </Sheet>
+      {savedShown ? (
+        <SavedNotice
+          title={SAVED_NOTICE_COPY.title}
+          body={SAVED_NOTICE_COPY.body}
+          linkLabel={SAVED_NOTICE_COPY.link}
+          href={sectionHref("library")}
+          closeLabel={SAVED_NOTICE_COPY.close}
+          onClose={() => setSavedShown(false)}
+          className="ework__saved-notice"
+        />
+      ) : null}
     </div>
   );
 }

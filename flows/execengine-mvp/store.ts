@@ -133,6 +133,14 @@ export function saveCurrentRole(role: string) {
   write({ ...read(), current: role.trim() || undefined });
 }
 
+/** Every draft the Workshop writes is saved to her Library as it is written; a revise replaces it
+ *  in place, keeping the day it was first saved. */
+export function saveDraft(draft: SavedDraft) {
+  const was = read();
+  const kept = was.drafts.find((d) => d.id === draft.id);
+  write({ ...was, drafts: [{ ...draft, on: kept?.on ?? draft.on ?? was.day }, ...was.drafts.filter((d) => d.id !== draft.id)] });
+}
+
 /** Kept in her Library, or taken out. The same draft, revised, replaces the one kept. */
 export function toggleDraft(draft: SavedDraft) {
   const was = read();
