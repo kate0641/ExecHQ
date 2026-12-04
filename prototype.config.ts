@@ -458,7 +458,7 @@ export const prototypeConfig: PrototypeConfig = {
       sprint: 6,
       chrome: "app",
       description:
-        "The Main Hub and Erik Lite as one product: Erik's Home and phone screens, Kate's desktop, chosen section by section. Built in stages.",
+        "The Main Hub and Erik Lite as one product, chosen section by section: Erik's onboarding, Home, deadlines, Workshop and phone screens, with the Main Hub's rail, Insights cards, Presence and reading pane on the desktop.",
       concepts: [
         {
           // Erik Lite's onboarding, copied so his stays as it is. Onboarding's chrome, no header.
@@ -472,7 +472,7 @@ export const prototypeConfig: PrototypeConfig = {
           slug: "home",
           title: "ExecEngine MVP",
           summary:
-            "Stage 1: one page for Home and the five sections. On the desktop, the Main Hub's rail with Home first; on the tablet and phone, Erik's menu and his screens. Her initials at the top right open Profile at every size. What she saves is kept in one place for both.",
+            "Home and the five sections on one page. The desktop has the Main Hub's rail with Home first; the tablet and phone have Erik's menu. Her initials at the top right open Profile at every size. Home is Erik's at every size. Presence puts her Positioning Statement on top, with a dotted road from today to where she's headed, over the Signal Picture and Who you are. Insights is Erik's feed on the phone and the Main Hub's cards on the desktop, with his filters and times. The Workshop is Erik's. The Content Library has his Drafts, Awaiting Feedback and Logged as tabs, with a reading pane on the desktop. What she saves is kept in one place for both.",
         },
       ],
     },
