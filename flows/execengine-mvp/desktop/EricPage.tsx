@@ -27,7 +27,7 @@ const ME = "Profile and settings";
 type Sent = PresenceGo | { tab: "presence" | "library" };
 
 /**
- * ExecEngine MVP on the desktop: the Main Hub's rail (Eric 12/2), with Home first, Erik Lite's
+ * ExecEngine MVP on the desktop: the Main Hub's rail, with Home first, Erik Lite's
  * Home, where she lands. Profile is her initials at the top right, as on the phone. The section
  * is named in the address (`?tab=`), so Erik's links between sections work here too. What she
  * saves, adds and puts on her deadlines is kept in the MVP's one store, which the phone reads too.

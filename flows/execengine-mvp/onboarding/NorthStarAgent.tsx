@@ -11,16 +11,16 @@ import { Icon } from "@/components/primitives/Icon";
 import { useViewport } from "@/lib/viewport-context";
 import { FIRST_DIRECTIONS, MORE_DIRECTIONS } from "./directions";
 
-/** Show me the options: every direction the page offers, Show more's included (Erik, 3 Dec). */
+/** Show me the options: every direction the page offers, Show more's included. */
 const ALL_DIRECTIONS = [...FIRST_DIRECTIONS, ...MORE_DIRECTIONS];
 
 /**
- * ExecEngine Lite: I can't decide, go deeper (Kate, 2 Dec). The advisor opens in a drawer, the
+ * ExecEngine Lite: I can't decide, go deeper. The advisor opens in a drawer, the
  * way the navigation's Ask or go does (a sheet on the phone, a card on tablet and web), and asks
  * Eric's questions one at a time. She answers in her own words or taps an answer. From what she
  * says it suggests a direction; Use this fills in her direction on the page and closes.
  *
- * The same drawer sharpens her north star once it is said (step 6, Kate, 2 Dec): it asks what she
+ * The same drawer sharpens her north star once it is said (step 6): it asks what she
  * has not answered yet, shows her statement with her answers in it, and Use this keeps that.
  */
 
@@ -32,7 +32,7 @@ export interface AgentQuestion {
   react?: (answer: string) => string;
   /** How many she can pick; any number unless said. */
   max?: number;
-  /** Erik Lite (Erik, 3 Dec): an open question has no options. ExecEngine gives this example
+  /** Erik Lite: an open question has no options. ExecEngine gives this example
    *  after asking, and she answers in her own words or skips. */
   example?: string;
 }
@@ -49,7 +49,7 @@ export type AgentMode = "direction" | "sharpen";
 const COUNT = ["", "One question", "Two questions", "Three questions", "Four questions", "Five questions"];
 
 /** A line of the conversation. A statement is her north star, shown as a card in the thread. */
-/** Erik Lite (Erik, 3 Dec): a question, with its example, is set apart in a bordered box. */
+/** Erik Lite: a question, with its example, is set apart in a bordered box. */
 type Asked = { ask: string; example?: string };
 type Message = { id: number; from: "you" | "advisor"; text: string; statement?: boolean; question?: Asked };
 type Line = string | { statement: string } | { question: Asked };

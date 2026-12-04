@@ -3,7 +3,7 @@ import type { Day } from "@/flows/execengine-mvp/phone/home/home-days";
 import type { SavedDraft } from "@/flows/execengine-mvp/store";
 
 /**
- * What Erik Lite's Library already holds on each day (Erik, 3 Dec), before anything she does
+ * What Erik Lite's Library already holds on each day, before anything she does
  * today: drafts she wrote in the Workshop and kept, and what she saved from the feed. Nothing on
  * Day 1, her first. What she sends, posts or goes to comes from Awaiting Feedback.
  */

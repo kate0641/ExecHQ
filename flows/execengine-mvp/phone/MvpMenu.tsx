@@ -11,8 +11,8 @@ import { useLoop } from "@/lib/loop-store";
 import { LISTED, MVP_HREF, sectionHref } from "@/flows/execengine-mvp/sections";
 
 /**
- * ExecEngine MVP's navigation on the tablet and phone, ExecEngine Lite's menu (Kate, 2 Dec). A slim bar at the top of every signed-in
- * page, the menu button on the left, the logo in the middle (on Home too, Erik 3 Dec) and her
+ * ExecEngine MVP's navigation on the tablet and phone, ExecEngine Lite's menu. A slim bar at the top of every signed-in
+ * page, the menu button on the left, the logo in the middle (on Home too) and her
  * initials on the right, for Profile; the button opens a drawer from the
  * left with Lite's pages. The Playbook is not one of them: its tools and library live on Home.
  * The advisor's pill stays at the foot of the page for asking.
@@ -41,7 +41,7 @@ const BUTTON_ID = "mvp-menu-button";
 const PANEL_ID = "mvp-menu-panel";
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** ExecEngine MVP on the tablet and phone: Erik Lite's menu (Erik, 3 Dec), listing Home and the
+/** ExecEngine MVP on the tablet and phone: Erik Lite's menu, listing Home and the
  *  sections. The section showing is read from the address. */
 export function MvpMenu() {
   return (
@@ -59,7 +59,7 @@ function MvpMenuInner() {
   const [open, setOpen] = useState(false);
   // Drawn a frame after it opens, so it slides in; slid away before it is taken off.
   const [shown, setShown] = useState(false);
-  // Scrolling down tucks the bar away; scrolling up brings it back (Erik, 3 Dec).
+  // Scrolling down tucks the bar away; scrolling up brings it back.
   const [tucked, setTucked] = useState(false);
   // A new page starts with the bar showing.
   const page = tab;
@@ -173,7 +173,7 @@ function MvpMenuInner() {
                 <Link href={home} className="lite-bar__logo" aria-label={COPY.home}>
                   <Logo />
                 </Link>
-                {/* Profile lives here, as her initials, not in the menu (Erik, 3 Dec). */}
+                {/* Profile lives here, as her initials, not in the menu. */}
                 <Link
                   href={sectionHref("profile")}
                   className="lite-bar__me"

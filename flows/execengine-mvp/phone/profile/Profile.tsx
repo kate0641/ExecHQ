@@ -21,7 +21,7 @@ import { useProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
 import { sectionHref } from "@/flows/execengine-mvp/sections";
 
 /**
- * Profile on the phone (Erik, 3 Dec), from Eric 12/2's settings list: one column. Who she is lives
+ * Profile on the phone, from Eric 12/2's settings list: one column. Who she is lives
  * on Presence, so one card points there. Then her account (edited in place; her title is the
  * same "today" Presence shows), her resume and LinkedIn, email, her organization with its access
  * code, and her data: download, and delete, which asks first. Sign out is a link of its own at the foot.

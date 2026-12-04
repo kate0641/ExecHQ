@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * Her resume and LinkedIn screenshots (Erik, 3 Dec): what she uploaded in onboarding, kept apart
+ * Her resume and LinkedIn screenshots: what she uploaded in onboarding, kept apart
  * from Home's record so picking a day doesn't take them away. Shown in her Library under Yours
  * and on her Positioning Statement, where she can add to them or take one out. Before she has
  * been through onboarding in this browser, the sample files stand in.

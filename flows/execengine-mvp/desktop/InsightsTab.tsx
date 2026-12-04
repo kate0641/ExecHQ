@@ -92,11 +92,11 @@ function SaveButton({
 export type Deadline = { id: string; done: boolean; drafted?: boolean };
 
 /**
- * Insights & Opportunities as a feed, like the Briefing (Eric 2 Dec; option A, Kate 2 Dec). Six
- * cards at once in a grid two across, no filters (option A, Kate 3 Dec): the opportunities
+ * Insights & Opportunities as a feed, like the Briefing (option A). Six
+ * cards at once in a grid two across, no filters (option A): the opportunities
  * matched to her goals and today's reads, taking turns, best match first. A note under the heading
  * says what to do here and how it works, and Your deadlines runs as a strip above the grid. Every
- * pick is there for the day it arrives, deadline or not (Kate 3 Dec): new ones arrive every
+ * pick is there for the day it arrives, deadline or not: new ones arrive every
  * morning, and she can't dismiss one. Every card shows everything (see FeedCard), with one
  * link out, to the thing itself, and one button that stays in ExecEngine: an opportunity's says what
  * the Growth Advisor will draft (Draft my proposal), a read's is Talk it through. Saving keeps the
@@ -153,7 +153,7 @@ export function InsightsTab({
     return ago === 0 ? `${FEED.today} · ${shortDate(date)}` : ago === 1 ? `${FEED.yesterday} · ${shortDate(date)}` : shortDate(date);
   };
   // Her deadlines, soonest first.
-  // One she marked submitted has left for Awaiting Feedback on Home (Erik's, Kate 4 Dec).
+  // One she marked submitted has left for Awaiting Feedback on Home (Erik's).
   const mine = deadlines
     .filter((d) => !d.done)
     .map((d) => OPPORTUNITIES.find((o) => o.id === d.id))
@@ -166,7 +166,7 @@ export function InsightsTab({
     if (openId === id) setOpenId(null);
     onDeadlines((all) => (all.some((d) => d.id === id) ? all.filter((d) => d.id !== id) : [...all, { id, done: false }]));
   };
-  // Drafting a pitch for one with a deadline puts it on Your deadlines, marked as started (Kate 3 Dec).
+  // Drafting a pitch for one with a deadline puts it on Your deadlines, marked as started.
   const draft = (o: Opportunity) => {
     if (o.deadline)
       onDeadlines((all) =>
@@ -187,7 +187,7 @@ export function InsightsTab({
     const on = isSaved(o);
     const contact: Fact = ["person", F.facts.contact, o.contact.person ?? o.contact.route, o.contact.person ? o.contact.route : undefined];
     const left = o.dueOn ? daysBetween(today, o.dueOn) : undefined;
-    // The deadline is the last fact, nearest the button (Kate 3 Dec), not a block in the foot.
+    // The deadline is the last fact, nearest the button, not a block in the foot.
     const deadline: Fact[] =
       o.dueOn && left !== undefined
         ? [["clock", F.facts.deadline, left <= 0 ? F.dueToday : F.dueOn(shortDay(o.dueOn)), left <= 0 ? undefined : F.left(left), left < URGENT_DAYS]]
@@ -404,12 +404,12 @@ export function InsightsTab({
   );
 }
 
-/** A fact on a card, on one line (option A, Kate 3 Dec): its icon, its label for screen readers,
+/** A fact on a card, on one line (option A): its icon, its label for screen readers,
  *  the fact, its less important half, in grey after it, and whether it's urgent (a close deadline). */
 type Fact = [IconName, string, string, string?, boolean?];
 
 /**
- * One pick, with nothing hidden (Kate 3 Dec): its picture, with what she'd do with it (Speak, Be a
+ * One pick, with nothing hidden: its picture, with what she'd do with it (Speak, Be a
  * guest, Read) at the top left and Save at the top right; its name as the heading; one link to the
  * thing itself, saying what she'd do there and where; one green box with what it gets her and why it fits, as
  * one sentence, headed with how well it matches; its facts, one line each with an icon; the

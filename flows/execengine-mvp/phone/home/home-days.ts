@@ -3,7 +3,7 @@ import { OPPORTUNITIES, type Opportunity } from "@/mock/eric";
 import { publisherName, TODAYS_READS } from "@/mock/briefing";
 
 /**
- * Erik Lite's Home on four days (Erik, 3 Dec): Day 1, the day after onboarding; Day 3; Day 7,
+ * Erik Lite's Home on four days: Day 1, the day after onboarding; Day 3; Day 7,
  * when the weekly check-in comes round again, with her first week in review; and Day 20. The reviewer
  * picks the day from the bar at the top of the window. Each day: a greeting, the insight of the
  * day (a passage from one of the day's reads), and Your Next Moves, three cards in a carousel.
@@ -202,7 +202,7 @@ export const HOME_DAYS: Record<Day, HomeDay> = {
         time: "5 minutes",
         action: "Start Review",
       },
-      // Her first week in review, in place of updating her Signal Picture (Erik, 4 Dec).
+      // Her first week in review, in place of updating her Signal Picture.
       { kind: "review", ...WEEK_REVIEW_COPY.card },
       { kind: "opportunity", eyebrow: "Today’s top move", opportunity: opp("commercial-strategy-summit") },
     ],

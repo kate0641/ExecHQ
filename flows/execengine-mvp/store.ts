@@ -5,7 +5,7 @@ import { DEADLINE_SEED, type Day } from "@/flows/execengine-mvp/phone/home/home-
 
 /**
  * What ExecEngine MVP keeps between visits, on the phone and the desktop alike: Erik Lite's Home
- * record (Erik, 3 Dec), which the desktop's sections now read and write too. My Deadlines (the pitches she saved
+ * record, which the desktop's sections now read and write too. My Deadlines (the pitches she saved
  * with a deadline, and whether she has sent each), what she saved to her Library, and her logs of
  * how things went, kept with each piece for the Library to show. In this browser only. Picking a
  * day from the bar puts them back as that day starts.

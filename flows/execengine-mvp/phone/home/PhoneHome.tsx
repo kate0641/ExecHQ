@@ -25,7 +25,7 @@ import { WeekReview } from "./WeekReview";
 import { OpportunityCard, OpportunityTakeover } from "./OpportunityCard";
 
 /**
- * ExecEngine MVP's Home, Erik Lite's (Erik, 3 Dec): mobile first, and where she lands after onboarding. A greeting,
+ * ExecEngine MVP's Home, Erik Lite's: mobile first, and where she lands after onboarding. A greeting,
  * the insight of the day, and Your Next Moves, three cards in a carousel she swipes through. The
  * reviewer picks Day 1, 3, 7 or 20 from the bar at the top of the window. Picking Day 1 starts
  * her check-ins again, so Day 7 can be seen after a fresh Day 1.
@@ -49,7 +49,7 @@ export function HomeToday() {
   const today = HOME_DAYS[day];
   const date = dayDate(day);
   const awaiting = useAwaiting();
-  // On the desktop (Kate, 4 Dec): the moves side by side, and Upcoming beside Awaiting Feedback.
+  // On the desktop: the moves side by side, and Upcoming beside Awaiting Feedback.
   const desk = useViewport().viewport === "web";
   const moveCards = today.moves.map((move, i) => (
     <MoveCard

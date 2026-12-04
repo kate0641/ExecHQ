@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * Erik Lite's weekly check-in, as the system keeps it (Erik, 3 Dec): her answers to the four
+ * Erik Lite's weekly check-in, as the system keeps it: her answers to the four
  * questions, how she rated her career and ExecEngine, the best thing she did that week, and anything she said. In
  * the product it guides her next week of moves; here it is kept in this browser, so the check-in
  * on Day 7 can go back over what she said on Day 1.

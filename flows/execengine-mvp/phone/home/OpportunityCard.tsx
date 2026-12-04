@@ -50,7 +50,7 @@ function Actions({ o, more }: { o: Opportunity; more?: ReactNode }) {
 }
 
 /**
- * An opportunity on Home (Erik, 3 Dec): its picture with one tag (Top Move, or how well it
+ * An opportunity on Home: its picture with one tag (Top Move, or how well it
  * matches), its name, why it fits, the date that matters (its deadline, or when it is), then
  * Pitch this, Save, and More details.
  */
@@ -99,7 +99,7 @@ export function OpportunityCard({
 }
 
 /**
- * All of an opportunity, over the whole screen (Erik, 3 Dec): its picture and tag, its name, a link
+ * All of an opportunity, over the whole screen: its picture and tag, its name, a link
  * out to its site, what it is, why it fits, every fact, and its buttons at the foot.
  */
 export function OpportunityTakeover({ o, top, onClose }: { o: Opportunity | null; top?: boolean; onClose: () => void }) {

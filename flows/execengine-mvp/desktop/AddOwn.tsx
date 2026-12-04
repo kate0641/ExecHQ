@@ -27,7 +27,7 @@ const URL_PATTERN = /^https?:\/\/\S+\.\S+/i;
 const shortLink = (url: string) => url.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "");
 
 /**
- * Add your own (Kate 3 Dec): a file or a link, a name, tags and a note, kept in the Content Library
+ * Add your own: a file or a link, a name, tags and a note, kept in the Content Library
  * beside what she made. Nothing is read yet; later ExecEngine reads what she adds and suggests from it.
  */
 export function AddOwn({ today, onAdd, onCancel }: { today: string; onAdd: (item: OwnItem) => void; onCancel: () => void }) {

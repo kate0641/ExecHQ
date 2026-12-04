@@ -5,7 +5,7 @@ import { Sheet } from "@/components/layout/Sheet/Sheet";
 import { Icon } from "@/components/primitives/Icon";
 
 /**
- * Erik Lite: Refine It on her north star (Erik, 2 Dec). A sheet that rises from the foot of the
+ * Erik Lite: Refine It on her north star. A sheet that rises from the foot of the
  * screen with three questions on one page, a form rather than a conversation: Core Strengths,
  * Leadership Impact and Biggest Obstacles, each a list of answers she can pick several of. Any can
  * be left blank. Update my north star rewrites it with what she picked; the close button, Escape

@@ -13,10 +13,10 @@ import { readFor, sharpenedFor } from "./north-read";
 import { saveProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
 
 /**
- * ExecEngine Lite: Your north star. The first thing she does after her account (Kate, 2 Dec):
+ * ExecEngine Lite: Your north star. The first thing she does after her account:
  * where she is now and where she wants to go.
  *
- * Both questions are open on arrival (Kate, 2 Dec) and both must be answered to move on: her role
+ * Both questions are open on arrival and both must be answered to move on: her role
  * today, and where she wants to go, where she can tap more than one and Show more opens the rest. Go deeper opens Eric's questions on the same
  * page. Continue gathers what she said into a card and hands over to the advisor, as a
  * conversation: her resume, now or later, then the card closes up into one sentence, her
@@ -149,7 +149,7 @@ const COPY = {
   go: {
     title: "Where do you want to go?",
     lede: "Tell me where you want to be next, or what kind of change you’d like to see in your career. I can also help you along if you are unsure.",
-    /** The field's label (Erik, 3 Dec). */
+    /** The field's label. */
     label: "What’s your current north star?",
   },
   role: {
@@ -280,7 +280,7 @@ const COPY = {
     /** Broader ones, for going deeper once Eric's are answered (on the way to a direction, say). */
     broader: [
       {
-        // Erik Lite: Core Strengths, one of the three things Add Details covers (Erik, 2 Dec).
+        // Erik Lite: Core Strengths, one of the three things Add Details covers.
         id: "strengths",
         ask: "What would you say is your core strength?",
         label: "Core strength",
@@ -363,20 +363,20 @@ const COPY = {
   cta: "Continue",
   /** While ExecEngine writes her north star, after Continue. */
   /** Under her statement: into her plan. */
-  /** Erik Lite (Erik, 3 Dec): under the statement, Previous to where she wants to go, and Looks Good. */
+  /** Erik Lite: under the statement, Previous to where she wants to go, and Looks Good. */
   start: "Looks Good",
-  /** Her resume, on the page with the two questions (Kate, 2 Dec), not asked in the conversation. */
+  /** Her resume, on the page with the two questions, not asked in the conversation. */
   resume: {
     ask: "Upload (optional)",
     why: "ExecEngine reads it for what you’ve done, so your statement and your plan start from your record, not a blank page.",
     choose: "Choose files",
-    /** Once one is in, the same button adds the next (Erik, 3 Dec). */
+    /** Once one is in, the same button adds the next. */
     addAnother: "Add another",
     /** She says when she has added everything; only then is it read. */
     done: "Done",
     /** The prototype reads nothing: each choice "attaches" the next of these. */
     samples: ["Resume.pdf", "LinkedIn profile 1.png", "LinkedIn profile 2.png", "LinkedIn profile 3.png"],
-    /** Once read: her files, each with a check, and nothing to change (Erik, 3 Dec). */
+    /** Once read: her files, each with a check, and nothing to change. */
     uploaded: "Uploaded",
     uploadedLabel: "Your uploaded files",
     note: "Upload a PDF of your resume and/or screenshots of your LinkedIn profile, whichever tells your story better.",
@@ -469,7 +469,7 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   const [step, setStep] = useState<Step>("gathered");
   // While ExecEngine writes her north star, between Continue and the screen.
   const [thinking, setThinking] = useState(false);
-  // Erik Lite (Erik, 3 Dec): she adds as many files as she likes, then Done; each comes back with a check.
+  // Erik Lite: she adds as many files as she likes, then Done; each comes back with a check.
   const [files, setFiles] = useState<string[]>([]);
   const [upload, setUpload] = useState<"adding" | "read">("adding");
   const resume = upload === "read";
@@ -521,7 +521,7 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
     });
   }
 
-  /** Remove, before or after Done (Erik, 3 Dec). Once uploaded, focus stays on the list; with
+  /** Remove, before or after Done. Once uploaded, focus stays on the list; with
    *  the last one gone, she is back to choosing files. */
   function removeFile(name: string) {
     const left = files.filter((f) => f !== name);
@@ -562,7 +562,7 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
   const said = direction ? sharpenedFor({ role, direction, picks, typed, record }, deeper) : "";
   const statement = shaped ?? said;
   const stated = talking && !thinking && (step === "done" || step === "editing");
-  // Erik Lite (Erik, 3 Dec): Refine It is gone. Edit opens the statement in place, to change by hand.
+  // Erik Lite: Refine It is gone. Edit opens the statement in place, to change by hand.
   const [draft, setDraft] = useState("");
   function startEdit() {
     setDraft(statement);
@@ -751,7 +751,7 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
             ))}
           </ul>
           {stated && step === "done" ? (
-            // Erik Lite: inside the box, at its foot, centred: Edit (Erik, 3 Dec).
+            // Erik Lite: inside the box, at its foot, centred: Edit.
             <div className="north__statement-actions">
               <button type="button" className="link north__edit-link" onClick={startEdit}>
                 <Icon name="pencil" size={16} />

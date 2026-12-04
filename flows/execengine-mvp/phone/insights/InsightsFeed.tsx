@@ -16,7 +16,7 @@ import { sectionHref } from "@/flows/execengine-mvp/sections";
 import { FEED_KINDS, feedOn, type FeedEntry, type FeedKind } from "./feed";
 
 /**
- * Insights & Opportunities on the phone (Erik, 3 Dec): a feed, not cards. Newest first, each pick
+ * Insights & Opportunities on the phone: a feed, not cards. Newest first, each pick
  * stamped with the day and time it came in, three to five a day, a week of them. Filters at the
  * top: All, Read, Pitch, Post, Attend. Each pick says what it is, what it gets her, where it's
  * from, why it fits, and its one action, with Save. A read or a pitch opens in full in a sheet.

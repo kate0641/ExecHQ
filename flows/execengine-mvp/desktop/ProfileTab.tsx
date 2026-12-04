@@ -94,7 +94,7 @@ function AccountForm({ onDone }: { onDone: (saved: boolean) => void }) {
 }
 
 /**
- * Profile as a settings list (Eric 2 Dec; option A, Kate 2 Dec). Who she is lives on Presence, where
+ * Profile as a settings list (option A). Who she is lives on Presence, where
  * each box has Edit, so here one line points there. Below, four groups of rows, label,
  * value and action: her account (edited in place), email, her organization with its access code,
  * and her data (download, sign out, delete, which asks first).

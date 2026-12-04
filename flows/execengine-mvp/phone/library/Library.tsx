@@ -18,7 +18,7 @@ import { profileFileId, removeProfileFile, useProfileFiles } from "@/flows/exece
 import { sectionHref } from "@/flows/execengine-mvp/sections";
 
 /**
- * The Content Library on the phone (Erik, 3 Dec), from Eric 12/2's reading pane. One list, newest
+ * The Content Library on the phone, from Eric 12/2's reading pane. One list, newest
  * first, with search and a chip a kind: what she wrote in the Workshop and kept (Drafts), what
  * she sent, posted or went to and hasn't logged (Awaiting Feedback, with Log what happened on the
  * row), what she has logged, what she saved from the feed, and what she added herself. Tapping a

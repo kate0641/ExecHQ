@@ -1,5 +1,5 @@
 /**
- * ExecEngine Lite: what ExecEngine makes of her go deeper answers (Kate, 2 Dec). Not her answers
+ * ExecEngine Lite: what ExecEngine makes of her go deeper answers. Not her answers
  * read back, but a read on them: a name for where she is, why it matters, what her plan will lean
  * on, and her north star written fresh as one or two sentences. In the full product the advisor
  * writes this; here it is put together from her answers. Every line is a general pattern among
@@ -71,7 +71,7 @@ const STRENGTHS: Record<string, { who: string; asset: string }> = {
 
 const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
-/** Erik Lite (Erik, 3 Dec): her own words mid-sentence. "I" stays a capital, and the full stop goes. */
+/** Erik Lite: her own words mid-sentence. "I" stays a capital, and the full stop goes. */
 const inLine = (text: string) => {
   const t = text.trim().replace(/[.!]+$/, "");
   return /^I(\s|’|')/.test(t) ? t : lowerFirst(t);

@@ -13,10 +13,10 @@ import { useNorthStar } from "@/flows/execengine-mvp/north-star";
 import { answersOn, saveCheckIn, useCheckIns, type Rating } from "./check-in-store";
 
 /**
- * Erik Lite's weekly check-in (Erik, 3 Dec), from Your Next Moves on Home. A chat, in the drawer
+ * Erik Lite's weekly check-in, from Your Next Moves on Home. A chat, in the drawer
  * the advisor uses elsewhere. ExecEngine says back her Positioning Statement, then asks Eric's four
  * questions, the ones I can't decide asks in onboarding, each with its example. Anything she has
- * answered before comes back as she said it (Erik, 3 Dec): does she still feel aligned, or has
+ * answered before comes back as she said it: does she still feel aligned, or has
  * something changed. Then three quick ratings (her
  * career, then the best thing she did this week in her words, then ExecEngine) and anything else she wants to say. Every step can be
  * skipped; what she skips of the four, it tells her where to find later. What she says is kept,
@@ -68,7 +68,7 @@ const COPY = {
       },
     },
   ] as const,
-  /** Between the two ratings, in her words (Erik, 3 Dec): in place of how her next steps look. */
+  /** Between the two ratings, in her words: in place of how her next steps look. */
   win: {
     ask: "What was the best thing you accomplished this week?",
     example: "Posted my first LinkedIn piece, and two people I don’t know reached out",

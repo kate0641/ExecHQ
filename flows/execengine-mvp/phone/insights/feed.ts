@@ -3,7 +3,7 @@ import { OPPORTUNITIES, SPARK_IDEAS, type Opportunity } from "@/mock/eric";
 import { dayDate, type Day } from "@/flows/execengine-mvp/phone/home/home-days";
 
 /**
- * Erik Lite's Insights & Opportunities as a feed (Erik, 3 Dec): newest first, three to five new
+ * Erik Lite's Insights & Opportunities as a feed: newest first, three to five new
  * picks every morning, each stamped with when it came in. Four kinds, and she can filter by them:
  * Read (an article), Pitch (a stage, a show or the press), Post (something to write on LinkedIn)
  * and Attend (an event to go to). The feed keeps the last seven days.

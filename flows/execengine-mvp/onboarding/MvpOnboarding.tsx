@@ -51,14 +51,14 @@ import {
  * the end. Looks Good saves her Positioning Statement, her role today and what she told Refine It
  * into the MVP's north star, and goes to Home.
  *
- * Erik Lite's note: ExecEngine Lite's onboarding, cut down from Concept 3 (Kate, 2 Dec): Welcome, What ExecEngine is,
+ * Erik Lite's note: ExecEngine Lite's onboarding, cut down from Concept 3: Welcome, What ExecEngine is,
  * Account (and Check your email for a typed address), Your north star, and Your plan, where it ends.
  * Picking a plan, I can't decide's long way, the reflections, the questions, the old plan page and
  * the first story draft are cut. The real onboarding (flows/onboarding) keeps all of them.
  *
  * Pages map to the shared step they belong to, so a step-bar jump fills in everything before it.
  */
-// Erik Lite: no What ExecEngine is page (Erik, 2 Dec); the welcome goes straight to Account.
+// Erik Lite: no What ExecEngine is page; the welcome goes straight to Account.
 type PageId = "welcome" | "account" | "verify" | "north";
 
 interface Page {
@@ -82,7 +82,7 @@ const PAGES: Page[] = [
   // The emailed code, for a typed address only: Google and Apple have
   // confirmed theirs, so Account moves past it (2026-10-08).
   { id: "verify", label: "Check your email", step: "account", offBar: true, aside: true },
-  // Lite: her north star, as a conversation (Kate, 2 Dec): where she is and where she's going.
+  // Lite: her north star, as a conversation: where she is and where she's going.
   { id: "north", label: "Your north star", step: "direction" },
 ];
 /** Steps with no drawer, flooded navy so the flow alternates quiet screens with ExecEngine moments. */
@@ -177,7 +177,7 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
 
   switch (pageId) {
     case "welcome": {
-      // Both ways in (Kate, 2026-11-13): someone with an account goes to Login.
+      // Both ways in: someone with an account goes to Login.
       const logIn = (
         <p className="guide__login">
           {GUIDE_C3.welcome.haveAccount}{" "}
@@ -244,7 +244,7 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
         <NorthStar
           frame={{ headingId, progress: edit ? undefined : progressAt(pageId) }}
           onDone={(said) => {
-            // Get started (Kate, 2 Dec): her direction and role are saved, then her plan.
+            // Get started: her direction and role are saved, then her plan.
             dispatch({ type: "set-direction", direction: said.direction, source: said.source });
             loopActions.updateAccount({
               direction: said.direction,
@@ -271,7 +271,7 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
             );
             // Changing it later goes back to Presence.
             if (edit) return router.push(sectionHref("presence"));
-            // Erik Lite (Erik, 3 Dec): Looks Good goes to Home on Day 1, not to the plan. What she
+            // Erik Lite: Looks Good goes to Home on Day 1, not to the plan. What she
             // told go deeper comes back in her first weekly check-in, to check.
             seedCheckIn(Object.fromEntries(Object.entries(said.deeper).map(([id, all]) => [id, all.join(", ")]).filter(([, a]) => a)));
             router.push(sectionHref("home"));
@@ -324,7 +324,7 @@ function Said({
 
 /**
  * The account: Google or Apple, or a personal email, and the invite code,
- * which everyone has (Kate, 2026-11-12). A work address is asked against, not
+ * which everyone has. A work address is asked against, not
  * refused, and a code only changes who pays. A typed address is confirmed by a code on the next page; Google and
  * Apple, as on Login, have confirmed theirs, so `onDone` says which it was.
  */
@@ -341,7 +341,7 @@ function AccountPage({
   // Google or Apple, once an account is picked in its window.
   const [route, setRoute] = useState<AccountRoute>(state.answers.accountRoute ?? "email");
   const [picker, setPicker] = useState<Provider | null>(null);
-  // Everyone has an invite code, so it is a required field of its own (Kate, 2026-11-12).
+  // Everyone has an invite code, so it is a required field of its own.
   const [codeError, setCodeError] = useState(false);
   const [verdict, setVerdict] = useState<ReturnType<typeof checkEmail> | null>(null);
   const codeBox = useRef<HTMLDivElement>(null);
@@ -357,7 +357,7 @@ function AccountPage({
 
   const via = route === "email" ? null : route;
 
-  // Erik Lite, for demos (Erik, 3 Dec): anything typed, or nothing, goes on.
+  // Erik Lite, for demos: anything typed, or nothing, goes on.
   // No check on the address or the invite code. A typed address still goes
   // to the emailed code, which takes any six digits.
   const ready = true;
@@ -370,8 +370,8 @@ function AccountPage({
     onDone(via !== null);
   }
 
-  // Lite: the account is set up on the page itself, not in a drawer
-  // (Kate, 2026-12-02). Continue stays pinned at the page's foot.
+  // Lite: the account is set up on the page itself, not in a drawer.
+  // Continue stays pinned at the page's foot.
   return (
     <>
       <GuidePage
@@ -524,7 +524,7 @@ function VerifyPage({
   }, [expired]);
 
   function confirm() {
-    // Erik Lite, for demos (Erik, 3 Dec): any six digits confirm it, as if
+    // Erik Lite, for demos: any six digits confirm it, as if
     // she had opened the email. No wrong code, so no wrong tries either.
     if (code.length !== 6) return;
     dispatch({ type: "verify-email" });
@@ -541,7 +541,7 @@ function VerifyPage({
     setResendLeft(RESEND_SECONDS);
   }
 
-  // Lite (Kate, 2026-12-02): a modal over the Account page she just filled
+  // Lite: a modal over the Account page she just filled
   // in, which stays in view behind it, in place of a page with a drawer. The
   // card rises in and its rows build one after another; the email arrives
   // inside it, above the code. Closing it goes back to Account.

@@ -8,7 +8,7 @@ import { sectionHref } from "@/flows/execengine-mvp/sections";
 import { POST_VIEWS, WEEK_DAYS, WEEK_MADE, WEEK_REVIEW_COPY as C } from "./week-review";
 
 /**
- * Her week in review (Erik, 4 Dec), from the card on Day 7's Home: a full-screen card with the
+ * Her week in review, from the card on Day 7's Home: a full-screen card with the
  * week's headline number, what she made as tiles, her moves day by day as bars, how her post
  * landed as a line, an affirmation about her progress, and one idea for the week ahead.
  *

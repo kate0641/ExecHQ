@@ -1,7 +1,7 @@
 import type { AgentQuestion } from "./NorthStarAgent";
 
 /**
- * Eric's four questions, open-ended (Erik, 3 Dec): asked by I can't decide in onboarding, and
+ * Eric's four questions, open-ended: asked by I can't decide in onboarding, and
  * again by the weekly check-in on Home. No options to tap: ExecEngine asks, gives an example, and
  * she answers in her own words, or skips. Each answer gets a reply.
  */

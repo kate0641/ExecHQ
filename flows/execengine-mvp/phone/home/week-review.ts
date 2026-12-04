@@ -1,7 +1,7 @@
 import type { IconName } from "@/components/primitives/Icon";
 
 /**
- * Her first week in review (Erik, 4 Dec), shown on Day 7 in place of updating her Signal Picture.
+ * Her first week in review, shown on Day 7 in place of updating her Signal Picture.
  * The week is Days 1 to 6, Thu 3 to Tue 8 Dec, and matches the rest of the prototype: her
  * LinkedIn post on Day 2, her podcast pitch on Day 5, the measurement breakfast on Day 6, the
  * talk draft she kept on Day 6, and the three reads she saved.

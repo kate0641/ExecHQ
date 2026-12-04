@@ -12,7 +12,7 @@ import type { DoneItem, DoneKind } from "./home-days";
 import { saveLog } from "@/flows/execengine-mvp/store";
 
 /**
- * Log what happened (Erik, 3 Dec), from Completed on Home: a short chat about something she did.
+ * Log what happened, from Completed on Home: a short chat about something she did.
  * A pitch: did it land, was there feedback. A LinkedIn post: how many replies or comments, and how
  * it was received. An event: one thing she took away, and something that inspired her. Then any
  * other notes. Every question can be skipped. What she says is kept with the piece, in her Library.
