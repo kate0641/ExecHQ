@@ -14,7 +14,7 @@ import { useLoop } from "@/lib/loop-store";
 import { briefDraft, draftText, firstDraft, pitchDraft, positioningDraft } from "@/lib/playbook-draft";
 import { usePlaybook } from "@/lib/playbook-store";
 import { publisherName, TODAYS_READS } from "@/mock/briefing";
-import { INSIGHTS_COPY, LIBRARY_PANE_COPY as C, OPPORTUNITIES } from "@/mock/eric";
+import { INSIGHTS_COPY, LIBRARY_DRAFTS, LIBRARY_PANE_COPY as C, OPPORTUNITIES } from "@/mock/eric";
 import type { ArtifactKind } from "@/mock/loop";
 import { LIBRARY_COPY, SEED_INPUTS, TOOL_ORDER, type DraftSection } from "@/mock/playbook";
 import { AddOwn, type OwnItem } from "./AddOwn";
@@ -32,8 +32,9 @@ type Row =
   | { id: string; own: OwnItem }
   | { id: string; saved: { title: string; lead: string; from: string; body: string; icon: IconName } };
 
-/** What a seed artifact was built from, written out the way its builder writes it. */
-function seedSections(kind: ArtifactKind, v: Record<string, string>): readonly DraftSection[] {
+/** A sample she made before today: written out in full where it has been, else as its builder writes it. */
+function seedSections(id: string, kind: ArtifactKind, v: Record<string, string>): readonly DraftSection[] {
+  if (LIBRARY_DRAFTS[id]) return LIBRARY_DRAFTS[id];
   if (kind === "pitch") return pitchDraft(v);
   if (kind === "situation-brief") return briefDraft(v);
   if (kind === "positioning") return positioningDraft(v, "");
@@ -41,8 +42,16 @@ function seedSections(kind: ArtifactKind, v: Record<string, string>): readonly D
 }
 
 function Section({ section, edit }: { section: DraftSection; edit?: string }) {
+  const whole = section.segments.every((s) => "text" in s);
   const body = edit ? (
     <p>{edit}</p>
+  ) : whole && !section.list ? (
+    // A written-out section: one paragraph per blank line.
+    section.segments
+      .map((s) => ("text" in s ? s.text : ""))
+      .join("")
+      .split("\n\n")
+      .map((para, i) => <p key={i}>{para}</p>)
   ) : section.list ? (
     <ul>
       {section.segments.map((s, i) => (
@@ -165,8 +174,8 @@ export function LibraryTab({
       sections = version.sections;
       edits = draft.edits[version.n] ?? {};
       answers = draft.answers;
-    } else if (SEED_INPUTS[chosen.id]) {
-      sections = seedSections(chosen.made.record.kind, SEED_INPUTS[chosen.id]);
+    } else if (LIBRARY_DRAFTS[chosen.id] || SEED_INPUTS[chosen.id]) {
+      sections = seedSections(chosen.id, chosen.made.record.kind, SEED_INPUTS[chosen.id] ?? {});
     }
   }
 
