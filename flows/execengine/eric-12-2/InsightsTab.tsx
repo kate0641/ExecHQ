@@ -11,7 +11,7 @@ import { INSIGHTS_COPY as C, OPPORTUNITIES, PUBLISHER_SITES, READ_FIT, type Oppo
 
 const O = C.opportunities;
 const F = C.feed;
-/** How many cards the feed shows at once: six, in a grid three across (option A, Kate 3 Dec). */
+/** How many cards the feed shows at once: six, in a grid two across and three down (Kate 3 Dec). */
 const AT_ONCE = 6;
 const KIND_ICON: Record<OpportunityKind, IconName> = { event: "calendar", podcast: "mic", article: "document" };
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -62,7 +62,7 @@ export type Deadline = { id: string; done: boolean };
 
 /**
  * Insights & Opportunities as a feed, like the Briefing (Eric 2 Dec; option A, Kate 2 Dec). Six
- * cards at once in a grid three across, no filters (option A, Kate 3 Dec): the opportunities
+ * cards at once in a grid two across, no filters (option A, Kate 3 Dec): the opportunities
  * matched to her goals and today's reads, taking turns, best match first. A note under the heading
  * says what to do here and how it works, and Your deadlines runs as a strip above the grid. Reads
  * stay for the day, opportunities with a deadline until it passes, the rest for the day; new ones

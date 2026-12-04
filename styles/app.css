@@ -21277,9 +21277,11 @@ ul.li-shares {
 }
 
 /* Six cards, three across and two down. */
+/* Two across, three rows (Kate 3 Dec): an opportunity and a read take turns, so opportunities run
+   down the left and reads down the right. */
 .insights-feed__list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-md);
   margin: 0;
   padding: 0;
@@ -21310,7 +21312,7 @@ ul.li-shares {
 .feed-card__image {
   display: grid;
   place-items: center;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2 / 1;
   color: var(--color-text-secondary);
   background-color: var(--color-image-read);
 }
