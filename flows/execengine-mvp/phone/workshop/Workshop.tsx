@@ -527,17 +527,18 @@ export function Workshop() {
       </div>
 
       {draft && !open && !desk ? (
-        <section className="ework__waiting card" aria-labelledby="ework-draft">
-          <p className="ehome-card__eyebrow" id="ework-draft">
-            <Icon name="document" size={16} />
+        <section className="ework__waiting-section" aria-labelledby="ework-draft">
+          <h2 className="ehome__section-title" id="ework-draft">
             {COPY.draftLabel(draft.version)}
-          </p>
-          <Badge>{kindOf(draft.target)}</Badge>
-          <p className="ework__waiting-title">{draft.title}</p>
-          {draft.for ? <p className="ework-draft__for">{COPY.draftFor(draft.for)}</p> : null}
-          <Button variant="secondary" size="sm" className="ework__waiting-open" ref={opener} aria-label={COPY.openName(draft.title)} onClick={() => setOpen(true)}>
-            {COPY.open}
-          </Button>
+          </h2>
+          <div className="ework__waiting card">
+            <Badge>{kindOf(draft.target)}</Badge>
+            <p className="ework__waiting-title">{draft.title}</p>
+            {draft.for ? <p className="ework-draft__for">{COPY.draftFor(draft.for)}</p> : null}
+            <Button variant="secondary" size="sm" className="ework__waiting-open" ref={opener} aria-label={COPY.openName(draft.title)} onClick={() => setOpen(true)}>
+              {COPY.open}
+            </Button>
+          </div>
         </section>
       ) : null}
 
