@@ -21243,8 +21243,6 @@ ul.li-shares {
 .feed-deadline-strip__item {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2xs);
-  padding-inline-start: var(--space-sm);
   border-radius: var(--radius-pill);
   background-color: var(--color-surface-sunken);
   font-size: var(--text-sm);
@@ -21252,6 +21250,50 @@ ul.li-shares {
 
 .feed-deadline-strip__item b {
   font-weight: var(--weight-semibold);
+}
+
+/* The deadline itself is a button: it opens her draft, or its card under the strip (Kate 3 Dec). */
+.feed-deadline-strip__open {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-block-size: var(--button-target);
+  padding: 0 var(--space-2xs) 0 var(--space-sm);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.feed-deadline-strip__open:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.feed-deadline-strip__open:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: calc(var(--focus-ring-offset) * -1);
+}
+
+.feed-deadline-strip__started {
+  padding: 0 var(--space-xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-raised);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+/* Its card, on its own under the strip, half the width like a card in the grid. */
+.feed-deadline-strip__card {
+  flex-basis: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: var(--space-xs) 0;
+  padding: 0;
+  list-style: none;
 }
 
 .feed-deadline-strip__remove {
@@ -21276,7 +21318,6 @@ ul.li-shares {
   outline-offset: calc(var(--focus-ring-offset) * -1);
 }
 
-/* Six cards, three across and two down. */
 /* Two across, three rows (Kate 3 Dec): an opportunity and a read take turns, so opportunities run
    down the left and reads down the right. */
 .insights-feed__list {

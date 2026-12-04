@@ -1,6 +1,6 @@
 "use client";
 
-import { type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { type Dispatch, type ReactNode, type SetStateAction, useState } from "react";
 import { shortCapsDate } from "@/components/dates";
 import { Button } from "@/components/primitives/Button";
 import { Icon, type IconName } from "@/components/primitives/Icon";
@@ -65,20 +65,22 @@ function SaveButton({
   );
 }
 
-/** An opportunity she put on her deadlines. `done` is kept for the box; the strip does not show it. */
-export type Deadline = { id: string; done: boolean };
+/** An opportunity she put on her deadlines, saved or by starting a draft for it. `done` is kept for
+ *  the box; the strip does not show it. */
+export type Deadline = { id: string; done: boolean; drafted?: boolean };
 
 /**
  * Insights & Opportunities as a feed, like the Briefing (Eric 2 Dec; option A, Kate 2 Dec). Six
  * cards at once in a grid two across, no filters (option A, Kate 3 Dec): the opportunities
  * matched to her goals and today's reads, taking turns, best match first. A note under the heading
- * says what to do here and how it works, and Your deadlines runs as a strip above the grid. Reads
- * stay for the day, opportunities with a deadline until it passes, the rest for the day; new ones
- * arrive daily, and she can't dismiss one. Every card shows everything (see FeedCard), with one
+ * says what to do here and how it works, and Your deadlines runs as a strip above the grid. Every
+ * pick is there for the day it arrives, deadline or not (Kate 3 Dec): new ones arrive every
+ * morning, and she can't dismiss one. Every card shows everything (see FeedCard), with one
  * link out, to the thing itself, and one button that stays in ExecEngine: an opportunity's says what
- * the Growth Advisor will draft (Draft my proposal), a read's is Talk it through. Saving keeps the card in the feed,
- * marked saved: a read, or an opportunity with no deadline, goes to the Content Library; one with a
- * deadline goes to Your deadlines. ExecEngine finds the sources itself, so there is no list of them.
+ * the Growth Advisor will draft (Draft my proposal), a read's is Talk it through. Saving keeps the
+ * card in the feed for the day, marked saved: a read, or an opportunity with no deadline, goes to the
+ * Content Library; one with a deadline goes to Your deadlines, and so does one she starts a draft
+ * for. In the strip, one with a draft started opens the draft; one without opens its card under it. ExecEngine finds the sources itself, so there is no list of them.
  */
 export function InsightsTab({
   headingId,
@@ -104,8 +106,11 @@ export function InsightsTab({
   onDeadlines: Dispatch<SetStateAction<Deadline[]>>;
 }) {
   const loop = useLoop();
+  // The deadline whose card is open under the strip.
+  const [openId, setOpenId] = useState<string | null>(null);
 
-  // An opportunity whose deadline has passed has left the feed.
+  // Today's picks. In the product each lasts the day it arrives; here there is one day, so the
+  // picks are fixed, best match first. An opportunity whose deadline has passed is never picked.
   const opps = OPPORTUNITIES.filter((o) => !o.dueOn || o.dueOn >= loop.today).sort((a, b) => b.relevance - a.relevance);
   // An opportunity and a read take turns, the best opportunity first, six in all.
   const items: Item[] = [];
@@ -122,8 +127,70 @@ export function InsightsTab({
   const onList = (id: string) => deadlines.some((d) => d.id === id);
   // Saving an opportunity: one with a deadline goes to Your deadlines, one without to the Library.
   const isSaved = (o: Opportunity) => (o.deadline ? onList(o.id) : saved.includes(o.id));
-  const toggleDeadline = (id: string) =>
+  const toggleDeadline = (id: string) => {
+    if (openId === id) setOpenId(null);
     onDeadlines((all) => (all.some((d) => d.id === id) ? all.filter((d) => d.id !== id) : [...all, { id, done: false }]));
+  };
+  // Drafting a pitch for one with a deadline puts it on Your deadlines, marked as started (Kate 3 Dec).
+  const draft = (o: Opportunity) => {
+    if (o.deadline)
+      onDeadlines((all) =>
+        all.some((d) => d.id === o.id) ? all.map((d) => (d.id === o.id ? { ...d, drafted: true } : d)) : [...all, { id: o.id, done: false, drafted: true }]
+      );
+    onPitch(o.pitch);
+  };
+  const isDrafted = (id: string) => deadlines.some((d) => d.id === id && d.drafted);
+  const open = openId ? mine.find((o) => o.id === openId) : undefined;
+
+  /** An opportunity's card: in the feed, and on its own under the strip. */
+  function oppCard(o: Opportunity) {
+    const on = isSaved(o);
+    const contact: Fact = ["person", F.facts.contact, o.contact.person ?? o.contact.route, o.contact.person ? o.contact.route : undefined];
+    const days = o.dueOn ? daysBetween(loop.today, o.dueOn) : undefined;
+    // The deadline is the last fact, nearest the button (Kate 3 Dec), not a block in the foot.
+    const deadline: Fact[] =
+      o.dueOn && days !== undefined
+        ? [["clock", F.facts.deadline, days <= 0 ? F.dueToday : F.dueOn(shortDay(o.dueOn)), days <= 0 ? undefined : F.left(days), days < URGENT_DAYS]]
+        : [];
+    const facts: Fact[] = o.post
+      ? [
+          ["person", F.facts.by, o.post.by, o.post.posted],
+          ["message", F.facts.comments, o.post.comments, o.post.commenters],
+          ["clock", F.facts.live, o.post.live, o.post.replyBy],
+        ]
+      : o.show
+        ? [["mic", F.facts.show, o.show.cadence], ["people", F.facts.listeners, o.show.listeners], contact]
+        : ([["calendar", F.facts.when, o.date], ["pin", F.facts.where, o.where], contact] as [IconName, string, string | undefined, string?, boolean?][]).filter(
+            (f): f is Fact => Boolean(f[2])
+          );
+    facts.push(...deadline);
+    return (
+      <FeedCard
+        key={o.id}
+        icon={KIND_ICON[o.kind]}
+        kind={o.kind}
+        tag={F.doTag[o.pitch]}
+        match={F.matchWord(o.relevance)}
+        name={o.name}
+        link={F.linkTo[o.pitch](o.from ?? new URL(o.site).host)}
+        site={o.site}
+        fit={o.fit}
+        facts={facts}
+        save={
+          <SaveButton
+            pressed={on}
+            label={o.deadline ? (on ? F.onDeadlines : F.saveDeadline) : on ? F.saved : F.save}
+            name={o.deadline ? F.saveDeadlineName(o.name) : F.saveName(o.name)}
+            onClick={() => (o.deadline ? toggleDeadline(o.id) : onToggleSave(o.id))}
+          />
+        }
+      >
+        <Button aria-label={F.pitchName(F.pitch[o.pitch], o.name)} onClick={() => draft(o)}>
+          {isDrafted(o.id) ? F.continueDraft : F.pitch[o.pitch]}
+        </Button>
+      </FeedCard>
+    );
+  }
 
   return (
     <div className="eric-insights insights-feed">
@@ -146,8 +213,25 @@ export function InsightsTab({
               const [month, day] = o.dueOn ? monthDay(o.dueOn) : ["", 0];
               return (
                 <li key={o.id} className="feed-deadline-strip__item">
-                  {o.dueOn ? <b>{`${month} ${day}`}</b> : null}
-                  <span>{o.name}</span>
+                  {isDrafted(o.id) ? (
+                    <button type="button" className="feed-deadline-strip__open" onClick={() => onPitch(o.pitch)}>
+                      {o.dueOn ? <b>{`${month} ${day}`}</b> : null}
+                      <span>{o.name}</span>
+                      <span className="feed-deadline-strip__started">{F.draftStarted}</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className="feed-deadline-strip__open"
+                      aria-expanded={openId === o.id}
+                      aria-controls="feed-deadline-card"
+                      onClick={() => setOpenId((id) => (id === o.id ? null : o.id))}
+                    >
+                      {o.dueOn ? <b>{`${month} ${day}`}</b> : null}
+                      <span>{o.name}</span>
+                      <Icon name={openId === o.id ? "chevron-up" : "chevron-down"} size={16} />
+                    </button>
+                  )}
                   <button type="button" className="feed-deadline-strip__remove" onClick={() => toggleDeadline(o.id)}>
                     <Icon name="close" size={16} />
                     <span className="u-visually-hidden">{F.remove(o.name)}</span>
@@ -159,6 +243,11 @@ export function InsightsTab({
         ) : (
           <p className="eric-section__text">{F.deadlinesEmpty}</p>
         )}
+        {open ? (
+          <ul className="feed-deadline-strip__card" id="feed-deadline-card" aria-label={F.deadlineCard(open.name)}>
+            {oppCard(open)}
+          </ul>
+        ) : null}
       </section>
 
       <ul className="insights-feed__list" aria-label={F.feedLabel}>
@@ -187,53 +276,7 @@ export function InsightsTab({
               </FeedCard>
             );
           }
-          const o = item.opp;
-          const on = isSaved(o);
-          const contact: Fact = ["person", F.facts.contact, o.contact.person ?? o.contact.route, o.contact.person ? o.contact.route : undefined];
-          const days = o.dueOn ? daysBetween(loop.today, o.dueOn) : undefined;
-          // The deadline is the last fact, nearest the button (Kate 3 Dec), not a block in the foot.
-          const deadline: Fact[] =
-            o.dueOn && days !== undefined
-              ? [["clock", F.facts.deadline, days <= 0 ? F.dueToday : F.dueOn(shortDay(o.dueOn)), days <= 0 ? undefined : F.left(days), days < URGENT_DAYS]]
-              : [];
-          const facts: Fact[] = o.post
-            ? [
-                ["person", F.facts.by, o.post.by, o.post.posted],
-                ["message", F.facts.comments, o.post.comments, o.post.commenters],
-                ["clock", F.facts.live, o.post.live, o.post.replyBy],
-              ]
-            : o.show
-              ? [["mic", F.facts.show, o.show.cadence], ["people", F.facts.listeners, o.show.listeners], contact]
-              : ([["calendar", F.facts.when, o.date], ["pin", F.facts.where, o.where], contact] as [IconName, string, string | undefined, string?, boolean?][]).filter(
-                  (f): f is Fact => Boolean(f[2])
-                );
-          facts.push(...deadline);
-          return (
-            <FeedCard
-              key={o.id}
-              icon={KIND_ICON[o.kind]}
-              kind={o.kind}
-              tag={F.doTag[o.pitch]}
-              match={F.matchWord(o.relevance)}
-              name={o.name}
-              link={F.linkTo[o.pitch](o.from ?? new URL(o.site).host)}
-              site={o.site}
-              fit={o.fit}
-              facts={facts}
-              save={
-                <SaveButton
-                  pressed={on}
-                  label={o.deadline ? (on ? F.onDeadlines : F.saveDeadline) : on ? F.saved : F.save}
-                  name={o.deadline ? F.saveDeadlineName(o.name) : F.saveName(o.name)}
-                  onClick={() => (o.deadline ? toggleDeadline(o.id) : onToggleSave(o.id))}
-                />
-              }
-            >
-              <Button aria-label={F.pitchName(F.pitch[o.pitch], o.name)} onClick={() => onPitch(o.pitch)}>
-                {F.pitch[o.pitch]}
-              </Button>
-            </FeedCard>
-          );
+          return oppCard(item.opp);
         })}
       </ul>
       <p className="eric-section__text insights-feed__honest">{O.honest}</p>

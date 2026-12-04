@@ -713,7 +713,7 @@ export const INSIGHTS_COPY = {
   feed: {
     lead: (date: string) => `${date} · six picks for today`,
     /** What she is meant to do here and how the feed works, under the heading (Kate 3 Dec). */
-    how: "Matched to where you’re heading. Pitch an opportunity or read an insight, and save what you want to keep: reads go to your Content Library, anything with a deadline to Your deadlines. Reads are here for today, opportunities with a deadline until it passes, and new picks arrive every morning.",
+    how: "Matched to where you’re heading. Pitch an opportunity or read an insight. Everything here is today’s, and new picks arrive every morning, so save what you want to come back to: reads go to your Content Library, anything with a deadline to Your deadlines. Start a draft for one with a deadline and it goes there too.",
     feedLabel: "Today’s reads and opportunities",
     readKind: (minutes: number) => `Read · ${minutes} min`,
     /** The line under the name is one link, to the thing itself, saying what she'd do there and
@@ -756,6 +756,10 @@ export const INSIGHTS_COPY = {
     deadlinesEmpty: "Nothing here yet. Save an opportunity with a deadline and it shows here, soonest first.",
     done: "Done",
     remove: (title: string) => `Remove ${title} from your deadlines`,
+    /** In the strip, one she started a draft for opens the draft (Kate 3 Dec). */
+    draftStarted: "Draft started",
+    continueDraft: "Continue my draft",
+    deadlineCard: (title: string) => `${title}, from your deadlines`,
   },
 };
 
