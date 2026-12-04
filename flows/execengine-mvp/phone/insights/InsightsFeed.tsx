@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { CloseButton } from "@/components/primitives/CloseButton";
 import { Button } from "@/components/primitives/Button";
 import { Sheet } from "@/components/layout/Sheet";
 import { Icon } from "@/components/primitives/Icon";
@@ -135,10 +136,7 @@ export function InsightsFeed() {
       <Sheet open={reading !== null} onClose={() => setReading(null)} label={reading?.title ?? ""} className="ehome-sheet">
         {reading ? (
           <>
-            <button type="button" className="ehome-sheet__close" onClick={() => setReading(null)}>
-              <Icon name="close" size={20} />
-              <span className="u-visually-hidden">{COPY.close}</span>
-            </button>
+            <CloseButton className="ehome-sheet__close" label={COPY.close} onClick={() => setReading(null)} />
             <article className="efeed-read">
               <p className="efeed__kind efeed__kind--read">
                 <Icon name="book" size={14} />

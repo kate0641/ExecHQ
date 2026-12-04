@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
 import { Icon } from "@/components/primitives/Icon";
 import { sectionHref } from "@/flows/execengine-mvp/sections";
@@ -160,10 +161,7 @@ export function WeekReview({ open, onClose }: { open: boolean; onClose: () => vo
       {open ? (
         <>
           <div className="ehome-takeover__bar">
-            <button type="button" className="ehome-sheet__close" onClick={onClose}>
-              <Icon name="close" size={20} />
-              <span className="u-visually-hidden">{C.close}</span>
-            </button>
+            <CloseButton className="ehome-sheet__close" label={C.close} onClick={onClose} />
           </div>
           <div className="ehome-takeover__body ewr__body">
             <header className="ewr__head">

@@ -25,6 +25,7 @@ import { linkedInMoreStates } from "./homepage/LinkedInMore/LinkedInMore.states"
 import { signalPictureStates } from "./homepage/SignalPicture/SignalPicture.states";
 import { badgeStates } from "./primitives/Badge/Badge.states";
 import { buttonStates } from "./primitives/Button/Button.states";
+import { closeButtonStates } from "./primitives/CloseButton/CloseButton.states";
 import { iconStates } from "./primitives/Icon/Icon.states";
 import { textLinkStates } from "./primitives/TextLink/TextLink.states";
 import { wordmarkStates } from "./primitives/Wordmark/Wordmark.states";
@@ -168,6 +169,7 @@ import { wizardStepStates } from "./onboarding-scratch/WizardStep/WizardStep.sta
 export const registry: RegisteredComponent[] = [
   badgeStates,
   buttonStates,
+  closeButtonStates,
   iconStates,
   textLinkStates,
   wordmarkStates,

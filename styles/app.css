@@ -32653,3 +32653,43 @@ ul.ewr-tiles {
 .mvp-desk__workshop {
   max-width: var(--column-max-width);
 }
+
+/* --- CloseButton: the one close button for every sheet, takeover and modal. A raised white
+   circle with a soft shadow, so it reads over a picture as well as on a plain surface. It comes
+   last, so a placement class passed with it keeps only its placement. --- */
+.close-btn {
+  display: grid;
+  place-items: center;
+  inline-size: var(--button-target);
+  block-size: var(--button-target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-raised);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.close-btn:hover,
+.close-btn.is-hover {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+.close-btn:active,
+.close-btn.is-active {
+  background-color: var(--color-surface-active);
+}
+
+.close-btn:focus-visible,
+.close-btn.is-focus {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.close-btn:disabled {
+  box-shadow: none;
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}

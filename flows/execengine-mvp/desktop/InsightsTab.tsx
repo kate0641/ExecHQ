@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { type Dispatch, type ReactNode, type SetStateAction, useState } from "react";
+import { Badge } from "@/components/primitives/Badge";
 import { Button } from "@/components/primitives/Button";
 import { HOME_COPY, dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
 import { FEED_KINDS, feedOn, type FeedEntry, type FeedKind } from "@/flows/execengine-mvp/phone/insights/feed";
@@ -455,7 +456,7 @@ function FeedCard({
         </div>
         {tag ? (
           <p className="feed-card__tags">
-            <span className="feed-card__tag">{tag}</span>
+            <Badge>{tag}</Badge>
           </p>
         ) : null}
         {save}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Badge } from "@/components/primitives/Badge";
 import { Button } from "@/components/primitives/Button";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
@@ -323,7 +324,7 @@ function MoveCard({
           <Icon name={done ? "check" : look.icon} size={40} />
         </div>
         <p className="feed-card__tags">
-          <span className="feed-card__tag">{look.tag}</span>
+          <Badge>{look.tag}</Badge>
         </p>
       </div>
       <div className="feed-card__body">

@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { CloseButton } from "@/components/primitives/CloseButton";
 import { CodeField } from "@/components/form/CodeField";
 import { Input } from "@/components/form/Input";
 import { Sheet } from "@/components/layout/Sheet";
@@ -15,7 +16,6 @@ import { GuidePage, type SkyGlow } from "@/components/onboarding/GuidePage";
 import { Notice } from "@/components/onboarding/Notice";
 import { WelcomeSplit } from "@/components/onboarding/WelcomeSplit";
 import { Button } from "@/components/primitives/Button";
-import { Icon } from "@/components/primitives/Icon";
 import {
   useOnboardingFlow,
   type AccountRoute,
@@ -559,10 +559,7 @@ function VerifyPage({
         label={expired ? LOGIN_COPY.expired.heading : c.title}
         className="sheet--modal lite-verify"
       >
-        <button type="button" className="lite-modal__close" title={c.otherAddress} onClick={onOtherAddress}>
-          <Icon name="close" size={20} />
-          <span className="u-visually-hidden">{c.otherAddress}</span>
-        </button>
+        <CloseButton className="lite-modal__close" label={c.otherAddress} onClick={onOtherAddress} />
         <p className="t-eyebrow lite-modal__kicker">{c.kicker}</p>
         {expired ? (
           <>

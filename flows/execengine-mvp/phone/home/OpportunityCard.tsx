@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Badge } from "@/components/primitives/Badge";
+import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { INSIGHTS_COPY, type Opportunity } from "@/mock/eric";
@@ -16,10 +18,10 @@ const KIND_ICON: Record<Opportunity["kind"], IconName> = { event: "calendar", po
 function Tag({ o, top }: { o: Opportunity; top?: boolean }) {
   return (
     <p className="feed-card__tags">
-      <span className={`feed-card__tag${top ? " ehome-move__top" : ""}`}>
+      <Badge className={top ? "ehome-move__top" : undefined}>
         {top ? <Icon name="star" size={14} /> : null}
         {top ? C.topMove : F.matchWord(o.relevance)}
-      </span>
+      </Badge>
     </p>
   );
 }
@@ -119,10 +121,7 @@ export function OpportunityTakeover({ o, top, onClose }: { o: Opportunity | null
       {o ? (
         <>
           <div className="ehome-takeover__bar">
-            <button type="button" className="ehome-sheet__close" onClick={onClose}>
-              <Icon name="close" size={20} />
-              <span className="u-visually-hidden">{C.closeDetails}</span>
-            </button>
+            <CloseButton className="ehome-sheet__close" label={C.closeDetails} onClick={onClose} />
           </div>
           <div className="ehome-takeover__body">
             <div className="feed-card__media">

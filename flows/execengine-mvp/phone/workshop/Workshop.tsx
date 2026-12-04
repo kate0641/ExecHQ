@@ -2,6 +2,8 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Badge } from "@/components/primitives/Badge";
+import { CloseButton } from "@/components/primitives/CloseButton";
 import { ChipGroup } from "@/components/form/ChipGroup";
 import { Input } from "@/components/form/Input";
 import { Select } from "@/components/form/Select";
@@ -402,13 +404,10 @@ export function Workshop() {
               <p className="ehome-card__eyebrow">
                 {B.draftLabel} · {B.version(draft.version)}
               </p>
-              <button type="button" className="ehome-sheet__close" onClick={() => setOpen(false)}>
-                <Icon name="close" size={20} />
-                <span className="u-visually-hidden">{COPY.close}</span>
-              </button>
+              <CloseButton className="ehome-sheet__close" label={COPY.close} onClick={() => setOpen(false)} />
             </div>
             <div className="ehome-takeover__body">
-              <span className="feed-card__tag">{draft.target}</span>
+              <Badge>{draft.target}</Badge>
               <h2 className="ehome-takeover__title">{draft.title}</h2>
               {draft.for ? <p className="ework-draft__for">{COPY.draftFor(draft.for)}</p> : null}
               {draft.changed ? <p className="ework-draft__changed">{B.changed(draft.changed)}</p> : null}

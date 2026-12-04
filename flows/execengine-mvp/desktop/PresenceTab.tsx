@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { CloseButton } from "@/components/primitives/CloseButton";
 import { shortCapsDate } from "@/components/dates";
 import { Input } from "@/components/form/Input";
 import { NumberField } from "@/components/form/NumberField";
@@ -476,10 +477,7 @@ function PresenceTabInner({
         // Closing, focus goes back to Edit.
         returnFocusTo={() => document.querySelector<HTMLElement>(".north-star__top .link")}
       >
-        <button type="button" className="lite-modal__close" title={L.cancel} onClick={cancel}>
-          <Icon name="close" size={20} />
-          <span className="u-visually-hidden">{L.cancel}</span>
-        </button>
+        <CloseButton className="lite-modal__close" label={L.cancel} onClick={cancel} />
         <h2 className="lite-modal__title">{STATEMENT}</h2>
         <p className="lite-modal__lede">{L.editLede}</p>
         <Editor onSave={() => save("direction")} onCancel={cancel} canSave={Boolean(draft.direction?.trim())}>
@@ -502,10 +500,7 @@ function PresenceTabInner({
       >
         {editingList ? (
           <>
-            <button type="button" className="lite-modal__close" title={L.cancel} onClick={cancel}>
-              <Icon name="close" size={20} />
-              <span className="u-visually-hidden">{L.cancel}</span>
-            </button>
+            <CloseButton className="lite-modal__close" label={L.cancel} onClick={cancel} />
             <h2 className="lite-modal__title">{listHeading(editingList)}</h2>
             <p className="lite-modal__lede">{L.empty[editingList].why}</p>
             <Editor onSave={() => save(editingList)} onCancel={cancel} canSave>

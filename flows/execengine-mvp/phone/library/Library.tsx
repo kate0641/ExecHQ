@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
+import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
 import { Button } from "@/components/primitives/Button";
 import { Icon, type IconName } from "@/components/primitives/Icon";
@@ -333,10 +334,7 @@ function View({
     <>
       <div className="ehome-takeover__bar ework-draft__bar">
         <p className="ehome-card__eyebrow">{row.eyebrow}</p>
-        <button type="button" className="ehome-sheet__close" onClick={onClose}>
-          <Icon name="close" size={20} />
-          <span className="u-visually-hidden">{LIB_COPY.close}</span>
-        </button>
+        <CloseButton className="ehome-sheet__close" label={LIB_COPY.close} onClick={onClose} />
       </div>
       <div className="ehome-takeover__body">
         <span className="elib__icon elib__icon--big" aria-hidden="true">

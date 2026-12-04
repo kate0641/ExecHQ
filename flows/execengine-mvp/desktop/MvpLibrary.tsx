@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { Badge } from "@/components/primitives/Badge";
 import { Sheet } from "@/components/layout/Sheet";
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { Button } from "@/components/primitives/Button";
@@ -138,7 +139,7 @@ export function MvpLibrary({
                       <button type="button" className="reading-row" aria-current={row.id === chosen?.id ? "true" : undefined} onClick={() => choose(row.id)}>
                         <span className="reading-row__top">
                           <span className="eric-signal__label">{row.eyebrow}</span>
-                          {row.filter === "awaiting" ? <span className="reading-pill">{FILTERS.find((f) => f.id === "awaiting")?.label}</span> : null}
+                          {row.filter === "awaiting" ? <Badge>{FILTERS.find((f) => f.id === "awaiting")?.label}</Badge> : null}
                         </span>
                         <b className="reading-row__title">{row.title}</b>
                         <span className="reading-row__lead">{row.lead}</span>

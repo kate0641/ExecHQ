@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CloseButton } from "@/components/primitives/CloseButton";
 import { Button } from "@/components/primitives/Button";
 import { Sheet } from "@/components/layout/Sheet/Sheet";
 import { Icon } from "@/components/primitives/Icon";
@@ -58,10 +59,7 @@ export function NorthStarRefine({
   return (
     <Sheet open={open} onClose={onClose} label={COPY.label} className="sheet--tall north-refine" returnFocusTo={returnFocusTo}>
       <div className="north-refine__bar">
-        <button type="button" className="north-refine__close" title={COPY.close} onClick={onClose}>
-          <Icon name="close" size={20} />
-          <span className="u-visually-hidden">{COPY.close}</span>
-        </button>
+        <CloseButton className="north-refine__close" label={COPY.close} onClick={onClose} />
       </div>
       <div className="north-refine__body">
         <h2 className="north-refine__title" id={HEADING} tabIndex={-1}>
