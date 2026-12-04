@@ -32465,3 +32465,33 @@ ul.ewr-tiles {
 .ewr__note--progress p {
   font-family: var(--font-serif);
 }
+
+/* --- ExecEngine MVP (Kate, 4 Dec): the Main Hub and Erik Lite as one product --- */
+
+/* The desktop: the Main Hub's rail, Home first. Profile left the rail for her initials at the
+   top right, so the rail's last tab no longer drops to its foot. */
+.mvp-desk {
+  position: relative;
+}
+
+.mvp-desk .eric-tabs .library-tabs__tab:last-child {
+  margin-top: 0;
+}
+
+.mvp-desk__me {
+  position: absolute;
+  inset-block-start: var(--space-md);
+  inset-inline-end: var(--space-lg);
+  margin: 0;
+  z-index: 1;
+}
+
+/* Room above every section, so nothing a section puts at its top right sits under her initials. */
+.mvp-desk .eric-panel {
+  padding-block-start: var(--space-3xl);
+}
+
+/* Home on the desktop is the phone's, in a column, until stage 2 gives it a layout of its own. */
+.mvp-desk__home {
+  max-width: 40rem;
+}

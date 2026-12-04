@@ -1,0 +1,656 @@
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { shortCapsDate } from "@/components/dates";
+import { Input } from "@/components/form/Input";
+import { NumberField } from "@/components/form/NumberField";
+import { SignalPicture } from "@/components/homepage/SignalPicture";
+import { Sheet } from "@/components/layout/Sheet";
+import { Button } from "@/components/primitives/Button";
+import { Icon } from "@/components/primitives/Icon";
+import { nextRole, saveRoleToday, updateNorthStar, useNorthStar, useRoleToday, type NorthStarSaved } from "@/flows/execengine/north-star";
+import { useEricVisit } from "@/lib/eric-visit";
+import { whenPhrase } from "@/lib/loop";
+import { useLoop } from "@/lib/loop-store";
+import { noteWins, saveSignalReport, useSignalReports } from "@/lib/signal-reports";
+import {
+  PRESENCE_LAYOUT_COPY as L,
+  PRESENCE_PROFILE as P,
+  SIGNAL_DATA_COPY as SD,
+  GOAL_SIGNALS,
+  PROOF_POINTS,
+  SAMPLE_WIN,
+  SIGNAL_SOURCES,
+  type SignalSourceId,
+  type WhoBoxId,
+} from "@/mock/eric";
+import { useOpenWin } from "./open-win";
+import { useSignalNumbers } from "./signal-numbers";
+import { signalWins, type SignalWin } from "./signal-wins";
+
+const num = (s: string | number) => (typeof s === "number" ? s : Number(String(s).replace(/[^\d.-]/g, "")) || 0);
+const fmt = (n: number) => n.toLocaleString("en-US");
+/** For the read: not added yet first, then not moved since she started, then grown least. */
+const rank = (s: { now: number | null; start: number | null; grew: number }) =>
+  s.now === null ? -1 : s.start ? s.grew / s.start : s.grew;
+const lines = (text: string) =>
+  text
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+type ListBoxId = Exclude<WhoBoxId, "direction">;
+
+export type PresenceGo = (typeof SIGNAL_SOURCES)[number]["goTo"];
+
+/**
+ * One card of Who you are: its heading, Edit at the top right (it opens the card in a modal), a line
+ * under the heading when the card says what ExecEngine does with it, then what she said. Empty (she
+ * skipped it, or cleared it), the card is dashed and says what filling it in will do for her, with an
+ * example and an Add button in place of Edit.
+ */
+function WhoBox({
+  id,
+  heading,
+  sub,
+  empty,
+  onEdit,
+  children,
+}: {
+  id: WhoBoxId;
+  heading: string;
+  sub?: string;
+  /** Nothing in it yet: what it will do for her, an example, and the button that adds it. */
+  empty?: { why: string; example: string; add: string };
+  onEdit: () => void;
+  children: ReactNode;
+}) {
+  const headingId = `who-${id}-heading`;
+  return (
+    <section className={`who-box ${empty ? "who-box--empty" : "card"}`} aria-labelledby={headingId}>
+      <div className="who-box__top">
+        <h4 className="who-box__heading" id={headingId}>
+          {heading}
+        </h4>
+        {empty ? null : (
+          <button type="button" className="link link--standalone who-box__edit" onClick={onEdit}>
+            {L.edit}
+            <span className="u-visually-hidden"> {heading}</span>
+          </button>
+        )}
+      </div>
+      {empty ? (
+        <>
+          <p className="eric-section__text">{empty.why}</p>
+          <p className="who-box__example">{empty.example}</p>
+          <button type="button" className="btn btn--secondary btn--sm who-box__add" onClick={onEdit}>
+            <Icon name="plus" size={16} />
+            {empty.add}
+          </button>
+        </>
+      ) : (
+        <>
+          {sub ? <p className="who-box__sub">{sub}</p> : null}
+          {children}
+        </>
+      )}
+    </section>
+  );
+}
+
+function Editor({ children, onSave, onCancel, canSave }: { children: ReactNode; onSave: () => void; onCancel: () => void; canSave: boolean }) {
+  // Opening, focus goes to the first field.
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    form.current?.querySelector<HTMLElement>("input, textarea")?.focus();
+  }, []);
+  return (
+    <form
+      ref={form}
+      className="who-box__editor"
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (canSave) onSave();
+      }}
+    >
+      {children}
+      <div className="who-box__actions">
+        <Button type="submit" variant="primary" size="sm" disabled={!canSave}>
+          {L.save}
+        </Button>
+        <Button type="button" variant="secondary" size="sm" onClick={onCancel}>
+          {L.cancel}
+        </Button>
+      </div>
+    </form>
+  );
+}
+
+/**
+ * Presence & Signal Data. Her north star across the top in navy: her role today at the left, the
+ * role she is aiming for at the right, the road between them with a marker for how far she has
+ * come, and her latest step under it. Edit opens it in a modal. Under it, Where you stand in the wide column: her six
+ * signals as numbers she updates, then ExecEngine's read with buttons that start what it
+ * recommends. Who you are in the narrow column: her goals, strengths, impact and obstacles, each
+ * box with Edit. No chat in V1, so no Go deeper.
+ */
+export function PresenceTab(props: { headingId: string; onGo: (to: PresenceGo) => void; openWin?: string | null; onOpenedWin?: () => void }) {
+  // What she told onboarding, once the browser is read; until then, or without it, the sample.
+  const saved = useNorthStar();
+  // On her first visit (the dock's first state), the sample has told ExecEngine nothing about
+  // herself yet, so the four cards of Who you are show what filling them in will do.
+  const firstVisit = useEricVisit()?.state === "welcome";
+  return (
+    <PresenceTabInner key={saved ? "saved" : firstVisit ? "first-visit" : "sample"} saved={saved} firstVisit={firstVisit} {...props} />
+  );
+}
+
+function PresenceTabInner({
+  headingId,
+  onGo,
+  openWin,
+  onOpenedWin,
+  saved,
+  firstVisit,
+}: {
+  headingId: string;
+  onGo: (to: PresenceGo) => void;
+  /** A win she chose to add from the box on Insights: the form opens with it, once. */
+  openWin?: string | null;
+  onOpenedWin?: () => void;
+  saved: NorthStarSaved | null;
+  firstVisit: boolean;
+}) {
+  const loop = useLoop();
+  // Through onboarding, she started the day she first finished it (never later than the dock's
+  // today, so a state set earlier still reads).
+  const startedOn = saved
+    ? saved.startedOn && saved.startedOn <= loop.today
+      ? saved.startedOn
+      : loop.today
+    : loop.account.plan.startedOn;
+  const since = shortCapsDate(startedOn);
+
+  // What she has said about herself. Her role today is the one Profile shows, her job title. From
+  // onboarding when she went through it (her north star, the aspired role she set here or else the
+  // next level up from her role today as a suggestion, Refine It's answers in the four boxes), kept
+  // in the browser so edits here stick and onboarding's edit mode starts from them. Else the
+  // sample, whose edits hold for the visit.
+  const today = useRoleToday();
+  const [sample, setSample] = useState({
+    direction: loop.account.direction,
+    role: P.aspiredRole.role as string,
+    roleDetail: P.aspiredRole.detail as string,
+    goals: firstVisit ? [] : ([...P.goals.items] as string[]),
+    strengths: firstVisit ? [] : ([...P.strengths.items] as string[]),
+    impact: firstVisit ? [] : ([...P.impact.items] as string[]),
+    obstacles: firstVisit ? [] : ([...P.obstacles.items] as string[]),
+  });
+  const suggestion = saved && saved.aspiredRole === undefined ? nextRole(today) : null;
+  const who = saved
+    ? {
+        direction: saved.statement,
+        today,
+        role: saved.aspiredRole ?? suggestion ?? "",
+        suggested: Boolean(suggestion),
+        roleDetail: saved.roleDetail ?? "",
+        goals: saved.goals,
+        strengths: saved.strengths,
+        impact: saved.impact,
+        obstacles: saved.obstacles,
+      }
+    : { ...sample, today, suggested: false };
+  const [editing, setEditing] = useState<WhoBoxId | null>(null);
+  const [draft, setDraft] = useState<Record<string, string>>({});
+
+  const lastEdited = useRef<WhoBoxId | null>(null);
+  function edit(id: WhoBoxId) {
+    lastEdited.current = id;
+    setEditing(id);
+    setDraft(
+      id === "direction"
+        ? { direction: who.direction, today: who.today, role: who.role, roleDetail: who.roleDetail }
+        : { list: who[id].join("\n") }
+    );
+  }
+  function save(id: WhoBoxId) {
+    if (id === "direction") {
+      const role = draft.role.trim();
+      const roleDetail = draft.roleDetail.trim();
+      const jobTitle = draft.today.trim();
+      // One role today, shared with Profile.
+      saveRoleToday(jobTitle);
+      if (saved)
+        updateNorthStar({
+          statement: draft.direction.trim(),
+          // Left as ExecEngine suggested it, it keeps following her role today.
+          aspiredRole: who.suggested && role === who.role ? undefined : role,
+          roleDetail,
+        });
+      else setSample((w) => ({ ...w, direction: draft.direction.trim(), role, roleDetail }));
+    } else if (saved) updateNorthStar({ [id]: lines(draft.list) });
+    else setSample((w) => ({ ...w, [id]: lines(draft.list) }));
+    setEditing(null);
+  }
+  const cancel = () => setEditing(null);
+  const field = (key: string) => ({
+    value: draft[key] ?? "",
+    onChange: (event: { target: { value: string } }) => setDraft((d) => ({ ...d, [key]: event.target.value })),
+  });
+
+  // What she has reported herself, kept in the browser: each signal's number today, and where she
+  // started for one nothing else had a number for. And the form for all six, while it is open.
+  const reportsFor = saved ? "onboarded" : "sample";
+  const mine = useSignalReports(reportsFor);
+  const [updating, setUpdating] = useState(false);
+  const [numDraft, setNumDraft] = useState<Partial<Record<SignalSourceId, string>>>({});
+  const [news, setNews] = useState("");
+  const updateButton = useRef<HTMLButtonElement>(null);
+  const updateForm = useRef<HTMLFormElement>(null);
+  // Opening the form puts focus on the first number; closing it, back on Update your numbers.
+  const wasUpdating = useRef(updating);
+  useEffect(() => {
+    if (updating && !wasUpdating.current) updateForm.current?.querySelector("input")?.focus();
+    if (!updating && wasUpdating.current) updateButton.current?.focus();
+    wasUpdating.current = updating;
+  }, [updating]);
+
+  // Her six signals, as counts (read with the box on Insights), in her words when she came
+  // through onboarding.
+  // On her first visit she hasn't added any yet: what she adds then holds for the visit, the first
+  // number for each being where she started.
+  const [firstNumbers, setFirstNumbers] = useState<Partial<Record<SignalSourceId, { start: number; now: number }>>>({});
+  const signals = useSignalNumbers(saved).map((s) => {
+    const own = firstNumbers[s.id];
+    return {
+      ...s,
+      ...(saved ? { doMore: s.plain?.doMore ?? s.doMore, action: s.plain?.action ?? s.action } : null),
+      ...(firstVisit ? { now: own?.now ?? null, start: own?.start ?? null, grew: own ? Math.max(0, own.now - own.start) : 0 } : null),
+    };
+  });
+  // ExecEngine's read, as one next move. It ties itself to her first goal (the sample's is set), or
+  // where she is going if she skipped Goals, and suggests the signal that most needs her: first one
+  // her goal points at that hasn't moved since she started, then any that hasn't moved, then the
+  // one grown least. A signal she hasn't added is asked for, not suggested.
+  // On her first visit she has no goals yet: where she is going stands in, until she adds one.
+  const ownGoals = Boolean(saved) || firstVisit;
+  const aboutGoal = !ownGoals || Boolean(who.goals[0]);
+  const goalText = ownGoals ? (who.goals[0] ?? (saved ? saved.direction : who.direction)) : SD.goal;
+  const known = signals.filter((s): s is typeof s & { now: number } => s.now !== null);
+  const missing = signals.filter((s) => s.now === null);
+  const pointsAt = (s: (typeof signals)[number]) => GOAL_SIGNALS[s.id].test(goalText);
+  const [first] = [...known].sort(
+    (a, b) => rank(a) - rank(b) || Number(pointsAt(b)) - Number(pointsAt(a))
+  );
+  // Good work: what went up in the save she just made, else what has grown since she started.
+  const [justGrew, setJustGrew] = useState<{ label: string; by: string; now: string }[]>([]);
+  const grown = signals.filter((s) => s.grew > 0);
+  const goodJob = justGrew.length
+    ? SD.justGrew(justGrew)
+    : grown.length
+      ? SD.grewSince(
+          grown.slice(0, 2).map((s) => s.label),
+          Math.max(0, grown.length - 2)
+        )
+      : null;
+
+  // A win she logged elsewhere (a pitch that went well, a post she published) that her signals
+  // don't show yet: one reminder at a time, newest first, until she adds it or sets it aside.
+  // Read with the box on Insights, which can lead with the same one.
+  // None yet on her first visit.
+  const open = useOpenWin();
+  const win = firstVisit ? null : open.win;
+  const winSignal = win ? signals.find((s) => s.id === win.signal)! : null;
+  const [adding, setAdding] = useState<string | null>(null);
+
+  // Her latest step, under the road on her north star: the newest win since she started (the
+  // prototype's sample stands in, as it does for the reminder), else a signal that has grown, else
+  // the day she started. The marker moves along the road a step for each win and each signal that
+  // has grown, and never reaches the end: getting the role is hers to say, not ExecEngine's.
+  const wins = firstVisit
+    ? []
+    : [...signalWins(loop.records, startedOn), { ...SAMPLE_WIN, on: loop.today }].sort((a, b) => (a.on < b.on ? 1 : -1));
+  const newest = wins[0];
+  const latestStep = newest
+    ? newest.kind === "post"
+      ? L.latestPost(newest.name, whenPhrase(newest.on, loop.today))
+      : L.latestPitch(newest.name, whenPhrase(newest.on, loop.today))
+    : grown[0]
+      ? L.latestGrew(grown[0].label, fmt(grown[0].grew), since)
+      : L.latestStart(since);
+  const along = Math.min(6 + (wins.length + grown.length) * 10, 85);
+
+  // Opening the form for a win raises that signal by one, ready to save.
+  function startUpdating(from?: SignalWin) {
+    setNumDraft(
+      Object.fromEntries(
+        signals.map((s) => [s.id, from?.signal === s.id ? String((s.now ?? 0) + 1) : s.now === null ? "" : String(s.now)])
+      )
+    );
+    setAdding(from?.id ?? null);
+    setNews("");
+    setUpdating(true);
+  }
+  // Saving keeps where she started; a first number for a signal nothing else knew is where she
+  // started.
+  function stopUpdating(save: boolean) {
+    if (save) {
+      const gains: { label: string; by: string; now: string }[] = [];
+      for (const s of signals) {
+        const typed = numDraft[s.id] ?? "";
+        if (typed === "") continue;
+        const now = num(typed);
+        if (now === s.now) continue;
+        if (s.now !== null && now > s.now) gains.push({ label: s.label, by: fmt(now - s.now), now: fmt(now) });
+        if (firstVisit) setFirstNumbers((n) => ({ ...n, [s.id]: { start: n[s.id]?.start ?? now, now } }));
+        else saveSignalReport(reportsFor, s.id, { now, start: mine[s.id]?.start ?? (s.now === null ? now : undefined) });
+      }
+      setJustGrew(gains);
+      if (adding) noteWins(reportsFor, [adding]);
+      setNews(gains.length ? `${L.updated} ${SD.goodJob} ${SD.justGrew(gains)}` : L.updated);
+    }
+    setUpdating(false);
+  }
+
+  // Sent from the box on Insights with a win: open the form with it, as Add it does here.
+  const openedWin = useRef(false);
+  useEffect(() => {
+    if (openedWin.current || !openWin || win?.id !== openWin) return;
+    openedWin.current = true;
+    startUpdating(win);
+    onOpenedWin?.();
+  });
+
+  // Her results as proof points: the figure first, then what it was and the strength it proves,
+  // when the sample knows them and she still lists that strength. Any other result reads as she wrote it.
+  const proof = (item: string) => {
+    const known = PROOF_POINTS[item];
+    return known ? { ...known, proves: who.strengths.includes(known.proves) ? known.proves : undefined } : null;
+  };
+
+  const listBox = (id: ListBoxId, heading: string) => (
+    <WhoBox
+      id={id}
+      heading={heading}
+      sub={id === "strengths" ? L.strengthsSub : undefined}
+      empty={who[id].length === 0 ? L.empty[id] : undefined}
+      onEdit={() => edit(id)}
+    >
+      {id === "strengths" ? (
+        <ul className="eric-section__chips">
+          {who.strengths.map((s) => (
+            <li key={s} className="eric-section__chip">
+              {s}
+            </li>
+          ))}
+        </ul>
+      ) : id === "impact" ? (
+        <ul className="who-box__proofs">
+          {who.impact.map((item) => {
+            const point = proof(item);
+            return (
+              <li key={item} className="who-box__proof">
+                {point ? (
+                  <>
+                    <span className="who-box__figure">{point.figure}</span>
+                    <span>{point.what}</span>
+                    {point.proves ? (
+                      <span className="who-box__proves">
+                        <b>{L.proves}</b> {point.proves}
+                      </span>
+                    ) : null}
+                  </>
+                ) : (
+                  <span>{item}</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <ul className="who-box__bullets">
+          {who[id].map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      )}
+    </WhoBox>
+  );
+  const editingList = editing && editing !== "direction" ? editing : null;
+  const listHeading = (id: ListBoxId) => P[id].heading;
+
+  return (
+    <div className="eric-presence eric-presence--banner">
+      <h2 className="eric-panel__heading" id={headingId}>
+        Presence & Signal Data
+      </h2>
+
+      {/* Her north star across the top, Where you stand in the wide column under it, the four
+          boxes of Who you are in the narrow one. */}
+      <section className="who-box who-box--navy north-star" aria-labelledby="who-direction-heading">
+        <div className="north-star__top">
+          <h3 className="who-box__heading" id="who-direction-heading">
+            {L.direction}
+          </h3>
+          <button type="button" className="link link--standalone" onClick={() => edit("direction")}>
+            {L.edit}
+            <span className="u-visually-hidden"> {L.direction}</span>
+          </button>
+        </div>
+        {/* Where she is at the left, where she is going at the right, and the road between. */}
+        <div className="north-star__ends">
+          <p className="north-star__end">
+            <span className="who-box__label">{L.today}</span>
+            <span className="north-star__role">{who.today || L.noToday}</span>
+          </p>
+          <p className="north-star__end north-star__end--to">
+            <span className="who-box__label">{L.headed}</span>
+            {who.role ? (
+              <span className="north-star__role north-star__role--to">{who.role}</span>
+            ) : (
+              <span className="who-box__detail">{L.noAspired}</span>
+            )}
+          </p>
+        </div>
+        <div className="north-star__track" aria-hidden="true" style={{ "--north-star-at": `${along}%` } as CSSProperties}>
+          <span className="north-star__fill" />
+          <span className="north-star__marker" />
+        </div>
+        <p className="north-star__latest">
+          <b>{L.latest}</b> {latestStep}
+        </p>
+        {who.suggested ? (
+          <p className="who-box__detail who-box__suggested">
+            <Icon name="spark" size={16} />
+            {L.suggested}
+          </p>
+        ) : null}
+      </section>
+
+      <Sheet open={editing === "direction"} onClose={cancel} label={L.direction} className="sheet--modal north-star-edit"
+        // Closing, focus goes back to Edit.
+        returnFocusTo={() => document.querySelector<HTMLElement>(".north-star__top .link")}
+      >
+        <button type="button" className="lite-modal__close" title={L.cancel} onClick={cancel}>
+          <Icon name="close" size={20} />
+          <span className="u-visually-hidden">{L.cancel}</span>
+        </button>
+        <h2 className="lite-modal__title">{L.direction}</h2>
+        <p className="lite-modal__lede">{L.editLede}</p>
+        <Editor onSave={() => save("direction")} onCancel={cancel} canSave={Boolean(draft.direction?.trim())}>
+          <Input label={L.todayField} {...field("today")} />
+          <Input label={L.headed} {...field("role")} />
+          <Input multiline label={L.roleDetail} {...field("roleDetail")} />
+          <Input multiline label={L.statement} {...field("direction")} />
+        </Editor>
+      </Sheet>
+
+      <Sheet
+        open={editingList !== null}
+        onClose={cancel}
+        label={editingList ? listHeading(editingList) : ""}
+        className="sheet--modal north-star-edit"
+        // Closing, focus goes back to that card's Edit, or its Add.
+        returnFocusTo={() =>
+          document.getElementById(`who-${lastEdited.current}-heading`)?.closest(".who-box")?.querySelector<HTMLElement>("button") ?? null
+        }
+      >
+        {editingList ? (
+          <>
+            <button type="button" className="lite-modal__close" title={L.cancel} onClick={cancel}>
+              <Icon name="close" size={20} />
+              <span className="u-visually-hidden">{L.cancel}</span>
+            </button>
+            <h2 className="lite-modal__title">{listHeading(editingList)}</h2>
+            <p className="lite-modal__lede">{L.empty[editingList].why}</p>
+            <Editor onSave={() => save(editingList)} onCancel={cancel} canSave>
+              <Input multiline label={listHeading(editingList)} hint={L.perLine} {...field("list")} />
+            </Editor>
+          </>
+        ) : null}
+      </Sheet>
+
+      <section className="presence-col" aria-labelledby="presence-where">
+        <div className="presence-col__head">
+          <h3 className="presence-col__heading" id="presence-where">
+            {L.where}
+          </h3>
+        </div>
+
+        {/* Her Signal Picture, as on Home: where she started beside where she is now, a win to add
+            (or what just went up) on the strip under the title, and one next move at the foot. */}
+        <SignalPicture
+          name={SD.picture}
+          asOf={L.since(since)}
+          headingId="presence-signals"
+          className="signal-picture--card"
+          thenLabel={SD.start}
+          nowLabel={SD.now}
+          // Nothing added yet: every signal still shows, at zero, so she sees what ExecEngine tracks.
+          rows={signals.map((s) => ({
+            id: s.id,
+            label: s.label,
+            then: known.length === 0 ? "0" : s.start === null ? "–" : fmt(s.start),
+            now: known.length === 0 ? "0" : s.now === null ? SD.noNumber : fmt(s.now),
+          }))}
+          spark={
+            win && winSignal
+              ? {
+                  items: [
+                    {
+                      id: win.id,
+                      source: winSignal.label,
+                      text:
+                        win.kind === "post"
+                          ? SD.winPost(win.name, whenPhrase(win.on, loop.today))
+                          : SD.winPitch(win.name, whenPhrase(win.on, loop.today), winSignal.label),
+                      actionLabel: SD.addIt,
+                    },
+                  ],
+                  kicker: SD.winKicker,
+                  label: SD.winLabel,
+                  dismissLabel: SD.notNow,
+                  dismissName: () => SD.notNowName(winSignal.label),
+                  closeIcon: true,
+                  onAction: () => startUpdating(win),
+                  onDismiss: (id) => {
+                    noteWins(reportsFor, [id]);
+                    updateButton.current?.focus();
+                  },
+                }
+              : goodJob && justGrew.length
+                ? {
+                    items: [{ id: "just-grew", source: SD.grewSource, text: goodJob }],
+                    kicker: SD.goodKicker,
+                    label: SD.goodJob,
+                    dismissLabel: L.cancel,
+                    dismissName: SD.dismissGood,
+                    closeIcon: true,
+                    onDismiss: () => setJustGrew([]),
+                  }
+                : undefined
+          }
+          empty={
+            updating ? (
+              <form
+                ref={updateForm}
+                className="presence-signals__form"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  stopUpdating(true);
+                }}
+              >
+                <p className="eric-section__text">{L.updateLead}</p>
+                {signals.map((s) => (
+                  <NumberField
+                    key={s.id}
+                    label={s.label}
+                    value={numDraft[s.id] ?? ""}
+                    onChange={(value) => setNumDraft((d) => ({ ...d, [s.id]: value }))}
+                    size={s.id === "linkedin" ? "wide" : "compact"}
+                    placeholder=""
+                  />
+                ))}
+                <div className="who-box__actions">
+                  <Button type="submit" variant="primary" size="sm">
+                    {L.save}
+                  </Button>
+                  <Button type="button" variant="secondary" size="sm" onClick={() => stopUpdating(false)}>
+                    {L.cancel}
+                  </Button>
+                </div>
+              </form>
+            ) : undefined
+          }
+          footer={
+            known.length === 0 ? (
+              // Nothing added yet: what adding her numbers will do for her, and the way to.
+              <div className="presence-signals__foot">
+                <p className="eric-section__text">{SD.pictureEmpty}</p>
+                <button type="button" ref={updateButton} className="btn btn--secondary btn--sm" onClick={() => startUpdating()}>
+                  <Icon name="plus" size={16} />
+                  {SD.addMissing}
+                </button>
+              </div>
+            ) : (
+            <div className="presence-signals__foot">
+              {missing.length ? <p className="eric-section__text">{SD.missing(missing.map((s) => s.label))}</p> : null}
+              {!first ? <p className="eric-section__text">{SD.needs}</p> : null}
+              <button type="button" ref={updateButton} className="btn btn--secondary btn--sm" onClick={() => startUpdating()}>
+                <Icon name="pencil" size={16} />
+                {missing.length ? SD.addMissing : L.update}
+              </button>
+            </div>
+            )
+          }
+          next={
+            first
+              ? {
+                  label: SD.nextLabel,
+                  title: `${first.doMore.charAt(0).toUpperCase()}${first.doMore.slice(1)}`,
+                  why: SD.nextWhy(aboutGoal ? "goal" : "direction", goalText, first.grew === 0 ? first.label : undefined),
+                  onClick: () => onGo(first.goTo),
+                  actionLabel: first.action,
+                }
+              : undefined
+          }
+        />
+        <output className="u-visually-hidden" aria-live="polite">
+          {news}
+        </output>
+      </section>
+
+      <section className="presence-col presence-col--who" aria-labelledby="presence-who">
+        <div className="presence-col__head">
+          <h3 className="presence-col__heading" id="presence-who">
+            {L.who}
+          </h3>
+        </div>
+        {listBox("goals", P.goals.heading)}
+        {listBox("strengths", P.strengths.heading)}
+        {listBox("impact", P.impact.heading)}
+        {listBox("obstacles", P.obstacles.heading)}
+      </section>
+    </div>
+  );
+}

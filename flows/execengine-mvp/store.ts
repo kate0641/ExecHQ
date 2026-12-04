@@ -1,0 +1,163 @@
+import { useSyncExternalStore } from "react";
+import type { OwnItem } from "@/flows/execengine-mvp/desktop/AddOwn";
+import { SEED_DRAFTS, SEED_SAVED } from "@/flows/execengine-mvp/phone/library/library-data";
+import { DEADLINE_SEED, type Day } from "@/flows/execengine-mvp/phone/home/home-days";
+
+/**
+ * What ExecEngine MVP keeps between visits, on the phone and the desktop alike: Erik Lite's Home
+ * record (Erik, 3 Dec), which the desktop's sections now read and write too. My Deadlines (the pitches she saved
+ * with a deadline, and whether she has sent each), what she saved to her Library, and her logs of
+ * how things went, kept with each piece for the Library to show. In this browser only. Picking a
+ * day from the bar puts them back as that day starts.
+ */
+const KEY = "exechq-execengine-mvp";
+
+/** A pitch on My Deadlines. Marked submitted, it leaves the list for Awaiting Feedback, with the
+ *  day she sent it. */
+export type DeadlineEntry = { id: string; submitted: boolean; submittedOn?: number; /** The desktop marks one she has started a draft for. */ drafted?: boolean };
+/** A log of how something went: each question, and what she said. */
+export type LogEntry = { title: string; kind: string; lines: { ask: string; said: string }[] };
+
+export interface HomeRecord {
+  /** The day the reviewer picked. */
+  day: Day;
+  deadlines: DeadlineEntry[];
+  saved: string[];
+  logs: Record<string, LogEntry>;
+  /** Her signal numbers as she last reported them, over the day's. */
+  signals: Partial<Record<string, number>>;
+  /** Wins she added to her signals, or set aside. */
+  winsDone: string[];
+  /** The role she's aiming for, once she has said; until then ExecEngine suggests one. */
+  aspired?: string;
+  /** Her role today, if she has changed it from her account's. */
+  current?: string;
+  /** Drafts she wrote in the Workshop and kept, newest first. */
+  drafts: SavedDraft[];
+  /** Files and links she added to her Library herself, oldest first. */
+  own: OwnItem[];
+}
+
+/** A draft from the Workshop, kept for her Library. */
+export type SavedDraft = { id: string; target: string; title: string; paragraphs: string[]; /** The day she kept it. */ on?: number };
+
+const startOf = (day: Day): HomeRecord => ({ day, deadlines: DEADLINE_SEED[day].map((d) => ({ ...d })), saved: [...SEED_SAVED[day]], logs: {}, signals: {}, winsDone: [], drafts: SEED_DRAFTS[day].map((d) => ({ ...d })), own: [] });
+const SERVER: HomeRecord = startOf(1);
+
+const listeners = new Set<() => void>();
+let cached: HomeRecord | null = null;
+
+function read(): HomeRecord {
+  if (cached) return cached;
+  try {
+    const raw = window.localStorage.getItem(KEY);
+    cached = raw ? { ...SERVER, ...(JSON.parse(raw) as Partial<HomeRecord>) } : SERVER;
+  } catch {
+    cached = SERVER;
+  }
+  return cached;
+}
+
+function write(next: HomeRecord) {
+  cached = next;
+  try {
+    window.localStorage.setItem(KEY, JSON.stringify(next));
+  } catch {
+    // Not being able to keep it is not worth failing over.
+  }
+  for (const listener of listeners) listener();
+}
+
+/** The day as it starts: its deadlines, nothing logged. */
+export const startDay = (day: Day) => write(startOf(day));
+
+/** Saved to My Deadlines, or taken off. */
+export function toggleDeadline(id: string) {
+  const was = read();
+  write({
+    ...was,
+    deadlines: was.deadlines.some((d) => d.id === id) ? was.deadlines.filter((d) => d.id !== id) : [...was.deadlines, { id, submitted: false }],
+  });
+}
+
+export function setSubmitted(id: string, submitted: boolean) {
+  const was = read();
+  write({
+    ...was,
+    deadlines: was.deadlines.map((d) => (d.id === id ? { ...d, submitted, submittedOn: submitted ? was.day : undefined } : d)),
+  });
+}
+
+export function toggleSaved(id: string) {
+  const was = read();
+  write({ ...was, saved: was.saved.includes(id) ? was.saved.filter((s) => s !== id) : [...was.saved, id] });
+}
+
+export function saveLog(id: string, log: LogEntry) {
+  const was = read();
+  write({ ...was, logs: { ...was.logs, [id]: log } });
+}
+
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
+
+export function useHome(): HomeRecord {
+  return useSyncExternalStore(subscribe, read, () => SERVER);
+}
+
+export function saveSignals(numbers: Partial<Record<string, number>>, win?: string) {
+  const was = read();
+  write({ ...was, signals: { ...was.signals, ...numbers }, winsDone: win ? [...was.winsDone, win] : was.winsDone });
+}
+
+export function setWinDone(id: string) {
+  const was = read();
+  write({ ...was, winsDone: [...was.winsDone, id] });
+}
+
+export function saveAspired(role: string) {
+  write({ ...read(), aspired: role.trim() || undefined });
+}
+
+export function saveCurrentRole(role: string) {
+  write({ ...read(), current: role.trim() || undefined });
+}
+
+/** Kept in her Library, or taken out. The same draft, revised, replaces the one kept. */
+export function toggleDraft(draft: SavedDraft) {
+  const was = read();
+  const kept = was.drafts.find((d) => d.id === draft.id);
+  const same = kept && kept.paragraphs.join() === draft.paragraphs.join();
+  write({ ...was, drafts: same ? was.drafts.filter((d) => d.id !== draft.id) : [{ ...draft, on: draft.on ?? was.day }, ...was.drafts.filter((d) => d.id !== draft.id)] });
+}
+
+export function addOwn(item: OwnItem) {
+  const was = read();
+  write({ ...was, own: [...was.own, item] });
+}
+
+export function removeOwn(id: string) {
+  const was = read();
+  write({ ...was, own: was.own.filter((o) => o.id !== id) });
+}
+
+/** The desktop's deadlines, as Insights keeps them: each with done (submitted) and drafted. */
+export type DesktopDeadline = { id: string; done: boolean; drafted?: boolean };
+
+export const desktopDeadlines = (record: HomeRecord): DesktopDeadline[] =>
+  record.deadlines.map((d) => ({ id: d.id, done: d.submitted, drafted: d.drafted }));
+
+/** The desktop's whole list back into the record. Done is submitted, on the day it was marked. */
+export function replaceDeadlines(list: readonly DesktopDeadline[]) {
+  const was = read();
+  write({
+    ...was,
+    deadlines: list.map((d) => {
+      const before = was.deadlines.find((x) => x.id === d.id);
+      const submittedOn = d.done ? (before?.submitted ? before.submittedOn : was.day) : undefined;
+      return { id: d.id, submitted: d.done, submittedOn, drafted: d.drafted };
+    }),
+  });
+}

@@ -451,6 +451,24 @@ export const prototypeConfig: PrototypeConfig = {
       ],
     },
     {
+      // ExecEngine MVP (Kate, 4 Dec): the Main Hub and Erik Lite joined into one product, on the
+      // desktop, tablet and phone. Both stay as they were; this is built from copies of each.
+      slug: "execengine-mvp",
+      title: "ExecEngine MVP",
+      sprint: 6,
+      chrome: "app",
+      description:
+        "The Main Hub and Erik Lite as one product: Erik's Home and phone screens, Kate's desktop, chosen section by section. Built in stages.",
+      concepts: [
+        {
+          slug: "home",
+          title: "ExecEngine MVP",
+          summary:
+            "Stage 1: one page for Home and the five sections. On the desktop, the Main Hub's rail with Home first; on the tablet and phone, Erik's menu and his screens. Her initials at the top right open Profile at every size. What she saves is kept in one place for both.",
+        },
+      ],
+    },
+    {
       // Kate, 2026-12-02: a whole copy of the product to cut down by hand.
       slug: "lite",
       archivedOn: "2026-12-03",
