@@ -31841,6 +31841,47 @@ ul.north__upload {
   display: none;
 }
 
+/* ExecEngine MVP's Workshop. No line above the first step: the card's edge is enough. */
+.ework--mvp .ework__builder > .u-visually-hidden + .ework__step {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+/* Each step's button, and Revise the draft, at the bottom right. */
+.ework--mvp .ework__build,
+.ework--mvp .ework-draft__revise > .btn {
+  align-self: flex-end;
+  inline-size: auto;
+}
+
+/* The draft's foot: that it's saved at the left, Copy and Share at the bottom right. */
+.ework--mvp .ework-draft__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+}
+
+.ework--mvp .ework-draft__foot .btn {
+  inline-size: auto;
+}
+
+.ework--mvp .ework-draft__saved {
+  margin-inline-end: auto;
+}
+
+/* On the phone there's no room for all three on one line: that it's saved goes above. */
+[data-viewport="mobile"] .ework--mvp .ework-draft__saved {
+  flex-basis: 100%;
+  justify-content: flex-end;
+}
+
+.ework--mvp .ework-draft__kept {
+  flex-basis: 100%;
+  text-align: end;
+}
+
 /* More details, at the right of a card's or a feed row's actions (Erik, 3 Dec). */
 .ehome-move__more {
   display: inline-flex;

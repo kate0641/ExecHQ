@@ -385,6 +385,10 @@ export function Workshop() {
         </div>
       </div>
       <div className="ehome-takeover__foot ework-draft__foot">
+        <p className="ework-draft__saved">
+          <Icon name="check" size={16} />
+          {COPY.saved}
+        </p>
         <Button variant="secondary" aria-label={COPY.copyName(draft.title)} onClick={() => copyDraft(draft)}>
           <Icon name="copy" size={16} />
           {COPY.copy}
@@ -393,17 +397,13 @@ export function Workshop() {
           <Icon name="share" size={16} />
           {COPY.share}
         </Button>
-        <p className="ework-draft__saved">
-          <Icon name="check" size={16} />
-          {COPY.saved}
-        </p>
         <output className="ework-draft__kept">{copied}</output>
       </div>
     </>
   );
 
   return (
-    <div className="ehome ework">
+    <div className="ehome ework ework--mvp">
       {from ? (
         <nav className="ework__back" aria-label={COPY.backLabel}>
           <Link className="link" href={sectionHref(from.id)}>
@@ -545,7 +545,7 @@ export function Workshop() {
         </section>
       ) : null}
 
-      <Sheet open={open && draft !== null && !desk} onClose={() => setOpen(false)} label={B.draftLabel} size="full" className="ework-draft" returnFocusTo={() => opener.current ?? builder.current}>
+      <Sheet open={open && draft !== null && !desk} onClose={() => setOpen(false)} label={B.draftLabel} size="full" className="ework-draft ework--mvp" returnFocusTo={() => opener.current ?? builder.current}>
         {draft ? (
           <>
             <div className="ehome-takeover__bar ework-draft__bar">
