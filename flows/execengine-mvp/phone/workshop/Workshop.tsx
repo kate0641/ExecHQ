@@ -78,8 +78,6 @@ const COPY = {
   open: "Open",
   openName: (title: string) => `Open your draft: ${title}`,
   draftFor: (name: string) => `For ${name}`,
-  /** Every draft is saved to the Library as it's written, and again when it's revised. */
-  saved: "Saved to your Library",
   /** The draft's label: no version on the first, then which one it is. */
   draftLabel: (n: number) => (n === 1 ? B.draftLabel : `${B.draftLabel} · Version ${n}`),
   copy: "Copy",
@@ -385,10 +383,6 @@ export function Workshop() {
         </div>
       </div>
       <div className="ehome-takeover__foot ework-draft__foot">
-        <p className="ework-draft__saved">
-          <Icon name="check" size={16} />
-          {COPY.saved}
-        </p>
         <Button variant="secondary" aria-label={COPY.copyName(draft.title)} onClick={() => copyDraft(draft)}>
           <Icon name="copy" size={16} />
           {COPY.copy}
@@ -538,8 +532,10 @@ export function Workshop() {
             <Icon name="document" size={16} />
             {COPY.draftLabel(draft.version)}
           </p>
+          <Badge>{kindOf(draft.target)}</Badge>
           <p className="ework__waiting-title">{draft.title}</p>
-          <Button variant="secondary" size="sm" ref={opener} aria-label={COPY.openName(draft.title)} onClick={() => setOpen(true)}>
+          {draft.for ? <p className="ework-draft__for">{COPY.draftFor(draft.for)}</p> : null}
+          <Button variant="secondary" size="sm" className="ework__waiting-open" ref={opener} aria-label={COPY.openName(draft.title)} onClick={() => setOpen(true)}>
             {COPY.open}
           </Button>
         </section>

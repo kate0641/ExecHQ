@@ -31884,14 +31884,14 @@ ul.north__upload {
   inline-size: auto;
 }
 
-.ework--mvp .ework-draft__saved {
-  margin-inline-end: auto;
+/* The draft waiting at the foot of the page, once she closes it: what it is and who it's for,
+   as in the draft itself, and Open at the bottom right. */
+.ework--mvp .ework__waiting .ework-draft__for {
+  margin: 0;
 }
 
-/* On the phone there's no room for all three on one line: that it's saved goes above. */
-[data-viewport="mobile"] .ework--mvp .ework-draft__saved {
-  flex-basis: 100%;
-  justify-content: flex-end;
+.ework--mvp .ework__waiting-open {
+  align-self: flex-end;
 }
 
 .ework--mvp .ework-draft__kept {
