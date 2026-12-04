@@ -21329,7 +21329,7 @@ ul.li-shares {
 
 .feed-card__tags {
   position: absolute;
-  inset: var(--space-sm) var(--space-sm) auto;
+  inset: var(--space-sm) auto auto var(--space-sm);
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2xs);
@@ -21355,49 +21355,43 @@ ul.li-shares {
   padding: var(--space-md);
 }
 
-.feed-card__gets {
+.feed-card__name {
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--text-lg);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-bold);
   line-height: var(--leading-snug);
 }
 
-.feed-card__name {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-3xs) var(--space-sm);
+/* Where it's from: what kind of source, then its own name as the link (option B, Kate 3 Dec). */
+.feed-card__from {
   margin: 0;
   font-size: var(--text-sm);
   line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
 }
 
-.feed-card__name b {
-  font-weight: var(--weight-semibold);
-}
-
+/* Inline, so the new-tab mark follows the last word when the name wraps. */
 .feed-card__visit {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3xs);
   color: var(--color-text-link);
   font-weight: var(--weight-semibold);
-  white-space: nowrap;
   text-decoration: underline;
   text-underline-offset: var(--space-3xs);
+}
+
+.feed-card__from > span {
+  margin-inline-end: var(--space-2xs);
+}
+
+.feed-card__visit svg {
+  display: inline;
+  margin-inline-start: var(--space-3xs);
+  vertical-align: -0.125em;
 }
 
 .feed-card__visit:focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
-}
-
-.feed-card__desc {
-  margin: 0;
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
-  color: var(--color-text-secondary);
 }
 
 .feed-card__why {
@@ -21450,46 +21444,52 @@ ul.li-shares {
   color: var(--color-text-secondary);
 }
 
+/* The deadline at the bottom left, the one button at the bottom right. */
 .feed-card__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-xs);
+  justify-content: flex-end;
+  gap: var(--space-xs) var(--space-sm);
   margin-block-start: auto;
   padding-block-start: var(--space-xs);
 }
 
-.feed-card__icon {
+/* Save, on the picture at the top right. */
+.feed-card__save {
+  position: absolute;
+  inset-block-start: var(--space-xs);
+  inset-inline-end: var(--space-xs);
   display: grid;
   place-items: center;
   inline-size: var(--button-target);
   block-size: var(--button-target);
   border: 0;
   border-radius: var(--radius-pill);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-surface-raised);
+  box-shadow: var(--shadow-sm);
   color: var(--color-text-primary);
   cursor: pointer;
 }
 
-.feed-card__icon:hover {
+.feed-card__save:hover {
   background-color: var(--color-surface-hover);
 }
 
-.feed-card__icon[aria-pressed="true"] {
+.feed-card__save[aria-pressed="true"] {
   background-color: var(--color-text-primary);
   color: var(--color-surface-raised);
 }
 
-.feed-card__icon:focus-visible {
+.feed-card__save:focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
 }
 
 .feed-card__left {
   display: flex;
+  flex: 1 1 8rem;
   flex-direction: column;
-  align-items: flex-end;
-  margin-inline-start: auto;
   font-size: var(--text-xs);
   line-height: var(--leading-snug);
   color: var(--color-text-secondary);
@@ -21497,8 +21497,8 @@ ul.li-shares {
 
 .feed-card__left b {
   font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: var(--weight-semibold);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
   color: var(--color-text-primary);
 }
 

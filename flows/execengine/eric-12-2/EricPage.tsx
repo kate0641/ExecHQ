@@ -147,7 +147,7 @@ function EricPageInner() {
             initialSpark={sent?.tab === "advisor" && "spark" in sent ? sent.spark : undefined}
           />
         ) : section.id === "insights" ? (
-          <InsightsTab headingId="eric-panel-heading" onPitch={(target) => go({ tab: "advisor", target })} welcome={welcome} saved={saved} onToggleSave={toggleSave} deadlines={deadlines} onDeadlines={setDeadlines} />
+          <InsightsTab headingId="eric-panel-heading" onPitch={(target) => go({ tab: "advisor", target })} onTalk={() => go({ tab: "advisor" })} welcome={welcome} saved={saved} onToggleSave={toggleSave} deadlines={deadlines} onDeadlines={setDeadlines} />
         ) : section.id === "profile" ? (
           <ProfileTab headingId="eric-panel-heading" onPresence={() => go({ tab: "presence" })} />
         ) : section.id === "library" ? (

@@ -716,24 +716,28 @@ export const INSIGHTS_COPY = {
     how: "Matched to where you’re heading. Pitch an opportunity or read an insight, and save what you want to keep: reads go to your Content Library, anything with a deadline to Your deadlines. Reads are here for today, opportunities with a deadline until it passes, and new picks arrive every morning.",
     feedLabel: "Today’s reads and opportunities",
     readKind: (minutes: number) => `Read · ${minutes} min`,
-    visit: "Visit site",
-    visitName: (title: string) => `Visit the site for ${title} (opens in a new tab)`,
+    /** Visit is the source's own name as a link (option B, Kate 3 Dec), after what kind of source it is. */
+    from: { Stages: "Event ·", Shows: "Podcast ·", "LinkedIn post": "Post by", Press: "Publication ·" } as Record<PitchTarget, string>,
+    /** A read's link is the read itself, on the publisher's site. */
+    readOn: (publisher: string) => `Read it on ${publisher}`,
+    newTab: " (opens in a new tab)",
     whyFits: "Why it fits",
     /** What she'd do with it, on its picture (Kate 3 Dec): the action, not the format. */
     doTag: { Stages: "Speak", Shows: "Be a guest", "LinkedIn post": "Write a reply", Press: "Get in the press" } as Record<PitchTarget, string>,
-    facts: { when: "When", where: "Where", deadline: "Deadline", contact: "Key contact", source: "Published in" },
-    readIt: "Read it",
-    readItName: (title: string) => `Read it in the Briefing: ${title}`,
+    facts: { when: "When", where: "Where", contact: "Key contact", show: "The show", listeners: "Who listens", by: "Posted by", comments: "Comments", live: "How live it is", useFor: "Useful for" },
+    /** A read's one button: the Growth Advisor on what it means for her (K2, Kate 3 Dec). */
+    talk: "Talk it through",
+    talkName: (title: string) => `Talk it through with the Growth Advisor: ${title}`,
     save: "Save to Library",
     saved: "In your Library",
     saveName: (title: string) => `Save to Library: ${title}`,
-    pitch: { Stages: "Pitch a talk", Shows: "Pitch yourself as a guest", "LinkedIn post": "Write a reply post", Press: "Pitch this" } as Record<PitchTarget, string>,
+    /** The one button says what ExecEngine does: a draft is waiting in the Growth Advisor (W2, Kate 3 Dec). */
+    pitch: { Stages: "Draft my proposal", Shows: "Draft my guest pitch", "LinkedIn post": "Draft my reply", Press: "Draft my pitch" } as Record<PitchTarget, string>,
     pitchName: (action: string, title: string) => `${action}: ${title}`,
     /** How well it fits her, in words not a number (option C, Kate 3 Dec). */
     matchWord: (n: number) => (n >= 85 ? "Strong match" : n >= 70 ? "Good match" : "Worth a look"),
     /** Time left to pitch, from the dock's today to its deadline. */
-    left: (days: number) => (days <= 0 ? "Due today" : days < 14 ? `${days} day${days === 1 ? "" : "s"}` : `${Math.floor(days / 7)} weeks`),
-    toPitch: "to pitch",
+    left: (days: number) => (days <= 0 ? "Due today" : days < 14 ? `${days} day${days === 1 ? "" : "s"} left` : `${Math.floor(days / 7)} weeks left`),
     /** Saving an opportunity with a deadline puts it on her deadlines, not in the Library (Kate 3 Dec). */
     saveDeadline: "Save to Your deadlines",
     onDeadlines: "On your deadlines",
@@ -746,6 +750,14 @@ export const INSIGHTS_COPY = {
 };
 
 export type OpportunityKind = "event" | "podcast" | "article";
+
+/** A read's card (M3 and D2, Kate 3 Dec): what it gets her and why it fits as one sentence, and
+ *  where it helps her. A read without one shows its reason, and no Useful for. */
+export const READ_FIT: Record<string, { fit: string; useFor: string }> = {
+  "planning-season": { fit: "You lead planning, and this shows how the Q1 review hands out new scope before a role is posted.", useFor: "Your Q1 planning review" },
+  "widen-a-remit": { fit: "You want to lead a team; this is how the people who decide that think about it.", useFor: "Your conversation with your manager about scope" },
+  "passed-over": { fit: "You want to be seen as a leader, not only the person who delivers. This is how that changes.", useFor: "Your next one-to-one with your manager" },
+};
 
 /** Each publication's own web site, for a read's Visit site. Stand-ins, like the publications. */
 export const PUBLISHER_SITES: Record<string, string> = {
@@ -773,6 +785,14 @@ export interface Opportunity {
   /** What it is worth to her, in a phrase. */
   value: string;
   why: string;
+  /** What it gets her and why it fits, as one sentence: the card's green box (M3, Kate 3 Dec). */
+  fit: string;
+  /** The link's words, when not the site's own address: a publication, or who posted. */
+  from?: string;
+  /** A podcast: how often and how long, and who listens (P1, Kate 3 Dec). */
+  show?: { cadence: string; listeners: string };
+  /** A post to reply to: who posted and when, the comments, and how long it stays live (R1, Kate 3 Dec). */
+  post?: { by: string; posted: string; comments: string; commenters: string; live: string; replyBy: string };
   date?: string;
   where?: string;
   deadline?: string;
@@ -796,6 +816,7 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     relevance: 94,
     value: "A stage in front of the exact audience your goal names",
     why: "It is about campaign measurement, the thing you want to be known for.",
+    fit: "A stage on campaign measurement, the thing you want to be known for, in front of the audience your goal names.",
     date: "Thu 18 March 2027",
     where: "New York",
     deadline: "Talk proposals due Fri 15 January 2027",
@@ -812,6 +833,7 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     relevance: 86,
     value: "Puts you in a room with leaders two levels above you",
     why: "Its planning track is the work you lead across three regions.",
+    fit: "Its planning track is the work you lead across three regions, and the room is leaders two levels above you.",
     date: "Tue 27 – Wed 28 April 2027",
     where: "Chicago",
     deadline: "Call for proposals closes Mon 1 February 2027",
@@ -828,6 +850,7 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     relevance: 71,
     value: "An easier first stage: it wants people doing the work",
     why: "Your one-calendar story across brand, demand and sales is the kind of talk it books.",
+    fit: "An easier first stage that wants people doing the work, and your one-calendar story is the kind of talk it books.",
     date: "Wed 9 June 2027",
     where: "Online",
     deadline: "Proposals reviewed each quarter; next review Wed 31 March 2027",
@@ -844,7 +867,9 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     relevance: 90,
     value: "Its listeners are the marketing leaders your direction names",
     why: "Two more interviews would complete your podcast goal, and it books guests with a clear angle.",
+    fit: "Its listeners are the leaders your direction names, and two more interviews complete your podcast goal.",
     contact: { person: "Priya Shah, guest producer", route: "Guest form, marketingleaders.example/guests" },
+    show: { cadence: "Weekly, about 40 minutes", listeners: "Marketing and growth leaders" },
     site: "https://marketingleaders.example",
     pitch: "Shows",
   },
@@ -856,7 +881,9 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     relevance: 84,
     value: "Builds your name inside AdTech, not only marketing",
     why: "Its last season asked listeners for more guests who run campaigns, not sell tools.",
+    fit: "It wants guests who run campaigns, not sell tools, and it builds your name inside AdTech, not only marketing.",
     contact: { person: "Marcus Bell, host", route: "guests@signalandnoise.example" },
+    show: { cadence: "Every two weeks, about 50 minutes", listeners: "AdTech and paid media leads" },
     site: "https://signalandnoise.example",
     pitch: "Shows",
   },
@@ -868,7 +895,9 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     relevance: 64,
     value: "Practice for longer interviews, with a friendly audience",
     why: "Your move from running campaigns to leading a team is its usual story.",
+    fit: "Your move from running campaigns to leading a team is its usual story: practice for longer interviews, with a friendly audience.",
     contact: { route: "bookings@scopeandscale.example" },
+    show: { cadence: "Weekly, about 30 minutes", listeners: "Operators moving into leading teams" },
     site: "https://scopeandscale.example",
     pitch: "Shows",
   },
@@ -880,9 +909,11 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     relevance: 92,
     value: "A conversation to join where your view stands out",
     why: "It is your perspective, said by someone else. A reply post puts your name next to it.",
-    source: "Fieldwork Marketing Weekly",
-    contact: { person: "Author: Sam Ruiz, Head of Growth", route: "On LinkedIn" },
-    site: "https://fieldworkmarketing.example/attribution-is-broken",
+    fit: "Someone else is making your argument. A reply puts your name next to it, where your view stands out.",
+    from: "Sam Ruiz on LinkedIn",
+    post: { by: "Sam Ruiz, Head of Growth", posted: "Posted Thu 1 October", comments: "214 comments", commenters: "About 40 from marketing leaders", live: "Still being discussed", replyBy: "Best to reply this week" },
+    contact: { person: "Sam Ruiz, Head of Growth", route: "On LinkedIn" },
+    site: "https://linkedin.example/posts/sam-ruiz-attribution-is-broken",
     pitch: "LinkedIn post",
   },
   {
@@ -893,7 +924,9 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     relevance: 80,
     value: "Press for your Signal Data, and a byline execs read",
     why: "Your pipeline turnaround is the kind of first-person lesson it runs.",
+    fit: "Your pipeline turnaround is the first-person lesson it runs, and a byline here is one senior leaders read.",
     source: "Commercial Leader Quarterly",
+    from: "Commercial Leader Quarterly",
     contact: { person: "Dana Okafor, opinion editor", route: "opinion@commercialleader.example" },
     site: "https://commercialleader.example/opinion",
     pitch: "Press",
@@ -906,7 +939,9 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     relevance: 73,
     value: "A quick quote in front of CMOs",
     why: "A two-line answer could be your first press mention this year.",
+    fit: "A two-line answer could be your first press mention this year, quoted in front of CMOs.",
     source: "The Oakmont CMO Letter",
+    from: "The Oakmont CMO Letter",
     deadline: "Answers in by Fri 29 January 2027",
     contact: { route: "letters@oakmontcmo.example" },
     dueOn: "2027-01-29",

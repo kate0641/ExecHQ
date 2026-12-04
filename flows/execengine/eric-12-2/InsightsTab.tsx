@@ -1,15 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { shortCapsDate } from "@/components/dates";
 import { Button } from "@/components/primitives/Button";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
 import { useLoop } from "@/lib/loop-store";
-import { conceptHref } from "@/lib/manifest";
 import { publisherName, TODAYS_READS, type BriefingRead } from "@/mock/briefing";
-import { INSIGHTS_COPY as C, OPPORTUNITIES, PUBLISHER_SITES, type Opportunity, type OpportunityKind, type PitchTarget } from "@/mock/eric";
+import { INSIGHTS_COPY as C, OPPORTUNITIES, PUBLISHER_SITES, READ_FIT, type Opportunity, type OpportunityKind, type PitchTarget } from "@/mock/eric";
 
 const O = C.opportunities;
 const F = C.feed;
@@ -37,33 +35,24 @@ export const minutes = (read: BriefingRead) => {
 
 type Item = { read: BriefingRead } | { opp: Opportunity };
 
-/** A round icon button with its words in a tooltip and for screen readers: Save. Pressed shows
- *  filled. */
-function IconToggle({
-  icon,
+/** Save, a round icon button at the top right of a card's picture, with its words in a tooltip
+ *  and for screen readers. Pressed shows filled. */
+function SaveButton({
   label,
   name,
   pressed,
   onClick,
 }: {
-  icon: IconName;
   /** What it says on hover. */
   label: string;
   /** What it says to a screen reader, naming the card. */
   name: string;
-  pressed?: boolean;
+  pressed: boolean;
   onClick: () => void;
 }) {
   return (
-    <button
-      type="button"
-      className="feed-card__icon"
-      title={label}
-      aria-label={name}
-      aria-pressed={pressed}
-      onClick={onClick}
-    >
-      <Icon name={icon} size={18} />
+    <button type="button" className="feed-card__save" title={label} aria-label={name} aria-pressed={pressed} onClick={onClick}>
+      <Icon name="bookmark" size={18} />
     </button>
   );
 }
@@ -77,15 +66,16 @@ export type Deadline = { id: string; done: boolean };
  * matched to her goals and today's reads, taking turns, best match first. A note under the heading
  * says what to do here and how it works, and Your deadlines runs as a strip above the grid. Reads
  * stay for the day, opportunities with a deadline until it passes, the rest for the day; new ones
- * arrive daily, and she can't dismiss one. Every card shows everything (see FeedCard). A read has
- * Read it and Save; an opportunity has one main button, Pitch this, which opens Growth Advisor on
- * the right target, then Save and how long is left to pitch. Saving keeps the card in the feed,
+ * arrive daily, and she can't dismiss one. Every card shows everything (see FeedCard), with one
+ * link out, to the thing itself, and one button that stays in ExecEngine: an opportunity's says what
+ * the Growth Advisor will draft (Draft my proposal), a read's is Talk it through. Saving keeps the card in the feed,
  * marked saved: a read, or an opportunity with no deadline, goes to the Content Library; one with a
  * deadline goes to Your deadlines. ExecEngine finds the sources itself, so there is no list of them.
  */
 export function InsightsTab({
   headingId,
   onPitch,
+  onTalk,
   welcome,
   saved,
   onToggleSave,
@@ -94,6 +84,8 @@ export function InsightsTab({
 }: {
   headingId: string;
   onPitch: (target: PitchTarget) => void;
+  /** A read's Talk it through: opens the Growth Advisor. */
+  onTalk: () => void;
   /** The welcome card, on her first visits: on top, since she lands here. */
   welcome?: ReactNode;
   /** What she saved, kept by the page so the Content Library shows it too. */
@@ -104,7 +96,6 @@ export function InsightsTab({
   onDeadlines: Dispatch<SetStateAction<Deadline[]>>;
 }) {
   const loop = useLoop();
-  const briefing = conceptHref("daily-briefing", "concept-2");
 
   // An opportunity whose deadline has passed has left the feed.
   const opps = OPPORTUNITIES.filter((o) => !o.dueOn || o.dueOn >= loop.today).sort((a, b) => b.relevance - a.relevance);
@@ -163,82 +154,89 @@ export function InsightsTab({
       </section>
 
       <ul className="insights-feed__list" aria-label={F.feedLabel}>
-        {items.map((item) =>
-          "read" in item ? (
+        {items.map((item) => {
+          if ("read" in item) {
+            const read = item.read;
+            const fit = READ_FIT[read.id];
+            const publisher = publisherName(read.publisherId);
+            const on = saved.includes(read.id);
+            return (
+              <FeedCard
+                key={read.id}
+                read
+                icon="book"
+                tag={F.readKind(minutes(read))}
+                name={read.title}
+                link={F.readOn(publisher)}
+                site={PUBLISHER_SITES[read.publisherId]}
+                fit={fit?.fit ?? read.reason}
+                facts={fit ? [["target", F.facts.useFor, F.facts.useFor, fit.useFor]] : undefined}
+                save={<SaveButton pressed={on} label={on ? F.saved : F.save} name={F.saveName(read.title)} onClick={() => onToggleSave(read.id)} />}
+              >
+                <button type="button" className="btn btn--secondary btn--md" aria-label={F.talkName(read.title)} onClick={onTalk}>
+                  {F.talk}
+                </button>
+              </FeedCard>
+            );
+          }
+          const o = item.opp;
+          const on = isSaved(o);
+          const contact: Fact = ["person", F.facts.contact, o.contact.person ?? o.contact.route, o.contact.person ? o.contact.route : undefined];
+          const facts: Fact[] = o.post
+            ? [
+                ["person", F.facts.by, o.post.by, o.post.posted],
+                ["message", F.facts.comments, o.post.comments, o.post.commenters],
+                ["clock", F.facts.live, o.post.live, o.post.replyBy],
+              ]
+            : o.show
+              ? [["mic", F.facts.show, o.show.cadence], ["people", F.facts.listeners, o.show.listeners], contact]
+              : ([["calendar", F.facts.when, o.date], ["pin", F.facts.where, o.where], contact] as [IconName, string, string | undefined, string?][]).filter(
+                  (f): f is Fact => Boolean(f[2])
+                );
+          return (
             <FeedCard
-              key={item.read.id}
-              read
-              icon="book"
-              tag={F.readKind(minutes(item.read))}
-              gets={item.read.reason}
-              name={item.read.title}
-              from={publisherName(item.read.publisherId)}
-              site={PUBLISHER_SITES[item.read.publisherId]}
-              description={item.read.standfirst}
+              key={o.id}
+              icon={KIND_ICON[o.kind]}
+              kind={o.kind}
+              tag={F.doTag[o.pitch]}
+              match={F.matchWord(o.relevance)}
+              name={o.name}
+              pre={F.from[o.pitch]}
+              link={o.from ?? new URL(o.site).host}
+              site={o.site}
+              fit={o.fit}
+              facts={facts}
+              save={
+                <SaveButton
+                  pressed={on}
+                  label={o.deadline ? (on ? F.onDeadlines : F.saveDeadline) : on ? F.saved : F.save}
+                  name={o.deadline ? F.saveDeadlineName(o.name) : F.saveName(o.name)}
+                  onClick={() => (o.deadline ? toggleDeadline(o.id) : onToggleSave(o.id))}
+                />
+              }
+              due={o.dueOn && o.deadline ? [F.left(daysBetween(loop.today, o.dueOn)), o.deadline] : undefined}
             >
-              <Link href={briefing} className="btn btn--secondary btn--md" aria-label={F.readItName(item.read.title)}>
-                {F.readIt}
-              </Link>
-              <IconToggle
-                icon="bookmark"
-                pressed={saved.includes(item.read.id)}
-                label={saved.includes(item.read.id) ? F.saved : F.save}
-                name={F.saveName(item.read.title)}
-                onClick={() => onToggleSave(item.read.id)}
-              />
-            </FeedCard>
-          ) : (
-            <FeedCard
-              key={item.opp.id}
-              icon={KIND_ICON[item.opp.kind]}
-              kind={item.opp.kind}
-              tag={F.doTag[item.opp.pitch]}
-              match={F.matchWord(item.opp.relevance)}
-              gets={item.opp.value}
-              name={item.opp.name}
-              site={item.opp.site}
-              description={item.opp.description}
-              why={item.opp.why}
-              facts={(
-                [
-                  ["calendar", F.facts.when, item.opp.date],
-                  ["pin", F.facts.where, item.opp.where],
-                  ["clock", F.facts.deadline, item.opp.deadline],
-                  ["document", F.facts.source, item.opp.source],
-                  ["person", F.facts.contact, item.opp.contact.person ?? item.opp.contact.route, item.opp.contact.person ? item.opp.contact.route : undefined],
-                ] as [IconName, string, string | undefined, string?][]
-              ).filter((f): f is [IconName, string, string, string?] => Boolean(f[2]))}
-            >
-              <Button aria-label={F.pitchName(F.pitch[item.opp.pitch], item.opp.name)} onClick={() => onPitch(item.opp.pitch)}>
-                {F.pitch[item.opp.pitch]}
+              <Button aria-label={F.pitchName(F.pitch[o.pitch], o.name)} onClick={() => onPitch(o.pitch)}>
+                {F.pitch[o.pitch]}
               </Button>
-              <IconToggle
-                icon="bookmark"
-                pressed={isSaved(item.opp)}
-                label={item.opp.deadline ? (isSaved(item.opp) ? F.onDeadlines : F.saveDeadline) : isSaved(item.opp) ? F.saved : F.save}
-                name={item.opp.deadline ? F.saveDeadlineName(item.opp.name) : F.saveName(item.opp.name)}
-                onClick={() => (item.opp.deadline ? toggleDeadline(item.opp.id) : onToggleSave(item.opp.id))}
-              />
-              {item.opp.dueOn ? (
-                <span className="feed-card__left">
-                  <b>{F.left(daysBetween(loop.today, item.opp.dueOn))}</b>
-                  {F.toPitch}
-                </span>
-              ) : null}
             </FeedCard>
-          )
-        )}
+          );
+        })}
       </ul>
       <p className="eric-section__text insights-feed__honest">{O.honest}</p>
     </div>
   );
 }
 
+/** A fact on a card: its icon, its label for screen readers, the line, and a smaller line under it. */
+type Fact = [IconName, string, string, string?];
+
 /**
- * One pick, with nothing hidden (option A, Kate 3 Dec): its picture, with what she'd do with it on
- * it (Speak, Be a guest, Read); what it gets her as the heading; its name with a link to its own
- * site; what it is; why it fits, headed with how well it matches; its facts, one per line with an
- * icon; then its buttons.
+ * One pick, with nothing hidden (Kate 3 Dec): its picture, with what she'd do with it (Speak, Be a
+ * guest, Read) at the top left and Save at the top right; its name as the heading; where it's from,
+ * the source's own name as the link to it; one green box with what it gets her and why it fits, as
+ * one sentence, headed with how well it matches; its facts, one per line with an icon; then the
+ * deadline at the bottom left and its one button at the bottom right.
  */
 function FeedCard({
   read,
@@ -246,13 +244,14 @@ function FeedCard({
   kind,
   tag,
   match,
-  gets,
   name,
-  from,
+  pre,
+  link,
   site,
-  description,
-  why,
+  fit,
   facts,
+  save,
+  due,
   children,
 }: {
   read?: boolean;
@@ -260,13 +259,17 @@ function FeedCard({
   kind?: OpportunityKind;
   tag: string;
   match?: string;
-  gets: string;
   name: string;
-  from?: string;
+  /** What kind of source, before the link: "Event ·". */
+  pre?: string;
+  /** The link's words: the source's own name. */
+  link: string;
   site: string;
-  description: string;
-  why?: string;
-  facts?: [IconName, string, string, string?][];
+  fit: string;
+  facts?: Fact[];
+  save: ReactNode;
+  /** Time left, and the deadline in full. */
+  due?: [string, string];
   children: ReactNode;
 }) {
   return (
@@ -278,24 +281,22 @@ function FeedCard({
         <p className="feed-card__tags">
           <span className="feed-card__tag">{tag}</span>
         </p>
+        {save}
       </div>
       <div className="feed-card__body">
-        <h3 className="feed-card__gets">{gets}</h3>
-        <p className="feed-card__name">
-          <b>{name}</b>
-          {from ? <span>{from}</span> : null}
-          <a className="feed-card__visit" href={site} target="_blank" rel="noopener noreferrer" aria-label={F.visitName(name)}>
-            {F.visit}
+        <h3 className="feed-card__name">{name}</h3>
+        <p className="feed-card__from">
+          {pre ? <span>{pre}</span> : null}
+          <a className="feed-card__visit" href={site} target="_blank" rel="noopener noreferrer">
+            {link}
             <Icon name="external-link" size={14} />
+            <span className="u-visually-hidden">{F.newTab}</span>
           </a>
         </p>
-        <p className="feed-card__desc">{description}</p>
-        {why ? (
-          <p className="feed-card__why">
-            <b>{match ? `${F.whyFits} · ${match}` : F.whyFits}</b>
-            {why}
-          </p>
-        ) : null}
+        <p className="feed-card__why">
+          <b>{match ? `${F.whyFits} · ${match}` : F.whyFits}</b>
+          {fit}
+        </p>
         {facts?.length ? (
           <dl className="feed-card__facts">
             {facts.map(([factIcon, label, text, more]) => (
@@ -305,14 +306,22 @@ function FeedCard({
                   <span className="u-visually-hidden">{label}</span>
                 </dt>
                 <dd>
-                  {text}
+                  {text === label ? <span aria-hidden="true">{text}</span> : text}
                   {more ? <small>{more}</small> : null}
                 </dd>
               </div>
             ))}
           </dl>
         ) : null}
-        <div className="feed-card__actions">{children}</div>
+        <div className="feed-card__actions">
+          {due ? (
+            <span className="feed-card__left">
+              <b>{due[0]}</b>
+              {due[1]}
+            </span>
+          ) : null}
+          {children}
+        </div>
       </div>
     </li>
   );
