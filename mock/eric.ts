@@ -198,6 +198,19 @@ export const SIGNAL_DATA_COPY = {
  * Presence & Signal Data, laid out side by side (option B, Kate 2 Dec): Who you are at the left, a box
  * each, every one with Edit and Go deeper; Where you stand at the right.
  */
+/** The callout over Core Strengths and Leadership Impact on Presence: ExecEngine fills them in from
+ *  a screenshot or a file she shares. An upload she makes, not a connection. */
+export const FILL_FROM_FILE = {
+  heading: "Let ExecEngine fill these in",
+  filledHeading: "Filled in for you",
+  body: "Share a screenshot of your LinkedIn profile, your resume or a recent review, and ExecEngine fills in your core strengths and leadership impact. You can edit anything after.",
+  choose: "Add a screenshot or file",
+  hint: "A picture, PDF or Word file.",
+  reading: (file: string) => `Reading ${file}…`,
+  filled: (file: string) => `Filled in from ${file}. Check your strengths and impact below, and edit anything that’s off.`,
+  undo: "Undo",
+} as const;
+
 export const PRESENCE_LAYOUT_COPY = {
   who: "Who you are",
   where: "Where you stand",

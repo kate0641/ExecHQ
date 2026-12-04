@@ -19,6 +19,7 @@ import { whenPhrase } from "@/lib/loop";
 import { useLoop } from "@/lib/loop-store";
 import { noteWins, saveSignalReport, useSignalReports } from "@/flows/execengine-mvp/signal-reports";
 import {
+  FILL_FROM_FILE,
   PRESENCE_LAYOUT_COPY as L,
   PRESENCE_PROFILE as P,
   SIGNAL_DATA_COPY as SD,
@@ -29,6 +30,7 @@ import {
   type SignalSourceId,
   type WhoBoxId,
 } from "@/mock/eric";
+import { FillFromFile, type FillFromFileStatus } from "@/components/presence/FillFromFile";
 import { StatementCard } from "@/components/presence/StatementCard";
 import { useOpenWin } from "./open-win";
 import { useSignalNumbers } from "./signal-numbers";
@@ -50,6 +52,10 @@ type ListBoxId = Exclude<WhoBoxId, "direction">;
 /** Leadership impact starts from her resume: ExecEngine reads her results out of it, and the box
  *  says so until she edits it. */
 const FROM_RESUME = "From your resume";
+/** Core Strengths and Leadership Impact once ExecEngine has filled them in from what she shared. */
+const fromFile = (file: string) => (/\.(png|jpe?g|heic|gif|webp)$/i.test(file) ? "From your screenshot" : "From your file");
+/** How long the prototype takes to "read" what she shared. */
+const READ_MS = 1600;
 
 /** The box across the top of Presence: her Positioning Statement, as Erik Lite names it. */
 const STATEMENT = "Your Positioning Statement";
@@ -252,6 +258,40 @@ function PresenceTabInner({
       }
     : { ...sample, today, suggested: false };
   const impactFromResume = saved ? saved.impact.length === 0 && hasResume : !sampleImpactOwn;
+
+  // Filling Core Strengths and Leadership Impact in from a screenshot or file she shares. In the
+  // prototype nothing is read: after a moment both take the sample's, and Undo puts back what was there.
+  const [fill, setFill] = useState<{ status: FillFromFileStatus; file: string; before?: { strengths: string[]; impact: string[]; own: boolean } }>({
+    status: "idle",
+    file: "",
+  });
+  const readTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(readTimer.current), []);
+  const putStrengthsImpact = (v: { strengths: string[]; impact: string[] }) => {
+    if (saved) updateNorthStar(v);
+    else setSample((w) => ({ ...w, ...v }));
+  };
+  const fillFrom = (file: string) => {
+    const before = saved
+      ? { strengths: saved.strengths, impact: saved.impact, own: sampleImpactOwn }
+      : { strengths: sample.strengths, impact: sample.impact, own: sampleImpactOwn };
+    setFill({ status: "reading", file, before });
+    clearTimeout(readTimer.current);
+    readTimer.current = setTimeout(() => {
+      putStrengthsImpact({ strengths: [...P.strengths.items], impact: [...P.impact.items] });
+      if (!saved) setSampleImpactOwn(true);
+      setFill((f) => ({ ...f, status: "filled" }));
+    }, READ_MS);
+  };
+  const undoFill = () => {
+    clearTimeout(readTimer.current);
+    if (fill.before && fill.status === "filled") {
+      putStrengthsImpact(fill.before);
+      setSampleImpactOwn(fill.before.own);
+    }
+    setFill({ status: "idle", file: "" });
+  };
+  const filledTag = fill.status === "filled" ? fromFile(fill.file) : undefined;
   const [editing, setEditing] = useState<WhoBoxId | null>(null);
   const [draft, setDraft] = useState<Record<string, string>>({});
   // Her statement can be said instead of typed.
@@ -286,6 +326,8 @@ function PresenceTabInner({
     } else if (saved) updateNorthStar({ [id]: lines(draft.list) });
     else setSample((w) => ({ ...w, [id]: lines(draft.list) }));
     if (id === "impact" && !saved) setSampleImpactOwn(true);
+    // Once she edits what it filled in, it's hers: the callout goes back to its offer.
+    if (id === "strengths" || id === "impact") setFill({ status: "idle", file: "" });
     setEditing(null);
   }
   const cancel = () => {
@@ -440,7 +482,7 @@ function PresenceTabInner({
       id={id}
       heading={heading}
       sub={id === "strengths" ? L.strengthsSub : undefined}
-      tag={id === "impact" && impactFromResume ? FROM_RESUME : undefined}
+      tag={(id === "strengths" || id === "impact") && filledTag ? filledTag : id === "impact" && impactFromResume ? FROM_RESUME : undefined}
       empty={who[id].length === 0 ? L.empty[id] : undefined}
       onEdit={() => edit(id)}
     >
@@ -699,6 +741,7 @@ function PresenceTabInner({
           </h3>
         </div>
         {listBox("goals", P.goals.heading)}
+        <FillFromFile status={fill.status} fileName={fill.file} onChoose={fillFrom} onUndo={undoFill} labels={FILL_FROM_FILE} />
         {listBox("strengths", P.strengths.heading)}
         {listBox("impact", P.impact.heading)}
         {listBox("obstacles", P.obstacles.heading)}
