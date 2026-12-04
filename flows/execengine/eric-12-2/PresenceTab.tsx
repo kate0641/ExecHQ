@@ -526,11 +526,12 @@ function PresenceTabInner({
           className="signal-picture--card"
           thenLabel={SD.start}
           nowLabel={SD.now}
+          // Nothing added yet: every signal still shows, at zero, so she sees what ExecEngine tracks.
           rows={signals.map((s) => ({
             id: s.id,
             label: s.label,
-            then: s.start === null ? "–" : fmt(s.start),
-            now: s.now === null ? SD.noNumber : fmt(s.now),
+            then: known.length === 0 ? "0" : s.start === null ? "–" : fmt(s.start),
+            now: known.length === 0 ? "0" : s.now === null ? SD.noNumber : fmt(s.now),
           }))}
           spark={
             win && winSignal
@@ -599,19 +600,19 @@ function PresenceTabInner({
                   </Button>
                 </div>
               </form>
-            ) : known.length === 0 ? (
+            ) : undefined
+          }
+          footer={
+            known.length === 0 ? (
               // Nothing added yet: what adding her numbers will do for her, and the way to.
-              <div className="presence-signals__empty">
+              <div className="presence-signals__foot">
                 <p className="eric-section__text">{SD.pictureEmpty}</p>
-                <p className="who-box__example">{SD.pictureExample}</p>
-                <button type="button" ref={updateButton} className="btn btn--secondary btn--sm who-box__add" onClick={() => startUpdating()}>
+                <button type="button" ref={updateButton} className="btn btn--secondary btn--sm" onClick={() => startUpdating()}>
                   <Icon name="plus" size={16} />
                   {SD.addMissing}
                 </button>
               </div>
-            ) : undefined
-          }
-          footer={
+            ) : (
             <div className="presence-signals__foot">
               {missing.length ? <p className="eric-section__text">{SD.missing(missing.map((s) => s.label))}</p> : null}
               {!first ? <p className="eric-section__text">{SD.needs}</p> : null}
@@ -620,6 +621,7 @@ function PresenceTabInner({
                 {missing.length ? SD.addMissing : L.update}
               </button>
             </div>
+            )
           }
           next={
             first
