@@ -295,7 +295,9 @@ export function Workshop() {
           <Icon name="spark" size={16} />
           {COPY.eyebrow}
         </p>
-        <h1 className="ehome__greeting">{COPY.heading}</h1>
+        <h1 className="ehome__greeting" id="ework-heading" tabIndex={-1}>
+          {COPY.heading}
+        </h1>
         <p className="ehome__on-tap">{COPY.byline}</p>
       </header>
 

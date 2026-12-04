@@ -1,17 +1,40 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { type Dispatch, type ReactNode, type SetStateAction, useState } from "react";
 import { Button } from "@/components/primitives/Button";
-import { HOME_COPY } from "@/flows/execengine-mvp/phone/home/home-days";
+import { HOME_COPY, dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
+import { FEED_KINDS, feedOn, type FeedEntry, type FeedKind } from "@/flows/execengine-mvp/phone/insights/feed";
+import { useHome } from "@/flows/execengine-mvp/store";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
-import { useLoop } from "@/lib/loop-store";
-import { publisherName, TODAYS_READS, type BriefingRead } from "@/mock/briefing";
-import { INSIGHTS_COPY as C, OPPORTUNITIES, PUBLISHER_SITES, READ_FIT, type Opportunity, type OpportunityKind } from "@/mock/eric";
+import { publisherName, type BriefingRead } from "@/mock/briefing";
+import { INSIGHTS_COPY as C, OPPORTUNITIES, PUBLISHER_SITES, READ_FIT, type Opportunity, type OpportunityKind, type PitchTarget } from "@/mock/eric";
 
 const F = C.feed;
-/** How many cards the feed shows at once: six, in a grid two across and three down (Kate 3 Dec). */
-const AT_ONCE = 6;
+/** Erik Lite's feed words: its filters, its days and the picks the Main Hub's cards had no kind for. */
+const FEED = {
+  how: "New picks every morning, matched to where you’re heading, newest first. The feed keeps a week, so save what you want to come back to: reads go to your Content Library, anything with a deadline to Your deadlines. Start a draft for one with a deadline and it goes there too.",
+  filters: "Show",
+  all: "All",
+  today: "Today",
+  yesterday: "Yesterday",
+  end: "That’s the last seven days. Older picks have left the feed.",
+  noneOfKind: (kind: string) => `No ${kind.toLowerCase()} picks this week yet. New ones arrive every morning.`,
+  came: (kind: string) => `${kind}, came in at`,
+  startFrom: "Start from",
+  writeIt: "Write the post",
+  writeItName: (title: string) => `Write the post: ${title}`,
+  visit: "Visit site",
+  visitName: (name: string) => `Visit the site for ${name} (opens in a new tab)`,
+  when: "When",
+  where: "Where",
+};
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const shortDate = (iso: string) => {
+  const d = new Date(`${iso}T00:00:00Z`);
+  return `${WEEKDAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
+};
 const KIND_ICON: Record<OpportunityKind, IconName> = { event: "calendar", podcast: "mic", article: "document" };
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -30,8 +53,10 @@ const shortDay = (iso: string) => {
 const URGENT_DAYS = 14;
 const time = (iso?: string) => (iso ? new Date(`${iso}T00:00:00Z`).getTime() : Infinity);
 
-/** About 230 words a minute, rounded up. */
+/** About 230 words a minute, rounded up. A read with no article here (an earlier one) is put at
+ *  four minutes. */
 export const minutes = (read: BriefingRead) => {
+  if (!read.body.length) return 4;
   const words = read.body
     .flat()
     .map((part) => (typeof part === "string" ? part : part.text))
@@ -39,8 +64,6 @@ export const minutes = (read: BriefingRead) => {
     .split(/\s+/).length;
   return Math.max(1, Math.ceil(words / 230));
 };
-
-type Item = { read: BriefingRead } | { opp: Opportunity };
 
 /** Save, a round icon button at the top right of a card's picture, with its words in a tooltip
  *  and for screen readers. Pressed shows filled. */
@@ -85,6 +108,7 @@ export function InsightsTab({
   headingId,
   onPitch,
   onTalk,
+  onWrite,
   welcome,
   saved,
   onToggleSave,
@@ -96,6 +120,8 @@ export function InsightsTab({
   onPitch: (o: Opportunity) => void;
   /** A read's Talk it through: opens the Growth Advisor. */
   onTalk: () => void;
+  /** A post idea's Write the post: the Workshop, set on a LinkedIn post. */
+  onWrite: (target: PitchTarget) => void;
   /** The welcome card, on her first visits: on top, since she lands here. */
   welcome?: ReactNode;
   /** What she saved, kept by the page so the Content Library shows it too. */
@@ -105,20 +131,27 @@ export function InsightsTab({
   deadlines: readonly Deadline[];
   onDeadlines: Dispatch<SetStateAction<Deadline[]>>;
 }) {
-  const loop = useLoop();
+  // The day the reviewer's day bar picks, as on Home and the phone's feed.
+  const home = useHome();
+  const today = dayDate(home.day);
   // The deadline whose card is open under the strip.
   const [openId, setOpenId] = useState<string | null>(null);
 
-  // Today's picks. In the product each lasts the day it arrives; here there is one day, so the
-  // picks are fixed, best match first. An opportunity whose deadline has passed is never picked.
-  const opps = OPPORTUNITIES.filter((o) => !o.dueOn || o.dueOn >= loop.today).sort((a, b) => b.relevance - a.relevance);
-  // An opportunity and a read take turns, the best opportunity first, six in all.
-  const items: Item[] = [];
-  opps.forEach((opp, i) => {
-    items.push({ opp });
-    if (TODAYS_READS[i]) items.push({ read: TODAYS_READS[i] });
-  });
-  items.splice(AT_ONCE);
+  // Erik Lite's feed, in these cards: a week of picks, newest first, each with the time it came
+  // in, and his filters with counts. A link can open it filtered, as Home's View more insights
+  // does: `&show=read`.
+  const show = useSearchParams().get("show");
+  const [kind, setKind] = useState<FeedKind | "all">(() => FEED_KINDS.find((f) => f.id === show)?.id ?? "all");
+  const week = feedOn(home.day);
+  const everything = week.flatMap((d) => d.entries);
+  const count = (k: FeedKind | "all") => (k === "all" ? everything.length : everything.filter((e) => e.item.kind === k).length);
+  const days = week
+    .map((d) => ({ ...d, entries: d.entries.filter((e) => kind === "all" || e.item.kind === kind) }))
+    .filter((d) => d.entries.length);
+  const dayLabel = (date: string) => {
+    const ago = daysBetween(date, today);
+    return ago === 0 ? `${FEED.today} · ${shortDate(date)}` : ago === 1 ? `${FEED.yesterday} · ${shortDate(date)}` : shortDate(date);
+  };
   // Her deadlines, soonest first.
   // One she marked submitted has left for Awaiting Feedback on Home (Erik's, Kate 4 Dec).
   const mine = deadlines
@@ -150,14 +183,14 @@ export function InsightsTab({
   const open = openId ? mine.find((o) => o.id === openId) : undefined;
 
   /** An opportunity's card: in the feed, and on its own under the strip. */
-  function oppCard(o: Opportunity) {
+  function oppCard(o: Opportunity, entry?: FeedEntry) {
     const on = isSaved(o);
     const contact: Fact = ["person", F.facts.contact, o.contact.person ?? o.contact.route, o.contact.person ? o.contact.route : undefined];
-    const days = o.dueOn ? daysBetween(loop.today, o.dueOn) : undefined;
+    const left = o.dueOn ? daysBetween(today, o.dueOn) : undefined;
     // The deadline is the last fact, nearest the button (Kate 3 Dec), not a block in the foot.
     const deadline: Fact[] =
-      o.dueOn && days !== undefined
-        ? [["clock", F.facts.deadline, days <= 0 ? F.dueToday : F.dueOn(shortDay(o.dueOn)), days <= 0 ? undefined : F.left(days), days < URGENT_DAYS]]
+      o.dueOn && left !== undefined
+        ? [["clock", F.facts.deadline, left <= 0 ? F.dueToday : F.dueOn(shortDay(o.dueOn)), left <= 0 ? undefined : F.left(left), left < URGENT_DAYS]]
         : [];
     const facts: Fact[] = o.post
       ? [
@@ -173,7 +206,8 @@ export function InsightsTab({
     facts.push(...deadline);
     return (
       <FeedCard
-        key={o.id}
+        key={entry ? `${entry.on}-${o.id}` : o.id}
+        entry={entry}
         icon={KIND_ICON[o.kind]}
         kind={o.kind}
         tag={F.doTag[o.pitch]}
@@ -199,6 +233,80 @@ export function InsightsTab({
     );
   }
 
+  /** A pick from the feed, in its card. */
+  function card(entry: FeedEntry) {
+    const { item } = entry;
+    const key = `${entry.on}-${item.id}`;
+    const saveIt = (name: string) => {
+      const on = saved.includes(item.id);
+      return <SaveButton pressed={on} label={on ? F.saved : F.save} name={F.saveName(name)} onClick={() => onToggleSave(item.id)} />;
+    };
+    if (item.kind === "pitch") return oppCard(item.opp, entry);
+    if (item.kind === "read") {
+      const read = item.read;
+      const fit = READ_FIT[read.id];
+      return (
+        <FeedCard
+          key={key}
+          entry={entry}
+          read
+          icon="book"
+          tag={F.readKind(minutes(read))}
+          name={read.title}
+          link={F.readOn(publisherName(read.publisherId))}
+          site={PUBLISHER_SITES[read.publisherId]}
+          fit={fit?.fit ?? read.reason}
+          facts={fit ? [["target", F.facts.useFor, F.helpsWith(fit.useFor)]] : undefined}
+          save={saveIt(read.title)}
+        >
+          <button type="button" className="btn btn--secondary btn--md" aria-label={F.talkName(read.title)} onClick={onTalk}>
+            {F.talk}
+          </button>
+        </FeedCard>
+      );
+    }
+    if (item.kind === "post") {
+      const post = item.post;
+      return (
+        <FeedCard
+          key={key}
+          entry={entry}
+          icon="linkedin"
+          kind="article"
+          name={post.title}
+          fit={post.why}
+          facts={[["pencil", FEED.startFrom, `“${post.opener}”`]]}
+          save={saveIt(post.title)}
+        >
+          <Button aria-label={FEED.writeItName(post.title)} onClick={() => onWrite("LinkedIn post")}>
+            {FEED.writeIt}
+          </Button>
+        </FeedCard>
+      );
+    }
+    const ev = item.event;
+    return (
+      <FeedCard
+        key={key}
+        entry={entry}
+        icon="calendar"
+        kind="event"
+        name={ev.name}
+        fit={`${ev.value}. ${ev.why}`}
+        facts={[
+          ["calendar", FEED.when, ev.date],
+          ["pin", FEED.where, ev.where],
+        ]}
+        save={saveIt(ev.name)}
+      >
+        <a className="btn btn--primary btn--md" href={ev.site} target="_blank" rel="noopener noreferrer" aria-label={FEED.visitName(ev.name)}>
+          {FEED.visit}
+          <Icon name="external-link" size={16} />
+        </a>
+      </FeedCard>
+    );
+  }
+
   return (
     <div className="eric-insights insights-feed">
       {welcome}
@@ -207,7 +315,7 @@ export function InsightsTab({
           Insights & Opportunities
         </h2>
       </div>
-      <p className="insights-feed__how">{F.how}</p>
+      <p className="insights-feed__how">{FEED.how}</p>
 
       <section className="feed-deadline-strip" aria-labelledby="feed-deadlines">
         <h3 className="feed-deadline-strip__heading" id="feed-deadlines">
@@ -264,35 +372,34 @@ export function InsightsTab({
         ) : null}
       </section>
 
-      <ul className="insights-feed__list" aria-label={F.feedLabel}>
-        {items.map((item) => {
-          if ("read" in item) {
-            const read = item.read;
-            const fit = READ_FIT[read.id];
-            const publisher = publisherName(read.publisherId);
-            const on = saved.includes(read.id);
-            return (
-              <FeedCard
-                key={read.id}
-                read
-                icon="book"
-                tag={F.readKind(minutes(read))}
-                name={read.title}
-                link={F.readOn(publisher)}
-                site={PUBLISHER_SITES[read.publisherId]}
-                fit={fit?.fit ?? read.reason}
-                facts={fit ? [["target", F.facts.useFor, F.helpsWith(fit.useFor)]] : undefined}
-                save={<SaveButton pressed={on} label={on ? F.saved : F.save} name={F.saveName(read.title)} onClick={() => onToggleSave(read.id)} />}
-              >
-                <button type="button" className="btn btn--secondary btn--md" aria-label={F.talkName(read.title)} onClick={onTalk}>
-                  {F.talk}
-                </button>
-              </FeedCard>
-            );
-          }
-          return oppCard(item.opp);
-        })}
-      </ul>
+      <fieldset className="efeed__filters insights-feed__filters">
+        <legend className="u-visually-hidden">{FEED.filters}</legend>
+        {[{ id: "all" as const, label: FEED.all, icon: undefined }, ...FEED_KINDS].map((f) => (
+          <button key={f.id} type="button" className="efeed__filter" aria-pressed={kind === f.id} onClick={() => setKind(f.id)}>
+            {f.icon ? <Icon name={f.icon} size={16} /> : null}
+            {f.label}
+            <span className="efeed__count">{count(f.id)}</span>
+          </button>
+        ))}
+      </fieldset>
+
+      {days.length ? (
+        <>
+          {days.map((d) => (
+            <section key={d.date} className="insights-feed__day" aria-labelledby={`feed-day-${d.date}`}>
+              <h3 className="efeed__date" id={`feed-day-${d.date}`}>
+                {dayLabel(d.date)}
+              </h3>
+              <ul className="insights-feed__list" aria-label={F.feedLabel}>
+                {d.entries.map((e) => card(e))}
+              </ul>
+            </section>
+          ))}
+          <p className="efeed__end">{FEED.end}</p>
+        </>
+      ) : (
+        <p className="eric-section__text">{FEED.noneOfKind(FEED_KINDS.find((f) => f.id === kind)?.label ?? "")}</p>
+      )}
     </div>
   );
 }
@@ -309,6 +416,7 @@ type Fact = [IconName, string, string, string?, boolean?];
  * deadline last among them; then its one button at the bottom right.
  */
 function FeedCard({
+  entry,
   read,
   icon,
   kind,
@@ -322,15 +430,18 @@ function FeedCard({
   save,
   children,
 }: {
+  /** In the feed: the kind it is and the time it came in, from Erik Lite's feed. */
+  entry?: FeedEntry;
   read?: boolean;
   icon: IconName;
   kind?: OpportunityKind;
-  tag: string;
+  /** What she'd do with it, on the picture; none when the stamp already says it. */
+  tag?: string;
   match?: string;
   name: string;
   /** The link's words: what she'd do there, and where (Read it on Marlow Management Review). */
-  link: string;
-  site: string;
+  link?: string;
+  site?: string;
   fit: string;
   facts?: Fact[];
   save: ReactNode;
@@ -342,20 +453,25 @@ function FeedCard({
         <div className={`feed-card__image feed-card__image--${read ? "read" : kind}`} aria-hidden="true">
           <Icon name={icon} size={40} />
         </div>
-        <p className="feed-card__tags">
-          <span className="feed-card__tag">{tag}</span>
-        </p>
+        {tag ? (
+          <p className="feed-card__tags">
+            <span className="feed-card__tag">{tag}</span>
+          </p>
+        ) : null}
         {save}
       </div>
       <div className="feed-card__body">
-        <h3 className="feed-card__name">{name}</h3>
-        <p className="feed-card__from">
-          <a className="feed-card__visit" href={site} target="_blank" rel="noopener noreferrer">
-            {link}
-            <Icon name="external-link" size={14} />
-            <span className="u-visually-hidden">{F.newTab}</span>
-          </a>
-        </p>
+        {entry ? <Stamp entry={entry} /> : null}
+        <h4 className="feed-card__name">{name}</h4>
+        {link && site ? (
+          <p className="feed-card__from">
+            <a className="feed-card__visit" href={site} target="_blank" rel="noopener noreferrer">
+              {link}
+              <Icon name="external-link" size={14} />
+              <span className="u-visually-hidden">{F.newTab}</span>
+            </a>
+          </p>
+        ) : null}
         <p className="feed-card__why">
           <b>{match ? `${F.whyFits} · ${match}` : F.whyFits}</b>
           {fit}
@@ -381,5 +497,20 @@ function FeedCard({
         </div>
       </div>
     </li>
+  );
+}
+
+/** What kind of pick it is and the time it came in, over its name, as Erik Lite's feed stamps it. */
+function Stamp({ entry }: { entry: FeedEntry }) {
+  const look = FEED_KINDS.find((k) => k.id === entry.item.kind)!;
+  return (
+    <p className="efeed__stamp feed-card__stamp">
+      <span className={`efeed__kind efeed__kind--${entry.item.kind}`}>
+        <Icon name={look.icon} size={14} />
+        <span className="u-visually-hidden">{FEED.came(look.label)}</span>
+        <span aria-hidden="true">{look.label}</span>
+      </span>
+      <time dateTime={entry.on}>{entry.at}</time>
+    </p>
   );
 }

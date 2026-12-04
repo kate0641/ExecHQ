@@ -32633,3 +32633,23 @@ ul.ewr-tiles {
 [data-viewport="mobile"] .mvp-presence .eric-presence--banner {
   grid-template-columns: minmax(0, 1fr);
 }
+
+/* ExecEngine MVP: the desktop's Insights cards in Erik Lite's feed, a day at a time, each card
+   stamped with its kind and the time it came in; and his Workshop, kept to a readable width. */
+.insights-feed__filters {
+  margin: 0;
+}
+
+.insights-feed__day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.feed-card__stamp {
+  margin: 0;
+}
+
+.mvp-desk__workshop {
+  max-width: 44rem;
+}

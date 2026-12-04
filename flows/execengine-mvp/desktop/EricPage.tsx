@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { Icon } from "@/components/primitives/Icon";
 import { Logo } from "@/components/primitives/Logo";
@@ -13,6 +13,7 @@ import { addOwn, desktopDeadlines, removeOwn, replaceDeadlines, toggleSaved, use
 import { LISTED, isSection, sectionHref, type SectionId } from "@/flows/execengine-mvp/sections";
 import { HomeToday } from "@/flows/execengine-mvp/phone/home/PhoneHome";
 import { initials } from "@/flows/execengine-mvp/phone/MvpMenu";
+import { Workshop } from "@/flows/execengine-mvp/phone/workshop/Workshop";
 import { GrowthAdvisorTab } from "./GrowthAdvisorTab";
 import { InsightsTab } from "./InsightsTab";
 import { LibraryTab } from "./LibraryTab";
@@ -24,8 +25,9 @@ const ERIC_TABS_ID = "eric-sections";
 
 const ME = "Profile and settings";
 
-/** Where a button sent her: the Pitch Builder on a target, opportunities of a kind, or a folder. */
-type Sent = PresenceGo | { tab: "library"; kind?: "pitch" | "thought-leadership" } | { tab: "advisor"; spark: string } | { tab: "advisor"; reopen: string };
+/** Where a button sent her: the Workshop on a target, opportunities of a kind, a folder, or a draft
+ *  she wrote to open again. */
+type Sent = PresenceGo | { tab: "library"; kind?: "pitch" | "thought-leadership" } | { tab: "advisor"; reopen: string };
 
 /**
  * ExecEngine MVP on the desktop: the Main Hub's rail (Eric 12/2), with Home first, Erik Lite's
@@ -67,19 +69,29 @@ export function DesktopFrame() {
    *  it the button named. */
   function go(to: Sent | { tab: "presence" }, focusId = "eric-panel-heading") {
     setSent(to.tab === "presence" ? null : to);
-    setEricTab(to.tab);
-    setArrived((n) => ({ n: n.n + 1, id: focusId }));
+    // The Workshop reads what it's for from the address, as on the phone: an opportunity
+    // (`&opp=`) or where it's going (`&target=`).
+    if (to.tab === "advisor" && !("reopen" in to)) {
+      const query = to.from ? `&opp=${encodeURIComponent(to.from)}` : to.target ? `&target=${encodeURIComponent(to.target)}` : "";
+      router.push(`${sectionHref("advisor")}${query}`, { scroll: false });
+    } else setEricTab(to.tab);
+    const workshop = to.tab === "advisor" && !("reopen" in to) && focusId === "eric-panel-heading";
+    setArrived((n) => ({ n: n.n + 1, id: workshop ? "ework-heading" : focusId }));
   }
   // Once the tab it opened has rendered, focus moves to where it was sent.
+  // The address changes a moment after the button is pressed, so it waits for the tab to show.
   const [arrived, setArrived] = useState({ n: 0, id: "eric-panel-heading" });
+  const handled = useRef(0);
+  const where = params.toString();
   useEffect(() => {
-    if (!arrived.n) return;
+    if (!arrived.n || handled.current === arrived.n) return;
     const target = document.getElementById(arrived.id);
     if (!target) return;
+    handled.current = arrived.n;
     if (!target.matches("a, button, input, [tabindex]")) target.setAttribute("tabindex", "-1");
     target.focus({ preventScroll: true });
     target.scrollIntoView({ block: "center", behavior: "smooth" });
-  }, [arrived]);
+  }, [arrived, where]);
 
   const section = LISTED.find((t) => t.id === ericTab) ?? { id: "profile" as const, label: "Profile" };
 
@@ -126,18 +138,24 @@ export function DesktopFrame() {
         ) : section.id === "presence" ? (
           <PresenceTab headingId="eric-panel-heading" onGo={go} openWin={addWin} onOpenedWin={() => setAddWin(null)} />
         ) : section.id === "advisor" ? (
-          <GrowthAdvisorTab
-            key={(sent?.tab === "advisor" && ("spark" in sent ? sent.spark : "reopen" in sent ? sent.reopen : (sent.from ?? sent.target))) || "advisor"}
-            headingId="eric-panel-heading"
-            initialTarget={sent?.tab === "advisor" && "target" in sent ? sent.target : undefined}
-            initialSpark={sent?.tab === "advisor" && "spark" in sent ? sent.spark : undefined}
-            initialFrom={sent?.tab === "advisor" && "from" in sent ? sent.from : undefined}
-            reopen={sent?.tab === "advisor" && "reopen" in sent ? written.find((w) => w.id === sent.reopen) : undefined}
-            today={loop.today}
-            onSave={keep}
-          />
+          sent?.tab === "advisor" && "reopen" in sent ? (
+            // A draft she wrote here before, opened again from the Library: the Growth Advisor's
+            // studio, until the Library joins its drafts with the Workshop's in stage 5.
+            <GrowthAdvisorTab
+              key={sent.reopen}
+              headingId="eric-panel-heading"
+              reopen={written.find((w) => w.id === sent.reopen)}
+              today={loop.today}
+              onSave={keep}
+            />
+          ) : (
+            // Erik Lite's Workshop, at every size.
+            <div className="mvp-desk__workshop">
+              <Workshop key={`${params.get("target")}-${params.get("opp")}`} />
+            </div>
+          )
         ) : section.id === "insights" ? (
-          <InsightsTab headingId="eric-panel-heading" onPitch={(o) => go({ tab: "advisor", target: o.pitch, from: o.id })} onTalk={() => go({ tab: "advisor" })} welcome={null} saved={saved} onToggleSave={toggleSaved} deadlines={deadlines} onDeadlines={setDeadlines} />
+          <InsightsTab headingId="eric-panel-heading" onPitch={(o) => go({ tab: "advisor", target: o.pitch, from: o.id })} onTalk={() => go({ tab: "advisor" })} onWrite={(target) => go({ tab: "advisor", target })} welcome={null} saved={saved} onToggleSave={toggleSaved} deadlines={deadlines} onDeadlines={setDeadlines} />
         ) : section.id === "profile" ? (
           <ProfileTab headingId="eric-panel-heading" onPresence={() => go({ tab: "presence" })} />
         ) : section.id === "library" ? (
