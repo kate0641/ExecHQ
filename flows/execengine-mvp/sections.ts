@@ -12,8 +12,8 @@ export type SectionId = "home" | "insights" | "presence" | "advisor" | "library"
 export const SECTIONS: readonly { id: SectionId; label: string; detail: string; icon: IconName }[] = [
   { id: "home", label: "Home", detail: "What’s on tap today", icon: "home" },
   { id: "insights", label: "Insights & Opportunities", detail: "Matched to your goals", icon: "lightbulb" },
-  { id: "presence", label: "Presence & Signal Data", detail: "Where you stand", icon: "trend-up" },
   { id: "advisor", label: "Workshop", detail: "Write pitches and posts", icon: "spark" },
+  { id: "presence", label: "Presence & Signal Data", detail: "Where you stand", icon: "trend-up" },
   { id: "library", label: "Content Library", detail: "Everything you’ve made", icon: "folder" },
   { id: "profile", label: "Profile", detail: "You and your settings", icon: "person" },
 ];

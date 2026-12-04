@@ -23,12 +23,12 @@ export interface RefineQuestion {
 }
 
 const COPY = {
-  label: "Refine your north star",
+  label: "Refine your Positioning Statement",
   close: "Close",
-  title: "Three questions to hone your north star and enhance my guidance.",
+  title: "Three questions to sharpen your Positioning Statement and my guidance",
   lede: "Skip any you aren’t ready to answer.",
   pickAny: "Pick all that fit",
-  save: "Update my north star",
+  save: "Update my Positioning Statement",
 };
 
 const HEADING = "north-refine-title";

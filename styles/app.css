@@ -11119,6 +11119,18 @@ ul.baseline-list__rows {
   line-height: var(--leading-snug);
 }
 
+/* An icon before the label, grey, so the words still lead. */
+.baseline-list__label--icon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.baseline-list__label--icon > svg {
+  flex: none;
+  color: var(--color-text-secondary);
+}
+
 /* Start, arrow and now sit in fixed columns, so the arrows line up down the
    list whatever the numbers, and the larger "now" figure has room at the
    right edge. */
@@ -29439,6 +29451,74 @@ ul.north__upload {
   100% { opacity: 0; transform: scale(2.6); }
 }
 
+/* The MVP's moment, after Erik's: a dotted path climbs from where she is, low at the left, over
+   rolling lines to where she's going, high at the right, and the goal lands. Up and to the right. */
+.path-moment__wave {
+  fill: none;
+  stroke: var(--color-text-inverse-muted);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.path-moment__route {
+  fill: none;
+  stroke: var(--color-text-inverse);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0 7;
+}
+
+/* A mask shows what lies under its light parts; the light text colour is light enough. */
+.path-moment__reach {
+  fill: none;
+  stroke: var(--color-text-inverse);
+  stroke-width: 8;
+}
+
+.path-moment__start {
+  fill: none;
+  stroke: var(--color-text-inverse);
+  stroke-width: 2;
+}
+
+.path-moment__start-dot {
+  fill: var(--color-text-inverse);
+}
+
+.path-moment__goal circle {
+  fill: var(--color-text-inverse-muted);
+}
+
+.path-moment__goal path {
+  fill: none;
+  stroke: var(--color-surface-inverse);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.path-moment__goal {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.path-moment__caption {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-inverse-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .path-moment__reach {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: north-moment-draw 1500ms var(--easing-standard) 300ms forwards;
+  }
+
+  .path-moment__goal {
+    animation: north-moment-pop 450ms cubic-bezier(0.3, 1.6, 0.5, 1) 1700ms both;
+  }
+}
+
 /* -----------------------------------------------------------------------------
    Content Library as a reading pane (Eric 2 Dec, option C): the list at the
    left, the one she chose in full at the right, like mail.
@@ -32657,9 +32737,11 @@ ul.ewr-tiles {
   line-height: var(--leading-snug);
 }
 
+/* Up and to the right: where she's headed sits at the top right, her role today at the bottom left,
+   and the road climbs between them. Today still comes first when read aloud. */
 .ns-road {
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
   gap: var(--space-2xs);
 }
 
@@ -32670,7 +32752,7 @@ ul.ewr-tiles {
 
 .ns-road__path {
   position: relative;
-  /* Start just under her role today; end just over the role she is aiming for. */
+  /* Start just over her role today; end just under the role she is aiming for. */
   margin-inline: var(--space-2xs);
 }
 

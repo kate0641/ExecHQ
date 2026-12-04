@@ -12,7 +12,7 @@ import { SignalPicture } from "@/components/homepage/SignalPicture";
 import { Sheet } from "@/components/layout/Sheet";
 import { Badge } from "@/components/primitives/Badge";
 import { Button } from "@/components/primitives/Button";
-import { Icon } from "@/components/primitives/Icon";
+import { Icon, type IconName } from "@/components/primitives/Icon";
 import { nextRole, saveRoleToday, updateNorthStar, useNorthStar, useRoleToday, type NorthStarSaved } from "@/flows/execengine-mvp/north-star";
 import { useEricVisit } from "@/lib/eric-visit";
 import { whenPhrase } from "@/lib/loop";
@@ -146,6 +146,23 @@ function Editor({ children, onSave, onCancel, canSave }: { children: ReactNode; 
     </form>
   );
 }
+
+
+/** What each signal is, as a small icon before its name. */
+const SIGNAL_ICONS: Record<SignalSourceId, IconName> = {
+  linkedin: "linkedin",
+  podcast: "mic",
+  speaking: "people",
+  writing: "pencil",
+  events: "calendar",
+  press: "document",
+};
+
+/** Start me at zero, as on the first Signals page: begin without looking anything up. */
+const SD_ZERO = {
+  button: "Start me at zero",
+  done: "Started at zero. Update your numbers whenever something moves.",
+};
 
 /**
  * Presence & Signal Data. Her Positioning Statement across the top in navy: the sentence in her
@@ -391,6 +408,17 @@ function PresenceTabInner({
     setUpdating(false);
   }
 
+  // Start me at zero: every signal she hasn't given a number starts at 0, so she can begin
+  // without looking anything up, and update as things move.
+  function startAtZero() {
+    for (const s of signals) {
+      if (s.now !== null) continue;
+      if (firstVisit) setFirstNumbers((n) => ({ ...n, [s.id]: { start: 0, now: 0 } }));
+      else saveSignalReport(reportsFor, s.id, { now: 0, start: 0 });
+    }
+    setNews(SD_ZERO.done);
+  }
+
   // Sent from the box on Insights with a win: open the form with it, as Add it does here.
   const openedWin = useRef(false);
   useEffect(() => {
@@ -547,6 +575,7 @@ function PresenceTabInner({
           // Nothing added yet: every signal still shows, at zero, so she sees what ExecEngine tracks.
           rows={signals.map((s) => ({
             id: s.id,
+            icon: SIGNAL_ICONS[s.id],
             label: s.label,
             then: known.length === 0 ? "0" : s.start === null ? "–" : fmt(s.start),
             now: known.length === 0 ? "0" : s.now === null ? SD.noNumber : fmt(s.now),
@@ -625,10 +654,15 @@ function PresenceTabInner({
               // Nothing added yet: what adding her numbers will do for her, and the way to.
               <div className="presence-signals__foot">
                 <p className="eric-section__text">{SD.pictureEmpty}</p>
-                <Button variant="secondary" size="sm" ref={updateButton} onClick={() => startUpdating()}>
-                  <Icon name="plus" size={16} />
-                  {SD.addMissing}
-                </Button>
+                <div className="who-box__actions">
+                  <Button variant="secondary" size="sm" ref={updateButton} onClick={() => startUpdating()}>
+                    <Icon name="plus" size={16} />
+                    {SD.addMissing}
+                  </Button>
+                  <Button variant="ghost" size="sm" onClick={startAtZero}>
+                    {SD_ZERO.button}
+                  </Button>
+                </div>
               </div>
             ) : (
             <div className="presence-signals__foot">
@@ -636,7 +670,7 @@ function PresenceTabInner({
               {!first ? <p className="eric-section__text">{SD.needs}</p> : null}
               <Button variant="secondary" size="sm" ref={updateButton} onClick={() => startUpdating()}>
                 <Icon name="pencil" size={16} />
-                {missing.length ? SD.addMissing : L.update}
+                {L.update}
               </Button>
             </div>
             )

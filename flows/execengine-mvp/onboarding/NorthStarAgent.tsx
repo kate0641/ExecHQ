@@ -57,7 +57,7 @@ type Message = { id: number; from: "you" | "advisor"; text: string; statement?: 
 type Line = string | { statement: string } | { question: Asked };
 
 const COPY = {
-  label: { direction: "ExecEngine: find your direction", sharpen: "ExecEngine: sharpen your north star" },
+  label: { direction: "ExecEngine: find your direction", sharpen: "ExecEngine: sharpen your Positioning Statement" },
   close: "Close",
   opening: {
     direction: (n: number) => [
@@ -65,7 +65,7 @@ const COPY = {
       `${COUNT[n]}, and I’ll suggest a direction from what you tell me. Answer in your own words, or skip any of them.`,
     ],
     sharpen: (n: number) => [
-      "Good start. A few details will make your north star yours, not anyone’s.",
+      "Good start. A few details will make your Positioning Statement yours, not anyone’s.",
       `${COUNT[n]}. Pick what fits, or say it your way.`,
     ],
   },
@@ -81,8 +81,8 @@ const COPY = {
   exampleLabel: "For example:",
   suggest: (direction: string) => `From what you’ve said, ExecEngine would point you here: “${direction}”.`,
   suggestAsk: "Want to use it as your direction? You can change it on the page.",
-  sharpened: "Here’s your north star, rewritten with that in mind:",
-  statementLabel: "Your north star",
+  sharpened: "Here’s your Positioning Statement, rewritten with that in mind:",
+  statementLabel: "Your Positioning Statement",
   sharpenedAsk: "Use it? You can edit it after.",
   use: "Use this",
   other: "Show me the options",

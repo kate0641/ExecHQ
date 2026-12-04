@@ -152,7 +152,7 @@ const COPY = {
     title: "Where do you want to go?",
     lede: "Tell me where you want to be next, or what kind of change you’d like to see in your career. I can also help you along if you are unsure.",
     /** The field's label. */
-    label: "What’s your current north star?",
+    label: "Where you want to go, in your words",
   },
   role: {
     ask: "What’s your role today?",
@@ -276,7 +276,7 @@ const COPY = {
           "I connect the business across functions": "That’s already an executive skill. It’s worth saying out loud more often.",
           "I bring clarity to complex situations": "Rare, and valued. Clarity is what senior leaders want most from the people around them.",
         },
-        heard: "That’s a strong way to put it. It belongs in your north star.",
+        heard: "That’s a strong way to put it. It belongs in your Positioning Statement.",
       },
     ] satisfies DeeperQuestion[],
     /** Broader ones, for going deeper once Eric's are answered (on the way to a direction, say). */
@@ -399,7 +399,7 @@ const COPY = {
     // Erik Lite: it opens the chat, as Ask or go does elsewhere.
     deeper: "Refine It",
     edit: "Edit",
-    sharpened: "That’s your north star now. Build your plan from it, or keep going?",
+    sharpened: "That’s your Positioning Statement now. Build your plan from it, or keep going?",
     kept: "No change, then. Build your plan from it, or edit it?",
     edited: "Got it, in your words. Build your plan from it?",
     editLabel: "Your Positioning Statement, in your words",

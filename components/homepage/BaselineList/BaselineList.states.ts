@@ -29,6 +29,18 @@ export const baselineListStates = defineComponentStates({
   variants: [
     { label: "Moved — default", props: { ...base, rows: moved } },
     {
+      label: "With icons",
+      description: "A small icon before each label says what the signal is, as on Presence.",
+      props: {
+        ...base,
+        rows: [
+          { id: "linkedin", icon: "linkedin" as const, label: "LinkedIn followers", then: "1,247", now: "1,284" },
+          { id: "podcast", icon: "mic" as const, label: "Podcast interviews", then: 1, now: 2 },
+          { id: "press", icon: "document" as const, label: "Press", then: 2, now: 2 },
+        ],
+      },
+    },
+    {
       label: "Not moved",
       description: "The same number twice: the baseline has not changed, and the list says so.",
       props: { ...base, rows: moved.map((r) => ({ ...r, now: r.then, latest: undefined })) },

@@ -83,7 +83,7 @@ const PAGES: Page[] = [
   // confirmed theirs, so Account moves past it (2026-10-08).
   { id: "verify", label: "Check your email", step: "account", offBar: true, aside: true },
   // Lite: her north star, as a conversation: where she is and where she's going.
-  { id: "north", label: "Your north star", step: "direction" },
+  { id: "north", label: "Your Positioning Statement", step: "direction" },
 ];
 /** Steps with no drawer, flooded navy so the flow alternates quiet screens with ExecEngine moments. */
 const NAVY_PAGES = new Set<string>([]);

@@ -25,7 +25,8 @@ export interface StatementCardProps {
 
 /**
  * Her Positioning Statement, on a navy card at the top of Presence: her sentence, then her role
- * today and the role she is aiming for with a dotted road between them, and her latest step. Edit
+ * today and the role she is aiming for with a dotted road climbing between them, up and to the
+ * right, and her latest step. Edit
  * opens the statement to change.
  */
 export function StatementCard({ heading, headingId, editLabel, onEdit, statement, today, headed, roadLabels, latest, suggested, demo }: StatementCardProps) {
@@ -107,29 +108,22 @@ function StatementRoad({ today, headed, labels }: StatementRoadProps) {
   );
 }
 
-/** The road, in a box this wide and tall: from the top left it swoops down, climbs into one loop
- *  in the middle that crosses itself, like a bee in flight, and drifts on down to the bottom right. */
+/** The road, in a box this wide and tall: from her role today at the bottom left it climbs, in one
+ *  easy rise and a second, to where she's headed at the top right. It only ever goes up and to the
+ *  right. */
 function road(w: number, h: number) {
   const edge = 4;
   const x0 = edge;
-  const y0 = edge;
+  const y0 = h - edge;
   const x1 = w - edge;
-  const y1 = h - edge;
-  const cx = w * 0.5;
-  // Where the loop crosses itself, a little below the middle, and how wide and tall it is.
-  const foot = h * 0.66;
-  const ax = Math.max(w * 0.1, 30);
-  const ay = h * 0.24;
-  // The loop is one curve whose handles cross: in at its left foot heading up and right, out at
-  // its right foot heading down and right. The road meets it along those headings, so it flows.
-  const inX = cx - ax;
-  const outX = cx + ax;
-  const lead = 0.35;
+  const y1 = edge;
   const f = (n: number) => n.toFixed(1);
+  // A shelf a little past halfway, where the first rise levels off before the second.
+  const midX = w * 0.5;
+  const midY = h * 0.55;
   return [
     `M ${f(x0)} ${f(y0)}`,
-    `C ${f(x0 + w * 0.25)} ${f(y0)}, ${f(inX - lead * 4 * ax)} ${f(foot + lead * 3 * ay)}, ${f(inX)} ${f(foot)}`,
-    `C ${f(cx + 3 * ax)} ${f(foot - 3 * ay)}, ${f(cx - 3 * ax)} ${f(foot - 3 * ay)}, ${f(outX)} ${f(foot)}`,
-    `C ${f(outX + lead * 4 * ax)} ${f(foot + lead * 3 * ay)}, ${f(x1 - w * 0.25)} ${f(y1)}, ${f(x1)} ${f(y1)}`,
+    `C ${f(w * 0.22)} ${f(y0)}, ${f(w * 0.3)} ${f(midY)}, ${f(midX)} ${f(midY)}`,
+    `C ${f(w * 0.68)} ${f(midY)}, ${f(w * 0.75)} ${f(y1)}, ${f(x1)} ${f(y1)}`,
   ].join(" ");
 }

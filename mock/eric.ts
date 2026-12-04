@@ -202,7 +202,7 @@ export const PRESENCE_LAYOUT_COPY = {
   who: "Who you are",
   where: "Where you stand",
   since: (date: string) => `Since ${date}`,
-  direction: "Your north star",
+  direction: "Your Positioning Statement",
   aspiredRole: "Aspired role",
   /** Her role today, under her north star. */
   today: "Today",
@@ -288,7 +288,7 @@ export type WhoBoxId = "direction" | "goals" | "strengths" | "impact" | "obstacl
 
 export const WHO_TOPICS: Record<WhoBoxId, BoxTopic> = {
   direction: {
-    label: "ExecEngine: your north star",
+    label: "ExecEngine: your Positioning Statement",
     opening: [
       "You want to take on a bigger leadership role, and the role you named is VP of Marketing: the campaigns and growth teams, with a seat in quarterly planning.",
       "That’s a clear destination. What would you like to look at?",
@@ -1206,7 +1206,7 @@ export const PROFILE_TAB_COPY = {
   lead: "Your account and your settings.",
   pointer: {
     heading: "Who you are lives on Presence",
-    body: "Your north star, goals, strengths, impact and obstacles, with Edit on each.",
+    body: "Your Positioning Statement, goals, strengths, impact and obstacles, with Edit on each.",
     go: "Go to Presence",
   },
   account: { heading: "Your account", name: "Name", email: "Email", title: "Current title", noTitle: "Not added", editName: "Edit your account" },
@@ -1310,7 +1310,7 @@ export const WELCOME_COPY = {
    *  (Kate 3 Dec). */
   parts: {
     insights: { text: "Reads, events, podcasts and posts picked for where you want to go, new each day.", go: "Read and find stages to pitch" },
-    presence: { text: "Your north star, what you bring, and the numbers that show you’re being seen.", go: "See where you stand" },
+    presence: { text: "Your Positioning Statement, what you bring, and the numbers that show you’re being seen.", go: "See where you stand" },
     advisor: { text: "Turns an opportunity or an idea into a pitch or a post in your own words.", go: "Write your first pitch" },
     library: { text: "Everything you’ve made and saved, and anything of your own you add.", go: "Keep what you make" },
   } as Record<Exclude<EricTabId, "profile">, { text: string; go: string }>,
@@ -1395,7 +1395,7 @@ export const ALERT_COPY = {
     text: (name: string, deadline: string) => `${name}: ${deadline.charAt(0).toLowerCase()}${deadline.slice(1)}.`,
   },
   checkin: {
-    text: "A few minutes on your north star, and how your week went.",
+    text: "A few minutes on your Positioning Statement, and how your week went.",
     action: "Start your check-in",
   },
   news: {
@@ -1418,6 +1418,6 @@ export const CHECK_IN_COPY = {
   label: "Weekly check-in",
   kicker: "Weekly check-in",
   title: "How did your week go?",
-  soon: "Coming soon. Each week ExecEngine will go back over your north star with you, your goals, strengths, impact and obstacles, and ask how your week went.",
+  soon: "Coming soon. Each week ExecEngine will go back over your Positioning Statement with you, your goals, strengths, impact and obstacles, and ask how your week went.",
   close: "Close the check-in",
 };

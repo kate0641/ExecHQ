@@ -1,9 +1,11 @@
-import { Icon } from "@/components/primitives/Icon";
+import { Icon, type IconName } from "@/components/primitives/Icon";
 
 export interface BaselineRow {
   id: string;
   /** "Podcast appearances", "LinkedIn followers". */
   label: string;
+  /** A small icon before the label, for what the signal is: `linkedin`, `mic`. */
+  icon?: IconName;
   /** The value on the day her plan began, and today. Shown as given. */
   then: number | string;
   now: number | string;
@@ -42,7 +44,10 @@ export function BaselineList({ rows, thenLabel = "Start", nowLabel = "Now", newT
       <ul className="baseline-list__rows">
         {rows.map((row) => (
           <li key={row.id} className="baseline-list__row">
-            <span className="baseline-list__label">{row.label}</span>
+            <span className={row.icon ? "baseline-list__label baseline-list__label--icon" : "baseline-list__label"}>
+              {row.icon ? <Icon name={row.icon} size={16} /> : null}
+              {row.label}
+            </span>
             <span className="baseline-list__counts">
               <span className="baseline-list__then">
                 <span className="u-visually-hidden">{thenLabel}: </span>
