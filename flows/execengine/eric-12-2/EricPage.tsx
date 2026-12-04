@@ -6,17 +6,15 @@ import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { Logo } from "@/components/primitives/Logo";
-import { TITLE_ID, usePlaybookPage } from "@/flows/playbook/usePlaybookPage";
+import { TITLE_ID } from "@/flows/playbook/usePlaybookPage";
 import { useLoop } from "@/lib/loop-store";
 import { useViewport } from "@/lib/viewport-context";
-import type { ArtifactKind } from "@/mock/loop";
-import { TOOL_ORDER } from "@/mock/playbook";
 import { ERIC_COPY, ERIC_TABS, type EricTabId } from "@/mock/eric";
 import type { OwnItem } from "./AddOwn";
 import { GrowthAdvisorTab } from "./GrowthAdvisorTab";
 import { InsightsTab, type Deadline } from "./InsightsTab";
 import { LibraryTab } from "./LibraryTab";
-import type { WrittenItem } from "./written";
+import { sampleWritten, type WrittenItem } from "./written";
 import { PresenceTab, type PresenceGo } from "./PresenceTab";
 import { ProfileTab } from "./ProfileTab";
 import { CheckIn, Welcome } from "./Welcome";
@@ -25,7 +23,7 @@ import { useEricVisit } from "@/lib/eric-visit";
 const ERIC_TABS_ID = "eric-sections";
 
 /** Where a button sent her: the Pitch Builder on a target, opportunities of a kind, or a folder. */
-type Sent = PresenceGo | { tab: "library"; kind?: ArtifactKind } | { tab: "advisor"; spark: string };
+type Sent = PresenceGo | { tab: "library"; kind?: "pitch" | "thought-leadership" } | { tab: "advisor"; spark: string } | { tab: "advisor"; reopen: string };
 
 /**
  * ExecEngine, Eric 12/2: the product on the desktop. It began as the Playbook's web layout and
@@ -36,11 +34,10 @@ type Sent = PresenceGo | { tab: "library"; kind?: ArtifactKind } | { tab: "advis
  * web so far; the phone and tablet versions are to come, and until then they say so.
  */
 function EricPageInner() {
-  // Her drafts, and where each opens, are the Playbook's.
-  const p = usePlaybookPage("concept-2");
   const params = useSearchParams();
-  const asked = params.get("folder") as ArtifactKind | null;
-  const known = asked && TOOL_ORDER.includes(asked) ? asked : null;
+  const asked = params.get("folder");
+  // The Library's two kinds: what the Growth Advisor writes.
+  const known = asked === "pitch" || asked === "thought-leadership" ? asked : null;
   const [ericTab, setEricTab] = useState<EricTabId>(known ? "library" : "insights");
   // The rail closes to its icons, so the tab's content gets the width.
   const [railOpen, setRailOpen] = useState(true);
@@ -52,8 +49,10 @@ function EricPageInner() {
   // What she added to the library herself, and her deadlines.
   const [own, setOwn] = useState<OwnItem[]>([]);
   // What she wrote in the Growth Advisor and saved: the Content Library lists it, newest first.
-  const [written, setWritten] = useState<WrittenItem[]>([]);
   const loop = useLoop();
+  const [written, setWritten] = useState<WrittenItem[]>(() => sampleWritten(loop.today));
+  // Saving puts a draft at the top; saving one already there updates it in place of the old one.
+  const keep = (item: WrittenItem) => setWritten((all) => [item, ...all.filter((w) => w.id !== item.id)]);
   const [deadlines, setDeadlines] = useState<Deadline[]>([]);
   // The box on top of Insights & Opportunities, in the state the dock picked. It can't be closed.
   const visit = useEricVisit();
@@ -145,13 +144,14 @@ function EricPageInner() {
           <PresenceTab headingId="eric-panel-heading" onGo={go} openWin={addWin} onOpenedWin={() => setAddWin(null)} />
         ) : section.id === "advisor" ? (
           <GrowthAdvisorTab
-            key={(sent?.tab === "advisor" && ("spark" in sent ? sent.spark : (sent.from ?? sent.target))) || "advisor"}
+            key={(sent?.tab === "advisor" && ("spark" in sent ? sent.spark : "reopen" in sent ? sent.reopen : (sent.from ?? sent.target))) || "advisor"}
             headingId="eric-panel-heading"
             initialTarget={sent?.tab === "advisor" && "target" in sent ? sent.target : undefined}
             initialSpark={sent?.tab === "advisor" && "spark" in sent ? sent.spark : undefined}
             initialFrom={sent?.tab === "advisor" && "from" in sent ? sent.from : undefined}
+            reopen={sent?.tab === "advisor" && "reopen" in sent ? written.find((w) => w.id === sent.reopen) : undefined}
             today={loop.today}
-            onSave={(item) => setWritten((all) => [item, ...all])}
+            onSave={keep}
           />
         ) : section.id === "insights" ? (
           <InsightsTab headingId="eric-panel-heading" onPitch={(o) => go({ tab: "advisor", target: o.pitch, from: o.id })} onTalk={() => go({ tab: "advisor" })} welcome={welcome} saved={saved} onToggleSave={toggleSave} deadlines={deadlines} onDeadlines={setDeadlines} />
@@ -160,16 +160,15 @@ function EricPageInner() {
         ) : section.id === "library" ? (
           <LibraryTab
             headingId="eric-panel-heading"
-            items={p.empty ? [] : p.all}
             key={(sent?.tab === "library" && sent.kind) || "library"}
             initialKind={(sent?.tab === "library" && sent.kind) || known || undefined}
-            artifactHref={p.artifactHref}
             saved={saved}
             own={own}
             written={written}
             onAdd={(item) => setOwn((all) => [...all, item])}
             onRemove={(id) => setOwn((all) => all.filter((x) => x.id !== id))}
             onMake={() => go({ tab: "advisor" })}
+            onOpenWritten={(id) => go({ tab: "advisor", reopen: id }, "studio-draft-heading")}
             onOpenInsights={() => go({ tab: "insights" })}
           />
         ) : (

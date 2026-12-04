@@ -49,6 +49,7 @@ export function GrowthAdvisorTab({
   initialTarget,
   initialSpark,
   initialFrom,
+  reopen,
   today,
   onSave,
 }: {
@@ -58,39 +59,44 @@ export function GrowthAdvisorTab({
   initialSpark?: string;
   /** An opportunity she chose to draft for: the builder opens filled in from it. */
   initialFrom?: string;
+  /** A draft from her Content Library: the builder and the draft open as she left them. */
+  reopen?: WrittenItem;
   /** The prototype's today, for the date a draft is saved. */
   today: string;
-  /** Keeps a draft in her Content Library. */
+  /** Keeps a draft in her Content Library, or updates it when it is already there. */
   onSave: (item: WrittenItem) => void;
 }) {
   const [spark, setSpark] = useState(() => SPARK_IDEAS.find((s) => s.id === initialSpark) ?? null);
   // The Spark at the top, until she puts it away.
   const [sparkShown, setSparkShown] = useState(true);
   const shown = sparkShown ? SPARK_IDEAS[0] : null;
-  const [forOpp, setForOpp] = useState(() => OPPORTUNITIES.find((o) => o.id === initialFrom) ?? null);
+  const was = reopen?.inputs;
+  const [forOpp, setForOpp] = useState(() => OPPORTUNITIES.find((o) => o.id === (was ? was.from : initialFrom)) ?? null);
   const startTarget = forOpp?.pitch ?? spark?.target ?? initialTarget;
-  const [mode, setMode] = useState<Mode>(!startTarget || startTarget === "LinkedIn post" ? "post" : "pitch");
+  const [mode, setMode] = useState<Mode>(was ? was.mode : !startTarget || startTarget === "LinkedIn post" ? "post" : "pitch");
   const brief = forOpp ? OPPORTUNITY_BRIEFS[forOpp.id] : undefined;
   const to = forOpp ? B.forTo(forOpp.contact.person ?? forOpp.contact.route) : "";
   // Who a pitch is for, in her words. A pitch Spark starts from the example that matches it.
   const [whoText, setWhoText] = useState(() =>
-    !forOpp && startTarget && startTarget !== "LinkedIn post" ? (WHO_EXAMPLES.find((e) => !e.format && pitchKind(e.text) === startTarget)?.text ?? "") : "",
+    was ? was.who : !forOpp && startTarget && startTarget !== "LinkedIn post" ? (WHO_EXAMPLES.find((e) => !e.format && pitchKind(e.text) === startTarget)?.text ?? "") : "",
   );
   const whoSaid = whoText.trim();
   const target: PitchTarget | "" =
     mode === "post" ? "LinkedIn post" : forOpp && forOpp.pitch !== "LinkedIn post" ? forOpp.pitch : whoSaid ? pitchKind(whoSaid) : "";
-  const [perspective, setPerspective] = useState("");
-  const [theme, setTheme] = useState(brief?.theme ?? spark?.theme ?? THEME_LIST[0]);
-  const [tone, setTone] = useState(brief?.tone ?? "Plain");
-  const [format, setFormat] = useState(brief?.format ?? spark?.format ?? (startTarget ? firstFormat(startTarget) : firstFormat("LinkedIn post")));
+  const [perspective, setPerspective] = useState(was?.perspective ?? "");
+  const [theme, setTheme] = useState(was?.theme ?? brief?.theme ?? spark?.theme ?? THEME_LIST[0]);
+  const [tone, setTone] = useState(was?.tone ?? brief?.tone ?? "Plain");
+  const [format, setFormat] = useState(was?.format ?? brief?.format ?? spark?.format ?? (startTarget ? firstFormat(startTarget) : firstFormat("LinkedIn post")));
   // Who it is for: the opportunity's audience, else the usual one for where it is going. "" = taken out.
-  const [audience, setAudience] = useState<string | null>(brief?.audience ?? null);
+  const [audience, setAudience] = useState<string | null>(was ? was.audience : (brief?.audience ?? null));
   const [proof, setProof] = useState(true);
   const [tried, setTried] = useState(false);
-  const [draft, setDraft] = useState<Draft | null>(null);
+  const [draft, setDraft] = useState<Draft | null>(reopen ? { title: reopen.title, paragraphs: [...reopen.paragraphs], version: 1 } : null);
   // Earlier versions, newest last, so she can go back one.
   const [earlier, setEarlier] = useState<Draft[]>([]);
-  const [savedVersion, setSavedVersion] = useState(0);
+  const [savedVersion, setSavedVersion] = useState(reopen ? 1 : 0);
+  // The Library item this draft is saved as: saving again updates it rather than adding another.
+  const [savedId, setSavedId] = useState(reopen?.id ?? null);
   const [said, setSaid] = useState("");
   // A moment while ExecEngine writes; then the draft, and focus on its heading.
   const [writing, setWriting] = useState(false);
@@ -201,14 +207,17 @@ export function GrowthAdvisorTab({
 
   const save = () => {
     if (!draft) return;
+    const id = savedId ?? `written-${Date.now()}`;
     onSave({
-      id: `written-${Date.now()}`,
+      id,
       kind: mode === "pitch" ? "pitch" : "thought-leadership",
       title: draft.title,
       forLine: forOpp ? `${forOpp.name} · ${to}` : mode === "pitch" && whoSaid ? whoSaid : undefined,
       paragraphs: draft.paragraphs,
       savedOn: today,
+      inputs: { mode, from: forOpp?.id, who: whoText, perspective, theme, tone, format: fmt, audience },
     });
+    setSavedId(id);
     setSavedVersion(draft.version);
     setSaid(B.finish.saved);
   };
@@ -222,6 +231,7 @@ export function GrowthAdvisorTab({
   const startOver = () => {
     setForOpp(null);
     setSpark(null);
+    setSavedId(null);
     setMode("post");
     setWhoText("");
     setPerspective("");

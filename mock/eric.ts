@@ -1,5 +1,4 @@
 import type { IconName } from "@/components/primitives/Icon";
-import type { DraftSection } from "@/mock/playbook";
 
 /**
  * Eric's 12/2 direction for the desktop Playbook: the page becomes ExecEngine's home on web, with
@@ -13,7 +12,7 @@ export const ERIC_TABS: readonly { id: EricTabId; label: string; icon: IconName;
   { id: "insights", label: "Insights & Opportunities", icon: "lightbulb", detail: "Matched to your goals" },
   { id: "presence", label: "Presence & Signal Data", icon: "trend-up", detail: "Where you stand" },
   { id: "advisor", label: "Growth Advisor", icon: "spark", detail: "Pitches and Sparks" },
-  { id: "library", label: "Content Library", icon: "folder", detail: "Everything you’ve made" },
+  { id: "library", label: "Content Library", icon: "folder", detail: "What you’ve written and saved" },
   { id: "profile", label: "Profile", icon: "person", detail: "You and your settings" },
 ];
 
@@ -1221,122 +1220,10 @@ export const PROFILE_TAB_COPY = {
 /** The code she signed up with: Maya's, from her program. Stand-in. */
 export const ACCESS_CODE = { last4: "7Q2K" };
 
-/** Content Library as a reading pane (option C, Kate 2 Dec): the list at the left, the one she chose
- *  in full at the right, with its next step. */
-/** One section of a written-out sample, paragraph by paragraph or as a list. */
-const piece = (id: string, heading: string | undefined, lines: readonly string[], list = false): DraftSection => ({
-  id,
-  heading,
-  list,
-  segments: lines.map((text, i) => ({ text: list || i === lines.length - 1 ? text : `${text}\n\n`, by: "exechq" as const })),
-});
-
-/**
- * Maya's samples in the Content Library, written out in full in her voice from her profile: her
- * results, the planning workstream, her goal. Finished pieces she could send today, not the old
- * builders' templates with blanks to fill (the "Mad Lib" drafts, weekly status 3 Dec).
- */
-export const LIBRARY_DRAFTS: Record<string, readonly DraftSection[]> = {
-  "check-in-brief": [
-    piece("objective", "What I want from Thursday", [
-      "Leave the check-in with the Q1 planning workstream agreed as mine, and a date to tell the wider team.",
-    ]),
-    piece("context", "Where things stand", [
-      "Planning has had no clear owner since the reorganisation. Marketing, sales and product each run their own calendar, and the gaps show up as late launches and budget moved at the last minute.",
-      "I already brought brand, demand and sales onto one campaign calendar across three regions. Planning is the same problem one level up.",
-    ]),
-    piece("messages", "What I’ll say", [
-      "I want to lead the planning workstream for Q1, across marketing, sales and product.",
-      "I’ve done this at campaign level, and it worked: one calendar, three regions, no double-booked launches since.",
-      "It frees you from refereeing between the three teams every quarter.",
-    ], true),
-    piece("evidence", "What backs it up", [
-      "Qualified pipeline up 40% in a year, by moving spend to the channels that worked.",
-      "The shared calendar is still running two quarters on, without me chasing it.",
-      "Two campaign managers I mentored now run senior programmes, so my team won’t stall while I take this on.",
-    ], true),
-    piece("questions", "What they may ask, and my answer", [
-      "What does this take from the campaigns? About a day a week. My two senior managers already run the weekly calendar.",
-      "Why now, and not next quarter? Q1 budgets are set in six weeks. After that we’re planning around decisions already made.",
-      "Who else is affected? Sales and product leads. I’ve spoken to both and they’d rather have one owner than none.",
-    ], true),
-    piece("opening", "How I’ll open", [
-      "Thanks for the time. I’d like to use most of it on one thing: I want to take on the Q1 planning workstream, and I’d like to leave today knowing whether you’ll back me.",
-    ]),
-    piece("follow-up", "Follow-up, the same afternoon", [
-      "Thanks for today. To confirm what we agreed: I’ll lead the Q1 planning workstream, starting with a kick-off with sales and product leads next week. I’ll send you a one-page plan by Friday.",
-    ]),
-  ],
-  "post-planning": [
-    piece("post", undefined, [
-      "Three regions taught me that the plan is where scope gets decided.",
-      "For years marketing joined planning late. The targets were set, the launch dates were fixed, and our job was to make it work. So we did, region by region, with three calendars that never quite agreed.",
-      "When we put brand, demand and sales on one calendar, the surprise wasn’t that launches stopped colliding. It was how many arguments about budget disappeared, because everyone could see the trade-off before it was made.",
-      "This year I’m leading our planning workstream across marketing, sales and product. My one rule so far: whoever has to deliver the plan sits in the room when it’s written.",
-      "How does it work where you are? Who’s in the room when your plan gets written?",
-    ]),
-    piece("openings", "Other ways to open", [
-      "Marketing usually hears about the plan after it’s written. That’s the problem.",
-      "The most useful meeting I sat in this year had no slides, just one calendar.",
-      "If you want a say in scope, get into the room where the plan is written.",
-    ], true),
-    piece("next", "When to post it", [
-      "A weekday morning works best for this audience. Reply to comments the same day, in your own words. ExecEngine will ask how it landed in a week.",
-    ]),
-  ],
-  pitch: [
-    piece("subjects", "Subject lines", [
-      "Marketing’s part of the Q1 planning review",
-      "I’d like to lead marketing into Q1 planning",
-    ], true),
-    piece("pitch", "Email to the review’s sponsor", [
-      "Hi,",
-      "I’d like to lead marketing’s part of the Q1 planning review.",
-      "Over the last year I brought brand, demand and sales onto one campaign calendar across three regions, and grew qualified pipeline 40% by moving spend to the channels that worked. Most of what made that possible was agreeing the plan before the quarter started, not during it.",
-      "Q1 is the first quarter where marketing, sales and product plan together, so it’s the right moment to bring that approach to the review. I’d take on marketing’s inputs, line them up with sales and product, and come to the review with one view rather than three.",
-      "I can send a one-page outline this week. Would twenty minutes before the end of the month work to talk it through?",
-      "Thanks,\nMaya",
-    ]),
-    piece("follow-up", "Follow-up, if you hear nothing in a week", [
-      "Hi, a quick follow-up on leading marketing’s part of the Q1 planning review. I’ve attached the one-page outline so you can see what I have in mind. Happy to talk whenever suits you before budgets close.",
-    ]),
-  ],
-  story: [
-    piece("story", undefined, [
-      "I run campaigns across three regions, and for most of my career that has meant making other people’s plans work.",
-      "Over the last year I’ve started shaping the plan instead. I brought brand, demand and sales onto one calendar, grew qualified pipeline 40% by moving spend to the channels that worked, and mentored two campaign managers into senior roles.",
-      "What I want next is to lead a team of my own, and to be the person the business asks when it wants to know what a campaign really did. I’m ready for decisions that set direction, not only the ones that deliver it.",
-    ]),
-    piece("short", "In one line, for an introduction", [
-      "I lead campaigns across three regions, and I’m moving from running the plan to shaping it.",
-    ]),
-  ],
-  "podcast-pitch": [
-    piece("subjects", "Subject lines", [
-      "Guest idea: turning regional campaigns into one marketing plan",
-      "Three regions, one calendar: a story for your listeners",
-    ], true),
-    piece("pitch", "Pitch", [
-      "Hi,",
-      "I’d love to come on the Marketing Leaders podcast to talk about turning regional campaigns into one marketing plan.",
-      "Most marketing teams I know run three or four calendars that never quite agree. We did too, until we put brand, demand and sales across three regions on one. Launches stopped colliding, but the bigger change was that budget arguments happened before the quarter instead of during it. Qualified pipeline grew 40% that year.",
-      "An episode could cover what to merge first, what to leave alone for a quarter, and how you tell when a change has actually stuck. Your listeners run exactly these teams, so it should be practical rather than theory.",
-      "I lead campaigns across three regions and I’m leading our planning workstream this year. Happy to work to your format and length.",
-      "Best,\nMaya",
-    ]),
-    piece("short", "Short version, for a guest form", [
-      "Senior Director of Campaigns. I brought three regions onto one marketing calendar and grew qualified pipeline 40% in a year. I’d talk about how to do it, and what nobody warns you about.",
-    ]),
-    piece("follow-up", "Follow-up, if you hear nothing in a week", [
-      "Hi, following up on my note about an episode on turning regional campaigns into one plan. Happy to fit your schedule, or to send a short outline first if that helps.",
-    ]),
-  ],
-};
-
 export const LIBRARY_PANE_COPY = {
   heading: "Content Library",
-  lead: (n: number) => `${n} ${n === 1 ? "thing" : "things"} you’ve made, saved or added, newest first.`,
-  make: "Make something new",
+  lead: (n: number) => `${n} ${n === 1 ? "thing" : "things"} you’ve written, saved or added, newest first.`,
+  make: "Write something new",
   search: "Search your library",
   show: "Show",
   saved: "Saved",
@@ -1344,21 +1231,13 @@ export const LIBRARY_PANE_COPY = {
   noMatch: (q: string) => `Nothing matches “${q}”.`,
   matches: (n: number) => `${n} ${n === 1 ? "match" : "matches"}`,
   empty: "Nothing here yet. What you make in Growth Advisor, save in Insights or add yourself lands here.",
-  meta: { changed: "Last changed", savedOn: "Saved", went: "Where it went", plan: "In your plan", from: "From", status: "Status", version: "Version" },
+  meta: { changed: "Last changed", from: "From", status: "Status" },
   savedStatus: "Saved from Insights",
-  /** The next step on its own page, by where it stands. */
-  next: {
-    drafted: "Finish it",
-    "in-progress": "Finish it",
-    ready: "Use it",
-    used: "Log what happened",
-    waiting: "Log what happened",
-    outcome: "Open it",
-    closed: "Open it",
-  } as Record<string, string>,
   copy: "Copy text",
   copied: "Copied to your clipboard",
   openInsights: "Open in Insights",
+  /** A post or a pitch opens back where she wrote it. */
+  openWritten: "Open in Growth Advisor",
   /** Her own things: a file or a link, with tags and a note (Kate 3 Dec). */
   add: {
     button: "Add your own",
@@ -1396,11 +1275,10 @@ export const LIBRARY_PANE_COPY = {
     removeName: (title: string) => `Remove ${title} from your library`,
     removed: (title: string) => `Removed “${title}”.`,
   },
-  onlyPreview: "The full draft opens in its builder.",
   /** A draft saved from the Growth Advisor. */
   writtenStatus: "Draft",
   writtenFor: "Pitching for",
-  question: (q: string) => `[${q}]`,
+  writtenReply: "Replying to",
 };
 
 /** The box at the top of Insights & Opportunities, on every visit. On her first, what ExecEngine
