@@ -707,11 +707,9 @@ export const INSIGHTS_COPY = {
     deadline: "Deadline",
     contact: "Key contact",
     source: "Source",
-    honest: "Picked by ExecEngine from your goals. Check the details before you reach out.",
   },
   /** The tab as a feed, like the Briefing (option A, Kate 2 Dec). */
   feed: {
-    lead: "Six picks for today",
     /** What she is meant to do here and how the feed works, under the heading (Kate 3 Dec). */
     how: "Matched to where you’re heading. Pitch an opportunity or read an insight. Everything here is today’s, and new picks arrive every morning, so save what you want to come back to: reads go to your Content Library, anything with a deadline to Your deadlines. Start a draft for one with a deadline and it goes there too.",
     feedLabel: "Today’s reads and opportunities",

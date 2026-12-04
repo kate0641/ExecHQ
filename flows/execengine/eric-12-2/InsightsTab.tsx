@@ -8,7 +8,6 @@ import { useLoop } from "@/lib/loop-store";
 import { publisherName, TODAYS_READS, type BriefingRead } from "@/mock/briefing";
 import { INSIGHTS_COPY as C, OPPORTUNITIES, PUBLISHER_SITES, READ_FIT, type Opportunity, type OpportunityKind, type PitchTarget } from "@/mock/eric";
 
-const O = C.opportunities;
 const F = C.feed;
 /** How many cards the feed shows at once: six, in a grid two across and three down (Kate 3 Dec). */
 const AT_ONCE = 6;
@@ -198,7 +197,6 @@ export function InsightsTab({
         <h2 className="eric-panel__heading" id={headingId}>
           Insights & Opportunities
         </h2>
-        <p className="eric-section__text">{F.lead}</p>
       </div>
       <p className="insights-feed__how">{F.how}</p>
 
@@ -278,7 +276,6 @@ export function InsightsTab({
           return oppCard(item.opp);
         })}
       </ul>
-      <p className="eric-section__text insights-feed__honest">{O.honest}</p>
     </div>
   );
 }

@@ -21329,13 +21329,8 @@ ul.li-shares {
   list-style: none;
 }
 
-.insights-feed__honest {
-  margin-top: calc(var(--space-sm) * -1);
-}
-
-/* A card with nothing hidden (option A, Kate 3 Dec): its picture, with what she'd do with it on
-   it; what it gets her; its name and Visit site; what it is; why it fits; its facts;
-   then its buttons, pinned to the foot so the rows line up. */
+/* A card with nothing hidden (Kate 3 Dec): its picture, with what she'd do and Save on it; its
+   name; one link to it; why it fits; its facts; then one button, pinned to the foot. */
 .feed-card {
   display: flex;
   flex-direction: column;
