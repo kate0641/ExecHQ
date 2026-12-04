@@ -170,7 +170,7 @@ export function InsightsTab({
                 link={F.readOn(publisher)}
                 site={PUBLISHER_SITES[read.publisherId]}
                 fit={fit?.fit ?? read.reason}
-                facts={fit ? [["target", F.facts.useFor, F.facts.useFor, fit.useFor]] : undefined}
+                facts={fit ? [["target", F.facts.useFor, F.helpsWith(fit.useFor)]] : undefined}
                 save={<SaveButton pressed={on} label={on ? F.saved : F.save} name={F.saveName(read.title)} onClick={() => onToggleSave(read.id)} />}
               >
                 <button type="button" className="btn btn--secondary btn--md" aria-label={F.talkName(read.title)} onClick={onTalk}>
@@ -227,14 +227,15 @@ export function InsightsTab({
   );
 }
 
-/** A fact on a card: its icon, its label for screen readers, the line, and a smaller line under it. */
+/** A fact on a card, on one line (option A, Kate 3 Dec): its icon, its label for screen readers,
+ *  the fact, and its less important half, in grey after it. */
 type Fact = [IconName, string, string, string?];
 
 /**
  * One pick, with nothing hidden (Kate 3 Dec): its picture, with what she'd do with it (Speak, Be a
  * guest, Read) at the top left and Save at the top right; its name as the heading; one link to the
  * thing itself, saying what she'd do there and where; one green box with what it gets her and why it fits, as
- * one sentence, headed with how well it matches; its facts, one per line with an icon; then the
+ * one sentence, headed with how well it matches; its facts, one line each with an icon; then the
  * deadline at the bottom left and its one button at the bottom right.
  */
 function FeedCard({
@@ -301,8 +302,8 @@ function FeedCard({
                   <span className="u-visually-hidden">{label}</span>
                 </dt>
                 <dd>
-                  {text === label ? <span aria-hidden="true">{text}</span> : text}
-                  {more ? <small>{more}</small> : null}
+                  {text}
+                  {more ? <span className="feed-card__more">{` · ${more}`}</span> : null}
                 </dd>
               </div>
             ))}

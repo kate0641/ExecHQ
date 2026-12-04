@@ -730,6 +730,8 @@ export const INSIGHTS_COPY = {
     /** What she'd do with it, on its picture (Kate 3 Dec): the action, not the format. */
     doTag: { Stages: "Speak", Shows: "Be a guest", "LinkedIn post": "Write a reply", Press: "Get in the press" } as Record<PitchTarget, string>,
     facts: { when: "When", where: "Where", contact: "Key contact", show: "The show", listeners: "Who listens", by: "Posted by", comments: "Comments", live: "How live it is", useFor: "Useful for" },
+    /** A read's one fact, as one line (option A, Kate 3 Dec). */
+    helpsWith: (what: string) => `Useful for ${what.charAt(0).toLowerCase()}${what.slice(1)}`,
     /** A read's one button: the Growth Advisor on what it means for her (K2, Kate 3 Dec). */
     talk: "Talk it through",
     talkName: (title: string) => `Talk it through with the Growth Advisor: ${title}`,
@@ -916,7 +918,7 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     why: "It is your perspective, said by someone else. A reply post puts your name next to it.",
     fit: "Someone else is making your argument. A reply puts your name next to it, where your view stands out.",
     from: "LinkedIn",
-    post: { by: "Sam Ruiz, Head of Growth", posted: "Posted Thu 1 October", comments: "214 comments", commenters: "About 40 from marketing leaders", live: "Still being discussed", replyBy: "Best to reply this week" },
+    post: { by: "Sam Ruiz, Head of Growth", posted: "Thu 1 October", comments: "214 comments", commenters: "about 40 from marketing leaders", live: "Still being discussed", replyBy: "best to reply this week" },
     contact: { person: "Sam Ruiz, Head of Growth", route: "On LinkedIn" },
     site: "https://linkedin.example/posts/sam-ruiz-attribution-is-broken",
     pitch: "LinkedIn post",

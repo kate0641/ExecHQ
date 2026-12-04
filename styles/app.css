@@ -21436,9 +21436,8 @@ ul.li-shares {
   overflow-wrap: anywhere;
 }
 
-.feed-card__facts small {
-  display: block;
-  font-size: var(--text-xs);
+/* The less important half of a fact, on the same line (option A, Kate 3 Dec). */
+.feed-card__more {
   color: var(--color-text-secondary);
 }
 
