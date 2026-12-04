@@ -458,7 +458,7 @@ export const prototypeConfig: PrototypeConfig = {
       sprint: 6,
       chrome: "app",
       description:
-        "The Main Hub and Erik Lite as one product, chosen section by section: Erik's onboarding, Home, deadlines, Workshop and phone screens, with the Main Hub's rail, Insights cards, Presence and reading pane on the desktop.",
+        "The Main Hub and Erik Lite as one product, chosen section by section: Erik's onboarding, Home, deadlines, Workshop and phone screens, with the Main Hub's rail, Insights cards, Presence and reading pane on the desktop. Built from the design system's components, shown in the showroom.",
       concepts: [
         {
           // Erik Lite's onboarding, copied so his stays as it is. Onboarding's chrome, no header.
