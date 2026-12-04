@@ -20736,7 +20736,71 @@ ul.li-shares {
 }
 
 .who-box__edit {
-  align-self: flex-start;
+  flex: none;
+}
+
+/* What ExecEngine does with the card, under its heading. */
+.who-box__sub {
+  margin: 0 0 var(--space-2xs);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+ul.who-box__bullets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding-inline-start: var(--space-md);
+  list-style: disc;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+/* Leadership Impact as proof points: the figure large, what it was, the strength it proves. */
+.who-box__proofs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.who-box__proof {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  padding: var(--space-sm);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.who-box__figure {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  color: var(--color-text-primary);
+}
+
+.who-box__proves {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.who-box__proves > b {
+  margin-right: var(--space-3xs);
+  color: var(--color-text-primary);
+}
+
+/* An empty card's example, quieter than why it is worth filling in. */
+.who-box__example {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
 }
 
 /* A box she left empty: dashed, with why it matters and an Add button. */

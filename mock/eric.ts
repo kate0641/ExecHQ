@@ -67,6 +67,28 @@ export const PRESENCE_PROFILE = {
   },
 } as const;
 
+/**
+ * The sample's results as proof points: the figure first, what it was, and the strength it proves.
+ * Keyed by the result as she wrote it, so an edited one reads as she wrote it.
+ */
+export const PROOF_POINTS: Record<string, { figure: string; what: string; proves: string }> = {
+  "Grew qualified pipeline 40% in a year by moving spend to the channels that worked": {
+    figure: "+40%",
+    what: "Qualified pipeline in a year, by moving spend to the channels that worked",
+    proves: "Turning results around",
+  },
+  "Brought brand, demand and sales onto one campaign calendar across three regions": {
+    figure: "3 regions",
+    what: "Brand, demand and sales on one campaign calendar",
+    proves: "Setting strategy",
+  },
+  "Mentored two campaign managers into senior roles": {
+    figure: "2 people",
+    what: "Campaign managers mentored into senior roles",
+    proves: "Getting people aligned",
+  },
+};
+
 export type SignalSourceId = "linkedin" | "podcast" | "speaking" | "writing" | "events" | "press";
 
 /**
@@ -207,24 +229,34 @@ export const PRESENCE_LAYOUT_COPY = {
   perLine: "One per line",
   roleDetail: "What the role means to you",
   /** A box she left empty, in onboarding or since: why it is worth filling in, and a way to. */
+  /** A card she left empty, in onboarding or since: what filling it in will do for her, an
+   *  example in her terms, and the button that adds it. The why is also the modal's lede. */
   empty: {
     goals: {
-      why: "What you want from the next year or two. ExecEngine matches insights and opportunities to it.",
+      why: "Tell ExecEngine what you want from the next year or two. It picks insights and opportunities that move you toward it.",
+      example: "For example: Be known outside the company for how campaigns are measured.",
       add: "Add your goals",
     },
     strengths: {
-      why: "What you’re best at. It shapes how ExecEngine pitches you and what it suggests you lead with.",
+      why: "Name what you’re best at. ExecEngine leads your pitches and posts with it, so it becomes what people know you for.",
+      example: "For example: Turning results around.",
       add: "Add your strengths",
     },
     impact: {
-      why: "Results you’ve led, with numbers where you have them. They’re the proof in everything ExecEngine drafts for you.",
+      why: "Add results you’ve led, with numbers where you have them. ExecEngine quotes them as the proof in every pitch, proposal and post it drafts for you.",
+      example: "For example: Grew qualified pipeline 40% in a year.",
       add: "Add your impact",
     },
     obstacles: {
-      why: "What’s in the way right now, so ExecEngine knows where to start.",
+      why: "Say what’s in your way right now. ExecEngine starts there: your next move and the advisor’s coaching aim at it first.",
+      example: "For example: Few people outside my team know what I’ve delivered.",
       add: "Add your obstacles",
     },
   },
+  /** Under Core Strengths. */
+  strengthsSub: "Your pitches lead with these.",
+  /** A proof point's strength. */
+  proves: "Proves",
   deeper: "Go deeper",
   deeperName: (box: string) => `Go deeper on ${box}`,
   signals: "Your signals",

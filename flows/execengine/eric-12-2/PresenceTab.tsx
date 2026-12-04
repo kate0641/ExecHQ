@@ -17,6 +17,7 @@ import {
   PRESENCE_PROFILE as P,
   SIGNAL_DATA_COPY as SD,
   GOAL_SIGNALS,
+  PROOF_POINTS,
   SAMPLE_WIN,
   SIGNAL_SOURCES,
   type SignalSourceId,
@@ -37,66 +38,59 @@ const lines = (text: string) =>
     .map((l) => l.trim())
     .filter(Boolean);
 
+type ListBoxId = Exclude<WhoBoxId, "direction">;
+
 export type PresenceGo = (typeof SIGNAL_SOURCES)[number]["goTo"];
 
 /**
- * One box of Who you are: its heading, what she said, and Edit as a text link at the foot, which
- * opens the box to change in place. Empty (she skipped it, or cleared it), the box is dashed and
- * says why it is worth filling in, with an Add button in place of Edit.
+ * One card of Who you are: its heading, Edit at the top right (it opens the card in a modal), a line
+ * under the heading when the card says what ExecEngine does with it, then what she said. Empty (she
+ * skipped it, or cleared it), the card is dashed and says what filling it in will do for her, with an
+ * example and an Add button in place of Edit.
  */
 function WhoBox({
   id,
   heading,
+  sub,
   empty,
-  editing,
   onEdit,
   children,
-  editor,
 }: {
   id: WhoBoxId;
   heading: string;
-  /** Nothing in it yet: the button that opens it, named for what it adds. */
-  empty?: { add: string };
-  editing: boolean;
+  sub?: string;
+  /** Nothing in it yet: what it will do for her, an example, and the button that adds it. */
+  empty?: { why: string; example: string; add: string };
   onEdit: () => void;
   children: ReactNode;
-  editor: ReactNode;
 }) {
   const headingId = `who-${id}-heading`;
-  // Closing the editor puts focus back on Edit.
-  const editButton = useRef<HTMLButtonElement>(null);
-  const wasEditing = useRef(editing);
-  useEffect(() => {
-    if (wasEditing.current && !editing) editButton.current?.focus();
-    wasEditing.current = editing;
-  }, [editing]);
   return (
-    <section
-      className={`who-box ${empty && !editing ? "who-box--empty" : "card"}`}
-      aria-labelledby={headingId}
-    >
+    <section className={`who-box ${empty ? "who-box--empty" : "card"}`} aria-labelledby={headingId}>
       <div className="who-box__top">
         <h4 className="who-box__heading" id={headingId}>
           {heading}
         </h4>
+        {empty ? null : (
+          <button type="button" className="link link--standalone who-box__edit" onClick={onEdit}>
+            {L.edit}
+            <span className="u-visually-hidden"> {heading}</span>
+          </button>
+        )}
       </div>
-      {editing ? (
-        editor
+      {empty ? (
+        <>
+          <p className="eric-section__text">{empty.why}</p>
+          <p className="who-box__example">{empty.example}</p>
+          <button type="button" className="btn btn--secondary btn--sm who-box__add" onClick={onEdit}>
+            <Icon name="plus" size={16} />
+            {empty.add}
+          </button>
+        </>
       ) : (
         <>
+          {sub ? <p className="who-box__sub">{sub}</p> : null}
           {children}
-          {empty ? (
-            // The catalogue's Button takes no ref, and focus comes back here when the editor closes.
-            <button type="button" ref={editButton} className="btn btn--secondary btn--sm who-box__add" onClick={onEdit}>
-              <Icon name="plus" size={16} />
-              {empty.add}
-            </button>
-          ) : (
-            <button type="button" ref={editButton} className="link link--standalone who-box__edit" onClick={onEdit}>
-              {L.edit}
-              <span className="u-visually-hidden"> {heading}</span>
-            </button>
-          )}
         </>
       )}
     </section>
@@ -201,7 +195,9 @@ function PresenceTabInner({
   const [editing, setEditing] = useState<WhoBoxId | null>(null);
   const [draft, setDraft] = useState<Record<string, string>>({});
 
+  const lastEdited = useRef<WhoBoxId | null>(null);
   function edit(id: WhoBoxId) {
+    lastEdited.current = id;
     setEditing(id);
     setDraft(
       id === "direction"
@@ -344,22 +340,22 @@ function PresenceTabInner({
     onOpenedWin?.();
   });
 
-  const listBox = (id: "goals" | "strengths" | "impact" | "obstacles", heading: string) => (
+  // Her results as proof points: the figure first, then what it was and the strength it proves,
+  // when the sample knows them and she still lists that strength. Any other result reads as she wrote it.
+  const proof = (item: string) => {
+    const known = PROOF_POINTS[item];
+    return known ? { ...known, proves: who.strengths.includes(known.proves) ? known.proves : undefined } : null;
+  };
+
+  const listBox = (id: ListBoxId, heading: string) => (
     <WhoBox
       id={id}
       heading={heading}
+      sub={id === "strengths" ? L.strengthsSub : undefined}
       empty={who[id].length === 0 ? L.empty[id] : undefined}
-      editing={editing === id}
       onEdit={() => edit(id)}
-      editor={
-        <Editor onSave={() => save(id)} onCancel={cancel} canSave={lines(draft.list ?? "").length > 0}>
-          <Input multiline label={heading} hint={L.perLine} {...field("list")} />
-        </Editor>
-      }
     >
-      {who[id].length === 0 ? (
-        <p className="eric-section__text">{L.empty[id].why}</p>
-      ) : id === "strengths" ? (
+      {id === "strengths" ? (
         <ul className="eric-section__chips">
           {who.strengths.map((s) => (
             <li key={s} className="eric-section__chip">
@@ -367,8 +363,31 @@ function PresenceTabInner({
             </li>
           ))}
         </ul>
+      ) : id === "impact" ? (
+        <ul className="who-box__proofs">
+          {who.impact.map((item) => {
+            const point = proof(item);
+            return (
+              <li key={item} className="who-box__proof">
+                {point ? (
+                  <>
+                    <span className="who-box__figure">{point.figure}</span>
+                    <span>{point.what}</span>
+                    {point.proves ? (
+                      <span className="who-box__proves">
+                        <b>{L.proves}</b> {point.proves}
+                      </span>
+                    ) : null}
+                  </>
+                ) : (
+                  <span>{item}</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       ) : (
-        <ul className="eric-section__list">
+        <ul className="who-box__bullets">
           {who[id].map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -376,6 +395,8 @@ function PresenceTabInner({
       )}
     </WhoBox>
   );
+  const editingList = editing && editing !== "direction" ? editing : null;
+  const listHeading = (id: ListBoxId) => P[id].heading;
 
   return (
     <div className="eric-presence eric-presence--banner">
@@ -441,6 +462,31 @@ function PresenceTabInner({
           <Input multiline label={L.roleDetail} {...field("roleDetail")} />
           <Input multiline label={L.statement} {...field("direction")} />
         </Editor>
+      </Sheet>
+
+      <Sheet
+        open={editingList !== null}
+        onClose={cancel}
+        label={editingList ? listHeading(editingList) : ""}
+        className="sheet--modal north-star-edit"
+        // Closing, focus goes back to that card's Edit, or its Add.
+        returnFocusTo={() =>
+          document.getElementById(`who-${lastEdited.current}-heading`)?.closest(".who-box")?.querySelector<HTMLElement>("button") ?? null
+        }
+      >
+        {editingList ? (
+          <>
+            <button type="button" className="lite-modal__close" title={L.cancel} onClick={cancel}>
+              <Icon name="close" size={20} />
+              <span className="u-visually-hidden">{L.cancel}</span>
+            </button>
+            <h2 className="lite-modal__title">{listHeading(editingList)}</h2>
+            <p className="lite-modal__lede">{L.empty[editingList].why}</p>
+            <Editor onSave={() => save(editingList)} onCancel={cancel} canSave>
+              <Input multiline label={listHeading(editingList)} hint={L.perLine} {...field("list")} />
+            </Editor>
+          </>
+        ) : null}
       </Sheet>
 
       <section className="presence-col" aria-labelledby="presence-where">
