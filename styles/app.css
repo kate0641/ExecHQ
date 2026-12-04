@@ -31806,6 +31806,17 @@ ul.north__upload {
   outline-offset: var(--focus-ring-offset);
 }
 
+/* Step 1's choices, every one the same size: the three kinds stacked (three across on the
+   desktop), the kinds of each in two columns. */
+.ework__formats .chip-group__options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+}
+
+[data-viewport="web"] .ework__targets .chip-group__options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 /* The desktop: the builder on the left, the draft on the right. */
 .ework__split {
   display: grid;

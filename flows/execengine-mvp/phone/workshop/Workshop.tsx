@@ -427,6 +427,7 @@ export function Workshop() {
               labelHidden
               options={KINDS}
               details={KIND_DETAILS}
+              equalWidth
               value={one(target)}
               onChange={(chosen) => {
                 const t = (chosen[0] as Kind) ?? "";
@@ -435,7 +436,7 @@ export function Workshop() {
               }}
               className="ework__targets"
             />
-            {target ? <ChipGroup label={COPY.kind} options={FORMATS[target]} value={one(format)} onChange={(chosen) => setFormat(chosen[0] ?? "")} /> : null}
+            {target ? <ChipGroup label={COPY.kind} options={FORMATS[target]} equalWidth value={one(format)} onChange={(chosen) => setFormat(chosen[0] ?? "")} className="ework__formats" /> : null}
           </>,
           COPY.forMissing
         )}
