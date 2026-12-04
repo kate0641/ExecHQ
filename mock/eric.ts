@@ -753,7 +753,7 @@ export const INSIGHTS_COPY = {
     onDeadlines: "On your deadlines",
     saveDeadlineName: (title: string) => `Save to Your deadlines: ${title}`,
     deadlines: "Your deadlines",
-    deadlinesEmpty: "Nothing here yet. Save an opportunity with a deadline and it shows here, soonest first.",
+    deadlinesEmpty: "Save an opportunity with a deadline and it shows here.",
     done: "Done",
     remove: (title: string) => `Remove ${title} from your deadlines`,
     /** In the strip, one she started a draft for opens the draft (Kate 3 Dec). */
