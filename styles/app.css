@@ -33138,6 +33138,26 @@ ul.ewr-tiles {
   color: var(--color-text-inverse-muted);
 }
 
+/* Wider than the phone, the arrow runs most of the way from her role today to where she's headed:
+   a line that leads into the arrow's own head. */
+[data-viewport="tablet"] .ns-arrow__icon,
+[data-viewport="web"] .ns-arrow__icon {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  margin-inline: var(--space-lg);
+}
+
+[data-viewport="tablet"] .ns-arrow__icon::before,
+[data-viewport="web"] .ns-arrow__icon::before {
+  content: "";
+  flex: 1;
+  height: var(--border-width-medium);
+  margin-inline-end: calc(var(--space-2xs) * -1);
+  border-radius: var(--radius-pill);
+  background-color: currentColor;
+}
+
 /* ExecEngine MVP: Presence on the phone is the desktop's in one column. */
 [data-viewport="mobile"] .mvp-presence .eric-presence--banner {
   grid-template-columns: minmax(0, 1fr);
