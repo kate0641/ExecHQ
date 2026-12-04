@@ -1,7 +1,6 @@
 "use client";
 
 import { type Dispatch, type ReactNode, type SetStateAction, useState } from "react";
-import { shortCapsDate } from "@/components/dates";
 import { Button } from "@/components/primitives/Button";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
@@ -199,7 +198,7 @@ export function InsightsTab({
         <h2 className="eric-panel__heading" id={headingId}>
           Insights & Opportunities
         </h2>
-        <p className="eric-section__text">{F.lead(shortCapsDate(loop.today))}</p>
+        <p className="eric-section__text">{F.lead}</p>
       </div>
       <p className="insights-feed__how">{F.how}</p>
 
