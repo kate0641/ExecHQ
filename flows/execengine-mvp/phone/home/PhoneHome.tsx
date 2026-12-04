@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Button } from "@/components/primitives/Button";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
+import { useViewport } from "@/lib/viewport-context";
 import { INSIGHTS_COPY, OPPORTUNITIES, type Opportunity } from "@/mock/eric";
 import { sectionHref } from "@/flows/execengine-mvp/sections";
 import { CheckInChat } from "./CheckInChat";
@@ -48,9 +49,22 @@ export function HomeToday() {
   const today = HOME_DAYS[day];
   const date = dayDate(day);
   const awaiting = useAwaiting();
+  // On the desktop (Kate, 4 Dec): the moves side by side, and Upcoming beside Awaiting Feedback.
+  const desk = useViewport().viewport === "web";
+  const moveCards = today.moves.map((move, i) => (
+    <MoveCard
+      key={i}
+      move={move}
+      date={date}
+      done={move.kind === "check-in" && record.doneDays.includes(day)}
+      onCheckIn={() => setCheckInOpen(true)}
+      onReview={() => setReviewOpen(true)}
+      onDetails={(o, top) => setDetails({ o, top })}
+    />
+  ));
 
   return (
-    <div className="ehome" key={day}>
+    <div className={desk ? "ehome ehome--desk" : "ehome"} key={day}>
       <header className="ehome__head">
         <h1 className="ehome__greeting">{today.greeting}</h1>
         <p className="ehome__on-tap">{today.note ?? C.onTap}</p>
@@ -82,22 +96,18 @@ export function HomeToday() {
         <h2 className="ehome__section-title" id="ehome-moves">
           {C.movesHeading}
         </h2>
-        <Carousel
-          label={C.movesLabel}
-          cards={today.moves.map((move, i) => (
-            <MoveCard
-              key={i}
-              move={move}
-              date={date}
-              done={move.kind === "check-in" && record.doneDays.includes(day)}
-              onCheckIn={() => setCheckInOpen(true)}
-              onReview={() => setReviewOpen(true)}
-              onDetails={(o, top) => setDetails({ o, top })}
-            />
-          ))}
-        />
+        {desk ? (
+          <ul className="ehome-desk-moves" aria-label={C.movesLabel}>
+            {moveCards.map((card, i) => (
+              <li key={i}>{card}</li>
+            ))}
+          </ul>
+        ) : (
+          <Carousel label={C.movesLabel} cards={moveCards} />
+        )}
       </section>
 
+      <div className="ehome__after">
       <section className="ehome__upcoming" aria-labelledby="ehome-upcoming">
         <h2 className="ehome__section-title" id="ehome-upcoming">
           {C.upcoming}
@@ -126,6 +136,7 @@ export function HomeToday() {
           <p className="ehome__empty">{C.completedEmpty}</p>
         )}
       </section>
+      </div>
 
       <OpportunityTakeover o={details?.o ?? null} top={details?.top} onClose={() => setDetails(null)} />
 

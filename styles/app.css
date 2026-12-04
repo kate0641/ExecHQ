@@ -32491,7 +32491,77 @@ ul.ewr-tiles {
   padding-block-start: var(--space-3xl);
 }
 
-/* Home on the desktop is the phone's, in a column, until stage 2 gives it a layout of its own. */
+/* Home on the desktop (stage 2): Erik's Home, laid out for the width. The greeting and the
+   insight of the day across the top, the day's moves side by side, then Upcoming beside
+   Awaiting Feedback. */
 .mvp-desk__home {
-  max-width: 40rem;
+  max-width: 72rem;
+}
+
+.ehome--desk {
+  padding-block-start: 0;
+}
+
+.ehome--desk .ehome__quote blockquote {
+  max-width: 44rem;
+}
+
+.ehome-desk-moves {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ehome-desk-moves > li {
+  display: flex;
+  min-width: 0;
+}
+
+.ehome-desk-moves .feed-card__body {
+  flex: 1;
+}
+
+.ehome-desk-moves .feed-card__actions {
+  margin-block-start: auto;
+}
+
+.ehome__after {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.ehome__after > section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* The phone keeps one column, as Erik drew it. */
+.ehome:not(.ehome--desk) .ehome__after {
+  display: contents;
+}
+
+/* Insights' deadline strip on the desktop: the opened deadline, then Mark submitted and Remove
+   under it, as on Home (Erik's, Kate 4 Dec). */
+.mvp-desk .feed-deadline-strip__card > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mvp-desk .feed-deadline-strip__card > .ehome-deadline__actions {
+  grid-column: 1;
+  margin-block-start: var(--space-xs);
+}
+
+/* No chat in V1, but the weekly check-in and Log what happened are short chats of their own
+   (Erik's, Kate 4 Dec): they open in the advisor's drawer, which the Main Hub's rule hides. */
+.prototype:has(.mvp-desk) .concierge-host.north-agent,
+.prototype:has(.mvp-phone) .concierge-host.north-agent {
+  display: block;
 }

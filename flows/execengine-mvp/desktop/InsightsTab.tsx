@@ -2,6 +2,7 @@
 
 import { type Dispatch, type ReactNode, type SetStateAction, useState } from "react";
 import { Button } from "@/components/primitives/Button";
+import { HOME_COPY } from "@/flows/execengine-mvp/phone/home/home-days";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
 import { useLoop } from "@/lib/loop-store";
@@ -119,7 +120,9 @@ export function InsightsTab({
   });
   items.splice(AT_ONCE);
   // Her deadlines, soonest first.
+  // One she marked submitted has left for Awaiting Feedback on Home (Erik's, Kate 4 Dec).
   const mine = deadlines
+    .filter((d) => !d.done)
     .map((d) => OPPORTUNITIES.find((o) => o.id === d.id))
     .filter((o): o is Opportunity => Boolean(o))
     .sort((a, b) => time(a.dueOn) - time(b.dueOn));
@@ -137,6 +140,11 @@ export function InsightsTab({
         all.some((d) => d.id === o.id) ? all.map((d) => (d.id === o.id ? { ...d, drafted: true } : d)) : [...all, { id: o.id, done: false, drafted: true }]
       );
     onPitch(o);
+  };
+  /** Sent: it leaves the strip for Awaiting Feedback on Home, where she can log how it went. */
+  const markSubmitted = (id: string) => {
+    if (openId === id) setOpenId(null);
+    onDeadlines((all) => all.map((d) => (d.id === id ? { ...d, done: true } : d)));
   };
   const isDrafted = (id: string) => deadlines.some((d) => d.id === id && d.drafted);
   const open = openId ? mine.find((o) => o.id === openId) : undefined;
@@ -242,9 +250,17 @@ export function InsightsTab({
           <p className="eric-section__text">{F.deadlinesEmpty}</p>
         )}
         {open ? (
-          <ul className="feed-deadline-strip__card" id="feed-deadline-card" aria-label={F.deadlineCard(open.name)}>
-            {oppCard(open)}
-          </ul>
+          <div className="feed-deadline-strip__card" id="feed-deadline-card">
+            <ul aria-label={F.deadlineCard(open.name)}>{oppCard(open)}</ul>
+            <div className="ehome-deadline__actions">
+              <Button variant="secondary" size="sm" onClick={() => markSubmitted(open.id)} aria-label={HOME_COPY.markSubmittedName(open.name)}>
+                {HOME_COPY.markSubmitted}
+              </Button>
+              <button type="button" className="link" onClick={() => toggleDeadline(open.id)} aria-label={HOME_COPY.removeName(open.name)}>
+                {HOME_COPY.remove}
+              </button>
+            </div>
+          </div>
         ) : null}
       </section>
 
