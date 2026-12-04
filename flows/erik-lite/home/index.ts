@@ -1,1 +1,1 @@
-export { LiteHome } from "./LiteHome";
+export { ErikHome as LiteHome } from "./ErikHome";

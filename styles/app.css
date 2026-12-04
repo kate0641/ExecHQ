@@ -28305,6 +28305,7 @@ ul.north__upload {
 .lite-bar__menu:focus-visible,
 .lite-menu__close:focus-visible,
 .lite-bar__logo:focus-visible,
+.lite-bar__me:focus-visible,
 .lite-menu__link:focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
@@ -29961,4 +29962,1947 @@ ul.north__upload {
 
 [data-viewport="mobile"] .guide.exec-split .north__deeper-note {
   display: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Erik Lite's Home (Erik, 3 Dec): mobile first. A greeting, the insight of the
+   day, then Your Next Moves, cards in a carousel she swipes through, with dots
+   under them. The other sections wait on their phone versions.
+   --------------------------------------------------------------------------- */
+.ehome {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  /* The page's sides come from the chrome around it. */
+  padding: var(--space-lg) 0 var(--space-3xl);
+}
+
+.ehome__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.ehome__greeting {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  color: var(--color-text-primary);
+}
+
+.ehome__on-tap {
+  margin: 0;
+  font-size: var(--text-md);
+  color: var(--color-text-secondary);
+}
+
+.ehome__eyebrow,
+.ehome-card__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: 0;
+  font-family: var(--type-eyebrow-font);
+  font-size: var(--type-eyebrow-size);
+  font-weight: var(--type-eyebrow-weight);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+/* The insight of the day: a passage from one of today's reads, in the serif. */
+.ehome__insight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+}
+
+.ehome__insight .ehome__eyebrow {
+  color: var(--color-accent-on-inverse);
+}
+
+.ehome__quote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+}
+
+.ehome__quote blockquote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+}
+
+.ehome__quote figcaption {
+  font-size: var(--text-sm);
+  color: var(--color-text-inverse-muted);
+}
+
+.ehome__quote cite {
+  font-style: normal;
+}
+
+.ehome__insight-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.ehome__insight .link {
+  color: var(--color-text-inverse);
+}
+
+.ehome__more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+}
+
+.ehome__section-title {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+}
+
+/* Your Next Moves: one card in view, the next peeking in at the edge. */
+.ehome-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.ehome-carousel__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 88%;
+  gap: var(--space-sm);
+  margin: 0 calc(var(--space-screen-side) * -1);
+  padding: var(--space-3xs) var(--space-screen-side) var(--space-sm);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--space-screen-side);
+  scrollbar-width: none;
+}
+
+/* A shared list reset clears side padding on lists; the track needs its own. */
+.ehome .ehome-carousel__track {
+  padding-inline: var(--space-screen-side);
+}
+
+.ehome-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.ehome-carousel__item {
+  display: flex;
+  scroll-snap-align: start;
+}
+
+.ehome-carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2xs);
+}
+
+.ehome-carousel__dot {
+  width: var(--space-sm);
+  height: var(--space-sm);
+  padding: 0;
+  border: var(--border-width-medium) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.ehome-carousel__dot[aria-current="true"] {
+  border-color: var(--color-text-primary);
+  background-color: var(--color-text-primary);
+}
+
+.ehome-carousel__dot:focus-visible {
+  outline: var(--border-width-medium) solid var(--color-focus);
+  outline-offset: var(--border-width-medium);
+}
+
+/* A next move: what it is, why, and its one button at the foot. */
+.ehome-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-raised);
+  box-shadow: var(--shadow-sm);
+}
+
+.ehome-card > p,
+.ehome-card > h3 {
+  margin: 0;
+}
+
+.ehome-card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  color: var(--color-text-primary);
+}
+
+.ehome-card__body,
+.ehome-card__why {
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.ehome-card__tag {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.ehome-card__name {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.ehome-card__fact,
+.ehome-card__time,
+.ehome-card__done {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.ehome-card__done {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.ehome-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: auto;
+  padding-top: var(--space-xs);
+}
+
+/* The check-in leads its day, so its card has the stronger edge. */
+.ehome-card--check-in {
+  border-color: var(--color-border-strong);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ehome > * {
+    animation: lite-build-in var(--duration-slow) var(--easing-standard) both;
+  }
+
+  .ehome > :nth-child(2) { animation-delay: 80ms; }
+  .ehome > :nth-child(3) { animation-delay: 160ms; }
+
+  .ehome-carousel__track {
+    scroll-behavior: smooth;
+  }
+}
+
+/* A section before its phone version. */
+.ehome--section {
+  gap: var(--space-md);
+}
+
+/* ---- Erik Lite Home, second pass (Erik, 3 Dec) ------------------------------------------ */
+
+/* The navigation's floating Ask or go pill is not on Erik Lite's Home: its menu is the way round. */
+.device__screen:has(.ehome) .concierge-host:has(> .concierge-host__pill) {
+  display: none;
+}
+
+/* The next moves wear Insights' feed card, with a little more lift. */
+.ehome-move {
+  flex: 1;
+  box-shadow: var(--shadow-md);
+}
+
+.ehome-move__image {
+  aspect-ratio: 2 / 1;
+}
+
+/* The check-in leads its day: its picture is the dark one, like the insight's. */
+.ehome-move__image--check-in {
+  background-color: var(--color-surface-inverse);
+  color: var(--color-accent-on-inverse);
+}
+
+.ehome-move__image--signals {
+  background-color: var(--color-image-read);
+}
+
+.ehome-move__image--deadline {
+  background-color: var(--color-image-article);
+}
+
+.ehome-move__image--win {
+  background-color: var(--color-image-podcast);
+}
+
+.ehome-move.is-done .ehome-move__image {
+  background-color: var(--color-surface-sunken);
+  color: var(--color-text-secondary);
+}
+
+
+.ehome-move .feed-card__desc {
+  font-size: var(--text-md);
+}
+
+.ehome-sheet__close {
+  display: grid;
+  margin: 0 0 var(--space-xs) auto;
+  place-items: center;
+  inline-size: var(--button-target);
+  block-size: var(--button-target);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-raised);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.ehome-sheet__close:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Upcoming and Completed. */
+.ehome__sub-title {
+  margin: 0 0 var(--space-sm);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.ehome__lead,
+.ehome__empty {
+  margin: 0 0 var(--space-sm);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.ehome__empty {
+  padding: var(--space-md);
+  border: var(--border-width-thin) dashed var(--color-border-strong);
+  border-radius: var(--radius-card);
+}
+
+.ehome-deadlines__list,
+.ehome-done {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A deadline: its date as a calendar leaf, then what it is and how long is left. */
+.ehome-deadline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-raised);
+}
+
+.ehome-deadline__date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: calc(var(--space-xl) * 1.75);
+  margin: 0;
+  overflow: hidden;
+  align-self: start;
+  border: var(--border-width-thin) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-raised);
+}
+
+.ehome-deadline__date span {
+  align-self: stretch;
+  padding-block: var(--space-3xs);
+  background-color: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-wide);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.ehome-deadline__date b {
+  padding-block: var(--space-2xs);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+}
+
+.ehome-deadline__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+}
+
+.ehome-deadline__text > p {
+  margin: 0;
+}
+
+.ehome-deadline__name,
+.ehome-done__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  color: var(--color-text-primary);
+}
+
+.ehome-deadline__what,
+.ehome-done__detail {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.ehome-deadline__left,
+.ehome-deadline__status,
+.ehome-done__logged {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.ehome-deadline__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-2xs);
+}
+
+.ehome-deadline__actions .link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+/* Something done: its kind as an icon, what it was, and Log what happened. */
+.ehome-done__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-raised);
+}
+
+.ehome-done__icon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--button-target);
+  block-size: var(--button-target);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-image-event);
+  color: var(--color-text-primary);
+}
+
+.ehome-done__icon--post {
+  background-color: var(--color-image-article);
+}
+
+.ehome-done__icon--event {
+  background-color: var(--color-image-podcast);
+}
+
+.ehome-done__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+}
+
+.ehome-done__item.is-logged {
+  background-color: var(--color-surface-sunken);
+}
+
+/* What she logged, in the Library until its phone version. */
+
+
+
+
+/* The log chat: what it's about, on top. */
+.log-chat__about {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  margin: 0 0 var(--space-sm);
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-sunken);
+  font-size: var(--text-sm);
+}
+
+.log-chat__about span {
+  color: var(--color-text-secondary);
+}
+
+/* Next to a taller opportunity, a move's picture takes up the extra height. */
+.ehome-move:not(.ehome-move--opportunity) .feed-card__media {
+  display: flex;
+  flex: 1;
+}
+
+.ehome-move:not(.ehome-move--opportunity) .ehome-move__image {
+  flex: 1;
+  aspect-ratio: auto;
+  min-block-size: calc(var(--space-3xl) * 2);
+}
+
+.ehome-move:not(.ehome-move--opportunity) .ehome-move__image .icon {
+  inline-size: var(--space-3xl);
+  block-size: var(--space-3xl);
+}
+
+.ehome-move:not(.ehome-move--opportunity) .feed-card__body {
+  flex: none;
+}
+
+/* ---- Erik Lite: Insights & Opportunities as a feed (Erik, 3 Dec) ------------------------- */
+
+.efeed__filters {
+  display: flex;
+  gap: var(--space-2xs);
+  margin: 0 calc(var(--space-screen-side) * -1);
+  padding: var(--space-3xs) var(--space-screen-side);
+  border: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.efeed__filters::-webkit-scrollbar {
+  display: none;
+}
+
+.efeed__filter {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-block-size: var(--button-target);
+  padding: 0 var(--space-sm);
+  border: var(--border-width-thin) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-raised);
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.efeed__filter:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.efeed__filter[aria-pressed="true"] {
+  border-color: var(--color-text-primary);
+  background-color: var(--color-text-primary);
+  color: var(--color-surface-raised);
+}
+
+.efeed__filter:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.efeed__count {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  opacity: 0.8;
+}
+
+.efeed__days {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* The day, as a stamp that stays at the top while its picks scroll under it. */
+.efeed__date {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  margin: 0;
+  padding: var(--space-xs) 0;
+  border-block-end: var(--border-width-thin) solid var(--color-border);
+  background-color: var(--color-surface);
+  font-family: var(--type-eyebrow-font);
+  font-size: var(--type-eyebrow-size);
+  font-weight: var(--type-eyebrow-weight);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.efeed__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A pick: a row of the feed, with a line between, not a card. */
+.efeed__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-md) 0;
+  border-block-end: var(--border-width-thin) solid var(--color-border);
+}
+
+.efeed__item > p,
+.efeed__item > h3 {
+  margin: 0;
+}
+
+.efeed__stamp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.efeed__kind {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  margin: 0;
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-image-read);
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+}
+
+.efeed__kind--pitch {
+  background-color: var(--color-image-event);
+}
+
+.efeed__kind--post {
+  background-color: var(--color-image-article);
+}
+
+.efeed__kind--attend {
+  background-color: var(--color-image-podcast);
+}
+
+.efeed__match {
+  margin-inline-start: auto;
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.efeed__title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  color: var(--color-text-primary);
+}
+
+.efeed__source {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.efeed__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs) var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+}
+
+.efeed__meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+}
+
+.efeed__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  padding-block-start: var(--space-2xs);
+}
+
+.efeed__end {
+  margin: 0;
+  font-size: var(--text-sm);
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+/* A read, opened in the sheet. */
+.efeed-read {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.efeed-read > * {
+  margin: 0;
+}
+
+.efeed-read__title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.efeed-read__standfirst {
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.efeed-read__passage {
+  padding-inline-start: var(--space-sm);
+  border-inline-start: var(--border-width-thick) solid var(--color-border-strong);
+  font-family: var(--font-serif);
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+}
+
+/* Its one tag: Top Move has a star in front. */
+.ehome-move__top {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+}
+
+/* The date that matters, under why it fits; how long a move takes, beside its button. */
+.ehome-move__date,
+.ehome-move__time {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.ehome-move__time {
+  font-weight: var(--weight-regular);
+  color: var(--color-text-secondary);
+}
+
+/* See all the details: the whole screen, its buttons held at the foot. */
+.ehome-takeover .sheet__panel {
+  block-size: 100%;
+  max-height: 100%;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+.ehome-takeover .sheet__grab {
+  display: none;
+}
+
+.ehome-takeover__bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-sm) var(--space-screen-side) 0;
+}
+
+.ehome-takeover__bar .ehome-sheet__close {
+  margin: 0;
+}
+
+.ehome-takeover__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-screen-side) var(--space-lg);
+  overflow-y: auto;
+}
+
+.ehome-takeover__body > * {
+  flex: none;
+  margin: 0;
+}
+
+.ehome-takeover__body .feed-card__media {
+  align-self: stretch;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.ehome-takeover__title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.ehome-takeover__desc {
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.ehome-takeover__body .feed-card__why {
+  align-self: stretch;
+}
+
+.ehome-takeover__foot {
+  flex: none;
+  padding: var(--space-sm) var(--space-screen-side) var(--space-md);
+  border-block-start: var(--border-width-thin) solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.ehome-takeover__foot .feed-card__actions {
+  padding: 0;
+}
+
+/* Erik Lite's bar steps aside as she scrolls down, and drops back in as she scrolls up (Erik, 3 Dec). */
+.lite-bar--erik {
+  position: relative;
+  z-index: 1;
+}
+
+.lite-bar--erik.is-tucked {
+  margin-block-start: calc(var(--lite-bar-height) * -1);
+  transform: translateY(-100%);
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lite-bar--erik {
+    transition:
+      margin-block-start var(--duration-base) var(--easing-standard),
+      transform var(--duration-base) var(--easing-standard),
+      visibility 0s linear 0s;
+  }
+
+  .lite-bar--erik.is-tucked {
+    transition:
+      margin-block-start var(--duration-base) var(--easing-exit),
+      transform var(--duration-base) var(--easing-exit),
+      visibility 0s linear var(--duration-base);
+  }
+}
+
+/* In the feed, as on the cards: the key date stands out, the actions fill the row. */
+.efeed__meta {
+  font-weight: var(--weight-semibold);
+}
+
+.efeed__actions {
+  align-self: stretch;
+}
+
+
+/* As in Safari: while Erik Lite's bar is tucked away, the address bar shrinks to a line of small
+   text and the toolbar drops off the foot, giving the page the room (Erik, 3 Dec). Only on Erik
+   Lite, whose bar sets it. */
+.device__display:has(.lite-bar--erik.is-tucked) .browser-bar--address {
+  height: var(--space-lg);
+}
+
+.device__display:has(.lite-bar--erik.is-tucked) .browser-bar--address .browser-bar__pill {
+  height: var(--space-lg);
+  justify-content: center;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.device__display:has(.lite-bar--erik.is-tucked) .browser-bar--address .icon {
+  display: none;
+}
+
+.device__display:has(.lite-bar--erik.is-tucked) .browser-bar--address .browser-bar__address {
+  font-size: var(--text-xs);
+  color: var(--color-text-primary);
+}
+
+.device--mobile .device__display:has(.lite-bar--erik.is-tucked) > .device__bottom {
+  height: var(--space-lg);
+}
+
+.device__display:has(.lite-bar--erik.is-tucked) .browser-bar--toolbar {
+  max-height: 0;
+  padding-top: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .device__display:has(.lite-bar--erik) .browser-bar--address,
+  .device__display:has(.lite-bar--erik) .browser-bar--address .browser-bar__pill,
+  .device__display:has(.lite-bar--erik) > .device__bottom {
+    transition:
+      height var(--duration-base) var(--easing-standard),
+      background-color var(--duration-base) var(--easing-standard);
+  }
+
+  .device__display:has(.lite-bar--erik) .browser-bar--toolbar {
+    transition: opacity var(--duration-fast) var(--easing-standard);
+  }
+}
+
+/* Awaiting Feedback's View all, and the full list it opens. */
+.ehome-done__all {
+  margin-block-start: var(--space-sm);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.ehome-done--all {
+  align-self: stretch;
+}
+
+.ehome-done__item .ehome-deadline__actions .link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+/* ---- Erik Lite: Presence & Signal Data on the phone (Erik, 3 Dec) ---- */
+.epres {
+  gap: var(--space-xl);
+}
+
+.epres__quote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+}
+
+.epres__roles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  margin: 0;
+  padding-block-start: var(--space-sm);
+  border-block-start: var(--border-width-thin) solid var(--color-text-inverse-muted);
+}
+
+.epres__roles dt {
+  font-size: var(--text-xs);
+  color: var(--color-text-inverse-muted);
+}
+
+.epres__roles dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+}
+
+.epres__edit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  align-self: flex-start;
+}
+
+.ehome__insight .epres__edit-link {
+  color: var(--color-text-inverse);
+}
+
+.epres__edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.epres__edit--inverse {
+  padding: var(--space-sm);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-raised);
+  color: var(--color-text-primary);
+}
+
+.epres__where {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.epres__where > .ehome__lead {
+  margin-block-start: calc(var(--space-sm) * -1);
+}
+
+.epres__where > .btn {
+  align-self: flex-start;
+}
+
+.epres__win,
+.epres__read {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-sunken);
+}
+
+.epres__win p,
+.epres__read p {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.epres__win {
+  border: var(--border-width-thin) solid var(--color-border-strong);
+  background-color: var(--color-surface-raised);
+}
+
+.epres__tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.epres__tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  padding: var(--space-sm);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-raised);
+}
+
+.epres__tile.is-empty {
+  border-style: dashed;
+  border-color: var(--color-border-strong);
+  background-color: transparent;
+}
+
+.epres__value {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  color: var(--color-text-primary);
+}
+
+.epres__label {
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+}
+
+.epres__grew {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.epres__grew--none {
+  font-weight: var(--weight-regular);
+}
+
+.epres__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+}
+
+.epres__form .ehome__lead {
+  margin: 0;
+}
+
+.epres__good {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+}
+
+.epres__missing .link {
+  font-size: inherit;
+}
+
+.epres__none {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+.epres__none p {
+  margin: 0;
+}
+
+
+
+.epres__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.epres__roles dd.is-empty {
+  font-family: var(--font-body);
+  font-weight: var(--weight-regular);
+  font-style: italic;
+  color: var(--color-text-inverse-muted);
+}
+
+/* View Who You Are: the card's foot, which opens it downward. */
+.epres__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  min-block-size: var(--button-target);
+  margin: 0 calc(var(--space-md) * -1) calc(var(--space-md) * -1);
+  padding: 0 var(--space-md);
+  border: 0;
+  border-block-start: var(--border-width-thin) solid var(--color-text-inverse-muted);
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  background: none;
+  color: var(--color-text-inverse);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.epres__toggle:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: calc(var(--focus-ring-offset) * -1);
+}
+
+/* ---- Erik Lite: the Workshop, Eric 12/2's Growth Advisor on the phone (Erik, 3 Dec) ---- */
+.ework__builder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-md);
+  scroll-margin-block-start: var(--space-md);
+}
+
+.ework__builder .ehome__section-title {
+  margin: 0;
+}
+
+
+
+.ework__go {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.ework__build {
+  inline-size: 100%;
+}
+
+.ework__missing {
+  font-size: var(--text-sm);
+  color: var(--color-feedback-danger-text);
+}
+
+.ework__missing:empty {
+  display: none;
+}
+
+.ework__waiting {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+}
+
+.ework__waiting-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+.ework-draft__bar {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ework-draft__changed {
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--color-text-secondary);
+}
+
+.ework-draft__doc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  align-self: stretch;
+  padding: var(--space-md);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-raised);
+}
+
+.ework-draft__doc p {
+  margin: 0;
+  font-size: var(--text-md);
+  line-height: var(--leading-relaxed);
+}
+
+.ework-draft__used {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.ework-draft__revise {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  align-self: stretch;
+  padding-block-start: var(--space-md);
+  border-block-start: var(--border-width-thin) solid var(--color-border);
+}
+
+.ework-draft__foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.ework-draft__foot .btn {
+  inline-size: 100%;
+}
+
+.ework-draft__kept {
+  font-size: var(--text-xs);
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.ework-draft__kept:empty {
+  display: none;
+}
+
+/* More details, at the right of a card's or a feed row's actions (Erik, 3 Dec). */
+.ehome-move__more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+/* The Workshop's steps (Erik, 3 Dec): one open, the done ones folded to a line, the rest ahead. */
+.ework__builder {
+  gap: 0;
+}
+
+.ework__builder > .ehome__section-title {
+  margin-block-end: var(--space-sm);
+}
+
+.ework__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-block: var(--space-md);
+  border-block-start: var(--border-width-thin) solid var(--color-border);
+}
+
+.ework__step:last-child {
+  padding-block-end: 0;
+}
+
+.ework__step-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.ework__step-title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  color: var(--color-text-primary);
+}
+
+.ework__step-title:focus {
+  outline: none;
+}
+
+.ework__step-title:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.ework__step-label {
+  font-family: var(--type-eyebrow-font);
+  font-size: var(--type-eyebrow-size);
+  font-weight: var(--type-eyebrow-weight);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.ework__step.is-done .ework__step-title {
+  font-size: var(--text-md);
+}
+
+.ework__step.is-ahead .ework__step-title {
+  font-size: var(--text-md);
+  color: var(--color-text-secondary);
+}
+
+.ework__change {
+  flex: none;
+  font-size: var(--text-sm);
+}
+
+.ework__summary {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.ework__from {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2xs) var(--space-xs);
+  margin: 0 0 var(--space-sm);
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-sunken);
+  font-size: var(--text-sm);
+}
+
+.ework__from > span {
+  flex: 1;
+  min-inline-size: 60%;
+}
+
+.ework__from-due {
+  display: block;
+  color: var(--color-text-secondary);
+}
+
+.ework-draft__for {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+/* Tell ExecEngine in your words: the draft's full width, growing as she types. */
+.ework-draft__note {
+  align-self: stretch;
+}
+
+.ework-draft__note textarea {
+  min-block-size: 0;
+  overflow: hidden;
+  resize: none;
+}
+
+/* ---- Erik Lite: the Content Library on the phone (Erik, 3 Dec) ---- */
+.elib__head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-block-start: var(--space-xs);
+}
+
+.elib__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+ul.elib__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.elib__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-raised);
+}
+
+.elib__row:has(.elib__open:hover) {
+  border-color: var(--color-border-strong);
+}
+
+.elib__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--button-target);
+  block-size: var(--button-target);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-sunken);
+  color: var(--color-text-primary);
+}
+
+.elib__icon--big {
+  inline-size: calc(var(--button-target) * 1.25);
+  block-size: calc(var(--button-target) * 1.25);
+}
+
+.elib__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3xs);
+  min-inline-size: 0;
+}
+
+.elib__eyebrow {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+/* The title is the row's button; its hit area covers the whole row. */
+.elib__open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  text-align: start;
+  cursor: pointer;
+}
+
+.elib__open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+
+.elib__open:focus-visible {
+  outline: none;
+}
+
+.elib__open:focus-visible::after {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.elib__lead {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Log what happened sits over the row's hit area, so it can be pressed on its own. */
+.elib__log {
+  position: relative;
+  z-index: 1;
+  margin-block-start: var(--space-2xs);
+}
+
+.elib__chevron {
+  align-self: center;
+  color: var(--color-text-secondary);
+}
+
+.elib-view__sub {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+.elib-view__log {
+  align-self: stretch;
+}
+
+.elib-view__log dl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: var(--space-xs) 0 0;
+}
+
+.elib-view__log dt {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.elib-view__log dd {
+  margin: var(--space-3xs) 0 0;
+  font-size: var(--text-md);
+}
+
+.elib-view__note {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.elib-view__foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.elib-view__foot .btn {
+  inline-size: 100%;
+}
+
+/* The card and, open, Who You Are under it: one piece (Erik, 3 Dec). */
+.epres__card {
+  display: flex;
+  flex-direction: column;
+}
+
+.epres__card.is-open .epres__statement {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.epres__card.is-open .epres__toggle {
+  border-radius: 0;
+}
+
+/* Who You Are, open: on white, with a dark edge, so it reads lighter than the card above. */
+.epres__who {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: var(--border-width-thin) solid var(--color-text-primary);
+  border-block-start: 0;
+  border-end-start-radius: var(--radius-card);
+  border-end-end-radius: var(--radius-card);
+  background-color: var(--color-surface-raised);
+}
+
+.epres__who[hidden] {
+  display: none;
+}
+
+.epres__who-lead {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.epres__box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.epres__box.is-empty {
+  border-style: dashed;
+  border-color: var(--color-border-strong);
+}
+
+.epres__box-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.epres__answer,
+.epres__example {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-primary);
+}
+
+.epres__example {
+  color: var(--color-text-secondary);
+}
+
+/* Her resume and LinkedIn, on the card: each a link to it in her Library. */
+.epres__files {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-block-start: var(--space-sm);
+  border-block-start: var(--border-width-thin) solid var(--color-text-inverse-muted);
+}
+
+.epres__files-label {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-inverse-muted);
+}
+
+.epres__files-none {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-style: italic;
+  color: var(--color-text-inverse-muted);
+}
+
+ul.epres__file-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.epres__file-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-block-size: var(--button-target);
+  padding: 0 var(--space-sm);
+  border: var(--border-width-thin) solid var(--color-text-inverse-muted);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-inverse);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.epres__file-links a:hover {
+  border-color: var(--color-text-inverse);
+}
+
+.epres__file-links a:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.epres__files-note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+ul.epres__file-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.epres__file-rows li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+}
+
+.epres__file-rows li > span {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.epres__edit--inverse > .btn {
+  align-self: flex-start;
+}
+
+/* Links in a light panel on the dark card keep the page's own colour. */
+.ehome__insight .epres__edit--inverse .link {
+  color: var(--color-text-primary);
+}
+
+/* -----------------------------------------------------------------------------
+   Erik Lite's Profile on the phone (Erik, 3 Dec): Eric 12/2's settings list in
+   one column. A card to Presence, then groups of rows, each label over its
+   value with the action at the right.
+   -------------------------------------------------------------------------- */
+.eprof {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.eprof--end {
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding-block: var(--space-xl);
+}
+
+.eprof__pointer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-sunken);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.eprof__pointer:hover b {
+  text-decoration: underline;
+}
+
+.eprof__disc {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--space-2xl);
+  block-size: var(--space-2xl);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-raised);
+}
+
+.eprof__pointer-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  min-width: 0;
+}
+
+.eprof__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.eprof__group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.eprof__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+.eprof__list {
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-raised);
+}
+
+.eprof__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-block-end: var(--border-width-thin) solid var(--color-border);
+}
+
+.eprof__row:last-child {
+  border-block-end: 0;
+}
+
+.eprof__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  min-width: 0;
+}
+
+.eprof__key {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.eprof__key--danger,
+.eprof__danger {
+  color: var(--color-feedback-danger-text);
+}
+
+.eprof__value {
+  font-size: var(--text-md);
+  overflow-wrap: anywhere;
+}
+
+.eprof__end {
+  flex: none;
+}
+
+.eprof__muted {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.eprof__line {
+  display: block;
+  margin-block-start: var(--space-3xs);
+}
+
+.eprof__code {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+.eprof__said {
+  display: block;
+  min-block-size: 1lh;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.eprof__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+
+.eprof__actions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+/* Sign out, on its own at the foot of Profile. */
+.eprof__sign-out {
+  align-self: center;
+  margin-block-start: var(--space-sm);
+}
+
+/* Erik Lite: her initials at the right of the bar, the way to Profile. */
+.lite-bar__me {
+  display: inline-grid;
+  place-items: center;
+  justify-self: end;
+  margin-inline-end: var(--space-xs);
+  width: var(--space-xl);
+  height: var(--space-xl);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.lite-bar__me:hover {
+  background-color: var(--color-surface-inverse-hover);
+}
+
+.lite-bar__me[aria-current="page"] {
+  box-shadow: 0 0 0 var(--border-width-thin) var(--color-device-screen), 0 0 0 calc(3 * var(--border-width-thin)) var(--color-surface-inverse);
 }

@@ -1,0 +1,101 @@
+import { useSyncExternalStore } from "react";
+
+/**
+ * Erik Lite's weekly check-in, as the system keeps it (Erik, 3 Dec): her answers to the four
+ * questions, how she rated her career, her next steps and ExecEngine, and anything she said. In
+ * the product it guides her next week of moves; here it is kept in this browser, so the check-in
+ * on Day 7 can go back over what she said on Day 1.
+ */
+const KEY = "exechq-erik-lite-check-in";
+
+export type Rating = "Good" | "Indifferent" | "Bad";
+
+export interface CheckInRecord {
+  /** Her answers to the four questions, by id, in her words. A skipped one is left out. */
+  answers: Record<string, string>;
+  ratings: Record<string, Rating>;
+  feedback?: string;
+  /** The days she finished a check-in on (1, 7, …). */
+  doneDays: number[];
+}
+
+const EMPTY: CheckInRecord = { answers: {}, ratings: {}, doneDays: [] };
+
+const listeners = new Set<() => void>();
+let cached: CheckInRecord | null = null;
+let raw = "";
+
+function read(): CheckInRecord {
+  if (cached) return cached;
+  try {
+    raw = window.localStorage.getItem(KEY) ?? "";
+    cached = raw ? { ...EMPTY, ...(JSON.parse(raw) as Partial<CheckInRecord>) } : EMPTY;
+  } catch {
+    cached = EMPTY;
+  }
+  return cached;
+}
+
+/** A finished check-in: what she answered now goes over what she said before. */
+export function saveCheckIn(day: number, update: Omit<CheckInRecord, "doneDays">) {
+  const was = read();
+  cached = {
+    answers: { ...was.answers, ...update.answers },
+    ratings: { ...was.ratings, ...update.ratings },
+    feedback: update.feedback ?? was.feedback,
+    doneDays: was.doneDays.includes(day) ? was.doneDays : [...was.doneDays, day],
+  };
+  try {
+    window.localStorage.setItem(KEY, JSON.stringify(cached));
+  } catch {
+    // Not being able to keep it is not worth failing over.
+  }
+  for (const listener of listeners) listener();
+}
+
+/** What she told onboarding's go deeper: her first check-in brings it back to check. Starts the
+ *  record afresh, as onboarding is where she starts. */
+export function seedCheckIn(answers: Record<string, string>) {
+  cached = { ...EMPTY, answers };
+  try {
+    window.localStorage.setItem(KEY, JSON.stringify(cached));
+  } catch {
+    // As below.
+  }
+  for (const listener of listeners) listener();
+}
+
+/** One answer, changed or added from Presence & Signal Data; empty takes it out. */
+export function saveAnswer(id: string, text: string) {
+  const was = read();
+  const answers = { ...was.answers };
+  if (text.trim()) answers[id] = text.trim();
+  else delete answers[id];
+  cached = { ...was, answers };
+  try {
+    window.localStorage.setItem(KEY, JSON.stringify(cached));
+  } catch {
+    // As below.
+  }
+  for (const listener of listeners) listener();
+}
+
+/** Back to before any check-in, for review. */
+export function resetCheckIns() {
+  cached = EMPTY;
+  try {
+    window.localStorage.removeItem(KEY);
+  } catch {
+    // As above.
+  }
+  for (const listener of listeners) listener();
+}
+
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
+
+export function useCheckIns(): CheckInRecord {
+  return useSyncExternalStore(subscribe, read, () => EMPTY);
+}

@@ -1,0 +1,404 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { keepTabInside } from "@/components/focus";
+import { ChatComposer } from "@/components/chat/ChatComposer";
+import { ChatMessage } from "@/components/chat/ChatMessage";
+import { QuickReplies } from "@/components/chat/QuickReplies";
+import { ConciergePanel } from "@/components/navigation/ConciergePanel";
+import { useViewport } from "@/lib/viewport-context";
+import { AGENT_QUESTIONS, type OpenQuestion } from "@/flows/erik-lite/onboarding/deeper-questions";
+import { useNorthStar } from "@/flows/erik-lite/plan/welcome";
+import { saveCheckIn, useCheckIns, type Rating } from "./check-in-store";
+
+/**
+ * Erik Lite's weekly check-in (Erik, 3 Dec), from Your Next Moves on Home. A chat, in the drawer
+ * the advisor uses elsewhere. ExecEngine says back her Positioning Statement, then asks Eric's four
+ * questions, the ones I can't decide asks in onboarding, each with its example. Anything she has
+ * answered before comes back to check: still true, or update it. Then three quick ratings (her
+ * career, her next steps, ExecEngine) and anything else she wants to say. Every step can be
+ * skipped; what she skips of the four, it tells her where to find later. What she says is kept,
+ * and steers her next week of moves. It comes round every 7 days.
+ */
+
+const RATINGS: Rating[] = ["Good", "Indifferent", "Bad"];
+
+const COPY = {
+  label: "ExecEngine: your weekly check-in",
+  close: "Close the check-in",
+  placeholder: "Answer in your words",
+  skip: "Skip",
+  stillTrue: "Still true",
+  update: "Update it",
+  done: "Done",
+  exampleLabel: "For example:",
+  statementLabel: "Your Positioning Statement",
+  first: [
+    "Welcome to your first weekly check-in. It’s how I get to know you, so your plan starts from a solid base.",
+    "Here’s your Positioning Statement, as you set it:",
+  ],
+  firstThen: "A few questions about where you are, then some quick ones about how things are going. Skip anything you like.",
+  again: ["Welcome back. It’s been a week, so let’s look at where things stand.", "Your Positioning Statement, as it is now:"],
+  againThen: "First, what you told me before. Tell me if anything’s changed.",
+  before: (topic: string, said: string) => ({ ask: `${topic}. Last time you said: “${said}” Is that still true?` }),
+  whatChanged: "What’s changed? Tell me in your own words.",
+  kept: ["Good. I’ll keep it as it is.", "Noted, nothing’s changed there.", "Great, still on track then."],
+  updated: "Got it. I’ve updated it, and I’ll steer your moves by it.",
+  skipped: ["No problem. We can come back to it.", "That’s fine. Let’s keep going.", "Sure, we’ll leave that one."],
+  ratingsIntro: "Now a few quick ones.",
+  ratings: [
+    {
+      id: "career",
+      ask: "How are you feeling about your career right now?",
+      react: {
+        Good: "Good to hear. Let’s use the momentum.",
+        Indifferent: "That’s honest, and common. A few small wins usually shift it.",
+        Bad: "Thanks for telling me. I’ll keep this week’s moves manageable, and aimed at what matters most.",
+      },
+    },
+    {
+      id: "next",
+      ask: "How are your next steps looking for the week ahead?",
+      react: {
+        Good: "Great. I’ll keep the moves coming at the same pace.",
+        Indifferent: "Then I’ll make the next one clearer, so it’s easy to start.",
+        Bad: "Understood. I’ll keep the week light and focused on one thing at a time.",
+      },
+    },
+    {
+      id: "execengine",
+      ask: "And how are you feeling about ExecEngine so far?",
+      react: {
+        Good: "Glad it’s helping.",
+        Indifferent: "Fair. Tell me below what would make it more useful.",
+        Bad: "Sorry it’s not there yet. Tell me below what isn’t working, and I’ll adjust.",
+      },
+    },
+  ] as const,
+  feedback: "Anything else on your mind? Feedback on ExecEngine, or anything about your week. Type it below, or skip.",
+  thanksFeedback: "Thank you. That goes straight into how I plan your week.",
+  wrap: "Thanks, Erik. I’ve saved all of this, and it’ll steer your moves for the next week.",
+  findLater: (topics: string[]) =>
+    `You skipped ${(topics.length > 1 ? `${topics.slice(0, -1).join(", ")} and ${topics[topics.length - 1]}` : topics[0]).toLowerCase()}. No problem: you can add ${topics.length > 1 ? "them" : "it"} any time in Presence & Signal Data.`,
+  nextWeek: "I’ll check in again in 7 days.",
+  /** Her statement, until onboarding has saved one. */
+  sampleStatement: "I’m a VP of Marketing, and I’m ready to become a thought leader.",
+};
+
+type RatingId = (typeof COPY.ratings)[number]["id"];
+
+/** A step of the check-in, in the order it is asked. */
+type Step =
+  | { kind: "open"; question: OpenQuestion }
+  | { kind: "confirm"; question: OpenQuestion; said: string }
+  | { kind: "rate"; id: RatingId; ask: string }
+  | { kind: "feedback" };
+
+type Asked = { ask: string; example?: string };
+type Message = { id: number; from: "you" | "advisor"; text: string; statement?: boolean; question?: Asked };
+type Line = string | { statement: string } | { question: Asked };
+
+const TYPING_MS = 650;
+const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** The check-in's steps, from what she has said before: anything answered comes back to check. */
+function stepsFrom(known: Record<string, string>): Step[] {
+  return [
+    ...AGENT_QUESTIONS.map((question): Step =>
+      known[question.id] ? { kind: "confirm", question, said: known[question.id] } : { kind: "open", question }
+    ),
+    ...COPY.ratings.map((r): Step => ({ kind: "rate", id: r.id, ask: r.ask })),
+    { kind: "feedback" },
+  ];
+}
+
+/** Mounted afresh each time it opens, so every check-in starts from the top. */
+export function CheckInChat({ day, onClose }: { day: number; onClose: () => void }) {
+  const open = true;
+  const { viewport } = useViewport();
+  const mobile = viewport === "mobile";
+  const anchor = useRef<HTMLSpanElement>(null);
+  const [screen, setScreen] = useState<HTMLElement | null>(null);
+  const [shown, setShown] = useState(false);
+  const north = useNorthStar();
+  const record = useCheckIns();
+  const statement = north?.statement || COPY.sampleStatement;
+
+  // Set when it opens, from what she has said before.
+  const [steps] = useState<Step[]>(() => stepsFrom(record.answers));
+  const [first] = useState(() => record.doneDays.length === 0);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [typing, setTyping] = useState(false);
+  // The step being asked; steps.length is the end; -1 is ExecEngine talking.
+  const [at, setAt] = useState(-1);
+  const [updating, setUpdating] = useState(false);
+  const [draft, setDraft] = useState("");
+  const answers = useRef<Record<string, string>>({});
+  const ratings = useRef<Record<string, Rating>>({});
+  const feedback = useRef<string | undefined>(undefined);
+  const skippedTopics = useRef<string[]>([]);
+  const nextId = useRef(0);
+  const body = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setScreen(anchor.current?.closest<HTMLElement>(".device__screen") ?? null);
+  }, []);
+
+  /** ExecEngine says something after a beat. */
+  function advisor(lines: Line[], then?: () => void) {
+    const land = () => {
+      setMessages((all) => [
+        ...all,
+        ...lines.map((line) =>
+          typeof line === "string"
+            ? { id: nextId.current++, from: "advisor" as const, text: line }
+            : "question" in line
+              ? { id: nextId.current++, from: "advisor" as const, text: line.question.ask, question: line.question }
+              : { id: nextId.current++, from: "advisor" as const, text: line.statement, statement: true }
+        ),
+      ]);
+      setTyping(false);
+      then?.();
+    };
+    if (reduced()) return land();
+    setTyping(true);
+    window.setTimeout(land, TYPING_MS);
+  }
+
+  const you = (text: string) => setMessages((all) => [...all, { id: nextId.current++, from: "you", text }]);
+
+  /** What ExecEngine says to ask a step. */
+  function linesFor(step: Step): Line[] {
+    if (step.kind === "open") return [{ question: { ask: step.question.ask, example: step.question.example } }];
+    if (step.kind === "confirm") return [{ question: COPY.before(step.question.topic, step.said) }];
+    if (step.kind === "rate") return [{ question: { ask: step.ask } }];
+    return [{ question: { ask: COPY.feedback } }];
+  }
+
+  function ask(list: Step[], i: number, before: Line[] = []) {
+    if (i >= list.length) {
+      const lines: Line[] = [...before, COPY.wrap];
+      if (skippedTopics.current.length) lines.push(COPY.findLater(skippedTopics.current));
+      lines.push(COPY.nextWeek);
+      advisor(lines, () => setAt(list.length));
+      return;
+    }
+    // The ratings start with a line of their own.
+    const intro = list[i].kind === "rate" && list[i - 1]?.kind !== "rate" ? [COPY.ratingsIntro] : [];
+    advisor([...before, ...intro, ...linesFor(list[i])], () => setAt(i));
+  }
+
+  // Opening: ExecEngine starts, and the drawer is shown on the next frame, so it rises in.
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    const anyKnown = steps.some((s) => s.kind === "confirm");
+    ask(steps, 0, [...(first ? COPY.first : COPY.again), { statement }, anyKnown ? COPY.againThen : COPY.firstThen]);
+    // Started once, when it opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setShown(true));
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  function leave(then: () => void) {
+    setShown(false);
+    window.setTimeout(then, reduced() ? 0 : 380);
+  }
+  const close = () => leave(onClose);
+  const closeRef = useRef(close);
+  useEffect(() => {
+    closeRef.current = close;
+  });
+
+  // Open, the drawer is modal: the page behind is inert, Escape closes it, Tab stays inside.
+  useEffect(() => {
+    if (!screen) return;
+    screen.setAttribute("data-concierge", shown ? "open" : "closed");
+    const content = screen.querySelector<HTMLElement>(".device__content");
+    if (!shown) return;
+    if (content) content.inert = true;
+    screen.querySelector<HTMLElement>(".check-in-chat .chat-composer__field")?.focus();
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeRef.current();
+        return;
+      }
+      keepTabInside(event, screen?.querySelector<HTMLElement>(".check-in-chat .concierge-panel") ?? null);
+    }
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      if (content) content.inert = false;
+    };
+  }, [screen, shown]);
+
+  // Closed and gone, the screen forgets it was open.
+  useEffect(() => () => screen?.removeAttribute("data-concierge"), [screen]);
+
+  // The newest line comes into view, but never so far that the question scrolls off the top.
+  useEffect(() => {
+    const inner = body.current;
+    const el = inner?.closest<HTMLElement>(".concierge-panel__body") ?? inner;
+    if (!inner || !el) return;
+    const bottom = el.scrollHeight - el.clientHeight;
+    const asked = inner.querySelector<HTMLElement>(".concierge-thread > :last-child");
+    const askedTop = asked ? asked.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop - 16 : bottom;
+    el.scrollTo({ top: Math.max(0, Math.min(bottom, askedTop)), behavior: reduced() ? "auto" : "smooth" });
+  }, [messages, typing, at]);
+
+  const step = at >= 0 && at < steps.length ? steps[at] : undefined;
+  const ended = at === steps.length && steps.length > 0;
+
+  /** On to the next step, after ExecEngine's reply. */
+  function next(reply: string) {
+    const i = at;
+    setAt(-1);
+    setUpdating(false);
+    ask(steps, i + 1, [reply]);
+  }
+
+  function skip() {
+    if (!step) return;
+    you(COPY.skip);
+    if (step.kind === "open" || step.kind === "confirm") {
+      if (step.kind === "open") skippedTopics.current.push(step.question.topic);
+    }
+    next(COPY.skipped[at % COPY.skipped.length]);
+  }
+
+  /** A tap on one of the answers under the question. */
+  function choose(label: string) {
+    if (typing || !step) {
+      if (ended && label === COPY.done) finish();
+      return;
+    }
+    if (label === COPY.skip) return skip();
+    if (step.kind === "confirm") {
+      you(label);
+      if (label === COPY.stillTrue) {
+        answers.current[step.question.id] = step.said;
+        return next(COPY.kept[at % COPY.kept.length]);
+      }
+      // Update it: she says what's changed in the box below.
+      setAt(-1);
+      advisor([COPY.whatChanged], () => {
+        setUpdating(true);
+        setAt(at);
+      });
+      return;
+    }
+    if (step.kind === "rate") {
+      you(label);
+      ratings.current[step.id] = label as Rating;
+      const said = COPY.ratings.find((r) => r.id === step.id)!;
+      return next(said.react[label as Rating]);
+    }
+  }
+
+  /** Her own words, sent from the box. */
+  function send(text: string) {
+    const said = text.trim();
+    if (!said || typing || !step) return;
+    if (step.kind === "rate") return;
+    you(said);
+    if (step.kind === "feedback") {
+      feedback.current = said;
+      return next(COPY.thanksFeedback);
+    }
+    answers.current[step.question.id] = said;
+    if (step.kind === "confirm") return next(COPY.updated);
+    return next(step.question.react?.(said) ?? COPY.kept[0]);
+  }
+
+  function finish() {
+    saveCheckIn(day, { answers: answers.current, ratings: ratings.current, feedback: feedback.current });
+    close();
+  }
+
+  const replies = typing
+    ? []
+    : ended
+      ? [{ label: COPY.done }]
+      : !step
+        ? []
+        : step.kind === "rate"
+          ? [...RATINGS.map((label) => ({ label })), { label: COPY.skip, quiet: true }]
+          : step.kind === "confirm" && !updating
+            ? [{ label: COPY.stillTrue }, { label: COPY.update }, { label: COPY.skip, quiet: true }]
+            : [{ label: COPY.skip, quiet: true }];
+  // The box takes her words for an open question, an update, or anything else on her mind.
+  const typeable = Boolean(step && (step.kind === "open" || step.kind === "feedback" || (step.kind === "confirm" && updating)));
+
+  return (
+    <>
+      <span ref={anchor} hidden />
+      {screen && open
+        ? createPortal(
+            <div className={`concierge-host concierge-host--${mobile ? "mobile" : "card"} north-agent check-in-chat`}>
+              <button type="button" className="concierge-host__scrim" tabIndex={-1} aria-hidden="true" onClick={close} />
+              <div className="concierge-host__panel" inert={!shown}>
+                <ConciergePanel
+                  mode={mobile ? "sheet" : "card"}
+                  label={COPY.label}
+                  closeLabel={COPY.close}
+                  onClose={close}
+                  footer={
+                    <ChatComposer
+                      value={draft}
+                      onChange={setDraft}
+                      placeholder={COPY.placeholder}
+                      holdSend={typing || !typeable}
+                      onSend={(value) => {
+                        setDraft("");
+                        send(value);
+                      }}
+                    />
+                  }
+                >
+                  <div className="concierge-body" ref={body}>
+                    <div className="concierge-thread" role="log" aria-label="Conversation">
+                      {messages.map((m, i) => (
+                        <ChatMessage key={m.id} from={m.from} lead={m.from === "advisor" && messages[i - 1]?.from !== "advisor"}>
+                          {m.question ? (
+                            <div className="north-agent__question">
+                              <p className="north-agent__question-ask">{m.question.ask}</p>
+                              {m.question.example ? (
+                                <p className="north-agent__question-example">
+                                  <strong>{COPY.exampleLabel}</strong> “{m.question.example}”
+                                </p>
+                              ) : null}
+                            </div>
+                          ) : m.statement ? (
+                            <figure className="north-agent__statement">
+                              <figcaption className="north-agent__statement-label">{COPY.statementLabel}</figcaption>
+                              <blockquote>{m.text}</blockquote>
+                            </figure>
+                          ) : m.from === "advisor" ? (
+                            <p>{m.text}</p>
+                          ) : (
+                            m.text
+                          )}
+                        </ChatMessage>
+                      ))}
+                      {typing ? <ChatMessage from="advisor" lead={messages[messages.length - 1]?.from !== "advisor"} typing /> : null}
+                    </div>
+                    {replies.length ? (
+                      <div className="north-agent__replies" key={`replies-${at}-${updating}`}>
+                        <QuickReplies label="Answers" replies={replies} onChoose={choose} />
+                      </div>
+                    ) : null}
+                  </div>
+                </ConciergePanel>
+              </div>
+            </div>,
+            screen
+          )
+        : null}
+    </>
+  );
+}
