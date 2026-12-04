@@ -16,6 +16,7 @@ import { AGENT_QUESTIONS } from "@/flows/execengine-mvp/phone/onboarding/deeper-
 import { updateNorthStar, useNorthStar } from "@/flows/execengine/north-star";
 import { addProfileFile, profileFileId, removeProfileFile, useProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
 import { sectionHref } from "@/flows/execengine-mvp/sections";
+import { StatementRoad } from "@/flows/execengine-mvp/StatementRoad";
 
 /**
  * Presence & Signal Data on the phone (Erik, 3 Dec), from Eric 12/2's: one column, top to bottom.
@@ -239,16 +240,11 @@ export function Presence() {
         ) : (
           <>
             <blockquote className="epres__quote">“{shownStatement}”</blockquote>
-            <dl className="epres__roles">
-              <div>
-                <dt>{L.today}</dt>
-                <dd>{roleToday}</dd>
-              </div>
-              <div>
-                <dt>{L.aspiredRole}</dt>
-                <dd className={aspired ? undefined : "is-empty"}>{aspired || COPY.notAdded}</dd>
-              </div>
-            </dl>
+            <StatementRoad
+              today={roleToday}
+              headed={aspired}
+              labels={{ today: L.today, headed: L.headed, noToday: L.noToday, noHeaded: COPY.notAdded }}
+            />
             <ProfileFiles />
           </>
         )}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { shortCapsDate } from "@/components/dates";
 import { Input } from "@/components/form/Input";
 import { NumberField } from "@/components/form/NumberField";
@@ -24,6 +24,7 @@ import {
   type SignalSourceId,
   type WhoBoxId,
 } from "@/mock/eric";
+import { StatementRoad } from "@/flows/execengine-mvp/StatementRoad";
 import { useOpenWin } from "./open-win";
 import { useSignalNumbers } from "./signal-numbers";
 import { signalWins, type SignalWin } from "./signal-wins";
@@ -40,6 +41,9 @@ const lines = (text: string) =>
     .filter(Boolean);
 
 type ListBoxId = Exclude<WhoBoxId, "direction">;
+
+/** The box across the top of Presence: her Positioning Statement, as Erik Lite names it. */
+const STATEMENT = "Your Positioning Statement";
 
 export type PresenceGo = (typeof SIGNAL_SOURCES)[number]["goTo"];
 
@@ -127,9 +131,9 @@ function Editor({ children, onSave, onCancel, canSave }: { children: ReactNode; 
 }
 
 /**
- * Presence & Signal Data. Her north star across the top in navy: her role today at the left, the
- * role she is aiming for at the right, the road between them with a marker for how far she has
- * come, and her latest step under it. Edit opens it in a modal. Under it, Where you stand in the wide column: her six
+ * Presence & Signal Data. Her Positioning Statement across the top in navy: the sentence in her
+ * words, then her role today, the role she is aiming for and the road between them, and her latest
+ * step under it. Edit opens it in a modal. Under it, Where you stand in the wide column: her six
  * signals as numbers she updates, then ExecEngine's read with buttons that start what it
  * recommends. Who you are in the narrow column: her goals, strengths, impact and obstacles, each
  * box with Edit. No chat in V1, so no Go deeper.
@@ -303,10 +307,8 @@ function PresenceTabInner({
   const winSignal = win ? signals.find((s) => s.id === win.signal)! : null;
   const [adding, setAdding] = useState<string | null>(null);
 
-  // Her latest step, under the road on her north star: the newest win since she started (the
-  // prototype's sample stands in, as it does for the reminder), else a signal that has grown, else
-  // the day she started. The marker moves along the road a step for each win and each signal that
-  // has grown, and never reaches the end: getting the role is hers to say, not ExecEngine's.
+  // Her latest step, under the road: the newest win since she started (the prototype's sample
+  // stands in, as it does for the reminder), else a signal that has grown, else the day she started.
   const wins = firstVisit
     ? []
     : [...signalWins(loop.records, startedOn), { ...SAMPLE_WIN, on: loop.today }].sort((a, b) => (a.on < b.on ? 1 : -1));
@@ -318,7 +320,6 @@ function PresenceTabInner({
     : grown[0]
       ? L.latestGrew(grown[0].label, fmt(grown[0].grew), since)
       : L.latestStart(since);
-  const along = Math.min(6 + (wins.length + grown.length) * 10, 85);
 
   // Opening the form for a win raises that signal by one, ready to save.
   function startUpdating(from?: SignalWin) {
@@ -430,32 +431,21 @@ function PresenceTabInner({
       <section className="who-box who-box--navy north-star" aria-labelledby="who-direction-heading">
         <div className="north-star__top">
           <h3 className="who-box__heading" id="who-direction-heading">
-            {L.direction}
+            {STATEMENT}
           </h3>
           <button type="button" className="link link--standalone" onClick={() => edit("direction")}>
             {L.edit}
-            <span className="u-visually-hidden"> {L.direction}</span>
+            <span className="u-visually-hidden"> {STATEMENT}</span>
           </button>
         </div>
-        {/* Where she is at the left, where she is going at the right, and the road between. */}
-        <div className="north-star__ends">
-          <p className="north-star__end">
-            <span className="who-box__label">{L.today}</span>
-            <span className="north-star__role">{who.today || L.noToday}</span>
-          </p>
-          <p className="north-star__end north-star__end--to">
-            <span className="who-box__label">{L.headed}</span>
-            {who.role ? (
-              <span className="north-star__role north-star__role--to">{who.role}</span>
-            ) : (
-              <span className="who-box__detail">{L.noAspired}</span>
-            )}
-          </p>
-        </div>
-        <div className="north-star__track" aria-hidden="true" style={{ "--north-star-at": `${along}%` } as CSSProperties}>
-          <span className="north-star__fill" />
-          <span className="north-star__marker" />
-        </div>
+        {/* Her statement in her words, then her role today, the role she is aiming for, and the
+            road between them. */}
+        {who.direction ? <p className="ns-statement">{who.direction}</p> : null}
+        <StatementRoad
+          today={who.today}
+          headed={who.role}
+          labels={{ today: L.today, headed: L.headed, noToday: L.noToday, noHeaded: L.noAspired }}
+        />
         <p className="north-star__latest">
           <b>{L.latest}</b> {latestStep}
         </p>
@@ -467,7 +457,7 @@ function PresenceTabInner({
         ) : null}
       </section>
 
-      <Sheet open={editing === "direction"} onClose={cancel} label={L.direction} className="sheet--modal north-star-edit"
+      <Sheet open={editing === "direction"} onClose={cancel} label={STATEMENT} className="sheet--modal north-star-edit"
         // Closing, focus goes back to Edit.
         returnFocusTo={() => document.querySelector<HTMLElement>(".north-star__top .link")}
       >
@@ -475,7 +465,7 @@ function PresenceTabInner({
           <Icon name="close" size={20} />
           <span className="u-visually-hidden">{L.cancel}</span>
         </button>
-        <h2 className="lite-modal__title">{L.direction}</h2>
+        <h2 className="lite-modal__title">{STATEMENT}</h2>
         <p className="lite-modal__lede">{L.editLede}</p>
         <Editor onSave={() => save("direction")} onCancel={cancel} canSave={Boolean(draft.direction?.trim())}>
           <Input label={L.todayField} {...field("today")} />

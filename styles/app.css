@@ -32565,3 +32565,66 @@ ul.ewr-tiles {
 .prototype:has(.mvp-phone) .concierge-host.north-agent {
   display: block;
 }
+
+/* ExecEngine MVP: under her Positioning Statement, her role today at the top left, the role she
+   is aiming for at the bottom right, and a dotted road between them with one loop in the middle.
+   No place on the road. It draws itself in as the page opens. */
+.ns-statement {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+}
+
+.ns-road {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.ns-road__end--to,
+.ns-road .north-star__end--to {
+  align-self: flex-end;
+}
+
+.ns-road__path {
+  position: relative;
+  /* Start just under her role today; end just over the role she is aiming for. */
+  margin-inline: var(--space-2xs);
+}
+
+.ns-road__path svg {
+  display: block;
+  overflow: visible;
+}
+
+.ns-road__dots {
+  fill: none;
+  stroke: var(--color-text-inverse-muted);
+  stroke-width: var(--border-width-thick);
+  stroke-linecap: round;
+  stroke-dasharray: 0 var(--space-sm);
+}
+
+.ns-road__reveal {
+  fill: none;
+  stroke: var(--color-text-inverse);
+  stroke-width: var(--space-md);
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: ns-road-draw var(--duration-draw) var(--easing-standard) var(--duration-slow) forwards;
+}
+
+@keyframes ns-road-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ns-road__reveal {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
