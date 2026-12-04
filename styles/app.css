@@ -31841,6 +31841,32 @@ ul.north__upload {
   display: none;
 }
 
+/* ExecEngine MVP's Workshop: the mic in a field is the chat's mic, as in the check-in, Log what
+   happened and onboarding: no edge of its own, 32px, at the field's bottom right. */
+.ework--mvp .field__adornment {
+  justify-content: flex-end;
+}
+
+.ework--mvp .field__adornment .mic-button {
+  width: var(--icon-button-size-in-field);
+  height: var(--icon-button-size-in-field);
+  border-color: transparent;
+  background-color: transparent;
+}
+
+.ework--mvp .field__adornment .mic-button:hover:not(:disabled) {
+  background-color: var(--color-surface-hover);
+}
+
+.ework--mvp .field__adornment .mic-button[aria-pressed="true"] {
+  border-color: var(--color-surface-inverse);
+  background-color: var(--color-surface-inverse);
+}
+
+.ework--mvp .field__control--adorned {
+  padding-bottom: calc(var(--icon-button-size-in-field) + var(--space-sm));
+}
+
 /* ExecEngine MVP's Workshop. No line above the first step: the card's edge is enough. */
 .ework--mvp .ework__builder > .u-visually-hidden + .ework__step {
   padding-block-start: 0;
