@@ -493,24 +493,18 @@ export const PITCH_BUILDER = {
     placeholder: "e.g. Most AdTech dashboards measure what’s easy to count, not what moves the business.",
     missing: "Add your point, so the draft sounds like you.",
   },
-  /** What the draft leans on from Who you are, shown before it is written: she can swap the story
-   *  and take out the result or the audience (option 1, Kate 3 Dec). */
+  /** What the draft rests on: the result behind each story, and who it is for, mid-sentence. */
   drawOn: {
-    label: "ExecEngine will draw on",
-    story: (title: string) => `Your story: ${title}`,
-    swap: "Swap",
-    swapRest: " story",
     /** The result each story is built on. */
     result: (theme: string) => THEME_RESULTS[theme] ?? "+40% qualified pipeline",
     // Lower case mid-sentence, unless the first word is a name like AdTech.
     audience: (who: string) => `For ${/^[A-Z][a-z]+[A-Z]/.test(who) ? who : who.charAt(0).toLowerCase() + who.slice(1)}`,
-    remove: (what: string) => `Don’t use ${what}`,
   },
   theme: { label: "Theme", options: ["Measuring what campaigns really do", "Where AdTech is heading", "Leading through change", "Building a team from within", "Lessons from a turnaround"] },
   tone: { label: "Tone", options: ["Plain", "Confident", "Bold", "Warm", "Personal"] },
   format: {
     label: "Format",
-    first: "Choose where it’s going first",
+    first: "Say who first",
     options: {
       "LinkedIn post": ["Short post", "Story", "Lessons list", "Question to my network"],
       Stages: ["Talk abstract", "Panel pitch", "Workshop"],

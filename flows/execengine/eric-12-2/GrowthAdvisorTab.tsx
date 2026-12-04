@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ChipGroup } from "@/components/form/ChipGroup";
 import { Input } from "@/components/form/Input";
+import { Select } from "@/components/form/Select";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import {
@@ -39,9 +40,9 @@ type Draft = { title: string; paragraphs: string[]; version: number; changed?: s
  * words or starts from an example, and what she says decides the kind of pitch (a talk, a guest spot,
  * a press pitch). An opportunity she taps on Insights arrives already chosen, and she can change it.
  * Her point works the same way: her own words, or a starting point that begins the sentence for her
- * to finish. ExecEngine shows what it will draw on (her story, the result it rests on, who it is for); she
- * can swap the story and take out the rest. Tone and format sit under the draft and rewrite it at
- * once. Every draft ends with Copy and Save to Content Library, and she can go back a version.
+ * to finish. Under it, Theme, Tone, Format and Target audience, filled in for her and hers to
+ * change; Format waits until it knows what kind of piece it is. Tone and format also sit under the
+ * draft and rewrite it at once. Every draft ends with Copy and Save to Content Library, and she can go back a version.
  */
 export function GrowthAdvisorTab({
   headingId,
@@ -103,7 +104,6 @@ export function GrowthAdvisorTab({
   const firstChip = useRef<HTMLDivElement>(null);
   const perspectiveRef = useRef<HTMLDivElement>(null);
   const whoRef = useRef<HTMLDivElement>(null);
-  const drawOnRef = useRef<HTMLDivElement>(null);
 
   const who = audience ?? (target ? DEFAULT_AUDIENCE[target] : "");
   // The starting point her point begins with, if any, and what she has added in her own words.
@@ -298,13 +298,6 @@ export function GrowthAdvisorTab({
     requestAnimationFrame(() => firstChip.current?.querySelector<HTMLElement>("input, button")?.focus());
   };
 
-  const swapStory = () => setTheme((t) => THEME_LIST[(THEME_LIST.indexOf(t) + 1) % THEME_LIST.length]);
-  // Taking a chip out moves focus to what is left of the list, so it is never lost.
-  const takeOut = (fn: () => void) => {
-    fn();
-    requestAnimationFrame(() => drawOnRef.current?.querySelector<HTMLElement>("button")?.focus());
-  };
-
   // Until the draft is written, what is still to give: a pitch needs who it is for, then her point.
   const W = B.waiting;
   const checklist: [string, boolean][] = [...(mode === "pitch" ? [[W.where, Boolean(target)] as [string, boolean]] : []), [W.perspective, Boolean(ownWords)]];
@@ -438,35 +431,19 @@ export function GrowthAdvisorTab({
             />
           </div>
 
-          <div className="studio-draw" ref={drawOnRef}>
-            <p className="studio-draw__label">{D.label}</p>
-            <ul className="studio-draw__list">
-              <li>
-                {D.story(themeTitle(theme))}
-                <button type="button" className="studio-draw__act studio-draw__act--text" onClick={swapStory}>
-                  {D.swap}
-                  <span className="u-visually-hidden">{D.swapRest}</span>
-                </button>
-              </li>
-              {proof ? (
-                <li>
-                  {result}
-                  <button type="button" className="studio-draw__act" onClick={() => takeOut(() => setProof(false))}>
-                    <Icon name="close" size={16} />
-                    <span className="u-visually-hidden">{D.remove(result)}</span>
-                  </button>
-                </li>
-              ) : null}
-              {who ? (
-                <li>
-                  {D.audience(who)}
-                  <button type="button" className="studio-draw__act" onClick={() => takeOut(() => setAudience(""))}>
-                    <Icon name="close" size={16} />
-                    <span className="u-visually-hidden">{D.remove(D.audience(who).replace(/^For/, "for"))}</span>
-                  </button>
-                </li>
-              ) : null}
-            </ul>
+          {/* What shapes the draft, as four choices she can see and change before it is written. */}
+          <div className="studio__shape">
+            <Select label={B.theme.label} placeholder={B.choose} options={B.theme.options} value={theme} onChange={(e) => setTheme(e.target.value)} />
+            <Select label={B.tone.label} placeholder={B.choose} options={B.tone.options} value={tone} onChange={(e) => setTone(e.target.value)} />
+            <Select
+              label={B.format.label}
+              placeholder={target ? B.choose : B.format.first}
+              options={target ? B.format.options[target] : []}
+              disabled={!target}
+              value={fmt}
+              onChange={(e) => setFormat(e.target.value)}
+            />
+            <Select label={B.audience.label} placeholder={B.choose} options={B.audience.options} value={who} onChange={(e) => setAudience(e.target.value)} />
           </div>
 
           <div className="pitch-builder__actions studio__actions">
