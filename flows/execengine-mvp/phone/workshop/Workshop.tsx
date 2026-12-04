@@ -397,7 +397,7 @@ export function Workshop() {
         </section>
       ) : null}
 
-      <Sheet open={open && draft !== null} onClose={() => setOpen(false)} label={B.draftLabel} className="ehome-takeover ework-draft" returnFocusTo={() => opener.current ?? builder.current}>
+      <Sheet open={open && draft !== null} onClose={() => setOpen(false)} label={B.draftLabel} size="full" className="ework-draft" returnFocusTo={() => opener.current ?? builder.current}>
         {draft ? (
           <>
             <div className="ehome-takeover__bar ework-draft__bar">

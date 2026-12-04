@@ -34,7 +34,7 @@ const NORTH = "M170 19 C172 38 176 42 196 45 C176 48 172 52 170 71 C168 52 164 4
 
 export function NorthStarMoment({ open, onSkip, returnFocusTo }: { open: boolean; onSkip: () => void; returnFocusTo: () => HTMLElement | null }) {
   return (
-    <Sheet open={open} onClose={onSkip} label={COPY.label} className="sheet--modal north-moment" returnFocusTo={returnFocusTo}>
+    <Sheet open={open} onClose={onSkip} label={COPY.label} size="modal" className="north-moment" returnFocusTo={returnFocusTo}>
       <h2 className="north-moment__title" id="north-moment-title" tabIndex={-1}>
         {COPY.title}
       </h2>

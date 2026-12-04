@@ -17,7 +17,7 @@ export const libraryTabsStates = defineComponentStates({
   group: "navigation",
   feature: "Playbook",
   status: "draft",
-  flows: ["playbook"],
+  flows: ["playbook", "execengine-mvp"],
   description:
     "The library's tabs: on web the folders as a column (All, then one per tool, each with how many it holds), and an open folder's status spread across the width over its cards. Arrow keys move between the tabs and choose; the chosen one is underlined and set in the stronger weight, so the line is never the only cue.",
   component: LibraryTabs,

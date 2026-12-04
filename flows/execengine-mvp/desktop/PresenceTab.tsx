@@ -473,7 +473,7 @@ function PresenceTabInner({
         ) : null}
       </section>
 
-      <Sheet open={editing === "direction"} onClose={cancel} label={STATEMENT} className="sheet--modal north-star-edit"
+      <Sheet open={editing === "direction"} onClose={cancel} label={STATEMENT} size="modal" className="north-star-edit"
         // Closing, focus goes back to Edit.
         returnFocusTo={() => document.querySelector<HTMLElement>(".north-star__top .link")}
       >
@@ -492,7 +492,7 @@ function PresenceTabInner({
         open={editingList !== null}
         onClose={cancel}
         label={editingList ? listHeading(editingList) : ""}
-        className="sheet--modal north-star-edit"
+        size="modal" className="north-star-edit"
         // Closing, focus goes back to that card's Edit, or its Add.
         returnFocusTo={() =>
           document.getElementById(`who-${lastEdited.current}-heading`)?.closest(".who-box")?.querySelector<HTMLElement>("button") ?? null

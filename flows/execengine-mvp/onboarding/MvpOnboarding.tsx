@@ -557,7 +557,7 @@ function VerifyPage({
         open={!reading}
         onClose={onOtherAddress}
         label={expired ? LOGIN_COPY.expired.heading : c.title}
-        className="sheet--modal lite-verify"
+        size="modal" className="lite-verify"
       >
         <CloseButton className="lite-modal__close" label={c.otherAddress} onClick={onOtherAddress} />
         <p className="t-eyebrow lite-modal__kicker">{c.kicker}</p>
@@ -623,7 +623,7 @@ function VerifyPage({
           </>
         )}
       </Sheet>
-      <Sheet open={reading} onClose={() => setReading(false)} label={c.email.subject} className="sheet--tall">
+      <Sheet open={reading} onClose={() => setReading(false)} label={c.email.subject} size="tall">
         {reading ? (
           <SignInEmail
             email={email}

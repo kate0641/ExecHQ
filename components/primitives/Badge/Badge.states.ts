@@ -6,9 +6,9 @@ export const badgeStates = defineComponentStates({
   name: "Badge",
   group: "primitives",
   status: "draft",
-  flows: [],
+  flows: ["execengine-mvp"],
   description:
-    "Status and metadata label, Archived beside a status (with its date), and a date tag in sentence case (when). The word is always present, so the badge never depends on color alone to carry meaning.",
+    "Status and metadata label, and the product's tags (Top Move, Awaiting Feedback), Archived beside a status (with its date), and a date tag in sentence case (when). The word is always present, so the badge never depends on color alone to carry meaning.",
   component: Badge,
   notApplicable: {
     ...NOT_INTERACTIVE,

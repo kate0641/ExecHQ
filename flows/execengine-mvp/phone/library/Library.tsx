@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
+import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
 import { Button } from "@/components/primitives/Button";
@@ -250,16 +251,15 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
               className="field__control library-search__input"
             />
           </div>
-          <fieldset className="efeed__filters">
-            <legend className="u-visually-hidden">{LIB_COPY.filters}</legend>
-            {FILTERS.filter((f) => shownFilter(f.id, filter, count)).map((f) => (
-              <button key={f.id} type="button" className="efeed__filter" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
-                {f.icon ? <Icon name={f.icon} size={16} /> : null}
-                {f.label}
-                <span className="efeed__count">{count(f.id)}</span>
-              </button>
-            ))}
-          </fieldset>
+          <LibraryTabs
+            tabs={FILTERS.filter((f) => shownFilter(f.id, filter, count)).map((f) => ({ id: f.id, label: f.label, count: count(f.id) }))}
+            value={filter}
+            onChange={(id) => setFilter(id as Filter)}
+            label={LIB_COPY.filters}
+            idBase="elib-filters"
+            className="efeed__tabs"
+          />
+          <div role="tabpanel" id="elib-filters-panel" aria-labelledby={`elib-filters-tab-${filter}`}>
 
           {shown.length ? (
             <ul className="elib__list" aria-label={LIB_COPY.eyebrow}>
@@ -287,10 +287,11 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
           ) : (
             <p className="ehome__empty">{q ? LIB_COPY.noneQuery(query.trim()) : LIB_COPY.none}</p>
           )}
+          </div>
         </div>
       )}
 
-      <Sheet open={opened !== null} onClose={() => setOpenId(null)} label={opened?.title ?? ""} className="ehome-takeover elib-view">
+      <Sheet open={opened !== null} onClose={() => setOpenId(null)} label={opened?.title ?? ""} size="full" className="elib-view">
         {opened ? <View row={opened} onClose={() => setOpenId(null)} onCopy={copy} onRemove={remove} onLog={(d) => { setOpenId(null); setLogging(d); }} /> : null}
       </Sheet>
 

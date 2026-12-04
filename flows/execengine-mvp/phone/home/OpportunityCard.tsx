@@ -117,7 +117,7 @@ export function OpportunityTakeover({ o, top, onClose }: { o: Opportunity | null
       ).filter((f): f is [IconName, string, string, string?] => Boolean(f[2]))
     : [];
   return (
-    <Sheet open={o !== null} onClose={onClose} label={o?.name ?? ""} className="ehome-takeover">
+    <Sheet open={o !== null} onClose={onClose} label={o?.name ?? ""} size="full">
       {o ? (
         <>
           <div className="ehome-takeover__bar">

@@ -16,7 +16,7 @@ export const cardCarouselStates = defineComponentStates({
   group: "layout",
   feature: "Home",
   status: "draft",
-  flows: ["homepage"],
+  flows: ["homepage", "execengine-mvp"],
   description:
     "A row of cards she swipes or steps through, with the next card peeking in. Native scrolling and snapping, so touch, trackpad and keyboard work; Previous and Next, and a count, are there for anyone who cannot swipe. With one card, or every card already in view, the controls are left out.",
   component: CardCarousel,

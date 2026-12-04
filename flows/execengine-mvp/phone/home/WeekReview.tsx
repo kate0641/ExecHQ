@@ -157,7 +157,7 @@ function PostLine() {
 
 export function WeekReview({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
-    <Sheet open={open} onClose={onClose} label={C.heading} className="ehome-takeover ewr">
+    <Sheet open={open} onClose={onClose} label={C.heading} size="full" className="ewr">
       {open ? (
         <>
           <div className="ehome-takeover__bar">

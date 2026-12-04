@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useState } from "react";
+import { CardCarousel } from "@/components/layout/CardCarousel";
 import { Badge } from "@/components/primitives/Badge";
 import { Button } from "@/components/primitives/Button";
 import { Icon, type IconName } from "@/components/primitives/Icon";
@@ -104,7 +105,7 @@ export function HomeToday() {
             ))}
           </ul>
         ) : (
-          <Carousel label={C.movesLabel} cards={moveCards} />
+          <CardCarousel label={C.movesLabel} items={moveCards.map((node, i) => ({ id: `${day}-${i}`, node }))} />
         )}
       </section>
 
@@ -235,56 +236,6 @@ function DoneRow({ item, onLog }: { item: DoneItem; onLog: (item: DoneItem) => v
         )}
       </div>
     </li>
-  );
-}
-
-/** Cards side by side, one in view, that she swipes through; the dots under them say where she is
- *  and take her to a card. */
-function Carousel({ label, cards }: { label: string; cards: React.ReactNode[] }) {
-  const track = useRef<HTMLUListElement>(null);
-  const [current, setCurrent] = useState(0);
-
-  useEffect(() => {
-    const el = track.current;
-    if (!el) return;
-    const update = () => {
-      const width = el.firstElementChild?.getBoundingClientRect().width ?? el.clientWidth;
-      setCurrent(Math.round(el.scrollLeft / Math.max(1, width)));
-    };
-    el.addEventListener("scroll", update, { passive: true });
-    return () => el.removeEventListener("scroll", update);
-  }, []);
-
-  function go(i: number) {
-    const el = track.current;
-    const card = el?.children[i] as HTMLElement | undefined;
-    if (!el || !card) return;
-    el.scrollTo({ left: card.offsetLeft - el.offsetLeft, behavior: "smooth" });
-  }
-
-  return (
-    <div className="ehome-carousel">
-      <ul className="ehome-carousel__track" ref={track} aria-label={label}>
-        {cards.map((card, i) => (
-          <li key={i} className="ehome-carousel__item" aria-label={C.cardOf(i + 1, cards.length)} style={{ "--i": i } as CSSProperties}>
-            {card}
-          </li>
-        ))}
-      </ul>
-      <div className="ehome-carousel__dots">
-        {cards.map((_, i) => (
-          <button
-            key={i}
-            type="button"
-            className="ehome-carousel__dot"
-            aria-current={i === current ? "true" : undefined}
-            onClick={() => go(i)}
-          >
-            <span className="u-visually-hidden">{C.goTo(i + 1)}</span>
-          </button>
-        ))}
-      </div>
-    </div>
   );
 }
 

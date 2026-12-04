@@ -57,7 +57,7 @@ export function NorthStarRefine({
     });
 
   return (
-    <Sheet open={open} onClose={onClose} label={COPY.label} className="sheet--tall north-refine" returnFocusTo={returnFocusTo}>
+    <Sheet open={open} onClose={onClose} label={COPY.label} size="tall" className="north-refine" returnFocusTo={returnFocusTo}>
       <div className="north-refine__bar">
         <CloseButton className="north-refine__close" label={COPY.close} onClick={onClose} />
       </div>

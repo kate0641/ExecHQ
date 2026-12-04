@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { type Dispatch, type ReactNode, type SetStateAction, useState } from "react";
+import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { Badge } from "@/components/primitives/Badge";
 import { Button } from "@/components/primitives/Button";
 import { HOME_COPY, dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
@@ -373,16 +374,14 @@ export function InsightsTab({
         ) : null}
       </section>
 
-      <fieldset className="efeed__filters insights-feed__filters">
-        <legend className="u-visually-hidden">{FEED.filters}</legend>
-        {[{ id: "all" as const, label: FEED.all, icon: undefined }, ...FEED_KINDS].map((f) => (
-          <button key={f.id} type="button" className="efeed__filter" aria-pressed={kind === f.id} onClick={() => setKind(f.id)}>
-            {f.icon ? <Icon name={f.icon} size={16} /> : null}
-            {f.label}
-            <span className="efeed__count">{count(f.id)}</span>
-          </button>
-        ))}
-      </fieldset>
+      <LibraryTabs
+        tabs={[{ id: "all", label: FEED.all }, ...FEED_KINDS].map((f) => ({ id: f.id, label: f.label, count: count(f.id as typeof kind) }))}
+        value={kind}
+        onChange={(id) => setKind(id as typeof kind)}
+        label={FEED.filters}
+        idBase="insights-kinds" className="insights-feed__filters"
+      />
+      <div role="tabpanel" id="insights-kinds-panel" aria-labelledby={`insights-kinds-tab-${kind}`}>
 
       {days.length ? (
         <>
@@ -401,6 +400,7 @@ export function InsightsTab({
       ) : (
         <p className="eric-section__text">{FEED.noneOfKind(FEED_KINDS.find((f) => f.id === kind)?.label ?? "")}</p>
       )}
+      </div>
     </div>
   );
 }

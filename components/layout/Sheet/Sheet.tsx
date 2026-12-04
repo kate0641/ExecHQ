@@ -16,6 +16,9 @@ export interface SheetProps {
   /** Render in place instead of over the device screen. For the catalogue,
    *  where there is no screen to cover. */
   inline?: boolean;
+  /** How much of the screen it takes: up from the foot (the default), taller, a card in the
+   *  middle (`modal`), or the whole screen with no grab bar (`full`). */
+  size?: "default" | "tall" | "modal" | "full";
   className?: string;
 }
 
@@ -35,6 +38,7 @@ export function Sheet({
   children,
   returnFocusTo,
   inline = false,
+  size = "default",
   className,
 }: SheetProps) {
   const anchor = useRef<HTMLSpanElement>(null);
@@ -91,7 +95,7 @@ export function Sheet({
   }, [open, host]);
 
   const sheet = open ? (
-    <div className={["sheet", inline ? "sheet--inline" : null, className].filter(Boolean).join(" ")}>
+    <div className={["sheet", inline ? "sheet--inline" : null, size === "default" ? null : `sheet--${size}`, className].filter(Boolean).join(" ")}>
       {/* The scrim closes on a pointer tap; Escape and the sheet's own close
           button are the keyboard routes, so it is hidden from the tab order. */}
       <div className="sheet__scrim" onClick={onClose} aria-hidden="true" />

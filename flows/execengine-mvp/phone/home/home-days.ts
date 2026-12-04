@@ -24,8 +24,6 @@ export const HOME_COPY = {
   moreInsights: "View more insights",
   movesHeading: "Your Next Moves",
   movesLabel: "Your next moves, one card at a time",
-  cardOf: (n: number, of: number) => `Card ${n} of ${of}`,
-  goTo: (n: number) => `Show card ${n}`,
   done: "Done",
   doneFor: (what: string) => `${what}: done`,
   again: "Look back over it",

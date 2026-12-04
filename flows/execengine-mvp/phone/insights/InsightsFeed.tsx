@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { Button } from "@/components/primitives/Button";
 import { Sheet } from "@/components/layout/Sheet";
@@ -100,16 +101,14 @@ export function InsightsFeed() {
         <p className="ehome__on-tap">{COPY.lead}</p>
       </header>
 
-      <fieldset className="efeed__filters">
-        <legend className="u-visually-hidden">{COPY.filters}</legend>
-        {[{ id: "all" as const, label: COPY.all, icon: undefined }, ...FEED_KINDS].map((f) => (
-          <button key={f.id} type="button" className="efeed__filter" aria-pressed={kind === f.id} onClick={() => setKind(f.id)}>
-            {f.icon ? <Icon name={f.icon} size={16} /> : null}
-            {f.label}
-            <span className="efeed__count">{count(f.id)}</span>
-          </button>
-        ))}
-      </fieldset>
+      <LibraryTabs
+        tabs={[{ id: "all", label: COPY.all }, ...FEED_KINDS].map((f) => ({ id: f.id, label: f.label, count: count(f.id as typeof kind) }))}
+        value={kind}
+        onChange={(id) => setKind(id as typeof kind)}
+        label={COPY.filters}
+        idBase="efeed-kinds" className="efeed__tabs"
+      />
+      <div role="tabpanel" id="efeed-kinds-panel" aria-labelledby={`efeed-kinds-tab-${kind}`}>
 
       {days.length ? (
         <div className="efeed__days">
@@ -130,6 +129,7 @@ export function InsightsFeed() {
       ) : (
         <p className="ehome__empty">{COPY.noneOfKind(FEED_KINDS.find((f) => f.id === kind)?.label ?? "")}</p>
       )}
+      </div>
 
       <OpportunityTakeover o={details} onClose={() => setDetails(null)} />
 
