@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { BuilderChoices } from "@/components/playbook/BuilderChoices";
 import { BuilderStep } from "@/components/playbook/BuilderStep";
 import { DraftRing } from "@/components/playbook/DraftRing";
 import { Badge } from "@/components/primitives/Badge";
@@ -47,9 +46,6 @@ const COPY = {
   byline: "What will you put out there? Choose what you want to make, and I’ll help you write it.",
   builder: "Make something",
   stepOf: (n: number) => `Step ${n}`,
-  choices: "Your choices so far",
-  choiceName: (question: string, value: string) => `Change ${question} ${value}`,
-  choicesNote: "Press one to change it, then write it again.",
   steps: ["What’s it for?", "What’s it about?", "What do you want to say?", "Shape it"],
   kind: "What kind?",
   theme: "Theme",
@@ -302,19 +298,12 @@ export function Workshop() {
   const kept = draft ? home.drafts.find((d) => d.id === draft.id) : undefined;
   const isKept = Boolean(draft && kept && kept.paragraphs.join() === draft.paragraphs.join());
 
-  // What she has answered, pinned above the step she is on: each answered step but that one.
-  // Once the draft is written (no step open), all four, with a note on how to change one.
-  const choices = ([1, 2, 3, 4] as StepN[])
-    .filter((n) => n !== active && (active === 0 || n < reached) && done[n] && summary[n])
-    .map((n) => ({ step: n, question: COPY.steps[n - 1], value: summary[n] }));
-
   // The ring on the desktop counts every step she has answered, the open one too once it is.
   const answeredCount = ([1, 2, 3, 4] as StepN[]).filter((n) => done[n] && (n <= reached || active === 0)).length;
 
-  /** The step she is on. The others show only as her answers above it. */
+  /** One step: open, folded to what she chose, or still ahead. */
   const step = (n: StepN, body: ReactNode, missing: string) => {
-    if (active !== n) return null;
-    const state = "open";
+    const state = active === n ? "open" : n > reached ? "ahead" : "done";
     return (
       <BuilderStep
         headingId={`ework-step-${n}`}
@@ -411,7 +400,7 @@ export function Workshop() {
       </header>
 
       <div className={desk ? `ework__split${draft ? " has-draft" : ""}` : "ework__single"}>
-      <section className="ework__builder" aria-labelledby="ework-builder" ref={builder}>
+      <section className="ework__builder card" aria-labelledby="ework-builder" ref={builder}>
         {/* The page's headline already names it; the builder's heading is for screen readers. */}
         <h2 className="u-visually-hidden" id="ework-builder">
           {COPY.builder}
@@ -429,7 +418,6 @@ export function Workshop() {
           </p>
         ) : null}
 
-        <BuilderChoices choices={choices} current={active} total={4} onChange={(n) => change(n as StepN)} label={COPY.choices} changeName={COPY.choiceName} note={active === 0 ? COPY.choicesNote : undefined} />
 
         {step(
           1,

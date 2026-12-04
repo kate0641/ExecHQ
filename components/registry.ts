@@ -30,7 +30,6 @@ import { deadlineStripStates } from "./insights/DeadlineStrip/DeadlineStrip.stat
 import { deadlineListStates } from "./insights/DeadlineList/DeadlineList.states";
 import { columnChartStates } from "./charts/ColumnChart/ColumnChart.states";
 import { lineChartStates } from "./charts/LineChart/LineChart.states";
-import { builderChoicesStates } from "./playbook/BuilderChoices/BuilderChoices.states";
 import { builderStepStates } from "./playbook/BuilderStep/BuilderStep.states";
 import { draftRingStates } from "./playbook/DraftRing/DraftRing.states";
 import { menuBarStates } from "./navigation/MenuBar/MenuBar.states";
@@ -244,7 +243,6 @@ export const registry: RegisteredComponent[] = [
   columnChartStates,
   lineChartStates,
   builderStepStates,
-  builderChoicesStates,
   draftRingStates,
   menuBarStates,
   menuDrawerStates,
