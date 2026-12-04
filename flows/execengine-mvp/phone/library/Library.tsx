@@ -22,7 +22,7 @@ import { sectionHref, workshopHref } from "@/flows/execengine-mvp/sections";
 
 /**
  * The Content Library on the phone, from Eric 12/2's reading pane. One list, newest
- * first, with search and a chip a kind: what she wrote in the Workshop and kept (Drafts), what
+ * first (her files from setting up last), with search and a chip a kind: what she wrote in the Workshop and kept (Drafts), what
  * she sent, posted or went to and hasn't logged (Awaiting Feedback, with Log what happened on the
  * row), what she has logged, what she saved from the feed, and what she added herself. Tapping a
  * row opens it full screen, with what she can do with it at the foot. Home's View all opens it on
@@ -32,8 +32,7 @@ import { sectionHref, workshopHref } from "@/flows/execengine-mvp/sections";
 const A = LIBRARY_PANE_COPY.add;
 
 export const LIB_COPY = {
-  eyebrow: "Content Library",
-  heading: "Everything you’ve made",
+  heading: "Content Library",
   lead: (n: number) => `${n} ${n === 1 ? "thing" : "things"} you’ve written, sent, saved or added.`,
   make: "Make something new",
   search: "Search your library",
@@ -121,19 +120,48 @@ export function useLibraryRows(): Row[] {
   // then Logged, with what she logs about it under the draft.
   const draftFor = (done: DoneItem) => home.drafts.find((d) => d.id === done.draft || (d.opp !== undefined && done.id === `submitted-${d.opp}`));
   const sent = new Set(awaiting.map((done) => draftFor(done)?.id).filter(Boolean));
+  // An event she saved and then went to is one entry: what she went to, awaiting feedback.
+  const went = new Set(awaiting.map((done) => done.saved).filter(Boolean));
+  // Newest first: what she sent, posted, went to or drafted, by the day she did it; then what she
+  // saved, the latest save first; then what she added herself; her files from setting up last.
+  const dayOf = (text: string) => Number(/Day (\d+)/.exec(text)?.[1] ?? 0);
+  const made = [
+    ...home.drafts.filter((draft) => !sent.has(draft.id)).map((draft) => ({ day: draft.on ?? home.day, row: draftRow(draft) })),
+    ...awaiting.map((done) => ({ day: dayOf(done.detail), row: doneRow(done) })),
+  ].sort((a, b) => b.day - a.day);
+  function draftRow(draft: SavedDraft): Row {
+    return {
+      id: draft.id,
+      filter: "drafts",
+      kind: "draft",
+      draft,
+      icon: TARGET_ICON[draft.target] ?? "document",
+      eyebrow: LIB_COPY.draftOf(kindOf(draft.target), draft.on),
+      title: draft.title,
+      lead: draft.paragraphs[0] ?? "",
+    };
+  }
+  function doneRow(done: DoneItem): Row {
+    const log = home.logs[done.id];
+    return {
+      id: done.id,
+      filter: log ? "logged" : "awaiting",
+      kind: "done",
+      done,
+      log,
+      draft: draftFor(done),
+      icon: DONE_ICON[done.kind],
+      eyebrow: done.detail,
+      title: done.title,
+      lead: log ? (log.lines[0]?.said ?? LIB_COPY.nothingSaid) : LIB_COPY.awaiting,
+    };
+  }
   return [
-    ...files.map(
-      (name): Row => ({
-        id: profileFileId(name),
-        filter: "own",
-        kind: "profile",
-        name,
-        icon: /\.pdf$/i.test(name) ? "document" : "image",
-        eyebrow: LIB_COPY.fromOnboarding,
-        title: name,
-        lead: LIB_COPY.profileLead,
-      })
-    ),
+    ...made.map((m) => m.row),
+    ...[...home.saved].reverse().flatMap((id) => {
+      const item = went.has(id) ? undefined : savedItem(id);
+      return item ? [savedRow(item)] : [];
+    }),
     ...[...home.own].reverse().map(
       (own): Row => ({
         id: own.id,
@@ -146,37 +174,18 @@ export function useLibraryRows(): Row[] {
         lead: own.note || own.tags.join(" · ") || own.source,
       })
     ),
-    ...home.drafts.filter((draft) => !sent.has(draft.id)).map(
-      (draft): Row => ({
-        id: draft.id,
-        filter: "drafts",
-        kind: "draft",
-        draft,
-        icon: TARGET_ICON[draft.target] ?? "document",
-        eyebrow: LIB_COPY.draftOf(kindOf(draft.target), draft.on),
-        title: draft.title,
-        lead: draft.paragraphs[0] ?? "",
+    ...files.map(
+      (name): Row => ({
+        id: profileFileId(name),
+        filter: "own",
+        kind: "profile",
+        name,
+        icon: /\.pdf$/i.test(name) ? "document" : "image",
+        eyebrow: LIB_COPY.fromOnboarding,
+        title: name,
+        lead: LIB_COPY.profileLead,
       })
     ),
-    ...awaiting.map((done): Row => {
-      const log = home.logs[done.id];
-      return {
-        id: done.id,
-        filter: log ? "logged" : "awaiting",
-        kind: "done",
-        done,
-        log,
-        draft: draftFor(done),
-        icon: DONE_ICON[done.kind],
-        eyebrow: done.detail,
-        title: done.title,
-        lead: log ? (log.lines[0]?.said ?? LIB_COPY.nothingSaid) : LIB_COPY.awaiting,
-      };
-    }),
-    ...home.saved.flatMap((id) => {
-      const item = savedItem(id);
-      return item ? [savedRow(item)] : [];
-    }),
   ];
 }
 
@@ -219,12 +228,8 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
   }
 
   return (
-    <div className="ehome elib">
+    <div className="ehome elib elib--mvp">
       <header className="ehome__head">
-        <p className="ehome__eyebrow">
-          <Icon name="folder" size={16} />
-          {LIB_COPY.eyebrow}
-        </p>
         <h1 className="ehome__greeting">{LIB_COPY.heading}</h1>
         <p className="ehome__on-tap">{LIB_COPY.lead(rows.length)}</p>
         <div className="elib__head-actions">
@@ -269,7 +274,7 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
           <div role="tabpanel" id="elib-filters-panel" aria-labelledby={`elib-filters-tab-${filter}`}>
 
           {shown.length ? (
-            <ul className="elib__list" aria-label={LIB_COPY.eyebrow}>
+            <ul className="elib__list" aria-label={LIB_COPY.heading}>
               {shown.map((row) => (
                 <li key={row.id} className={`elib__row elib__row--${row.filter}`}>
                   <span className="elib__icon" aria-hidden="true">
@@ -298,7 +303,7 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
         </div>
       )}
 
-      <Sheet open={opened !== null} onClose={() => setOpenId(null)} label={opened?.title ?? ""} size="full" className="elib-view">
+      <Sheet open={opened !== null} onClose={() => setOpenId(null)} label={opened?.title ?? ""} size="full" className="elib-view elib-view--mvp">
         {opened ? <View row={opened} onClose={() => setOpenId(null)} onCopy={copy} onRemove={remove} onLog={(d) => { setOpenId(null); setLogging(d); }} /> : null}
       </Sheet>
 
@@ -364,11 +369,11 @@ export function rowParts(
 ): { body: ReactNode; foot: ReactNode } {
   let body: ReactNode;
   let foot: ReactNode;
+  // Remove is a text link, at the left of what she can do with it.
   const removeButton = (
-    <Button variant="secondary" onClick={() => onRemove(row)}>
-      <Icon name="trash" size={16} />
+    <button type="button" className="link link--standalone elib-view__remove" onClick={() => onRemove(row)}>
       {LIB_COPY.remove}
-    </Button>
+    </button>
   );
 
   if (row.kind === "draft") {
@@ -381,8 +386,8 @@ export function rowParts(
     );
     foot = (
       <>
-        <Button onClick={() => onCopy(`${row.draft.title}\n\n${row.draft.paragraphs.join("\n\n")}`)}>{LIB_COPY.copy}</Button>
         {removeButton}
+        <Button onClick={() => onCopy(`${row.draft.title}\n\n${row.draft.paragraphs.join("\n\n")}`)}>{LIB_COPY.copy}</Button>
       </>
     );
   } else if (row.kind === "done") {
@@ -437,10 +442,10 @@ export function rowParts(
     body = <p className="ehome-takeover__desc">{LIB_COPY.profileBody}</p>;
     foot = (
       <>
+        {removeButton}
         <Link className="btn btn--primary btn--md" href={sectionHref("presence")}>
           {LIB_COPY.toStatement}
         </Link>
-        {removeButton}
       </>
     );
   } else if (row.kind === "own") {
@@ -463,8 +468,8 @@ export function rowParts(
     );
     foot = (
       <>
-        {own.kind === "link" ? <Button onClick={() => onCopy(own.source)}>{A.copyLink}</Button> : null}
         {removeButton}
+        {own.kind === "link" ? <Button onClick={() => onCopy(own.source)}>{A.copyLink}</Button> : null}
       </>
     );
   } else {
@@ -493,10 +498,10 @@ export function rowParts(
       );
       foot = (
         <>
+          {removeButton}
           <Link className="btn btn--primary btn--md" href={workshopHref({ opp: item.opp.id, from: "library" })}>
             {LIB_COPY.pitch}
           </Link>
-          {removeButton}
         </>
       );
     } else if (item.kind === "post") {
@@ -510,10 +515,10 @@ export function rowParts(
       );
       foot = (
         <>
+          {removeButton}
           <Link className="btn btn--primary btn--md" href={workshopHref({ target: "LinkedIn post", from: "library" })}>
             {LIB_COPY.writeIt}
           </Link>
-          {removeButton}
         </>
       );
     } else {
@@ -528,10 +533,10 @@ export function rowParts(
       );
       foot = (
         <>
+          {removeButton}
           <a className="btn btn--primary btn--md" href={item.event.site} target="_blank" rel="noopener noreferrer">
             {LIB_COPY.visit}
           </a>
-          {removeButton}
         </>
       );
     }

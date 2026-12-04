@@ -32298,6 +32298,37 @@ ul.elib__list {
   inline-size: 100%;
 }
 
+/* ExecEngine MVP's Library. What she can do with a piece sits at the bottom right, Remove from
+   Library a text link at their left, on the phone as on the desktop. */
+.elib-view--mvp .elib-view__foot,
+.mvp-library .reading-pane__actions {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  column-gap: var(--space-md);
+}
+
+.elib-view--mvp .elib-view__foot .btn {
+  inline-size: auto;
+}
+
+/* Log what happened on a row sits at its bottom right, as a card's buttons do. */
+.elib--mvp .elib__log {
+  align-self: flex-end;
+}
+
+/* Make something new and Add your own, side by side. */
+.elib--mvp .elib__head-actions {
+  flex-wrap: nowrap;
+}
+
+/* On the desktop the filters keep to one row and scroll, as on the phone. */
+.mvp-library .reading__tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
 /* The card and, open, Who You Are under it: one piece (Erik, 3 Dec). */
 .epres__card {
   display: flex;

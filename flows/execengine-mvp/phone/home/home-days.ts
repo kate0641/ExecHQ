@@ -79,6 +79,8 @@ export interface DoneItem {
   detail: string;
   /** The draft she wrote for it in the Workshop, by id, when there is one. */
   draft?: string;
+  /** What she saved from Insights for it, by id, when she did: once she has gone, the two are one. */
+  saved?: string;
 }
 
 /** What she has in Upcoming on each day: opportunities she saved, and whether she has sent it. */
@@ -113,6 +115,7 @@ const EVENT_BREAKFAST: DoneItem = {
   kind: "event",
   title: "Measurement Leaders breakfast, New York",
   detail: "Event · went Day 6",
+  saved: "attend-measurement-breakfast",
 };
 
 /** Everything she has done so far that's waiting to be logged, newest first. Home shows the
