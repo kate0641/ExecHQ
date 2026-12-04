@@ -39,10 +39,10 @@ import { VOICE } from "@/flows/execengine-mvp/voice-samples";
 
 
 const COPY = {
-  eyebrow: "Workshop",
-  builder: "Workshop",
-  heading: "What will you put out there?",
-  byline: "Choose what you want to make, and I’ll help you write it.",
+  /** The page's name is its headline, as on Presence; the question it asks is the line under it. */
+  heading: "Workshop",
+  byline: "What will you put out there? Choose what you want to make, and I’ll help you write it.",
+  builder: "Make something",
   stepOf: (n: number) => `Step ${n} of 4`,
   steps: ["What’s it for?", "What’s it about?", "What do you want to say?", "Shape it"],
   kind: "What kind?",
@@ -331,10 +331,6 @@ export function Workshop() {
         </nav>
       ) : null}
       <header className="ehome__head">
-        <p className="ehome__eyebrow">
-          <Icon name="spark" size={16} />
-          {COPY.eyebrow}
-        </p>
         <h1 className="ehome__greeting" id="ework-heading" tabIndex={-1}>
           {COPY.heading}
         </h1>
@@ -342,7 +338,7 @@ export function Workshop() {
       </header>
 
       <section className="ework__builder card" aria-labelledby="ework-builder" ref={builder}>
-        {/* The page already says Workshop, over its question; the builder's heading is for screen readers. */}
+        {/* The page's headline already names it; the builder's heading is for screen readers. */}
         <h2 className="u-visually-hidden" id="ework-builder">
           {COPY.builder}
         </h2>
