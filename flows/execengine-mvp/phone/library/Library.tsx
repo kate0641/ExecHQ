@@ -28,7 +28,7 @@ import { sectionHref } from "@/flows/execengine-mvp/sections";
 
 const A = LIBRARY_PANE_COPY.add;
 
-const COPY = {
+export const LIB_COPY = {
   eyebrow: "Content Library",
   heading: "Everything you’ve made",
   lead: (n: number) => `${n} ${n === 1 ? "thing" : "things"} you’ve written, sent, saved or added.`,
@@ -61,22 +61,26 @@ const COPY = {
   toStatement: "Go to your Positioning Statement",
 };
 
-type Filter = "all" | "drafts" | "awaiting" | "logged" | "saved" | "own";
-const FILTERS: { id: Filter; label: string; icon?: IconName }[] = [
-  { id: "all", label: COPY.all },
+export type Filter = "all" | "drafts" | "awaiting" | "logged" | "saved" | "own";
+export const FILTERS: { id: Filter; label: string; icon?: IconName }[] = [
+  { id: "all", label: LIB_COPY.all },
   { id: "drafts", label: "Drafts", icon: "document" },
   { id: "awaiting", label: "Awaiting Feedback", icon: "clock" },
   { id: "logged", label: "Logged", icon: "check" },
   { id: "saved", label: "Saved", icon: "bookmark" },
   { id: "own", label: "Yours", icon: "attach" },
 ];
-const isFilter = (v: string | null): v is Filter => FILTERS.some((f) => f.id === v);
+/** The states always show as tabs, so she sees what to do next even when one is empty: Drafts,
+ *  Awaiting Feedback and Logged. Saved and Yours show once they hold something. */
+const ALWAYS: readonly Filter[] = ["all", "drafts", "awaiting", "logged"];
+export const shownFilter = (id: Filter, current: Filter, count: (f: Filter) => number) => ALWAYS.includes(id) || id === current || count(id) > 0;
+export const isFilter = (v: string | null): v is Filter => FILTERS.some((f) => f.id === v);
 
 const DONE_ICON: Record<DoneItem["kind"], IconName> = { pitch: "send", post: "linkedin", event: "people" };
 const TARGET_ICON: Record<string, IconName> = { "LinkedIn post": "linkedin", Stages: "mic", Shows: "mic", Press: "document" };
 
 /** One row: what it is, and what it holds for its full view. */
-type Row = { id: string; filter: Exclude<Filter, "all">; icon: IconName; eyebrow: string; title: string; lead: string } & (
+export type Row = { id: string; filter: Exclude<Filter, "all">; icon: IconName; eyebrow: string; title: string; lead: string } & (
   | { kind: "draft"; draft: SavedDraft }
   | { kind: "done"; done: DoneItem; log?: LogEntry }
   | { kind: "saved"; item: FeedItem }
@@ -102,19 +106,14 @@ function savedRow(item: FeedItem): Row {
   return { ...base, icon: "calendar", eyebrow: `Event · ${item.event.where}`, title: item.event.name, lead: item.event.why };
 }
 
-export function Library({ show, open }: { show?: string | null; open?: string | null }) {
-  useDayBar();
+/** Everything in her Library, one row each, for the phone's list and the desktop's reading pane:
+ *  her files from onboarding, what she added, the drafts she kept in the Workshop, what she sent
+ *  (awaiting feedback, or logged) and what she saved from the feed. */
+export function useLibraryRows(): Row[] {
   const home = useHome();
   const awaiting = useAwaiting();
-  const [filter, setFilter] = useState<Filter>(isFilter(show ?? null) ? (show as Filter) : "all");
-  const [query, setQuery] = useState("");
   const files = useProfileFiles();
-  const [openId, setOpenId] = useState<string | null>(open ?? null);
-  const [logging, setLogging] = useState<DoneItem | null>(null);
-  const [adding, setAdding] = useState(false);
-  const [said, setSaid] = useState("");
-
-  const rows: Row[] = [
+  return [
     ...files.map(
       (name): Row => ({
         id: profileFileId(name),
@@ -122,9 +121,9 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
         kind: "profile",
         name,
         icon: /\.pdf$/i.test(name) ? "document" : "image",
-        eyebrow: COPY.fromOnboarding,
+        eyebrow: LIB_COPY.fromOnboarding,
         title: name,
-        lead: COPY.profileLead,
+        lead: LIB_COPY.profileLead,
       })
     ),
     ...[...home.own].reverse().map(
@@ -146,7 +145,7 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
         kind: "draft",
         draft,
         icon: TARGET_ICON[draft.target] ?? "document",
-        eyebrow: COPY.draftOf(draft.target, draft.on),
+        eyebrow: LIB_COPY.draftOf(draft.target, draft.on),
         title: draft.title,
         lead: draft.paragraphs[0] ?? "",
       })
@@ -162,7 +161,7 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
         icon: DONE_ICON[done.kind],
         eyebrow: done.detail,
         title: done.title,
-        lead: log ? (log.lines[0]?.said ?? COPY.nothingSaid) : COPY.awaiting,
+        lead: log ? (log.lines[0]?.said ?? LIB_COPY.nothingSaid) : LIB_COPY.awaiting,
       };
     }),
     ...home.saved.flatMap((id) => {
@@ -170,6 +169,26 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
       return item ? [savedRow(item)] : [];
     }),
   ];
+}
+
+/** Removes a row from her Library: a draft, a saved pick, something she added, or a file. */
+export function removeRow(row: Row) {
+  if (row.kind === "draft") toggleDraft(row.draft);
+  else if (row.kind === "saved") toggleSaved(row.id);
+  else if (row.kind === "own") removeOwn(row.id);
+  else if (row.kind === "profile") removeProfileFile(row.name);
+}
+
+export function Library({ show, open }: { show?: string | null; open?: string | null }) {
+  useDayBar();
+  const home = useHome();
+  const [filter, setFilter] = useState<Filter>(isFilter(show ?? null) ? (show as Filter) : "all");
+  const [query, setQuery] = useState("");
+  const [openId, setOpenId] = useState<string | null>(open ?? null);
+  const [logging, setLogging] = useState<DoneItem | null>(null);
+  const [adding, setAdding] = useState(false);
+  const [said, setSaid] = useState("");
+  const rows = useLibraryRows();
   const count = (f: Filter) => (f === "all" ? rows.length : rows.filter((r) => r.filter === f).length);
   const q = query.trim().toLowerCase();
   const shown = rows.filter((r) => (filter === "all" || r.filter === filter) && (!q || `${r.title} ${r.lead} ${r.eyebrow}`.toLowerCase().includes(q)));
@@ -181,16 +200,13 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
     } catch {
       // A prototype: where the clipboard is refused, it still says what would happen.
     }
-    setSaid(COPY.copied);
+    setSaid(LIB_COPY.copied);
   }
 
   function remove(row: Row) {
-    if (row.kind === "draft") toggleDraft(row.draft);
-    else if (row.kind === "saved") toggleSaved(row.id);
-    else if (row.kind === "own") removeOwn(row.id);
-    else if (row.kind === "profile") removeProfileFile(row.name);
+    removeRow(row);
     setOpenId(null);
-    setSaid(COPY.removed(row.title));
+    setSaid(LIB_COPY.removed(row.title));
   }
 
   return (
@@ -198,14 +214,14 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
       <header className="ehome__head">
         <p className="ehome__eyebrow">
           <Icon name="folder" size={16} />
-          {COPY.eyebrow}
+          {LIB_COPY.eyebrow}
         </p>
-        <h1 className="ehome__greeting">{COPY.heading}</h1>
-        <p className="ehome__on-tap">{COPY.lead(rows.length)}</p>
+        <h1 className="ehome__greeting">{LIB_COPY.heading}</h1>
+        <p className="ehome__on-tap">{LIB_COPY.lead(rows.length)}</p>
         <div className="elib__head-actions">
           <Link className="btn btn--primary btn--sm" href={sectionHref("advisor")}>
             <Icon name="plus" size={16} />
-            {COPY.make}
+            {LIB_COPY.make}
           </Link>
           <Button variant="secondary" size="sm" aria-haspopup="dialog" onClick={() => setAdding(true)}>
             <Icon name="upload" size={16} />
@@ -218,15 +234,15 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
       </output>
 
       {rows.length === 0 ? (
-        <p className="ehome__empty">{COPY.empty}</p>
+        <p className="ehome__empty">{LIB_COPY.empty}</p>
       ) : (
         <div className="elib__body">
           <div className="library-search__field elib__search">
             <Icon name="search" size={20} className="library-search__icon" />
             <input
               type="search"
-              aria-label={COPY.search}
-              placeholder={COPY.search}
+              aria-label={LIB_COPY.search}
+              placeholder={LIB_COPY.search}
               autoComplete="off"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -234,8 +250,8 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
             />
           </div>
           <fieldset className="efeed__filters">
-            <legend className="u-visually-hidden">{COPY.filters}</legend>
-            {FILTERS.filter((f) => f.id === "all" || f.id === filter || count(f.id)).map((f) => (
+            <legend className="u-visually-hidden">{LIB_COPY.filters}</legend>
+            {FILTERS.filter((f) => shownFilter(f.id, filter, count)).map((f) => (
               <button key={f.id} type="button" className="efeed__filter" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
                 {f.icon ? <Icon name={f.icon} size={16} /> : null}
                 {f.label}
@@ -245,7 +261,7 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
           </fieldset>
 
           {shown.length ? (
-            <ul className="elib__list" aria-label={COPY.eyebrow}>
+            <ul className="elib__list" aria-label={LIB_COPY.eyebrow}>
               {shown.map((row) => (
                 <li key={row.id} className={`elib__row elib__row--${row.filter}`}>
                   <span className="elib__icon" aria-hidden="true">
@@ -258,8 +274,8 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
                     </button>
                     <p className="elib__lead">{row.lead}</p>
                     {row.kind === "done" && !row.log ? (
-                      <Button variant="secondary" size="sm" className="elib__log" aria-haspopup="dialog" aria-label={COPY.logItName(row.title)} onClick={() => setLogging(row.done)}>
-                        {COPY.logIt}
+                      <Button variant="secondary" size="sm" className="elib__log" aria-haspopup="dialog" aria-label={LIB_COPY.logItName(row.title)} onClick={() => setLogging(row.done)}>
+                        {LIB_COPY.logIt}
                       </Button>
                     ) : null}
                   </div>
@@ -268,7 +284,7 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
               ))}
             </ul>
           ) : (
-            <p className="ehome__empty">{q ? COPY.noneQuery(query.trim()) : COPY.none}</p>
+            <p className="ehome__empty">{q ? LIB_COPY.noneQuery(query.trim()) : LIB_COPY.none}</p>
           )}
         </div>
       )}
@@ -298,7 +314,7 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
   );
 }
 
-/** One thing in full: what it is, all of it, and what she can do with it, at the foot. */
+/** One thing in full, on the phone: what it is, all of it, and what she can do with it, at the foot. */
 function View({
   row,
   onClose,
@@ -312,12 +328,40 @@ function View({
   onRemove: (row: Row) => void;
   onLog: (done: DoneItem) => void;
 }) {
+  const { body, foot } = rowParts(row, { onCopy, onRemove, onLog });
+  return (
+    <>
+      <div className="ehome-takeover__bar ework-draft__bar">
+        <p className="ehome-card__eyebrow">{row.eyebrow}</p>
+        <button type="button" className="ehome-sheet__close" onClick={onClose}>
+          <Icon name="close" size={20} />
+          <span className="u-visually-hidden">{LIB_COPY.close}</span>
+        </button>
+      </div>
+      <div className="ehome-takeover__body">
+        <span className="elib__icon elib__icon--big" aria-hidden="true">
+          <Icon name={row.icon} size={24} />
+        </span>
+        <h2 className="ehome-takeover__title">{row.title}</h2>
+        {body}
+      </div>
+      {foot ? <div className="ehome-takeover__foot elib-view__foot">{foot}</div> : null}
+    </>
+  );
+}
+
+/** One thing in full, for the phone's full screen and the desktop's reading pane: all of it, and
+ *  what she can do with it. */
+export function rowParts(
+  row: Row,
+  { onCopy, onRemove, onLog }: { onCopy: (text: string) => void; onRemove: (row: Row) => void; onLog: (done: DoneItem) => void }
+): { body: ReactNode; foot: ReactNode } {
   let body: ReactNode;
   let foot: ReactNode;
   const removeButton = (
     <Button variant="secondary" onClick={() => onRemove(row)}>
       <Icon name="trash" size={16} />
-      {COPY.remove}
+      {LIB_COPY.remove}
     </Button>
   );
 
@@ -331,14 +375,14 @@ function View({
     );
     foot = (
       <>
-        <Button onClick={() => onCopy(`${row.draft.title}\n\n${row.draft.paragraphs.join("\n\n")}`)}>{COPY.copy}</Button>
+        <Button onClick={() => onCopy(`${row.draft.title}\n\n${row.draft.paragraphs.join("\n\n")}`)}>{LIB_COPY.copy}</Button>
         {removeButton}
       </>
     );
   } else if (row.kind === "done") {
     body = row.log ? (
       <div className="elib-view__log">
-        <h3 className="elib-view__sub">{COPY.logged}</h3>
+        <h3 className="elib-view__sub">{LIB_COPY.logged}</h3>
         {row.log.lines.length ? (
           <dl>
             {row.log.lines.map((line) => (
@@ -349,19 +393,19 @@ function View({
             ))}
           </dl>
         ) : (
-          <p className="ehome-takeover__desc">{COPY.nothingSaid}</p>
+          <p className="ehome-takeover__desc">{LIB_COPY.nothingSaid}</p>
         )}
       </div>
     ) : (
-      <p className="ehome-takeover__desc">{COPY.awaiting}. Log how it went, and it’s kept here with it.</p>
+      <p className="ehome-takeover__desc">{LIB_COPY.awaiting}. Log how it went, and it’s kept here with it.</p>
     );
-    foot = row.log ? null : <Button onClick={() => onLog(row.done)}>{COPY.logIt}</Button>;
+    foot = row.log ? null : <Button onClick={() => onLog(row.done)}>{LIB_COPY.logIt}</Button>;
   } else if (row.kind === "profile") {
-    body = <p className="ehome-takeover__desc">{COPY.profileBody}</p>;
+    body = <p className="ehome-takeover__desc">{LIB_COPY.profileBody}</p>;
     foot = (
       <>
         <Link className="btn btn--primary btn--md" href={sectionHref("presence")}>
-          {COPY.toStatement}
+          {LIB_COPY.toStatement}
         </Link>
         {removeButton}
       </>
@@ -394,7 +438,7 @@ function View({
     const item = row.item;
     const why = (text: string) => (
       <p className="feed-card__why">
-        <b>{COPY.whyFits}</b>
+        <b>{LIB_COPY.whyFits}</b>
         {text}
       </p>
     );
@@ -417,7 +461,7 @@ function View({
       foot = (
         <>
           <Link className="btn btn--primary btn--md" href={`${sectionHref("advisor")}&opp=${item.opp.id}`}>
-            {COPY.pitch}
+            {LIB_COPY.pitch}
           </Link>
           {removeButton}
         </>
@@ -427,14 +471,14 @@ function View({
         <>
           {why(item.post.why)}
           <p className="ehome-takeover__desc">
-            <b>{COPY.startFrom}:</b> “{item.post.opener}”
+            <b>{LIB_COPY.startFrom}:</b> “{item.post.opener}”
           </p>
         </>
       );
       foot = (
         <>
           <Link className="btn btn--primary btn--md" href={`${sectionHref("advisor")}&target=${encodeURIComponent("LinkedIn post")}`}>
-            {COPY.writeIt}
+            {LIB_COPY.writeIt}
           </Link>
           {removeButton}
         </>
@@ -452,7 +496,7 @@ function View({
       foot = (
         <>
           <a className="btn btn--primary btn--md" href={item.event.site} target="_blank" rel="noopener noreferrer">
-            {COPY.visit}
+            {LIB_COPY.visit}
           </a>
           {removeButton}
         </>
@@ -460,23 +504,5 @@ function View({
     }
   }
 
-  return (
-    <>
-      <div className="ehome-takeover__bar ework-draft__bar">
-        <p className="ehome-card__eyebrow">{row.eyebrow}</p>
-        <button type="button" className="ehome-sheet__close" onClick={onClose}>
-          <Icon name="close" size={20} />
-          <span className="u-visually-hidden">{COPY.close}</span>
-        </button>
-      </div>
-      <div className="ehome-takeover__body">
-        <span className="elib__icon elib__icon--big" aria-hidden="true">
-          <Icon name={row.icon} size={24} />
-        </span>
-        <h2 className="ehome-takeover__title">{row.title}</h2>
-        {body}
-      </div>
-      {foot ? <div className="ehome-takeover__foot elib-view__foot">{foot}</div> : null}
-    </>
-  );
+  return { body, foot };
 }
