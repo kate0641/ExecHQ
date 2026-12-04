@@ -80,13 +80,20 @@ const builderLabel = (slug: string) =>
   `${BUILDER_BRIEFS.find((e) => e.slug === slug)?.makes ? "Builder brief" : "Read the rules"}${getBuilderBrief(slug)?.content ? "" : " (not yet written)"}`;
 
 /** The pages to review now, one row each in one table (option C, Kate 3 Dec): the page's name as its
- *  link, one line on what it is, its status and its interaction spec. Grouped as ExecEngine December
- *  2026, then the Admin Dashboard. Each row names a concept in the manifest; its status and link
+ *  link, one line on what it is, its status and its interaction spec. Grouped as the ExecEngine MVP,
+ *  ExecEngine December 2026, then the Admin Dashboard. Each row names a concept in the manifest; its status and link
  *  come from there. `spec` is the flow whose spec it has, if any. */
 const CURRENT_PAGES: readonly {
   title: string;
   rows: readonly { flow: string; concept: string; name: string; line: string; spec?: string }[];
 }[] = [
+  {
+    title: "ExecEngine MVP",
+    rows: [
+      { flow: "execengine-mvp", concept: "home", name: "ExecEngine MVP", line: "The Main Hub on the desktop and Erik Lite on the tablet and phone, as one product." },
+      { flow: "execengine-mvp", concept: "onboarding", name: "Onboarding", line: "Erik\u2019s onboarding: Welcome, Account, then her north star. Ends on Home." },
+    ],
+  },
   {
     title: "ExecEngine December 2026",
     rows: [
@@ -197,7 +204,8 @@ export default function HubPage() {
       page="hub"
       intro={
         <p>
-          ExecEngine as approved to go forward on 3 Dec, with its briefs, then the showroom.
+          The ExecEngine MVP, then ExecEngine as approved to go forward on 3 Dec, with its briefs,
+          then the showroom.
           Everything from before is in the archive at the foot of the page.
           Everything is declared in <code>prototype.config.ts</code>, and nothing here talks to a
           network.
@@ -209,8 +217,8 @@ export default function HubPage() {
           Flows and pages
         </h2>
         <p className="hub__section-intro t-measure">
-          Click a page&rsquo;s name to open it. ExecEngine as approved to go forward on 3 Dec, then
-          the Admin Dashboard.
+          Click a page&rsquo;s name to open it. The ExecEngine MVP, then ExecEngine as approved to
+          go forward on 3 Dec, then the Admin Dashboard.
         </p>
         <PageTable specs={specs} />
       </section>
