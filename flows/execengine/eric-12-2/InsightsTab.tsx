@@ -192,7 +192,7 @@ export function InsightsTab({
               key={item.opp.id}
               icon={KIND_ICON[item.opp.kind]}
               kind={item.opp.kind}
-              tag={O.kindShort[item.opp.kind]}
+              tag={F.doTag[item.opp.pitch]}
               match={F.matchWord(item.opp.relevance)}
               gets={item.opp.value}
               name={item.opp.name}
@@ -235,9 +235,10 @@ export function InsightsTab({
 }
 
 /**
- * One pick, with nothing hidden (option A, Kate 3 Dec): its picture, with what it is and how well it
- * matches on it; what it gets her as the heading; its name with a link to its own site; what it is;
- * why it fits; its facts, one per line with an icon; then its buttons.
+ * One pick, with nothing hidden (option A, Kate 3 Dec): its picture, with what she'd do with it on
+ * it (Speak, Be a guest, Read); what it gets her as the heading; its name with a link to its own
+ * site; what it is; why it fits, headed with how well it matches; its facts, one per line with an
+ * icon; then its buttons.
  */
 function FeedCard({
   read,
@@ -276,7 +277,6 @@ function FeedCard({
         </div>
         <p className="feed-card__tags">
           <span className="feed-card__tag">{tag}</span>
-          {match ? <span className="feed-card__tag feed-card__tag--match">{match}</span> : null}
         </p>
       </div>
       <div className="feed-card__body">
@@ -292,7 +292,7 @@ function FeedCard({
         <p className="feed-card__desc">{description}</p>
         {why ? (
           <p className="feed-card__why">
-            <b>{F.whyFits}</b>
+            <b>{match ? `${F.whyFits} · ${match}` : F.whyFits}</b>
             {why}
           </p>
         ) : null}

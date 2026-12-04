@@ -21290,8 +21290,8 @@ ul.li-shares {
   margin-top: calc(var(--space-sm) * -1);
 }
 
-/* A card with nothing hidden (option A, Kate 3 Dec): its picture, with what it is and how well it
-   matches on it; what it gets her; its name and Visit site; what it is; why it fits; its facts;
+/* A card with nothing hidden (option A, Kate 3 Dec): its picture, with what she'd do with it on
+   it; what it gets her; its name and Visit site; what it is; why it fits; its facts;
    then its buttons, pinned to the foot so the rows line up. */
 .feed-card {
   display: flex;
@@ -21332,7 +21332,6 @@ ul.li-shares {
   inset: var(--space-sm) var(--space-sm) auto;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   gap: var(--space-2xs);
   margin: 0;
 }
@@ -21346,11 +21345,6 @@ ul.li-shares {
   font-size: var(--text-xs);
   font-weight: var(--weight-bold);
   color: var(--color-text-primary);
-}
-
-.feed-card__tag--match {
-  background-color: var(--color-surface-inverse);
-  color: var(--color-text-inverse);
 }
 
 .feed-card__body {

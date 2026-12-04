@@ -698,7 +698,6 @@ export const INSIGHTS_COPY = {
     tabs: "Kinds of opportunity",
     all: "All",
     kinds: { event: "Events and conferences", podcast: "Podcasts", article: "Articles and posts" } as Record<OpportunityKind, string>,
-    kindShort: { event: "Event", podcast: "Podcast", article: "Article or post" } as Record<OpportunityKind, string>,
     relevance: "Relevance",
     match: (n: number) => `${n}% match`,
     value: "Value to you",
@@ -720,6 +719,8 @@ export const INSIGHTS_COPY = {
     visit: "Visit site",
     visitName: (title: string) => `Visit the site for ${title} (opens in a new tab)`,
     whyFits: "Why it fits",
+    /** What she'd do with it, on its picture (Kate 3 Dec): the action, not the format. */
+    doTag: { Stages: "Speak", Shows: "Be a guest", "LinkedIn post": "Write a reply", Press: "Get in the press" } as Record<PitchTarget, string>,
     facts: { when: "When", where: "Where", deadline: "Deadline", contact: "Key contact", source: "Published in" },
     readIt: "Read it",
     readItName: (title: string) => `Read it in the Briefing: ${title}`,
