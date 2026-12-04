@@ -27,7 +27,7 @@ function Tag({ o, top }: { o: Opportunity; top?: boolean }) {
   );
 }
 
-/** Save it. One with a deadline goes on My Deadlines, so its button is a calendar; one without
+/** Save it. One with a deadline goes in Upcoming, so its button is a calendar; one without
  *  goes to the Library, a bookmark. On a card it sits at the top right of the picture. */
 function SaveIt({ o, className }: { o: Opportunity; className: string }) {
   const home = useHome();

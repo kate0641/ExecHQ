@@ -37,7 +37,7 @@ export const HOME_COPY = {
   markSubmitted: "Mark submitted",
   markSubmittedName: (name: string) => `Mark your pitch to ${name} submitted`,
   remove: "Remove",
-  removeName: (name: string) => `Remove ${name} from My Deadlines`,
+  removeName: (name: string) => `Remove ${name} from Upcoming`,
   daysLeft: (n: number) => (n <= 0 ? "Due today" : n === 1 ? "1 day left" : n < 14 ? `${n} days left` : `${Math.floor(n / 7)} weeks left`),
   completed: "Awaiting Feedback",
   completedEmpty: "Nothing yet. When you send a pitch, publish a post or go to an event, it shows here so you can log how it went.",
@@ -45,7 +45,7 @@ export const HOME_COPY = {
   viewAllName: (n: number) => `View all ${n} awaiting feedback`,
   allHeading: "Awaiting Feedback",
   moveBack: "Not sent yet",
-  moveBackName: (name: string) => `Not sent yet: move ${name} back to My Deadlines`,
+  moveBackName: (name: string) => `Not sent yet: move ${name} back to Upcoming`,
   logIt: "Log what happened",
   logItName: (title: string) => `Log what happened: ${title}`,
   logged: "Logged in your Library",
@@ -54,9 +54,9 @@ export const HOME_COPY = {
   detailsName: (name: string) => `More details: ${name}`,
   closeDetails: "Close",
   topMove: "Top Move",
-  save: "Save to My Deadlines",
-  saved: "On My Deadlines",
-  saveName: (name: string) => `Save to My Deadlines: ${name}`,
+  save: "Save to Upcoming",
+  saved: "In Upcoming",
+  saveName: (name: string) => `Save to Upcoming: ${name}`,
   saveLibrary: "Save to Library",
   savedLibrary: "In your Library",
 };
@@ -81,7 +81,7 @@ export interface DoneItem {
   draft?: string;
 }
 
-/** What she has on My Deadlines on each day: opportunities she saved, and whether she has sent it. */
+/** What she has in Upcoming on each day: opportunities she saved, and whether she has sent it. */
 export const DEADLINE_SEED: Record<Day, { id: string; submitted: boolean }[]> = {
   1: [],
   3: [{ id: "adtech-measurement-forum", submitted: false }],
@@ -131,7 +131,7 @@ export const AWAITING: Record<Day, DoneItem[]> = {
   ],
 };
 
-/** A pitch she marked submitted on My Deadlines, as it shows in Awaiting Feedback. */
+/** A pitch she marked submitted in Upcoming, as it shows in Awaiting Feedback. */
 export const submittedItem = (id: string, name: string, day: number): DoneItem => ({
   id: `submitted-${id}`,
   kind: "pitch",

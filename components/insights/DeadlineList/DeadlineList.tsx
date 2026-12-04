@@ -34,7 +34,7 @@ export interface DeadlineListProps {
 }
 
 /**
- * My Deadlines: the pitches she saved that have a deadline, soonest first, each with its date as a
+ * Upcoming: the pitches she saved that have a deadline, soonest first, each with its date as a
  * calendar leaf, what's due and how long is left. She marks one submitted when it's sent (the
  * button, last), or takes it off (Remove, just before it). Home on the phone, and Insights on the desktop.
  */

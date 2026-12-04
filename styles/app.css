@@ -21655,6 +21655,14 @@ ul.who-box__bullets {
 .insights-feed__list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ExecEngine MVP: three across, so each card's picture is the size of Home's next moves. */
+.mvp-desk .insights-feed__list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.insights-feed__list {
   gap: var(--space-md);
   margin: 0;
   padding: 0;

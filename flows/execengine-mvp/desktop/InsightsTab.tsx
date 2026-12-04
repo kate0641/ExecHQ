@@ -35,6 +35,8 @@ const FEED = {
   visitName: (name: string) => `Visit the site for ${name} (opens in a new tab)`,
   when: "When",
   where: "Where",
+  length: "How long",
+  minutes: (n: number) => `${n} min read`,
 };
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const shortDate = (iso: string) => {
@@ -101,13 +103,13 @@ export type Deadline = { id: string; done: boolean; drafted?: boolean };
  * Insights & Opportunities as a feed, like the Briefing (option A). Six
  * cards at once in a grid two across, no filters (option A): the opportunities
  * matched to her goals and today's reads, taking turns, best match first. A note under the heading
- * says what to do here and how it works, and Your deadlines runs as a strip above the grid. Every
+ * says what to do here and how it works, and Upcoming runs as a strip above the grid. Every
  * pick is there for the day it arrives, deadline or not: new ones arrive every
  * morning, and she can't dismiss one. Every card shows everything (see FeedCard), with one
  * link out, to the thing itself, and one button that stays in ExecEngine: an opportunity's says what
  * the Growth Advisor will draft (Draft my proposal), a read's is Read it, out to its source. Saving keeps the
  * card in the feed for the day, marked saved: a read, or an opportunity with no deadline, goes to the
- * Content Library; one with a deadline goes to Your deadlines, and so does one she starts a draft
+ * Content Library; one with a deadline goes to Upcoming, and so does one she starts a draft
  * for. In the strip, one with a draft started opens the draft; one without opens its card under it. ExecEngine finds the sources itself, so there is no list of them.
  */
 export function InsightsTab({
@@ -161,12 +163,12 @@ export function InsightsTab({
     .filter((o): o is Opportunity => Boolean(o))
     .sort((a, b) => time(a.dueOn) - time(b.dueOn));
   const onList = (id: string) => deadlines.some((d) => d.id === id);
-  // Saving an opportunity: one with a deadline goes to Your deadlines, one without to the Library.
+  // Saving an opportunity: one with a deadline goes to Upcoming, one without to the Library.
   const isSaved = (o: Opportunity) => (o.deadline ? onList(o.id) : saved.includes(o.id));
   const toggleDeadline = (id: string) => {
     onDeadlines((all) => (all.some((d) => d.id === id) ? all.filter((d) => d.id !== id) : [...all, { id, done: false }]));
   };
-  // Drafting a pitch for one with a deadline puts it on Your deadlines, marked as started.
+  // Drafting a pitch for one with a deadline puts it in Upcoming, marked as started.
   const draft = (o: Opportunity) => {
     if (o.deadline)
       onDeadlines((all) =>
@@ -209,7 +211,6 @@ export function InsightsTab({
         icon={KIND_ICON[o.kind]}
         photo={photoOf(o.id)}
         kind={o.kind}
-        tag={F.doTag[o.pitch]}
         match={F.matchWord(o.relevance)}
         name={o.name}
         link={F.linkTo[o.pitch](o.from ?? new URL(o.site).host)}
@@ -219,8 +220,8 @@ export function InsightsTab({
         save={
           <SaveButton
             pressed={on}
-            label={o.deadline ? (on ? F.onDeadlines : F.saveDeadline) : on ? F.saved : F.save}
-            name={o.deadline ? F.saveDeadlineName(o.name) : F.saveName(o.name)}
+            label={o.deadline ? (on ? HOME_COPY.saved : HOME_COPY.save) : on ? F.saved : F.save}
+            name={o.deadline ? HOME_COPY.saveName(o.name) : F.saveName(o.name)}
             onClick={() => (o.deadline ? toggleDeadline(o.id) : onToggleSave(o.id))}
           />
         }
@@ -251,12 +252,11 @@ export function InsightsTab({
           read
           icon="book"
           photo={photoOf(read.id)}
-          tag={F.readKind(minutes(read))}
           name={read.title}
           link={F.readOn(publisherName(read.publisherId))}
           site={PUBLISHER_SITES[read.publisherId]}
           fit={fit?.fit ?? read.reason}
-          facts={fit ? [["target", F.facts.useFor, F.helpsWith(fit.useFor)]] : undefined}
+          facts={[["clock", FEED.length, FEED.minutes(minutes(read))], ...(fit ? ([["target", F.facts.useFor, F.helpsWith(fit.useFor)]] as Fact[]) : [])]}
           save={saveIt(read.title)}
         >
           <a className="btn btn--primary btn--md" href={PUBLISHER_SITES[read.publisherId]} target="_blank" rel="noopener noreferrer" aria-label={FEED.readItName(read.title)}>
@@ -320,7 +320,7 @@ export function InsightsTab({
 
       <section className="ehome-deadlines insights-feed__deadlines" aria-labelledby="feed-deadlines">
         <h3 className="ehome__sub-title" id="feed-deadlines">
-          {F.deadlines}
+          {HOME_COPY.upcoming}
         </h3>
         <DeadlineList
           layout="row"
@@ -383,15 +383,14 @@ export function InsightsTab({
  *  the fact, its less important half, in grey after it, and whether it's urgent (a close deadline). */
 type Fact = [IconName, string, string, string?, boolean?];
 
-/** One pick in the feed, as the system's FeedCard: its picture with what she'd do with it and Save,
- *  its kind and time, its name, one link out, why it fits, its facts, the deadline last, its button. */
+/** One pick in the feed, as the system's FeedCard: its picture with Save, one tag (its kind) and
+ *  the time it came in, its name, one link out, why it fits, its facts, the deadline last, its button. */
 function FeedCard({
   entry,
   read,
   icon,
   photo,
   kind,
-  tag,
   match,
   name,
   link,
@@ -408,8 +407,6 @@ function FeedCard({
   /** A real photo in place of the icon, when the card has one. */
   photo?: string;
   kind?: OpportunityKind;
-  /** What she'd do with it, on the picture; none when the stamp already says it. */
-  tag?: string;
   match?: string;
   name: string;
   /** The link's words: what she'd do there, and where (Read it on Marlow Management Review). */
@@ -425,7 +422,6 @@ function FeedCard({
     <SystemFeedCard
       as="li"
       picture={{ icon, tone: read ? "read" : (kind ?? "read"), photo }}
-      tag={tag ? { label: tag } : undefined}
       corner={save}
       stamp={entry && look ? { icon: look.icon, label: look.label, srLabel: FEED.came(look.label), time: entry.at, dateTime: entry.on } : undefined}
       name={name}

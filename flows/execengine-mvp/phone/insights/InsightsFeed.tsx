@@ -28,8 +28,7 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 const COPY = {
-  eyebrow: "Insights & Opportunities",
-  heading: "Your feed",
+  heading: "Insights & Opportunities",
   lead: "New picks every morning, matched to where you’re heading. Newest first.",
   filters: "Show",
   all: "All",
@@ -48,9 +47,9 @@ const COPY = {
   save: "Save to Library",
   saved: "In your Library",
   saveName: (name: string) => `Save to Library: ${name}`,
-  saveDeadline: "Save to My Deadlines",
-  onDeadlines: "On My Deadlines",
-  saveDeadlineName: (name: string) => `Save to My Deadlines: ${name}`,
+  saveDeadline: "Save to Upcoming",
+  onDeadlines: "In Upcoming",
+  saveDeadlineName: (name: string) => `Save to Upcoming: ${name}`,
   close: "Close",
   noneOfKind: (kind: string) => `No ${kind.toLowerCase()} picks this week yet. New ones arrive every morning.`,
   end: "That’s the last seven days. Older picks have left the feed.",
@@ -89,10 +88,6 @@ export function InsightsFeed() {
   return (
     <div className="ehome efeed efeed--mvp">
       <header className="ehome__head">
-        <p className="ehome__eyebrow">
-          <Icon name="lightbulb" size={16} />
-          {COPY.eyebrow}
-        </p>
         <h1 className="ehome__greeting">{COPY.heading}</h1>
         <p className="ehome__on-tap">{COPY.lead}</p>
       </header>

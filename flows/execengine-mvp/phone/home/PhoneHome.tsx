@@ -263,7 +263,7 @@ function Deadlines({ date, desk }: { date: string; desk: boolean }) {
 
 /** Awaiting Feedback: pitches she just marked submitted, newest first, then what came before. */
 /** Something awaiting feedback: what it was, when, and Log what happened, or that it's logged.
- *  A pitch she just marked submitted can go back to My Deadlines if it wasn't sent after all. */
+ *  A pitch she just marked submitted can go back to Upcoming if it wasn't sent after all. */
 function DoneRow({ item, onLog }: { item: DoneItem; onLog: (item: DoneItem) => void }) {
   const home = useHome();
   const logged = Boolean(home.logs[item.id]);

@@ -5,14 +5,14 @@ import { DEADLINE_SEED, type Day } from "@/flows/execengine-mvp/phone/home/home-
 
 /**
  * What ExecEngine MVP keeps between visits, on the phone and the desktop alike: Erik Lite's Home
- * record, which the desktop's sections now read and write too. My Deadlines (the pitches she saved
+ * record, which the desktop's sections now read and write too. Upcoming (the pitches she saved
  * with a deadline, and whether she has sent each), what she saved to her Library, and her logs of
  * how things went, kept with each piece for the Library to show. In this browser only. Picking a
  * day from the bar puts them back as that day starts.
  */
 const KEY = "exechq-execengine-mvp";
 
-/** A pitch on My Deadlines. Marked submitted, it leaves the list for Awaiting Feedback, with the
+/** A pitch on Upcoming. Marked submitted, it leaves the list for Awaiting Feedback, with the
  *  day she sent it. */
 export type DeadlineEntry = { id: string; submitted: boolean; submittedOn?: number; /** The desktop marks one she has started a draft for. */ drafted?: boolean };
 /** A log of how something went: each question, and what she said. */
@@ -83,7 +83,7 @@ function write(next: HomeRecord) {
 /** The day as it starts: its deadlines, nothing logged. */
 export const startDay = (day: Day) => write(startOf(day));
 
-/** Saved to My Deadlines, or taken off. */
+/** Saved to Upcoming, or taken off. */
 export function toggleDeadline(id: string) {
   const was = read();
   write({

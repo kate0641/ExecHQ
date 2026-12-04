@@ -14,7 +14,7 @@ const base = {
     submitted: "Mark submitted",
     submittedName: (name: string) => `Mark your pitch to ${name} submitted`,
     remove: "Remove",
-    removeName: (name: string) => `Remove ${name} from My Deadlines`,
+    removeName: (name: string) => `Remove ${name} from Upcoming`,
     empty: "Nothing here yet. Save a pitch with a deadline and it lands here, soonest first.",
   },
 };
@@ -25,7 +25,7 @@ export const deadlineListStates = defineComponentStates({
   status: "draft",
   flows: ["execengine-mvp"],
   description:
-    "My Deadlines: the pitches she saved that have a deadline, soonest first, each with its date as a calendar leaf, what's due and how long is left, then Mark submitted and Remove. Stacked on the phone's Home; side by side on the desktop's Insights.",
+    "Upcoming: the pitches she saved that have a deadline, soonest first, each with its date as a calendar leaf, what's due and how long is left, then Mark submitted and Remove. Stacked on the phone's Home; side by side on the desktop's Insights.",
   component: DeadlineList,
   notApplicable: {
     hover: "Its buttons carry their own hover; the list itself does nothing on hover.",
