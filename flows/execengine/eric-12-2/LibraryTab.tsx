@@ -18,6 +18,7 @@ import { INSIGHTS_COPY, LIBRARY_DRAFTS, LIBRARY_PANE_COPY as C, OPPORTUNITIES } 
 import type { ArtifactKind } from "@/mock/loop";
 import { LIBRARY_COPY, SEED_INPUTS, TOOL_ORDER, type DraftSection } from "@/mock/playbook";
 import { AddOwn, type OwnItem } from "./AddOwn";
+import type { WrittenItem } from "./written";
 
 const ALL = "all";
 const SAVED = "saved";
@@ -30,6 +31,7 @@ const NAMES = LIBRARY_COPY.folders.names;
 type Row =
   | { id: string; made: LibraryItem }
   | { id: string; own: OwnItem }
+  | { id: string; written: WrittenItem }
   | { id: string; saved: { title: string; lead: string; from: string; body: string; icon: IconName } };
 
 /** A sample she made before today: written out in full where it has been, else as its builder writes it. */
@@ -93,6 +95,7 @@ export function LibraryTab({
   artifactHref,
   saved,
   own,
+  written = [],
   onAdd,
   onRemove,
   onMake,
@@ -106,6 +109,8 @@ export function LibraryTab({
   saved: readonly string[];
   /** What she added herself, kept by the page so it lasts across tabs. */
   own: readonly OwnItem[];
+  /** What she wrote in the Growth Advisor and saved, newest first. */
+  written?: readonly WrittenItem[];
   onAdd: (item: OwnItem) => void;
   onRemove: (id: string) => void;
   onMake: () => void;
@@ -133,22 +138,31 @@ export function LibraryTab({
   });
   const ownRows: Row[] = [...own].reverse().map((item) => ({ id: item.id, own: item }));
   // What she added or saved today comes first: it is the newest thing here.
-  const every = [...ownRows, ...keptRows, ...made];
-  const kinds = TOOL_ORDER.filter((k) => items.some((i) => i.record.kind === k));
+  const writtenRows: Row[] = written.map((w) => ({ id: w.id, written: w }));
+  const every = [...writtenRows, ...ownRows, ...keptRows, ...made];
+  const kinds = TOOL_ORDER.filter((k) => items.some((i) => i.record.kind === k) || written.some((w) => w.kind === k));
   const inKind = every.filter(
-    (r) => kind === ALL || (kind === SAVED ? "saved" in r : kind === OWN ? "own" in r : "made" in r && r.made.record.kind === kind)
+    (r) =>
+      kind === ALL ||
+      (kind === SAVED
+        ? "saved" in r
+        : kind === OWN
+          ? "own" in r
+          : ("made" in r && r.made.record.kind === kind) || ("written" in r && r.written.kind === kind))
   );
   const q = query.trim().toLowerCase();
   const shown = q
     ? inKind
         .map((row, i) => {
-          const title = "made" in row ? row.made.record.title : "own" in row ? row.own.title : row.saved.title;
+          const title = "made" in row ? row.made.record.title : "own" in row ? row.own.title : "written" in row ? row.written.title : row.saved.title;
           const text =
             "made" in row
               ? `${row.made.preview} ${row.made.tool}`
               : "own" in row
                 ? `${row.own.source} ${row.own.tags.join(" ")} ${row.own.note}`
-                : `${row.saved.lead} ${row.saved.body}`;
+                : "written" in row
+                  ? row.written.paragraphs.join(" ")
+                  : `${row.saved.lead} ${row.saved.body}`;
           return { row, i, r: rank({ id: row.id, title, detail: "", text, href: "" }, q) };
         })
         .filter((x) => x.r >= 0)
@@ -188,7 +202,9 @@ export function LibraryTab({
           : chosen.made.preview
         : "own" in chosen
           ? chosen.own.source
-          : `${chosen.saved.title}\n\n${chosen.saved.body}`;
+          : "written" in chosen
+            ? [chosen.written.forLine, chosen.written.title, ...chosen.written.paragraphs].filter(Boolean).join("\n\n")
+            : `${chosen.saved.title}\n\n${chosen.saved.body}`;
     try {
       await navigator.clipboard.writeText(text);
     } catch {
@@ -242,7 +258,7 @@ export function LibraryTab({
             <LibraryTabs
               tabs={[
                 { id: ALL, label: LIBRARY_COPY.folders.all, count: every.length },
-                ...kinds.map((k) => ({ id: k, label: NAMES[k], count: items.filter((i) => i.record.kind === k).length })),
+                ...kinds.map((k) => ({ id: k, label: NAMES[k], count: items.filter((i) => i.record.kind === k).length + written.filter((w) => w.kind === k).length })),
                 ...(keptRows.length ? [{ id: SAVED, label: C.saved, count: keptRows.length }] : []),
                 ...(ownRows.length ? [{ id: OWN, label: A.tab, count: ownRows.length }] : []),
               ]}
@@ -275,6 +291,21 @@ export function LibraryTab({
                           </button>
                         </li>
                       );
+                    if ("written" in row)
+                      return (
+                        <li key={row.id}>
+                          <button type="button" className="reading-row" aria-current={row.id === chosen?.id ? "true" : undefined} onClick={() => choose(row.id)}>
+                            <span className="reading-row__top">
+                              <span className="eric-signal__label">
+                                {NAMES[row.written.kind]} · {touchedTag(row.written.savedOn, loop.today)}
+                              </span>
+                              <span className="reading-pill">{C.writtenStatus}</span>
+                            </span>
+                            <b className="reading-row__title">{row.written.title}</b>
+                            <span className="reading-row__lead">{row.written.paragraphs[0]}</span>
+                          </button>
+                        </li>
+                      );
                     const title = isMade ? row.made.record.title : row.saved.title;
                     return (
                       <li key={row.id}>
@@ -304,14 +335,26 @@ export function LibraryTab({
                 <div className="reading-pane__top">
                   <span className="reading-pane__disc" aria-hidden="true">
                     <Icon
-                      name={"made" in chosen ? TOOL_ICONS[chosen.made.record.kind] : "own" in chosen ? (chosen.own.kind === "file" ? "attach" : "link") : chosen.saved.icon}
+                      name={
+                        "made" in chosen
+                          ? TOOL_ICONS[chosen.made.record.kind]
+                          : "written" in chosen
+                            ? TOOL_ICONS[chosen.written.kind]
+                            : "own" in chosen
+                              ? chosen.own.kind === "file"
+                                ? "attach"
+                                : "link"
+                              : chosen.saved.icon
+                      }
                       size={20}
                     />
                   </span>
                   <div>
-                    <p className="eric-signal__label">{"made" in chosen ? NAMES[chosen.made.record.kind] : "own" in chosen ? A.tab : C.savedStatus}</p>
+                    <p className="eric-signal__label">
+                      {"made" in chosen ? NAMES[chosen.made.record.kind] : "written" in chosen ? NAMES[chosen.written.kind] : "own" in chosen ? A.tab : C.savedStatus}
+                    </p>
                     <h3 className="reading-pane__title" id="reading-pane-heading" ref={paneHeading} tabIndex={-1}>
-                      {"made" in chosen ? chosen.made.record.title : "own" in chosen ? chosen.own.title : chosen.saved.title}
+                      {"made" in chosen ? chosen.made.record.title : "written" in chosen ? chosen.written.title : "own" in chosen ? chosen.own.title : chosen.saved.title}
                     </h3>
                   </div>
                 </div>
@@ -326,6 +369,12 @@ export function LibraryTab({
                           [C.meta.status, statusLabel(chosen.made.record)],
                           [C.meta.version, chosen.made.versions > 1 ? String(chosen.made.versions) : undefined],
                         ]
+                      : "written" in chosen
+                        ? [
+                            [C.meta.changed, touchedTag(chosen.written.savedOn, loop.today)],
+                            [C.writtenFor, chosen.written.forLine],
+                            [C.meta.status, C.writtenStatus],
+                          ]
                       : "own" in chosen
                         ? [
                             [A.meta.added, touchedTag(chosen.own.addedOn, loop.today)],
@@ -355,6 +404,8 @@ export function LibraryTab({
                         <p className="reading-pane__note">{C.onlyPreview}</p>
                       </>
                     )
+                  ) : "written" in chosen ? (
+                    chosen.written.paragraphs.map((para, i) => <p key={i}>{para}</p>)
                   ) : "own" in chosen ? (
                     <>
                       {chosen.own.tags.length ? (
@@ -388,6 +439,10 @@ export function LibraryTab({
                         {C.copy}
                       </Button>
                     </>
+                  ) : "written" in chosen ? (
+                    <Button variant="secondary" onClick={copyText}>
+                      {C.copy}
+                    </Button>
                   ) : "own" in chosen ? (
                     <>
                       {chosen.own.kind === "link" ? (

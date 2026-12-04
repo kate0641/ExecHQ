@@ -454,10 +454,31 @@ export const PITCH_BUILDER = {
   heading: "Pitch Builder",
   lead: "Say what you want to say. ExecEngine writes the rest from what it knows about you.",
   target: { label: "Where is it going?", details: { "LinkedIn post": "A post to your network", Stages: "A talk or panel", Shows: "A podcast or show", Press: "A journalist or outlet" } as Record<PitchTarget, string> },
-  /** Opened from an opportunity: what it is for, filled in from it (Kate 3 Dec, from the weekly call). */
-  forLabel: "Pitching for",
+  /** Post or pitch (option 1, Kate 3 Dec): a post needs only her point; a pitch is always for a real opportunity. */
+  mode: { label: "What are you making?", post: "Write a post", pitch: "Pitch yourself" },
+  who: {
+    label: "Who’s it for?",
+    hint: "Opportunities matched to you on Insights.",
+    more: (n: number) => `Show all ${n}`,
+    fewer: "Show fewer",
+    missing: "Choose who it’s for.",
+    kinds: { event: "A talk", podcast: "A guest spot", article: "A column" } as Record<OpportunityKind, string>,
+  },
+  /** Starting points for her point, each from one of her results: picking one fills the box. */
+  prompts: { label: "Or start from one of these", own: "In my own words", from: (result: string) => `From ${result}` },
+  /** The end of every draft: copy it, keep it, or go back a version. */
+  finish: {
+    copy: "Copy",
+    copied: "Copied.",
+    save: "Save to Content Library",
+    savedButton: "Saved",
+    saved: "Saved to your Content Library, under Pitches or Posts.",
+    back: (n: number) => `Back to version ${n}`,
+  },
+  /** A reply post opened from an article on Insights: what it answers. */
+  forLabel: "Replying to",
   forTo: (who: string) => `To ${who}`,
-  forFilled: "ExecEngine set this up from the opportunity and what it knows about you. Add your point.",
+  forFilled: "ExecEngine set this up from the article and what it knows about you. Add your point.",
   forDraft: (name: string, to: string) => `For ${name} · ${to}`,
   perspective: {
     label: "What’s your point?",
@@ -473,8 +494,10 @@ export const PITCH_BUILDER = {
     story: (title: string) => `Your story: ${title}`,
     swap: "Swap",
     swapRest: " story",
-    result: "+40% qualified pipeline",
-    audience: (who: string) => `For ${who.charAt(0).toLowerCase()}${who.slice(1)}`,
+    /** The result each story is built on. */
+    result: (theme: string) => THEME_RESULTS[theme] ?? "+40% qualified pipeline",
+    // Lower case mid-sentence, unless the first word is a name like AdTech.
+    audience: (who: string) => `For ${/^[A-Z][a-z]+[A-Z]/.test(who) ? who : who.charAt(0).toLowerCase() + who.slice(1)}`,
     remove: (what: string) => `Don’t use ${what}`,
   },
   theme: { label: "Theme", options: ["Measuring what campaigns really do", "Where AdTech is heading", "Leading through change", "Building a team from within", "Lessons from a turnaround"] },
@@ -496,7 +519,7 @@ export const PITCH_BUILDER = {
   /** The draft's side before it is written: a ring that fills as she gives the two things it needs. */
   waiting: {
     label: "Your draft",
-    where: "Where it’s going",
+    where: "Who it’s for",
     perspective: "Your point",
     /** The ring's name for a screen reader. */
     progress: (done: number, of: number, left: readonly string[]) =>
@@ -536,6 +559,40 @@ export interface PitchInputs {
   /** False when she took her results out: the draft names only her role. */
   proof?: boolean;
 }
+
+/** The result in her profile each story rests on. */
+const THEME_RESULTS: Record<string, string> = {
+  "Measuring what campaigns really do": "+40% qualified pipeline",
+  "Where AdTech is heading": "+40% qualified pipeline",
+  "Leading through change": "One calendar, three regions",
+  "Building a team from within": "2 people promoted",
+  "Lessons from a turnaround": "+40% qualified pipeline",
+};
+
+/** Starting points for "What's your point?", each from one of her results, and the story it brings. */
+export const POINT_PROMPTS: readonly { id: string; label: string; result: string; text: string; theme: string }[] = [
+  {
+    id: "stopped-reporting",
+    label: "The number we stopped reporting",
+    result: "+40% qualified pipeline",
+    text: "We stopped reporting click-through rate, and pipeline went up 40% anyway.",
+    theme: "Measuring what campaigns really do",
+  },
+  {
+    id: "one-good-quarter",
+    label: "Three teams, one good quarter",
+    result: "one calendar, three regions",
+    text: "Getting three teams to agree on what a good quarter looks like is harder than any calendar.",
+    theme: "Leading through change",
+  },
+  {
+    id: "real-decisions",
+    label: "Hand over real decisions early",
+    result: "2 people promoted",
+    text: "The people who’ll lead next are already on your team. Hand them real decisions early.",
+    theme: "Building a team from within",
+  },
+];
 
 /** Who a piece is for when nothing else says, by where it is going. */
 export const DEFAULT_AUDIENCE: Record<PitchTarget, string> = {
@@ -1337,6 +1394,9 @@ export const LIBRARY_PANE_COPY = {
     removed: (title: string) => `Removed “${title}”.`,
   },
   onlyPreview: "The full draft opens in its builder.",
+  /** A draft saved from the Growth Advisor. */
+  writtenStatus: "Draft",
+  writtenFor: "Pitching for",
   question: (q: string) => `[${q}]`,
 };
 

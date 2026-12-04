@@ -7,6 +7,7 @@ import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { Logo } from "@/components/primitives/Logo";
 import { TITLE_ID, usePlaybookPage } from "@/flows/playbook/usePlaybookPage";
+import { useLoop } from "@/lib/loop-store";
 import { useViewport } from "@/lib/viewport-context";
 import type { ArtifactKind } from "@/mock/loop";
 import { TOOL_ORDER } from "@/mock/playbook";
@@ -15,6 +16,7 @@ import type { OwnItem } from "./AddOwn";
 import { GrowthAdvisorTab } from "./GrowthAdvisorTab";
 import { InsightsTab, type Deadline } from "./InsightsTab";
 import { LibraryTab } from "./LibraryTab";
+import type { WrittenItem } from "./written";
 import { PresenceTab, type PresenceGo } from "./PresenceTab";
 import { ProfileTab } from "./ProfileTab";
 import { CheckIn, Welcome } from "./Welcome";
@@ -49,6 +51,9 @@ function EricPageInner() {
   const toggleSave = (id: string) => setSaved((all) => (all.includes(id) ? all.filter((x) => x !== id) : [id, ...all]));
   // What she added to the library herself, and her deadlines.
   const [own, setOwn] = useState<OwnItem[]>([]);
+  // What she wrote in the Growth Advisor and saved: the Content Library lists it, newest first.
+  const [written, setWritten] = useState<WrittenItem[]>([]);
+  const loop = useLoop();
   const [deadlines, setDeadlines] = useState<Deadline[]>([]);
   // The box on top of Insights & Opportunities, in the state the dock picked. It can't be closed.
   const visit = useEricVisit();
@@ -145,6 +150,8 @@ function EricPageInner() {
             initialTarget={sent?.tab === "advisor" && "target" in sent ? sent.target : undefined}
             initialSpark={sent?.tab === "advisor" && "spark" in sent ? sent.spark : undefined}
             initialFrom={sent?.tab === "advisor" && "from" in sent ? sent.from : undefined}
+            today={loop.today}
+            onSave={(item) => setWritten((all) => [item, ...all])}
           />
         ) : section.id === "insights" ? (
           <InsightsTab headingId="eric-panel-heading" onPitch={(o) => go({ tab: "advisor", target: o.pitch, from: o.id })} onTalk={() => go({ tab: "advisor" })} welcome={welcome} saved={saved} onToggleSave={toggleSave} deadlines={deadlines} onDeadlines={setDeadlines} />
@@ -159,6 +166,7 @@ function EricPageInner() {
             artifactHref={p.artifactHref}
             saved={saved}
             own={own}
+            written={written}
             onAdd={(item) => setOwn((all) => [...all, item])}
             onRemove={(id) => setOwn((all) => all.filter((x) => x.id !== id))}
             onMake={() => go({ tab: "advisor" })}
