@@ -48,7 +48,7 @@ export const HOME_COPY = {
   logItName: (title: string) => `Log what happened: ${title}`,
   logged: "Logged in your Library",
   seeLog: "See it in your Library",
-  details: "Details",
+  details: "More details",
   detailsName: (name: string) => `More details: ${name}`,
   closeDetails: "Close",
   topMove: "Top Move",

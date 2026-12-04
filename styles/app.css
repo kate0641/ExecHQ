@@ -30495,6 +30495,16 @@ ul.north__upload {
   color: var(--color-text-inverse);
 }
 
+/* ExecEngine MVP: Read it alone at the card's bottom right; View more insights under the card. */
+.ehome--mvp .ehome__insight-links {
+  justify-content: flex-end;
+}
+
+.ehome__insight-more {
+  align-self: flex-start;
+  margin-block-start: calc(var(--space-sm) * -1);
+}
+
 /* Read it, Listen or Watch: the same button as Read it on Insights, at the right. */
 .ehome__take {
   flex: none;

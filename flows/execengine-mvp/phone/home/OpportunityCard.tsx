@@ -95,8 +95,9 @@ export function OpportunityCard({
         <ActionButtons
           o={o}
           more={
-            <button type="button" className="btn btn--secondary btn--md" aria-haspopup="dialog" aria-label={C.detailsName(o.name)} onClick={() => onDetails(o)}>
+            <button type="button" className="link ehome__more ehome-move__more" aria-haspopup="dialog" aria-label={C.detailsName(o.name)} onClick={() => onDetails(o)}>
               {C.details}
+              <Icon name="chevron" size={16} />
             </button>
           }
         />

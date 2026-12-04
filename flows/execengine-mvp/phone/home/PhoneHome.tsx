@@ -88,10 +88,6 @@ export function HomeToday() {
           </figcaption>
         </figure>
         <div className="ehome__insight-links">
-          <Link className="link ehome__more" href={`${sectionHref("insights")}&show=read`}>
-            {C.moreInsights}
-            <Icon name="chevron" size={16} />
-          </Link>
           <a
             className="btn btn--primary btn--sm ehome__take"
             href={today.insight.href}
@@ -104,6 +100,10 @@ export function HomeToday() {
           </a>
         </div>
       </section>
+      <Link className="link ehome__more ehome__insight-more" href={`${sectionHref("insights")}&show=read`}>
+        {C.moreInsights}
+        <Icon name="chevron" size={16} />
+      </Link>
 
       <section className="ehome__moves" aria-labelledby="ehome-moves">
         <h2 className="ehome__section-title" id="ehome-moves">
