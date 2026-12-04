@@ -8,7 +8,7 @@ import { SignalPicture } from "@/components/homepage/SignalPicture";
 import { Sheet } from "@/components/layout/Sheet";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
-import { nextRole, saveRoleToday, updateNorthStar, useNorthStar, useRoleToday, type NorthStarSaved } from "@/flows/execengine/north-star";
+import { nextRole, saveRoleToday, updateNorthStar, useNorthStar, useRoleToday, type NorthStarSaved } from "@/flows/execengine-mvp/north-star";
 import { useEricVisit } from "@/lib/eric-visit";
 import { whenPhrase } from "@/lib/loop";
 import { useLoop } from "@/lib/loop-store";
@@ -138,7 +138,14 @@ function Editor({ children, onSave, onCancel, canSave }: { children: ReactNode; 
  * recommends. Who you are in the narrow column: her goals, strengths, impact and obstacles, each
  * box with Edit. No chat in V1, so no Go deeper.
  */
-export function PresenceTab(props: { headingId: string; onGo: (to: PresenceGo) => void; openWin?: string | null; onOpenedWin?: () => void }) {
+export function PresenceTab(props: {
+  headingId: string;
+  onGo: (to: PresenceGo) => void;
+  openWin?: string | null;
+  onOpenedWin?: () => void;
+  /** On the phone it is the page, so its heading is the page's. */
+  asPage?: boolean;
+}) {
   // What she told onboarding, once the browser is read; until then, or without it, the sample.
   const saved = useNorthStar();
   // On her first visit (the dock's first state), the sample has told ExecEngine nothing about
@@ -156,8 +163,10 @@ function PresenceTabInner({
   onOpenedWin,
   saved,
   firstVisit,
+  asPage,
 }: {
   headingId: string;
+  asPage?: boolean;
   onGo: (to: PresenceGo) => void;
   /** A win she chose to add from the box on Insights: the form opens with it, once. */
   openWin?: string | null;
@@ -422,9 +431,15 @@ function PresenceTabInner({
 
   return (
     <div className="eric-presence eric-presence--banner">
-      <h2 className="eric-panel__heading" id={headingId}>
-        Presence & Signal Data
-      </h2>
+      {asPage ? (
+        <h1 className="ehome__greeting" id={headingId}>
+          Presence & Signal Data
+        </h1>
+      ) : (
+        <h2 className="eric-panel__heading" id={headingId}>
+          Presence & Signal Data
+        </h2>
+      )}
 
       {/* Her north star across the top, Where you stand in the wide column under it, the four
           boxes of Who you are in the narrow one. */}

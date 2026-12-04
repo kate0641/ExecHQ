@@ -3,7 +3,7 @@
 import { Sheet } from "@/components/layout/Sheet";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
-import { nextRole, useNorthStar, useRoleToday } from "@/flows/execengine/north-star";
+import { nextRole, useNorthStar, useRoleToday } from "@/flows/execengine-mvp/north-star";
 import { whenPhrase } from "@/lib/loop";
 import { useLoop } from "@/lib/loop-store";
 import {

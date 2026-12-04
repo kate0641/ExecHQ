@@ -1,16 +1,4 @@
-/** One of ExecEngine's questions, as Erik Lite's onboarding asks it (Erik, 3 Dec). */
-interface AgentQuestion {
-  id: string;
-  ask: string;
-  options: readonly string[];
-  /** ExecEngine's reply to her answer, before the next question: what it hears, and why it matters. */
-  react?: (answer: string) => string;
-  /** How many she can pick; any number unless said. */
-  max?: number;
-  /** An open question has no options. ExecEngine gives this example after asking, and she
-   *  answers in her own words or skips. */
-  example?: string;
-}
+import type { AgentQuestion } from "./NorthStarAgent";
 
 /**
  * Eric's four questions, open-ended (Erik, 3 Dec): asked by I can't decide in onboarding, and

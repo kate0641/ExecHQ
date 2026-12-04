@@ -15,7 +15,8 @@ import { fullName } from "@/mock/account";
 import { ACCESS_CODE, PROFILE_TAB_COPY as C } from "@/mock/eric";
 import { PROFILE_COPY as P } from "@/mock/profile";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
-import { saveCurrentRole, useHome } from "@/flows/execengine-mvp/store";
+import { useHome } from "@/flows/execengine-mvp/store";
+import { saveRoleToday, useRoleToday } from "@/flows/execengine-mvp/north-star";
 import { useProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
 import { sectionHref } from "@/flows/execengine-mvp/sections";
 
@@ -98,7 +99,7 @@ function AccountForm({ roleToday, onDone }: { roleToday: string; onDone: (saved:
         if (next.name || next.lastName || next.email) return;
         loopActions.updateAccount({ name: v.name.trim(), lastName: v.lastName.trim(), email: v.email.trim() });
         // The same role Presence shows as hers today.
-        saveCurrentRole(v.jobTitle);
+        saveRoleToday(v.jobTitle.trim());
         onDone(true);
       }}
     >
@@ -122,7 +123,7 @@ export function Profile() {
   const home = useHome();
   const files = useProfileFiles();
   const account = loop.account;
-  const roleToday = home.current ?? account.jobTitle ?? "";
+  const roleToday = useRoleToday();
   const [editing, setEditing] = useState(false);
   const [saved, setSaved] = useState("");
   const [emailSaved, setEmailSaved] = useState("");

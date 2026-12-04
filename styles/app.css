@@ -32628,3 +32628,8 @@ ul.ewr-tiles {
     stroke-dashoffset: 0;
   }
 }
+
+/* ExecEngine MVP: Presence on the phone is the desktop's in one column. */
+[data-viewport="mobile"] .mvp-presence .eric-presence--banner {
+  grid-template-columns: minmax(0, 1fr);
+}

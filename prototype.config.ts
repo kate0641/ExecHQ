@@ -461,6 +461,14 @@ export const prototypeConfig: PrototypeConfig = {
         "The Main Hub and Erik Lite as one product: Erik's Home and phone screens, Kate's desktop, chosen section by section. Built in stages.",
       concepts: [
         {
+          // Erik Lite's onboarding, copied so his stays as it is. Onboarding's chrome, no header.
+          slug: "onboarding",
+          title: "Onboarding",
+          from: { flowSlug: "onboarding", conceptSlug: "concept-3" },
+          summary:
+            "Erik Lite's onboarding: Welcome, Account, then her north star as a conversation, with Refine It. Looks Good saves her Positioning Statement, her role today and her answers, which Presence shows on both sizes, and goes to Home.",
+        },
+        {
           slug: "home",
           title: "ExecEngine MVP",
           summary:

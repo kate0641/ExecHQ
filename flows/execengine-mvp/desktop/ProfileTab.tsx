@@ -8,7 +8,7 @@ import { NOTIFY_TOPICS } from "@/components/profile/NotificationsDetail";
 import { DeletionDetail } from "@/components/profile/DeletionDetail";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
-import { saveRoleToday, useRoleToday } from "@/flows/execengine/north-star";
+import { saveRoleToday, useRoleToday } from "@/flows/execengine-mvp/north-star";
 import { fullDate } from "@/lib/loop";
 import { loopActions, useLoop } from "@/lib/loop-store";
 import { fullName } from "@/mock/account";

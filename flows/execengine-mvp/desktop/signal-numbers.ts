@@ -1,6 +1,6 @@
 "use client";
 
-import type { NorthStarSaved } from "@/flows/execengine/north-star";
+import type { NorthStarSaved } from "@/flows/execengine-mvp/north-star";
 import { signalRows, withAdded } from "@/lib/presence";
 import { useAddedPresence, useBaseline, useCurrent } from "@/lib/presence-store";
 import { useLoop } from "@/lib/loop-store";

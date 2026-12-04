@@ -13,6 +13,7 @@ import { EricPage } from "./execengine/eric-12-2";
 import { ExecOnboarding } from "./execengine/onboarding";
 import { WeeklyCheckIn } from "./execengine/weekly-check-in";
 import { ExecEngineMvp } from "./execengine-mvp";
+import { MvpOnboarding } from "./execengine-mvp/onboarding";
 import { ToolFlowConcept3 } from "./playbook-flow/concept-3";
 import { ToolFlowGate } from "./playbook-flow/ToolFlowGate";
 import { EnterpriseConcept1b } from "./enterprise/concept-1b";
@@ -70,6 +71,7 @@ const BUILT_CONCEPTS: Record<string, ReactElement> = {
   "execengine/eric-12-2": <EricPage />,
   "execengine/onboarding": <ExecOnboarding />,
   "execengine/weekly-check-in": <WeeklyCheckIn />,
+  "execengine-mvp/onboarding": <MvpOnboarding />,
   "execengine-mvp/home": <ExecEngineMvp />,
   "playbook-flow/concept-3": <ToolFlowGate concept="concept-3"><ToolFlowConcept3 /></ToolFlowGate>,
   "enterprise/concept-1b": <EnterpriseConcept1b />,

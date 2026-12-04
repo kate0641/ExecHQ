@@ -1,6 +1,6 @@
 "use client";
 
-import { useNorthStar } from "@/flows/execengine/north-star";
+import { useNorthStar } from "@/flows/execengine-mvp/north-star";
 import { useLoop } from "@/lib/loop-store";
 import { noteWins, useNotedWins } from "@/lib/signal-reports";
 import { SAMPLE_WIN, SIGNAL_SOURCES } from "@/mock/eric";

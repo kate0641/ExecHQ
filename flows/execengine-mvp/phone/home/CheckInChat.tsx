@@ -8,8 +8,8 @@ import { ChatMessage } from "@/components/chat/ChatMessage";
 import { QuickReplies } from "@/components/chat/QuickReplies";
 import { ConciergePanel } from "@/components/navigation/ConciergePanel";
 import { useViewport } from "@/lib/viewport-context";
-import { AGENT_QUESTIONS, type OpenQuestion } from "@/flows/execengine-mvp/phone/onboarding/deeper-questions";
-import { useNorthStar } from "@/flows/execengine/north-star";
+import { AGENT_QUESTIONS, type OpenQuestion } from "@/flows/execengine-mvp/onboarding/deeper-questions";
+import { useNorthStar } from "@/flows/execengine-mvp/north-star";
 import { answersOn, saveCheckIn, useCheckIns, type Rating } from "./check-in-store";
 
 /**

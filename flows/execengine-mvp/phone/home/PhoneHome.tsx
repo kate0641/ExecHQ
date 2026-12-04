@@ -16,7 +16,7 @@ import { useDayBar } from "./day-bar";
 import { dayDate, HOME_COPY as C, HOME_DAYS, type DoneItem, type DoneKind, type Move } from "./home-days";
 import { setSubmitted, toggleDeadline, useHome } from "@/flows/execengine-mvp/store";
 import { InsightsFeed } from "@/flows/execengine-mvp/phone/insights/InsightsFeed";
-import { Presence } from "@/flows/execengine-mvp/phone/presence/Presence";
+import { PhonePresence } from "@/flows/execengine-mvp/phone/presence/PhonePresence";
 import { Workshop } from "@/flows/execengine-mvp/phone/workshop/Workshop";
 import { Library } from "@/flows/execengine-mvp/phone/library/Library";
 import { Profile } from "@/flows/execengine-mvp/phone/profile/Profile";
@@ -375,7 +375,7 @@ export function PhoneSections() {
   const tab = params.get("tab");
   // Keyed by the filter asked for, so a link to the feed filtered (or not) starts it fresh.
   if (tab === "insights") return <InsightsFeed key={params.get("show") ?? "all"} />;
-  if (tab === "presence") return <Presence />;
+  if (tab === "presence") return <PhonePresence />;
   if (tab === "advisor") return <Workshop key={`${params.get("target")}-${params.get("opp")}`} />;
   if (tab === "library") return <Library key={`${params.get("show")}-${params.get("open")}`} show={params.get("show")} open={params.get("open")} />;
   if (tab === "profile") return <Profile />;
