@@ -21,7 +21,9 @@ export interface SignalPictureProps {
     label: string;
     title: string;
     why: string;
-    href: string;
+    /** Where the button goes; or, without one, what it does (Presence, which opens a tab). */
+    href?: string;
+    onClick?: () => void;
     actionLabel: string;
     /** A control at the top right, beside the label (ExecEngine Lite's Dig deeper). */
     aside?: ReactNode;
@@ -32,6 +34,9 @@ export interface SignalPictureProps {
   /** The way to the full Signal Picture page, as a text link under the rows. */
   detailHref?: string;
   detailLabel?: string;
+  /** Under the rows, before the next move: a control of the page's own (Presence's Update your
+   *  numbers). */
+  footer?: ReactNode;
   /** Nothing entered yet: what stands in place of the rows, the form that asks
    *  where she is starting from. */
   empty?: ReactNode;
@@ -58,6 +63,7 @@ export function SignalPicture({
   detailHref,
   detailLabel,
   empty,
+  footer,
   headingId,
   className,
   nextOutside,
@@ -74,13 +80,24 @@ export function SignalPicture({
       )}
       <b>{next.title}</b>
       <p>{next.why}</p>
-      <Link
-        href={next.href}
-        className="btn btn--secondary btn--md account-card__cta"
-      >
-        {next.actionLabel}
-        <Icon name="chevron" size={16} />
-      </Link>
+      {next.href ? (
+        <Link
+          href={next.href}
+          className="btn btn--secondary btn--md account-card__cta"
+        >
+          {next.actionLabel}
+          <Icon name="chevron" size={16} />
+        </Link>
+      ) : (
+        <button
+          type="button"
+          className="btn btn--secondary btn--md account-card__cta"
+          onClick={next.onClick}
+        >
+          {next.actionLabel}
+          <Icon name="chevron" size={16} />
+        </button>
+      )}
     </div>
   ) : null;
 
@@ -118,6 +135,7 @@ export function SignalPicture({
                 {detailLabel}
               </Link>
             ) : null}
+            {footer}
             {next && !nextOutside ? nextStep : null}
           </>
         )}

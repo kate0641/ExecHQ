@@ -13008,7 +13008,7 @@ ul.login__never {
    blue eyebrow is left to name the cards inside them. */
 .map-home__heading,
 .map-home .signals-home__heading,
-.map-home .signal-picture .account-card__name {
+:is(.map-home, .eric-presence) .signal-picture .account-card__name {
   margin: 0;
   font-family: var(--type-heading-font);
   font-size: var(--type-heading-size);
@@ -13756,7 +13756,7 @@ ul.card-carousel__track {
 
 /* On Home the Signal Picture is a two-tone card: its title in a navy head,
    everything else on a white body below, as the feature card does. */
-.map-home .signal-picture--card.account-card {
+.signal-picture--card:is(.map-home *, .eric-presence *).account-card {
   gap: var(--space-md);
   padding: 0 0 var(--space-feature-padding);
   overflow: hidden;
@@ -13765,32 +13765,32 @@ ul.card-carousel__track {
   background-color: var(--color-surface-raised);
 }
 
-.map-home .signal-picture--card.account-card:has(form) {
+.signal-picture--card:is(.map-home *, .eric-presence *).account-card:has(form) {
   padding-bottom: var(--space-xs);
 }
 
-.map-home .signal-picture--card > .account-card__top {
+.signal-picture--card:is(.map-home *, .eric-presence *) > .account-card__top {
   padding: var(--space-feature-padding);
   background-color: var(--color-surface-inverse);
 }
 
-.map-home .signal-picture--card > .account-card__top .account-card__name {
+.signal-picture--card:is(.map-home *, .eric-presence *) > .account-card__top .account-card__name {
   color: var(--color-accent-on-inverse);
 }
 
-.map-home .signal-picture--card.account-card {
+.signal-picture--card:is(.map-home *, .eric-presence *).account-card {
   border-top-color: var(--color-surface-inverse);
 }
 
 /* The date is the eyebrow over the title (title first in the markup), so the title keeps one line. */
-.map-home .signal-picture--card > .account-card__top {
+.signal-picture--card:is(.map-home *, .eric-presence *) > .account-card__top {
   flex-direction: column-reverse;
   align-items: flex-start;
   justify-content: flex-end;
   gap: var(--space-eyebrow-title);
 }
 
-.map-home .signal-picture--card > .account-card__top .account-card__asof {
+.signal-picture--card:is(.map-home *, .eric-presence *) > .account-card__top .account-card__asof {
   font-family: var(--type-eyebrow-font);
   font-size: var(--type-eyebrow-size);
   font-weight: var(--type-eyebrow-weight);
@@ -13800,30 +13800,30 @@ ul.card-carousel__track {
   color: var(--color-text-inverse-muted);
 }
 
-.map-home .signal-picture--card > ul.spark {
+.signal-picture--card:is(.map-home *, .eric-presence *) > ul.spark {
   margin-inline: 0;
   margin-top: calc(-1 * var(--space-md));
 }
 
-.map-home .signal-picture--card .spark__note {
+.signal-picture--card:is(.map-home *, .eric-presence *) .spark__note {
   border-radius: 0;
   box-shadow: none;
   padding-inline: var(--space-feature-padding) var(--space-xs);
 }
 
 /* The × is small and quiet: a lighter grey. */
-.map-home .signal-picture--card .spark__note .spark__close {
+.signal-picture--card:is(.map-home *, .eric-presence *) .spark__note .spark__close {
   color: var(--color-text-muted);
 }
 
 /* Drawn smaller than the sparkle (16px to its 18px), so its line is
    thickened to match: both show about 1.35px. */
-.map-home .signal-picture--card .spark__note .spark__close svg {
+.signal-picture--card:is(.map-home *, .eric-presence *) .spark__note .spark__close svg {
   stroke-width: 1.7;
 }
 
 /* The sparkle lines up with the left edge of the rows below. */
-.map-home .signal-picture--card .spark__mark {
+.signal-picture--card:is(.map-home *, .eric-presence *) .spark__mark {
   width: auto;
   place-items: center start;
   /* The drawing sits a hair inside its box; pull it back to the edge. */
@@ -13835,16 +13835,16 @@ ul.card-carousel__track {
 }
 
 /* A clear pause between the introduction and the first number. */
-.map-home .signal-picture--card .baseline-form__intro {
+.signal-picture--card:is(.map-home *, .eric-presence *) .baseline-form__intro {
   margin-bottom: var(--space-sm);
 }
 
 /* A clear pause between the last number and the save. */
-.map-home .signal-picture--card .baseline-form__actions {
+.signal-picture--card:is(.map-home *, .eric-presence *) .baseline-form__actions {
   margin-top: var(--space-md);
 }
 
-.map-home .signal-picture--card > :not(.account-card__top) {
+.signal-picture--card:is(.map-home *, .eric-presence *) > :not(.account-card__top) {
   margin-inline: var(--space-feature-padding);
 }
 
@@ -20812,59 +20812,16 @@ ul.li-shares {
   outline-color: var(--color-text-inverse);
 }
 
-/* Where you stand: the index with how it is worked out, then a row per signal. */
-.presence-signals {
-  gap: var(--space-sm);
-}
-
-.presence-signals__rows {
+/* Under the rows: what is missing, and the way to update her numbers. */
+.presence-signals__foot {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+}
+
+.presence-signals__foot > p {
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* A signal: its name, what it has gained since she started, and her number today. */
-/* Each signal: its name with what it has grown under it, and her number at the right. */
-.presence-signals__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(3.5rem, auto);
-  column-gap: var(--space-sm);
-  align-items: center;
-  padding-block: var(--space-xs);
-  border-bottom: var(--border-width-thin) solid var(--color-border);
-  font-size: var(--text-sm);
-}
-
-.presence-signals__row:last-child {
-  border-bottom: 0;
-}
-
-.presence-signals__value {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  text-align: right;
-  font-family: var(--font-display);
-  font-size: var(--text-md);
-  font-weight: var(--weight-semibold);
-  font-variant-numeric: tabular-nums;
-}
-
-.presence-signals__grew {
-  grid-column: 1;
-  grid-row: 2;
-  font-size: var(--text-xs);
-  color: var(--color-text-secondary);
-  font-variant-numeric: tabular-nums;
-}
-
-.presence-signals__unknown {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  white-space: nowrap;
-  text-align: right;
-  color: var(--color-text-secondary);
 }
 
 /* Update your numbers: all six as number fields. */
@@ -20872,46 +20829,6 @@ ul.li-shares {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
-}
-
-.presence-read {
-  gap: var(--space-xs);
-}
-
-.presence-read h4 {
-  margin: 0;
-}
-
-/* Good work, at the top of the read: a gain she reported. */
-.presence-read__good {
-  display: flex;
-  gap: var(--space-2xs);
-  align-items: baseline;
-}
-
-.presence-read__good svg {
-  flex: none;
-  align-self: center;
-}
-
-/* A win she logged elsewhere, to add to her signals: a note above them. */
-.presence-win {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  padding: var(--space-sm) var(--space-md);
-  border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface-raised);
-}
-
-.presence-win h4,
-.presence-win p {
-  margin: 0;
-}
-
-.presence-read__missing {
-  color: var(--color-text-secondary);
 }
 
 /* Growth Advisor: the Pitch Builder, a column of choices, then the draft

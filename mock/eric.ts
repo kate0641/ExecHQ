@@ -149,6 +149,21 @@ export const SIGNAL_DATA_COPY = {
   winLabel: "To add to your signals",
   winPitch: (name: string, when: string, signal: string) => `You said ${name} landed ${when}. Add it to ${signal}?`,
   winPost: (name: string, when: string) => `You published ${name} ${when}. Add it to Blogs?`,
+  /** The Signal Picture at the head of Where you stand, as on Home. */
+  picture: "Your Signal Picture",
+  start: "Start",
+  now: "Now",
+  /** Not added yet, in the Now column. */
+  noNumber: "Not added",
+  /** Before a win on the strip, and before what went up when she saves a gain. */
+  winKicker: "Nice one!",
+  goodKicker: "Good work.",
+  grewSource: "Your numbers",
+  dismissGood: (text: string) => `Dismiss: ${text}`,
+  /** The read, as one next move: what to do, and why, tied to her goal. */
+  nextLabel: "A next move",
+  nextWhy: (about: "goal" | "direction", said: string, still?: string) =>
+    `${about === "goal" ? "It moves your goal" : "It moves you toward where you’re going"}: “${said}”.${still ? ` ${still} hasn’t moved since you started.` : ""}`,
   addIt: "Add it",
   addItName: (signal: string) => `Add it to ${signal}`,
   notNow: "Not now",

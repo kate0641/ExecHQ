@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { shortCapsDate } from "@/components/dates";
 import { Input } from "@/components/form/Input";
 import { NumberField } from "@/components/form/NumberField";
+import { SignalPicture } from "@/components/homepage/SignalPicture";
 import { Sheet } from "@/components/layout/Sheet";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
@@ -256,19 +257,17 @@ function PresenceTabInner({
     ...s,
     ...(saved ? { doMore: s.plain?.doMore ?? s.doMore, action: s.plain?.action ?? s.action } : null),
   }));
-  // ExecEngine's read. It ties itself to her first goal (the sample's is set), or where she is
-  // going if she skipped Goals, and suggests the two signals that most need her: first those her
-  // goal points at that haven't moved since she started, then any that haven't moved, then those
-  // that have grown least. A signal she hasn't added is asked for, not suggested.
+  // ExecEngine's read, as one next move. It ties itself to her first goal (the sample's is set), or
+  // where she is going if she skipped Goals, and suggests the signal that most needs her: first one
+  // her goal points at that hasn't moved since she started, then any that hasn't moved, then the
+  // one grown least. A signal she hasn't added is asked for, not suggested.
   const goalText = saved ? (who.goals[0] ?? saved.direction) : SD.goal;
-  const lead = SD.lead(saved && !who.goals[0] ? "direction" : "goal", goalText);
   const known = signals.filter((s): s is typeof s & { now: number } => s.now !== null);
   const missing = signals.filter((s) => s.now === null);
   const pointsAt = (s: (typeof signals)[number]) => GOAL_SIGNALS[s.id].test(goalText);
-  const [first, second] = [...known].sort(
+  const [first] = [...known].sort(
     (a, b) => rank(a) - rank(b) || Number(pointsAt(b)) - Number(pointsAt(a))
   );
-  const still = [first, second].filter((s) => s && s.grew === 0).map((s) => s.label);
   // Good work: what went up in the save she just made, else what has grown since she started.
   const [justGrew, setJustGrew] = useState<{ label: string; by: string; now: string }[]>([]);
   const grown = signals.filter((s) => s.grew > 0);
@@ -449,142 +448,117 @@ function PresenceTabInner({
           <h3 className="presence-col__heading" id="presence-where">
             {L.where}
           </h3>
-          <span className="eric-section__text">{L.since(since)}</span>
         </div>
 
-        {win && winSignal && !updating ? (
-          <section className="presence-win" aria-labelledby="presence-win">
-            <h4 className="eric-signal__label" id="presence-win">
-              <Icon name="bell" size={16} />
-              {SD.winLabel}
-            </h4>
-            <p>
-              {win.kind === "post"
-                ? SD.winPost(win.name, whenPhrase(win.on, loop.today))
-                : SD.winPitch(win.name, whenPhrase(win.on, loop.today), winSignal.label)}
-            </p>
-            <div className="who-box__actions">
-              <Button variant="primary" size="sm" onClick={() => startUpdating(win)}>
-                {SD.addIt}
-                <span className="u-visually-hidden">{SD.addItName(winSignal.label).slice(SD.addIt.length)}</span>
-              </Button>
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => {
-                  noteWins(reportsFor, [win.id]);
-                  updateButton.current?.focus();
+        {/* Her Signal Picture, as on Home: where she started beside where she is now, a win to add
+            (or what just went up) on the strip under the title, and one next move at the foot. */}
+        <SignalPicture
+          name={SD.picture}
+          asOf={L.since(since)}
+          headingId="presence-signals"
+          className="signal-picture--card"
+          thenLabel={SD.start}
+          nowLabel={SD.now}
+          rows={signals.map((s) => ({
+            id: s.id,
+            label: s.label,
+            then: s.start === null ? "–" : fmt(s.start),
+            now: s.now === null ? SD.noNumber : fmt(s.now),
+          }))}
+          spark={
+            win && winSignal
+              ? {
+                  items: [
+                    {
+                      id: win.id,
+                      source: winSignal.label,
+                      text:
+                        win.kind === "post"
+                          ? SD.winPost(win.name, whenPhrase(win.on, loop.today))
+                          : SD.winPitch(win.name, whenPhrase(win.on, loop.today), winSignal.label),
+                      actionLabel: SD.addIt,
+                    },
+                  ],
+                  kicker: SD.winKicker,
+                  label: SD.winLabel,
+                  dismissLabel: SD.notNow,
+                  dismissName: () => SD.notNowName(winSignal.label),
+                  closeIcon: true,
+                  onAction: () => startUpdating(win),
+                  onDismiss: (id) => {
+                    noteWins(reportsFor, [id]);
+                    updateButton.current?.focus();
+                  },
+                }
+              : goodJob && justGrew.length
+                ? {
+                    items: [{ id: "just-grew", source: SD.grewSource, text: goodJob }],
+                    kicker: SD.goodKicker,
+                    label: SD.goodJob,
+                    dismissLabel: L.cancel,
+                    dismissName: SD.dismissGood,
+                    closeIcon: true,
+                    onDismiss: () => setJustGrew([]),
+                  }
+                : undefined
+          }
+          empty={
+            updating ? (
+              <form
+                ref={updateForm}
+                className="presence-signals__form"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  stopUpdating(true);
                 }}
               >
-                {SD.notNow}
-                <span className="u-visually-hidden">{SD.notNowName(winSignal.label).slice(SD.notNow.length)}</span>
-              </Button>
-            </div>
-          </section>
-        ) : null}
-        <section className="card presence-signals" aria-labelledby="presence-signals">
-          <h4 className="who-box__heading" id="presence-signals">
-            {L.signals}
-          </h4>
-          {updating ? (
-            <form
-              ref={updateForm}
-              className="presence-signals__form"
-              onSubmit={(event) => {
-                event.preventDefault();
-                stopUpdating(true);
-              }}
-            >
-              <p className="eric-section__text">{L.updateLead}</p>
-              {signals.map((s) => (
-                <NumberField
-                  key={s.id}
-                  label={s.label}
-                  value={numDraft[s.id] ?? ""}
-                  onChange={(value) => setNumDraft((d) => ({ ...d, [s.id]: value }))}
-                  size={s.id === "linkedin" ? "wide" : "compact"}
-                  placeholder=""
-                />
-              ))}
-              <div className="who-box__actions">
-                <Button type="submit" variant="primary" size="sm">
-                  {L.save}
-                </Button>
-                <Button type="button" variant="secondary" size="sm" onClick={() => stopUpdating(false)}>
-                  {L.cancel}
-                </Button>
-              </div>
-            </form>
-          ) : (
-            <>
-              <ul className="presence-signals__rows">
+                <p className="eric-section__text">{L.updateLead}</p>
                 {signals.map((s) => (
-                  <li key={s.id} className="presence-signals__row">
-                    <span className="eric-signal__name">{s.label}</span>
-                    {s.now === null ? (
-                      <span className="presence-signals__unknown">{L.notAdded}</span>
-                    ) : (
-                      <>
-                        {s.grew ? <span className="presence-signals__grew">{L.grew(fmt(s.grew))}</span> : null}
-                        <span className="presence-signals__value">{fmt(s.now)}</span>
-                      </>
-                    )}
-                  </li>
+                  <NumberField
+                    key={s.id}
+                    label={s.label}
+                    value={numDraft[s.id] ?? ""}
+                    onChange={(value) => setNumDraft((d) => ({ ...d, [s.id]: value }))}
+                    size={s.id === "linkedin" ? "wide" : "compact"}
+                    placeholder=""
+                  />
                 ))}
-              </ul>
-              <div>
-                <button type="button" ref={updateButton} className="btn btn--secondary btn--sm" onClick={() => startUpdating()}>
-                  <Icon name="pencil" size={16} />
-                  {L.update}
-                </button>
-              </div>
-            </>
-          )}
-          <output className="u-visually-hidden" aria-live="polite">
-            {news}
-          </output>
-        </section>
-
-        <section className="eric-signal__read presence-read" aria-labelledby="presence-read">
-          <h4 className="eric-signal__label" id="presence-read">
-            <Icon name="spark" size={16} />
-            {SD.assessmentLabel}
-          </h4>
-          {goodJob ? (
-            <p className="presence-read__good">
-              <Icon name="star" size={16} />
-              <span>
-                <b>{SD.goodJob}</b> {goodJob}
-              </span>
-            </p>
-          ) : null}
-          {second ? (
-            <p>
-              {SD.advice(lead, first.doMore, second.doMore)}
-              {still.length ? ` ${SD.stillAll(still)}` : null}
-            </p>
-          ) : (
-            <p>{SD.needs}</p>
-          )}
-          {second ? (
-            <div className="who-box__actions">
-              <Button variant="primary" size="sm" onClick={() => onGo(first.goTo)}>
-                {first.action}
-              </Button>
-              <Button variant="secondary" size="sm" onClick={() => onGo(second.goTo)}>
-                {second.action}
-              </Button>
-            </div>
-          ) : null}
-          {missing.length ? (
-            <p className="presence-read__missing">
-              {SD.missing(missing.map((s) => s.label))}{" "}
-              <button type="button" className="link link--standalone" onClick={() => startUpdating()}>
-                {SD.addMissing}
+                <div className="who-box__actions">
+                  <Button type="submit" variant="primary" size="sm">
+                    {L.save}
+                  </Button>
+                  <Button type="button" variant="secondary" size="sm" onClick={() => stopUpdating(false)}>
+                    {L.cancel}
+                  </Button>
+                </div>
+              </form>
+            ) : undefined
+          }
+          footer={
+            <div className="presence-signals__foot">
+              {missing.length ? <p className="eric-section__text">{SD.missing(missing.map((s) => s.label))}</p> : null}
+              {!first ? <p className="eric-section__text">{SD.needs}</p> : null}
+              <button type="button" ref={updateButton} className="btn btn--secondary btn--sm" onClick={() => startUpdating()}>
+                <Icon name="pencil" size={16} />
+                {missing.length ? SD.addMissing : L.update}
               </button>
-            </p>
-          ) : null}
-        </section>
+            </div>
+          }
+          next={
+            first
+              ? {
+                  label: SD.nextLabel,
+                  title: `${first.doMore.charAt(0).toUpperCase()}${first.doMore.slice(1)}`,
+                  why: SD.nextWhy(saved && !who.goals[0] ? "direction" : "goal", goalText, first.grew === 0 ? first.label : undefined),
+                  onClick: () => onGo(first.goTo),
+                  actionLabel: first.action,
+                }
+              : undefined
+          }
+        />
+        <output className="u-visually-hidden" aria-live="polite">
+          {news}
+        </output>
       </section>
 
       <section className="presence-col presence-col--who" aria-labelledby="presence-who">
