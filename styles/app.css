@@ -30495,16 +30495,9 @@ ul.north__upload {
   color: var(--color-text-inverse);
 }
 
-/* Read, Listen or Watch: what it is, how long, and that it goes out to the source. */
+/* Read it, Listen or Watch: the same button as Read it on Insights, at the right. */
 .ehome__take {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2xs);
-}
-
-.ehome__take-length {
-  color: var(--color-text-inverse-muted);
-  font-weight: var(--weight-regular);
+  flex: none;
 }
 
 .ehome__more {
@@ -30890,6 +30883,25 @@ ul.north__upload {
   margin-block-start: var(--space-2xs);
 }
 
+/* ExecEngine MVP's Home: a card's buttons at its bottom right, the button last. */
+.ehome--mvp .ehome-deadline__actions {
+  align-self: stretch;
+  justify-content: flex-end;
+  margin-block-start: auto;
+  padding-block-start: var(--space-2xs);
+}
+
+.ehome--mvp .ehome-done__text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* On the desktop, Awaiting Feedback's rows sit side by side, as Upcoming's deadlines do. */
+.ehome--mvp.ehome--desk .ehome-done {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+}
+
 .ehome-deadline__actions .link {
   padding: 0;
   border: 0;
@@ -30960,7 +30972,7 @@ ul.north__upload {
   color: var(--color-text-secondary);
 }
 
-/* Next to a taller opportunity, a move's picture takes up the extra height. */
+/* Next to a taller opportunity, a move's picture takes up the extra height (Erik Lite). */
 .ehome-move:not(.ehome-move--opportunity) .feed-card__media {
   display: flex;
   flex: 1;
@@ -30979,6 +30991,29 @@ ul.north__upload {
 
 .ehome-move:not(.ehome-move--opportunity) .feed-card__body {
   flex: none;
+}
+
+/* ExecEngine MVP: every move's picture is the same size, and a shorter card's extra height goes
+   above its buttons. */
+.ehome--mvp .ehome-move:not(.ehome-move--opportunity) .feed-card__media {
+  display: block;
+  flex: none;
+}
+
+.ehome--mvp .ehome-move:not(.ehome-move--opportunity) .ehome-move__image {
+  flex: none;
+  aspect-ratio: 2 / 1;
+  min-block-size: 0;
+}
+
+.ehome--mvp .ehome-move .feed-card__body {
+  flex: 1;
+}
+
+/* ExecEngine MVP: the days left to pitch at the bottom left, across from the button. */
+.ehome--mvp .ehome-move .feed-card__left {
+  align-items: flex-start;
+  margin-inline: 0 auto;
 }
 
 /* ---- Erik Lite: Insights & Opportunities as a feed (Erik, 3 Dec) ------------------------- */
@@ -31206,7 +31241,7 @@ ul.north__upload {
   gap: var(--space-3xs);
 }
 
-/* The date that matters, under why it fits; how long a move takes, beside its button. */
+/* The date that matters, under why it fits; in Erik Lite, how long a move takes, beside its button. */
 .ehome-move__date,
 .ehome-move__time {
   display: inline-flex;
@@ -32883,10 +32918,9 @@ ul.ewr-tiles {
 }
 
 .ehome__after {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: var(--space-xl);
-  align-items: start;
 }
 
 .ehome__after > section {

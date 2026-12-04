@@ -20,7 +20,7 @@ export const HOME_COPY = {
   onTap: "Here’s what’s on tap:",
   insightLabel: "Insight of the day",
   /** What she does with the insight of the day, by what it is: read it, listen, or watch. */
-  take: { read: "Read", listen: "Listen", watch: "Watch" },
+  take: { read: "Read it", listen: "Listen", watch: "Watch" },
   takeName: { read: "Read", listen: "Listen to", watch: "Watch" },
   takeAll: (verb: string, title: string, length?: string) => `${verb} ${title}${length ? `, ${length}` : ""} (opens in a new tab)`,
   moreInsights: "View more insights",
@@ -31,7 +31,6 @@ export const HOME_COPY = {
   again: "Look back over it",
   dayLabel: (day: Day) => `Day ${day}`,
   upcoming: "Upcoming",
-  deadlines: "My Deadlines",
   deadlinesEmpty: "Nothing here yet. Save a pitch with a deadline, from a card above or from Insights, and it lands here, soonest first.",
   markSubmitted: "Mark submitted",
   markSubmittedName: (name: string) => `Mark your pitch to ${name} submitted`,
@@ -39,7 +38,6 @@ export const HOME_COPY = {
   removeName: (name: string) => `Remove ${name} from My Deadlines`,
   daysLeft: (n: number) => (n <= 0 ? "Due today" : n === 1 ? "1 day left" : n < 14 ? `${n} days left` : `${Math.floor(n / 7)} weeks left`),
   completed: "Awaiting Feedback",
-  completedLead: "Your latest. Log how each went, and it’s kept with it in your Library.",
   completedEmpty: "Nothing yet. When you send a pitch, publish a post or go to an event, it shows here so you can log how it went.",
   viewAll: "View all",
   viewAllName: (n: number) => `View all ${n} awaiting feedback`,
@@ -50,7 +48,7 @@ export const HOME_COPY = {
   logItName: (title: string) => `Log what happened: ${title}`,
   logged: "Logged in your Library",
   seeLog: "See it in your Library",
-  details: "More details",
+  details: "Details",
   detailsName: (name: string) => `More details: ${name}`,
   closeDetails: "Close",
   topMove: "Top Move",
@@ -136,11 +134,11 @@ export const submittedItem = (id: string, name: string, day: number): DoneItem =
   detail: `Pitch · submitted Day ${day}`,
 });
 
-/** A next move: what it is, why, how long, and its one button. */
+/** A next move: what it is, why, and its one button. */
 export type Move =
-  | { kind: "check-in"; title: string; body: string; time: string; action: string }
-  | { kind: "signals"; title: string; body: string; time: string; action: string }
-  | { kind: "review"; title: string; body: string; time: string; action: string }
+  | { kind: "check-in"; title: string; body: string; action: string }
+  | { kind: "signals"; title: string; body: string; action: string }
+  | { kind: "review"; title: string; body: string; action: string }
   | { kind: "opportunity"; eyebrow: string; opportunity: Opportunity }
   | { kind: "deadline"; title: string; body: string; action: string; opportunity: Opportunity }
   /** A win pops up over Home the first time she sees it, then waits as a card. */
@@ -178,7 +176,6 @@ const CHECK_IN_FIRST: Move = {
   kind: "check-in",
   title: "Have your first weekly check-in",
   body: "Let’s start things off by setting some goals and touching base on how your next few days are looking.",
-  time: "5–7 minutes",
   action: "Start Review",
 };
 
@@ -186,7 +183,6 @@ const SIGNALS_FIRST: Move = {
   kind: "signals",
   title: "Add your Signal Picture",
   body: "Getting some baseline metrics, and keeping them updated, helps me understand your current strengths, where there are opportunities for growth, and how your momentum is tracking.",
-  time: "5 minutes",
   action: "Update Now",
 };
 
@@ -214,7 +210,6 @@ export const HOME_DAYS: Record<Day, HomeDay> = {
         kind: "check-in",
         title: "Your weekly check-in",
         body: "A quick look at the goals you set last week, what’s changed, and how the next few days are looking.",
-        time: "5 minutes",
         action: "Start Review",
       },
       // Her first week in review, in place of updating her Signal Picture.

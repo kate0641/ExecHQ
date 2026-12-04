@@ -35,8 +35,8 @@ export interface DeadlineListProps {
 
 /**
  * My Deadlines: the pitches she saved that have a deadline, soonest first, each with its date as a
- * calendar leaf, what's due and how long is left. She marks one submitted when it's sent, or takes
- * it off. Home on the phone, and Insights on the desktop.
+ * calendar leaf, what's due and how long is left. She marks one submitted when it's sent (the
+ * button, last), or takes it off (Remove, just before it). Home on the phone, and Insights on the desktop.
  */
 export function DeadlineList({ items, onSubmitted, onRemove, labels, layout = "column", className }: DeadlineListProps) {
   if (!items.length) return <p className={["ehome__empty", className].filter(Boolean).join(" ")}>{labels.empty}</p>;
@@ -62,12 +62,12 @@ export function DeadlineList({ items, onSubmitted, onRemove, labels, layout = "c
               </p>
             ) : null}
             <div className="ehome-deadline__actions">
-              <Button variant="secondary" size="sm" onClick={() => onSubmitted(d.id)} aria-label={labels.submittedName(d.name)}>
-                {labels.submitted}
-              </Button>
               <button type="button" className="link ehome-deadline__remove" onClick={() => onRemove(d.id)} aria-label={labels.removeName(d.name)}>
                 {labels.remove}
               </button>
+              <Button variant="secondary" size="sm" onClick={() => onSubmitted(d.id)} aria-label={labels.submittedName(d.name)}>
+                {labels.submitted}
+              </Button>
             </div>
           </div>
         </li>

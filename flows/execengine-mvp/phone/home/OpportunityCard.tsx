@@ -46,30 +46,23 @@ function SaveIt({ o, className }: { o: Opportunity; className: string }) {
   );
 }
 
-/** Pitch it, then, on a card, More details at the right; in full, Save beside Pitch. */
+/** Pitch it, at the bottom right; on a card, More details just before it. Save is never down
+ *  here: it sits at the top right of the picture. */
 function ActionButtons({ o, more }: { o: Opportunity; more?: ReactNode }) {
   return (
     <>
+      {more}
       <Link href={workshopHref({ opp: o.id, from: "home" })} className="btn btn--primary btn--md" aria-label={F.pitchName(F.pitch[o.pitch], o.name)}>
         {F.pitch[o.pitch]}
       </Link>
-      {more ?? <SaveIt o={o} className="feed-card__icon" />}
     </>
-  );
-}
-
-function Actions({ o }: { o: Opportunity }) {
-  return (
-    <div className="feed-card__actions">
-      <ActionButtons o={o} />
-    </div>
   );
 }
 
 /**
  * An opportunity on Home: its picture with one tag (Top Move, or how well it
  * matches), its name, why it fits, the date that matters (its deadline, or when it is), then
- * Pitch this and More details, with Save at the top right of its picture.
+ * More details and Pitch this at the bottom right, with Save at the top right of its picture.
  */
 export function OpportunityCard({
   o,
@@ -102,9 +95,8 @@ export function OpportunityCard({
         <ActionButtons
           o={o}
           more={
-            <button type="button" className="link ehome__more ehome-move__more" aria-haspopup="dialog" aria-label={C.detailsName(o.name)} onClick={() => onDetails(o)}>
+            <button type="button" className="btn btn--secondary btn--md" aria-haspopup="dialog" aria-label={C.detailsName(o.name)} onClick={() => onDetails(o)}>
               {C.details}
-              <Icon name="chevron" size={16} />
             </button>
           }
         />
@@ -115,7 +107,8 @@ export function OpportunityCard({
 
 /**
  * All of an opportunity, over the whole screen: its picture and tag, its name, a link
- * out to its site, what it is, why it fits, every fact, and its buttons at the foot.
+ * out to its site, what it is, why it fits, every fact, Save at the top right of its picture,
+ * and Pitch this at the bottom right.
  */
 export function OpportunityTakeover({ o, top, onClose }: { o: Opportunity | null; top?: boolean; onClose: () => void }) {
   const facts = o
@@ -143,6 +136,7 @@ export function OpportunityTakeover({ o, top, onClose }: { o: Opportunity | null
                 {photo ? null : <Icon name={KIND_ICON[o.kind]} size={48} />}
               </div>
               <Tag o={o} top={top} />
+              <SaveIt o={o} className="feed-card__save" />
             </div>
             <h2 className="ehome-takeover__title">{o.name}</h2>
             <a className="feed-card__visit" href={o.site} target="_blank" rel="noopener noreferrer" aria-label={C.visitName(o.name)}>
@@ -170,7 +164,9 @@ export function OpportunityTakeover({ o, top, onClose }: { o: Opportunity | null
             </dl>
           </div>
           <div className="ehome-takeover__foot">
-            <Actions o={o} />
+            <div className="feed-card__actions">
+              <ActionButtons o={o} />
+            </div>
           </div>
         </>
       ) : null}

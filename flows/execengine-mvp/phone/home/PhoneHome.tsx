@@ -41,8 +41,6 @@ import { OpportunityCard, OpportunityTakeover } from "./OpportunityCard";
  */
 
 const F = INSIGHTS_COPY.feed;
-/** The insight of the day's link, by what she does with it. */
-const INSIGHT_ICON: Record<"read" | "listen" | "watch", IconName> = { read: "book", listen: "mic", watch: "video" };
 const DONE_ICON: Record<DoneKind, IconName> = { pitch: "send", post: "linkedin", event: "people" };
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const oppById = (id: string) => OPPORTUNITIES.find((o) => o.id === id);
@@ -57,7 +55,7 @@ export function HomeToday() {
   const today = HOME_DAYS[day];
   const date = dayDate(day);
   const awaiting = useAwaiting();
-  // On the desktop: the moves side by side, and Upcoming beside Awaiting Feedback.
+  // On the desktop: the moves side by side, then Upcoming and Awaiting Feedback, one under the other.
   const desk = useViewport().viewport === "web";
   const moveCards = today.moves.map((move, i) => (
     <MoveCard
@@ -72,7 +70,7 @@ export function HomeToday() {
   ));
 
   return (
-    <div className={desk ? "ehome ehome--desk" : "ehome"} key={day}>
+    <div className={desk ? "ehome ehome--mvp ehome--desk" : "ehome ehome--mvp"} key={day}>
       <header className="ehome__head">
         <h1 className="ehome__greeting">{today.greeting}</h1>
         <p className="ehome__on-tap">{today.note ?? C.onTap}</p>
@@ -90,22 +88,20 @@ export function HomeToday() {
           </figcaption>
         </figure>
         <div className="ehome__insight-links">
+          <Link className="link ehome__more" href={`${sectionHref("insights")}&show=read`}>
+            {C.moreInsights}
+            <Icon name="chevron" size={16} />
+          </Link>
           <a
-            className="link ehome__take"
+            className="btn btn--primary btn--sm ehome__take"
             href={today.insight.href}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={C.takeAll(C.takeName[today.insight.medium], today.insight.title, today.insight.length)}
           >
-            <Icon name={INSIGHT_ICON[today.insight.medium]} size={16} />
             {C.take[today.insight.medium]}
-            {today.insight.length ? <span className="ehome__take-length">{` · ${today.insight.length}`}</span> : null}
             <Icon name="external-link" size={14} />
           </a>
-          <Link className="link ehome__more" href={`${sectionHref("insights")}&show=read`}>
-            {C.moreInsights}
-            <Icon name="chevron" size={16} />
-          </Link>
         </div>
       </section>
 
@@ -129,7 +125,7 @@ export function HomeToday() {
         <h2 className="ehome__section-title" id="ehome-upcoming">
           {C.upcoming}
         </h2>
-        <Deadlines date={date} />
+        <Deadlines date={date} desk={desk} />
       </section>
 
       <section className="ehome__completed" aria-labelledby="ehome-completed">
@@ -138,7 +134,6 @@ export function HomeToday() {
         </h2>
         {awaiting.length ? (
           <>
-            <p className="ehome__lead">{C.completedLead}</p>
             <ul className="ehome-done">
               {awaiting.slice(0, 3).map((item) => (
                 <DoneRow key={item.id} item={item} onLog={setLogging} />
@@ -210,9 +205,9 @@ function WinPopUp({ moves }: { moves: readonly Move[] }) {
   );
 }
 
-/** My Deadlines: the pitches she saved that have a deadline, as a list of dates, soonest first.
- *  She marks one submitted when it's sent, or takes it off. */
-function Deadlines({ date }: { date: string }) {
+/** Upcoming: the pitches she saved that have a deadline, as a list of dates, soonest first. She
+ *  marks one submitted when it's sent, or takes it off. Side by side on the desktop. */
+function Deadlines({ date, desk }: { date: string; desk: boolean }) {
   const home = useHome();
   const mine = home.deadlines
     .map((d) => ({ ...d, o: oppById(d.id) }))
@@ -220,8 +215,8 @@ function Deadlines({ date }: { date: string }) {
     .sort((a, b) => a.o.dueOn!.localeCompare(b.o.dueOn!));
   return (
     <div className="ehome-deadlines">
-      <h3 className="ehome__sub-title">{C.deadlines}</h3>
       <DeadlineList
+        layout={desk ? "row" : "column"}
         items={mine.map(({ id, o }) => {
           const due = new Date(`${o.dueOn}T00:00:00Z`);
           return { id, month: MONTHS[due.getUTCMonth()], day: due.getUTCDate(), name: o.name, what: o.deadline ?? "", left: C.daysLeft(daysBetween(date, o.dueOn!)) };
@@ -260,14 +255,14 @@ function DoneRow({ item, onLog }: { item: DoneItem; onLog: (item: DoneItem) => v
           </p>
         ) : (
           <div className="ehome-deadline__actions">
-            <Button variant="secondary" size="sm" aria-label={C.logItName(item.title)} aria-haspopup="dialog" onClick={() => onLog(item)}>
-              {C.logIt}
-            </Button>
             {deadlineId ? (
               <button type="button" className="link" onClick={() => setSubmitted(deadlineId, false)} aria-label={C.moveBackName(oppById(deadlineId)?.name ?? item.title)}>
                 {C.moveBack}
               </button>
             ) : null}
+            <Button variant="secondary" size="sm" aria-label={C.logItName(item.title)} aria-haspopup="dialog" onClick={() => onLog(item)}>
+              {C.logIt}
+            </Button>
           </div>
         )}
       </div>
@@ -303,7 +298,6 @@ function MoveCard({
     return <OpportunityCard o={move.opportunity} top={top} onDetails={(o) => onDetails(o, top)} />;
   }
   const look = MOVE_LOOK[move.kind];
-  const time = "time" in move ? move.time : undefined;
   return (
     <FeedCard
       className={`ehome-move ehome-move--${move.kind}${done ? " is-done" : ""}`}
@@ -314,6 +308,12 @@ function MoveCard({
       desc={move.body}
       actions={
         <>
+          {move.kind === "deadline" && move.opportunity.dueOn ? (
+            <span className="feed-card__left">
+              <b>{F.left(daysBetween(date, move.opportunity.dueOn))}</b>
+              {C.toPitch}
+            </span>
+          ) : null}
           {done ? (
             <>
               <p className="ehome-card__done">
@@ -335,18 +335,6 @@ function MoveCard({
               {move.action}
             </Link>
           )}
-          {time && !done ? (
-            <span className="ehome-move__time">
-              <Icon name="clock" size={16} />
-              {time}
-            </span>
-          ) : null}
-          {move.kind === "deadline" && move.opportunity.dueOn ? (
-            <span className="feed-card__left">
-              <b>{F.left(daysBetween(date, move.opportunity.dueOn))}</b>
-              {C.toPitch}
-            </span>
-          ) : null}
         </>
       }
     />
