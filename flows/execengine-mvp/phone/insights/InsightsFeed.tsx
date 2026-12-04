@@ -5,9 +5,6 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Badge } from "@/components/primitives/Badge";
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
-import { CloseButton } from "@/components/primitives/CloseButton";
-import { Button } from "@/components/primitives/Button";
-import { Sheet } from "@/components/layout/Sheet";
 import { Icon } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
 import { publisherName, type BriefingRead } from "@/mock/briefing";
@@ -23,7 +20,7 @@ import { FEED_KINDS, feedOn, type FeedEntry, type FeedKind } from "./feed";
  * Insights & Opportunities on the phone: a feed, not cards. Newest first, each pick
  * stamped with the day and time it came in, three to five a day, a week of them. Filters at the
  * top: All, Read, Pitch, Post, Attend. Each pick says what it is, what it gets her, where it's
- * from, why it fits, and its one action, with Save. A read or a pitch opens in full in a sheet.
+ * from, why it fits, and its one action, with Save. A pitch opens in full in a sheet; a read goes straight out to its source.
  */
 
 const F = INSIGHTS_COPY.feed;
@@ -40,7 +37,7 @@ const COPY = {
   yesterday: "Yesterday",
   minutes: (n: number) => `${n} min read`,
   readIt: "Read it",
-  readItName: (title: string) => `Read it: ${title}`,
+  readItName: (title: string) => `Read ${title} (opens in a new tab)`,
   details: "More details",
   detailsName: (name: string) => `More details: ${name}`,
   writeIt: "Write the post",
@@ -57,7 +54,6 @@ const COPY = {
   close: "Close",
   noneOfKind: (kind: string) => `No ${kind.toLowerCase()} picks this week yet. New ones arrive every morning.`,
   end: "That’s the last seven days. Older picks have left the feed.",
-  fullArticle: "Read the full article",
 };
 
 
@@ -78,7 +74,6 @@ export function InsightsFeed() {
   // A link can open the feed already filtered, as Home's View more insights does: `&show=read`.
   const show = useSearchParams().get("show");
   const [kind, setKind] = useState<FeedKind | "all">(() => FEED_KINDS.find((f) => f.id === show)?.id ?? "all");
-  const [reading, setReading] = useState<BriefingRead | null>(null);
   const [details, setDetails] = useState<Opportunity | null>(null);
   const days = feedOn(home.day)
     .map((d) => ({ ...d, entries: d.entries.filter((e) => kind === "all" || e.item.kind === kind) }))
@@ -120,7 +115,7 @@ export function InsightsFeed() {
               </h2>
               <ul className="efeed__list">
                 {d.entries.map((e) => (
-                  <FeedRow key={`${d.date}-${e.item.id}`} entry={e} onRead={setReading} onDetails={setDetails} />
+                  <FeedRow key={`${d.date}-${e.item.id}`} entry={e} onDetails={setDetails} />
                 ))}
               </ul>
             </section>
@@ -134,47 +129,15 @@ export function InsightsFeed() {
 
       <OpportunityTakeover o={details} onClose={() => setDetails(null)} />
 
-      <Sheet open={reading !== null} onClose={() => setReading(null)} label={reading?.title ?? ""} className="ehome-sheet">
-        {reading ? (
-          <>
-            <CloseButton className="ehome-sheet__close" label={COPY.close} onClick={() => setReading(null)} />
-            <article className="efeed-read">
-              <p className="efeed__kind efeed__kind--read">
-                <Icon name="book" size={14} />
-                {FEED_KINDS[0].label} · {minutesOf(reading)} min
-              </p>
-              <h2 className="efeed-read__title">{reading.title}</h2>
-              <p className="efeed__source">{publisherName(reading.publisherId)}</p>
-              <p className="efeed-read__standfirst">{reading.standfirst}</p>
-              <blockquote className="efeed-read__passage">“{reading.passage}”</blockquote>
-              <p className="feed-card__why">
-                <b>{F.whyFits}</b>
-                {reading.reason}
-              </p>
-              <a
-                className="btn btn--primary btn--md"
-                href={PUBLISHER_SITES[reading.publisherId]}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {COPY.fullArticle}
-                <Icon name="external-link" size={16} />
-              </a>
-            </article>
-          </>
-        ) : null}
-      </Sheet>
     </div>
   );
 }
 
 function FeedRow({
   entry,
-  onRead,
   onDetails,
 }: {
   entry: FeedEntry;
-  onRead: (read: BriefingRead) => void;
   onDetails: (o: Opportunity) => void;
 }) {
   const home = useHome();
@@ -210,9 +173,10 @@ function FeedRow({
     meta = [{ icon: "clock", text: COPY.minutes(minutesOf(r)) }];
     actions = (
       <>
-        <Button size="sm" aria-haspopup="dialog" aria-label={COPY.readItName(r.title)} onClick={() => onRead(r)}>
+        <a className="btn btn--primary btn--sm" href={PUBLISHER_SITES[r.publisherId]} target="_blank" rel="noopener noreferrer" aria-label={COPY.readItName(r.title)}>
           {COPY.readIt}
-        </Button>
+          <Icon name="external-link" size={14} />
+        </a>
         {save(r.title)}
       </>
     );

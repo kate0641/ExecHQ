@@ -1,5 +1,6 @@
 "use client";
 
+import { kindOf } from "@/flows/execengine-mvp/phone/workshop/kinds";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
@@ -147,7 +148,7 @@ export function useLibraryRows(): Row[] {
         kind: "draft",
         draft,
         icon: TARGET_ICON[draft.target] ?? "document",
-        eyebrow: LIB_COPY.draftOf(draft.target, draft.on),
+        eyebrow: LIB_COPY.draftOf(kindOf(draft.target), draft.on),
         title: draft.title,
         lead: draft.paragraphs[0] ?? "",
       })

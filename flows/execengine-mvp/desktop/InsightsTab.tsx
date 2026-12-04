@@ -17,7 +17,7 @@ import { INSIGHTS_COPY as C, OPPORTUNITIES, PUBLISHER_SITES, READ_FIT, type Oppo
 const F = C.feed;
 /** Erik Lite's feed words: its filters, its days and the picks the Main Hub's cards had no kind for. */
 const FEED = {
-  how: "New picks every morning, matched to where you’re heading, newest first. The feed keeps a week, so save what you want to come back to: reads go to your Content Library, anything with a deadline to Your deadlines. Start a draft for one with a deadline and it goes there too.",
+  how: "New picks every morning, matched to where you’re heading. Newest first.",
   filters: "Show",
   all: "All",
   today: "Today",
@@ -28,6 +28,8 @@ const FEED = {
   startFrom: "Start from",
   writeIt: "Write the post",
   writeItName: (title: string) => `Write the post: ${title}`,
+  readIt: "Read it",
+  readItName: (title: string) => `Read ${title} (opens in a new tab)`,
   visit: "Visit site",
   visitName: (name: string) => `Visit the site for ${name} (opens in a new tab)`,
   when: "When",
@@ -102,7 +104,7 @@ export type Deadline = { id: string; done: boolean; drafted?: boolean };
  * pick is there for the day it arrives, deadline or not: new ones arrive every
  * morning, and she can't dismiss one. Every card shows everything (see FeedCard), with one
  * link out, to the thing itself, and one button that stays in ExecEngine: an opportunity's says what
- * the Growth Advisor will draft (Draft my proposal), a read's is Talk it through. Saving keeps the
+ * the Growth Advisor will draft (Draft my proposal), a read's is Read it, out to its source. Saving keeps the
  * card in the feed for the day, marked saved: a read, or an opportunity with no deadline, goes to the
  * Content Library; one with a deadline goes to Your deadlines, and so does one she starts a draft
  * for. In the strip, one with a draft started opens the draft; one without opens its card under it. ExecEngine finds the sources itself, so there is no list of them.
@@ -110,7 +112,6 @@ export type Deadline = { id: string; done: boolean; drafted?: boolean };
 export function InsightsTab({
   headingId,
   onPitch,
-  onTalk,
   onWrite,
   welcome,
   saved,
@@ -121,8 +122,6 @@ export function InsightsTab({
   headingId: string;
   /** Draft for an opportunity: the Pitch Builder opens filled in from it. */
   onPitch: (o: Opportunity) => void;
-  /** A read's Talk it through: opens the Growth Advisor. */
-  onTalk: () => void;
   /** A post idea's Write the post: the Workshop, set on a LinkedIn post. */
   onWrite: (target: PitchTarget) => void;
   /** The welcome card, on her first visits: on top, since she lands here. */
@@ -262,9 +261,10 @@ export function InsightsTab({
           facts={fit ? [["target", F.facts.useFor, F.helpsWith(fit.useFor)]] : undefined}
           save={saveIt(read.title)}
         >
-          <Button variant="secondary" aria-label={F.talkName(read.title)} onClick={onTalk}>
-            {F.talk}
-          </Button>
+          <a className="btn btn--primary btn--md" href={PUBLISHER_SITES[read.publisherId]} target="_blank" rel="noopener noreferrer" aria-label={FEED.readItName(read.title)}>
+            {FEED.readIt}
+            <Icon name="external-link" size={16} />
+          </a>
         </FeedCard>
       );
     }

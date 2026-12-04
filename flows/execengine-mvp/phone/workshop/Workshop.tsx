@@ -12,6 +12,7 @@ import { Sheet } from "@/components/layout/Sheet";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { OPPORTUNITIES, PITCH_BUILDER as B, PITCH_TARGETS, pitchDraft, revise, type Opportunity, type PitchTarget } from "@/mock/eric";
+import { FORMATS, KIND_DETAILS, KINDS, kindOf, targetOf, type Kind } from "./kinds";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
 import { toggleDraft, useHome } from "@/flows/execengine-mvp/store";
 
@@ -23,14 +24,19 @@ import { toggleDraft, useHome } from "@/flows/execengine-mvp/store";
  * likes. Then its tone and audience, and ExecEngine writes it. The draft opens full screen, to
  * read, revise and keep in her Library.
  *
+ * What it's for is one of three: a post, a pitch (to a stage or a show) or press. The kind under
+ * it says which; a pitch's kind decides whether the draft is for a stage or a show.
+ *
  * From an opportunity's Pitch button (`&opp=`), what the listing tells us is filled in and the
  * first two steps are done: she starts at what she wants to say. `&target=` alone chooses where
  * it's going.
  */
 
+
 const COPY = {
   used: ["Your perspective", "Leadership Impact", "Core Strengths", "Your goals"],
   eyebrow: "Workshop",
+  builder: "Workshop",
   heading: "What will you put out there?",
   byline: "Choose what you want to make, and I’ll help you write it.",
   stepOf: (n: number) => `Step ${n} of 4`,
@@ -68,19 +74,15 @@ const COPY = {
   keptNote: "It’s in your Library, ready when you are.",
 };
 
-/** Step 3, said for where it's going: a talk argues something, a guest brings an angle. */
-const SAY: Record<PitchTarget, { hint: string; placeholder: string }> = {
-  "LinkedIn post": {
+/** Step 3, said for what it's for: a post is her take, a pitch an idea and the story behind it. */
+const SAY: Record<Kind, { hint: string; placeholder: string }> = {
+  Post: {
     hint: "Your take, in your own words. As much or as little as you like.",
     placeholder: "e.g. Most dashboards count what’s easy, not what moves the business…",
   },
-  Stages: {
-    hint: "The idea your talk would argue, and the story or results behind it. Notes are fine.",
+  Pitch: {
+    hint: "The idea you’d bring to the stage or the show, and the story or results behind it. Notes are fine.",
     placeholder: "e.g. We cut three dashboards and our campaigns got better. Here’s why…",
-  },
-  Shows: {
-    hint: "The angle you’d bring as a guest, and the stories you could tell. Notes are fine.",
-    placeholder: "e.g. How I grew two managers into senior roles in a year…",
   },
   Press: {
     hint: "Your expert view, and what you’ve seen that backs it up. Notes are fine.",
@@ -129,9 +131,9 @@ export function Workshop() {
   const asked = params.get("target");
   const home = useHome();
 
-  const firstTarget: PitchTarget | "" = opp?.pitch ?? (isTarget(asked) ? asked : "");
-  const [target, setTarget] = useState<PitchTarget | "">(firstTarget);
-  const [format, setFormat] = useState(known?.format ?? (firstTarget ? B.format.options[firstTarget][0] : ""));
+  const firstTarget: Kind | "" = opp?.pitch ? kindOf(opp.pitch) : isTarget(asked) ? kindOf(asked) : KINDS.find((k) => k === asked) ?? "";
+  const [target, setTarget] = useState<Kind | "">(firstTarget);
+  const [format, setFormat] = useState(known?.format ?? (firstTarget ? FORMATS[firstTarget][0] : ""));
   const [theme, setTheme] = useState(known?.theme ?? "");
   const [source, setSource] = useState(opp ? listing(opp) : "");
   const [say, setSay] = useState("");
@@ -221,14 +223,15 @@ export function Workshop() {
 
   function build() {
     if (!target || !([1, 2, 3, 4] as StepN[]).every((n) => done[n])) return;
-    const written = pitchDraft({ target, theme: nearestTheme(theme), tone, format, audience: audienceIs, perspective: say });
+    const to = targetOf(target, format);
+    const written = pitchDraft({ target: to, theme: nearestTheme(theme), tone, format, audience: audienceIs, perspective: say });
     setWriting(true);
     setChanges([]);
     setNote("");
     timer.current = window.setTimeout(() => {
       setWriting(false);
       setActive(0);
-      setDraft({ id: `draft-${Date.now()}`, target, ...written, version: 1, for: opp?.name, source: Boolean(source.trim()) });
+      setDraft({ id: `draft-${Date.now()}`, target: to, ...written, version: 1, for: opp?.name, source: Boolean(source.trim()) });
       setOpen(true);
     }, 1200);
   }
@@ -295,7 +298,7 @@ export function Workshop() {
 
       <section className="ework__builder card" aria-labelledby="ework-builder" ref={builder}>
         <h2 className="ehome__section-title" id="ework-builder">
-          {B.heading}
+          {COPY.builder}
         </h2>
         {opp ? (
           <p className="ework__from">
@@ -316,17 +319,17 @@ export function Workshop() {
             <ChipGroup
               label={B.target.label}
               labelHidden
-              options={PITCH_TARGETS}
-              details={B.target.details}
+              options={KINDS}
+              details={KIND_DETAILS}
               value={one(target)}
               onChange={(chosen) => {
-                const t = (chosen[0] as PitchTarget) ?? "";
+                const t = (chosen[0] as Kind) ?? "";
                 setTarget(t);
-                setFormat(t ? B.format.options[t][0] : "");
+                setFormat(t ? FORMATS[t][0] : "");
               }}
               className="ework__targets"
             />
-            {target ? <ChipGroup label={COPY.kind} options={B.format.options[target]} value={one(format)} onChange={(chosen) => setFormat(chosen[0] ?? "")} /> : null}
+            {target ? <ChipGroup label={COPY.kind} options={FORMATS[target]} value={one(format)} onChange={(chosen) => setFormat(chosen[0] ?? "")} /> : null}
           </>,
           COPY.forMissing
         )}
@@ -353,8 +356,8 @@ export function Workshop() {
           <Input
             label={COPY.say}
             labelHidden
-            hint={SAY[target || "LinkedIn post"].hint}
-            placeholder={SAY[target || "LinkedIn post"].placeholder}
+            hint={SAY[target || "Post"].hint}
+            placeholder={SAY[target || "Post"].placeholder}
             multiline
             rows={6}
             value={say}
@@ -397,7 +400,7 @@ export function Workshop() {
               <CloseButton className="ehome-sheet__close" label={COPY.close} onClick={() => setOpen(false)} />
             </div>
             <div className="ehome-takeover__body">
-              <Badge>{draft.target}</Badge>
+              <Badge>{kindOf(draft.target)}</Badge>
               <h2 className="ehome-takeover__title">{draft.title}</h2>
               {draft.for ? <p className="ework-draft__for">{COPY.draftFor(draft.for)}</p> : null}
               {draft.changed ? <p className="ework-draft__changed">{B.changed(draft.changed)}</p> : null}
