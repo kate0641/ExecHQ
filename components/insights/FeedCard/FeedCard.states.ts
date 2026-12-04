@@ -40,6 +40,11 @@ export const feedCardStates = defineComponentStates({
   variants: [
     { label: "Default — a pick in the feed", props: pick },
     {
+      label: "With a photo",
+      description: "A real photo fills the picture in place of the icon, and goes grey with the rest when colour is off.",
+      props: { ...pick, picture: { icon: "calendar" as const, tone: "event", photo: "mvp-strategy-summit" } },
+    },
+    {
       label: "Top Move",
       description: "The day's leading opportunity on Home: the star on its tag, and the large name.",
       props: {

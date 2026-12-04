@@ -21585,6 +21585,43 @@ ul.who-box__bullets {
   background-color: var(--color-image-article);
 }
 
+/* A real photo in place of the icon: it fills the picture, and goes grey with the rest. */
+.feed-card__image--photo {
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: var(--image-filter);
+}
+
+/* The MVP's photos, from Unsplash under the Unsplash License. */
+.photo--mvp-adtech-forum {
+  background-image: url("./images/mvp-adtech-forum.jpg");
+}
+
+.photo--mvp-strategy-summit {
+  background-image: url("./images/mvp-strategy-summit.jpg");
+}
+
+.photo--mvp-podcast {
+  background-image: url("./images/mvp-podcast.jpg");
+}
+
+.photo--mvp-post {
+  background-image: url("./images/mvp-post.jpg");
+}
+
+.photo--mvp-magazine {
+  background-image: url("./images/mvp-magazine.jpg");
+}
+
+.photo--mvp-read-planning {
+  background-image: url("./images/mvp-read-planning.jpg");
+}
+
+.photo--mvp-read-review {
+  background-image: url("./images/mvp-read-review.jpg");
+}
+
 .feed-card__tags {
   position: absolute;
   inset: var(--space-sm) auto auto var(--space-sm);

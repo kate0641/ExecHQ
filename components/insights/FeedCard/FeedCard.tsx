@@ -17,8 +17,9 @@ export interface FeedCardProps {
   as?: "article" | "li";
   className?: string;
   /** The picture across the top: its icon and its colour (`read`, `event`, `podcast`,
-   *  `article`, or a move such as `check-in`). */
-  picture: { icon: IconName; tone: string; className?: string };
+   *  `article`, or a move such as `check-in`), or a photo in place of the icon, named for its
+   *  `photo--<name>` class in styles/app.css. The tint shows behind it while it loads. */
+  picture: { icon: IconName; tone: string; photo?: string; className?: string };
   /** One tag on the picture, at the top left: Top Move, Strong match, Weekly check-in. */
   tag?: { label: string; icon?: IconName };
   /** At the picture's top right: Save. */
@@ -68,8 +69,13 @@ export function FeedCard({
   return (
     <Tag className={["feed-card", className].filter(Boolean).join(" ")}>
       <div className="feed-card__media">
-        <div className={["feed-card__image", `feed-card__image--${picture.tone}`, picture.className].filter(Boolean).join(" ")} aria-hidden="true">
-          <Icon name={picture.icon} size={40} />
+        <div
+          className={["feed-card__image", `feed-card__image--${picture.tone}`, picture.photo ? `feed-card__image--photo photo--${picture.photo}` : null, picture.className]
+            .filter(Boolean)
+            .join(" ")}
+          aria-hidden="true"
+        >
+          {picture.photo ? null : <Icon name={picture.icon} size={40} />}
         </div>
         {tag ? (
           <p className="feed-card__tags">

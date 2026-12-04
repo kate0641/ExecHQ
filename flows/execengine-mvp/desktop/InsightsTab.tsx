@@ -9,6 +9,7 @@ import { Button } from "@/components/primitives/Button";
 import { HOME_COPY, dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
 import { FEED_KINDS, feedOn, type FeedEntry, type FeedKind } from "@/flows/execengine-mvp/phone/insights/feed";
 import { useHome } from "@/flows/execengine-mvp/store";
+import { photoOf } from "@/flows/execengine-mvp/photos";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
 import { publisherName, type BriefingRead } from "@/mock/briefing";
@@ -211,6 +212,7 @@ export function InsightsTab({
         key={entry ? `${entry.on}-${o.id}` : o.id}
         entry={entry}
         icon={KIND_ICON[o.kind]}
+        photo={photoOf(o.id)}
         kind={o.kind}
         tag={F.doTag[o.pitch]}
         match={F.matchWord(o.relevance)}
@@ -253,6 +255,7 @@ export function InsightsTab({
           entry={entry}
           read
           icon="book"
+          photo={photoOf(read.id)}
           tag={F.readKind(minutes(read))}
           name={read.title}
           link={F.readOn(publisherName(read.publisherId))}
@@ -393,6 +396,7 @@ function FeedCard({
   entry,
   read,
   icon,
+  photo,
   kind,
   tag,
   match,
@@ -408,6 +412,8 @@ function FeedCard({
   entry?: FeedEntry;
   read?: boolean;
   icon: IconName;
+  /** A real photo in place of the icon, when the card has one. */
+  photo?: string;
   kind?: OpportunityKind;
   /** What she'd do with it, on the picture; none when the stamp already says it. */
   tag?: string;
@@ -425,7 +431,7 @@ function FeedCard({
   return (
     <SystemFeedCard
       as="li"
-      picture={{ icon, tone: read ? "read" : (kind ?? "read") }}
+      picture={{ icon, tone: read ? "read" : (kind ?? "read"), photo }}
       tag={tag ? { label: tag } : undefined}
       corner={save}
       stamp={entry && look ? { icon: look.icon, label: look.label, srLabel: FEED.came(look.label), time: entry.at, dateTime: entry.on } : undefined}

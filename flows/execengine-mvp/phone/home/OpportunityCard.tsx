@@ -9,6 +9,7 @@ import { Sheet } from "@/components/layout/Sheet";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { INSIGHTS_COPY, type Opportunity } from "@/mock/eric";
 import { sectionHref } from "@/flows/execengine-mvp/sections";
+import { photoOf } from "@/flows/execengine-mvp/photos";
 import { HOME_COPY as C } from "./home-days";
 import { toggleDeadline, toggleSaved, useHome } from "@/flows/execengine-mvp/store";
 
@@ -77,7 +78,7 @@ export function OpportunityCard({
   return (
     <FeedCard
       className="ehome-move ehome-move--opportunity"
-      picture={{ icon: KIND_ICON[o.kind], tone: o.kind, className: "ehome-move__image" }}
+      picture={{ icon: KIND_ICON[o.kind], tone: o.kind, photo: photoOf(o.id), className: "ehome-move__image" }}
       tag={{ label: top ? C.topMove : F.matchWord(o.relevance), icon: top ? "star" : undefined }}
       name={o.name}
       size="large"
@@ -121,6 +122,7 @@ export function OpportunityTakeover({ o, top, onClose }: { o: Opportunity | null
         ] as [IconName, string, string | undefined, string?][]
       ).filter((f): f is [IconName, string, string, string?] => Boolean(f[2]))
     : [];
+  const photo = o ? photoOf(o.id) : undefined;
   return (
     <Sheet open={o !== null} onClose={onClose} label={o?.name ?? ""} size="full">
       {o ? (
@@ -130,8 +132,8 @@ export function OpportunityTakeover({ o, top, onClose }: { o: Opportunity | null
           </div>
           <div className="ehome-takeover__body">
             <div className="feed-card__media">
-              <div className={`feed-card__image feed-card__image--${o.kind}`} aria-hidden="true">
-                <Icon name={KIND_ICON[o.kind]} size={48} />
+              <div className={`feed-card__image feed-card__image--${o.kind}${photo ? ` feed-card__image--photo photo--${photo}` : ""}`} aria-hidden="true">
+                {photo ? null : <Icon name={KIND_ICON[o.kind]} size={48} />}
               </div>
               <Tag o={o} top={top} />
             </div>
