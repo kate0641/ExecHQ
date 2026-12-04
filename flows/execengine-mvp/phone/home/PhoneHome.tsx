@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { DeadlineList } from "@/components/insights/DeadlineList";
 import { FeedCard } from "@/components/insights/FeedCard";
 import { CardCarousel } from "@/components/layout/CardCarousel";
 import { Badge } from "@/components/primitives/Badge";
@@ -220,39 +221,15 @@ function Deadlines({ date }: { date: string }) {
   return (
     <div className="ehome-deadlines">
       <h3 className="ehome__sub-title">{C.deadlines}</h3>
-      {mine.length ? (
-        <ul className="ehome-deadlines__list">
-          {mine.map(({ id, o }) => {
-            const due = new Date(`${o.dueOn}T00:00:00Z`);
-            return (
-              <li key={id} className="ehome-deadline">
-                <p className="ehome-deadline__date" aria-hidden="true">
-                  <span>{MONTHS[due.getUTCMonth()]}</span>
-                  <b>{due.getUTCDate()}</b>
-                </p>
-                <div className="ehome-deadline__text">
-                  <p className="ehome-deadline__name">{o.name}</p>
-                  <p className="ehome-deadline__what">{o.deadline}</p>
-                  <p className="ehome-deadline__left">
-                    <Icon name="clock" size={16} />
-                    {C.daysLeft(daysBetween(date, o.dueOn!))}
-                  </p>
-                  <div className="ehome-deadline__actions">
-                    <Button variant="secondary" size="sm" onClick={() => setSubmitted(id, true)} aria-label={C.markSubmittedName(o.name)}>
-                      {C.markSubmitted}
-                    </Button>
-                    <button type="button" className="link ehome-deadline__remove" onClick={() => toggleDeadline(id)} aria-label={C.removeName(o.name)}>
-                      {C.remove}
-                    </button>
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <p className="ehome__empty">{C.deadlinesEmpty}</p>
-      )}
+      <DeadlineList
+        items={mine.map(({ id, o }) => {
+          const due = new Date(`${o.dueOn}T00:00:00Z`);
+          return { id, month: MONTHS[due.getUTCMonth()], day: due.getUTCDate(), name: o.name, what: o.deadline ?? "", left: C.daysLeft(daysBetween(date, o.dueOn!)) };
+        })}
+        onSubmitted={(id) => setSubmitted(id, true)}
+        onRemove={toggleDeadline}
+        labels={{ submitted: C.markSubmitted, submittedName: C.markSubmittedName, remove: C.remove, removeName: C.removeName, empty: C.deadlinesEmpty }}
+      />
     </div>
   );
 }

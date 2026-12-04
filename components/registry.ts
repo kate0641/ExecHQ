@@ -26,6 +26,7 @@ import { signalPictureStates } from "./homepage/SignalPicture/SignalPicture.stat
 import { statementCardStates } from "./presence/StatementCard/StatementCard.states";
 import { feedCardStates } from "./insights/FeedCard/FeedCard.states";
 import { deadlineStripStates } from "./insights/DeadlineStrip/DeadlineStrip.states";
+import { deadlineListStates } from "./insights/DeadlineList/DeadlineList.states";
 import { columnChartStates } from "./charts/ColumnChart/ColumnChart.states";
 import { lineChartStates } from "./charts/LineChart/LineChart.states";
 import { builderStepStates } from "./playbook/BuilderStep/BuilderStep.states";
@@ -235,6 +236,7 @@ export const registry: RegisteredComponent[] = [
   statementCardStates,
   feedCardStates,
   deadlineStripStates,
+  deadlineListStates,
   columnChartStates,
   lineChartStates,
   builderStepStates,

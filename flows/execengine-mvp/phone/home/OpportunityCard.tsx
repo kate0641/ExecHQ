@@ -27,27 +27,33 @@ function Tag({ o, top }: { o: Opportunity; top?: boolean }) {
   );
 }
 
-/** Pitch it, save it, and, on a card, More details at the right. Saving one with a deadline puts
- *  it on My Deadlines, so its button is a calendar; one without goes to the Library, a bookmark. */
-function ActionButtons({ o, more }: { o: Opportunity; more?: ReactNode }) {
+/** Save it. One with a deadline goes on My Deadlines, so its button is a calendar; one without
+ *  goes to the Library, a bookmark. On a card it sits at the top right of the picture. */
+function SaveIt({ o, className }: { o: Opportunity; className: string }) {
   const home = useHome();
   const isSaved = o.dueOn ? home.deadlines.some((d) => d.id === o.id) : home.saved.includes(o.id);
+  return (
+    <button
+      type="button"
+      className={className}
+      title={o.dueOn ? (isSaved ? C.saved : C.save) : isSaved ? C.savedLibrary : C.saveLibrary}
+      aria-label={o.dueOn ? C.saveName(o.name) : F.saveName(o.name)}
+      aria-pressed={isSaved}
+      onClick={() => (o.dueOn ? toggleDeadline(o.id) : toggleSaved(o.id))}
+    >
+      <Icon name={o.dueOn ? "calendar" : "bookmark"} size={18} />
+    </button>
+  );
+}
+
+/** Pitch it, then, on a card, More details at the right; in full, Save beside Pitch. */
+function ActionButtons({ o, more }: { o: Opportunity; more?: ReactNode }) {
   return (
     <>
       <Link href={workshopHref({ opp: o.id, from: "home" })} className="btn btn--primary btn--md" aria-label={F.pitchName(F.pitch[o.pitch], o.name)}>
         {F.pitch[o.pitch]}
       </Link>
-      <button
-        type="button"
-        className="feed-card__icon"
-        title={o.dueOn ? (isSaved ? C.saved : C.save) : isSaved ? C.savedLibrary : C.saveLibrary}
-        aria-label={o.dueOn ? C.saveName(o.name) : F.saveName(o.name)}
-        aria-pressed={isSaved}
-        onClick={() => (o.dueOn ? toggleDeadline(o.id) : toggleSaved(o.id))}
-      >
-        <Icon name={o.dueOn ? "calendar" : "bookmark"} size={18} />
-      </button>
-      {more}
+      {more ?? <SaveIt o={o} className="feed-card__icon" />}
     </>
   );
 }
@@ -63,7 +69,7 @@ function Actions({ o }: { o: Opportunity }) {
 /**
  * An opportunity on Home: its picture with one tag (Top Move, or how well it
  * matches), its name, why it fits, the date that matters (its deadline, or when it is), then
- * Pitch this, Save, and More details.
+ * Pitch this and More details, with Save at the top right of its picture.
  */
 export function OpportunityCard({
   o,
@@ -80,6 +86,7 @@ export function OpportunityCard({
       className="ehome-move ehome-move--opportunity"
       picture={{ icon: KIND_ICON[o.kind], tone: o.kind, photo: photoOf(o.id), className: "ehome-move__image" }}
       tag={{ label: top ? C.topMove : F.matchWord(o.relevance), icon: top ? "star" : undefined }}
+      corner={<SaveIt o={o} className="feed-card__save" />}
       name={o.name}
       size="large"
       why={{ label: F.whyFits, text: o.why }}

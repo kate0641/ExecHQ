@@ -1,0 +1,79 @@
+import { Button } from "@/components/primitives/Button";
+import { Icon } from "@/components/primitives/Icon";
+
+export interface DeadlineListItem {
+  id: string;
+  /** The date as a calendar leaf: "Jan" over "15". */
+  month: string;
+  day: number;
+  name: string;
+  /** What is due: "Talk proposals due Fri 15 January 2027". */
+  what: string;
+  /** How long is left: "5 weeks left". */
+  left: string;
+  /** Said under the name once she has started a draft for it. */
+  started?: string;
+}
+
+export interface DeadlineListProps {
+  items: readonly DeadlineListItem[];
+  /** Mark it sent: it leaves the list for Awaiting Feedback. */
+  onSubmitted: (id: string) => void;
+  onRemove: (id: string) => void;
+  labels: {
+    submitted: string;
+    submittedName: (name: string) => string;
+    remove: string;
+    removeName: (name: string) => string;
+    /** Said in place of the list when there is nothing on it. */
+    empty: string;
+  };
+  /** `row` lays the deadlines side by side, as on the desktop's Insights; `column` stacks them. */
+  layout?: "column" | "row";
+  className?: string;
+}
+
+/**
+ * My Deadlines: the pitches she saved that have a deadline, soonest first, each with its date as a
+ * calendar leaf, what's due and how long is left. She marks one submitted when it's sent, or takes
+ * it off. Home on the phone, and Insights on the desktop.
+ */
+export function DeadlineList({ items, onSubmitted, onRemove, labels, layout = "column", className }: DeadlineListProps) {
+  if (!items.length) return <p className={["ehome__empty", className].filter(Boolean).join(" ")}>{labels.empty}</p>;
+  return (
+    <ul className={["ehome-deadlines__list", layout === "row" ? "ehome-deadlines__list--row" : null, className].filter(Boolean).join(" ")}>
+      {items.map((d) => (
+        <li key={d.id} className="ehome-deadline">
+          <p className="ehome-deadline__date" aria-hidden="true">
+            <span>{d.month}</span>
+            <b>{d.day}</b>
+          </p>
+          <div className="ehome-deadline__text">
+            <p className="ehome-deadline__name">{d.name}</p>
+            <p className="ehome-deadline__what">{d.what}</p>
+            <p className="ehome-deadline__left">
+              <Icon name="clock" size={16} />
+              {d.left}
+            </p>
+            {d.started ? (
+              <p className="ehome-deadline__status">
+                <Icon name="pencil" size={16} />
+                {d.started}
+              </p>
+            ) : null}
+            <div className="ehome-deadline__actions">
+              <Button variant="secondary" size="sm" onClick={() => onSubmitted(d.id)} aria-label={labels.submittedName(d.name)}>
+                {labels.submitted}
+              </Button>
+              <button type="button" className="link ehome-deadline__remove" onClick={() => onRemove(d.id)} aria-label={labels.removeName(d.name)}>
+                {labels.remove}
+              </button>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export default DeadlineList;

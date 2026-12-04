@@ -30691,6 +30691,12 @@ ul.north__upload {
   list-style: none;
 }
 
+/* Side by side, as on the desktop's Insights: as many across as fit. */
+.ehome-deadlines__list--row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+}
+
 /* A deadline: its date as a calendar leaf, then what it is and how long is left. */
 .ehome-deadline {
   display: grid;

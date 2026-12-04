@@ -112,9 +112,9 @@ export const SIGNAL_SOURCES: readonly {
   { id: "linkedin", label: "LinkedIn followers", doMore: "post more on LinkedIn", fallback: 1240, action: "Write a LinkedIn post", goTo: { tab: "advisor", target: "LinkedIn post" } },
   { id: "podcast", label: "Podcast interviews", doMore: "get onto a podcast or two", fallback: 1, action: "Pitch a podcast", goTo: { tab: "advisor", target: "Shows" } },
   { id: "speaking", label: "Speaking opportunities", doMore: "take more speaking slots", fallback: 1, action: "Pitch a talk", goTo: { tab: "advisor", target: "Stages" } },
-  { id: "writing", label: "Blogs", doMore: "publish more of your own writing", fallback: 4, action: "Write a post", goTo: { tab: "advisor", target: "LinkedIn post" } },
+  { id: "writing", label: "Articles", doMore: "publish more of your own writing", fallback: 4, action: "Write a post", goTo: { tab: "advisor", target: "LinkedIn post" } },
   { id: "events", label: "Events attended", doMore: "attend more events focused on AdTech", fallback: 2, action: "Find an AdTech event", plain: { doMore: "attend more events in your field", action: "Find an event" }, goTo: { tab: "insights", kind: "event" } },
-  { id: "press", label: "Press", doMore: "get quoted in the trade press", fallback: 2, action: "Pitch the trade press", goTo: { tab: "advisor", target: "Press" } },
+  { id: "press", label: "Press mentions", doMore: "get quoted in the trade press", fallback: 2, action: "Pitch the trade press", goTo: { tab: "advisor", target: "Press" } },
 ];
 
 /**
@@ -170,7 +170,7 @@ export const SIGNAL_DATA_COPY = {
   /** A win she logged elsewhere that her signals don't show yet. */
   winLabel: "To add to your signals",
   winPitch: (name: string, when: string, signal: string) => `You said ${name} landed ${when}. Add it to ${signal}?`,
-  winPost: (name: string, when: string) => `You published ${name} ${when}. Add it to Blogs?`,
+  winPost: (name: string, when: string) => `You published ${name} ${when}. Add it to Articles?`,
   /** The Signal Picture at the head of Where you stand, as on Home. */
   picture: "Your Signal Picture",
   start: "Start",

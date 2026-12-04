@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { type Dispatch, type ReactNode, type SetStateAction, useState } from "react";
-import { DeadlineStrip } from "@/components/insights/DeadlineStrip";
+import { DeadlineList } from "@/components/insights/DeadlineList";
 import { FeedCard as SystemFeedCard } from "@/components/insights/FeedCard";
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { Button } from "@/components/primitives/Button";
@@ -137,8 +137,6 @@ export function InsightsTab({
   // The day the reviewer's day bar picks, as on Home and the phone's feed.
   const home = useHome();
   const today = dayDate(home.day);
-  // The deadline whose card is open under the strip.
-  const [openId, setOpenId] = useState<string | null>(null);
 
   // Erik Lite's feed, in these cards: a week of picks, newest first, each with the time it came
   // in, and his filters with counts. A link can open it filtered, as Home's View more insights
@@ -166,7 +164,6 @@ export function InsightsTab({
   // Saving an opportunity: one with a deadline goes to Your deadlines, one without to the Library.
   const isSaved = (o: Opportunity) => (o.deadline ? onList(o.id) : saved.includes(o.id));
   const toggleDeadline = (id: string) => {
-    if (openId === id) setOpenId(null);
     onDeadlines((all) => (all.some((d) => d.id === id) ? all.filter((d) => d.id !== id) : [...all, { id, done: false }]));
   };
   // Drafting a pitch for one with a deadline puts it on Your deadlines, marked as started.
@@ -179,11 +176,9 @@ export function InsightsTab({
   };
   /** Sent: it leaves the strip for Awaiting Feedback on Home, where she can log how it went. */
   const markSubmitted = (id: string) => {
-    if (openId === id) setOpenId(null);
     onDeadlines((all) => all.map((d) => (d.id === id ? { ...d, done: true } : d)));
   };
   const isDrafted = (id: string) => deadlines.some((d) => d.id === id && d.drafted);
-  const open = openId ? mine.find((o) => o.id === openId) : undefined;
 
   /** An opportunity's card: in the feed, and on its own under the strip. */
   function oppCard(o: Opportunity, entry?: FeedEntry) {
@@ -323,37 +318,35 @@ export function InsightsTab({
       </div>
       <p className="insights-feed__how">{FEED.how}</p>
 
-      <DeadlineStrip
-        heading={F.deadlines}
-        headingId="feed-deadlines"
-        items={mine.map((o) => {
-          const [month, day] = o.dueOn ? monthDay(o.dueOn) : ["", 0];
-          return { id: o.id, due: o.dueOn ? `${month} ${day}` : undefined, name: o.name, started: isDrafted(o.id) };
-        })}
-        openId={openId}
-        onToggle={(id) => setOpenId((open) => (open === id ? null : id))}
-        onContinue={(id) => {
-          const o = mine.find((m) => m.id === id);
-          if (o) onPitch(o);
-        }}
-        onRemove={toggleDeadline}
-        labels={{ started: F.draftStarted, empty: F.deadlinesEmpty, remove: F.remove }}
-        opened={
-          open ? (
-            <>
-              <ul aria-label={F.deadlineCard(open.name)}>{oppCard(open)}</ul>
-              <div className="ehome-deadline__actions">
-                <Button variant="secondary" size="sm" onClick={() => markSubmitted(open.id)} aria-label={HOME_COPY.markSubmittedName(open.name)}>
-                  {HOME_COPY.markSubmitted}
-                </Button>
-                <button type="button" className="link" onClick={() => toggleDeadline(open.id)} aria-label={HOME_COPY.removeName(open.name)}>
-                  {HOME_COPY.remove}
-                </button>
-              </div>
-            </>
-          ) : null
-        }
-      />
+      <section className="ehome-deadlines insights-feed__deadlines" aria-labelledby="feed-deadlines">
+        <h3 className="ehome__sub-title" id="feed-deadlines">
+          {F.deadlines}
+        </h3>
+        <DeadlineList
+          layout="row"
+          items={mine.map((o) => {
+            const [month, day] = o.dueOn ? monthDay(o.dueOn) : ["", 0];
+            return {
+              id: o.id,
+              month,
+              day,
+              name: o.name,
+              what: o.deadline ?? "",
+              left: o.dueOn ? HOME_COPY.daysLeft(daysBetween(today, o.dueOn)) : "",
+              started: isDrafted(o.id) ? F.draftStarted : undefined,
+            };
+          })}
+          onSubmitted={markSubmitted}
+          onRemove={toggleDeadline}
+          labels={{
+            submitted: HOME_COPY.markSubmitted,
+            submittedName: HOME_COPY.markSubmittedName,
+            remove: HOME_COPY.remove,
+            removeName: HOME_COPY.removeName,
+            empty: F.deadlinesEmpty,
+          }}
+        />
+      </section>
 
       <LibraryTabs
         tabs={[{ id: "all", label: FEED.all }, ...FEED_KINDS].map((f) => ({ id: f.id, label: f.label, count: count(f.id as typeof kind) }))}
