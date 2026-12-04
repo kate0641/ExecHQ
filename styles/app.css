@@ -32926,17 +32926,33 @@ ul.ewr-tiles {
   margin-top: 0;
 }
 
-.mvp-desk__me {
-  position: absolute;
-  inset-block-start: var(--space-md);
-  inset-inline-end: var(--space-lg);
-  margin: 0;
-  z-index: 1;
+/* The top bar across the whole width: the menu's button and the logo at the left, her initials
+   at the right. The menu opens under it, so the logo stays put whether it is open or closed. */
+[data-viewport="web"] .mvp-desk {
+  row-gap: var(--space-lg);
 }
 
-/* Room above every section, so nothing a section puts at its top right sits under her initials. */
-.mvp-desk .eric-panel {
-  padding-block-start: var(--space-3xl);
+.mvp-desk__bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding-block-end: var(--space-sm);
+  border-block-end: var(--border-width-thin) solid var(--color-border);
+}
+
+.mvp-desk__logo {
+  display: flex;
+  margin: 0;
+}
+
+.mvp-desk__me {
+  margin: 0 0 0 auto;
+}
+
+/* The rail still runs down the window, its edge with it, less the top bar above it. */
+.mvp-desk .eric-rail {
+  height: calc(100dvh - var(--space-lg) - var(--space-3xl) - var(--button-target) - var(--space-sm) - var(--space-lg));
 }
 
 /* Home on the desktop (stage 2): Erik's Home, laid out for the width. The greeting and the

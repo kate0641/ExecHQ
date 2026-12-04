@@ -28,7 +28,8 @@ type Sent = PresenceGo | { tab: "presence" | "library" };
 
 /**
  * ExecEngine MVP on the desktop: the Main Hub's rail, with Home first, Erik Lite's
- * Home, where she lands. Profile is her initials at the top right, as on the phone. The section
+ * Home, where she lands, under a top bar as on the phone: the logo at the left, so the menu
+ * opens under it and is open when she arrives, and Profile as her initials at the right. The section
  * is named in the address (`?tab=`), so Erik's links between sections work here too. What she
  * saves, adds and puts on her deadlines is kept in the MVP's one store, which the phone reads too.
  */
@@ -81,22 +82,28 @@ export function DesktopFrame() {
 
   return (
     <div className={["playbook-page playbook-page--c2 playbook-page--rail playbook-page--eric mvp-desk", railOpen ? null : "is-rail-closed"].filter(Boolean).join(" ")}>
+      {/* The top bar, as on the phone: the menu's button and the logo at the left, her initials
+          at the right. The logo sits at the left so the menu can stay open under it. */}
+      <header className="mvp-desk__bar">
+        <button
+          type="button"
+          className="eric-rail__toggle"
+          aria-expanded={railOpen}
+          aria-controls="eric-rail"
+          onClick={() => setRailOpen((open) => !open)}
+        >
+          <Icon name="sidebar" size={20} />
+          <span className="u-visually-hidden">{railOpen ? ERIC_COPY.closeRail : ERIC_COPY.openRail}</span>
+        </button>
+        <h1 className="mvp-desk__logo" id={TITLE_ID} tabIndex={-1}>
+          <Logo />
+        </h1>
+        {/* Profile is her initials at the top right, as on the phone. */}
+        <Link href={sectionHref("profile")} className="lite-bar__me mvp-desk__me" aria-label={ME} aria-current={section.id === "profile" ? "page" : undefined}>
+          <span aria-hidden="true">{initials(loop.account.name, loop.account.lastName)}</span>
+        </Link>
+      </header>
       <div className="playbook-rail eric-rail" id="eric-rail">
-        <header className="playbook-page__header eric-rail__head">
-          <h1 className="playbook-page__title eric-logo" id={TITLE_ID} tabIndex={-1}>
-            <Logo />
-          </h1>
-          <button
-            type="button"
-            className="eric-rail__toggle"
-            aria-expanded={railOpen}
-            aria-controls="eric-rail"
-            onClick={() => setRailOpen((open) => !open)}
-          >
-            <Icon name="sidebar" size={20} />
-            <span className="u-visually-hidden">{railOpen ? ERIC_COPY.closeRail : ERIC_COPY.openRail}</span>
-          </button>
-        </header>
         <LibraryTabs
           tabs={LISTED}
           value={section.id}
@@ -107,10 +114,6 @@ export function DesktopFrame() {
           className="eric-tabs"
         />
       </div>
-      {/* Profile is her initials at the top right, as on the phone. */}
-      <Link href={sectionHref("profile")} className="lite-bar__me mvp-desk__me" aria-label={ME} aria-current={section.id === "profile" ? "page" : undefined}>
-        <span aria-hidden="true">{initials(loop.account.name, loop.account.lastName)}</span>
-      </Link>
       <div role="tabpanel" id={`${ERIC_TABS_ID}-panel`} aria-labelledby={section.id === "profile" ? undefined : `${ERIC_TABS_ID}-tab-${section.id}`} aria-label={section.id === "profile" ? section.label : undefined} className="eric-panel">
         {section.id === "home" ? (
           <div className="mvp-desk__home">
