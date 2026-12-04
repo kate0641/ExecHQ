@@ -1,24 +1,69 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { Icon } from "@/components/primitives/Icon";
+
+export interface StatementCardProps {
+  /** "Your Positioning Statement". */
+  heading: string;
+  headingId: string;
+  /** Edit, and what it edits for screen readers. */
+  editLabel: string;
+  onEdit: () => void;
+  /** Her statement in her words; left out until she has said it. */
+  statement?: string;
+  today: string;
+  headed: string;
+  roadLabels: { today: string; headed: string; noToday: string; noHeaded: string };
+  /** "Latest step:" and what it was. */
+  latest: { label: string; text: string };
+  /** Said when the role she is aiming for was suggested, not typed. */
+  suggested?: string;
+  /** Catalogue only: shows Edit in a state a static page can't reach. */
+  demo?: "hover" | "focus" | "active";
+}
 
 /**
- * Under her Positioning Statement: her role today at the top left, the role she is aiming for at
- * the bottom right, and a dotted road between them that swoops down, loops once in the middle like
- * a bee in flight, and comes down to the goal. It shows no place on the road: how far she has come is not
- * ExecEngine's to draw. It draws itself in each time the page opens, and with reduced motion it is
- * simply there.
+ * Her Positioning Statement, on a navy card at the top of Presence: her sentence, then her role
+ * today and the role she is aiming for with a dotted road between them, and her latest step. Edit
+ * opens the statement to change.
  */
-export function StatementRoad({
-  today,
-  headed,
-  labels,
-}: {
+export function StatementCard({ heading, headingId, editLabel, onEdit, statement, today, headed, roadLabels, latest, suggested, demo }: StatementCardProps) {
+  return (
+    <section className="who-box who-box--navy north-star" aria-labelledby={headingId}>
+      <div className="north-star__top">
+        <h3 className="who-box__heading" id={headingId}>
+          {heading}
+        </h3>
+        <button type="button" className={["link link--standalone", demo ? `is-${demo}` : null].filter(Boolean).join(" ")} onClick={onEdit}>
+          {editLabel}
+          <span className="u-visually-hidden"> {heading}</span>
+        </button>
+      </div>
+      {statement ? <p className="ns-statement">{statement}</p> : null}
+      <StatementRoad today={today} headed={headed} labels={roadLabels} />
+      <p className="north-star__latest">
+        <b>{latest.label}</b> {latest.text}
+      </p>
+      {suggested ? (
+        <p className="who-box__detail who-box__suggested">
+          <Icon name="spark" size={16} />
+          {suggested}
+        </p>
+      ) : null}
+    </section>
+  );
+}
+
+interface StatementRoadProps {
+  /** Her role today; empty until she has said it. */
   today: string;
   /** The role she is aiming for; empty until she has said it. */
   headed: string;
   labels: { today: string; headed: string; noToday: string; noHeaded: string };
-}) {
+}
+
+function StatementRoad({ today, headed, labels }: StatementRoadProps) {
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const mask = useId();

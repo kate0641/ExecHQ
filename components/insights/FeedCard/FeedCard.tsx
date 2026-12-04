@@ -1,0 +1,131 @@
+import type { ReactNode } from "react";
+import { Badge } from "@/components/primitives/Badge";
+import { Icon, type IconName } from "@/components/primitives/Icon";
+
+/** A fact on a card, on one line: its icon, its label for screen readers, the fact, its less
+ *  important half in grey after it, and whether it is urgent (a close deadline). */
+export interface FeedCardFact {
+  icon: IconName;
+  label: string;
+  text: string;
+  more?: string;
+  urgent?: boolean;
+}
+
+export interface FeedCardProps {
+  /** `li` in a list of cards, `article` on its own. */
+  as?: "article" | "li";
+  className?: string;
+  /** The picture across the top: its icon and its colour (`read`, `event`, `podcast`,
+   *  `article`, or a move such as `check-in`). */
+  picture: { icon: IconName; tone: string; className?: string };
+  /** One tag on the picture, at the top left: Top Move, Strong match, Weekly check-in. */
+  tag?: { label: string; icon?: IconName };
+  /** At the picture's top right: Save. */
+  corner?: ReactNode;
+  /** Over the name, in a feed: its kind and the time it came in. */
+  stamp?: { icon: IconName; label: string; srLabel?: string; time: string; dateTime: string };
+  name: string;
+  headingLevel?: 3 | 4;
+  /** `large` for a card that stands alone, as Home's moves do. */
+  size?: "default" | "large";
+  /** One link to the thing itself: what she'd do there, and where. Opens in a new tab. */
+  link?: { text: string; href: string; newTabLabel: string };
+  /** What it is, in a sentence. */
+  desc?: string;
+  /** The green box: why it fits, headed with how well it matches. */
+  why?: { label: string; text: string };
+  facts?: readonly FeedCardFact[];
+  /** Anything between the facts and the buttons, such as the date that matters. */
+  after?: ReactNode;
+  /** Its buttons, at the foot. */
+  actions: ReactNode;
+}
+
+/**
+ * One pick, or one move, as a card: its picture with one tag, its name, a link out, what it is or
+ * why it fits, its facts one line each, then its buttons. The Insights feed, Home's moves and the
+ * opportunities on Home all use it.
+ */
+export function FeedCard({
+  as: Tag = "article",
+  className,
+  picture,
+  tag,
+  corner,
+  stamp,
+  name,
+  headingLevel = 3,
+  size = "default",
+  link,
+  desc,
+  why,
+  facts,
+  after,
+  actions,
+}: FeedCardProps) {
+  const Heading = headingLevel === 4 ? "h4" : "h3";
+  return (
+    <Tag className={["feed-card", className].filter(Boolean).join(" ")}>
+      <div className="feed-card__media">
+        <div className={["feed-card__image", `feed-card__image--${picture.tone}`, picture.className].filter(Boolean).join(" ")} aria-hidden="true">
+          <Icon name={picture.icon} size={40} />
+        </div>
+        {tag ? (
+          <p className="feed-card__tags">
+            <Badge icon={tag.icon}>{tag.label}</Badge>
+          </p>
+        ) : null}
+        {corner}
+      </div>
+      <div className="feed-card__body">
+        {stamp ? (
+          <p className="efeed__stamp feed-card__stamp">
+            <Badge icon={stamp.icon}>
+              {stamp.srLabel ? <span className="u-visually-hidden">{stamp.srLabel}</span> : null}
+              <span aria-hidden={stamp.srLabel ? true : undefined}>{stamp.label}</span>
+            </Badge>
+            <time dateTime={stamp.dateTime}>{stamp.time}</time>
+          </p>
+        ) : null}
+        <Heading className={size === "large" ? "feed-card__gets" : "feed-card__name"}>{name}</Heading>
+        {link ? (
+          <p className="feed-card__from">
+            <a className="feed-card__visit" href={link.href} target="_blank" rel="noopener noreferrer">
+              {link.text}
+              <Icon name="external-link" size={14} />
+              <span className="u-visually-hidden">{link.newTabLabel}</span>
+            </a>
+          </p>
+        ) : null}
+        {desc ? <p className="feed-card__desc">{desc}</p> : null}
+        {why ? (
+          <p className="feed-card__why">
+            <b>{why.label}</b>
+            {why.text}
+          </p>
+        ) : null}
+        {facts?.length ? (
+          <dl className="feed-card__facts">
+            {facts.map((f) => (
+              <div key={f.label} className={f.urgent ? "feed-card__urgent" : undefined}>
+                <dt>
+                  <Icon name={f.icon} size={16} />
+                  <span className="u-visually-hidden">{f.label}</span>
+                </dt>
+                <dd>
+                  {f.text}
+                  {f.more ? <span className="feed-card__more">{` · ${f.more}`}</span> : null}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+        {after}
+        <div className="feed-card__actions">{actions}</div>
+      </div>
+    </Tag>
+  );
+}
+
+export default FeedCard;

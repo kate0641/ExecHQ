@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { FeedCard } from "@/components/insights/FeedCard";
 import { CardCarousel } from "@/components/layout/CardCarousel";
-import { Badge } from "@/components/primitives/Badge";
 import { Button } from "@/components/primitives/Button";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
@@ -269,19 +269,15 @@ function MoveCard({
   const look = MOVE_LOOK[move.kind];
   const time = "time" in move ? move.time : undefined;
   return (
-    <article className={`feed-card ehome-move ehome-move--${move.kind}${done ? " is-done" : ""}`}>
-      <div className="feed-card__media">
-        <div className={`feed-card__image ehome-move__image ehome-move__image--${move.kind}`} aria-hidden="true">
-          <Icon name={done ? "check" : look.icon} size={40} />
-        </div>
-        <p className="feed-card__tags">
-          <Badge>{look.tag}</Badge>
-        </p>
-      </div>
-      <div className="feed-card__body">
-        <h3 className="feed-card__gets">{move.title}</h3>
-        <p className="feed-card__desc">{move.body}</p>
-        <div className="feed-card__actions">
+    <FeedCard
+      className={`ehome-move ehome-move--${move.kind}${done ? " is-done" : ""}`}
+      picture={{ icon: done ? "check" : look.icon, tone: move.kind, className: `ehome-move__image ehome-move__image--${move.kind}` }}
+      tag={{ label: look.tag }}
+      name={move.title}
+      size="large"
+      desc={move.body}
+      actions={
+        <>
           {done ? (
             <>
               <p className="ehome-card__done">
@@ -315,9 +311,9 @@ function MoveCard({
               {C.toPitch}
             </span>
           ) : null}
-        </div>
-      </div>
-    </article>
+        </>
+      }
+    />
   );
 }
 

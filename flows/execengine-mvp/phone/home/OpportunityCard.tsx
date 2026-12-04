@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { FeedCard } from "@/components/insights/FeedCard";
 import { Badge } from "@/components/primitives/Badge";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
@@ -27,11 +28,11 @@ function Tag({ o, top }: { o: Opportunity; top?: boolean }) {
 
 /** Pitch it, save it, and, on a card, More details at the right. Saving one with a deadline puts
  *  it on My Deadlines, so its button is a calendar; one without goes to the Library, a bookmark. */
-function Actions({ o, more }: { o: Opportunity; more?: ReactNode }) {
+function ActionButtons({ o, more }: { o: Opportunity; more?: ReactNode }) {
   const home = useHome();
   const isSaved = o.dueOn ? home.deadlines.some((d) => d.id === o.id) : home.saved.includes(o.id);
   return (
-    <div className="feed-card__actions">
+    <>
       <Link href={`${sectionHref("advisor")}&opp=${o.id}`} className="btn btn--primary btn--md" aria-label={F.pitchName(F.pitch[o.pitch], o.name)}>
         {F.pitch[o.pitch]}
       </Link>
@@ -46,6 +47,14 @@ function Actions({ o, more }: { o: Opportunity; more?: ReactNode }) {
         <Icon name={o.dueOn ? "calendar" : "bookmark"} size={18} />
       </button>
       {more}
+    </>
+  );
+}
+
+function Actions({ o }: { o: Opportunity }) {
+  return (
+    <div className="feed-card__actions">
+      <ActionButtons o={o} />
     </div>
   );
 }
@@ -66,26 +75,23 @@ export function OpportunityCard({
 }) {
   const key = o.deadline ?? o.date;
   return (
-    <article className="feed-card ehome-move ehome-move--opportunity">
-      <div className="feed-card__media">
-        <div className={`feed-card__image feed-card__image--${o.kind} ehome-move__image`} aria-hidden="true">
-          <Icon name={KIND_ICON[o.kind]} size={40} />
-        </div>
-        <Tag o={o} top={top} />
-      </div>
-      <div className="feed-card__body">
-        <h3 className="feed-card__gets">{o.name}</h3>
-        <p className="feed-card__why">
-          <b>{F.whyFits}</b>
-          {o.why}
-        </p>
-        {key ? (
+    <FeedCard
+      className="ehome-move ehome-move--opportunity"
+      picture={{ icon: KIND_ICON[o.kind], tone: o.kind, className: "ehome-move__image" }}
+      tag={{ label: top ? C.topMove : F.matchWord(o.relevance), icon: top ? "star" : undefined }}
+      name={o.name}
+      size="large"
+      why={{ label: F.whyFits, text: o.why }}
+      after={
+        key ? (
           <p className="ehome-move__date">
             <Icon name={o.deadline ? "clock" : "calendar"} size={16} />
             {key}
           </p>
-        ) : null}
-        <Actions
+        ) : null
+      }
+      actions={
+        <ActionButtons
           o={o}
           more={
             <button type="button" className="link ehome__more ehome-move__more" aria-haspopup="dialog" aria-label={C.detailsName(o.name)} onClick={() => onDetails(o)}>
@@ -94,8 +100,8 @@ export function OpportunityCard({
             </button>
           }
         />
-      </div>
-    </article>
+      }
+    />
   );
 }
 

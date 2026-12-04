@@ -23,6 +23,8 @@ import { numberFieldStates } from "./form/NumberField/NumberField.states";
 import { baselineFormStates } from "./homepage/BaselineForm/BaselineForm.states";
 import { linkedInMoreStates } from "./homepage/LinkedInMore/LinkedInMore.states";
 import { signalPictureStates } from "./homepage/SignalPicture/SignalPicture.states";
+import { statementCardStates } from "./presence/StatementCard/StatementCard.states";
+import { feedCardStates } from "./insights/FeedCard/FeedCard.states";
 import { badgeStates } from "./primitives/Badge/Badge.states";
 import { buttonStates } from "./primitives/Button/Button.states";
 import { closeButtonStates } from "./primitives/CloseButton/CloseButton.states";
@@ -224,6 +226,8 @@ export const registry: RegisteredComponent[] = [
   mapRingsStates,
   cardCarouselStates,
   signalPictureStates,
+  statementCardStates,
+  feedCardStates,
   stepperStates,
   numberFieldStates,
   baselineFormStates,

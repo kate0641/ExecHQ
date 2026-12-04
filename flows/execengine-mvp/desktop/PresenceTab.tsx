@@ -25,7 +25,7 @@ import {
   type SignalSourceId,
   type WhoBoxId,
 } from "@/mock/eric";
-import { StatementRoad } from "@/flows/execengine-mvp/StatementRoad";
+import { StatementCard } from "@/components/presence/StatementCard";
 import { useOpenWin } from "./open-win";
 import { useSignalNumbers } from "./signal-numbers";
 import { signalWins, type SignalWin } from "./signal-wins";
@@ -444,34 +444,18 @@ function PresenceTabInner({
 
       {/* Her north star across the top, Where you stand in the wide column under it, the four
           boxes of Who you are in the narrow one. */}
-      <section className="who-box who-box--navy north-star" aria-labelledby="who-direction-heading">
-        <div className="north-star__top">
-          <h3 className="who-box__heading" id="who-direction-heading">
-            {STATEMENT}
-          </h3>
-          <button type="button" className="link link--standalone" onClick={() => edit("direction")}>
-            {L.edit}
-            <span className="u-visually-hidden"> {STATEMENT}</span>
-          </button>
-        </div>
-        {/* Her statement in her words, then her role today, the role she is aiming for, and the
-            road between them. */}
-        {who.direction ? <p className="ns-statement">{who.direction}</p> : null}
-        <StatementRoad
-          today={who.today}
-          headed={who.role}
-          labels={{ today: L.today, headed: L.headed, noToday: L.noToday, noHeaded: L.noAspired }}
-        />
-        <p className="north-star__latest">
-          <b>{L.latest}</b> {latestStep}
-        </p>
-        {who.suggested ? (
-          <p className="who-box__detail who-box__suggested">
-            <Icon name="spark" size={16} />
-            {L.suggested}
-          </p>
-        ) : null}
-      </section>
+      <StatementCard
+        heading={STATEMENT}
+        headingId="who-direction-heading"
+        editLabel={L.edit}
+        onEdit={() => edit("direction")}
+        statement={who.direction || undefined}
+        today={who.today}
+        headed={who.role}
+        roadLabels={{ today: L.today, headed: L.headed, noToday: L.noToday, noHeaded: L.noAspired }}
+        latest={{ label: L.latest, text: latestStep }}
+        suggested={who.suggested ? L.suggested : undefined}
+      />
 
       <Sheet open={editing === "direction"} onClose={cancel} label={STATEMENT} size="modal" className="north-star-edit"
         // Closing, focus goes back to Edit.

@@ -2,8 +2,8 @@
 
 import { useSearchParams } from "next/navigation";
 import { type Dispatch, type ReactNode, type SetStateAction, useState } from "react";
+import { FeedCard as SystemFeedCard } from "@/components/insights/FeedCard";
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
-import { Badge } from "@/components/primitives/Badge";
 import { Button } from "@/components/primitives/Button";
 import { HOME_COPY, dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
 import { FEED_KINDS, feedOn, type FeedEntry, type FeedKind } from "@/flows/execengine-mvp/phone/insights/feed";
@@ -409,13 +409,8 @@ export function InsightsTab({
  *  the fact, its less important half, in grey after it, and whether it's urgent (a close deadline). */
 type Fact = [IconName, string, string, string?, boolean?];
 
-/**
- * One pick, with nothing hidden: its picture, with what she'd do with it (Speak, Be a
- * guest, Read) at the top left and Save at the top right; its name as the heading; one link to the
- * thing itself, saying what she'd do there and where; one green box with what it gets her and why it fits, as
- * one sentence, headed with how well it matches; its facts, one line each with an icon; the
- * deadline last among them; then its one button at the bottom right.
- */
+/** One pick in the feed, as the system's FeedCard: its picture with what she'd do with it and Save,
+ *  its kind and time, its name, one link out, why it fits, its facts, the deadline last, its button. */
 function FeedCard({
   entry,
   read,
@@ -431,7 +426,7 @@ function FeedCard({
   save,
   children,
 }: {
-  /** In the feed: the kind it is and the time it came in, from Erik Lite's feed. */
+  /** In the feed: the kind it is and the time it came in. */
   entry?: FeedEntry;
   read?: boolean;
   icon: IconName;
@@ -448,69 +443,20 @@ function FeedCard({
   save: ReactNode;
   children: ReactNode;
 }) {
+  const look = entry ? FEED_KINDS.find((k) => k.id === entry.item.kind) : undefined;
   return (
-    <li className="feed-card">
-      <div className="feed-card__media">
-        <div className={`feed-card__image feed-card__image--${read ? "read" : kind}`} aria-hidden="true">
-          <Icon name={icon} size={40} />
-        </div>
-        {tag ? (
-          <p className="feed-card__tags">
-            <Badge>{tag}</Badge>
-          </p>
-        ) : null}
-        {save}
-      </div>
-      <div className="feed-card__body">
-        {entry ? <Stamp entry={entry} /> : null}
-        <h4 className="feed-card__name">{name}</h4>
-        {link && site ? (
-          <p className="feed-card__from">
-            <a className="feed-card__visit" href={site} target="_blank" rel="noopener noreferrer">
-              {link}
-              <Icon name="external-link" size={14} />
-              <span className="u-visually-hidden">{F.newTab}</span>
-            </a>
-          </p>
-        ) : null}
-        <p className="feed-card__why">
-          <b>{match ? `${F.whyFits} · ${match}` : F.whyFits}</b>
-          {fit}
-        </p>
-        {facts?.length ? (
-          <dl className="feed-card__facts">
-            {facts.map(([factIcon, label, text, more, urgent]) => (
-              <div key={label} className={urgent ? "feed-card__urgent" : undefined}>
-                <dt>
-                  <Icon name={factIcon} size={16} />
-                  <span className="u-visually-hidden">{label}</span>
-                </dt>
-                <dd>
-                  {text}
-                  {more ? <span className="feed-card__more">{` · ${more}`}</span> : null}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        ) : null}
-        <div className="feed-card__actions">
-          {children}
-        </div>
-      </div>
-    </li>
-  );
-}
-
-/** What kind of pick it is and the time it came in, over its name, as Erik Lite's feed stamps it. */
-function Stamp({ entry }: { entry: FeedEntry }) {
-  const look = FEED_KINDS.find((k) => k.id === entry.item.kind)!;
-  return (
-    <p className="efeed__stamp feed-card__stamp">
-      <Badge icon={look.icon}>
-        <span className="u-visually-hidden">{FEED.came(look.label)}</span>
-        <span aria-hidden="true">{look.label}</span>
-      </Badge>
-      <time dateTime={entry.on}>{entry.at}</time>
-    </p>
+    <SystemFeedCard
+      as="li"
+      picture={{ icon, tone: read ? "read" : (kind ?? "read") }}
+      tag={tag ? { label: tag } : undefined}
+      corner={save}
+      stamp={entry && look ? { icon: look.icon, label: look.label, srLabel: FEED.came(look.label), time: entry.at, dateTime: entry.on } : undefined}
+      name={name}
+      headingLevel={4}
+      link={link && site ? { text: link, href: site, newTabLabel: F.newTab } : undefined}
+      why={{ label: match ? `${F.whyFits} · ${match}` : F.whyFits, text: fit }}
+      facts={facts?.map(([factIcon, label, text, more, urgent]) => ({ icon: factIcon, label, text, more, urgent }))}
+      actions={children}
+    />
   );
 }
