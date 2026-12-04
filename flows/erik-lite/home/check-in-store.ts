@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 
 /**
  * Erik Lite's weekly check-in, as the system keeps it (Erik, 3 Dec): her answers to the four
- * questions, how she rated her career, her next steps and ExecEngine, and anything she said. In
+ * questions, how she rated her career and ExecEngine, the best thing she did that week, and anything she said. In
  * the product it guides her next week of moves; here it is kept in this browser, so the check-in
  * on Day 7 can go back over what she said on Day 1.
  */
@@ -15,9 +15,26 @@ export interface CheckInRecord {
   answers: Record<string, string>;
   ratings: Record<string, Rating>;
   feedback?: string;
+  /** The best thing she did this week, as she said it at her last check-in. */
+  win?: string;
   /** The days she finished a check-in on (1, 7, …). */
   doneDays: number[];
 }
+
+/** Her answers to the four, as her check-ins left them: none on Day 1, before her first one. */
+export const SAMPLE_ANSWERS: Record<string, string> = {
+  obstacle: "I’m well known inside the company, but almost no one outside it knows my work on campaign measurement.",
+  success: "Promoted to VP, Campaigns, with two conference talks and a regular byline in the trade press.",
+  growth: "Speak at more industry events, post on LinkedIn every week, and build relationships with AdTech leaders.",
+  impact: "I lead a team of 22 across three regions and rebuilt how we measure campaigns, cutting wasted spend by 18%.",
+};
+
+/** Her answers as they stand on a day: from Day 3 on she has been through her first check-in, so
+ *  the samples stand in for anything this browser hasn't kept. */
+export const answersOn = (day: number, record: CheckInRecord): Record<string, string> => ({
+  ...(day === 1 ? {} : SAMPLE_ANSWERS),
+  ...record.answers,
+});
 
 const EMPTY: CheckInRecord = { answers: {}, ratings: {}, doneDays: [] };
 
@@ -43,6 +60,7 @@ export function saveCheckIn(day: number, update: Omit<CheckInRecord, "doneDays">
     answers: { ...was.answers, ...update.answers },
     ratings: { ...was.ratings, ...update.ratings },
     feedback: update.feedback ?? was.feedback,
+    win: update.win ?? was.win,
     doneDays: was.doneDays.includes(day) ? was.doneDays : [...was.doneDays, day],
   };
   try {

@@ -10,14 +10,15 @@ import { ConciergePanel } from "@/components/navigation/ConciergePanel";
 import { useViewport } from "@/lib/viewport-context";
 import { AGENT_QUESTIONS, type OpenQuestion } from "@/flows/erik-lite/onboarding/deeper-questions";
 import { useNorthStar } from "@/flows/erik-lite/plan/welcome";
-import { saveCheckIn, useCheckIns, type Rating } from "./check-in-store";
+import { answersOn, saveCheckIn, useCheckIns, type Rating } from "./check-in-store";
 
 /**
  * Erik Lite's weekly check-in (Erik, 3 Dec), from Your Next Moves on Home. A chat, in the drawer
  * the advisor uses elsewhere. ExecEngine says back her Positioning Statement, then asks Eric's four
  * questions, the ones I can't decide asks in onboarding, each with its example. Anything she has
- * answered before comes back to check: still true, or update it. Then three quick ratings (her
- * career, her next steps, ExecEngine) and anything else she wants to say. Every step can be
+ * answered before comes back as she said it (Erik, 3 Dec): does she still feel aligned, or has
+ * something changed. Then three quick ratings (her
+ * career, then the best thing she did this week in her words, then ExecEngine) and anything else she wants to say. Every step can be
  * skipped; what she skips of the four, it tells her where to find later. What she says is kept,
  * and steers her next week of moves. It comes round every 7 days.
  */
@@ -29,8 +30,8 @@ const COPY = {
   close: "Close the check-in",
   placeholder: "Answer in your words",
   skip: "Skip",
-  stillTrue: "Still true",
-  update: "Update it",
+  stillTrue: "Still aligned",
+  update: "Something’s changed",
   done: "Done",
   exampleLabel: "For example:",
   statementLabel: "Your Positioning Statement",
@@ -40,8 +41,8 @@ const COPY = {
   ],
   firstThen: "A few questions about where you are, then some quick ones about how things are going. Skip anything you like.",
   again: ["Welcome back. It’s been a week, so let’s look at where things stand.", "Your Positioning Statement, as it is now:"],
-  againThen: "First, what you told me before. Tell me if anything’s changed.",
-  before: (topic: string, said: string) => ({ ask: `${topic}. Last time you said: “${said}” Is that still true?` }),
+  againThen: "First, what you told me before. For each, tell me if you still feel aligned with it, or if something’s changed.",
+  before: (topic: string, said: string): Asked => ({ topic, said, ask: "Do you still feel aligned with this?" }),
   whatChanged: "What’s changed? Tell me in your own words.",
   kept: ["Good. I’ll keep it as it is.", "Noted, nothing’s changed there.", "Great, still on track then."],
   updated: "Got it. I’ve updated it, and I’ll steer your moves by it.",
@@ -58,15 +59,6 @@ const COPY = {
       },
     },
     {
-      id: "next",
-      ask: "How are your next steps looking for the week ahead?",
-      react: {
-        Good: "Great. I’ll keep the moves coming at the same pace.",
-        Indifferent: "Then I’ll make the next one clearer, so it’s easy to start.",
-        Bad: "Understood. I’ll keep the week light and focused on one thing at a time.",
-      },
-    },
-    {
       id: "execengine",
       ask: "And how are you feeling about ExecEngine so far?",
       react: {
@@ -76,6 +68,12 @@ const COPY = {
       },
     },
   ] as const,
+  /** Between the two ratings, in her words (Erik, 3 Dec): in place of how her next steps look. */
+  win: {
+    ask: "What was the best thing you accomplished this week?",
+    example: "Posted my first LinkedIn piece, and two people I don’t know reached out",
+    thanks: "That’s worth celebrating. I’ll build on it next week.",
+  },
   feedback: "Anything else on your mind? Feedback on ExecEngine, or anything about your week. Type it below, or skip.",
   thanksFeedback: "Thank you. That goes straight into how I plan your week.",
   wrap: "Thanks, Erik. I’ve saved all of this, and it’ll steer your moves for the next week.",
@@ -93,9 +91,10 @@ type Step =
   | { kind: "open"; question: OpenQuestion }
   | { kind: "confirm"; question: OpenQuestion; said: string }
   | { kind: "rate"; id: RatingId; ask: string }
+  | { kind: "win" }
   | { kind: "feedback" };
 
-type Asked = { ask: string; example?: string };
+type Asked = { ask: string; example?: string; topic?: string; said?: string };
 type Message = { id: number; from: "you" | "advisor"; text: string; statement?: boolean; question?: Asked };
 type Line = string | { statement: string } | { question: Asked };
 
@@ -108,7 +107,8 @@ function stepsFrom(known: Record<string, string>): Step[] {
     ...AGENT_QUESTIONS.map((question): Step =>
       known[question.id] ? { kind: "confirm", question, said: known[question.id] } : { kind: "open", question }
     ),
-    ...COPY.ratings.map((r): Step => ({ kind: "rate", id: r.id, ask: r.ask })),
+    // How she feels about her career, the best thing she did this week, then ExecEngine.
+    ...COPY.ratings.flatMap((r, i): Step[] => [...(i === 1 ? [{ kind: "win" } as Step] : []), { kind: "rate", id: r.id, ask: r.ask }]),
     { kind: "feedback" },
   ];
 }
@@ -126,8 +126,9 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
   const statement = north?.statement || COPY.sampleStatement;
 
   // Set when it opens, from what she has said before.
-  const [steps] = useState<Step[]>(() => stepsFrom(record.answers));
-  const [first] = useState(() => record.doneDays.length === 0);
+  const [steps] = useState<Step[]>(() => stepsFrom(answersOn(day, record)));
+  // Her first is on Day 1; by Day 7 she has had one, whether or not this browser kept it.
+  const [first] = useState(() => day === 1 && record.doneDays.length === 0);
   const [messages, setMessages] = useState<Message[]>([]);
   const [typing, setTyping] = useState(false);
   // The step being asked; steps.length is the end; -1 is ExecEngine talking.
@@ -137,6 +138,7 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
   const answers = useRef<Record<string, string>>({});
   const ratings = useRef<Record<string, Rating>>({});
   const feedback = useRef<string | undefined>(undefined);
+  const win = useRef<string | undefined>(undefined);
   const skippedTopics = useRef<string[]>([]);
   const nextId = useRef(0);
   const body = useRef<HTMLDivElement>(null);
@@ -173,6 +175,7 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
     if (step.kind === "open") return [{ question: { ask: step.question.ask, example: step.question.example } }];
     if (step.kind === "confirm") return [{ question: COPY.before(step.question.topic, step.said) }];
     if (step.kind === "rate") return [{ question: { ask: step.ask } }];
+    if (step.kind === "win") return [{ question: { ask: COPY.win.ask, example: COPY.win.example } }];
     return [{ question: { ask: COPY.feedback } }];
   }
 
@@ -185,7 +188,7 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
       return;
     }
     // The ratings start with a line of their own.
-    const intro = list[i].kind === "rate" && list[i - 1]?.kind !== "rate" ? [COPY.ratingsIntro] : [];
+    const intro = list[i].kind === "rate" && list[i - 1]?.kind !== "rate" && list[i - 1]?.kind !== "win" ? [COPY.ratingsIntro] : [];
     advisor([...before, ...intro, ...linesFor(list[i])], () => setAt(i));
   }
 
@@ -310,13 +313,17 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
       feedback.current = said;
       return next(COPY.thanksFeedback);
     }
+    if (step.kind === "win") {
+      win.current = said;
+      return next(COPY.win.thanks);
+    }
     answers.current[step.question.id] = said;
     if (step.kind === "confirm") return next(COPY.updated);
     return next(step.question.react?.(said) ?? COPY.kept[0]);
   }
 
   function finish() {
-    saveCheckIn(day, { answers: answers.current, ratings: ratings.current, feedback: feedback.current });
+    saveCheckIn(day, { answers: answers.current, ratings: ratings.current, feedback: feedback.current, win: win.current });
     close();
   }
 
@@ -332,7 +339,7 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
             ? [{ label: COPY.stillTrue }, { label: COPY.update }, { label: COPY.skip, quiet: true }]
             : [{ label: COPY.skip, quiet: true }];
   // The box takes her words for an open question, an update, or anything else on her mind.
-  const typeable = Boolean(step && (step.kind === "open" || step.kind === "feedback" || (step.kind === "confirm" && updating)));
+  const typeable = Boolean(step && (step.kind === "open" || step.kind === "win" || step.kind === "feedback" || (step.kind === "confirm" && updating)));
 
   return (
     <>
@@ -366,6 +373,12 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
                         <ChatMessage key={m.id} from={m.from} lead={m.from === "advisor" && messages[i - 1]?.from !== "advisor"}>
                           {m.question ? (
                             <div className="north-agent__question">
+                              {m.question.said ? (
+                                <figure className="check-in-chat__said">
+                                  <figcaption className="check-in-chat__said-topic">{m.question.topic}</figcaption>
+                                  <blockquote>“{m.question.said}”</blockquote>
+                                </figure>
+                              ) : null}
                               <p className="north-agent__question-ask">{m.question.ask}</p>
                               {m.question.example ? (
                                 <p className="north-agent__question-example">

@@ -8,7 +8,7 @@ import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { useLoop } from "@/lib/loop-store";
 import { GOAL_SIGNALS, PRESENCE_LAYOUT_COPY as L, SIGNAL_DATA_COPY as SD, SIGNAL_SOURCES, type SignalSourceId } from "@/mock/eric";
-import { saveAnswer, useCheckIns } from "@/flows/erik-lite/home/check-in-store";
+import { answersOn, saveAnswer, useCheckIns } from "@/flows/erik-lite/home/check-in-store";
 import { useDayBar } from "@/flows/erik-lite/home/day-bar";
 import { START, type Day } from "@/flows/erik-lite/home/home-days";
 import { saveAspired, saveCurrentRole, saveSignals, setWinDone, useHome } from "@/flows/erik-lite/home/home-store";
@@ -68,13 +68,6 @@ const DAY_NUMBERS: Record<Day, Partial<Record<SignalSourceId, number>>> = {
   3: START_NUMBERS,
   7: START_NUMBERS,
   20: { linkedin: 1318, podcast: 1, speaking: 1, writing: 6, events: 3, press: 2 },
-};
-/** Her answers to the four, as her check-ins left them: none on Day 1, before her first one. */
-const SAMPLE_ANSWERS: Record<string, string> = {
-  obstacle: "I’m well known inside the company, but almost no one outside it knows my work on campaign measurement.",
-  success: "Promoted to VP, Campaigns, with two conference talks and a regular byline in the trade press.",
-  growth: "Speak at more industry events, post on LinkedIn every week, and build relationships with AdTech leaders.",
-  impact: "I lead a team of 22 across three regions and rebuilt how we measure campaigns, cutting wasted spend by 18%.",
 };
 
 /** A win on Day 20 that her numbers don't show yet: the podcast spot Home says is confirmed. */
@@ -160,7 +153,7 @@ export function Presence() {
 
   // ExecEngine's read: tied to what success looks like for her (or her statement), it suggests the
   // two signals that most need her, the ones her goal points at and that haven't moved first.
-  const answers: Record<string, string | undefined> = { ...(day === 1 ? {} : SAMPLE_ANSWERS), ...checkIns.answers };
+  const answers: Record<string, string | undefined> = answersOn(day, checkIns);
   const goalText = answers.success ?? answers.growth ?? shownStatement;
   // Her goal, quoted, when she has said it; otherwise the role she's aiming for, which is short
   // enough to lead with on the phone (her whole statement isn't).
