@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { ArchiveDrawer } from "@/components/hub/ArchiveDrawer";
-import { FlowList, type HubCard } from "@/components/hub/FlowList";
+import { FlowList } from "@/components/hub/FlowList";
 import { HubChrome } from "@/components/layout/HubChrome";
-import { ArchivedBadge } from "@/components/primitives/Badge";
+import { ArchivedBadge, Badge, StatusBadge } from "@/components/primitives/Badge";
 import { TextLink } from "@/components/primitives/TextLink";
 import { registry } from "@/components/registry";
 import { SHOWROOM_ROOMS } from "@/lib/hub-pages";
-import { archivedOn, flows, getFlow, type Flow } from "@/lib/manifest";
+import { archivedOn, conceptHref, conceptStatus, flows, getFlow } from "@/lib/manifest";
 import { getBuiltConceptKeys } from "@/flows/registry";
 import { getSpec, type Spec } from "@/lib/specs";
 import { BUILDER_BRIEFS, getBuilderBrief } from "@/lib/builder-briefs";
@@ -79,36 +79,95 @@ const planLabel = (slug: string) =>
 const builderLabel = (slug: string) =>
   `${BUILDER_BRIEFS.find((e) => e.slug === slug)?.makes ? "Builder brief" : "Read the rules"}${getBuilderBrief(slug)?.content ? "" : " (not yet written)"}`;
 
-/** The hub's current flows, in order: ExecEngine December 2026 (the Main Hub, its Onboarding and a
- *  spot for the Weekly check-in, all concepts of the execengine flow, one card each), then the
- *  Admin Dashboard. */
-const execengine = getFlow("execengine");
-const card = (slug: string, title: string, description: string, noSpec = true): HubCard[] =>
-  execengine
-    ? [{ ...execengine, card: slug, title, description, noSpec, concepts: execengine.concepts.filter((c) => c.slug === slug) }]
-    : [];
-const CURRENT_GROUPS = [
+/** The pages to review now, one row each in one table (option C, Kate 3 Dec): the page's name as its
+ *  link, one line on what it is, its status and its interaction spec. Grouped as ExecEngine December
+ *  2026, then the Admin Dashboard. Each row names a concept in the manifest; its status and link
+ *  come from there. `spec` is the flow whose spec it has, if any. */
+const CURRENT_PAGES: readonly {
+  title: string;
+  rows: readonly { flow: string; concept: string; name: string; line: string; spec?: string }[];
+}[] = [
   {
     title: "ExecEngine December 2026",
-    flows: [
-      ...card("eric-12-2", "Main Hub", execengine?.description ?? "", false),
-      ...card(
-        "onboarding",
-        "Onboarding",
-        "Into the Main Hub: Welcome, Account, then her north star, where she is and where she wants to go."
-      ),
-      ...card(
-        "weekly-check-in",
-        "Weekly check-in",
-        "Once a week her four Presence answers come back, to confirm or change. A spot for it until it is designed."
-      ),
+    rows: [
+      { flow: "execengine", concept: "eric-12-2", name: "Main Hub", line: "The product: Insights, Presence, Growth Advisor, Content Library and Profile.", spec: "execengine" },
+      { flow: "execengine", concept: "onboarding", name: "Onboarding", line: "Welcome, Account, then her north star. Ends in the Main Hub." },
+      { flow: "execengine", concept: "weekly-check-in", name: "Weekly check\u2011in", line: "Not designed yet: her four Presence answers, once a week." },
     ],
   },
   {
     title: "Admin Dashboard",
-    flows: ["enterprise", "sponsor-profile", "sponsor-login"].map(getFlow).filter((flow): flow is Flow => Boolean(flow)),
+    rows: [
+      { flow: "enterprise", concept: "concept-1b", name: "Admin Dashboard", line: "What the program admin sees: the cohort, never a person.", spec: "enterprise" },
+      { flow: "enterprise", concept: "concept-3", name: "The weekly letter", line: "The dashboard as a Monday letter instead." },
+      { flow: "sponsor-profile", concept: "concept-1", name: "Admin profile", line: "The admin\u2019s own account, from the dashboard\u2019s header.", spec: "sponsor-profile" },
+      { flow: "sponsor-login", concept: "concept-1", name: "Admin login", line: "How an admin gets back in: emailed code, Google or Apple.", spec: "sponsor-login" },
+    ],
   },
 ];
+
+/** The table of pages to review. A row whose concept has left the manifest is left out. */
+function PageTable({ specs }: { specs: Record<string, Spec> }) {
+  return (
+    <table className="hub-pages">
+      <thead>
+        <tr>
+          <th scope="col">Page</th>
+          <th scope="col">What it is</th>
+          <th scope="col">Status</th>
+          <th scope="col">Spec</th>
+        </tr>
+      </thead>
+      {CURRENT_PAGES.map((group) => (
+        <tbody key={group.title}>
+          <tr>
+            <th scope="colgroup" colSpan={4} className="hub-pages__group">
+              {group.title}
+            </th>
+          </tr>
+          {group.rows.map((row) => {
+            const concept = getFlow(row.flow)?.concepts.find((c) => c.slug === row.concept);
+            if (!concept) return null;
+            const spec = row.spec ? specs[row.spec] : undefined;
+            const written = Boolean(spec?.content && !/Not yet written\.\s*$/.test(spec.content));
+            return (
+              <tr key={`${row.flow}/${row.concept}`}>
+                <th scope="row">
+                  <Link href={conceptHref(row.flow, row.concept)} className="hub-pages__link">
+                    {row.name}
+                  </Link>
+                </th>
+                <td className="hub-pages__line">{row.line}</td>
+                <td>
+                  {concept.savedFor ? (
+                    <Badge srPrefix="Status:">Saved for {concept.savedFor}</Badge>
+                  ) : (
+                    <StatusBadge status={conceptStatus(concept)} />
+                  )}
+                </td>
+                <td className="hub-pages__spec">
+                  {!row.spec ? (
+                    <>
+                      <span aria-hidden="true">{"\u2014"}</span>
+                      <span className="u-visually-hidden">No spec</span>
+                    </>
+                  ) : written ? (
+                    <TextLink href={`/specs/${row.spec}`} tone="standalone">
+                      Interaction spec
+                      <span className="u-visually-hidden"> for {row.name}</span>
+                    </TextLink>
+                  ) : (
+                    "Not yet written"
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      ))}
+    </table>
+  );
+}
 
 export default function HubPage() {
   const specs: Record<string, Spec> = Object.fromEntries(
@@ -150,11 +209,10 @@ export default function HubPage() {
           Flows and pages
         </h2>
         <p className="hub__section-intro t-measure">
-          ExecEngine as approved to go forward on 3 Dec, then the Admin Dashboard, each with its
-          concepts linked underneath and a link to its interaction spec. Adding a concept is one
-          entry in <code>prototype.config.ts</code>.
+          Click a page&rsquo;s name to open it. ExecEngine as approved to go forward on 3 Dec, then
+          the Admin Dashboard.
         </p>
-        <FlowList specs={specs} headingLevel={4} show="current" groups={CURRENT_GROUPS} />
+        <PageTable specs={specs} />
       </section>
 
       {currentPlans.length + currentBuilders.length + currentNotes.length > 0 ? (
