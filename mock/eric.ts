@@ -471,7 +471,7 @@ export const PITCH_BUILDER = {
     kinds: { event: "A talk", podcast: "A guest spot", article: "A column" } as Record<OpportunityKind, string>,
   },
   /** Starting points for her point: each starts the sentence and she finishes it. */
-  prompts: { label: "Or start from one of these", own: "In my own words" },
+  prompts: { label: "Or start from one of these" },
   /** The end of every draft: copy it, keep it, or go back a version. */
   finish: {
     copy: "Copy",

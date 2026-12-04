@@ -431,8 +431,8 @@ export function GrowthAdvisorTab({
             />
             <ChipGroup
               label={B.prompts.label}
-              options={[...POINT_PROMPTS.map((p) => p.label), B.prompts.own]}
-              value={prompt ? [prompt.label] : perspective.trim() ? [B.prompts.own] : []}
+              options={POINT_PROMPTS.map((p) => p.label)}
+              value={prompt ? [prompt.label] : []}
               onChange={(next) => choosePrompt(POINT_PROMPTS.find((p) => p.label === next[0])?.id ?? "")}
               className="studio-prompts"
             />
