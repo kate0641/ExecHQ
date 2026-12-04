@@ -21211,6 +21211,39 @@ ul.who-box__bullets {
 }
 
 /* What the draft drew on, over it. */
+/* Drafting for an opportunity: what it is, its deadline and who it goes to, above the choices. */
+.studio-for {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  padding: var(--space-sm) var(--space-md);
+  border-left: var(--border-width-thick) solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-sunken);
+}
+
+.studio-for__name {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.studio-for__line {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.studio-for > p {
+  margin: var(--space-2xs) 0 0;
+}
+
+/* The draft's first line: what it is for and who it goes to. */
+.studio__doc-for {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
 .studio__used {
   display: flex;
   align-items: center;

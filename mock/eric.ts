@@ -107,7 +107,7 @@ export const SIGNAL_SOURCES: readonly {
   action: string;
   /** For someone who came through onboarding, where ExecEngine knows nothing of her field yet. */
   plain?: { doMore: string; action: string };
-  goTo: { tab: "advisor"; target?: PitchTarget } | { tab: "insights"; kind?: OpportunityKind };
+  goTo: { tab: "advisor"; target?: PitchTarget; from?: string } | { tab: "insights"; kind?: OpportunityKind };
 }[] = [
   { id: "linkedin", label: "LinkedIn followers", doMore: "post more on LinkedIn", fallback: 1240, action: "Write a LinkedIn post", goTo: { tab: "advisor", target: "LinkedIn post" } },
   { id: "podcast", label: "Podcast interviews", doMore: "get onto a podcast or two", fallback: 1, action: "Pitch a podcast", goTo: { tab: "advisor", target: "Shows" } },
@@ -453,6 +453,11 @@ export const PITCH_BUILDER = {
   heading: "Pitch Builder",
   lead: "Make your choices and add your perspective. ExecEngine writes a full draft from them and from what it knows about you.",
   target: { label: "Where is it going?", details: { "LinkedIn post": "A post to your network", Stages: "A talk or panel", Shows: "A podcast or show", Press: "A journalist or outlet" } as Record<PitchTarget, string> },
+  /** Opened from an opportunity: what it is for, filled in from it (Kate 3 Dec, from the weekly call). */
+  forLabel: "Pitching for",
+  forTo: (who: string) => `To ${who}`,
+  forFilled: "ExecEngine filled in the choices from this opportunity and what it knows about you. Add your perspective, then check them.",
+  forDraft: (name: string, to: string) => `For ${name} · ${to}`,
   perspective: {
     label: "Your perspective",
     hint: "What do you believe about this that others might not? A sentence or two in your own words.",
@@ -513,6 +518,8 @@ export interface PitchInputs {
   format: string;
   audience: string;
   perspective: string;
+  /** The opportunity it is for, when she came from one: a show's pitch names the show. */
+  outlet?: string;
 }
 
 /**
@@ -667,7 +674,7 @@ export function pitchDraft(i: PitchInputs): { title: string; paragraphs: string[
       return {
         title: i.format === "Talking points" ? `Talking points: ${th.title}` : `Guest pitch: ${th.title}`,
         paragraphs: [
-          `${tone.open}I’d love to come on the show to talk about ${th.topic}. ${reader}`.trim(),
+          `${tone.open}I’d love to come on ${i.outlet ?? "the show"} to talk about ${th.topic}. ${reader}`.trim(),
           `${view} Here’s where that comes from: ${th.story.charAt(0).toLowerCase()}${th.story.slice(1)}`,
           i.format === "Episode idea" ? `An episode on this could cover:` : `Three questions we could start from:`,
           ...th.takeaways.map((t) => `• ${t}`),
@@ -881,6 +888,23 @@ export interface Opportunity {
   /** Where Pitch this takes her in the Pitch Builder. */
   pitch: PitchTarget;
 }
+
+/**
+ * How the Pitch Builder starts for each opportunity, when she drafts from it: its theme, tone,
+ * format and audience, and a question for her perspective that names it. She only adds her
+ * perspective; she can change any choice.
+ */
+export const OPPORTUNITY_BRIEFS: Record<string, { theme: string; tone: string; format: string; audience: string; ask: string }> = {
+  "adtech-measurement-forum": { theme: "Measuring what campaigns really do", tone: "Confident", format: "Talk abstract", audience: "AdTech peers", ask: "What should the Forum’s audience stop measuring, or start?" },
+  "commercial-strategy-summit": { theme: "Leading through change", tone: "Confident", format: "Talk abstract", audience: "Senior executives", ask: "What did one calendar across three regions change about how the business plans?" },
+  "planning-leaders-conference": { theme: "Lessons from a turnaround", tone: "Plain", format: "Talk abstract", audience: "Marketing leaders", ask: "What made the one calendar work where earlier attempts didn’t?" },
+  "marketing-leaders-podcast": { theme: "Lessons from a turnaround", tone: "Warm", format: "Guest pitch", audience: "Event and show hosts", ask: "What’s the one story you’d want its listeners to remember you for?" },
+  "signal-and-noise": { theme: "Where AdTech is heading", tone: "Bold", format: "Guest pitch", audience: "Event and show hosts", ask: "What do people who run campaigns know about paid media that tool sellers don’t?" },
+  "scope-and-scale": { theme: "Building a team from within", tone: "Personal", format: "Episode idea", audience: "Event and show hosts", ask: "What changed for you moving from running campaigns to leading people?" },
+  "attribution-is-broken": { theme: "Measuring what campaigns really do", tone: "Confident", format: "Short post", audience: "Marketing leaders", ask: "Where do you agree with Sam Ruiz, and where would you go further?" },
+  "commercial-leader-quarterly": { theme: "Building a team from within", tone: "Confident", format: "Op-ed pitch", audience: "Journalists", ask: "What do you know about running a commercial team that its readers would argue with?" },
+  "cmo-letter-roundup": { theme: "Measuring what campaigns really do", tone: "Plain", format: "Expert comment", audience: "Journalists", ask: "In a sentence or two, how do you tell whether a campaign worked?" },
+};
 
 /** Stand-ins, named after the outlets the Pitch Builder already knows where they overlap. */
 export const OPPORTUNITIES: readonly Opportunity[] = [

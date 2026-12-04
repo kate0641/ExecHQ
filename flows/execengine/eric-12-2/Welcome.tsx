@@ -17,7 +17,6 @@ import {
   WELCOME_COPY as C,
   type EricTabId,
   type Opportunity,
-  type PitchTarget,
 } from "@/mock/eric";
 import { useOpenWin } from "./open-win";
 import type { EricBoxState } from "@/lib/eric-visit";
@@ -26,7 +25,8 @@ export const WELCOME_HEADING = "eric-welcome-heading";
 
 /** Where the story's one thing sends her. */
 export interface StoryActions {
-  onPitch: (target: PitchTarget) => void;
+  /** Draft for an opportunity: the Pitch Builder opens filled in from it. */
+  onPitch: (o: Opportunity) => void;
   /** Presence's form, with the win's signal raised by one. */
   onAddWin: (winId: string) => void;
   onCheckIn: () => void;
@@ -111,7 +111,7 @@ function TodayStory({
     what: S.pitch[o.pitch](storyName(o)),
     why: storyWhy(o.value),
     action: INSIGHTS_COPY.feed.pitch[o.pitch],
-    onDo: () => onPitch(o.pitch),
+    onDo: () => onPitch(o),
   });
   const best = [...OPPORTUNITIES].filter((o) => o.id !== S.lastOpportunity).sort((a, b) => b.relevance - a.relevance);
   const dueSoon = OPPORTUNITIES.find((o) => o.id === ALERT_COPY.deadline.opportunity)!;

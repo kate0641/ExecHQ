@@ -6,7 +6,7 @@ import { Icon, type IconName } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
 import { useLoop } from "@/lib/loop-store";
 import { publisherName, TODAYS_READS, type BriefingRead } from "@/mock/briefing";
-import { INSIGHTS_COPY as C, OPPORTUNITIES, PUBLISHER_SITES, READ_FIT, type Opportunity, type OpportunityKind, type PitchTarget } from "@/mock/eric";
+import { INSIGHTS_COPY as C, OPPORTUNITIES, PUBLISHER_SITES, READ_FIT, type Opportunity, type OpportunityKind } from "@/mock/eric";
 
 const F = C.feed;
 /** How many cards the feed shows at once: six, in a grid two across and three down (Kate 3 Dec). */
@@ -91,7 +91,8 @@ export function InsightsTab({
   onDeadlines,
 }: {
   headingId: string;
-  onPitch: (target: PitchTarget) => void;
+  /** Draft for an opportunity: the Pitch Builder opens filled in from it. */
+  onPitch: (o: Opportunity) => void;
   /** A read's Talk it through: opens the Growth Advisor. */
   onTalk: () => void;
   /** The welcome card, on her first visits: on top, since she lands here. */
@@ -135,7 +136,7 @@ export function InsightsTab({
       onDeadlines((all) =>
         all.some((d) => d.id === o.id) ? all.map((d) => (d.id === o.id ? { ...d, drafted: true } : d)) : [...all, { id: o.id, done: false, drafted: true }]
       );
-    onPitch(o.pitch);
+    onPitch(o);
   };
   const isDrafted = (id: string) => deadlines.some((d) => d.id === id && d.drafted);
   const open = openId ? mine.find((o) => o.id === openId) : undefined;
@@ -211,7 +212,7 @@ export function InsightsTab({
               return (
                 <li key={o.id} className="feed-deadline-strip__item">
                   {isDrafted(o.id) ? (
-                    <button type="button" className="feed-deadline-strip__open" onClick={() => onPitch(o.pitch)}>
+                    <button type="button" className="feed-deadline-strip__open" onClick={() => onPitch(o)}>
                       {o.dueOn ? <b>{`${month} ${day}`}</b> : null}
                       <span>{o.name}</span>
                       <span className="feed-deadline-strip__started">{F.draftStarted}</span>

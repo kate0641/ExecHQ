@@ -7,6 +7,8 @@ import { Select } from "@/components/form/Select";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import {
+  OPPORTUNITIES,
+  OPPORTUNITY_BRIEFS,
   PITCH_BUILDER as B,
   PITCH_TARGETS,
   SPARK_IDEAS,
@@ -27,24 +29,34 @@ type Draft = { title: string; paragraphs: string[]; version: number; changed?: s
  * the right. Nothing is drafted until she has chosen and asked for it (Kate 3 Dec): until then the
  * right says what is still to choose. Then ExecEngine writes a full piece from her perspective and
  * her profile, not a template filled in, and she revises it in place.
+ *
+ * Opened from an opportunity (Draft my proposal, and the like), the builder says what it is for and
+ * fills in every choice from it, so she only adds her perspective (Kate 3 Dec, from the weekly call).
+ * The draft is headed with the opportunity and who it goes to.
  */
 export function GrowthAdvisorTab({
   headingId,
   initialTarget,
   initialSpark,
+  initialFrom,
 }: {
   headingId: string;
   initialTarget?: PitchTarget;
   /** A Spark she chose elsewhere (Today's moves on Insights): the builder opens filled in from it. */
   initialSpark?: string;
+  /** An opportunity she chose to draft for: the builder opens filled in from it. */
+  initialFrom?: string;
 }) {
   const sparked = SPARK_IDEAS.find((s) => s.id === initialSpark);
-  const [target, setTarget] = useState<PitchTarget | "">(sparked?.target ?? initialTarget ?? "");
+  const [forOpp, setForOpp] = useState(() => OPPORTUNITIES.find((o) => o.id === initialFrom) ?? null);
+  const brief = forOpp ? OPPORTUNITY_BRIEFS[forOpp.id] : undefined;
+  const to = forOpp ? B.forTo(forOpp.contact.person ?? forOpp.contact.route) : "";
+  const [target, setTarget] = useState<PitchTarget | "">(forOpp?.pitch ?? sparked?.target ?? initialTarget ?? "");
   const [perspective, setPerspective] = useState("");
-  const [theme, setTheme] = useState(sparked?.theme ?? "");
-  const [tone, setTone] = useState("");
-  const [format, setFormat] = useState(sparked?.format ?? "");
-  const [audience, setAudience] = useState("");
+  const [theme, setTheme] = useState(brief?.theme ?? sparked?.theme ?? "");
+  const [tone, setTone] = useState(brief?.tone ?? "");
+  const [format, setFormat] = useState(brief?.format ?? sparked?.format ?? "");
+  const [audience, setAudience] = useState(brief?.audience ?? "");
   const [tried, setTried] = useState(false);
   const [draft, setDraft] = useState<Draft | null>(null);
   // A moment while ExecEngine writes; then the draft, and focus on its heading.
@@ -66,7 +78,7 @@ export function GrowthAdvisorTab({
   const build = () => {
     setTried(true);
     if (!(chosen && perspective.trim()) || !target) return;
-    const next = pitchDraft({ target, theme, tone, format, audience, perspective });
+    const next = pitchDraft({ target, theme, tone, format, audience, perspective, outlet: forOpp?.kind === "podcast" ? forOpp.name : undefined });
     setDraft(null);
     setWriting(true);
     setChanges([]);
@@ -93,6 +105,7 @@ export function GrowthAdvisorTab({
   };
 
   const startOver = () => {
+    setForOpp(null);
     setTarget("");
     setPerspective("");
     setTheme("");
@@ -105,6 +118,9 @@ export function GrowthAdvisorTab({
   };
 
   const fromSpark = (spark: (typeof SPARK_IDEAS)[number]) => {
+    setForOpp(null);
+    setTone("");
+    setAudience("");
     setTarget(spark.target);
     setTheme(spark.theme);
     setFormat(spark.format);
@@ -162,6 +178,17 @@ export function GrowthAdvisorTab({
             <p className="eric-section__text">{B.lead}</p>
           </div>
 
+          {forOpp ? (
+            // What she is drafting for: its name, its deadline and who it goes to.
+            <div className="studio-for">
+              <span className="eric-signal__label">{B.forLabel}</span>
+              <b className="studio-for__name">{forOpp.name}</b>
+              {forOpp.deadline ? <span className="studio-for__line">{forOpp.deadline}</span> : null}
+              <span className="studio-for__line">{to}</span>
+              <p className="eric-section__text">{B.forFilled}</p>
+            </div>
+          ) : null}
+
           <div ref={firstChip}>
             <ChipGroup
               label={B.target.label}
@@ -179,7 +206,7 @@ export function GrowthAdvisorTab({
           <div ref={perspectiveRef}>
             <Input
               label={B.perspective.label}
-              hint={B.perspective.hint}
+              hint={brief?.ask ?? B.perspective.hint}
               placeholder={B.perspective.placeholder}
               multiline
               rows={3}
@@ -230,6 +257,7 @@ export function GrowthAdvisorTab({
                 {B.usedLabel}: {B.used.join(" · ")}
               </p>
               <div className="pitch-draft__body studio__doc">
+                {forOpp ? <p className="studio__doc-for">{B.forDraft(forOpp.name, to)}</p> : null}
                 <p className="pitch-draft__title">{draft.title}</p>
                 {draft.paragraphs.map((p) => (
                   <p key={p}>{p}</p>

@@ -92,7 +92,7 @@ function EricPageInner() {
     <Welcome
       state={visit.state}
       actions={{
-        onPitch: (target) => go({ tab: "advisor", target }),
+        onPitch: (o) => go({ tab: "advisor", target: o.pitch, from: o.id }),
         onAddWin: (win) => (setAddWin(win), go({ tab: "presence" }, "presence-where")),
         onCheckIn: () => setCheckIn(true),
         passed,
@@ -140,13 +140,14 @@ function EricPageInner() {
           <PresenceTab headingId="eric-panel-heading" onGo={go} openWin={addWin} onOpenedWin={() => setAddWin(null)} />
         ) : section.id === "advisor" ? (
           <GrowthAdvisorTab
-            key={(sent?.tab === "advisor" && ("spark" in sent ? sent.spark : sent.target)) || "advisor"}
+            key={(sent?.tab === "advisor" && ("spark" in sent ? sent.spark : (sent.from ?? sent.target))) || "advisor"}
             headingId="eric-panel-heading"
             initialTarget={sent?.tab === "advisor" && "target" in sent ? sent.target : undefined}
             initialSpark={sent?.tab === "advisor" && "spark" in sent ? sent.spark : undefined}
+            initialFrom={sent?.tab === "advisor" && "from" in sent ? sent.from : undefined}
           />
         ) : section.id === "insights" ? (
-          <InsightsTab headingId="eric-panel-heading" onPitch={(target) => go({ tab: "advisor", target })} onTalk={() => go({ tab: "advisor" })} welcome={welcome} saved={saved} onToggleSave={toggleSave} deadlines={deadlines} onDeadlines={setDeadlines} />
+          <InsightsTab headingId="eric-panel-heading" onPitch={(o) => go({ tab: "advisor", target: o.pitch, from: o.id })} onTalk={() => go({ tab: "advisor" })} welcome={welcome} saved={saved} onToggleSave={toggleSave} deadlines={deadlines} onDeadlines={setDeadlines} />
         ) : section.id === "profile" ? (
           <ProfileTab headingId="eric-panel-heading" onPresence={() => go({ tab: "presence" })} />
         ) : section.id === "library" ? (
