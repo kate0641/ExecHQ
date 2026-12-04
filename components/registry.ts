@@ -25,6 +25,12 @@ import { linkedInMoreStates } from "./homepage/LinkedInMore/LinkedInMore.states"
 import { signalPictureStates } from "./homepage/SignalPicture/SignalPicture.states";
 import { statementCardStates } from "./presence/StatementCard/StatementCard.states";
 import { feedCardStates } from "./insights/FeedCard/FeedCard.states";
+import { deadlineStripStates } from "./insights/DeadlineStrip/DeadlineStrip.states";
+import { columnChartStates } from "./charts/ColumnChart/ColumnChart.states";
+import { lineChartStates } from "./charts/LineChart/LineChart.states";
+import { builderStepStates } from "./playbook/BuilderStep/BuilderStep.states";
+import { menuBarStates } from "./navigation/MenuBar/MenuBar.states";
+import { menuDrawerStates } from "./navigation/MenuDrawer/MenuDrawer.states";
 import { badgeStates } from "./primitives/Badge/Badge.states";
 import { buttonStates } from "./primitives/Button/Button.states";
 import { closeButtonStates } from "./primitives/CloseButton/CloseButton.states";
@@ -228,6 +234,12 @@ export const registry: RegisteredComponent[] = [
   signalPictureStates,
   statementCardStates,
   feedCardStates,
+  deadlineStripStates,
+  columnChartStates,
+  lineChartStates,
+  builderStepStates,
+  menuBarStates,
+  menuDrawerStates,
   stepperStates,
   numberFieldStates,
   baselineFormStates,

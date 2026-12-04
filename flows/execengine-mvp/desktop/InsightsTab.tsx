@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { type Dispatch, type ReactNode, type SetStateAction, useState } from "react";
+import { DeadlineStrip } from "@/components/insights/DeadlineStrip";
 import { FeedCard as SystemFeedCard } from "@/components/insights/FeedCard";
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { Button } from "@/components/primitives/Button";
@@ -319,60 +320,37 @@ export function InsightsTab({
       </div>
       <p className="insights-feed__how">{FEED.how}</p>
 
-      <section className="feed-deadline-strip" aria-labelledby="feed-deadlines">
-        <h3 className="feed-deadline-strip__heading" id="feed-deadlines">
-          {F.deadlines}
-        </h3>
-        {mine.length ? (
-          <ul className="feed-deadline-strip__list">
-            {mine.map((o) => {
-              const [month, day] = o.dueOn ? monthDay(o.dueOn) : ["", 0];
-              return (
-                <li key={o.id} className="feed-deadline-strip__item">
-                  {isDrafted(o.id) ? (
-                    <button type="button" className="feed-deadline-strip__open" onClick={() => onPitch(o)}>
-                      {o.dueOn ? <b>{`${month} ${day}`}</b> : null}
-                      <span>{o.name}</span>
-                      <span className="feed-deadline-strip__started">{F.draftStarted}</span>
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      className="feed-deadline-strip__open"
-                      aria-expanded={openId === o.id}
-                      aria-controls="feed-deadline-card"
-                      onClick={() => setOpenId((id) => (id === o.id ? null : o.id))}
-                    >
-                      {o.dueOn ? <b>{`${month} ${day}`}</b> : null}
-                      <span>{o.name}</span>
-                      <Icon name={openId === o.id ? "chevron-up" : "chevron-down"} size={16} />
-                    </button>
-                  )}
-                  <button type="button" className="feed-deadline-strip__remove" onClick={() => toggleDeadline(o.id)}>
-                    <Icon name="close" size={16} />
-                    <span className="u-visually-hidden">{F.remove(o.name)}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        ) : (
-          <p className="eric-section__text">{F.deadlinesEmpty}</p>
-        )}
-        {open ? (
-          <div className="feed-deadline-strip__card" id="feed-deadline-card">
-            <ul aria-label={F.deadlineCard(open.name)}>{oppCard(open)}</ul>
-            <div className="ehome-deadline__actions">
-              <Button variant="secondary" size="sm" onClick={() => markSubmitted(open.id)} aria-label={HOME_COPY.markSubmittedName(open.name)}>
-                {HOME_COPY.markSubmitted}
-              </Button>
-              <button type="button" className="link" onClick={() => toggleDeadline(open.id)} aria-label={HOME_COPY.removeName(open.name)}>
-                {HOME_COPY.remove}
-              </button>
-            </div>
-          </div>
-        ) : null}
-      </section>
+      <DeadlineStrip
+        heading={F.deadlines}
+        headingId="feed-deadlines"
+        items={mine.map((o) => {
+          const [month, day] = o.dueOn ? monthDay(o.dueOn) : ["", 0];
+          return { id: o.id, due: o.dueOn ? `${month} ${day}` : undefined, name: o.name, started: isDrafted(o.id) };
+        })}
+        openId={openId}
+        onToggle={(id) => setOpenId((open) => (open === id ? null : id))}
+        onContinue={(id) => {
+          const o = mine.find((m) => m.id === id);
+          if (o) onPitch(o);
+        }}
+        onRemove={toggleDeadline}
+        labels={{ started: F.draftStarted, empty: F.deadlinesEmpty, remove: F.remove }}
+        opened={
+          open ? (
+            <>
+              <ul aria-label={F.deadlineCard(open.name)}>{oppCard(open)}</ul>
+              <div className="ehome-deadline__actions">
+                <Button variant="secondary" size="sm" onClick={() => markSubmitted(open.id)} aria-label={HOME_COPY.markSubmittedName(open.name)}>
+                  {HOME_COPY.markSubmitted}
+                </Button>
+                <button type="button" className="link" onClick={() => toggleDeadline(open.id)} aria-label={HOME_COPY.removeName(open.name)}>
+                  {HOME_COPY.remove}
+                </button>
+              </div>
+            </>
+          ) : null
+        }
+      />
 
       <LibraryTabs
         tabs={[{ id: "all", label: FEED.all }, ...FEED_KINDS].map((f) => ({ id: f.id, label: f.label, count: count(f.id as typeof kind) }))}

@@ -1,12 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { keepTabInside } from "@/components/focus";
-import { Icon } from "@/components/primitives/Icon";
-import { Logo } from "@/components/primitives/Logo";
+import { MenuBar, initials } from "@/components/navigation/MenuBar";
+import { MenuDrawer } from "@/components/navigation/MenuDrawer";
 import { useLoop } from "@/lib/loop-store";
 import { LISTED, MVP_HREF, sectionHref } from "@/flows/execengine-mvp/sections";
 
@@ -24,10 +23,6 @@ const COPY = {
   home: "ExecEngine home",
   profile: "Profile and settings",
 };
-
-/** Her initials, from her name: first and last, or the first two letters of one. */
-export const initials = (first?: string, last?: string) =>
-  ((first?.trim()[0] ?? "") + (last?.trim()[0] ?? "")).toUpperCase() || "?";
 
 
 /** How the bar tucks: the run one way it takes to switch, the time the bars take to settle, the
@@ -158,62 +153,27 @@ function MvpMenuInner() {
       {screen
         ? createPortal(
             <>
-              <div className={`lite-bar lite-bar--erik${tucked && !open ? " is-tucked" : ""}`} onFocus={() => setTucked(false)}>
-                <button
-                  type="button"
-                  id={BUTTON_ID}
-                  className="lite-bar__menu"
-                  aria-expanded={open}
-                  aria-controls={PANEL_ID}
-                  onClick={() => (open ? close() : setOpen(true))}
-                >
-                  <Icon name="menu" size={24} />
-                  <span className="u-visually-hidden">{COPY.open}</span>
-                </button>
-                <Link href={home} className="lite-bar__logo" aria-label={COPY.home}>
-                  <Logo />
-                </Link>
-                {/* Profile lives here, as her initials, not in the menu. */}
-                <Link
-                  href={sectionHref("profile")}
-                  className="lite-bar__me"
-                  aria-label={COPY.profile}
-                  aria-current={tab === "profile" ? "page" : undefined}
-                >
-                  <span aria-hidden="true">{initials(account.name, account.lastName)}</span>
-                </Link>
-              </div>
+              <MenuBar
+                menu={{ id: BUTTON_ID, controls: PANEL_ID, expanded: open, label: COPY.open, onClick: () => (open ? close() : setOpen(true)) }}
+                home={{ href: home, label: COPY.home }}
+                me={{ href: sectionHref("profile"), label: COPY.profile, initials: initials(account.name, account.lastName), current: tab === "profile" }}
+                tucked={tucked && !open}
+                onFocus={() => setTucked(false)}
+              />
               {open ? (
-                <div className={`lite-menu${shown ? " is-shown" : ""}`}>
-                  <button type="button" className="lite-menu__scrim" tabIndex={-1} aria-hidden="true" onClick={close} />
-                  <nav className="lite-menu__panel" id={PANEL_ID} aria-label={COPY.label}>
-                    <div className="lite-menu__head">
-                      <Logo />
-                      <button type="button" className="lite-menu__close" onClick={close}>
-                        <Icon name="close" size={20} />
-                        <span className="u-visually-hidden">{COPY.close}</span>
-                      </button>
-                    </div>
-                    <ul className="lite-menu__list">
-                      {LISTED.map((section) => (
-                        <li key={section.id}>
-                          <Link
-                            href={sectionHref(section.id)}
-                            className="lite-menu__link"
-                            aria-current={section.id === tab ? "page" : undefined}
-                            onClick={() => {
-                              setShown(false);
-                              setOpen(false);
-                            }}
-                          >
-                            <Icon name={section.icon} size={20} />
-                            {section.label}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </nav>
-                </div>
+                <MenuDrawer
+                  id={PANEL_ID}
+                  label={COPY.label}
+                  closeLabel={COPY.close}
+                  items={LISTED.map((section) => ({ id: section.id, href: sectionHref(section.id), label: section.label, icon: section.icon }))}
+                  currentId={tab}
+                  shown={shown}
+                  onClose={close}
+                  onPick={() => {
+                    setShown(false);
+                    setOpen(false);
+                  }}
+                />
               ) : null}
             </>,
             screen

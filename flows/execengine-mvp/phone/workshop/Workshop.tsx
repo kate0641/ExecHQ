@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { BuilderStep } from "@/components/playbook/BuilderStep";
 import { Badge } from "@/components/primitives/Badge";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { ChipGroup } from "@/components/form/ChipGroup";
@@ -250,43 +251,32 @@ export function Workshop() {
 
   /** One step: open, folded to what she chose, or still ahead. */
   const step = (n: StepN, body: ReactNode, missing: string) => {
-    const isOpen = active === n;
-    const ahead = n > reached;
+    const state = active === n ? "open" : n > reached ? "ahead" : "done";
     return (
-      <section className={`ework__step${isOpen ? " is-open" : ahead ? " is-ahead" : " is-done"}`} aria-labelledby={`ework-step-${n}`}>
-        <div className="ework__step-head">
-          <h3 className="ework__step-title" id={`ework-step-${n}`} tabIndex={-1}>
-            <span className="ework__step-label">{COPY.stepOf(n)}</span>
-            {COPY.steps[n - 1]}
-          </h3>
-          {!isOpen && !ahead ? (
-            <button type="button" className="link ework__change" aria-label={COPY.changeName(COPY.steps[n - 1])} onClick={() => change(n)}>
-              {COPY.change}
-            </button>
-          ) : null}
-        </div>
-        {isOpen ? (
-          <>
-            {body}
-            <div className="ework__go">
-              <output className="ework__missing">{tried[n] && !done[n] ? missing : ""}</output>
-              {n === 4 ? (
-                <Button onClick={() => next(4)} disabled={writing} className="ework__build">
-                  {writing ? B.writing : draft ? B.rebuild : COPY.build}
-                  <Icon name="spark" size={16} />
-                </Button>
-              ) : (
-                <Button variant="secondary" onClick={() => next(n)} className="ework__build">
-                  {COPY.next}
-                  <Icon name="arrow-right" size={16} />
-                </Button>
-              )}
-            </div>
-          </>
-        ) : !ahead && summary[n] ? (
-          <p className="ework__summary">{summary[n]}</p>
-        ) : null}
-      </section>
+      <BuilderStep
+        headingId={`ework-step-${n}`}
+        label={COPY.stepOf(n)}
+        title={COPY.steps[n - 1]}
+        state={state}
+        summary={summary[n]}
+        change={{ label: COPY.change, name: COPY.changeName(COPY.steps[n - 1]), onChange: () => change(n) }}
+        missing={tried[n] && !done[n] ? missing : ""}
+        action={
+          n === 4 ? (
+            <Button onClick={() => next(4)} disabled={writing} className="ework__build">
+              {writing ? B.writing : draft ? B.rebuild : COPY.build}
+              <Icon name="spark" size={16} />
+            </Button>
+          ) : (
+            <Button variant="secondary" onClick={() => next(n)} className="ework__build">
+              {COPY.next}
+              <Icon name="arrow-right" size={16} />
+            </Button>
+          )
+        }
+      >
+        {body}
+      </BuilderStep>
     );
   };
 

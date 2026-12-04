@@ -21486,11 +21486,13 @@ ul.who-box__bullets {
   cursor: pointer;
 }
 
-.feed-deadline-strip__open:hover {
+.feed-deadline-strip__open:hover,
+.feed-deadline-strip__open.is-hover {
   background-color: var(--color-surface-hover);
 }
 
-.feed-deadline-strip__open:focus-visible {
+.feed-deadline-strip__open:focus-visible,
+.feed-deadline-strip__open.is-focus {
   outline: var(--focus-ring);
   outline-offset: calc(var(--focus-ring-offset) * -1);
 }
@@ -28540,11 +28542,14 @@ ul.north__upload {
 }
 
 .lite-bar__menu:hover,
+.lite-bar__menu.is-hover,
 .lite-menu__close:hover {
   background-color: var(--color-surface-feature);
 }
 
 .lite-bar__menu:focus-visible,
+.lite-bar__menu.is-focus,
+.lite-menu__link.is-focus,
 .lite-menu__close:focus-visible,
 .lite-bar__logo:focus-visible,
 .lite-bar__me:focus-visible,
@@ -28563,6 +28568,15 @@ ul.north__upload {
   position: absolute;
   inset: 0;
   z-index: var(--z-scrim);
+}
+
+/* In place, for the catalogue: a phone-high box rather than over the screen. */
+.lite-menu--inline {
+  position: relative;
+  inline-size: 100%;
+  min-height: 24rem;
+  border-radius: var(--radius-md);
+  overflow: hidden;
 }
 
 .lite-menu__scrim {
@@ -28629,7 +28643,8 @@ ul.north__upload {
   text-decoration: none;
 }
 
-.lite-menu__link:hover {
+.lite-menu__link:hover,
+.lite-menu__link.is-hover {
   background-color: var(--color-surface-feature);
 }
 
@@ -32304,7 +32319,9 @@ ul.ewr-tiles {
 }
 
 .ewr-bars__col:focus-visible,
-.ewr-line__hits button:focus-visible {
+.ewr-bars__col.is-focus,
+.ewr-line__hits button:focus-visible,
+.ewr-line__hits button.is-focus {
   outline: var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
 }
@@ -32326,6 +32343,7 @@ ul.ewr-tiles {
 
 /* The day shown in the readout: its column shaded, its name in full ink. */
 .ewr-bars__col:hover,
+.ewr-bars__col.is-hover,
 .ewr-bars__col[aria-pressed="true"] {
   background-color: var(--color-surface-sunken);
 }

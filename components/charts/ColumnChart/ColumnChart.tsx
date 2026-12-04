@@ -1,0 +1,86 @@
+"use client";
+
+import { useState } from "react";
+
+export interface ChartPoint {
+  /** In full, for the readout and the table: "Thu 3 Dec". */
+  label: string;
+  /** Under its column: "Thu". */
+  short: string;
+  value: number;
+  /** What happened, said in the readout. */
+  note?: string;
+}
+
+export interface ColumnChartProps {
+  heading: string;
+  headingId: string;
+  lead?: string;
+  points: readonly ChartPoint[];
+  /** The readout above the chart for the chosen column. */
+  readout: (point: ChartPoint) => string;
+  /** Each column's name for screen readers; the readout without its note by default. */
+  columnLabel?: (point: ChartPoint) => string;
+  /** The same numbers as a table, for screen readers. */
+  table: { caption: string; labelColumn: string; valueColumn: string };
+  /** The column chosen at first; the biggest by default. */
+  start?: number;
+  /** Catalogue only: shows the first unchosen column in a state a static page can't reach. */
+  demo?: "hover" | "focus";
+}
+
+/**
+ * One series as columns, in the chart ink, so it needs no legend: the heading names it. Each
+ * column is a button, bigger than its mark, that sets the readout above the chart, the phone's
+ * version of a hover tooltip. Its numbers are also a table for screen readers.
+ */
+export function ColumnChart({ heading, headingId, lead, points, readout, columnLabel = readout, table, start, demo }: ColumnChartProps) {
+  const biggest = points.reduce((best, p, i) => (p.value > points[best].value ? i : best), 0);
+  const [at, setAt] = useState(start ?? biggest);
+  // A step of headroom, so the biggest column doesn't fill the box.
+  const max = Math.max(1, ...points.map((p) => p.value)) + 1;
+  const chosen = points[at];
+  const demoAt = demo ? points.findIndex((_, i) => i !== at) : -1;
+  return (
+    <section className="ewr__chart" aria-labelledby={headingId}>
+      <h3 className="ewr__chart-title" id={headingId}>
+        {heading}
+      </h3>
+      {lead ? <p className="ewr__lead">{lead}</p> : null}
+      <output className="ewr__readout" aria-live="polite">
+        {chosen ? readout(chosen) : null}
+      </output>
+      <div className="ewr-bars">
+        {points.map((p, i) => (
+          <button key={p.label} type="button" className={i === demoAt ? `ewr-bars__col is-${demo}` : "ewr-bars__col"} aria-pressed={i === at} aria-label={columnLabel({ ...p, note: undefined })} onClick={() => setAt(i)}>
+            <span className="ewr-bars__track" aria-hidden="true">
+              <span className="ewr-bars__bar" style={{ blockSize: `${(p.value / max) * 100}%` }} />
+            </span>
+            <span className="ewr-bars__label" aria-hidden="true">
+              {p.short}
+            </span>
+          </button>
+        ))}
+      </div>
+      <table className="u-visually-hidden">
+        <caption>{table.caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{table.labelColumn}</th>
+            <th scope="col">{table.valueColumn}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {points.map((p) => (
+            <tr key={p.label}>
+              <th scope="row">{p.label}</th>
+              <td>{p.value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  );
+}
+
+export default ColumnChart;

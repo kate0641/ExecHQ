@@ -12,7 +12,7 @@ import { ERIC_COPY } from "@/mock/eric";
 import { desktopDeadlines, replaceDeadlines, toggleSaved, useHome, type DesktopDeadline } from "@/flows/execengine-mvp/store";
 import { LISTED, isSection, sectionHref, type SectionId } from "@/flows/execengine-mvp/sections";
 import { HomeToday } from "@/flows/execengine-mvp/phone/home/PhoneHome";
-import { initials } from "@/flows/execengine-mvp/phone/MvpMenu";
+import { initials } from "@/components/navigation/MenuBar";
 import { Workshop } from "@/flows/execengine-mvp/phone/workshop/Workshop";
 import { InsightsTab } from "./InsightsTab";
 import { MvpLibrary } from "./MvpLibrary";
