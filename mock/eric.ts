@@ -716,9 +716,14 @@ export const INSIGHTS_COPY = {
     how: "Matched to where you’re heading. Pitch an opportunity or read an insight, and save what you want to keep: reads go to your Content Library, anything with a deadline to Your deadlines. Reads are here for today, opportunities with a deadline until it passes, and new picks arrive every morning.",
     feedLabel: "Today’s reads and opportunities",
     readKind: (minutes: number) => `Read · ${minutes} min`,
-    /** Visit is the source's own name as a link (option B, Kate 3 Dec), after what kind of source it is. */
-    from: { Stages: "Event ·", Shows: "Podcast ·", "LinkedIn post": "Post by", Press: "Publication ·" } as Record<PitchTarget, string>,
-    /** A read's link is the read itself, on the publisher's site. */
+    /** The line under the name is one link, to the thing itself, saying what she'd do there and
+     *  where (Kate 3 Dec): Read it on Marlow Management Review, Listen on marketingleaders.example. */
+    linkTo: {
+      Stages: (where: string) => `See the event on ${where}`,
+      Shows: (where: string) => `Listen on ${where}`,
+      "LinkedIn post": (where: string) => `Read the post on ${where}`,
+      Press: (where: string) => `See it on ${where}`,
+    } as Record<PitchTarget, (where: string) => string>,
     readOn: (publisher: string) => `Read it on ${publisher}`,
     newTab: " (opens in a new tab)",
     whyFits: "Why it fits",
@@ -787,7 +792,7 @@ export interface Opportunity {
   why: string;
   /** What it gets her and why it fits, as one sentence: the card's green box (M3, Kate 3 Dec). */
   fit: string;
-  /** The link's words, when not the site's own address: a publication, or who posted. */
+  /** Where the link goes, when not the site's own address: a publication, or LinkedIn. */
   from?: string;
   /** A podcast: how often and how long, and who listens (P1, Kate 3 Dec). */
   show?: { cadence: string; listeners: string };
@@ -910,7 +915,7 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     value: "A conversation to join where your view stands out",
     why: "It is your perspective, said by someone else. A reply post puts your name next to it.",
     fit: "Someone else is making your argument. A reply puts your name next to it, where your view stands out.",
-    from: "Sam Ruiz on LinkedIn",
+    from: "LinkedIn",
     post: { by: "Sam Ruiz, Head of Growth", posted: "Posted Thu 1 October", comments: "214 comments", commenters: "About 40 from marketing leaders", live: "Still being discussed", replyBy: "Best to reply this week" },
     contact: { person: "Sam Ruiz, Head of Growth", route: "On LinkedIn" },
     site: "https://linkedin.example/posts/sam-ruiz-attribution-is-broken",

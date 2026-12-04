@@ -201,8 +201,7 @@ export function InsightsTab({
               tag={F.doTag[o.pitch]}
               match={F.matchWord(o.relevance)}
               name={o.name}
-              pre={F.from[o.pitch]}
-              link={o.from ?? new URL(o.site).host}
+              link={F.linkTo[o.pitch](o.from ?? new URL(o.site).host)}
               site={o.site}
               fit={o.fit}
               facts={facts}
@@ -233,8 +232,8 @@ type Fact = [IconName, string, string, string?];
 
 /**
  * One pick, with nothing hidden (Kate 3 Dec): its picture, with what she'd do with it (Speak, Be a
- * guest, Read) at the top left and Save at the top right; its name as the heading; where it's from,
- * the source's own name as the link to it; one green box with what it gets her and why it fits, as
+ * guest, Read) at the top left and Save at the top right; its name as the heading; one link to the
+ * thing itself, saying what she'd do there and where; one green box with what it gets her and why it fits, as
  * one sentence, headed with how well it matches; its facts, one per line with an icon; then the
  * deadline at the bottom left and its one button at the bottom right.
  */
@@ -245,7 +244,6 @@ function FeedCard({
   tag,
   match,
   name,
-  pre,
   link,
   site,
   fit,
@@ -260,9 +258,7 @@ function FeedCard({
   tag: string;
   match?: string;
   name: string;
-  /** What kind of source, before the link: "Event ·". */
-  pre?: string;
-  /** The link's words: the source's own name. */
+  /** The link's words: what she'd do there, and where (Read it on Marlow Management Review). */
   link: string;
   site: string;
   fit: string;
@@ -286,7 +282,6 @@ function FeedCard({
       <div className="feed-card__body">
         <h3 className="feed-card__name">{name}</h3>
         <p className="feed-card__from">
-          {pre ? <span>{pre}</span> : null}
           <a className="feed-card__visit" href={site} target="_blank" rel="noopener noreferrer">
             {link}
             <Icon name="external-link" size={14} />

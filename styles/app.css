@@ -21365,7 +21365,7 @@ ul.li-shares {
   line-height: var(--leading-snug);
 }
 
-/* Where it's from: what kind of source, then its own name as the link (option B, Kate 3 Dec). */
+/* One link to the thing itself: what she'd do there, and where (Kate 3 Dec). */
 .feed-card__from {
   margin: 0;
   font-size: var(--text-sm);
@@ -21379,10 +21379,6 @@ ul.li-shares {
   font-weight: var(--weight-semibold);
   text-decoration: underline;
   text-underline-offset: var(--space-3xs);
-}
-
-.feed-card__from > span {
-  margin-inline-end: var(--space-2xs);
 }
 
 .feed-card__visit svg {
