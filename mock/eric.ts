@@ -168,6 +168,19 @@ export const PRESENCE_LAYOUT_COPY = {
   /** Her role today, under her north star. */
   today: "Today",
   todayField: "Your role today",
+  /** No role today on file: what stands at the start of her road. */
+  noToday: "Add your role today",
+  /** The role she is aiming for, at the far end of the road. */
+  headed: "Where you’re headed",
+  /** Under the road: her newest win since she started, else a signal that grew, else the day she started. */
+  latest: "Latest step:",
+  latestPitch: (name: string, when: string) => `${name.charAt(0).toUpperCase()}${name.slice(1)} landed ${when}.`,
+  latestPost: (name: string, when: string) => `You published ${name} ${when}.`,
+  latestGrew: (signal: string, by: string, date: string) => `Your ${signal.toLowerCase()} grew by ${by} since ${date}.`,
+  latestStart: (date: string) => `You started with ExecEngine on ${date}.`,
+  /** The north star's edit modal. */
+  editLede: "Where you are now, and the role you’re working toward.",
+  statement: "In a sentence, what you want",
   /** An aspired role ExecEngine suggested from her role today, until she changes it. */
   suggested: "Suggested from your role today. Edit it if it’s not right.",
   /** No aspired role: ExecEngine couldn't suggest one from her title. */

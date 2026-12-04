@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { shortCapsDate } from "@/components/dates";
 import { Input } from "@/components/form/Input";
 import { NumberField } from "@/components/form/NumberField";
+import { Sheet } from "@/components/layout/Sheet";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { nextRole, saveRoleToday, updateNorthStar, useNorthStar, useRoleToday, type NorthStarSaved } from "@/flows/execengine/north-star";
@@ -15,13 +16,14 @@ import {
   PRESENCE_PROFILE as P,
   SIGNAL_DATA_COPY as SD,
   GOAL_SIGNALS,
+  SAMPLE_WIN,
   SIGNAL_SOURCES,
   type SignalSourceId,
   type WhoBoxId,
 } from "@/mock/eric";
 import { useOpenWin } from "./open-win";
 import { useSignalNumbers } from "./signal-numbers";
-import type { SignalWin } from "./signal-wins";
+import { signalWins, type SignalWin } from "./signal-wins";
 
 const num = (s: string | number) => (typeof s === "number" ? s : Number(String(s).replace(/[^\d.-]/g, "")) || 0);
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -44,8 +46,6 @@ export type PresenceGo = (typeof SIGNAL_SOURCES)[number]["goTo"];
 function WhoBox({
   id,
   heading,
-  navy,
-  banner,
   empty,
   editing,
   onEdit,
@@ -54,9 +54,6 @@ function WhoBox({
 }: {
   id: WhoBoxId;
   heading: string;
-  navy?: boolean;
-  /** Her north star across the top of the page, above both columns: its heading one level up. */
-  banner?: boolean;
   /** Nothing in it yet: the button that opens it, named for what it adds. */
   empty?: { add: string };
   editing: boolean;
@@ -74,25 +71,13 @@ function WhoBox({
   }, [editing]);
   return (
     <section
-      className={[
-        "who-box",
-        navy ? "who-box--navy" : empty && !editing ? "who-box--empty" : "card",
-        banner && !editing ? "who-box--banner" : "",
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={`who-box ${empty && !editing ? "who-box--empty" : "card"}`}
       aria-labelledby={headingId}
     >
       <div className="who-box__top">
-        {banner ? (
-          <h3 className="who-box__heading" id={headingId}>
-            {heading}
-          </h3>
-        ) : (
-          <h4 className="who-box__heading" id={headingId}>
-            {heading}
-          </h4>
-        )}
+        <h4 className="who-box__heading" id={headingId}>
+          {heading}
+        </h4>
       </div>
       {editing ? (
         editor
@@ -146,8 +131,9 @@ function Editor({ children, onSave, onCancel, canSave }: { children: ReactNode; 
 }
 
 /**
- * Presence & Signal Data. Her north star across the top in navy: her statement at the left, her
- * role today and aspired role at the right. Under it, Where you stand in the wide column: her six
+ * Presence & Signal Data. Her north star across the top in navy: her role today at the left, the
+ * role she is aiming for at the right, the road between them with a marker for how far she has
+ * come, and her latest step under it. Edit opens it in a modal. Under it, Where you stand in the wide column: her six
  * signals as numbers she updates, then ExecEngine's read with buttons that start what it
  * recommends. Who you are in the narrow column: her goals, strengths, impact and obstacles, each
  * box with Edit. No chat in V1, so no Go deeper.
@@ -302,6 +288,23 @@ function PresenceTabInner({
   const winSignal = win ? signals.find((s) => s.id === win.signal)! : null;
   const [adding, setAdding] = useState<string | null>(null);
 
+  // Her latest step, under the road on her north star: the newest win since she started (the
+  // prototype's sample stands in, as it does for the reminder), else a signal that has grown, else
+  // the day she started. The marker moves along the road a step for each win and each signal that
+  // has grown, and never reaches the end: getting the role is hers to say, not ExecEngine's.
+  const wins = [...signalWins(loop.records, startedOn), { ...SAMPLE_WIN, on: loop.today }].sort((a, b) =>
+    a.on < b.on ? 1 : -1
+  );
+  const newest = wins[0];
+  const latestStep = newest
+    ? newest.kind === "post"
+      ? L.latestPost(newest.name, whenPhrase(newest.on, loop.today))
+      : L.latestPitch(newest.name, whenPhrase(newest.on, loop.today))
+    : grown[0]
+      ? L.latestGrew(grown[0].label, fmt(grown[0].grew), since)
+      : L.latestStart(since);
+  const along = Math.min(6 + (wins.length + grown.length) * 10, 85);
+
   // Opening the form for a win raises that signal by one, ready to save.
   function startUpdating(from?: SignalWin) {
     setNumDraft(
@@ -383,49 +386,63 @@ function PresenceTabInner({
 
       {/* Her north star across the top, Where you stand in the wide column under it, the four
           boxes of Who you are in the narrow one. */}
-      <WhoBox
-        id="direction"
-        heading={L.direction}
-        navy
-        banner
-        editing={editing === "direction"}
-        onEdit={() => edit("direction")}
-        editor={
-          <Editor onSave={() => save("direction")} onCancel={cancel} canSave={Boolean(draft.direction?.trim())}>
-            <Input label={L.direction} {...field("direction")} />
-            <Input label={L.todayField} {...field("today")} />
-            <Input label={L.aspiredRole} {...field("role")} />
-            <Input multiline label={L.roleDetail} {...field("roleDetail")} />
-          </Editor>
-        }
+      <section className="who-box who-box--navy north-star" aria-labelledby="who-direction-heading">
+        <div className="north-star__top">
+          <h3 className="who-box__heading" id="who-direction-heading">
+            {L.direction}
+          </h3>
+          <button type="button" className="link link--standalone" onClick={() => edit("direction")}>
+            {L.edit}
+            <span className="u-visually-hidden"> {L.direction}</span>
+          </button>
+        </div>
+        {/* Where she is at the left, where she is going at the right, and the road between. */}
+        <div className="north-star__ends">
+          <p className="north-star__end">
+            <span className="who-box__label">{L.today}</span>
+            <span className="north-star__role">{who.today || L.noToday}</span>
+          </p>
+          <p className="north-star__end north-star__end--to">
+            <span className="who-box__label">{L.headed}</span>
+            {who.role ? (
+              <span className="north-star__role north-star__role--to">{who.role}</span>
+            ) : (
+              <span className="who-box__detail">{L.noAspired}</span>
+            )}
+          </p>
+        </div>
+        <div className="north-star__track" aria-hidden="true" style={{ "--north-star-at": `${along}%` } as CSSProperties}>
+          <span className="north-star__fill" />
+          <span className="north-star__marker" />
+        </div>
+        <p className="north-star__latest">
+          <b>{L.latest}</b> {latestStep}
+        </p>
+        {who.suggested ? (
+          <p className="who-box__detail who-box__suggested">
+            <Icon name="spark" size={16} />
+            {L.suggested}
+          </p>
+        ) : null}
+      </section>
+
+      <Sheet open={editing === "direction"} onClose={cancel} label={L.direction} className="sheet--modal north-star-edit"
+        // Closing, focus goes back to Edit.
+        returnFocusTo={() => document.querySelector<HTMLElement>(".north-star__top .link")}
       >
-        {/* Her statement at the left; where she is and where she is going at the right. */}
-        <div className="who-box__banner-main">
-          <q className="who-box__quote">{who.direction}</q>
-        </div>
-        <div className="who-box__banner-side">
-          {who.today ? (
-            <p className="who-box__today">
-              <span className="who-box__label">{L.today}</span> {who.today}
-            </p>
-          ) : null}
-          <p className="who-box__label">{L.aspiredRole}</p>
-          {who.role ? (
-            <>
-              <p className="who-box__role">{who.role}</p>
-              {who.suggested ? (
-                <p className="who-box__detail who-box__suggested">
-                  <Icon name="spark" size={16} />
-                  {L.suggested}
-                </p>
-              ) : null}
-            </>
-          ) : (
-            <p className="who-box__detail">{L.noAspired}</p>
-          )}
-          {who.roleDetail ? <p className="who-box__detail">{who.roleDetail}</p> : null}
-        </div>
-      </WhoBox>
+        <button type="button" className="lite-modal__close" title={L.cancel} onClick={cancel}>
+          <Icon name="close" size={20} />
+          <span className="u-visually-hidden">{L.cancel}</span>
+        </button>
+        <h2 className="lite-modal__title">{L.direction}</h2>
+        <p className="lite-modal__lede">{L.editLede}</p>
+        <Editor onSave={() => save("direction")} onCancel={cancel} canSave={Boolean(draft.direction?.trim())}>
+          <Input label={L.todayField} {...field("today")} />
+          <Input label={L.headed} {...field("role")} />
+          <Input multiline label={L.roleDetail} {...field("roleDetail")} />
+          <Input multiline label={L.statement} {...field("direction")} />
+        </Editor>
+      </Sheet>
 
       <section className="presence-col" aria-labelledby="presence-where">
         <div className="presence-col__head">
