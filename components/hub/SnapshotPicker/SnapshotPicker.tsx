@@ -65,6 +65,8 @@ export function SnapshotPicker() {
   const resetHintId = useId();
 
   if (flow?.chrome !== "app") return null;
+  // ExecEngine MVP picks its day with the day bar (Day 1, 3, 7, 20), not these states.
+  if (flow.slug === "execengine-mvp") return null;
   const mainHub = pathname.startsWith(MAIN_HUB);
 
   const boxOptions = ERIC_BOX_STATES.map((id, i) => ({
