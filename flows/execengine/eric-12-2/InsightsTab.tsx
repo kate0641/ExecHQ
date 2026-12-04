@@ -21,6 +21,14 @@ const monthDay = (iso: string): [string, number] => {
   const d = new Date(`${iso}T00:00:00Z`);
   return [MONTHS[d.getUTCMonth()], d.getUTCDate()];
 };
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+/** "2027-01-15" → "Fri 15 Jan": no year, since a deadline in the feed is never more than months off. */
+const shortDay = (iso: string) => {
+  const d = new Date(`${iso}T00:00:00Z`);
+  return `${DAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
+};
+/** Under two weeks to go, the deadline line turns bold. */
+const URGENT_DAYS = 14;
 const time = (iso?: string) => (iso ? new Date(`${iso}T00:00:00Z`).getTime() : Infinity);
 
 /** About 230 words a minute, rounded up. */
@@ -182,6 +190,12 @@ export function InsightsTab({
           const o = item.opp;
           const on = isSaved(o);
           const contact: Fact = ["person", F.facts.contact, o.contact.person ?? o.contact.route, o.contact.person ? o.contact.route : undefined];
+          const days = o.dueOn ? daysBetween(loop.today, o.dueOn) : undefined;
+          // The deadline is the last fact, nearest the button (Kate 3 Dec), not a block in the foot.
+          const deadline: Fact[] =
+            o.dueOn && days !== undefined
+              ? [["clock", F.facts.deadline, days <= 0 ? F.dueToday : F.dueOn(shortDay(o.dueOn)), days <= 0 ? undefined : F.left(days), days < URGENT_DAYS]]
+              : [];
           const facts: Fact[] = o.post
             ? [
                 ["person", F.facts.by, o.post.by, o.post.posted],
@@ -190,9 +204,10 @@ export function InsightsTab({
               ]
             : o.show
               ? [["mic", F.facts.show, o.show.cadence], ["people", F.facts.listeners, o.show.listeners], contact]
-              : ([["calendar", F.facts.when, o.date], ["pin", F.facts.where, o.where], contact] as [IconName, string, string | undefined, string?][]).filter(
+              : ([["calendar", F.facts.when, o.date], ["pin", F.facts.where, o.where], contact] as [IconName, string, string | undefined, string?, boolean?][]).filter(
                   (f): f is Fact => Boolean(f[2])
                 );
+          facts.push(...deadline);
           return (
             <FeedCard
               key={o.id}
@@ -213,7 +228,6 @@ export function InsightsTab({
                   onClick={() => (o.deadline ? toggleDeadline(o.id) : onToggleSave(o.id))}
                 />
               }
-              due={o.dueOn && o.deadline ? [F.left(daysBetween(loop.today, o.dueOn)), o.deadline] : undefined}
             >
               <Button aria-label={F.pitchName(F.pitch[o.pitch], o.name)} onClick={() => onPitch(o.pitch)}>
                 {F.pitch[o.pitch]}
@@ -228,15 +242,15 @@ export function InsightsTab({
 }
 
 /** A fact on a card, on one line (option A, Kate 3 Dec): its icon, its label for screen readers,
- *  the fact, and its less important half, in grey after it. */
-type Fact = [IconName, string, string, string?];
+ *  the fact, its less important half, in grey after it, and whether it's urgent (a close deadline). */
+type Fact = [IconName, string, string, string?, boolean?];
 
 /**
  * One pick, with nothing hidden (Kate 3 Dec): its picture, with what she'd do with it (Speak, Be a
  * guest, Read) at the top left and Save at the top right; its name as the heading; one link to the
  * thing itself, saying what she'd do there and where; one green box with what it gets her and why it fits, as
- * one sentence, headed with how well it matches; its facts, one line each with an icon; then the
- * deadline at the bottom left and its one button at the bottom right.
+ * one sentence, headed with how well it matches; its facts, one line each with an icon; the
+ * deadline last among them; then its one button at the bottom right.
  */
 function FeedCard({
   read,
@@ -250,7 +264,6 @@ function FeedCard({
   fit,
   facts,
   save,
-  due,
   children,
 }: {
   read?: boolean;
@@ -265,8 +278,6 @@ function FeedCard({
   fit: string;
   facts?: Fact[];
   save: ReactNode;
-  /** Time left, and the deadline in full. */
-  due?: [string, string];
   children: ReactNode;
 }) {
   return (
@@ -295,8 +306,8 @@ function FeedCard({
         </p>
         {facts?.length ? (
           <dl className="feed-card__facts">
-            {facts.map(([factIcon, label, text, more]) => (
-              <div key={label}>
+            {facts.map(([factIcon, label, text, more, urgent]) => (
+              <div key={label} className={urgent ? "feed-card__urgent" : undefined}>
                 <dt>
                   <Icon name={factIcon} size={16} />
                   <span className="u-visually-hidden">{label}</span>
@@ -310,12 +321,6 @@ function FeedCard({
           </dl>
         ) : null}
         <div className="feed-card__actions">
-          {due ? (
-            <span className="feed-card__left">
-              <b>{due[0]}</b>
-              {due[1]}
-            </span>
-          ) : null}
           {children}
         </div>
       </div>

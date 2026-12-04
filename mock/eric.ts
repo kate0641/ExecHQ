@@ -729,7 +729,7 @@ export const INSIGHTS_COPY = {
     whyFits: "Why it fits",
     /** What she'd do with it, on its picture (Kate 3 Dec): the action, not the format. */
     doTag: { Stages: "Speak", Shows: "Be a guest", "LinkedIn post": "Write a reply", Press: "Get in the press" } as Record<PitchTarget, string>,
-    facts: { when: "When", where: "Where", contact: "Key contact", show: "The show", listeners: "Who listens", by: "Posted by", comments: "Comments", live: "How live it is", useFor: "Useful for" },
+    facts: { when: "When", where: "Where", contact: "Key contact", deadline: "Deadline", show: "The show", listeners: "Who listens", by: "Posted by", comments: "Comments", live: "How live it is", useFor: "Useful for" },
     /** A read's one fact, as one line (option A, Kate 3 Dec). */
     helpsWith: (what: string) => `Useful for ${what.charAt(0).toLowerCase()}${what.slice(1)}`,
     /** A read's one button: the Growth Advisor on what it means for her (K2, Kate 3 Dec). */
@@ -744,7 +744,10 @@ export const INSIGHTS_COPY = {
     /** How well it fits her, in words not a number (option C, Kate 3 Dec). */
     matchWord: (n: number) => (n >= 85 ? "Strong match" : n >= 70 ? "Good match" : "Worth a look"),
     /** Time left to pitch, from the dock's today to its deadline. */
-    left: (days: number) => (days <= 0 ? "Due today" : days < 14 ? `${days} day${days === 1 ? "" : "s"} left` : `${Math.floor(days / 7)} weeks left`),
+    left: (days: number) => (days < 14 ? `${days} day${days === 1 ? "" : "s"} left` : `${Math.floor(days / 7)} weeks left`),
+    /** The deadline as a fact line: Due Fri 15 Jan · 14 weeks left (Kate 3 Dec). */
+    dueOn: (day: string) => `Due ${day}`,
+    dueToday: "Due today",
     /** Saving an opportunity with a deadline puts it on her deadlines, not in the Library (Kate 3 Dec). */
     saveDeadline: "Save to Your deadlines",
     onDeadlines: "On your deadlines",
