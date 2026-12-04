@@ -182,10 +182,11 @@ export function GrowthAdvisorTab({
   // Until the draft is written, what is still to give.
   const W = B.waiting;
   const checklist: [string, boolean][] = [
-    [B.target.label, Boolean(target)],
+    [W.where, Boolean(target)],
     [W.perspective, Boolean(perspective.trim())],
   ];
-  const ready = checklist.every(([, done]) => done);
+  // How full the ring is: choosing where it is going is the first part, her point fills the rest as she types.
+  const fill = (target ? 0.4 : 0) + Math.min(perspective.trim().length / 40, 1) * 0.6;
   const used = [B.usedPoint, themeTitle(theme), ...(proof ? [D.result] : []), ...(who ? [D.audience(who)] : [])];
 
   return (
@@ -380,18 +381,17 @@ export function GrowthAdvisorTab({
                 </output>
                 {writing ? null : (
                   <>
-                    <p className="studio__waiting-heading">{W.heading}</p>
-                    <p className="eric-section__text">{W.body}</p>
-                    <p className="eric-signal__label">{ready ? W.ready : W.checklist}</p>
-                    <ul className="studio__checklist">
-                      {checklist.map(([label, done]) => (
-                        <li key={label} className={done ? "is-done" : undefined}>
-                          <Icon name={done ? "check" : "minus"} size={16} />
-                          {label}
-                          <span className="u-visually-hidden">: {done ? W.done : W.todo}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    {/* A ring that fills as she fills in the builder: where it is going, then her point. */}
+                    <div className={`studio-fill${fill >= 1 ? " is-ready" : ""}`}>
+                      <p className="u-visually-hidden">
+                        {W.progress(checklist.filter(([, d]) => d).length, checklist.length, checklist.filter(([, d]) => !d).map(([l]) => l))}
+                      </p>
+                      <svg className="studio-fill__ring" viewBox="0 0 120 120" aria-hidden="true">
+                        <circle className="studio-fill__track" cx="60" cy="60" r="52" />
+                        <circle className="studio-fill__bar" cx="60" cy="60" r="52" pathLength={100} style={{ strokeDashoffset: 100 - fill * 100 }} />
+                      </svg>
+                      <Icon name={fill >= 1 ? "check" : "spark"} size={28} />
+                    </div>
                   </>
                 )}
               </div>

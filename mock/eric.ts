@@ -493,16 +493,14 @@ export const PITCH_BUILDER = {
   choose: "Choose one",
   build: "Write my draft",
   rebuild: "Rewrite from these",
-  /** The draft's side before it is written: two things to give, then it writes (option 1, Kate 3 Dec). */
+  /** The draft's side before it is written: a ring that fills as she gives the two things it needs. */
   waiting: {
     label: "Your draft",
-    heading: "Your draft appears as soon as you’ve said your point",
-    body: "ExecEngine doesn’t fill in a template. It writes from your point and from what it knows about you: your goals, your strengths and the results you’ve had. Tone and format are yours to change once you can read it.",
-    checklist: "Still to give",
-    done: "Done",
-    todo: "Not yet",
+    where: "Where it’s going",
     perspective: "Your point",
-    ready: "That’s all it needs. Write my draft when you’re ready.",
+    /** The ring's name for a screen reader. */
+    progress: (done: number, of: number, left: readonly string[]) =>
+      done === of ? `Ready to write your draft.` : `${done} of ${of} given. Still to give: ${left.join(", ").toLowerCase()}.`,
   },
   writing: "Writing your draft…",
   /** What the draft drew on, under it. */

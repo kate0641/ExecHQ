@@ -21299,33 +21299,57 @@ ul.studio-draw__list {
   border-style: dashed;
 }
 
-.studio__waiting-heading {
-  font-family: var(--font-display);
-  font-size: var(--text-md);
-  font-weight: var(--weight-semibold);
-}
-
-/* What is still to choose: a tick for each choice made. */
-.studio__checklist {
+/* Before the draft: a ring that fills as she fills in the builder, nothing else. */
+.studio__doc--waiting:has(.studio-fill) {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2xs) var(--space-md);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
+  place-items: center;
+  min-block-size: 16rem;
 }
 
-.studio__checklist li {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2xs);
+.studio-fill {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 7.5rem;
+  block-size: 7.5rem;
+  color: var(--color-icon);
 }
 
-.studio__checklist li.is-done {
+.studio-fill__ring {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  transform: rotate(-90deg);
+}
+
+.studio-fill circle {
+  fill: none;
+  stroke-width: 8;
+}
+
+.studio-fill__track {
+  stroke: var(--color-ring-track);
+}
+
+.studio-fill__bar {
+  stroke: var(--color-ring-done);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+}
+
+.studio-fill.is-ready .studio-fill__bar {
+  stroke: var(--color-accent);
+}
+
+.studio-fill.is-ready {
   color: var(--color-text-primary);
-  font-weight: var(--weight-semibold);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio-fill__bar {
+    transition: stroke-dashoffset var(--duration-slow) var(--easing-standard);
+  }
 }
 
 .studio__writing {
