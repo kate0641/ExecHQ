@@ -20888,6 +20888,18 @@ ul.who-box__bullets {
   margin: 0;
 }
 
+/* Nothing added yet: why to, and the button. */
+.presence-signals__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+}
+
+.presence-signals__empty > p {
+  margin: 0;
+}
+
 /* Update your numbers: all six as number fields. */
 .presence-signals__form {
   display: flex;

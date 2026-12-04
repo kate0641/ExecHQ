@@ -175,6 +175,10 @@ export const SIGNAL_DATA_COPY = {
   picture: "Your Signal Picture",
   start: "Start",
   now: "Now",
+  /** Nothing added yet (her first visit): what adding her numbers will do for her. */
+  pictureEmpty:
+    "Add where you stand today: your LinkedIn followers, podcasts, talks, writing, events and press. ExecEngine tracks how each one grows from here and tells you where your effort counts most.",
+  pictureExample: "A rough number is fine, even zero.",
   /** Not added yet, in the Now column. */
   noNumber: "Not added",
   /** Before a win on the strip, and before what went up when she saves a gain. */

@@ -257,10 +257,17 @@ function PresenceTabInner({
 
   // Her six signals, as counts (read with the box on Insights), in her words when she came
   // through onboarding.
-  const signals = useSignalNumbers(saved).map((s) => ({
-    ...s,
-    ...(saved ? { doMore: s.plain?.doMore ?? s.doMore, action: s.plain?.action ?? s.action } : null),
-  }));
+  // On her first visit she hasn't added any yet: what she adds then holds for the visit, the first
+  // number for each being where she started.
+  const [firstNumbers, setFirstNumbers] = useState<Partial<Record<SignalSourceId, { start: number; now: number }>>>({});
+  const signals = useSignalNumbers(saved).map((s) => {
+    const own = firstNumbers[s.id];
+    return {
+      ...s,
+      ...(saved ? { doMore: s.plain?.doMore ?? s.doMore, action: s.plain?.action ?? s.action } : null),
+      ...(firstVisit ? { now: own?.now ?? null, start: own?.start ?? null, grew: own ? Math.max(0, own.now - own.start) : 0 } : null),
+    };
+  });
   // ExecEngine's read, as one next move. It ties itself to her first goal (the sample's is set), or
   // where she is going if she skipped Goals, and suggests the signal that most needs her: first one
   // her goal points at that hasn't moved since she started, then any that hasn't moved, then the
@@ -290,7 +297,9 @@ function PresenceTabInner({
   // A win she logged elsewhere (a pitch that went well, a post she published) that her signals
   // don't show yet: one reminder at a time, newest first, until she adds it or sets it aside.
   // Read with the box on Insights, which can lead with the same one.
-  const { win } = useOpenWin();
+  // None yet on her first visit.
+  const open = useOpenWin();
+  const win = firstVisit ? null : open.win;
   const winSignal = win ? signals.find((s) => s.id === win.signal)! : null;
   const [adding, setAdding] = useState<string | null>(null);
 
@@ -298,9 +307,9 @@ function PresenceTabInner({
   // prototype's sample stands in, as it does for the reminder), else a signal that has grown, else
   // the day she started. The marker moves along the road a step for each win and each signal that
   // has grown, and never reaches the end: getting the role is hers to say, not ExecEngine's.
-  const wins = [...signalWins(loop.records, startedOn), { ...SAMPLE_WIN, on: loop.today }].sort((a, b) =>
-    a.on < b.on ? 1 : -1
-  );
+  const wins = firstVisit
+    ? []
+    : [...signalWins(loop.records, startedOn), { ...SAMPLE_WIN, on: loop.today }].sort((a, b) => (a.on < b.on ? 1 : -1));
   const newest = wins[0];
   const latestStep = newest
     ? newest.kind === "post"
@@ -333,7 +342,8 @@ function PresenceTabInner({
         const now = num(typed);
         if (now === s.now) continue;
         if (s.now !== null && now > s.now) gains.push({ label: s.label, by: fmt(now - s.now), now: fmt(now) });
-        saveSignalReport(reportsFor, s.id, { now, start: mine[s.id]?.start ?? (s.now === null ? now : undefined) });
+        if (firstVisit) setFirstNumbers((n) => ({ ...n, [s.id]: { start: n[s.id]?.start ?? now, now } }));
+        else saveSignalReport(reportsFor, s.id, { now, start: mine[s.id]?.start ?? (s.now === null ? now : undefined) });
       }
       setJustGrew(gains);
       if (adding) noteWins(reportsFor, [adding]);
@@ -589,6 +599,16 @@ function PresenceTabInner({
                   </Button>
                 </div>
               </form>
+            ) : known.length === 0 ? (
+              // Nothing added yet: what adding her numbers will do for her, and the way to.
+              <div className="presence-signals__empty">
+                <p className="eric-section__text">{SD.pictureEmpty}</p>
+                <p className="who-box__example">{SD.pictureExample}</p>
+                <button type="button" ref={updateButton} className="btn btn--secondary btn--sm who-box__add" onClick={() => startUpdating()}>
+                  <Icon name="plus" size={16} />
+                  {SD.addMissing}
+                </button>
+              </div>
             ) : undefined
           }
           footer={
