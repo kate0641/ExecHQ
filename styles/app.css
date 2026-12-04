@@ -22471,7 +22471,7 @@ ul.li-shares {
   place-items: center;
   flex: none;
   inline-size: 7rem;
-  block-size: 7rem;
+  block-size: 6rem;
 }
 
 .meter__ring {
@@ -31931,4 +31931,317 @@ ul.epres__file-rows {
   font-family: var(--font-serif);
   line-height: var(--leading-normal);
   color: var(--color-text-primary);
+}
+
+/* -----------------------------------------------------------------------------
+   Erik Lite's week in review (Erik, 4 Dec): the card on Day 7's Home, and the
+   full-screen card it opens. A headline number, what she made as tiles, her
+   moves by day as bars, her post's views as a line, then an affirmation and
+   one idea. Charts are one series in the chart ink: thin marks, rounded data
+   ends on the baseline, a recessive grid, and a readout set by tapping a column.
+   -------------------------------------------------------------------------- */
+.ehome-move__image--review {
+  background-color: var(--color-image-event);
+}
+
+.ewr__body {
+  gap: var(--space-lg);
+}
+
+.ewr__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+}
+
+.ewr__hero {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: var(--space-sm);
+  margin: 0;
+}
+
+.ewr__hero-value {
+  grid-row: span 2;
+  font-family: var(--font-display);
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ewr__hero-label {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+.ewr__hero-sub {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.ewr__made,
+.ewr__chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.ewr__chart-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+.ewr__lead,
+.ewr__facts {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.ewr__post {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-sm);
+}
+
+.ewr__readout {
+  display: block;
+  min-block-size: 2lh;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+}
+
+ul.ewr-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ewr-tiles__tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  padding: var(--space-sm);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-raised);
+  color: var(--color-text-secondary);
+}
+
+.ewr-tiles__value {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+}
+
+.ewr-tiles__label {
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+}
+
+/* Nothing yet: a dashed edge, so zero reads as room to grow, not a gap. */
+.ewr-tiles__tile.is-zero {
+  border-style: dashed;
+  border-color: var(--color-border-strong);
+  background-color: transparent;
+}
+
+/* Bars: each day is a button, taller and wider than its bar. */
+.ewr-bars {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-2xs);
+  border-block-end: var(--border-width-thin) solid var(--color-chart-grid);
+}
+
+.ewr-bars__col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+.ewr-bars__col:focus-visible,
+.ewr-line__hits button:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.ewr-bars__track {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 7rem;
+}
+
+.ewr-bars__bar {
+  inline-size: var(--space-md);
+  min-block-size: var(--border-width-medium);
+  border-radius: var(--space-2xs) var(--space-2xs) 0 0;
+  background-color: var(--color-chart-line);
+}
+
+/* The day shown in the readout: its column shaded, its name in full ink. */
+.ewr-bars__col:hover,
+.ewr-bars__col[aria-pressed="true"] {
+  background-color: var(--color-surface-sunken);
+}
+
+.ewr-bars__col[aria-pressed="true"] {
+  color: var(--color-text-primary);
+  font-weight: var(--weight-semibold);
+}
+
+.ewr-bars__label {
+  padding-block-end: var(--space-2xs);
+}
+
+/* Line: the SVG stretches to the column; the markers are HTML, so they stay round. */
+.ewr-line {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.ewr-line__plot {
+  position: relative;
+  block-size: 8rem;
+}
+
+.ewr-line__svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.ewr-line__grid {
+  stroke: var(--color-chart-grid);
+  stroke-width: 1;
+}
+
+.ewr-line__cross {
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.ewr-line__path {
+  fill: none;
+  stroke: var(--color-chart-line);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ewr-line__dot {
+  position: absolute;
+  inline-size: var(--space-xs);
+  block-size: var(--space-xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-chart-line);
+  box-shadow: 0 0 0 var(--border-width-medium) var(--color-surface-raised);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.ewr-line__dot.is-on {
+  inline-size: calc(var(--space-xs) + var(--space-2xs));
+  block-size: calc(var(--space-xs) + var(--space-2xs));
+}
+
+.ewr-line__axis {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  block-size: 50%;
+  font-size: var(--text-xs);
+  line-height: 1;
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+.ewr-line__axis span {
+  transform: translateY(-120%);
+}
+
+.ewr-line__hits {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-inline: calc(-1 * var(--space-sm));
+}
+
+.ewr-line__hits button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  cursor: pointer;
+}
+
+.ewr-line__labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.ewr__note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.ewr__note p {
+  margin: 0;
+  line-height: var(--leading-normal);
+}
+
+.ewr__note h3 {
+  margin: 0;
+}
+
+.ewr__note--progress {
+  border: 0;
+  background-color: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+}
+
+.ewr__note--progress .ehome__eyebrow {
+  color: var(--color-accent-on-inverse);
+}
+
+.ewr__note--progress p {
+  font-family: var(--font-serif);
 }

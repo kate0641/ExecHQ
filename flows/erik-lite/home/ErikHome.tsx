@@ -20,6 +20,7 @@ import { Workshop } from "@/flows/erik-lite/workshop/Workshop";
 import { Library } from "@/flows/erik-lite/library/Library";
 import { Profile } from "@/flows/erik-lite/profile/Profile";
 import { LogChat } from "./LogChat";
+import { WeekReview } from "./WeekReview";
 import { OpportunityCard, OpportunityTakeover } from "./OpportunityCard";
 
 /**
@@ -41,6 +42,7 @@ function HomeToday() {
   const [checkInOpen, setCheckInOpen] = useState(false);
   const [details, setDetails] = useState<{ o: Opportunity; top: boolean } | null>(null);
   const [logging, setLogging] = useState<DoneItem | null>(null);
+  const [reviewOpen, setReviewOpen] = useState(false);
   const record = useCheckIns();
   const day = useDayBar();
   const today = HOME_DAYS[day];
@@ -89,6 +91,7 @@ function HomeToday() {
               date={date}
               done={move.kind === "check-in" && record.doneDays.includes(day)}
               onCheckIn={() => setCheckInOpen(true)}
+              onReview={() => setReviewOpen(true)}
               onDetails={(o, top) => setDetails({ o, top })}
             />
           ))}
@@ -125,6 +128,8 @@ function HomeToday() {
       </section>
 
       <OpportunityTakeover o={details?.o ?? null} top={details?.top} onClose={() => setDetails(null)} />
+
+      <WeekReview open={reviewOpen} onClose={() => setReviewOpen(false)} />
 
       {checkInOpen ? <CheckInChat day={day} onClose={() => setCheckInOpen(false)} /> : null}
       {logging ? <LogChat item={logging} onClose={() => setLogging(null)} /> : null}
@@ -271,9 +276,10 @@ function Carousel({ label, cards }: { label: string; cards: React.ReactNode[] })
   );
 }
 
-const MOVE_LOOK: Record<"check-in" | "signals" | "deadline" | "win", { icon: IconName; tag: string }> = {
+const MOVE_LOOK: Record<"check-in" | "signals" | "review" | "deadline" | "win", { icon: IconName; tag: string }> = {
   "check-in": { icon: "message", tag: "Weekly check-in" },
   signals: { icon: "trend-up", tag: "Signal Picture" },
+  review: { icon: "chart-bar", tag: "Week in review" },
   deadline: { icon: "clock", tag: "Deadline coming up" },
   win: { icon: "star", tag: "Momentum" },
 };
@@ -283,12 +289,14 @@ function MoveCard({
   date,
   done,
   onCheckIn,
+  onReview,
   onDetails,
 }: {
   move: Move;
   date: string;
   done: boolean;
   onCheckIn: () => void;
+  onReview: () => void;
   onDetails: (o: Opportunity, top: boolean) => void;
 }) {
   if (move.kind === "opportunity") {
@@ -323,8 +331,8 @@ function MoveCard({
                 {C.again}
               </button>
             </>
-          ) : move.kind === "check-in" ? (
-            <Button variant="primary" onClick={onCheckIn} aria-haspopup="dialog">
+          ) : move.kind === "check-in" || move.kind === "review" ? (
+            <Button variant="primary" onClick={move.kind === "review" ? onReview : onCheckIn} aria-haspopup="dialog">
               {move.action}
             </Button>
           ) : (

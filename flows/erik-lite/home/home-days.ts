@@ -1,9 +1,10 @@
+import { WEEK_REVIEW_COPY } from "./week-review";
 import { OPPORTUNITIES, type Opportunity } from "@/mock/eric";
 import { publisherName, TODAYS_READS } from "@/mock/briefing";
 
 /**
  * Erik Lite's Home on four days (Erik, 3 Dec): Day 1, the day after onboarding; Day 3; Day 7,
- * when the weekly check-in and the Signal Picture come round again; and Day 20. The reviewer
+ * when the weekly check-in comes round again, with her first week in review; and Day 20. The reviewer
  * picks the day from the bar at the top of the window. Each day: a greeting, the insight of the
  * day (a passage from one of the day's reads), and Your Next Moves, three cards in a carousel.
  */
@@ -135,6 +136,7 @@ export const submittedItem = (id: string, name: string, day: number): DoneItem =
 export type Move =
   | { kind: "check-in"; title: string; body: string; time: string; action: string }
   | { kind: "signals"; title: string; body: string; time: string; action: string }
+  | { kind: "review"; title: string; body: string; time: string; action: string }
   | { kind: "opportunity"; eyebrow: string; opportunity: Opportunity }
   | { kind: "deadline"; title: string; body: string; action: string; opportunity: Opportunity }
   | { kind: "win"; title: string; body: string; action: string };
@@ -196,13 +198,8 @@ export const HOME_DAYS: Record<Day, HomeDay> = {
         time: "5 minutes",
         action: "Start Review",
       },
-      {
-        kind: "signals",
-        title: "Update your Signal Picture",
-        body: "It’s been a week. A quick update to your numbers keeps your momentum honest, and shows me what’s working.",
-        time: "5 minutes",
-        action: "Update Now",
-      },
+      // Her first week in review, in place of updating her Signal Picture (Erik, 4 Dec).
+      { kind: "review", ...WEEK_REVIEW_COPY.card },
       { kind: "opportunity", eyebrow: "Today’s top move", opportunity: opp("commercial-strategy-summit") },
     ],
   },
