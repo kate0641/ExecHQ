@@ -33120,8 +33120,7 @@ ul.ewr-tiles {
   line-height: var(--leading-snug);
 }
 
-/* Her role today, an arrow, and where she's headed, on one line. On the phone they spread across
-   the card, where she's headed at the right; on wider screens they sit together at the left. */
+/* Her role today at the left, where she's headed at the right, an arrow between them, on one line. */
 .ns-arrow {
   display: flex;
   align-items: flex-end;
@@ -33137,18 +33136,6 @@ ul.ewr-tiles {
   flex: none;
   margin-block-end: var(--border-width-thick);
   color: var(--color-text-inverse-muted);
-}
-
-[data-viewport="tablet"] .ns-arrow,
-[data-viewport="web"] .ns-arrow {
-  justify-content: flex-start;
-  gap: var(--space-lg);
-}
-
-[data-viewport="tablet"] .ns-arrow .north-star__end--to,
-[data-viewport="web"] .ns-arrow .north-star__end--to {
-  align-items: flex-start;
-  text-align: left;
 }
 
 /* ExecEngine MVP: Presence on the phone is the desktop's in one column. */
