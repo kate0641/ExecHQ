@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { Button } from "@/components/primitives/Button";
 import { Sheet } from "@/components/layout/Sheet";
 import { Icon } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
@@ -210,9 +211,9 @@ function FeedRow({
     meta = [{ icon: "clock", text: COPY.minutes(minutesOf(r)) }];
     actions = (
       <>
-        <button type="button" className="btn btn--primary btn--sm" aria-haspopup="dialog" aria-label={COPY.readItName(r.title)} onClick={() => onRead(r)}>
+        <Button size="sm" aria-haspopup="dialog" aria-label={COPY.readItName(r.title)} onClick={() => onRead(r)}>
           {COPY.readIt}
-        </button>
+        </Button>
         {save(r.title)}
       </>
     );

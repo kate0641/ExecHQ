@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, ReactNode, Ref } from "react";
 
 export type ButtonVariant = "primary" | "secondary" | "strong" | "ghost" | "danger";
 export type ButtonSize = "sm" | "md";
@@ -10,6 +10,8 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
    *  activate, so focus is never lost mid-interaction. */
   loading?: boolean;
   fullWidth?: boolean;
+  /** For returning focus to it, as a dialog it opened closes. */
+  ref?: Ref<HTMLButtonElement>;
   children: ReactNode;
 }
 

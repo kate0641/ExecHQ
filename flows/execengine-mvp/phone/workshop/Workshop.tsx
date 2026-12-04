@@ -389,9 +389,9 @@ export function Workshop() {
             {B.draftLabel} · {B.version(draft.version)}
           </p>
           <p className="ework__waiting-title">{draft.title}</p>
-          <button type="button" ref={opener} className="btn btn--secondary btn--sm" aria-label={COPY.openName(draft.title)} onClick={() => setOpen(true)}>
+          <Button variant="secondary" size="sm" ref={opener} aria-label={COPY.openName(draft.title)} onClick={() => setOpen(true)}>
             {COPY.open}
-          </button>
+          </Button>
         </section>
       ) : null}
 

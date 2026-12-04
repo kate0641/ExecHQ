@@ -259,9 +259,9 @@ export function InsightsTab({
           facts={fit ? [["target", F.facts.useFor, F.helpsWith(fit.useFor)]] : undefined}
           save={saveIt(read.title)}
         >
-          <button type="button" className="btn btn--secondary btn--md" aria-label={F.talkName(read.title)} onClick={onTalk}>
+          <Button variant="secondary" aria-label={F.talkName(read.title)} onClick={onTalk}>
             {F.talk}
-          </button>
+          </Button>
         </FeedCard>
       );
     }

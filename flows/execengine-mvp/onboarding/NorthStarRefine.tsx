@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/primitives/Button";
 import { Sheet } from "@/components/layout/Sheet/Sheet";
 import { Icon } from "@/components/primitives/Icon";
 
@@ -93,9 +94,9 @@ export function NorthStarRefine({
         ))}
       </div>
       <div className="north-refine__foot">
-        <button type="button" className="btn btn--primary btn--md north-refine__save" onClick={() => onSave(picked)}>
+        <Button className="north-refine__save" onClick={() => onSave(picked)}>
           {COPY.save}
-        </button>
+        </Button>
       </div>
     </Sheet>
   );

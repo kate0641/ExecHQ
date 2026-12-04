@@ -32466,7 +32466,7 @@ ul.ewr-tiles {
   font-family: var(--font-serif);
 }
 
-/* --- ExecEngine MVP (Kate, 4 Dec): the Main Hub and Erik Lite as one product --- */
+/* --- ExecEngine MVP: the Main Hub and Erik Lite as one product --- */
 
 /* The desktop: the Main Hub's rail, Home first. Profile left the rail for her initials at the
    top right, so the rail's last tab no longer drops to its foot. */
@@ -32495,7 +32495,7 @@ ul.ewr-tiles {
    insight of the day across the top, the day's moves side by side, then Upcoming beside
    Awaiting Feedback. */
 .mvp-desk__home {
-  max-width: 72rem;
+  max-width: var(--page-max-width);
 }
 
 .ehome--desk {
@@ -32503,12 +32503,12 @@ ul.ewr-tiles {
 }
 
 .ehome--desk .ehome__quote blockquote {
-  max-width: 44rem;
+  max-width: var(--column-max-width);
 }
 
 .ehome-desk-moves {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(var(--card-min-width), 1fr));
   gap: var(--space-md);
   margin: 0;
   padding: 0;
@@ -32547,7 +32547,7 @@ ul.ewr-tiles {
 }
 
 /* Insights' deadline strip on the desktop: the opened deadline, then Mark submitted and Remove
-   under it, as on Home (Erik's, Kate 4 Dec). */
+   under it, as on Home. */
 .mvp-desk .feed-deadline-strip__card > ul {
   margin: 0;
   padding: 0;
@@ -32559,8 +32559,8 @@ ul.ewr-tiles {
   margin-block-start: var(--space-xs);
 }
 
-/* No chat in V1, but the weekly check-in and Log what happened are short chats of their own
-   (Erik's, Kate 4 Dec): they open in the advisor's drawer, which the Main Hub's rule hides. */
+/* No chat in V1, but the weekly check-in and Log what happened are short chats of their own:
+   they open in the advisor's drawer, which the Main Hub's rule hides. */
 .prototype:has(.mvp-desk) .concierge-host.north-agent,
 .prototype:has(.mvp-phone) .concierge-host.north-agent {
   display: block;
@@ -32651,5 +32651,5 @@ ul.ewr-tiles {
 }
 
 .mvp-desk__workshop {
-  max-width: 44rem;
+  max-width: var(--column-max-width);
 }

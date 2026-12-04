@@ -87,10 +87,10 @@ function WhoBox({
         <>
           <p className="eric-section__text">{empty.why}</p>
           <p className="who-box__example">{empty.example}</p>
-          <button type="button" className="btn btn--secondary btn--sm who-box__add" onClick={onEdit}>
+          <Button variant="secondary" size="sm" className="who-box__add" onClick={onEdit}>
             <Icon name="plus" size={16} />
             {empty.add}
-          </button>
+          </Button>
         </>
       ) : (
         <>
@@ -612,19 +612,19 @@ function PresenceTabInner({
               // Nothing added yet: what adding her numbers will do for her, and the way to.
               <div className="presence-signals__foot">
                 <p className="eric-section__text">{SD.pictureEmpty}</p>
-                <button type="button" ref={updateButton} className="btn btn--secondary btn--sm" onClick={() => startUpdating()}>
+                <Button variant="secondary" size="sm" ref={updateButton} onClick={() => startUpdating()}>
                   <Icon name="plus" size={16} />
                   {SD.addMissing}
-                </button>
+                </Button>
               </div>
             ) : (
             <div className="presence-signals__foot">
               {missing.length ? <p className="eric-section__text">{SD.missing(missing.map((s) => s.label))}</p> : null}
               {!first ? <p className="eric-section__text">{SD.needs}</p> : null}
-              <button type="button" ref={updateButton} className="btn btn--secondary btn--sm" onClick={() => startUpdating()}>
+              <Button variant="secondary" size="sm" ref={updateButton} onClick={() => startUpdating()}>
                 <Icon name="pencil" size={16} />
                 {missing.length ? SD.addMissing : L.update}
-              </button>
+              </Button>
             </div>
             )
           }

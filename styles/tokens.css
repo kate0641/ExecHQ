@@ -601,6 +601,9 @@
   --feedback-dot: 8px;
   --feedback-dot-halo: 3px;
   --content-measure: 68ch;
+  --page-max-width: 72rem; /* a section that fills the desktop, such as Home */
+  --column-max-width: 44rem; /* one readable column, such as the Workshop */
+  --card-min-width: 16rem; /* the narrowest a card in a grid gets before the row wraps */
 
   /* --- MENUS --- */
   --menu-surface: var(--color-surface-raised);

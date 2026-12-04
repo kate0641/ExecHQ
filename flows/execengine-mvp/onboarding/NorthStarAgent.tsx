@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { Button } from "@/components/primitives/Button";
 import { keepTabInside } from "@/components/focus";
 import { ChatComposer } from "@/components/chat/ChatComposer";
 import { ChatMessage } from "@/components/chat/ChatMessage";
@@ -409,14 +410,12 @@ export function NorthStarAgent({
                           <button type="button" className="choice-pill quick-replies__chip is-quiet" onClick={() => answerPicks([], COPY.skip)}>
                             {COPY.skip}
                           </button>
-                          <button
-                            type="button"
-                            className="btn btn--primary btn--md"
+                          <Button
                             disabled={!picked.length}
                             onClick={() => answerPicks(picked, picked.join(", "))}
                           >
                             {COPY.next}
-                          </button>
+                          </Button>
                         </div>
                       </fieldset>
                     ) : null}
