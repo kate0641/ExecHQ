@@ -109,7 +109,7 @@ export function OpportunityTakeover({ o, top, onClose }: { o: Opportunity | null
           ["calendar", F.facts.when, o.date],
           ["pin", F.facts.where, o.where],
           ["clock", F.facts.deadline, o.deadline],
-          ["document", F.facts.source, o.source],
+          ["document", C.sourceFact, o.source],
           ["person", F.facts.contact, o.contact.person ?? o.contact.route, o.contact.person ? o.contact.route : undefined],
         ] as [IconName, string, string | undefined, string?][]
       ).filter((f): f is [IconName, string, string, string?] => Boolean(f[2]))
@@ -132,8 +132,8 @@ export function OpportunityTakeover({ o, top, onClose }: { o: Opportunity | null
               <Tag o={o} top={top} />
             </div>
             <h2 className="ehome-takeover__title">{o.name}</h2>
-            <a className="feed-card__visit" href={o.site} target="_blank" rel="noopener noreferrer" aria-label={F.visitName(o.name)}>
-              {F.visit}
+            <a className="feed-card__visit" href={o.site} target="_blank" rel="noopener noreferrer" aria-label={C.visitName(o.name)}>
+              {C.visit}
               <Icon name="external-link" size={14} />
             </a>
             <p className="ehome-takeover__desc">{o.description}</p>

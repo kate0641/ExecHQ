@@ -26,6 +26,7 @@ import { toggleDraft, useHome } from "@/flows/erik-lite/home/home-store";
  */
 
 const COPY = {
+  used: ["Your perspective", "Leadership Impact", "Core Strengths", "Your goals"],
   eyebrow: "Workshop",
   heading: "What will you put out there?",
   byline: "Choose what you want to make, and I’ll help you write it.",
@@ -417,7 +418,7 @@ export function Workshop() {
               </div>
               <p className="ework-draft__used">
                 <Icon name="spark" size={16} />
-                {B.usedLabel}: {[...(draft.source ? [COPY.usedSource] : []), ...B.used].join(" · ")}
+                {B.usedLabel}: {[...(draft.source ? [COPY.usedSource] : []), ...COPY.used].join(" · ")}
               </p>
               <div className="ework-draft__revise">
                 <ChipGroup label={B.feedback.label} note={B.feedback.quick} options={B.feedback.options} value={changes} max={B.feedback.options.length} onChange={setChanges} />

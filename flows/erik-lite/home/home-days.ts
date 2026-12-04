@@ -13,6 +13,10 @@ export const DAYS: readonly Day[] = [1, 3, 7, 20];
 
 export const HOME_COPY = {
   name: "Erik",
+  toPitch: "to pitch",
+  visit: "Visit site",
+  visitName: (title: string) => `Visit the site for ${title} (opens in a new tab)`,
+  sourceFact: "Source",
   onTap: "Here’s what’s on tap:",
   insightLabel: "Insight of the day",
   read: "Read",

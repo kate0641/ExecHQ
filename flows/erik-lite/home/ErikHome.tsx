@@ -349,7 +349,7 @@ function MoveCard({
           {move.kind === "deadline" && move.opportunity.dueOn ? (
             <span className="feed-card__left">
               <b>{F.left(daysBetween(date, move.opportunity.dueOn))}</b>
-              {F.toPitch}
+              {C.toPitch}
             </span>
           ) : null}
         </div>
