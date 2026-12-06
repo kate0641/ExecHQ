@@ -412,7 +412,7 @@ function PresenceTabInner({
   // stands in, as it does for the reminder), else a signal that has grown, else the day she started.
   const wins = firstVisit
     ? []
-    : [...signalWins(loop.records, startedOn), { ...SAMPLE_WIN, on: loop.today }].sort((a, b) => (a.on < b.on ? 1 : -1));
+    : [...signalWins(loop.records, startedOn), ...(day === 20 ? [{ ...SAMPLE_WIN, on: loop.today }] : [])].sort((a, b) => (a.on < b.on ? 1 : -1));
   const newest = wins[0];
   const latestStep = newest
     ? newest.kind === "post"

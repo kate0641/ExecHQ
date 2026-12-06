@@ -5,6 +5,7 @@ import { useLoop } from "@/lib/loop-store";
 import { noteWins, useNotedWins } from "@/flows/execengine-mvp/signal-reports";
 import { SAMPLE_WIN, SIGNAL_SOURCES } from "@/mock/eric";
 import { signalWins, type SignalWin } from "./signal-wins";
+import { useHome } from "@/flows/execengine-mvp/store";
 
 /**
  * The win her signals don't show yet that she hasn't added or set aside: the newest, one at a time.
@@ -25,8 +26,10 @@ export function useOpenWin(): { win: SignalWin | null; signal: string; setAside:
   const reportsFor = saved ? "onboarded" : "sample";
   const noted = useNotedWins(reportsFor);
   // Hers first; with none waiting, the prototype's sample, until she adds it or sets it aside.
-  const sample: SignalWin = { ...SAMPLE_WIN, on: loop.today };
-  const win = [...signalWins(loop.records, startedOn), sample].find((w) => !noted.includes(w.id)) ?? null;
+  // The sample is the podcast spot Home says is confirmed on Day 20; before then it hasn't happened.
+  const day = useHome().day;
+  const sample: SignalWin[] = day === 20 ? [{ ...SAMPLE_WIN, on: loop.today }] : [];
+  const win = [...signalWins(loop.records, startedOn), ...sample].find((w) => !noted.includes(w.id)) ?? null;
   const signal = win ? (SIGNAL_SOURCES.find((s) => s.id === win.signal)?.label ?? "") : "";
   return { win, signal, setAside: () => (win ? noteWins(reportsFor, [win.id]) : undefined) };
 }

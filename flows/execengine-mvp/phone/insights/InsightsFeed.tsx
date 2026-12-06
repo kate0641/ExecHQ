@@ -53,6 +53,7 @@ const COPY = {
   close: "Close",
   noneOfKind: (kind: string) => `No ${kind.toLowerCase()} picks this week yet. New ones arrive every morning.`,
   end: "That’s the last seven days. Older picks have left the feed.",
+  endNew: "That’s everything since you joined. New picks arrive every morning.",
 };
 
 
@@ -122,7 +123,7 @@ export function InsightsFeed() {
               </ul>
             </section>
           ))}
-          <p className="efeed__end">{COPY.end}</p>
+          <p className="efeed__end">{home.day < 7 ? COPY.endNew : COPY.end}</p>
         </div>
       ) : (
         <p className="ehome__empty">{COPY.noneOfKind(FEED_KINDS.find((f) => f.id === kind)?.label ?? "")}</p>
@@ -192,7 +193,7 @@ function FeedRow({
     title = o.name;
     why = o.fit;
     match = F.matchWord(o.relevance);
-    link = { text: F.linkTo[o.pitch](o.from ?? new URL(o.site).host), href: o.site };
+    link = { text: F.linkTo[o.pitch](o.from ?? "its site"), href: o.site };
     const today = dayDate(home.day);
     const left = o.dueOn ? daysBetween(today, o.dueOn) : undefined;
     if (o.dueOn && left !== undefined) meta.push({ icon: "clock", text: left <= 0 ? F.dueToday : F.dueOn(shortDay(o.dueOn)), more: left <= 0 ? undefined : F.left(left) });

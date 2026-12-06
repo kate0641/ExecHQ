@@ -24,6 +24,7 @@ const FEED = {
   today: "Today",
   yesterday: "Yesterday",
   end: "That’s the last seven days. Older picks have left the feed.",
+  endNew: "That’s everything since you joined. New picks arrive every morning.",
   noneOfKind: (kind: string) => `No ${kind.toLowerCase()} picks this week yet. New ones arrive every morning.`,
   came: (kind: string) => `${kind}, came in at`,
   startFrom: "Start from",
@@ -216,7 +217,7 @@ export function InsightsTab({
         kind={o.kind}
         match={F.matchWord(o.relevance)}
         name={o.name}
-        link={F.linkTo[o.pitch](o.from ?? new URL(o.site).host)}
+        link={F.linkTo[o.pitch](o.from ?? "its site")}
         site={o.site}
         fit={o.fit}
         facts={facts}
@@ -371,7 +372,7 @@ export function InsightsTab({
               </ul>
             </section>
           ))}
-          <p className="efeed__end">{FEED.end}</p>
+          <p className="efeed__end">{home.day < 7 ? FEED.endNew : FEED.end}</p>
         </>
       ) : (
         <p className="eric-section__text">{FEED.noneOfKind(FEED_KINDS.find((f) => f.id === kind)?.label ?? "")}</p>

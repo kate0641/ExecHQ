@@ -13,7 +13,7 @@ import { publisherName } from "@/mock/briefing";
 import { INSIGHTS_COPY, LIBRARY_PANE_COPY, OPPORTUNITIES } from "@/mock/eric";
 import { useAwaiting } from "@/flows/execengine-mvp/phone/home/awaiting";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
-import { dayDate, type DoneItem } from "@/flows/execengine-mvp/phone/home/home-days";
+import { dayDate, onDay, type DoneItem } from "@/flows/execengine-mvp/phone/home/home-days";
 import { addOwn, removeOwn, toggleDraft, toggleSaved, useHome, type LogEntry, type SavedDraft } from "@/flows/execengine-mvp/store";
 import { LogChat } from "@/flows/execengine-mvp/phone/home/LogChat";
 import { feedItem, type FeedItem } from "@/flows/execengine-mvp/phone/insights/feed";
@@ -52,7 +52,7 @@ export const LIB_COPY = {
   logged: "What you logged",
   yourDraft: "Your draft",
   nothingSaid: "Logged, with every question skipped.",
-  draftOf: (target: string, on?: number) => `Draft · ${target}${on ? ` · kept Day ${on}` : ""}`,
+  draftOf: (target: string, on?: number) => `Draft · ${target}${on ? ` · kept ${onDay(on)}` : ""}`,
   pitch: "Pitch this",
   writeIt: "Write it",
   visit: "Visit site",
@@ -73,9 +73,8 @@ export const FILTERS: { id: Filter; label: string; icon?: IconName }[] = [
   { id: "saved", label: "Saved", icon: "bookmark" },
   { id: "own", label: "Yours", icon: "attach" },
 ];
-/** The states always show as tabs, so she sees what to do next even when one is empty: Drafts,
- *  Awaiting Feedback and Logged. Saved and Yours show once they hold something. */
-const ALWAYS: readonly Filter[] = ["all", "drafts", "awaiting", "logged"];
+/** Every tab always shows, with its count, so she sees where things will go even when one is empty. */
+const ALWAYS: readonly Filter[] = ["all", "drafts", "awaiting", "logged", "saved", "own"];
 export const shownFilter = (id: Filter, current: Filter, count: (f: Filter) => number) => ALWAYS.includes(id) || id === current || count(id) > 0;
 export const isFilter = (v: string | null): v is Filter => FILTERS.some((f) => f.id === v);
 

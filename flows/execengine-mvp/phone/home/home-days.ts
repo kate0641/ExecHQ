@@ -70,6 +70,20 @@ export const JOINED = (() => {
   return d.toISOString().slice(0, 10);
 })();
 
+const SHORT_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "2027-01-29" → "Fri 29 Jan". */
+export const shortDay = (iso: string) => {
+  const d = new Date(`${iso}T00:00:00Z`);
+  return `${SHORT_DAYS[d.getUTCDay()]} ${d.getUTCDate()} ${SHORT_MONTHS[d.getUTCMonth()]}`;
+};
+/** Any day of her first weeks as a date: Day 2 → "Fri 4 Dec". */
+export const onDay = (n: number) => {
+  const d = new Date(`${START}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n - 1);
+  return shortDay(d.toISOString().slice(0, 10));
+};
+
 export function dayDate(day: Day): string {
   const d = new Date(`${START}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + day - 1);
@@ -108,20 +122,20 @@ const POST_ATTRIBUTION: DoneItem = {
   id: "post-attribution",
   kind: "post",
   title: "“We stopped counting clicks. Here’s what we count now.”",
-  detail: "LinkedIn post · published Day 2",
+  detail: `LinkedIn post · published ${onDay(2)}`,
 };
 const PITCH_PODCAST: DoneItem = {
   id: "pitch-marketing-leaders",
   kind: "pitch",
   title: "Guest pitch to The Marketing Leaders podcast",
-  detail: "Pitch · sent Day 5",
+  detail: `Pitch · sent ${onDay(5)}`,
   draft: "seed-guest-podcast",
 };
 const EVENT_BREAKFAST: DoneItem = {
   id: "event-measurement-breakfast",
   kind: "event",
   title: "Measurement Leaders breakfast, New York",
-  detail: "Event · went Day 6",
+  detail: `Event · went ${onDay(6)}`,
   saved: "attend-measurement-breakfast",
 };
 
@@ -132,9 +146,9 @@ export const AWAITING: Record<Day, DoneItem[]> = {
   3: [POST_ATTRIBUTION],
   7: [EVENT_BREAKFAST, PITCH_PODCAST, POST_ATTRIBUTION],
   20: [
-    { id: "pitch-cmo-letter", kind: "pitch", title: "Answer for The Oakmont CMO Letter roundup", detail: "Pitch · sent Day 18" },
-    { id: "post-team", kind: "post", title: "“The analyst who changed how I run my team”", detail: "LinkedIn post · published Day 15" },
-    { id: "event-planning-meetup", kind: "event", title: "Planning Leaders meetup, online", detail: "Event · went Day 12" },
+    { id: "pitch-cmo-letter", kind: "pitch", title: "Answer for The Oakmont CMO Letter roundup", detail: `Pitch · sent ${onDay(18)}` },
+    { id: "post-team", kind: "post", title: "“The analyst who changed how I run my team”", detail: `LinkedIn post · published ${onDay(15)}` },
+    { id: "event-planning-meetup", kind: "event", title: "Planning Leaders meetup, online", detail: `Event · went ${onDay(12)}` },
     EVENT_BREAKFAST,
     PITCH_PODCAST,
     POST_ATTRIBUTION,
@@ -146,7 +160,7 @@ export const submittedItem = (id: string, name: string, day: number): DoneItem =
   id: `submitted-${id}`,
   kind: "pitch",
   title: `Pitch to ${name}`,
-  detail: `Pitch · submitted Day ${day}`,
+  detail: `Pitch · submitted ${onDay(day)}`,
 });
 
 /** A next move: what it is, why, and its one button. */
@@ -192,14 +206,14 @@ const CHECK_IN_FIRST: Move = {
   kind: "check-in",
   title: "Have your first weekly check-in",
   body: "Let’s start things off by setting some goals and touching base on how your next few days are looking.",
-  action: "Start Review",
+  action: "Start my check-in",
 };
 
 const SIGNALS_FIRST: Move = {
   kind: "signals",
   title: "Add your Signal Picture",
   body: "Getting some baseline metrics, and keeping them updated, helps me understand your current strengths, where there are opportunities for growth, and how your momentum is tracking.",
-  action: "Update Now",
+  action: "Add my numbers",
 };
 
 export const HOME_DAYS: Record<Day, HomeDay> = {
@@ -226,7 +240,7 @@ export const HOME_DAYS: Record<Day, HomeDay> = {
         kind: "check-in",
         title: "Your weekly check-in",
         body: "A quick look at the goals you set last week, what’s changed, and how the next few days are looking.",
-        action: "Start Review",
+        action: "Start my check-in",
       },
       // Her first week in review, in place of updating her Signal Picture.
       { kind: "review", ...WEEK_REVIEW_COPY.card },
