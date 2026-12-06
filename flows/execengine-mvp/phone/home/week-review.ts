@@ -14,7 +14,7 @@ export const WEEK_REVIEW_COPY = {
     time: "2 minutes",
     action: "See your week",
   },
-  heading: "Your first week",
+  heading: "Your first week in review",
   dates: "Thu 3 – Tue 8 Dec",
   close: "Close your week in review",
   hero: { value: "9", label: "moves this week", sub: "Across 5 of your 6 days" },
@@ -24,7 +24,7 @@ export const WEEK_REVIEW_COPY = {
   dayRead: (day: string, n: number, what: string) => `${day}: ${n} ${n === 1 ? "move" : "moves"}${what ? `. ${what}` : ""}`,
   postHeading: "How your post landed",
   postTitle: "“We stopped counting clicks. Here’s what we count now.”",
-  postLead: "Views on LinkedIn since you posted it on Fri 4 Dec. Tap a day to see it.",
+  postLead: "Views on LinkedIn since you posted it on Fri 4 Dec.",
   postRead: (day: string, n: string) => `${day}: ${n} views in all`,
   postFacts: "21 reactions · 4 comments · 3 new followers",
   affirmationLabel: "Your progress",
@@ -39,13 +39,15 @@ export const WEEK_REVIEW_COPY = {
   viewsCol: "Views in all",
 };
 
-/** What she made this week, as tiles: articles published is zero, which the idea picks up. */
+/** What she made this week, as tiles: articles published is zero, which the idea picks up. A tile
+ *  that counts toward a signal wears that signal's icon from the Signal Picture: her pitch went to a
+ *  podcast, so it wears the podcast's. Drafts and reads are no signal, so theirs are their own. */
 export const WEEK_MADE: { label: string; value: number; icon: IconName }[] = [
   { label: "LinkedIn posts", value: 1, icon: "linkedin" },
-  { label: "Pitches sent", value: 1, icon: "send" },
-  { label: "Events attended", value: 1, icon: "people" },
-  { label: "Drafts written", value: 1, icon: "document" },
-  { label: "Articles published", value: 0, icon: "document" },
+  { label: "Pitches sent", value: 1, icon: "mic" },
+  { label: "Events attended", value: 1, icon: "calendar" },
+  { label: "Drafts written", value: 1, icon: "edit" },
+  { label: "Articles published", value: 0, icon: "pencil" },
   { label: "Reads saved", value: 3, icon: "bookmark" },
 ];
 

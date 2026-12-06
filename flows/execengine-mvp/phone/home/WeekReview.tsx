@@ -61,11 +61,8 @@ export function WeekReview({ open, onClose }: { open: boolean; onClose: () => vo
           </div>
           <div className="ehome-takeover__body ewr__body">
             <header className="ewr__head">
-              <p className="ehome__eyebrow">
-                <Icon name="chart-bar" size={16} />
-                {C.dates}
-              </p>
               <h2 className="ehome-takeover__title">{C.heading}</h2>
+              <p className="ehome-takeover__desc">{C.dates}</p>
             </header>
 
             <p className="ewr__hero">
@@ -89,8 +86,10 @@ export function WeekReview({ open, onClose }: { open: boolean; onClose: () => vo
               </ul>
             </section>
 
-            <DayBars />
-            <PostLine />
+            <div className="ewr__charts">
+              <DayBars />
+              <PostLine />
+            </div>
 
             <section className="ewr__note ewr__note--progress" aria-labelledby="ewr-progress">
               <h3 className="ehome__eyebrow" id="ewr-progress">
@@ -106,12 +105,10 @@ export function WeekReview({ open, onClose }: { open: boolean; onClose: () => vo
                 {C.ideaLabel}
               </h3>
               <p>{C.idea}</p>
+              <Link className="btn btn--primary btn--sm ewr__note-go" href={workshopHref({ target: "LinkedIn post", from: "home" })}>
+                {C.ideaAction}
+              </Link>
             </section>
-          </div>
-          <div className="ehome-takeover__foot">
-            <Link className="btn btn--primary btn--md" href={workshopHref({ target: "LinkedIn post", from: "home" })}>
-              {C.ideaAction}
-            </Link>
           </div>
         </>
       ) : null}
