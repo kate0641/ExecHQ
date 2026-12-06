@@ -36,6 +36,7 @@ const FEED = {
   when: "When",
   where: "Where",
   length: "How long",
+  from: "Published in",
   minutes: (n: number) => `${n} min read`,
 };
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -80,7 +81,9 @@ function SaveButton({
   name,
   pressed,
   onClick,
+  icon = "bookmark",
 }: {
+  icon?: IconName;
   /** What it says on hover. */
   label: string;
   /** What it says to a screen reader, naming the card. */
@@ -90,7 +93,7 @@ function SaveButton({
 }) {
   return (
     <button type="button" className="feed-card__save" title={label} aria-label={name} aria-pressed={pressed} onClick={onClick}>
-      <Icon name="bookmark" size={18} />
+      <Icon name={icon} size={18} />
     </button>
   );
 }
@@ -220,6 +223,7 @@ export function InsightsTab({
         save={
           <SaveButton
             pressed={on}
+            icon={o.deadline ? "calendar" : "bookmark"}
             label={o.deadline ? (on ? HOME_COPY.saved : HOME_COPY.save) : on ? F.saved : F.save}
             name={o.deadline ? HOME_COPY.saveName(o.name) : F.saveName(o.name)}
             onClick={() => (o.deadline ? toggleDeadline(o.id) : onToggleSave(o.id))}
@@ -253,10 +257,8 @@ export function InsightsTab({
           icon="book"
           photo={photoOf(read.id)}
           name={read.title}
-          link={F.readOn(publisherName(read.publisherId))}
-          site={PUBLISHER_SITES[read.publisherId]}
           fit={fit?.fit ?? read.reason}
-          facts={[["clock", FEED.length, FEED.minutes(minutes(read))], ...(fit ? ([["target", F.facts.useFor, F.helpsWith(fit.useFor)]] as Fact[]) : [])]}
+          facts={[["book", FEED.from, publisherName(read.publisherId)], ["clock", FEED.length, FEED.minutes(minutes(read))], ...(fit ? ([["target", F.facts.useFor, F.helpsWith(fit.useFor)]] as Fact[]) : [])]}
           save={saveIt(read.title)}
         >
           <a className="btn btn--primary btn--md" href={PUBLISHER_SITES[read.publisherId]} target="_blank" rel="noopener noreferrer" aria-label={FEED.readItName(read.title)}>
@@ -276,7 +278,7 @@ export function InsightsTab({
           kind="article"
           name={post.title}
           fit={post.why}
-          facts={[["pencil", FEED.startFrom, `“${post.opener}”`]]}
+          facts={[["pencil", FEED.startFrom, `${FEED.startFrom}: “${post.opener}”`]]}
           save={saveIt(post.title)}
         >
           <Button aria-label={FEED.writeItName(post.title)} onClick={() => onWrite("LinkedIn post")}>

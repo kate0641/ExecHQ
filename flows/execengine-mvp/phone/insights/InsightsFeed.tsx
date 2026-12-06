@@ -8,7 +8,7 @@ import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { Icon } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
 import { publisherName, type BriefingRead } from "@/mock/briefing";
-import { INSIGHTS_COPY, PUBLISHER_SITES, type Opportunity } from "@/mock/eric";
+import { INSIGHTS_COPY, PUBLISHER_SITES, READ_FIT, type Opportunity } from "@/mock/eric";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
 import { dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
 import { toggleDeadline, toggleSaved, useHome } from "@/flows/execengine-mvp/store";
@@ -64,6 +64,13 @@ const shortDate = (iso: string) => {
 // A read with no article here (an earlier one) is put at four minutes.
 const minutesOf = (read: BriefingRead) =>
   !read.body.length ? 4 : Math.max(1, Math.ceil(read.body.flat().map((p) => (typeof p === "string" ? p : p.text)).join(" ").split(/\s+/).length / 230));
+
+const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "2027-01-29" → "Fri 29 Jan", as on the desktop's cards. */
+const shortDay = (iso: string) => {
+  const d = time(iso);
+  return `${WEEKDAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS_SHORT[d.getUTCMonth()]}`;
+};
 
 export function InsightsFeed() {
   const home = useHome();
@@ -154,9 +161,9 @@ function FeedRow({
   );
 
   let title: string;
-  let source: string | undefined;
   let why: string;
-  let meta: { icon: "clock" | "calendar" | "pin" | "pencil"; text: string }[] = [];
+  let meta: { icon: "clock" | "calendar" | "pin" | "pencil" | "book"; text: string; more?: string }[] = [];
+  let link: { text: string; href: string } | undefined;
   let match: string | undefined;
   let actions: React.ReactNode;
   let saveIt: React.ReactNode;
@@ -164,9 +171,11 @@ function FeedRow({
   if (item.kind === "read") {
     const r = item.read;
     title = r.title;
-    source = publisherName(r.publisherId);
-    why = r.reason;
-    meta = [{ icon: "clock", text: COPY.minutes(minutesOf(r)) }];
+    why = READ_FIT[r.id]?.fit ?? r.reason;
+    meta = [
+      { icon: "book", text: publisherName(r.publisherId) },
+      { icon: "clock", text: COPY.minutes(minutesOf(r)) },
+    ];
     actions = (
       <>
         <a className="btn btn--primary btn--sm" href={PUBLISHER_SITES[r.publisherId]} target="_blank" rel="noopener noreferrer" aria-label={COPY.readItName(r.title)}>
@@ -181,9 +190,12 @@ function FeedRow({
     const onList = home.deadlines.some((d) => d.id === o.id);
     const isSaved = o.dueOn ? onList : saved;
     title = o.name;
-    why = o.why;
+    why = o.fit;
     match = F.matchWord(o.relevance);
-    if (o.deadline) meta.push({ icon: "clock", text: o.deadline });
+    link = { text: F.linkTo[o.pitch](o.from ?? new URL(o.site).host), href: o.site };
+    const today = dayDate(home.day);
+    const left = o.dueOn ? daysBetween(today, o.dueOn) : undefined;
+    if (o.dueOn && left !== undefined) meta.push({ icon: "clock", text: left <= 0 ? F.dueToday : F.dueOn(shortDay(o.dueOn)), more: left <= 0 ? undefined : F.left(left) });
     else if (o.date) meta.push({ icon: "calendar", text: o.date });
     saveIt = (
       <button
@@ -224,7 +236,7 @@ function FeedRow({
   } else {
     const ev = item.event;
     title = ev.name;
-    why = ev.why;
+    why = `${ev.value}. ${ev.why}`;
     meta = [
       { icon: "calendar", text: ev.date },
       { icon: "pin", text: ev.where },
@@ -245,21 +257,27 @@ function FeedRow({
       <p className="efeed__stamp">
         <Badge icon={look.icon}>{look.label}</Badge>
         <time dateTime={entry.on}>{entry.at}</time>
-        {match ? <span className="efeed__match">{match}</span> : null}
         {saveIt}
       </p>
       <h3 className="efeed__title">{title}</h3>
-      {source ? <p className="efeed__source">{source}</p> : null}
+      {link ? (
+        <a className="feed-card__visit" href={link.href} target="_blank" rel="noopener noreferrer">
+          {link.text}
+          <Icon name="external-link" size={14} />
+          <span className="u-visually-hidden">{F.newTab}</span>
+        </a>
+      ) : null}
       <p className="feed-card__why">
-        <b>{F.whyFits}</b>
+        <b>{match ? `${F.whyFits} · ${match}` : F.whyFits}</b>
         {why}
       </p>
       {meta.length ? (
         <ul className="efeed__meta">
           {meta.map((m) => (
             <li key={m.text}>
-              <Icon name={m.icon} size={14} />
+              <Icon name={m.icon} size={16} />
               {m.text}
+              {m.more ? <span className="efeed__more"> · {m.more}</span> : null}
             </li>
           ))}
         </ul>

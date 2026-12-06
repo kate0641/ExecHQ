@@ -31425,6 +31425,26 @@ ul.north__upload {
 
 /* ExecEngine MVP's feed: Save at the top right of each pick, on its stamp line; its button at the
    bottom right, with More details just before it. */
+/* A fact's less important half, in grey after it: · 5 weeks left. */
+.efeed--mvp .efeed__more {
+  font-weight: var(--weight-regular);
+  color: var(--color-text-secondary);
+}
+
+.efeed--mvp .efeed__item > .feed-card__visit {
+  align-self: flex-start;
+}
+
+/* A fact that runs to two lines keeps its icon beside the first. */
+.efeed--mvp .efeed__meta li {
+  align-items: flex-start;
+}
+
+.efeed--mvp .efeed__meta svg {
+  flex: none;
+  margin-block-start: 0.15em;
+}
+
 .efeed--mvp .efeed__match {
   margin-inline-start: 0;
 }
