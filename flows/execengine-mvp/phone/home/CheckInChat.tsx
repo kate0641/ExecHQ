@@ -38,7 +38,7 @@ const COPY = {
   exampleLabel: "For example:",
   statementLabel: "Your Positioning Statement",
   first: [
-    "Welcome to your first weekly check-in. It’s how I get to know you, so your plan starts from a solid base.",
+    "Welcome to your first weekly check-in. It’s how I get to know you, so your Next Moves start from a solid base.",
     "Here’s your Positioning Statement, as you set it:",
   ],
   firstThen: "A few questions about where you are, then some quick ones about how things are going. Skip anything you like.",
@@ -77,7 +77,7 @@ const COPY = {
     thanks: "That’s worth celebrating. I’ll build on it next week.",
   },
   feedback: "Anything else on your mind? Feedback on ExecEngine, or anything about your week. Type it below, or skip.",
-  thanksFeedback: "Thank you. That goes straight into how I plan your week.",
+  thanksFeedback: "Thank you. That goes straight into how I choose your moves each week.",
   wrap: "Thanks, Maya. I’ve saved all of this, and it’ll steer your moves for the next week.",
   findLater: (topics: string[]) =>
     `You skipped ${(topics.length > 1 ? `${topics.slice(0, -1).join(", ")} and ${topics[topics.length - 1]}` : topics[0]).toLowerCase()}. No problem: you can add ${topics.length > 1 ? "them" : "it"} any time in Presence & Signal Data.`,

@@ -12,7 +12,7 @@ import { saveRoleToday, useRoleToday } from "@/flows/execengine-mvp/north-star";
 import { JOINED } from "@/flows/execengine-mvp/phone/home/home-days";
 import { fullDate } from "@/lib/loop";
 import { loopActions, useLoop } from "@/lib/loop-store";
-import { fullName } from "@/mock/account";
+import { MVP_DELETE_BODY, MVP_FOLLOW_UPS, MVP_ORG_NEVER, fullName } from "@/mock/account";
 import { ACCESS_CODE, ERIC_TABS, PROFILE_TAB_COPY as C } from "@/mock/eric";
 import { PROFILE_COPY as P } from "@/mock/profile";
 
@@ -121,7 +121,7 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
     if (closed) editButton.current?.focus();
   }, [closed]);
   const endHeading = useRef<HTMLHeadingElement>(null);
-  const plan = P.notifications.items.plan;
+  const plan = MVP_FOLLOW_UPS;
   const on = NOTIFY_TOPICS.plan.every((topic) => account.notify[topic]);
 
   function download() {
@@ -262,7 +262,7 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
                 <span className="settings-list__muted">{sentence(account.org.sees)}</span>
               </Row>
               <Row label={C.org.private}>
-                <span className="settings-list__muted">{sentence(account.org.never)}</span>
+                <span className="settings-list__muted">{sentence(MVP_ORG_NEVER)}</span>
               </Row>
             </>
           ) : (
@@ -313,7 +313,7 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
               </Button>
             }
           >
-            <span className="settings-list__muted">{C.data.deleteBody}</span>
+            <span className="settings-list__muted">{MVP_DELETE_BODY}</span>
           </Row>
         </Group>
       </div>

@@ -116,8 +116,8 @@ export function readFor(answers: Answers): string[] {
   if (saidObstacle || saidGoal || saidImpact || saidGrowth) {
     const lines = ["Here’s my read."];
     if (saidObstacle)
-      lines.push(`What’s in your way: ${inLine(saidObstacle)}. That’s more common at your level than it feels, and naming it is where a plan starts.`);
-    if (saidGoal) lines.push(`A year from now, success looks like this: ${inLine(saidGoal)}. That’s specific enough to plan around.`);
+      lines.push(`What’s in your way: ${inLine(saidObstacle)}. That’s more common at your level than it feels, and naming it is where your next moves start.`);
+    if (saidGoal) lines.push(`A year from now, success looks like this: ${inLine(saidGoal)}. That’s specific enough to work toward.`);
     if (saidImpact) lines.push("Your leadership impact is the story to lead with, and most people at your level undersell it.");
     if (saidGrowth) lines.push("Your growth goals tell me how we’ll get there, a little each day.");
     return lines;
@@ -188,7 +188,7 @@ const you = (text: string) => text.replace(/\bmy\b/g, "your").replace(/\bmine\b/
 export function firstRead(base: { picks: readonly string[]; record?: string }): string[] {
   const read = first(base.picks, DIRECTIONS) ?? NO_DIRECTION;
   const lines = [`Here’s my read. You’re **${read.name}**.`, read.insight];
-  if (base.picks.length > 1) lines.push("The other things you picked pull the same way, so one plan can serve all of them.");
+  if (base.picks.length > 1) lines.push("The other things you picked pull the same way, so the same moves can serve all of them.");
   if (base.record) lines.push(`Your record backs it: ${base.record}. That’s worth leading with.`);
   lines.push(`So your first moves will focus on ${you(read.lever)}.`);
   return lines;

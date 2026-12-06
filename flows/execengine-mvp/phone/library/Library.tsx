@@ -60,7 +60,7 @@ export const LIB_COPY = {
   whyFits: "Why it fits",
   fromOnboarding: "File · Your resume and LinkedIn",
   profileLead: "ExecEngine reads it for your record.",
-  profileBody: "You added this when you set up ExecEngine. It reads it for what you’ve done, so your statement, your pitches and your plan start from your record. Change your files from your Positioning Statement.",
+  profileBody: "You added this when you set up ExecEngine. It reads it for what you’ve done, so your statement, your pitches and your Next Moves start from your record. Change your files from your Positioning Statement.",
   toStatement: "Go to your Positioning Statement",
 };
 

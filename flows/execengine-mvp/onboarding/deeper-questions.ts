@@ -27,9 +27,9 @@ export const AGENT_QUESTIONS: OpenQuestion[] = [
         [/\b(board|considered|overlooked|passed over)/i, "That’s a frustrating spot, and a common one: the experience is there, but the people choosing don’t yet see you in that seat. That’s about visibility and positioning more than credentials, and both can be worked on."],
         [/\b(visible|visibility|seen|noticed)/i, "That’s one of the most common blocks at your level. The work is usually strong; the people deciding just don’t see enough of it. Visibility moves faster than most things."],
         [/\b(path|next level|stuck|plateau)/i, "That’s often because the next level isn’t a bigger version of your job, it’s a different one. Naming what it looks like is half the work."],
-        [/\b(day-to-day|busy|time|bandwidth|operational)/i, "Common for strong operators: being relied on can keep you where you are. Your plan can protect a little time each week for work that looks ahead."],
+        [/\b(day-to-day|busy|time|bandwidth|operational)/i, "Common for strong operators: being relied on can keep you where you are. Your moves can protect a little time each week for work that looks ahead."],
       ],
-      "Thanks, that’s useful. Knowing what’s in the way tells me where your plan should start.",
+      "Thanks, that’s useful. Knowing what’s in the way tells me where your moves should start.",
     ),
   },
   {
@@ -55,7 +55,7 @@ export const AGENT_QUESTIONS: OpenQuestion[] = [
     options: [],
     react: replyTo(
       [
-        [/\b(speak|speaker|content|engagement|writing|audience)/i, "Those go well together: content builds the audience, and speaking turns it into reputation. Both get better with steady practice, which is exactly what a daily plan is for."],
+        [/\b(speak|speaker|content|engagement|writing|audience)/i, "Those go well together: content builds the audience, and speaking turns it into reputation. Both get better with steady practice, which is exactly what your Next Moves are for."],
         [/\b(strateg|presence|influence|executive)/i, "That’s what most separates the next level from this one, and it can be practised. I’ll build it into your daily moves."],
       ],
       "Good ones to grow. I’ll keep them in mind for your daily moves.",

@@ -59,6 +59,16 @@ export interface Account {
 }
 
 /** "Maya Chen": first and last name together, whichever she has given. */
+/** What the organization never sees, as the ExecEngine MVP says it: no plans there. The
+ *  archived pages keep each account's own list. */
+export const MVP_ORG_NEVER: readonly string[] = ["your name, email and role", "your Positioning Statement, drafts, pitches and Signal Picture"];
+
+/** The ExecEngine MVP's email choice that was Plan and follow-ups. */
+/** The ExecEngine MVP's line beside Delete. */
+export const MVP_DELETE_BODY = "Removes your Positioning Statement and everything you’ve made.";
+
+export const MVP_FOLLOW_UPS = { label: "Moves and follow-ups", hint: "A question after you use something, and a nudge when a move is due." } as const;
+
 export function fullName(account: Pick<Account, "name" | "lastName">): string {
   return [account.name, account.lastName].map((part) => part?.trim()).filter(Boolean).join(" ");
 }

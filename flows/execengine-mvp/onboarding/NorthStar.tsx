@@ -197,7 +197,7 @@ const COPY = {
           "No clear path to the next level":
             "That’s often because the next level isn’t a bigger version of your job, it’s a different one. Naming what it looks like is half the work.",
           "Too deep in the day-to-day":
-            "Common for strong operators: being relied on can keep you where you are. Your plan can protect a little time each week for work that looks ahead.",
+            "Common for strong operators: being relied on can keep you where you are. Your moves can protect a little time each week for work that looks ahead.",
           "Hard to show my impact":
             "Usually the impact is there; it just isn’t written down in the terms senior leaders use. That’s very fixable.",
           "A restructure has changed the picture":

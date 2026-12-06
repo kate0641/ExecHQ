@@ -11,7 +11,7 @@ import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { fullDate } from "@/lib/loop";
 import { loopActions, useLoop } from "@/lib/loop-store";
-import { fullName } from "@/mock/account";
+import { MVP_DELETE_BODY, MVP_FOLLOW_UPS, MVP_ORG_NEVER, fullName } from "@/mock/account";
 import { ACCESS_CODE, ERIC_TABS, PROFILE_TAB_COPY as C } from "@/mock/eric";
 import { PROFILE_COPY as P } from "@/mock/profile";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
@@ -126,7 +126,7 @@ export function Profile() {
     if (closed) editButton.current?.focus();
   }, [closed]);
   const endHeading = useRef<HTMLHeadingElement>(null);
-  const plan = P.notifications.items.plan;
+  const plan = MVP_FOLLOW_UPS;
   const on = NOTIFY_TOPICS.plan.every((topic) => account.notify[topic]);
 
   function download() {
@@ -253,7 +253,7 @@ export function Profile() {
               <span className="eprof__muted">{sentence(account.org.sees)}</span>
             </Row>
             <Row label={C.org.private}>
-              <span className="eprof__muted">{sentence(account.org.never)}</span>
+              <span className="eprof__muted">{sentence(MVP_ORG_NEVER)}</span>
             </Row>
           </>
         ) : (
@@ -296,7 +296,7 @@ export function Profile() {
             </Button>
           }
         >
-          <span className="eprof__muted">{C.data.deleteBody}</span>
+          <span className="eprof__muted">{MVP_DELETE_BODY}</span>
         </Row>
       </Group>
 
