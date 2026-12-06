@@ -23,11 +23,12 @@ export interface BuilderBriefEntry {
   archivedOn?: string;
 }
 
-/** In reading order: the current Pitch Builder (ExecEngine, 3 Dec) first, then the archived
- *  briefs, the shared rules and the four builders of the Playbook artifact flow. */
+/** In reading order, all archived: the Main Hub's Pitch Builder (3 Dec) first, then the shared
+ *  rules and the four builders of the Playbook artifact flow. */
 export const BUILDER_BRIEFS: readonly BuilderBriefEntry[] = [
   {
     slug: "growth-advisor-pitch",
+    archivedOn: "2026-12-06",
     title: "Pitch Builder, in the Growth Advisor",
     makes: "Posts, talk and panel proposals, guest pitches and press comments",
     description: "ExecEngine's Pitch Builder: six choices, her perspective, then a full piece written from what it knows about her, revised in place.",

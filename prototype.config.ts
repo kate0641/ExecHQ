@@ -421,6 +421,7 @@ export const prototypeConfig: PrototypeConfig = {
       slug: "execengine",
       title: "Main Hub",
       sprint: 6,
+      archivedOn: "2026-12-06",
       chrome: "app",
       description:
         "The product: a rail of five tabs, Insights & Opportunities, Presence & Signal Data, Growth Advisor, Content Library and Profile. Designed for the web so far; the phone and tablet versions are to come.",

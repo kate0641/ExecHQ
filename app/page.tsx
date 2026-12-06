@@ -5,7 +5,7 @@ import { HubChrome } from "@/components/layout/HubChrome";
 import { ArchivedBadge, Badge, StatusBadge } from "@/components/primitives/Badge";
 import { TextLink } from "@/components/primitives/TextLink";
 import { registry } from "@/components/registry";
-import { SHOWROOM_ROOMS } from "@/lib/hub-pages";
+import { CURRENT_PAGES, SHOWROOM_ROOMS } from "@/lib/hub-pages";
 import { archivedOn, conceptHref, conceptStatus, flows, getFlow } from "@/lib/manifest";
 import { getBuiltConceptKeys } from "@/flows/registry";
 import { getSpec, type Spec } from "@/lib/specs";
@@ -21,9 +21,8 @@ export const metadata = {
 /**
  * The file hub — the prototype's home base.
  *
- * What is current comes first: ExecEngine (Eric 12/2) and Erik Lite's
- * onboarding, approved to go forward on 3 Dec, then the flows still current
- * with their specs. Then the way in to the showroom's rooms where the
+ * What is current comes first: the ExecEngine MVP and the Admin Dashboard,
+ * with their specs, and any brief or note not archived. Then the way in to the showroom's rooms where the
  * showroom is built (where it is not, that section is left out rather than
  * linking to pages that 404). Everything archived (`archivedOn`) sits behind
  * one button at the foot, in a drawer, and every link in it still opens.
@@ -78,40 +77,6 @@ const planLabel = (slug: string) =>
   `${PLAN_BRIEFS.find((e) => e.slug === slug)?.template ? "Plan brief" : "Read the rules"}${getPlanBrief(slug)?.content ? "" : " (not yet written)"}`;
 const builderLabel = (slug: string) =>
   `${BUILDER_BRIEFS.find((e) => e.slug === slug)?.makes ? "Builder brief" : "Read the rules"}${getBuilderBrief(slug)?.content ? "" : " (not yet written)"}`;
-
-/** The pages to review now, one row each in one table (option C, Kate 3 Dec): the page's name as its
- *  link, one line on what it is, its status and its interaction spec. Grouped as the ExecEngine MVP,
- *  ExecEngine December 2026, then the Admin Dashboard. Each row names a concept in the manifest; its status and link
- *  come from there. `spec` is the flow whose spec it has, if any. */
-const CURRENT_PAGES: readonly {
-  title: string;
-  rows: readonly { flow: string; concept: string; name: string; line: string; spec?: string }[];
-}[] = [
-  {
-    title: "ExecEngine MVP",
-    rows: [
-      { flow: "execengine-mvp", concept: "home", name: "ExecEngine MVP", line: "The Main Hub on the desktop and Erik Lite on the tablet and phone, as one product." },
-      { flow: "execengine-mvp", concept: "onboarding", name: "Onboarding", line: "Erik\u2019s onboarding: Welcome, Account, then her north star. Ends on Home." },
-    ],
-  },
-  {
-    title: "ExecEngine December 2026",
-    rows: [
-      { flow: "execengine", concept: "eric-12-2", name: "Main Hub", line: "The product: Insights, Presence, Growth Advisor, Content Library and Profile.", spec: "execengine" },
-      { flow: "execengine", concept: "onboarding", name: "Onboarding", line: "Welcome, Account, then her north star. Ends in the Main Hub." },
-      { flow: "execengine", concept: "weekly-check-in", name: "Weekly check\u2011in", line: "Not designed yet: her four Presence answers, once a week." },
-    ],
-  },
-  {
-    title: "Admin Dashboard",
-    rows: [
-      { flow: "enterprise", concept: "concept-1b", name: "Admin Dashboard", line: "What the program admin sees: the cohort, never a person.", spec: "enterprise" },
-      { flow: "enterprise", concept: "concept-3", name: "The weekly letter", line: "The dashboard as a Monday letter instead." },
-      { flow: "sponsor-profile", concept: "concept-1", name: "Admin profile", line: "The admin\u2019s own account, from the dashboard\u2019s header.", spec: "sponsor-profile" },
-      { flow: "sponsor-login", concept: "concept-1", name: "Admin login", line: "How an admin gets back in: emailed code, Google or Apple.", spec: "sponsor-login" },
-    ],
-  },
-];
 
 /** The table of pages to review. A row whose concept has left the manifest is left out. */
 function PageTable({ specs }: { specs: Record<string, Spec> }) {
@@ -204,8 +169,7 @@ export default function HubPage() {
       page="hub"
       intro={
         <p>
-          The ExecEngine MVP, then ExecEngine as approved to go forward on 3 Dec, with its briefs,
-          then the showroom.
+          The ExecEngine MVP and the Admin Dashboard, then the showroom.
           Everything from before is in the archive at the foot of the page.
           Everything is declared in <code>prototype.config.ts</code>, and nothing here talks to a
           network.
@@ -217,8 +181,7 @@ export default function HubPage() {
           Flows and pages
         </h2>
         <p className="hub__section-intro t-measure">
-          Click a page&rsquo;s name to open it. The ExecEngine MVP, then ExecEngine as approved to
-          go forward on 3 Dec, then the Admin Dashboard.
+          Click a page&rsquo;s name to open it. The ExecEngine MVP, then the Admin Dashboard.
         </p>
         <PageTable specs={specs} />
       </section>
@@ -267,9 +230,10 @@ export default function HubPage() {
           count={archiveCount}
           lead={
             <p>
-              Superseded on 3 Dec by ExecEngine (Eric 12/2) and Erik Lite&rsquo;s onboarding. Each
-              keeps the status it had, so an approved page still says so, and every link still
-              opens. <code>main</code> as it was is kept on the <code>pre-rework</code> branch.
+              Superseded on 3 Dec by ExecEngine (Eric 12/2) and Erik Lite&rsquo;s onboarding, and
+              ExecEngine December 2026 (the Main Hub and its Pitch Builder brief) on 6 Dec by the
+              ExecEngine MVP. Each keeps the status it had, so an approved page still says so, and
+              every link still opens. <code>main</code> as it was is kept on the <code>pre-rework</code> branch.
             </p>
           }
         >
