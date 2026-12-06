@@ -106,3 +106,31 @@ export function getHubPage(key: HubPageKey): HubPage {
   if (!page) throw new Error(`Unknown hub page: ${key}`);
   return page;
 }
+
+/** The pages to review now, one row each in one table (option C, Kate 3 Dec): the page's name as its
+ *  link, one line on what it is, its status and its interaction spec. Grouped as the ExecEngine MVP,
+ *  then the Admin Dashboard. Each row names a concept in the manifest; its status and link
+ *  come from there. `spec` is the flow whose spec it has, if any. The hub's table and the dock's
+ *  panel both read this list. */
+export const CURRENT_PAGES: readonly {
+  title: string;
+  rows: readonly { flow: string; concept: string; name: string; line: string; spec?: string }[];
+}[] = [
+  {
+    title: "ExecEngine MVP",
+    rows: [
+      { flow: "execengine-mvp", concept: "home", name: "ExecEngine MVP", line: "The Main Hub on the desktop and Erik Lite on the tablet and phone, as one product." },
+      { flow: "execengine-mvp", concept: "onboarding", name: "Onboarding", line: "Erik\u2019s onboarding: Welcome, Account, then her north star. Ends on Home." },
+    ],
+  },
+  {
+    title: "Admin Dashboard",
+    rows: [
+      { flow: "enterprise", concept: "concept-1b", name: "Admin Dashboard", line: "What the program admin sees: the cohort, never a person.", spec: "enterprise" },
+      { flow: "enterprise", concept: "concept-3", name: "The weekly letter", line: "The dashboard as a Monday letter instead." },
+      { flow: "sponsor-profile", concept: "concept-1", name: "Admin profile", line: "The admin\u2019s own account, from the dashboard\u2019s header.", spec: "sponsor-profile" },
+      { flow: "sponsor-login", concept: "concept-1", name: "Admin login", line: "How an admin gets back in: emailed code, Google or Apple.", spec: "sponsor-login" },
+    ],
+  },
+];
+

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { FlowList } from "@/components/hub/FlowList";
+import { CurrentPageList } from "@/components/hub/FlowList";
 import { HubNav } from "@/components/hub/HubNav";
 import { PrototypeShell } from "@/components/layout/PrototypeShell";
 import { ViewportProvider } from "@/lib/viewport-context";
@@ -54,7 +54,7 @@ export default function RootLayout({
             hubIndex={
               <>
                 <HubNav variant="stacked" label="Prototype pages" />
-                <FlowList compact headingLevel={3} />
+                <CurrentPageList headingLevel={3} />
               </>
             }
           >
