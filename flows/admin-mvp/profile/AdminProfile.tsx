@@ -117,7 +117,7 @@ const SECTIONS: SectionId[] = ["you", "cohort", "privacy"];
  * Kate, 2026-10-23, option Sections from
  * https://claude.ai/artifact/F3EcH7M8GsygRqraLPP9DK: the page uses the width,
  * as the participant Profile does on web. A list of sections on the left
- * (Your details, Your cohort, What you can see) with Sign out closing it, and
+ * (Your details, Your cohort, What you can see), Sign out in the page's bottom right corner, and
  * the chosen section on the right. No Signing in section and no Emails.
  * Only the name and job title change here, with one Edit. The cohort is
  * shown, not edited: its code and figures are on the dashboard. What they
@@ -183,11 +183,6 @@ export function AdminProfile() {
               />
             ))}
           </SettingsGroup>
-          {/* Sign out closes the list. */}
-          <Button className="sponsor-profile__sign-out" variant="secondary" onClick={() => router.push(LOGIN)}>
-            <Icon name="sign-out" size={20} />
-            {C.signOut.label}
-          </Button>
         </nav>
 
         <section className="sponsor-profile__pane" aria-labelledby="sponsor-pane-heading" ref={paneRef}>
@@ -238,6 +233,13 @@ export function AdminProfile() {
           ) : null}
         </section>
       </div>
+
+      <footer className="admin-profile__foot">
+        <Button variant="secondary" onClick={() => router.push(LOGIN)}>
+          <Icon name="sign-out" size={20} />
+          {C.signOut.label}
+        </Button>
+      </footer>
     </div>
   );
 }

@@ -25008,6 +25008,13 @@ ul.ent-chain__key {
   align-self: stretch;
 }
 
+/* Admin Dashboard MVP profile: Sign out on its own in the page's bottom right corner. */
+.admin-profile__foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+}
+
 .sponsor-profile__pane {
   display: flex;
   flex-direction: column;

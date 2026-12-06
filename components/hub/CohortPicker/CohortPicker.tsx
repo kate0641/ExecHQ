@@ -29,11 +29,13 @@ export function CohortPicker() {
   if (flow?.chrome !== "enterprise") return null;
 
   const canBeLate = cohort !== "none" && Boolean(weekBefore(COHORTS[cohort]));
+  // The Admin Dashboard MVP updates every Monday; the archived dashboard updated daily.
+  const update = match?.flow.slug === "admin-mvp" ? "this Monday’s update" : "today’s update";
   const lateLabel = !canBeLate
     ? "Update late needs a cohort with at least two weekly updates"
     : late
-      ? "Update late. Show today’s update"
-      : "Update on time. Make today’s update late";
+      ? `Update late. Show ${update}`
+      : `Update on time. Make ${update} late`;
 
   return (
     <div className="dock-picker">
