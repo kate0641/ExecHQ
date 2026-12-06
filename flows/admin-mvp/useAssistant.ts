@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { assistantAnswer, assistantKeyFor, type AssistantKey, type Cohort, type Period } from "@/mock/enterprise";
+import { mvpAssistantAnswer as assistantAnswer, mvpAssistantKeyFor as assistantKeyFor, type MvpAssistantKey as AssistantKey } from "@/mock/admin-mvp";
+import type { Cohort, Period } from "@/mock/enterprise";
 
 export interface AssistantMessage {
   id: number;
@@ -12,7 +13,7 @@ export interface AssistantMessage {
 }
 
 /** Keys whose answer is words the sponsor can take away. */
-const USABLE: AssistantKey[] = ["follow", "summary", "note"];
+const USABLE: AssistantKey[] = ["sent", "summary", "note"];
 const TYPING_MS = 700;
 let nextId = 1;
 

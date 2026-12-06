@@ -1,4 +1,5 @@
 import { defineComponentStates } from "@/components/types";
+import { weeklyView } from "@/mock/admin-mvp";
 import { COHORTS, presetRange, trendFor, type TrendView } from "@/mock/enterprise";
 import { WeeklyTrend } from "./WeeklyTrend";
 
@@ -27,7 +28,7 @@ export const weeklyTrendStates = defineComponentStates({
   group: "cards",
   feature: "Admin",
   status: "draft",
-  flows: ["enterprise"],
+  flows: ["enterprise", "admin-mvp"],
   description:
     "People active each week since the program started, Monday to Sunday, as bars. There are no weekly updates, so it shows from the first week; this week, still going, is hatched. It always shows every week and shades the ones the dates chosen touch. A week below 10 is a gap; below the minimum cohort size it is hidden. Hovering picks a week; the figures are also in a table for screen readers.",
   component: WeeklyTrend,
@@ -43,6 +44,7 @@ export const weeklyTrendStates = defineComponentStates({
     { label: "This week shaded — default, the December demo", props: { trend: demo, highlight: thisWeek } },
     { label: "Last month shaded", props: { trend: demo, highlight: lastMonth } },
     { label: "Every week, with no dates", props: { trend: demo } },
+    { label: "Whole weeks only — figures that update weekly (Admin Dashboard MVP)", props: { trend: trendFor(weeklyView(COHORTS.demo).cohort), look: "fade" } },
     { label: "Taller, as on the admin card", props: { trend: demo, height: 240 } },
     { label: "Fading bars, this week darker, numbers on hover", props: { trend: demo, height: 240, look: "fade" } },
     { label: "Filling the height it is given", props: { trend: demo, height: "fill", look: "fade" } },

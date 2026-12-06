@@ -69,7 +69,13 @@ export const RANGE_PRESET_IDS = [
   "last-90",
   "since-launch",
 ] as const;
-export type RangePresetId = (typeof RANGE_PRESET_IDS)[number];
+export type RangePresetId = (typeof RANGE_PRESET_IDS)[number] | (typeof WEEKLY_PRESET_IDS)[number];
+
+/** The ranges where figures update weekly (the Admin Dashboard MVP): whole
+ *  Monday-to-Sunday weeks ending with the latest week the update covers.
+ *  Not in `RANGE_PRESET_IDS`, so the daily picker never lists them. */
+export const WEEKLY_PRESET_IDS = ["latest-week", "last-4-weeks", "last-12-weeks", "since-launch"] as const;
+export const WEEKLY_GROUP_STARTS: readonly RangePresetId[] = ["since-launch"];
 
 /** Where the list is divided: calendar periods, rolling days, the whole
  *  program. Each id here starts a group after the first. */
@@ -85,6 +91,9 @@ export const RANGE_PRESETS: Record<RangePresetId, { label: string; inSentence: s
   "this-month": { label: "This month", inSentence: "this month", covers: "this month" },
   "last-month": { label: "Last month", inSentence: "last month", covers: "last month" },
   "since-launch": { label: "Since launch", inSentence: "since the program started", covers: "the program since it started" },
+  "latest-week": { label: "Last week", inSentence: "last week", covers: "last week" },
+  "last-4-weeks": { label: "Last 4 weeks", inSentence: "in the last 4 weeks", covers: "the last 4 weeks" },
+  "last-12-weeks": { label: "Last 12 weeks", inSentence: "in the last 12 weeks", covers: "the last 12 weeks" },
 };
 
 /** What the dashboard opens on: this week. */
@@ -124,6 +133,10 @@ export function presetRange(id: RangePresetId, cohort: Cohort): DateRange {
       return { from, to: addDays(firstOfMonth(y, m), -1) };
     },
     "since-launch": () => ({ from: cohort.startsOn, to: today }),
+    // Weekly figures: `today` is the last day the update covers, a Sunday.
+    "latest-week": () => ({ from: mondayOf(today), to: today }),
+    "last-4-weeks": () => ({ from: addDays(mondayOf(today), -21), to: today }),
+    "last-12-weeks": () => ({ from: addDays(mondayOf(today), -77), to: today }),
   };
   return { ...dates[id](), preset: id };
 }
@@ -159,6 +172,27 @@ export function withPreset(range: { from: string; to: string }, cohort: Cohort, 
     return preset.from === range.from && preset.to === range.to;
   });
   return { from: range.from, to: range.to, ...(match ? { preset: match } : {}) };
+}
+
+/** A range of whole weeks with the weekly preset it equals, if any. */
+export function withWeeklyPreset(range: { from: string; to: string }, cohort: Cohort): DateRange {
+  const match = WEEKLY_PRESET_IDS.find((id) => {
+    const preset = presetRange(id, cohort);
+    return preset.from === range.from && preset.to === range.to;
+  });
+  return { from: range.from, to: range.to, ...(match ? { preset: match } : {}) };
+}
+
+/** Whole weeks before or after these, as many as they hold, for the weekly
+ *  picker's arrows. Nothing after the last week covered, and nothing wholly
+ *  before the program started. */
+export function shiftWeeks(range: DateRange, by: 1 | -1, cohort: Cohort): DateRange | undefined {
+  const today = todayFor(cohort);
+  const weeks = Math.max(1, Math.round(daysIn(mondayOf(range.from), range.to) / 7));
+  const from = addDays(mondayOf(range.from), 7 * weeks * by);
+  const to = addDays(from, 7 * weeks - 1);
+  if (from > today || to < cohort.startsOn) return undefined;
+  return withWeeklyPreset({ from, to: to > today ? today : to }, cohort);
 }
 
 /** The last day of the month a day is in. */
@@ -229,6 +263,9 @@ export const DATE_PICKER_COPY = {
    *  following the pointer says it. */
   chooseStart: "Choose the first day, or a range on the left.",
   chooseEnd: (from: string) => `From ${abbrevDate(from)}. Now choose the last day.`,
+  /** The weekly picker: whole weeks only. */
+  chooseStartWeek: "Choose the first week, or a range on the left.",
+  chooseEndWeek: (from: string) => `From the week of ${abbrevDate(from)}. Now choose the last week.`,
   chosen: (label: string) => `Showing ${label}.`,
   notStarted: (firstUpdate: string) => `The first figures arrive on ${abbrevDate(firstUpdate)}. Dates open then.`,
   noFigures: "No figures for these dates",
@@ -928,6 +965,9 @@ export const TREND_COPY = {
   gap: `A gap is a week with fewer than ${MIN_COHORT_SIZE} active, left out to protect privacy.`,
   summary: (first: number, peak: number, latest: number, weeks: number) =>
     `People active each week over ${weeks} weeks: ${count.format(first)} in the first week, ${count.format(peak)} at the most, ${count.format(latest)} so far this week.`,
+  /** The same, when every week is whole (figures that update weekly). */
+  summaryWhole: (first: number, peak: number, latest: number, weeks: number) =>
+    `People active each week over ${weeks} weeks: ${count.format(first)} in the first week, ${count.format(peak)} at the most, ${count.format(latest)} last week.`,
   tableCaption: "People active each week",
   week: "Week of",
   active: "Active",

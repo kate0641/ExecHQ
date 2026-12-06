@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AdvisorMark } from "@/components/chat/AdvisorMark";
 import { ChatComposer } from "@/components/chat/ChatComposer";
+import { MVP_ASSISTANT_PROMPTS } from "@/mock/admin-mvp";
 import { ASSISTANT_COPY, type LetterIssue } from "@/mock/enterprise";
 import { AnswerText } from "../AnswerText";
 import { useAssistant } from "../useAssistant";
@@ -53,7 +54,7 @@ export function LetterReplies({ issue }: { issue: LetterIssue }) {
       ) : null}
 
       <ul className="letter-replies__suggest" aria-label={C.suggested}>
-        {C.prompts.letter.map((prompt) => (
+        {MVP_ASSISTANT_PROMPTS.letter.map((prompt) => (
           <li key={prompt.label}>
             <button type="button" className="choice-pill letter-replies__chip" onClick={() => assistant.ask(prompt.label, prompt.key)}>
               {prompt.label}

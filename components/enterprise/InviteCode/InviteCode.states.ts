@@ -19,7 +19,7 @@ export const inviteCodeStates = defineComponentStates({
   group: "cards",
   feature: "Admin",
   status: "draft",
-  flows: ["enterprise"],
+  flows: ["enterprise", "admin-mvp"],
   description:
     "The cohort's one shared code for the sponsor: copy it, make a new one, close the cohort to new joiners. How many joined is a count, never a list, and both changes ask once.",
   component: InviteCode,

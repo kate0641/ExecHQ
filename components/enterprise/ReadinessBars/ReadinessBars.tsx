@@ -5,6 +5,11 @@ export interface ReadinessBarsProps {
    *  same people. */
   start: number[];
   now: number[];
+  /** The answers, lowest first, where they are not the readiness pulse's: the Admin Dashboard
+   *  MVP's Bad, Indifferent and Good. */
+  scale?: readonly string[];
+  /** One answer's counts said to a screen reader, with `scale`. */
+  groupLabel?: (answer: string, start: number, now: number) => string;
   className?: string;
 }
 
@@ -22,7 +27,7 @@ const TONES = ["negative", "neutral", "positive"] as const;
  * scale. Each group's counts are said in words to a screen reader, in place
  * of the drawing.
  */
-export function ReadinessBars({ start, now, className }: ReadinessBarsProps) {
+export function ReadinessBars({ start, now, scale = C.scale, groupLabel = C.groupLabel, className }: ReadinessBarsProps) {
   const most = Math.max(1, ...start, ...now);
   const bar = (n: number, when: "start" | "now") => (
     <span className={`readiness-bars__bar readiness-bars__bar--${when}`}>
@@ -32,10 +37,10 @@ export function ReadinessBars({ start, now, className }: ReadinessBarsProps) {
   );
   return (
     <ul className={["readiness-bars", className].filter(Boolean).join(" ")}>
-      {C.scale.map((answer, i) => (
+      {scale.map((answer, i) => (
         <li key={answer} className={`readiness-bars__group readiness-bars__group--${TONES[i] ?? "neutral"}`}>
           <p className="readiness-bars__answer">{answer}</p>
-          <p className="u-visually-hidden">{C.groupLabel(answer, start[i], now[i])}</p>
+          <p className="u-visually-hidden">{groupLabel(answer, start[i], now[i])}</p>
           <div className="readiness-bars__plot" aria-hidden="true">
             {bar(start[i], "start")}
             {bar(now[i], "now")}

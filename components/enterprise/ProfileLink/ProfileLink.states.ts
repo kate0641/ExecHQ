@@ -6,7 +6,7 @@ export const profileLinkStates = defineComponentStates({
   name: "ProfileLink",
   group: "navigation",
   status: "draft",
-  flows: ["enterprise", "sponsor-profile"],
+  flows: ["enterprise", "sponsor-profile", "admin-mvp"],
   description:
     "The sponsor's initials in a round link at the right of the enterprise header, opening their profile, where Sign out sits at the foot. It replaced the account menu. Its name, said to screen readers and in its tooltip, is Your profile. On the profile itself it is marked as the current page.",
   component: ProfileLink,

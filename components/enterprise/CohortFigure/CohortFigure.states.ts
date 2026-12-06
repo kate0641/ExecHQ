@@ -11,7 +11,7 @@ export const cohortFigureStates = defineComponentStates({
   group: "cards",
   feature: "Admin",
   status: "draft",
-  flows: ["enterprise"],
+  flows: ["enterprise", "admin-mvp"],
   description:
     "One cohort-level figure on the sponsor dashboard: the number and what it is out of, and which way it moved since last week when at least 10 people are behind the change. Filling in while the program is younger than the window, with its age stated; hidden while fewer than 10 participants are active, naming the rule. An info icon beside every name opens how it is measured.",
   component: CohortFigure,

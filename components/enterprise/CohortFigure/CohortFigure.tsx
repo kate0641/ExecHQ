@@ -5,17 +5,21 @@ import { FigurePopover } from "@/components/enterprise/FigurePopover";
 import { Meter } from "@/components/enterprise/Meter";
 import { Badge } from "@/components/primitives/Badge";
 import { Icon } from "@/components/primitives/Icon";
-import { ENTERPRISE_COPY, directionText, type Direction, type FigureView, type Period } from "@/mock/enterprise";
+import { ENTERPRISE_COPY, directionText, type DataPointId, type Direction, type FigureView, type Period } from "@/mock/enterprise";
 
 const C = ENTERPRISE_COPY;
 
 export interface CohortFigureProps {
-  figure: FigureView;
+  /** A figure from `figureFor`, or one of the same shape from another page's own data
+   *  (the Admin Dashboard MVP's), which then says its direction in `directionLabel`. */
+  figure: Omit<FigureView, "id"> & { id: string };
   /** `lg` for the one figure a section leads with. */
   size?: "md" | "lg";
   /** Which way it moved since last week's update, when enough people are
    *  behind the change to say so (`directionFor`). */
   direction?: Direction;
+  /** The direction in words, where the figure is not one of `figureFor`'s. */
+  directionLabel?: string;
   /** Draws the share as a ring (the number in its middle) or a bar under the
    *  number. Only for figures that are a share, and never while hidden. */
   meter?: "ring" | "bar";
@@ -55,7 +59,7 @@ export interface CohortFigureProps {
  * target and no colour carrying meaning. The one comparison is a direction
  * since last week, in words with an arrow, never a count.
  */
-export function CohortFigure({ figure, size = "md", direction, meter, onExplain, explaining, window = "30d", brief, children, layout = "stack", demo, className }: CohortFigureProps) {
+export function CohortFigure({ figure, size = "md", direction, directionLabel, meter, onExplain, explaining, window = "30d", brief, children, layout = "stack", demo, className }: CohortFigureProps) {
   const icon = useRef<HTMLButtonElement>(null);
   const drawn = meter && figure.state !== "suppressed" && figure.fraction !== undefined ? meter : undefined;
   const muted = figure.state === "filling";
@@ -80,7 +84,7 @@ export function CohortFigure({ figure, size = "md", direction, meter, onExplain,
             <Icon name="info" size={16} />
           </button>
         ) : null}
-        {explaining && onExplain ? <FigurePopover id={figure.id} window={window} onClose={onExplain} anchor={icon} /> : null}
+        {explaining && onExplain ? <FigurePopover id={figure.id as DataPointId} window={window} onClose={onExplain} anchor={icon} /> : null}
       </div>
 
       {figure.state === "suppressed" ? (
@@ -111,7 +115,7 @@ export function CohortFigure({ figure, size = "md", direction, meter, onExplain,
       {direction && figure.state !== "suppressed" ? (
         <p className="cohort-figure__direction">
           <Icon name={direction === "up" ? "arrow-up" : "arrow-down"} size={16} />
-          {directionText(figure.id, direction)}
+          {directionLabel ?? directionText(figure.id as DataPointId, direction)}
         </p>
       ) : null}
 

@@ -6,7 +6,7 @@ export const meterStates = defineComponentStates({
   group: "cards",
   feature: "Admin",
   status: "draft",
-  flows: ["enterprise"],
+  flows: ["enterprise", "admin-mvp"],
   description:
     "A share drawn as a ring or a bar beside the figure it repeats: a ring for the one figure a card leads with, a bar for the rest. Decoration for screen readers, which hear the figure. Never drawn for a hidden figure.",
   component: Meter,

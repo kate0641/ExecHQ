@@ -186,7 +186,7 @@ export function WeeklyTrend({ trend, highlight, height = DEFAULT_HEIGHT, look = 
       {/* The drawing is decoration for a screen reader: it hears the shape
           in a sentence, then the weeks in the table below. */}
       <p className="u-visually-hidden">
-        {shown.length ? C.summary(shown[0], Math.max(...shown), latest.active ?? shown[shown.length - 1], weeks.length) : null}{" "}
+        {shown.length ? (latest.partial ? C.summary : C.summaryWhole)(shown[0], Math.max(...shown), latest.active ?? shown[shown.length - 1], weeks.length) : null}{" "}
         {highlight && shadedWeeks.length ? C.shaded(abbrevDate(shadedWeeks[0].weekOf), abbrevDate(shadedWeeks[shadedWeeks.length - 1].weekOf)) : null}
       </p>
       <div className="weekly-trend__plot" ref={plotRef} {...slider}>

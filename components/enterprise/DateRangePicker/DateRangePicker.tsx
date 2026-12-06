@@ -9,13 +9,17 @@ import {
   RANGE_PRESETS,
   RANGE_GROUP_STARTS,
   RANGE_PRESET_IDS,
+  WEEKLY_GROUP_STARTS,
+  WEEKLY_PRESET_IDS,
   mondayOf,
   presetRange,
   rangeHasFigures,
   rangeLabel,
   shiftRange,
+  shiftWeeks,
   todayFor,
   withPreset,
+  withWeeklyPreset,
   type Cohort,
   type DateRange,
   type RangePresetId,
@@ -31,6 +35,11 @@ export interface DateRangePickerProps {
   onChange?: (next: DateRange) => void;
   /** Which edge of the field the panel lines up with. */
   align?: "start" | "end";
+  /** Figures that update weekly: whole Monday-to-Sunday weeks only, ending
+   *  with the last week the update covers (the cohort's `asOf`, a Sunday).
+   *  The ranges are weeks, the calendar picks whole weeks and the arrows step
+   *  by them. */
+  weekly?: boolean;
   /** Catalogue only: opens with the panel showing. */
   defaultOpen?: boolean;
   /** Catalogue only: draws the panel in the flow under the field. */
@@ -63,7 +72,7 @@ const monthIndex = (month: Month) => month.y * 12 + month.m;
  * and Enter or Space chooses. Escape shuts it and puts focus back on the
  * field; a press outside, or Tab moving out, shuts it.
  */
-export function DateRangePicker({ cohort, value, onChange, align = "end", defaultOpen = false, inline = false, pickingFrom, demo, className }: DateRangePickerProps) {
+export function DateRangePicker({ cohort, value, onChange, align = "end", weekly = false, defaultOpen = false, inline = false, pickingFrom, demo, className }: DateRangePickerProps) {
   const [own, setOwn] = useState(value);
   const range = onChange ? value : own;
   const [open, setOpen] = useState(defaultOpen);
@@ -73,8 +82,9 @@ export function DateRangePicker({ cohort, value, onChange, align = "end", defaul
 
   const label = rangeLabel(range);
   const words = range.preset ? RANGE_PRESETS[range.preset].label : undefined;
-  const before = shiftRange(range, -1, cohort);
-  const after = shiftRange(range, 1, cohort);
+  const step = weekly ? shiftWeeks : shiftRange;
+  const before = step(range, -1, cohort);
+  const after = step(range, 1, cohort);
 
   function choose(next: DateRange, viaArrow = false) {
     if (onChange) onChange(next);
@@ -120,6 +130,7 @@ export function DateRangePicker({ cohort, value, onChange, align = "end", defaul
           cohort={cohort}
           range={range}
           align={align}
+          weekly={weekly}
           inline={inline}
           pickingFrom={pickingFrom}
           anchor={trigger}
@@ -139,6 +150,7 @@ interface RangePanelProps {
   cohort: Cohort;
   range: DateRange;
   align: "start" | "end";
+  weekly: boolean;
   inline: boolean;
   pickingFrom?: string;
   anchor: RefObject<HTMLButtonElement | null>;
@@ -146,7 +158,7 @@ interface RangePanelProps {
   onClose: (returnFocus: boolean) => void;
 }
 
-function RangePanel({ id, cohort, range, align, inline, pickingFrom, anchor, onPick, onClose }: RangePanelProps) {
+function RangePanel({ id, cohort, range, align, weekly, inline, pickingFrom, anchor, onPick, onClose }: RangePanelProps) {
   const min = cohort.startsOn;
   const max = todayFor(cohort);
   // A cohort set up on this visit has no figures until its first update.
@@ -182,7 +194,10 @@ function RangePanel({ id, cohort, range, align, inline, pickingFrom, anchor, onP
 
   // What is drawn as chosen: the range, or the one being picked.
   // Nothing is drawn as chosen before there are figures to choose from.
-  const shown = !started ? { from: "", to: "" } : start ? { from: earlier(start, hover ?? start), to: later(start, hover ?? start) } : range;
+  // Weekly, the band runs from the Monday of the first week to the Sunday of the last.
+  const span = (a: string, b: string) =>
+    weekly ? { from: mondayOf(earlier(a, b)), to: earlier(addDays(mondayOf(later(a, b)), 6), max) } : { from: earlier(a, b), to: later(a, b) };
+  const shown = !started ? { from: "", to: "" } : start ? span(start, hover ?? start) : range;
 
   // On opening, focus goes to the chosen range, or else to the last day.
   useLayoutEffect(() => {
@@ -243,7 +258,7 @@ function RangePanel({ id, cohort, range, align, inline, pickingFrom, anchor, onP
     }
     setStart(undefined);
     setHover(undefined);
-    onPick(withPreset({ from: earlier(start, day), to: later(start, day) }, cohort));
+    onPick(weekly ? withWeeklyPreset(span(start, day), cohort) : withPreset({ from: earlier(start, day), to: later(start, day) }, cohort));
   }
 
   function onDayKey(event: ReactKeyboardEvent<HTMLButtonElement>, day: string) {
@@ -271,7 +286,17 @@ function RangePanel({ id, cohort, range, align, inline, pickingFrom, anchor, onP
     goTo(next);
   }
 
-  const status = !started ? C.notStarted(cohort.asOf) : start ? C.chooseEnd(start) : C.chooseStart;
+  const status = !started
+    ? C.notStarted(cohort.asOf)
+    : start
+      ? weekly
+        ? C.chooseEndWeek(mondayOf(start))
+        : C.chooseEnd(start)
+      : weekly
+        ? C.chooseStartWeek
+        : C.chooseStart;
+  const presets: readonly RangePresetId[] = weekly ? WEEKLY_PRESET_IDS : RANGE_PRESET_IDS;
+  const groupStarts = weekly ? WEEKLY_GROUP_STARTS : RANGE_GROUP_STARTS;
 
   return (
     <dialog
@@ -286,11 +311,11 @@ function RangePanel({ id, cohort, range, align, inline, pickingFrom, anchor, onP
         {C.label}
       </h2>
       <ul className="date-range__choices" aria-label={C.presets}>
-        {RANGE_PRESET_IDS.map((presetId: RangePresetId) => {
+        {presets.map((presetId: RangePresetId) => {
           const preset = presetRange(presetId, cohort);
           const has = started && rangeHasFigures(preset, cohort);
           return (
-            <li key={presetId} className={RANGE_GROUP_STARTS.includes(presetId) ? "date-range__group-start" : undefined}>
+            <li key={presetId} className={groupStarts.includes(presetId) ? "date-range__group-start" : undefined}>
               <button
                 type="button"
                 className="date-range__choice"

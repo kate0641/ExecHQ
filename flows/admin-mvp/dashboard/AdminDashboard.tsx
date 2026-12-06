@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CohortFigure } from "@/components/enterprise/CohortFigure";
 import { CohortForm } from "@/components/enterprise/CohortForm";
 import { InviteCode } from "@/components/enterprise/InviteCode";
@@ -12,34 +12,38 @@ import { DropdownMenu } from "@/components/form/DropdownMenu";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import {
+  CAREER_COPY,
+  MVP_DASHBOARD_COPY as M,
+  MVP_DEFAULT_RANGE,
+  WEEKLY_COPY,
+  MVP_DIRECTION_COPY,
+  MVP_POINTS,
+  MVP_QUESTION_POINTS,
+  MVP_SEEN_COPY,
+  careerFor,
+  mvpAnswerFor,
+  mvpComparesWeeks,
+  mvpProgramDay,
+  mvpDirectionFor,
+  mvpFigureFor,
+  mvpSeenFor,
+  mvpStillToJoin,
+  mvpStoryFigures,
+  mvpStoryFor,
+  sentSplit,
+  weeklyView,
+  type MvpPointId,
+  type MvpQuestionId,
+} from "@/mock/admin-mvp";
+import {
   C1_COPY,
-  DATA_POINTS,
-  DEFAULT_RANGE,
-  LATE_COPY,
-  followSplit,
-  READINESS_COPY,
-  QUESTION_POINTS,
-  SEEN_COPY,
-  answerFor,
-  comparesWeeks,
-  directionFor,
-  figureFor,
   isAboveMinimum,
   periodWords,
-  readinessFor,
-  programDay,
   resolveRange,
-  seenFor,
-  stillToJoin,
-  storyFigures,
-  storyFor,
   weeksIn,
-  TREND_COPY,
   trendFor,
   type Cohort,
-  type DataPointId,
   type DateRange,
-  type QuestionId,
 } from "@/mock/enterprise";
 import { downloadCsv } from "../downloadCsv";
 import { CohortConcierge } from "./CohortConcierge";
@@ -53,13 +57,18 @@ const C = C1_COPY;
 function CohortHeader({
   cohort,
   window,
+  updatedOn,
+  lateFor,
   headingRef,
 }: {
   cohort: Cohort;
   window: DateRange;
+  /** The Monday of the update shown, and the Monday one is late for. */
+  updatedOn?: string;
+  lateFor?: string;
   headingRef?: React.Ref<HTMLHeadingElement>;
 }) {
-  const day = programDay(cohort);
+  const day = mvpProgramDay(cohort);
   const started = day > 0 && !cohort.fresh;
   // How many people first, then when it started.
   const meta = started
@@ -75,7 +84,7 @@ function CohortHeader({
     <header className="ent-header ent-band" ref={bandRef}>
       <div className="ent-band__inner">
         <div className="ent-header__title">
-          <p className="t-eyebrow ent-header__asof">{C.asOf(cohort.asOf)}</p>
+          <p className="t-eyebrow ent-header__asof">{updatedOn ? WEEKLY_COPY.updated(updatedOn) : C.asOf(cohort.asOf)}</p>
           <h1 className="ent-header__name" ref={headingRef} tabIndex={headingRef ? -1 : undefined}>
             {cohort.name}
           </h1>
@@ -93,12 +102,12 @@ function CohortHeader({
             ))}
           </p>
           <p className="ent-header__meta ent-header__covers">{C.coversOnly(periodWords(window).covers)}</p>
-          {/* Today's update is late: said in the header, beside when the figures are from. */}
-          {cohort.lateSince ? (
+          {/* This week's update is late: said in the header, beside when the figures are from. */}
+          {lateFor && updatedOn ? (
             <p className="ent-header__late">
               <Icon name="warning" size={16} className="ent-header__late-icon" />
               <span>
-                <b>{LATE_COPY.lead}</b> {LATE_COPY.rest(cohort.asOf)}
+                <b>{WEEKLY_COPY.lateLead}</b> {WEEKLY_COPY.lateRest(updatedOn)}
               </span>
             </p>
           ) : null}
@@ -156,8 +165,8 @@ function statWords(text: string) {
  * only the sentence.
  */
 function OpeningStats({ cohort, window }: { cohort: Cohort; window: DateRange }) {
-  const story = storyFor(cohort, window, true);
-  const figures = storyFigures(cohort, window, true);
+  const story = mvpStoryFor(cohort, window);
+  const figures = mvpStoryFigures(cohort, window);
   if (!story || !figures) return null;
   return (
     <ul className="ent-stats">
@@ -183,7 +192,7 @@ function OpeningStats({ cohort, window }: { cohort: Cohort; window: DateRange })
 function CohortTools({ cohort, window, onWindow }: { cohort: Cohort; window: DateRange; onWindow: (next: DateRange) => void }) {
   return (
     <div className="ent-header__tools ent-tools">
-      <DateRangePicker cohort={cohort} value={window} onChange={onWindow} align="end" />
+      <DateRangePicker cohort={cohort} value={window} onChange={onWindow} align="end" weekly />
       <DropdownMenu
         className="ent-export"
         label={C.exportMenu}
@@ -191,25 +200,25 @@ function CohortTools({ cohort, window, onWindow }: { cohort: Cohort; window: Dat
         align="end"
         entries={[
           { type: "item", id: "pdf", label: C.exportPdf, onSelect: () => globalThis.print() },
-          { type: "item", id: "csv", label: C.exportCsv, onSelect: () => downloadCsv(cohort, window, { signals: true }) },
+          { type: "item", id: "csv", label: C.exportCsv, onSelect: () => downloadCsv(cohort, window) },
         ]}
       />
     </div>
   );
 }
 
-/** The order the cards come in: follow-through leads, because it is what a
- *  sponsor has to defend; using and joining sit side by side under it. */
-const CARD_ORDER: QuestionId[] = ["following", "using", "joined"];
+/** The order the cards come in: what they sent leads, because it is what an
+ *  admin has to defend; using and joining sit side by side under it. */
+const CARD_ORDER: MvpQuestionId[] = ["following", "using", "joined"];
 
-/** Shares drawn as well as said: a ring for joining against the size
- *  expected, bars for the lead share of follow-through and for setting up. */
-const METERS: Partial<Record<DataPointId, "ring" | "bar">> = {
-  // A ring, not a bar, so it doesn't read as time passing: done, and the rest still to do.
-  "follow-through": "ring",
-  invites: "ring",
+/** Shares drawn as well as said: rings for pitches sent, for joining against
+ *  the size expected, and for setting up. */
+const METERS: Partial<Record<MvpPointId, "ring" | "bar">> = {
+  // A ring, not a bar, so it doesn't read as time passing: sent, and the rest still in Upcoming.
+  sent: "ring",
+  joined: "ring",
   // A ring too, so Getting started's two figures read alike.
-  onboarding: "ring",
+  positioning: "ring",
 };
 
 /** One question as a card: its heading and one-sentence answer, its figures
@@ -224,44 +233,43 @@ function QuestionCard({
   children,
 }: {
   cohort: Cohort;
-  question: QuestionId;
+  question: MvpQuestionId;
   window: DateRange;
   children?: React.ReactNode;
 }) {
-  const answer = answerFor(cohort, question, window);
-  const points = QUESTION_POINTS[question];
+  const answer = mvpAnswerFor(cohort, question, window);
+  const points = MVP_QUESTION_POINTS[question];
   const hero = question === "following";
-  const split = hero ? followSplit(cohort, window) : undefined;
+  const split = hero ? sentSplit(cohort, window) : undefined;
   const figures = points.map((id, i) => {
-    const figure = figureFor(cohort, id, window);
-    // No Filling in tag here: a young window shows as it
-    // is. Followed through's definition says recent actions still have time.
-    const shown: typeof figure = figure.state === "filling" ? { ...figure, state: "shown", note: undefined } : figure;
+    const shown = mvpFigureFor(cohort, id, window);
     const row = (hero && i > 0) || question === "using";
     // A row's definition says "since the program launched" itself, so its
     // detail stays short.
-    const sinceLaunch = DATA_POINTS[id].sinceLaunch && shown.detail && !row && question !== "joined";
+    const sinceLaunch = MVP_POINTS[id].sinceLaunch && shown.detail && !row && question !== "joined";
+    const direction = mvpDirectionFor(cohort, id, window);
     return (
       <CohortFigure
         key={id}
         figure={sinceLaunch ? { ...shown, detail: C.sinceLaunch(shown.detail!) } : shown}
         size={i === 0 ? "lg" : "md"}
-        direction={directionFor(cohort, id, window)}
+        direction={direction}
+        directionLabel={direction ? MVP_DIRECTION_COPY[id]?.[direction] : undefined}
         meter={METERS[id]}
         // In the hero, the figures after the first are rows: the number on
         // the left, its words to the right.
         // Staying with it's two figures are rows too.
         className={row ? "ent-tile" : undefined}
         layout={row ? "row" : "stack"}
-        brief={C.briefs[id] ?? DATA_POINTS[id].brief}
+        brief={MVP_POINTS[id].brief}
       >
         {hero && i === 0 && split && shown.state !== "suppressed" ? (
           <ul className="ent-follow-key" aria-hidden="true">
             <li className="ent-follow-key__done">
-              <b>{C1_COPY.followKey.count(split.done)}</b> {C1_COPY.followKey.done}
+              <b>{split.sent.toLocaleString("en-US")}</b> {M.sentKey.sent}
             </li>
             <li className="ent-follow-key__open">
-              <b>{C1_COPY.followKey.count(split.open)}</b> {C1_COPY.followKey.open(split.allOpen)}
+              <b>{split.waiting.toLocaleString("en-US")}</b> {M.sentKey.waiting}
             </li>
           </ul>
         ) : null}
@@ -271,7 +279,7 @@ function QuestionCard({
   const lead = (
     <div className="ent-card__lead">
       <h2 className="ent-card__heading" id={`q-${question}`}>
-        {C.questions[question]}
+        {M.questions[question]}
       </h2>
       {/* Getting started's line repeated its figures; the chain says it. */}
       {answer && question !== "joined" ? <p className="ent-card__answer">{answer}</p> : null}
@@ -279,7 +287,7 @@ function QuestionCard({
   );
   // Getting started as the joining chain, once Set up can be shown
   //; below the minimum its rings stay, Set up locked.
-  const chain = question === "joined" && figureFor(cohort, "onboarding", window).state !== "suppressed";
+  const chain = question === "joined" && mvpFigureFor(cohort, "positioning", window).state !== "suppressed";
   return (
     <section className={`ent-card ent-card--${question}`} aria-labelledby={`q-${question}`}>
       {hero ? (
@@ -331,7 +339,7 @@ function JoiningChain({ cohort }: { cohort: Cohort }) {
         </li>
         <li>
           <span className="ent-chain__value">{n(setUp)}</span>
-          <span className="ent-chain__name">{K.setUp}</span>
+          <span className="ent-chain__name">{M.chain.setUp}</span>
           <span className="ent-chain__of">{K.ofJoined(pct(setUp, joined))}</span>
         </li>
       </ol>
@@ -341,16 +349,16 @@ function JoiningChain({ cohort }: { cohort: Cohort }) {
         <i className="ent-chain__part ent-chain__part--not-yet" style={{ flex: Math.max(0, expected - joined) }} />
       </div>
       <ul className="ent-chain__key" aria-hidden="true">
-        <li className="ent-chain__key--set-up">{K.keySetUp(setUp)}</li>
-        <li className="ent-chain__key--joined">{K.keyJoined(Math.max(0, joined - setUp))}</li>
+        <li className="ent-chain__key--set-up">{M.chain.keySetUp(setUp)}</li>
+        <li className="ent-chain__key--joined">{M.chain.keyJoined(Math.max(0, joined - setUp))}</li>
         <li className="ent-chain__key--not-yet">{K.keyNotYet(Math.max(0, expected - joined))}</li>
       </ul>
       <div className="ent-chain__defs">
         <p>
-          <b>{DATA_POINTS.invites.label}</b> · {K.joinedDef}
+          <b>{MVP_POINTS.joined.label}</b> · {K.joinedDef}
         </p>
         <p>
-          <b>{DATA_POINTS.onboarding.label}</b> · {K.setUpDef}
+          <b>{MVP_POINTS.positioning.label}</b> · {M.chain.setUpDef}
         </p>
       </div>
     </div>
@@ -358,62 +366,61 @@ function JoiningChain({ cohort }: { cohort: Cohort }) {
 }
 
 /**
- * Are they being seen?: signals, what
- * participants put out in the world, as a third card in the row. A ring for
- * any channel, then the channels with at least the minimum of people behind
- * them; the rest are named together and held back, since a public signal
- * could otherwise be searched for and point to one person.
+ * Showing up in the world: the Signal Picture's six signals, whose number went
+ * up, as a card in the row. A ring for any signal, then the signals with at
+ * least the minimum of people behind them; the rest are named together and
+ * held back, since a public signal could otherwise be searched for and point
+ * to one person.
  */
 function SeenCard({ cohort, window }: { cohort: Cohort; window: DateRange }) {
-  const seen = seenFor(cohort, window);
+  const seen = mvpSeenFor(cohort, window);
+  const S = MVP_SEEN_COPY;
   return (
     <section className="ent-card ent-card--seen" aria-labelledby="q-seen">
       <div className="ent-card__lead">
         <h2 className="ent-card__heading" id="q-seen">
-          {SEEN_COPY.heading}
+          {S.heading}
         </h2>
-        {seen ? <p className="ent-card__answer">{SEEN_COPY.answer(window)}</p> : null}
+        {seen ? <p className="ent-card__answer">{S.answer(window)}</p> : null}
       </div>
       {seen ? (
         <>
-          {/* Laid out as the page's other rings: the
-              ring, then its words beside it, the count now shown. */}
           <div className="cohort-figure cohort-figure--md cohort-figure--ring ent-seen__any">
-            <p className="cohort-figure__label">{SEEN_COPY.ring}</p>
+            <p className="cohort-figure__label">{S.ring}</p>
             <p className="cohort-figure__ringed">
               <Meter kind="ring" fraction={seen.any.fraction}>
                 <span className="cohort-figure__value">{seen.any.value}</span>
               </Meter>
               <span className="cohort-figure__detail">{seen.any.detail}</span>
             </p>
-            <p className="cohort-figure__brief">{SEEN_COPY.brief}</p>
+            <p className="cohort-figure__brief">{S.brief}</p>
           </div>
-          <ul className="ent-seen__channels" aria-label={SEEN_COPY.listLabel}>
-            {seen.shown.map((channel) => (
-              <li key={channel.label}>
-                <span>{channel.label}</span>
+          <ul className="ent-seen__channels" aria-label={S.listLabel}>
+            {seen.shown.map((signal) => (
+              <li key={signal.label}>
+                <span>{signal.label}</span>
                 <span className="ent-seen__count">
-                  <strong>{channel.value}</strong> {channel.of}
+                  <strong>{signal.value}</strong> {signal.of}
                 </span>
               </li>
             ))}
-            {seen.hidden.length > 0 ? (
+            {seen.hidden ? (
               <li className="ent-seen__hidden">
-                <span>{SEEN_COPY.hidden(seen.hidden)}</span>
+                <span>{seen.hidden}</span>
                 <span className="ent-seen__count">
                   <Icon name="lock" size={16} />
-                  {SEEN_COPY.fewer}
-                  <span className="u-visually-hidden">: {SEEN_COPY.fewerLabel}</span>
+                  {S.fewer}
+                  <span className="u-visually-hidden">: {S.fewerLabel}</span>
                 </span>
               </li>
             ) : null}
           </ul>
-          <p className="ent-seen__note">{SEEN_COPY.note}</p>
+          <p className="ent-seen__note">{S.note}</p>
         </>
       ) : (
         <p className="ent-seen__locked">
           <Icon name="lock" size={16} />
-          {SEEN_COPY.hiddenAll}
+          {S.hiddenAll}
         </p>
       )}
     </section>
@@ -421,31 +428,26 @@ function SeenCard({ cohort, window }: { cohort: Cohort; window: DateRange }) {
 }
 
 /**
- * Ready for what's next: the readiness pulse, a card of
- * its own under the opening, before the measures. The cohort's
- * average answer at the start and now, and the spread of both. Hidden until
- * the minimum have answered twice; not tied to the dates chosen.
+ * How their career feels: the weekly check-in's "How are you feeling about
+ * your career right now?", a card of its own under the opening, before the
+ * measures. The same people's answers when they started and now, Bad to Good.
+ * Hidden until the minimum have answered twice; not tied to the dates chosen.
  */
-function ReadinessCard({ cohort }: { cohort: Cohort }) {
-  const ready = readinessFor(cohort);
-  if (!ready) return null;
-  const R = READINESS_COPY;
+function CareerCard({ cohort }: { cohort: Cohort }) {
+  const career = careerFor(cohort);
+  if (!career) return null;
+  const R = CAREER_COPY;
   return (
-    <section className="ent-card ent-card--readiness" aria-labelledby="q-readiness">
-      {/* The card's anatomy: the heading with who
-          answered across from it, the answers start against now, then the
-          definition at its foot. The opening already says how many feel
-          more ready, so the card doesn't say it again, and the average
-          gives way to the answers themselves. */}
+    <section className="ent-card ent-card--readiness" aria-labelledby="q-career">
       <div className="ent-readiness__top">
-        <h2 className="ent-card__heading" id="q-readiness">
+        <h2 className="ent-card__heading" id="q-career">
           {R.heading}
         </h2>
-        {ready.state === "shown" ? <p className="ent-readiness__answered">{R.answered(ready.answered, cohort.activated)}</p> : null}
+        {career.state === "shown" ? <p className="ent-readiness__answered">{R.answered(career.answered, cohort.activated)}</p> : null}
       </div>
-      {ready.state === "shown" ? (
+      {career.state === "shown" ? (
         <>
-          <ReadinessBars start={ready.start!.spread} now={ready.now!.spread} />
+          <ReadinessBars start={career.start!} now={career.now!} scale={R.scale} groupLabel={R.groupLabel} />
           <p className="ent-readiness__brief">{R.brief}</p>
         </>
       ) : (
@@ -461,15 +463,17 @@ function ReadinessCard({ cohort }: { cohort: Cohort }) {
 /** The dashboard: the story in order, the four measures as cards, and the
  *  page closing on who is still to join, with the cohort's code. */
 function Dashboard({ controls, headingRef }: { controls: CohortControls; headingRef?: React.Ref<HTMLHeadingElement> }) {
-  const cohort = controls.cohort!;
-  // The dates chosen: this week to start with.
-  const [choice, setChoice] = useState<DateRange>(DEFAULT_RANGE);
+  // The cohort as this Monday's update shows it, through the Sunday before.
+  const view = useMemo(() => weeklyView(controls.cohort!), [controls.cohort]);
+  const cohort = view.cohort;
+  // The dates chosen: the last week covered, to start with.
+  const [choice, setChoice] = useState<DateRange>(MVP_DEFAULT_RANGE);
   const window = resolveRange(choice, cohort);
   const above = isAboveMinimum(cohort, window);
 
   return (
     <>
-      <CohortHeader cohort={cohort} window={window} headingRef={headingRef} />
+      <CohortHeader cohort={cohort} window={window} updatedOn={view.updatedOn} lateFor={view.lateFor} headingRef={headingRef} />
 
       {/* Still filling changes how the whole page reads: a light blue band right under the header. */}
       {!above ? (
@@ -507,7 +511,7 @@ function Dashboard({ controls, headingRef }: { controls: CohortControls; heading
         {/* The story in the order it happened, before the evidence, as four stats. */}
         <OpeningStats cohort={cohort} window={window} />
 
-        <ReadinessCard cohort={cohort} />
+        <CareerCard cohort={cohort} />
 
         <div className="ent-board">
           {CARD_ORDER.map((question) => (
@@ -522,7 +526,7 @@ function Dashboard({ controls, headingRef }: { controls: CohortControls; heading
                     {/* No shading for the dates: this week's
                         hatching is the one mark, and every week is in navy. */}
                     <WeeklyTrend trend={trendFor(cohort)} height="fill" look="fade" today={cohort.asOf} />
-                    <p className="cohort-figure__brief">{TREND_COPY.brief}</p>
+                    <p className="cohort-figure__brief">{WEEKLY_COPY.trendBrief}</p>
                   </div>
                 ) : null}
               </QuestionCard>
@@ -533,7 +537,7 @@ function Dashboard({ controls, headingRef }: { controls: CohortControls; heading
         {/* The page ends on who is still to come, with the code to bring them
             in: the end of the story, not part of a card. */}
         <section className="ent-close" aria-label={C.closeLabel}>
-          <p className="ent-close__line">{stillToJoin(cohort, window)}</p>
+          <p className="ent-close__line">{mvpStillToJoin(cohort, window)}</p>
           <InviteCode
             layout="compact"
             hideJoined
@@ -550,7 +554,7 @@ function Dashboard({ controls, headingRef }: { controls: CohortControls; heading
         <footer className="ent-page__foot">
           <p className="ent-page__privacy">
             <Icon name="shield" size={16} />
-            {C.footer(comparesWeeks(cohort, window))}
+            {M.footer(mvpComparesWeeks(cohort, window))}
           </p>
         </footer>
 
@@ -630,19 +634,16 @@ function DashboardForCohort({ id }: { id: ReturnType<typeof useShownCohortId> })
 }
 
 /**
- * Admin Dashboard MVP: a copy of the Admin Dashboard, Concept 1b — With readiness, to bring
- * in line with the ExecEngine MVP. The original is archived and stays as it was.
- *
- * Concept 1 with the readiness pulse Eric asked for (2026-10-23): a card
- * under the opening, "Ready for what's next", and a last sentence in the
- * opening. What follows is Concept 1 as it was.
+ * Admin Dashboard MVP: the Admin Dashboard, Concept 1b, brought in line with
+ * the ExecEngine MVP (`mock/admin-mvp.ts`). The archived original stays as it
+ * was. Under the opening, How their career feels, from the weekly check-in.
  *
  * One page that tells the cohort's story: an
  * opening in the order it happened, then four cards, each a measure headed
  * by a statement, opened by one plain sentence and evidenced by its figures,
  * the first set large, each with its definition under it. It ends on who is
  * still to join, with the code. Putting it into practice leads, as the hero,
- * because it is what a sponsor defends to their leadership; Staying with it, Showing up in the world and Getting started
+ * because it is what an admin defends to their leadership; Staying with it, Showing up in the world and Getting started
  * sit side by side under it, with the weekly trend in the first.
  * A sponsor with no cohort yet sees only the setup.
  */

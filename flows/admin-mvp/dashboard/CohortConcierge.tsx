@@ -7,6 +7,7 @@ import { ChatComposer } from "@/components/chat/ChatComposer";
 import { ChatMessage } from "@/components/chat/ChatMessage";
 import { AdvisorWho, ConciergePanel } from "@/components/navigation/ConciergePanel";
 import { ConciergePill } from "@/components/navigation/ConciergePill";
+import { MVP_ASSISTANT_PROMPTS } from "@/mock/admin-mvp";
 import { ASSISTANT_COPY, type Cohort, type DateRange } from "@/mock/enterprise";
 import { AnswerText } from "../AnswerText";
 import { useAssistant } from "../useAssistant";
@@ -142,7 +143,7 @@ export function CohortConcierge({ cohort, window }: { cohort: Cohort; window: Da
                             {C.startTitle}
                           </h2>
                           <ul className="concierge-suggest">
-                            {C.prompts.dashboard.map((prompt) => (
+                            {MVP_ASSISTANT_PROMPTS.dashboard.map((prompt) => (
                               <li key={prompt.label}>
                                 <button type="button" className="concierge-suggest__item" onClick={() => assistant.ask(prompt.label, prompt.key)}>
                                   {prompt.label}
