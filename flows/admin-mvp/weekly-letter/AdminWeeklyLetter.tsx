@@ -9,19 +9,25 @@ import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { useCohortId } from "@/lib/cohort-store";
 import {
+  MVP_LETTER_COPY as L,
+  MVP_LETTER_DEFINITIONS,
+  MVP_POINTS,
+  careerFor,
+  mvpCountsIn,
+  mvpFigureFor,
+  mvpSignalsIn,
+} from "@/mock/admin-mvp";
+import {
   C3_COPY,
-  DATA_POINTS,
   ENTERPRISE_COPY,
   LATE_COPY,
   firstIssueOn,
-  figureFor,
   isAboveMinimum,
   letterIssues,
   programDay,
   whatMoved,
   type Cohort,
   type CohortId,
-  type DataPointId,
   type LetterIssue,
 } from "@/mock/enterprise";
 import { downloadCsv } from "../downloadCsv";
@@ -31,8 +37,6 @@ import { useCohort, type CohortControls } from "../useCohort";
 const C = C3_COPY;
 const count = new Intl.NumberFormat("en-GB");
 
-/** The definitions in the letter's own order: follow-through, use, joining. */
-const DEFINITION_ORDER: DataPointId[] = ["follow-through", "plans", "artifacts", "loop", "active", "briefing", "invites", "onboarding"];
 const FORM = ENTERPRISE_COPY.form;
 
 /** The foot of every issue: the code, and its tools on request. How many
@@ -66,10 +70,11 @@ function CodeLine({ cohort, controls }: { cohort: Cohort; controls: CohortContro
 /** One Monday's letter. `late` on the latest while this week's has not come. */
 function Issue({ issue, previous, late, headingRef }: { issue: LetterIssue; previous?: LetterIssue; late?: boolean; headingRef: React.Ref<HTMLHeadingElement> }) {
   const { cohort, window } = issue;
-  const c = cohort.byWindow[window];
+  const c = mvpCountsIn(cohort, window);
   const above = isAboveMinimum(cohort, window);
   const moved = whatMoved(issue, previous);
-  const active = figureFor(cohort, "active", window);
+  const active = mvpFigureFor(cohort, "active", window);
+  const career = careerFor(cohort);
 
   return (
     <>
@@ -82,7 +87,7 @@ function Issue({ issue, previous, late, headingRef }: { issue: LetterIssue; prev
       <header className="letter__head">
         <p className="t-eyebrow">{C.eyebrow(issue.number, issue.on)}</p>
         <h1 className="letter__headline" ref={headingRef} tabIndex={-1}>
-          {above ? C.headline(c.actionsCompleted, c.actionsAccepted) : C.headlineHidden(cohort.joined, cohort.expectedSize)}
+          {above ? L.headline(c.pitchesSent, c.pitchesSaved) : C.headlineHidden(cohort.joined, cohort.expectedSize)}
         </h1>
         <p className="letter__covers">{C.covers(programDay(cohort))}</p>
       </header>
@@ -92,7 +97,7 @@ function Issue({ issue, previous, late, headingRef }: { issue: LetterIssue; prev
       {above ? (
         <dl className="letter__numbers" aria-label={C.numbers.label}>
           {[
-            { value: c.actionsCompleted, whole: c.actionsAccepted, label: C.numbers.completed },
+            { value: c.pitchesSent, whole: c.pitchesSaved, label: L.numbers.sent },
             { value: c.active, whole: cohort.activated, label: C.numbers.active(programDay(cohort)) },
             { value: cohort.joined, whole: cohort.expectedSize, label: C.numbers.joined },
           ].map((item) => (
@@ -130,13 +135,14 @@ function Issue({ issue, previous, late, headingRef }: { issue: LetterIssue; prev
 
         {above ? (
           <>
-            <p>{C.following(cohort.planAccepted, c.artifacts, c.artifactsUsed)}</p>
-            <p>{C.using(c.active, active.value ?? "", c.briefingWeekly)}</p>
-            <p>{C.joining(cohort.joined, cohort.expectedSize, cohort.activated)}</p>
+            <p>{L.following(c.drafts, c.draftsOut, mvpSignalsIn(cohort, window).any)}</p>
+            <p>{L.using(c.active, active.value ?? "", c.checkedIn)}</p>
+            <p>{L.joining(cohort.joined, cohort.expectedSize, cohort.activated)}</p>
+            {career?.state === "shown" ? <p>{L.career(career.better!, career.answered)}</p> : null}
           </>
         ) : (
           <>
-            <p>{C.joining(cohort.joined, cohort.expectedSize)}</p>
+            <p>{L.joining(cohort.joined, cohort.expectedSize)}</p>
             <p className="letter__hidden">
               <Icon name="lock" size={16} />
               {C.hidden}
@@ -156,10 +162,10 @@ function Issue({ issue, previous, late, headingRef }: { issue: LetterIssue; prev
       <details className="letter__definitions">
         <summary>{C.definitions}</summary>
         <dl className="letter__definitions-list">
-          {DEFINITION_ORDER.filter((id) => above || id === "invites").map((id) => (
+          {MVP_LETTER_DEFINITIONS.filter((id) => above || id === "joined").map((id) => (
             <div className="letter__definition" key={id}>
-              <dt>{DATA_POINTS[id].label}</dt>
-              <dd>{DATA_POINTS[id].brief}</dd>
+              <dt>{MVP_POINTS[id].label}</dt>
+              <dd>{MVP_POINTS[id].brief}</dd>
             </div>
           ))}
         </dl>
@@ -366,7 +372,7 @@ function LetterPage({ controls }: { controls: CohortControls }) {
             {issue ? <CodeLine cohort={cohort} controls={controls} /> : null}
             <p className="letter__privacy">
               <Icon name="shield" size={16} />
-              {C.privacy}
+              {L.privacy}
             </p>
             {issue ? (
               <DropdownMenu
@@ -392,8 +398,8 @@ function LetterForCohort({ id }: { id: CohortId }) {
 }
 
 /**
- * Admin Dashboard MVP, the weekly letter: a copy of the Admin Dashboard's Concept 3, to bring
- * in line with the ExecEngine MVP. The original is archived and stays as it was.
+ * Admin Dashboard MVP, the weekly letter: the Admin Dashboard's Concept 3, brought in line
+ * with the ExecEngine MVP (`mock/admin-mvp.ts`). The archived original stays as it was.
  *
  * No dashboard. The weekly refresh is the product's rhythm: each Monday an
  * issue, written in the advisor's voice, says how the cohort stands, in

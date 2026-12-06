@@ -17,6 +17,7 @@
  * reviewer can pick, any dates and a late update all hold together without a second set of data.
  */
 import { shortCapsDate } from "@/components/dates";
+import { MAYA, MVP_ORG_NEVER } from "@/mock/account";
 import {
   ENTERPRISE_COPY,
   MIN_COHORT_SIZE,
@@ -695,3 +696,51 @@ export function mvpAssistantAnswer(cohort: Cohort, window: Period, key: MvpAssis
       return `Here’s a note you could send through your own channels:\n\n“${weeksIn(day)}, many of you are already pitching and posting. If you haven’t set your Positioning Statement, now’s a good time, and it stays private: ${sponsor} never sees your Positioning Statement, drafts or pitches.”`;
   }
 }
+
+/* -----------------------------------------------------------------------------
+   THE WEEKLY LETTER
+   -------------------------------------------------------------------------- */
+
+/** The letter's own words, where they differ from the archived letter's. */
+export const MVP_LETTER_COPY = {
+  /** What they sent leads. Below the minimum, only how many joined can be said. */
+  headline: (sent: number, saved: number) => `Participants have sent ${n(sent)} of the ${n(saved)} pitches they saved to Upcoming`,
+  numbers: {
+    sent: "pitches sent",
+  },
+  following: (drafts: number, out: number, signals: number) =>
+    `They wrote ${n(drafts)} drafts in the Workshop and sent or published ${n(out)} of them, and ${n(signals)} added to their Signal Picture. Some pitches aren’t due yet, so this will rise.`,
+  using: (active: number, activeShare: string, checkedIn: number) =>
+    `${n(active)} were active, ${activeShare} of those set up, and ${n(checkedIn)} finished their weekly check-in every week.`,
+  joining: (joined: number, expected: number, setUp?: number) =>
+    setUp === undefined
+      ? `${n(joined)} of the ${n(expected)} leaders you expected have joined so far.`
+      : `${n(joined)} of the ${n(expected)} leaders you expected have joined, and ${n(setUp)} have set their Positioning Statement.`,
+  career: (better: number, answered: number) => `${n(better)} of the ${n(answered)} who answered feel better about their career than when they started.`,
+  privacy: "Totals for the whole cohort. You never see a participant, their Positioning Statement, drafts, pitches or Signal Picture.",
+} as const;
+
+/** The definitions in the letter's own order: what they sent, use, joining. */
+export const MVP_LETTER_DEFINITIONS: readonly MvpPointId[] = ["sent", "drafts", "out", "active", "checked-in", "joined", "positioning"];
+
+/* -----------------------------------------------------------------------------
+   WHAT THE ADMIN CAN SEE: PROFILE AND LOGIN
+   -------------------------------------------------------------------------- */
+
+const sentence = (parts: readonly string[]) => parts.map((part) => `${part.charAt(0).toUpperCase()}${part.slice(1)}.`).join(" ");
+
+/** What you can see, in the profile and behind the login's Learn more. What participants are
+ *  told is quoted from their own Profile, so the two can't drift apart. */
+export const MVP_PRIVACY_COPY = {
+  points: [
+    "Totals for the whole cohort. Never a participant, their Positioning Statement, drafts, pitches or Signal Picture.",
+    `Every figure stays hidden until ${MIN_COHORT_SIZE} or more participants are active in the dates you choose.`,
+    `A signal in the Signal Picture shows only when ${MIN_COHORT_SIZE} or more are behind it.`,
+    "Figures update every Monday.",
+    "Exports carry the same totals, with no row for any person.",
+  ],
+  told: "What participants are told, in their own Profile:",
+  quote: `What it sees: ${sentence(MAYA.org?.sees ?? [])} What stays private: ${sentence(MVP_ORG_NEVER)}`,
+  /** The one serif line on the login's dark panel. */
+  loginQuote: "See how your leaders are showing up in the world.",
+} as const;

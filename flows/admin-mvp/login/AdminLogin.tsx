@@ -28,7 +28,7 @@ import {
   type Provider,
   type ProviderAccount,
 } from "@/mock/login";
-import { PROFILE_COPY } from "@/mock/profile";
+import { MVP_PRIVACY_COPY as P } from "@/mock/admin-mvp";
 import { SPONSOR_LOGIN_COPY as C, SPONSOR_PROVIDER_ACCOUNTS } from "@/mock/sponsor-login";
 
 /**
@@ -143,13 +143,13 @@ export function AdminLogin() {
       return (
         <DetailPanel heading={C.private.heading} headingId="sponsor-login-sheet-heading" onClose={() => setSheet(null)}>
           <ul className="sponsor-profile__points">
-            {C.private.points.map((point) => (
+            {P.points.map((point) => (
               <li key={point}>{point}</li>
             ))}
           </ul>
           <p className="sponsor-profile__told">
-            {C.private.told}
-            <q>{PROFILE_COPY.organization.member(SPONSOR_PERSON.org)}</q>
+            {P.told}
+            <q>{P.quote}</q>
           </p>
           <Button variant="secondary" fullWidth onClick={() => setSheet(null)}>
             {C.private.close}
@@ -340,7 +340,7 @@ export function AdminLogin() {
   return (
     <>
       <WelcomeSplit
-        quote={C.quote}
+        quote={P.loginQuote}
         suffix={C.suffix}
         eyebrow={view.eyebrow}
         title={view.title}

@@ -10,7 +10,7 @@ import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { conceptHref } from "@/lib/manifest";
 import { SPONSOR_PERSON, SPONSOR_PROFILE_COPY as C, abbrevDate, programDay } from "@/mock/enterprise";
-import { PROFILE_COPY } from "@/mock/profile";
+import { MVP_PRIVACY_COPY as P } from "@/mock/admin-mvp";
 import { useCohort, useShownCohortId } from "../useCohort";
 
 /** The dashboard concept chosen. */
@@ -226,13 +226,13 @@ export function AdminProfile() {
           {section === "privacy" ? (
             <div className="card sponsor-profile__privacy">
               <ul className="sponsor-profile__points">
-                {C.privacy.points.map((point) => (
+                {P.points.map((point) => (
                   <li key={point}>{point}</li>
                 ))}
               </ul>
               <p className="sponsor-profile__told">
-                {C.privacy.told}
-                <q>{PROFILE_COPY.organization.member(SPONSOR_PERSON.org)}</q>
+                {P.told}
+                <q>{P.quote}</q>
               </p>
             </div>
           ) : null}
