@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import { conceptHref } from "@/lib/manifest";
 import { PROFILE_LINK_COPY as C, SPONSOR_PERSON } from "@/mock/enterprise";
 
-/** The sponsor profile. */
+/** The admin profile: the Admin Dashboard MVP's on its pages, the archived one elsewhere. */
 const PROFILE = conceptHref("sponsor-profile", "concept-1");
+const MVP_PROFILE = conceptHref("admin-mvp", "profile");
 
 export interface ProfileLinkProps {
   person?: { name: string; initials: string };
@@ -23,11 +24,12 @@ export interface ProfileLinkProps {
  */
 export function ProfileLink({ person = SPONSOR_PERSON, demo, className }: ProfileLinkProps) {
   const pathname = usePathname();
-  const current = demo === "current" || pathname === PROFILE;
+  const href = pathname?.startsWith("/admin-mvp/") ? MVP_PROFILE : PROFILE;
+  const current = demo === "current" || pathname === href;
   const state = demo && demo !== "current" ? `is-${demo}` : null;
   return (
     <Link
-      href={PROFILE}
+      href={href}
       className={["profile-link", state, className].filter(Boolean).join(" ")}
       aria-current={current ? "page" : undefined}
       title={C.title}

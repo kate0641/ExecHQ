@@ -20,6 +20,10 @@ import { EnterpriseConcept1b } from "./enterprise/concept-1b";
 import { EnterpriseConcept3 } from "./enterprise/concept-3";
 import { SponsorProfileConcept1 } from "./sponsor-profile/concept-1";
 import { SponsorLoginConcept1 } from "./sponsor-login/concept-1";
+import { AdminDashboard } from "./admin-mvp/dashboard";
+import { AdminWeeklyLetter } from "./admin-mvp/weekly-letter";
+import { AdminProfile } from "./admin-mvp/profile";
+import { AdminLogin } from "./admin-mvp/login";
 // ExecEngine Lite: its own copy of each page, to cut down without touching
 // the real ones.
 import { LiteOnboarding } from "./lite/onboarding";
@@ -78,6 +82,10 @@ const BUILT_CONCEPTS: Record<string, ReactElement> = {
   "enterprise/concept-3": <EnterpriseConcept3 />,
   "sponsor-profile/concept-1": <SponsorProfileConcept1 />,
   "sponsor-login/concept-1": <SponsorLoginConcept1 />,
+  "admin-mvp/dashboard": <AdminDashboard />,
+  "admin-mvp/weekly-letter": <AdminWeeklyLetter />,
+  "admin-mvp/profile": <AdminProfile />,
+  "admin-mvp/login": <AdminLogin />,
 };
 
 /** ExecEngine Lite's own pages, apart from the built concepts so the

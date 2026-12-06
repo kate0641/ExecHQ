@@ -109,7 +109,7 @@ export function getHubPage(key: HubPageKey): HubPage {
 
 /** The pages to review now, one row each in one table (option C, Kate 3 Dec): the page's name as its
  *  link, one line on what it is, its status and its interaction spec. Grouped as the ExecEngine MVP,
- *  then the Admin Dashboard. Each row names a concept in the manifest; its status and link
+ *  then the Admin Dashboard MVP. Each row names a concept in the manifest; its status and link
  *  come from there. `spec` is the flow whose spec it has, if any. The hub's table and the dock's
  *  panel both read this list. */
 export const CURRENT_PAGES: readonly {
@@ -124,12 +124,12 @@ export const CURRENT_PAGES: readonly {
     ],
   },
   {
-    title: "Admin Dashboard",
+    title: "Admin Dashboard MVP",
     rows: [
-      { flow: "enterprise", concept: "concept-1b", name: "Admin Dashboard", line: "What the program admin sees: the cohort, never a person.", spec: "enterprise" },
-      { flow: "enterprise", concept: "concept-3", name: "The weekly letter", line: "The dashboard as a Monday letter instead." },
-      { flow: "sponsor-profile", concept: "concept-1", name: "Admin profile", line: "The admin\u2019s own account, from the dashboard\u2019s header.", spec: "sponsor-profile" },
-      { flow: "sponsor-login", concept: "concept-1", name: "Admin login", line: "How an admin gets back in: emailed code, Google or Apple.", spec: "sponsor-login" },
+      { flow: "admin-mvp", concept: "dashboard", name: "Admin Dashboard", line: "What the program admin sees: the cohort, never a person." },
+      { flow: "admin-mvp", concept: "weekly-letter", name: "The weekly letter", line: "The dashboard as a Monday letter instead." },
+      { flow: "admin-mvp", concept: "profile", name: "Admin profile", line: "The admin\u2019s own account, from the dashboard\u2019s header." },
+      { flow: "admin-mvp", concept: "login", name: "Admin login", line: "How an admin gets back in: emailed code, Google or Apple." },
     ],
   },
 ];

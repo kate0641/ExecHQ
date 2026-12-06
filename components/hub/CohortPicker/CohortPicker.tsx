@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { ToggleGroup } from "@/components/form/ToggleGroup";
-import { getFlow, realPathFor } from "@/lib/manifest";
+import { conceptSource, getConcept, realPathFor } from "@/lib/manifest";
 import { Icon } from "@/components/primitives/Icon";
 import { selectCohort, setUpdateLate, useCohortId, useUpdateLate } from "@/lib/cohort-store";
 import { COHORTS, COHORT_CHOICES, COHORT_IDS, weekBefore, type CohortId } from "@/mock/enterprise";
@@ -19,7 +19,10 @@ import { COHORTS, COHORT_CHOICES, COHORT_IDS, weekBefore, type CohortId } from "
  */
 export function CohortPicker() {
   const pathname = realPathFor(usePathname());
-  const flow = getFlow(pathname.split("/")[1] ?? "");
+  const [, flowSlug = "", conceptSlug = ""] = pathname.split("/");
+  const match = getConcept(flowSlug, conceptSlug);
+  // A copied page takes the chrome of the page it starts from (the admin login's is minimal).
+  const flow = match ? conceptSource(match.flow, match.concept)?.flow : undefined;
   const cohort = useCohortId();
   const late = useUpdateLate();
 

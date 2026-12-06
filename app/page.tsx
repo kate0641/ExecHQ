@@ -21,7 +21,7 @@ export const metadata = {
 /**
  * The file hub — the prototype's home base.
  *
- * What is current comes first: the ExecEngine MVP and the Admin Dashboard,
+ * What is current comes first: the ExecEngine MVP and the Admin Dashboard MVP,
  * with their specs, and any brief or note not archived. Then the way in to the showroom's rooms where the
  * showroom is built (where it is not, that section is left out rather than
  * linking to pages that 404). Everything archived (`archivedOn`) sits behind
@@ -169,7 +169,7 @@ export default function HubPage() {
       page="hub"
       intro={
         <p>
-          The ExecEngine MVP and the Admin Dashboard, then the showroom.
+          The ExecEngine MVP and the Admin Dashboard MVP, then the showroom.
           Everything from before is in the archive at the foot of the page.
           Everything is declared in <code>prototype.config.ts</code>, and nothing here talks to a
           network.
@@ -181,7 +181,7 @@ export default function HubPage() {
           Flows and pages
         </h2>
         <p className="hub__section-intro t-measure">
-          Click a page&rsquo;s name to open it. The ExecEngine MVP, then the Admin Dashboard.
+          Click a page&rsquo;s name to open it. The ExecEngine MVP, then the Admin Dashboard MVP.
         </p>
         <PageTable specs={specs} />
       </section>

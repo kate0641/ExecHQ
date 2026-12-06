@@ -347,6 +347,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "enterprise",
+      archivedOn: "2026-12-06",
       // Renamed from Enterprise Dashboard (Kate, 2026-10-26); the route stays.
       title: "Admin Dashboard",
       sprint: 5,
@@ -375,6 +376,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "sponsor-profile",
+      archivedOn: "2026-12-06",
       // Renamed from Sponsor profile (Kate, 2026-10-26); the route stays.
       title: "Admin profile",
       sprint: 5,
@@ -395,6 +397,7 @@ export const prototypeConfig: PrototypeConfig = {
     },
     {
       slug: "sponsor-login",
+      archivedOn: "2026-12-06",
       // Renamed from Sponsor login (Kate, 2026-10-26); the route stays.
       title: "Admin login",
       sprint: 5,
@@ -474,6 +477,46 @@ export const prototypeConfig: PrototypeConfig = {
           title: "ExecEngine MVP",
           summary:
             "Home and the five sections on one page. The desktop has the Main Hub's rail with Home first; the tablet and phone have Erik's menu. Her initials at the top right open Profile at every size. Home is Erik's at every size. Presence puts her Positioning Statement on top, with a dotted road from today to where she's headed, over the Signal Picture and Who you are. Insights is Erik's feed on the phone and the Main Hub's cards on the desktop, with his filters and times. The Workshop is Erik's. The Content Library has his Drafts, Awaiting Feedback and Logged as tabs, with a reading pane on the desktop. What she saves is kept in one place for both.",
+        },
+      ],
+    },
+    {
+      // The Admin Dashboard, admin profile, admin login and weekly letter, copied to bring in line
+      // with the ExecEngine MVP. The originals are archived and stay as they were.
+      slug: "admin-mvp",
+      title: "Admin Dashboard MVP",
+      sprint: 6,
+      chrome: "enterprise",
+      webOnly: true,
+      description:
+        "What the client's program admin sees, brought in line with the ExecEngine MVP: the dashboard, the weekly letter, the admin's profile and the login. Copies of the Admin Dashboard's pages, still as they were. Web only.",
+      concepts: [
+        {
+          slug: "dashboard",
+          title: "Admin Dashboard",
+          summary:
+            "A copy of the Admin Dashboard, Concept 1b — With readiness: the cohort's story in four measures, at cohort level only, never a person.",
+        },
+        {
+          slug: "weekly-letter",
+          title: "The weekly letter",
+          savedFor: "V2",
+          summary:
+            "A copy of the Admin Dashboard's Concept 3: each Monday an issue in the advisor's voice in place of a dashboard. Saved for V2, as the original was.",
+        },
+        {
+          slug: "profile",
+          title: "Admin profile",
+          summary:
+            "A copy of the Admin profile, Concept 1 — Sections: Your details, Your cohort and What you can see, with Sign out.",
+        },
+        {
+          // Takes the Admin login's chrome: no header, the minimal frame.
+          slug: "login",
+          title: "Admin login",
+          from: { flowSlug: "sponsor-login", conceptSlug: "concept-1" },
+          summary:
+            "A copy of the Admin login, Concept 1 — Work email: an emailed code, Google or Apple.",
         },
       ],
     },
