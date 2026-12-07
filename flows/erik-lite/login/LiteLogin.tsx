@@ -380,6 +380,8 @@ export function LiteLogin() {
         compact={screen !== "sign-in"}
         stackOnTablet
         centred
+        // Erik Lite (Erik, 4 Dec): on web, one centred screen, not split (styles/app.css, .erik-login).
+        className="erik-login"
         overlay={
           screen === "inbox" && arrived && sheet === null ? (
             <div className="login__notification">

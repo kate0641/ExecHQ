@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ComponentProps, type CSSProperties } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type ComponentProps, type CSSProperties } from "react";
 import { Input } from "@/components/form/Input";
 import { GuidePage } from "@/components/onboarding/GuidePage";
 import { Button } from "@/components/primitives/Button";
@@ -8,7 +8,8 @@ import { Icon } from "@/components/primitives/Icon";
 import { FIRST_DIRECTIONS, MORE_DIRECTIONS } from "./directions";
 import { NorthStarAgent } from "./NorthStarAgent";
 import { AGENT_QUESTIONS } from "./deeper-questions";
-import { MOMENT_MS, NorthStarMoment } from "./NorthStarMoment";
+import { LiteSteps } from "./LiteSteps";
+import { POSITIONING_MOMENT_MS, PositioningMoment } from "./PositioningMoment";
 import { readFor, sharpenedFor } from "./north-read";
 import { saveProfileFiles } from "@/flows/erik-lite/profile-files";
 
@@ -101,13 +102,35 @@ function StageNav({
 
 /** The map in the dark header: where she is, the line, where she is going. Decorative: each
  *  screen's title says the same thing in words. */
-function NorthMap() {
+/** Erik Lite (Erik, 4 Dec): the header's map, the trail to an X from Building your Positioning
+ *  Statement, in place of two dots on a straight line. The intro shows it still: the start, the
+ *  trail and the X. Where you are now pulses the start. Where you want to go draws the trail from
+ *  the start, then pulses the X. Drawn at this size; the SVG scales with the header. */
+const TRAIL_W = 240;
+const TRAIL_H = 56;
+const TRAIL_PATH = "M10 44 C40 46 44 22 78 22 S118 40 140 30 S176 8 222 12";
+const TRAIL_START = { x: 10, y: 44 };
+const TRAIL_END = { x: 222, y: 12 };
+const TRAIL_ARM = 6;
+
+function TrailMap({ stage }: { stage: Stage }) {
+  const mask = `trail-map-${useId().replace(/:/g, "")}`;
   return (
-    <div className="north-map" aria-hidden="true">
-      <span className="north-map__dot north-map__dot--from" />
-      <span className="north-map__line" />
-      <span className="north-map__dot north-map__dot--to" />
-    </div>
+    <svg className={`trail-map trail-map--${stage}`} viewBox={`0 0 ${TRAIL_W} ${TRAIL_H}`} aria-hidden="true">
+      <defs>
+        <mask id={mask} maskUnits="userSpaceOnUse" x={0} y={0} width={TRAIL_W} height={TRAIL_H}>
+          <path className="trail-map__reveal" d={TRAIL_PATH} pathLength={1} />
+        </mask>
+      </defs>
+      <path className="trail-map__trail" d={TRAIL_PATH} mask={`url(#${mask})`} />
+      <circle className="trail-map__pulse trail-map__pulse--start" cx={TRAIL_START.x} cy={TRAIL_START.y} r={5} />
+      <circle className="trail-map__start" cx={TRAIL_START.x} cy={TRAIL_START.y} r={5} />
+      <circle className="trail-map__pulse trail-map__pulse--end" cx={TRAIL_END.x} cy={TRAIL_END.y} r={8} />
+      <g className="trail-map__x">
+        <line x1={TRAIL_END.x - TRAIL_ARM} y1={TRAIL_END.y - TRAIL_ARM} x2={TRAIL_END.x + TRAIL_ARM} y2={TRAIL_END.y + TRAIL_ARM} />
+        <line x1={TRAIL_END.x + TRAIL_ARM} y1={TRAIL_END.y - TRAIL_ARM} x2={TRAIL_END.x - TRAIL_ARM} y2={TRAIL_END.y + TRAIL_ARM} />
+      </g>
+    </svg>
   );
 }
 
@@ -363,8 +386,11 @@ const COPY = {
   cta: "Continue",
   /** While ExecEngine writes her north star, after Continue. */
   /** Under her statement: into her plan. */
-  /** Erik Lite (Erik, 3 Dec): under the statement, Previous to where she wants to go, and Looks Good. */
-  start: "Looks Good",
+  /** Erik Lite: under the statement, Rework to where she wants to go, and Ready to Go (Erik, 4 Dec;
+   *  it was Looks Good). */
+  start: "Ready to Go",
+  /** Erik Lite (Erik, 4 Dec): beside it, back to where she wants to go, to rework her answers. */
+  rework: "Rework",
   /** Her resume, on the page with the two questions (Kate, 2 Dec), not asked in the conversation. */
   resume: {
     ask: "Upload (optional)",
@@ -409,6 +435,12 @@ const COPY = {
   },
   statement: {
     label: "Your Positioning Statement",
+    editName: "Edit your Positioning Statement",
+    /** Her role under the statement, as Presence shows it (Erik, 4 Dec). */
+    today: "Today",
+    aspired: "Aspired role",
+    notAdded: "Not added",
+    files: "Your resume and LinkedIn",
     usesLabel: "What it does",
     uses: [
       "Steers your plan: what you work on each day, and what ExecEngine brings you.",
@@ -443,7 +475,8 @@ function reducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: NorthStarAnswers) => void }) {
+/** `steps`: the labelled progress across the top (Erik, 4 Dec); left off when she changes it later. */
+export function NorthStar({ frame, onDone, steps = false }: { frame: Frame; onDone: (answers: NorthStarAnswers) => void; steps?: boolean }) {
   // The two questions, open together; then the advisor's conversation.
   const [talking, setTalking] = useState(false);
   // Erik Lite: the intro, then where she is now, then where she wants to go.
@@ -509,7 +542,7 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
     setStep("gathered");
     if (reducedMotion()) return land();
     setThinking(true);
-    landTimer.current = window.setTimeout(land, MOMENT_MS);
+    landTimer.current = window.setTimeout(land, POSITIONING_MOMENT_MS);
   }
 
   /** A stand-in for the file picker: the prototype reads nothing, so choosing "attaches" the next sample. */
@@ -574,7 +607,7 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
     setShaped(text);
     setStep("done");
   }
-  /** Previous: back to where she wants to go, with her answers as she left them. */
+  /** Rework (was Previous): back to where she wants to go, with her answers as she left them. */
   function goBack() {
     setTalking(false);
     setStep("gathered");
@@ -669,12 +702,17 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
               label={COPY.start}
               onNext={() => onDone({ role, direction, source, deeper, resume, statement })}
               onPrevious={goBack}
+              previousLabel={COPY.rework}
             />
           ),
         }
       : {};
 
   return (
+    <>
+    {/* Positioning Statement: the intro and where she is now; Your Future: where she wants to go,
+        and the statement it builds. */}
+    {steps ? <LiteSteps at={talking || stage === "go" ? 2 : 1} /> : null}
     <GuidePage
       // A new screen remounts, so its head and body fly in from the right. The key comes before
       // the spread, or React reads the children as an unkeyed list.
@@ -685,12 +723,13 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
       // Before Continue the body copy is drawn under the map, below the headline (headFoot).
       lede={talking ? COPY.lede : undefined}
       // Erik Lite: after Continue, no dark header; the north star's box is the screen.
-      className={talking ? "north north--stated" : `north north--${stage}`}
+      // erik-north: full-bleed and larger on web (Erik, 4 Dec).
+      className={talking ? "north erik-north north--stated" : `north erik-north north--${stage}`}
       headFoot={
         <>
           {talking ? null : (
             <>
-              <NorthMap />
+              <TrailMap stage={stage} />
               <p className="guide__lede">{stage === "intro" ? COPY.lede : COPY[stage].lede}</p>
             </>
           )}
@@ -709,60 +748,85 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
       {...actions}
     >
       {stated ? (
-        // The card closes up into her statement, word by word, then says what it does. A new
-        // statement (deeper, or edited) builds in again; Edit it opens the sentence in place.
-        <section className="north__card north__card--statement" aria-labelledby="north-statement-label" ref={card} tabIndex={-1}>
-          <h2 className="north__label" id="north-statement-label">
-            {COPY.statement.label}
-          </h2>
-          {step === "editing" ? (
-            <div className="north__edit">
-              <Input
-                multiline
-                label={COPY.build.editLabel}
-                className="north__edit-field"
-                value={draft}
-                onChange={(event) => setDraft(event.target.value)}
-              />
-              <div className="north__edit-actions">
-                <Button variant="primary" onClick={saveEdit} disabled={!draft.trim()}>
-                  {COPY.build.save}
-                </Button>
-                <Button variant="secondary" onClick={() => setStep("done")}>
-                  {COPY.build.cancel}
-                </Button>
+        // Erik Lite (Erik, 4 Dec): her statement as Presence shows it, without Who You Are: the dark
+        // card, Edit at its top right, the sentence writing itself in word by word, her role under
+        // it and her files; then what it does, in the why-this band the product uses elsewhere.
+        <section className="north-pos" aria-labelledby="north-statement-label" ref={card} tabIndex={-1}>
+          <div className="ehome__insight north-pos__card">
+            <div className="epres__card-head">
+              <h2 className="ehome__eyebrow" id="north-statement-label">
+                <Icon name="compass" size={16} />
+                {COPY.statement.label}
+              </h2>
+              {step === "done" ? (
+                <button type="button" className="link epres__edit-link" aria-label={COPY.statement.editName} onClick={startEdit}>
+                  <Icon name="pencil" size={16} />
+                  {COPY.build.edit}
+                </button>
+              ) : null}
+            </div>
+            {step === "editing" ? (
+              <div className="epres__edit epres__edit--inverse">
+                <Input
+                  multiline
+                  label={COPY.build.editLabel}
+                  value={draft}
+                  onChange={(event) => setDraft(event.target.value)}
+                />
+                <div className="who-box__actions">
+                  <Button variant="primary" size="sm" onClick={saveEdit} disabled={!draft.trim()}>
+                    {COPY.build.save}
+                  </Button>
+                  <Button variant="secondary" size="sm" onClick={() => setStep("done")}>
+                    {COPY.build.cancel}
+                  </Button>
+                </div>
               </div>
-            </div>
-          ) : (
-            <p className="north__statement" key={statement}>
-              {statement.split(" ").map((word, index) => (
-                <span key={index} style={{ "--i": index } as CSSProperties}>
-                  {word}{" "}
-                </span>
+            ) : (
+              <p className="epres__quote north-pos__quote" key={statement}>
+                {`“${statement}”`.split(" ").map((word, index) => (
+                  <span key={index} style={{ "--i": index } as CSSProperties}>
+                    {word}{" "}
+                  </span>
+                ))}
+              </p>
+            )}
+            <dl className="epres__roles">
+              <div>
+                <dt>{COPY.statement.today}</dt>
+                <dd>{role}</dd>
+              </div>
+              <div>
+                <dt>{COPY.statement.aspired}</dt>
+                <dd className="is-empty">{COPY.statement.notAdded}</dd>
+              </div>
+            </dl>
+            {resume && files.length ? (
+              <div className="epres__files" style={{ "--i": 1 } as CSSProperties}>
+                <p className="epres__files-label">{COPY.statement.files}</p>
+                <ul className="epres__file-links">
+                  {files.map((name) => (
+                    <li key={name} className="north-pos__file">
+                      <Icon name={name.endsWith(".pdf") ? "document" : "image"} size={16} />
+                      {name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </div>
+          <div className="feed-card__why" style={{ "--i": 2 } as CSSProperties}>
+            <b>{COPY.statement.usesLabel}</b>
+            <ul>
+              {COPY.statement.uses.map((use) => (
+                <li key={use}>{use}</li>
               ))}
-            </p>
-          )}
-          <h3 className="north__label">{COPY.statement.usesLabel}</h3>
-          <ul className="north__uses">
-            {COPY.statement.uses.map((use, index) => (
-              <li key={use} style={{ "--i": index } as CSSProperties}>
-                {use}
-              </li>
-            ))}
-          </ul>
-          {stated && step === "done" ? (
-            // Erik Lite: inside the box, at its foot, centred: Edit (Erik, 3 Dec).
-            <div className="north__statement-actions">
-              <button type="button" className="link north__edit-link" onClick={startEdit}>
-                <Icon name="pencil" size={16} />
-                {COPY.build.edit}
-              </button>
-            </div>
-          ) : null}
+            </ul>
+          </div>
         </section>
       ) : null}
 
-      <NorthStarMoment open={thinking} onSkip={land} returnFocusTo={() => card.current} />
+      <PositioningMoment open={thinking} onSkip={land} returnFocusTo={() => card.current} />
 
       {talking || stage !== "now" ? null : (
         <div className="north__questions north__stage">
@@ -851,5 +915,6 @@ export function NorthStar({ frame, onDone }: { frame: Frame; onDone: (answers: N
       )}
 
     </GuidePage>
+    </>
   );
 }
