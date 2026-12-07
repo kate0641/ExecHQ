@@ -22,7 +22,7 @@ import {
 import { loopActions } from "@/lib/loop-store";
 import { useLoop } from "@/lib/loop-store";
 import { conceptHref } from "@/lib/manifest";
-import { saveNorthStar } from "@/flows/execengine-mvp/north-star";
+import { nextRole, saveNorthStar, useNorthStar } from "@/flows/execengine-mvp/north-star";
 import { seedCheckIn } from "@/flows/execengine-mvp/phone/home/check-in-store";
 import { sectionHref } from "@/flows/execengine-mvp/sections";
 import { startDay } from "@/flows/execengine-mvp/store";
@@ -125,6 +125,10 @@ function OnboardingEntry() {
 function OnboardingGuide({ edit }: { edit: boolean }) {
   const flow = useOnboardingFlow();
   const today = useLoop().today;
+  // Reopened from Presence: her aspired role as Presence shows it, set or suggested.
+  const saved = useNorthStar();
+  const suggestedAspired = saved && saved.aspiredRole === undefined ? nextRole(saved.role) : null;
+  const aspiredBefore = edit && saved ? { role: saved.aspiredRole ?? suggestedAspired ?? "", suggested: suggestedAspired !== null } : undefined;
   const { state, dispatch } = flow;
   const headingId = useId();
   const router = useRouter();
@@ -222,6 +226,7 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
         <NorthStar
           frame={{ headingId }}
           steps={!edit}
+          aspiredBefore={aspiredBefore}
           onDone={(said) => {
             // Get started: her direction and role are saved, then her plan.
             dispatch({ type: "set-direction", direction: said.direction, source: said.source });

@@ -484,8 +484,20 @@ function reducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/** `steps`: the labelled progress across the top; left off when she changes it later. */
-export function NorthStar({ frame, onDone, steps = false }: { frame: Frame; onDone: (answers: NorthStarAnswers) => void; steps?: boolean }) {
+/** `steps`: the labelled progress across the top; left off when she changes it later.
+ *  `aspiredBefore`: reopened from Presence, her aspired role as Presence shows it; `suggested`
+ *  when ExecEngine suggested it, so it stays a suggestion unless she changes it. */
+export function NorthStar({
+  frame,
+  onDone,
+  steps = false,
+  aspiredBefore,
+}: {
+  frame: Frame;
+  onDone: (answers: NorthStarAnswers) => void;
+  steps?: boolean;
+  aspiredBefore?: { role: string; suggested: boolean };
+}) {
   // The two questions, open together; then the advisor's conversation.
   const [talking, setTalking] = useState(false);
   // Erik Lite: the intro, then where she is now, then where she wants to go.
@@ -504,6 +516,14 @@ export function NorthStar({ frame, onDone, steps = false }: { frame: Frame; onDo
   const roleDictation = useDictation(roleText, setRoleText, ONBOARDING_VOICE.role);
   // The role she aims for: only set in Edit, under her statement.
   const [aspired, setAspired] = useState("");
+  // Reopened from Presence, it starts as Presence shows it. Saved data is read after the first
+  // paint, so it is taken in once it arrives, unless she has set one here already.
+  const aspiredTaken = useRef(false);
+  useEffect(() => {
+    if (aspiredTaken.current || !aspiredBefore?.role) return;
+    aspiredTaken.current = true;
+    setAspired(aspiredBefore.role);
+  }, [aspiredBefore?.role]);
   // The directions she tapped, as many as fit, in the order she tapped them.
   const [picks, setPicks] = useState<string[]>([]);
   const [showMore, setShowMore] = useState(false);
@@ -638,6 +658,7 @@ export function NorthStar({ frame, onDone, steps = false }: { frame: Frame; onDo
     setShaped(text);
     setRoleText(roleDraft.trim());
     setAspired(aspiredDraft.trim());
+    aspiredTaken.current = true;
     setStep("done");
   }
   /** Rework (was Previous): back to where she wants to go, with her answers as she left them. */
@@ -733,7 +754,7 @@ export function NorthStar({ frame, onDone, steps = false }: { frame: Frame; onDo
           foot: (
             <StageNav
               label={COPY.start}
-              onNext={() => onDone({ role, direction, source, deeper, resume, statement, aspiredRole: aspired || undefined })}
+              onNext={() => onDone({ role, direction, source, deeper, resume, statement, aspiredRole: aspired && !(aspiredBefore?.suggested && aspired === aspiredBefore.role) ? aspired : undefined })}
               onPrevious={goBack}
               previousLabel={COPY.rework}
             />
