@@ -28,6 +28,9 @@ import { statementCardStates } from "./presence/StatementCard/StatementCard.stat
 import { feedCardStates } from "./insights/FeedCard/FeedCard.states";
 import { deadlineStripStates } from "./insights/DeadlineStrip/DeadlineStrip.states";
 import { deadlineListStates } from "./insights/DeadlineList/DeadlineList.states";
+import { sidePanelStates } from "./homepage/SidePanel/SidePanel.states";
+import { gameplanWelcomeStates } from "./homepage/GameplanWelcome/GameplanWelcome.states";
+import { pageNoteStates } from "./layout/PageNote/PageNote.states";
 import { columnChartStates } from "./charts/ColumnChart/ColumnChart.states";
 import { lineChartStates } from "./charts/LineChart/LineChart.states";
 import { builderStepStates } from "./playbook/BuilderStep/BuilderStep.states";
@@ -240,6 +243,9 @@ export const registry: RegisteredComponent[] = [
   feedCardStates,
   deadlineStripStates,
   deadlineListStates,
+  sidePanelStates,
+  gameplanWelcomeStates,
+  pageNoteStates,
   columnChartStates,
   lineChartStates,
   builderStepStates,

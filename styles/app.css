@@ -20905,6 +20905,38 @@ ul.who-box__bullets {
   display: none;
 }
 
+/* Her resume and screenshots, each a link to it in her Content Library. */
+.fill-file__files {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.fill-file__file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.fill-file__file > svg {
+  flex: none;
+  color: var(--color-text-secondary);
+}
+
+.fill-file__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+}
+
+.fill-file__another,
 .fill-file__undo {
   display: inline-flex;
   align-items: center;
@@ -20964,8 +20996,15 @@ ul.who-box__bullets {
 }
 
 .eric-presence--mvp .who-box__add,
-.eric-presence--mvp .fill-file__choose {
+.eric-presence--mvp .fill-file__actions {
   align-self: flex-end;
+}
+
+/* Where a card's words came from, as a link to that file in her Content Library. */
+.who-box__tag-link {
+  align-self: flex-start;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
 }
 
 /* Her direction and aspired role, in navy, first. */
@@ -30959,12 +30998,6 @@ ul.north__upload {
   min-inline-size: 0;
 }
 
-/* On the desktop, Awaiting Feedback's rows sit side by side, as Upcoming's deadlines do. */
-.ehome--mvp.ehome--desk .ehome-done {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-}
-
 .ehome-deadline__actions .link {
   padding: 0;
   border: 0;
@@ -31879,9 +31912,15 @@ ul.north__upload {
   grid-column: 1 / -1;
 }
 
-/* The saved card shows over the draft, which on the phone is a sheet, a layer up. */
-.saved-notice.ework__saved-notice {
-  z-index: calc(var(--z-scrim) + 1);
+/* Notes at the top of Home and the Workshop (and of the draft, on the phone), before the rest. */
+.ehome__note,
+.ework__note {
+  margin-block-end: var(--space-md);
+}
+
+/* In the phone's draft sheet, in line with the draft. */
+.ework-draft .ework__note {
+  margin-inline: var(--space-screen-side);
 }
 
 /* Every draft is saved as it's written: said under Copy and Share, not a button. */
@@ -33128,9 +33167,9 @@ ul.ewr-tiles {
   height: calc(100dvh - var(--space-lg) - var(--space-3xl) - var(--button-target) - var(--space-sm) - var(--space-lg));
 }
 
-/* Home on the desktop (stage 2): Erik's Home, laid out for the width. The greeting and the
-   insight of the day across the top, the day's moves side by side, then Upcoming beside
-   Awaiting Feedback. */
+/* Home on the desktop: Erik's Home, laid out for the width. The greeting and the insight of the
+   day across the top, then the day's moves two across with Upcoming and Awaiting Feedback in a
+   panel beside them. */
 .mvp-desk__home {
   max-width: var(--page-max-width);
 }
@@ -33143,9 +33182,18 @@ ul.ewr-tiles {
   max-width: var(--column-max-width);
 }
 
+/* Your Next Moves on the left, the first wide and the next two under it, and Upcoming and Awaiting
+   Feedback in a panel at the right. */
+.ehome-desk-body {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
+  align-items: start;
+  gap: var(--space-xl);
+}
+
 .ehome-desk-moves {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(var(--card-min-width), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-md);
   margin: 0;
   padding: 0;
@@ -33165,21 +33213,158 @@ ul.ewr-tiles {
   margin-block-start: auto;
 }
 
-.ehome__after {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xl);
+/* The first move leads: one wide card across the top, its picture at the left, with the next
+   two under it. */
+.ehome-desk-moves > li:first-child {
+  grid-column: 1 / -1;
 }
 
-.ehome__after > section {
+.ehome--mvp.ehome--desk .ehome-desk-moves > li:first-child > .feed-card {
+  flex: 1;
+  flex-direction: row;
+}
+
+.ehome--mvp.ehome--desk .ehome-desk-moves > li:first-child .feed-card__media {
+  display: flex;
+  flex: 0 0 40%;
+}
+
+.ehome--mvp.ehome--desk .ehome-desk-moves > li:first-child .feed-card__image {
+  flex: 1;
+  aspect-ratio: auto;
+  min-block-size: 100%;
+}
+
+.ehome--mvp.ehome--desk .ehome-desk-moves > li:first-child .feed-card__body {
+  flex: 1;
+  padding: var(--space-lg);
+}
+
+/* On the phone, Upcoming and Awaiting Feedback follow the moves, one column, as Erik drew it. */
+.ehome__upcoming,
+.ehome__completed {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
 }
 
-/* The phone keeps one column, as Erik drew it. */
-.ehome:not(.ehome--desk) .ehome__after {
-  display: contents;
+/* SidePanel: short lists one under another in one quiet panel, each under a heading with a count. */
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-card-padding);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-raised);
+}
+
+.side-panel__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.side-panel__section + .side-panel__section {
+  padding-block-start: var(--space-lg);
+  border-block-start: var(--border-width-thin) solid var(--color-border);
+}
+
+.side-panel__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.side-panel__count {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--space-lg);
+  padding-inline: var(--space-2xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-feature);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+.side-panel__body {
+  min-inline-size: 0;
+}
+
+.side-panel__demo-list {
+  margin: 0;
+  padding-inline-start: var(--space-md);
+  font-size: var(--text-sm);
+}
+
+/* In the panel, its rows are rows, not boxes: no frame, a rule between them. */
+.side-panel .ehome-deadlines__list,
+.side-panel .ehome-done {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.side-panel .ehome-deadline,
+.side-panel .ehome-done__item {
+  padding: var(--space-sm) 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.side-panel .ehome-deadline + .ehome-deadline,
+.side-panel .ehome-done__item + .ehome-done__item {
+  border-block-start: var(--border-width-thin) solid var(--color-border);
+}
+
+.side-panel .ehome__empty {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-secondary);
+}
+
+/* DeadlineList in a panel: the name across the top with an X to remove it, then the date
+   leaf beside what's due. */
+.ehome-deadline--panel .ehome-deadline__head {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+
+.ehome-deadline--panel .ehome-deadline__name {
+  padding-block-start: var(--space-2xs);
+}
+
+/* Quiet beside a row: no circle or shadow until it's pointed at. */
+.close-btn.ehome-deadline__x {
+  flex: none;
+  margin-block-start: calc(var(--space-xs) * -1);
+  margin-inline-end: calc(var(--space-xs) * -1);
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--color-text-secondary);
+}
+
+.close-btn.ehome-deadline__x:hover,
+.close-btn.ehome-deadline__x.is-hover {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+.side-panel .ehome-deadline:first-child,
+.side-panel .ehome-done__item:first-child {
+  padding-block-start: 0;
 }
 
 /* Insights' deadline strip on the desktop: the opened deadline, then Mark submitted and Remove
@@ -33330,50 +33515,173 @@ ul.ewr-tiles {
   display: none;
 }
 
-/* ExecEngine MVP: a win pops up over Home, a card in the middle of the screen. */
-.win-pop .sheet__panel {
-  position: relative;
+/* PageNote: a small dismissable note at the top of a page, in the page rather than over it. */
+.page-note {
+  display: flex;
   align-items: flex-start;
-  text-align: start;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-xs) var(--space-sm) var(--space-md);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-raised);
 }
 
-.win-pop__close {
-  position: absolute;
-  inset-block-start: var(--space-sm);
-  inset-inline-end: var(--space-sm);
+.page-note--success {
+  border-color: var(--color-note-success-border);
+  background-color: var(--color-note-success-surface);
 }
 
-.win-pop__picture {
-  display: grid;
-  place-items: center;
-  inline-size: var(--space-3xl);
-  block-size: var(--space-3xl);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-image-podcast);
+.page-note--win {
+  border-color: var(--color-note-win-border);
+  background-color: var(--color-note-win-surface);
+}
+
+.page-note__icon {
+  display: inline-flex;
+  flex: none;
+  padding-block-start: var(--space-3xs);
+}
+
+.page-note--success .page-note__icon {
+  color: var(--color-note-success-icon);
+}
+
+.page-note--win .page-note__icon {
+  color: var(--color-note-win-icon);
+}
+
+.page-note__text {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3xs) var(--space-sm);
+  min-inline-size: 0;
+  padding-block-start: var(--space-3xs);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
   color: var(--color-text-primary);
 }
 
-.win-pop__title {
+.page-note__title,
+.page-note__body {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
 }
 
-.win-pop__body {
-  margin: 0;
+.page-note__title {
+  font-weight: var(--weight-semibold);
+}
+
+/* With a line under the title, each sits on its own line and the link goes last. */
+.page-note:not(.page-note--one-line) .page-note__text {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.page-note__body {
   color: var(--color-text-secondary);
 }
 
-/* Not now at the left, Add the win at the bottom right. */
-.win-pop__actions {
+button.page-note__action {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.page-note__dismiss {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--space-xl);
+  block-size: var(--space-xl);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.page-note__dismiss:hover {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+.page-note__dismiss:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* GameplanWelcome: what ExecEngine is, in Eric's words. */
+.gameplan-welcome {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  align-self: stretch;
-  justify-content: space-between;
-  gap: var(--space-xs);
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.gameplan-welcome__heading {
+  margin: 0;
+  padding-inline-end: var(--space-2xl);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.gameplan-welcome__body,
+.gameplan-welcome__lead {
+  margin: 0;
+  line-height: var(--leading-normal);
+}
+
+.gameplan-welcome__body {
+  color: var(--color-text-secondary);
+}
+
+.gameplan-welcome__parts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gameplan-welcome__part {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  line-height: var(--leading-normal);
+}
+
+.gameplan-welcome__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--space-2xl);
+  block-size: var(--space-2xl);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-feature);
+  color: var(--color-text-primary);
+}
+
+.gameplan-welcome__name {
+  font-weight: var(--weight-semibold);
+}
+
+.gameplan-welcome__closing {
+  margin: var(--space-xs) 0 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+}
+
+/* Get started at the bottom right, as the main button on a modal. */
+.gameplan-welcome__start {
+  align-self: flex-end;
   margin-block-start: var(--space-xs);
 }
 
@@ -34116,4 +34424,18 @@ ul.ewr-tiles {
   grid-row: 3;
   margin: 0;
   padding: 0 var(--space-3xl) var(--space-3xl);
+}
+
+/* ExecEngine MVP: the welcome over Home on Day 1, as a card in the middle of the screen. */
+.welcome-pop .sheet__panel {
+  position: relative;
+  align-items: stretch;
+  text-align: start;
+}
+
+/* The welcome's close button, at its top right. */
+.win-pop__close {
+  position: absolute;
+  inset-block-start: var(--space-sm);
+  inset-inline-end: var(--space-sm);
 }

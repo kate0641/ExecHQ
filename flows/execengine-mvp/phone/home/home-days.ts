@@ -33,7 +33,7 @@ export const HOME_COPY = {
   again: "Look back over it",
   dayLabel: (day: Day) => `Day ${day}`,
   upcoming: "Upcoming",
-  deadlinesEmpty: "Nothing here yet. Save a pitch with a deadline, from a card above or from Insights, and it lands here, soonest first.",
+  deadlinesEmpty: "Nothing here yet. Save a pitch with a deadline, from Your Next Moves or from Insights, and it lands here, soonest first.",
   markSubmitted: "Mark submitted",
   markSubmittedName: (name: string) => `Mark your pitch to ${name} submitted`,
   remove: "Remove",

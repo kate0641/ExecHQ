@@ -1,6 +1,8 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { loopActions, useLoop } from "@/lib/loop-store";
 import { resetSignalReports } from "@/flows/execengine-mvp/signal-reports";
+import { PRESENCE_PROFILE } from "@/mock/eric";
+import { profileFiles } from "@/flows/execengine-mvp/phone/profile-files";
 
 /**
  * ExecEngine MVP: her Positioning Statement and what she told onboarding, read by Presence on the
@@ -35,7 +37,12 @@ export interface NorthStarSaved {
   aspiredRole?: string;
   /** What the aspired role means to her, from Presence. */
   roleDetail?: string;
+  /** Her four cards as they were before the reviewer's Day 3, 7 or 20 filled them in, so Day 1
+   *  can put them back. */
+  whoBefore?: WhoCards;
 }
+
+type WhoCards = Pick<NorthStarSaved, "goals" | "strengths" | "impact" | "obstacles">;
 
 const listeners = new Set<() => void>();
 
@@ -69,6 +76,32 @@ export function updateNorthStar(change: Partial<NorthStarSaved>) {
   if (before) write({ ...before, ...change });
 }
 
+/** The four cards of Who you are, filled in: any she left empty takes the sample's, and what she
+ *  wrote herself stays. Leadership Impact is left to her resume while she has one, so it still
+ *  says so. The reviewer's Days 3, 7 and 20 start this way. */
+export function fillWhoYouAre() {
+  const before = parse(read());
+  if (!before) return;
+  const fill = (mine: string[], sample: readonly string[]) => (mine.length ? mine : [...sample]);
+  const { goals, strengths, impact, obstacles } = before;
+  write({
+    ...before,
+    whoBefore: before.whoBefore ?? { goals, strengths, impact, obstacles },
+    goals: fill(before.goals, PRESENCE_PROFILE.goals.items),
+    strengths: fill(before.strengths, PRESENCE_PROFILE.strengths.items),
+    impact: profileFiles().some((f) => !/\.(png|jpe?g|heic|gif|webp)$/i.test(f)) ? before.impact : fill(before.impact, PRESENCE_PROFILE.impact.items),
+    obstacles: fill(before.obstacles, PRESENCE_PROFILE.obstacles.items),
+  });
+}
+
+/** Day 1: her four cards as onboarding left them, before a later day filled them in. */
+export function unfillWhoYouAre() {
+  const before = parse(read());
+  if (!before?.whoBefore) return;
+  const { whoBefore, ...rest } = before;
+  write({ ...rest, ...whoBefore });
+}
+
 function read(): string {
   try {
     return window.localStorage.getItem(STORAGE_KEY) ?? "";
@@ -90,6 +123,12 @@ export function useNorthStar(): NorthStarSaved | null {
   return useMemo(() => parse(raw), [raw]);
 }
 
+function whoCards(value: unknown): WhoCards | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const v = value as Record<string, unknown>;
+  return { goals: strings(v.goals), strengths: strings(v.strengths), impact: strings(v.impact), obstacles: strings(v.obstacles) };
+}
+
 const optional = (value: unknown) => (typeof value === "string" ? value : undefined);
 
 function parse(raw: string): NorthStarSaved | null {
@@ -108,6 +147,7 @@ function parse(raw: string): NorthStarSaved | null {
       startedOn: optional(saved.startedOn),
       aspiredRole: optional(saved.aspiredRole),
       roleDetail: optional(saved.roleDetail),
+      whoBefore: whoCards(saved.whoBefore),
     };
   } catch {
     return null;

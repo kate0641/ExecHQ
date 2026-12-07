@@ -335,6 +335,14 @@
   --color-feedback-danger-text: var(--brand-orange-700);
   --color-feedback-danger-border: var(--brand-orange-500);
 
+  /* PageNote: a dismissable note at the top of a page. Tinted by what it says; its icon says it too. */
+  --color-note-success-surface: var(--brand-green-100);
+  --color-note-success-border: var(--brand-green-700);
+  --color-note-success-icon: var(--brand-green-700);
+  --color-note-win-surface: var(--brand-yellow-100);
+  --color-note-win-border: var(--brand-yellow-700);
+  --color-note-win-icon: var(--brand-yellow-800);
+
   --color-feedback-info-dot: var(--brand-blue-500);
   --color-feedback-info-halo: color-mix(in srgb, var(--brand-blue-200) 75%, var(--brand-white));
   --color-feedback-success-dot: var(--brand-green-600);

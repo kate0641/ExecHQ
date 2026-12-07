@@ -36,6 +36,9 @@ function write(next: string[]) {
   for (const listener of listeners) listener();
 }
 
+/** Her files now, outside React. */
+export const profileFiles = (): string[] => read();
+
 export const saveProfileFiles = (files: string[]) => write([...files]);
 
 /** The next file, as the stand-in picker gives it. */

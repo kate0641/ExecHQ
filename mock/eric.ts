@@ -202,13 +202,32 @@ export const SIGNAL_DATA_COPY = {
  *  a screenshot or a file she shares. An upload she makes, not a connection. */
 export const FILL_FROM_FILE = {
   heading: "Let ExecEngine fill these in",
+  addedHeading: "Your resume and screenshots",
   filledHeading: "Filled in for you",
   body: "Share a screenshot of your LinkedIn profile, your resume or a recent review, and ExecEngine fills in your core strengths and leadership impact. You can edit anything after.",
+  addedBody: "They’re kept in your Content Library. ExecEngine can fill in your core strengths and leadership impact from them, and you can edit anything after.",
   choose: "Add a screenshot or file",
-  reading: (file: string) => `Reading ${file}…`,
-  filled: (file: string) => `Filled in from ${file}. Check your strengths and impact below, and edit anything that’s off.`,
+  addAnother: "Add another",
+  fill: "Fill in from these",
+  filesLabel: "Your files in the Content Library",
+  inLibrary: "(opens in your Content Library)",
+  reading: (what: string) => `Reading ${what}…`,
+  filled: (what: string) => `Filled in from ${what}. Check your strengths and impact below, and edit anything that’s off.`,
   undo: "Undo",
 } as const;
+
+/** What it read, in a few words: one file by name, else "your resume and 2 screenshots". */
+export function filesPhrase(names: readonly string[]): string {
+  if (names.length === 1) return names[0];
+  const images = names.filter((n) => /\.(png|jpe?g|heic|gif|webp)$/i.test(n)).length;
+  const docs = names.length - images;
+  return [
+    docs === 1 ? "your resume" : docs > 1 ? `${docs} files` : "",
+    images === 1 ? "a screenshot" : images > 1 ? `${images} screenshots` : "",
+  ]
+    .filter(Boolean)
+    .join(" and ");
+}
 
 export const PRESENCE_LAYOUT_COPY = {
   who: "Who you are",
@@ -1310,6 +1329,29 @@ export const LIBRARY_PANE_COPY = {
   writtenStatus: "Draft",
   writtenFor: "Pitching for",
   writtenReply: "Replying to",
+};
+
+/** PageNote's words: the notes at the top of a page that take the place of pop-ups. */
+export const PAGE_NOTE_COPY = {
+  dismiss: "Dismiss",
+  saved: { title: "Draft saved", link: "Open your library" },
+};
+
+/** What ExecEngine is, in Eric's words (2 Dec), back as a modal over the MVP's Home on her first
+ *  visit, on Day 1. */
+export const GAMEPLAN_WELCOME = {
+  heading: "Navigate your career path with intention.",
+  body: "ExecEngine helps you build personalized momentum toward your goals, whether that’s a broader role, fresh insight, or a new way to share your expertise and perspective.",
+  lead: "Everything comes together in one gameplan that evolves as you grow:",
+  parts: [
+    { id: "signals", icon: "trend-up", name: "Presence and signals", rest: " show where you stand today." },
+    { id: "goals", icon: "target", name: "Growth goals", rest: " define where you’re headed." },
+    { id: "positioning", icon: "person", name: "Your positioning statement", rest: " shapes what you want to be known for." },
+    { id: "insights", icon: "lightbulb", name: "Insights", rest: " keep your perspective sharp, with ideas and new opportunities to expand your presence." },
+  ] as const satisfies readonly { id: string; icon: IconName; name: string; rest: string }[],
+  closing: "Every step you take feeds back into your gameplan, so it gets sharper as you do.",
+  start: "Get started",
+  close: "Close",
 };
 
 /** The box at the top of Insights & Opportunities, on every visit. On her first, what ExecEngine

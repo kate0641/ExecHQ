@@ -32,11 +32,14 @@ const COPY = {
 export function MvpLibrary({
   headingId,
   show,
+  open,
   onMake,
 }: {
   headingId: string;
   /** A link can open it on a state, as Home's View all does: `&show=awaiting`. */
   show?: string | null;
+  /** A link can open it on one thing, as Presence's links to her files do: `&open=<id>`. */
+  open?: string | null;
   /** Make something new: the Workshop. */
   onMake: () => void;
 }) {
@@ -44,7 +47,7 @@ export function MvpLibrary({
   const rows = useLibraryRows();
   const [filter, setFilter] = useState<Filter>(isFilter(show ?? null) ? (show as Filter) : "all");
   const [query, setQuery] = useState("");
-  const [chosenId, setChosenId] = useState<string | null>(null);
+  const [chosenId, setChosenId] = useState<string | null>(open ?? null);
   const [adding, setAdding] = useState(false);
   const [logging, setLogging] = useState<DoneItem | null>(null);
   const [said, setSaid] = useState("");

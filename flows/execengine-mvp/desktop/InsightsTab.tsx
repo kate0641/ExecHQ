@@ -2,7 +2,6 @@
 
 import { useSearchParams } from "next/navigation";
 import { type Dispatch, type ReactNode, type SetStateAction, useState } from "react";
-import { DeadlineList } from "@/components/insights/DeadlineList";
 import { FeedCard as SystemFeedCard } from "@/components/insights/FeedCard";
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { Button } from "@/components/primitives/Button";
@@ -13,7 +12,7 @@ import { photoOf } from "@/flows/execengine-mvp/photos";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
 import { publisherName, type BriefingRead } from "@/mock/briefing";
-import { INSIGHTS_COPY as C, OPPORTUNITIES, PUBLISHER_SITES, READ_FIT, type Opportunity, type OpportunityKind, type PitchTarget } from "@/mock/eric";
+import { INSIGHTS_COPY as C, PUBLISHER_SITES, READ_FIT, type Opportunity, type OpportunityKind, type PitchTarget } from "@/mock/eric";
 
 const F = C.feed;
 /** Erik Lite's feed words: its filters, its days and the picks the Main Hub's cards had no kind for. */
@@ -48,11 +47,6 @@ const shortDate = (iso: string) => {
 const KIND_ICON: Record<OpportunityKind, IconName> = { event: "calendar", podcast: "mic", article: "document" };
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-/** "2027-01-15" → ["Jan", 15]. */
-const monthDay = (iso: string): [string, number] => {
-  const d = new Date(`${iso}T00:00:00Z`);
-  return [MONTHS[d.getUTCMonth()], d.getUTCDate()];
-};
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 /** "2027-01-15" → "Fri 15 Jan": no year, since a deadline in the feed is never more than months off. */
 const shortDay = (iso: string) => {
@@ -61,7 +55,6 @@ const shortDay = (iso: string) => {
 };
 /** Under two weeks to go, the deadline line turns bold. */
 const URGENT_DAYS = 14;
-const time = (iso?: string) => (iso ? new Date(`${iso}T00:00:00Z`).getTime() : Infinity);
 
 /** About 230 words a minute, rounded up. A read with no article here (an earlier one) is put at
  *  four minutes. */
@@ -99,22 +92,22 @@ function SaveButton({
   );
 }
 
-/** An opportunity she put on her deadlines, saved or by starting a draft for it. `done` is kept for
- *  the box; the strip does not show it. */
+/** An opportunity she put on her deadlines, saved or by starting a draft for it, for Upcoming on
+ *  Home. `done` is kept for the box. */
 export type Deadline = { id: string; done: boolean; drafted?: boolean };
 
 /**
  * Insights & Opportunities as a feed, like the Briefing (option A). Six
  * cards at once in a grid two across, no filters (option A): the opportunities
  * matched to her goals and today's reads, taking turns, best match first. A note under the heading
- * says what to do here and how it works, and Upcoming runs as a strip above the grid. Every
+ * says what to do here and how it works. Upcoming lives on Home only, beside Your Next Moves. Every
  * pick is there for the day it arrives, deadline or not: new ones arrive every
  * morning, and she can't dismiss one. Every card shows everything (see FeedCard), with one
  * link out, to the thing itself, and one button that stays in ExecEngine: an opportunity's says what
  * the Growth Advisor will draft (Draft my proposal), a read's is Read it, out to its source. Saving keeps the
  * card in the feed for the day, marked saved: a read, or an opportunity with no deadline, goes to the
  * Content Library; one with a deadline goes to Upcoming, and so does one she starts a draft
- * for. In the strip, one with a draft started opens the draft; one without opens its card under it. ExecEngine finds the sources itself, so there is no list of them.
+ * for. ExecEngine finds the sources itself, so there is no list of them.
  */
 export function InsightsTab({
   headingId,
@@ -159,13 +152,6 @@ export function InsightsTab({
     const ago = daysBetween(date, today);
     return ago === 0 ? `${FEED.today} · ${shortDate(date)}` : ago === 1 ? `${FEED.yesterday} · ${shortDate(date)}` : shortDate(date);
   };
-  // Her deadlines, soonest first.
-  // One she marked submitted has left for Awaiting Feedback on Home (Erik's).
-  const mine = deadlines
-    .filter((d) => !d.done)
-    .map((d) => OPPORTUNITIES.find((o) => o.id === d.id))
-    .filter((o): o is Opportunity => Boolean(o))
-    .sort((a, b) => time(a.dueOn) - time(b.dueOn));
   const onList = (id: string) => deadlines.some((d) => d.id === id);
   // Saving an opportunity: one with a deadline goes to Upcoming, one without to the Library.
   const isSaved = (o: Opportunity) => (o.deadline ? onList(o.id) : saved.includes(o.id));
@@ -180,13 +166,9 @@ export function InsightsTab({
       );
     onPitch(o);
   };
-  /** Sent: it leaves the strip for Awaiting Feedback on Home, where she can log how it went. */
-  const markSubmitted = (id: string) => {
-    onDeadlines((all) => all.map((d) => (d.id === id ? { ...d, done: true } : d)));
-  };
   const isDrafted = (id: string) => deadlines.some((d) => d.id === id && d.drafted);
 
-  /** An opportunity's card: in the feed, and on its own under the strip. */
+  /** An opportunity's card in the feed. */
   function oppCard(o: Opportunity, entry?: FeedEntry) {
     const on = isSaved(o);
     const contact: Fact = ["person", F.facts.contact, o.contact.person ?? o.contact.route, o.contact.person ? o.contact.route : undefined];
@@ -320,36 +302,6 @@ export function InsightsTab({
         </h2>
       </div>
       <p className="insights-feed__how">{FEED.how}</p>
-
-      <section className="ehome-deadlines insights-feed__deadlines" aria-labelledby="feed-deadlines">
-        <h3 className="ehome__sub-title" id="feed-deadlines">
-          {HOME_COPY.upcoming}
-        </h3>
-        <DeadlineList
-          layout="row"
-          items={mine.map((o) => {
-            const [month, day] = o.dueOn ? monthDay(o.dueOn) : ["", 0];
-            return {
-              id: o.id,
-              month,
-              day,
-              name: o.name,
-              what: o.deadline ?? "",
-              left: o.dueOn ? HOME_COPY.daysLeft(daysBetween(today, o.dueOn)) : "",
-              started: isDrafted(o.id) ? F.draftStarted : undefined,
-            };
-          })}
-          onSubmitted={markSubmitted}
-          onRemove={toggleDeadline}
-          labels={{
-            submitted: HOME_COPY.markSubmitted,
-            submittedName: HOME_COPY.markSubmittedName,
-            remove: HOME_COPY.remove,
-            removeName: HOME_COPY.removeName,
-            empty: F.deadlinesEmpty,
-          }}
-        />
-      </section>
 
       <LibraryTabs
         tabs={[{ id: "all", label: FEED.all }, ...FEED_KINDS].map((f) => ({ id: f.id, label: f.label, count: count(f.id as typeof kind) }))}

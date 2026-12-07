@@ -39,6 +39,11 @@ export const deadlineListStates = defineComponentStates({
   variants: [
     { label: "Default — stacked", props: base },
     { label: "Side by side", description: "As on the desktop's Insights.", props: { ...base, layout: "row" as const } },
+    { label: "In a panel — name on its own line, X to remove", description: "As in the side panel on the desktop's Home.", props: { ...base, layout: "panel" as const } },
+    {
+      label: "In a panel — long text",
+      props: { ...base, layout: "panel" as const, items: [{ ...base.items[0], name: "The Retail Media and Commerce Marketing Leadership Summit for Regional Directors" }, base.items[1]] },
+    },
     { label: "Draft started", props: { ...base, items: [{ ...base.items[0], started: "Draft started" }, base.items[1]] } },
     { label: "Empty — none saved", props: { ...base, items: [] } },
     {

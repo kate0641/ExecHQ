@@ -131,7 +131,7 @@ export function DesktopFrame() {
         ) : section.id === "profile" ? (
           <ProfileTab headingId="eric-panel-heading" onPresence={() => go({ tab: "presence" })} />
         ) : section.id === "library" ? (
-          <MvpLibrary key={params.get("show") ?? "all"} headingId="eric-panel-heading" show={params.get("show")} onMake={() => go({ tab: "advisor" })} />
+          <MvpLibrary key={`${params.get("show") ?? "all"}-${params.get("open")}`} headingId="eric-panel-heading" show={params.get("show")} open={params.get("open")} onMake={() => go({ tab: "advisor" })} />
         ) : (
           <div className="eric-coming">
             <h2 className="eric-panel__heading">{section.label}</h2>

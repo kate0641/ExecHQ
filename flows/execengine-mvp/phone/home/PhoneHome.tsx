@@ -1,19 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useState } from "react";
 import { DeadlineList } from "@/components/insights/DeadlineList";
 import { FeedCard } from "@/components/insights/FeedCard";
 import { CardCarousel } from "@/components/layout/CardCarousel";
-import { Badge } from "@/components/primitives/Badge";
+import { SidePanel } from "@/components/homepage/SidePanel";
+import { GameplanWelcome } from "@/components/homepage/GameplanWelcome";
+import { PageNote } from "@/components/layout/PageNote";
+import { markWelcomeSeen, useWelcomeSeen } from "./welcome-seen";
 import { Button } from "@/components/primitives/Button";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
 import { useViewport } from "@/lib/viewport-context";
-import { INSIGHTS_COPY, OPPORTUNITIES, type Opportunity } from "@/mock/eric";
+import { GAMEPLAN_WELCOME, INSIGHTS_COPY, PAGE_NOTE_COPY, OPPORTUNITIES, type Opportunity } from "@/mock/eric";
 import { sectionHref } from "@/flows/execengine-mvp/sections";
 import { CheckInChat } from "./CheckInChat";
 import { useCheckIns } from "./check-in-store";
@@ -60,8 +63,9 @@ export function HomeToday() {
   const awaiting = useAwaiting();
   const home = useHome();
   const addWin = useAddWin();
-  // On the desktop: the moves side by side, then Upcoming and Awaiting Feedback, one under the other.
+  // On the desktop: the moves two across, with Upcoming and Awaiting Feedback in a panel beside them.
   const desk = useViewport().viewport === "web";
+  const deadlines = useMyDeadlines();
   const moveCards = today.moves.map((move, i) => (
     <MoveCard
       key={i}
@@ -77,6 +81,7 @@ export function HomeToday() {
 
   return (
     <div className={desk ? "ehome ehome--mvp ehome--desk" : "ehome ehome--mvp"} key={day}>
+      <WinNote moves={today.moves} onAdd={addWin} />
       <header className="ehome__head">
         <h1 className="ehome__greeting">{today.greeting}</h1>
         <p className="ehome__on-tap">{today.note ?? C.onTap}</p>
@@ -111,50 +116,88 @@ export function HomeToday() {
         <Icon name="chevron" size={16} />
       </Link>
 
-      <section className="ehome__moves" aria-labelledby="ehome-moves">
-        <h2 className="ehome__section-title" id="ehome-moves">
-          {C.movesHeading}
-        </h2>
-        {desk ? (
-          <ul className="ehome-desk-moves" aria-label={C.movesLabel}>
-            {moveCards.map((card, i) => (
-              <li key={i}>{card}</li>
-            ))}
-          </ul>
-        ) : (
-          <CardCarousel label={C.movesLabel} items={moveCards.map((node, i) => ({ id: `${day}-${i}`, node }))} />
-        )}
-      </section>
-
-      <div className="ehome__after">
-      <section className="ehome__upcoming" aria-labelledby="ehome-upcoming">
-        <h2 className="ehome__section-title" id="ehome-upcoming">
-          {C.upcoming}
-        </h2>
-        <Deadlines date={date} desk={desk} />
-      </section>
-
-      <section className="ehome__completed" aria-labelledby="ehome-completed">
-        <h2 className="ehome__section-title" id="ehome-completed">
-          {C.completed}
-        </h2>
-        {awaiting.length ? (
-          <>
-            <ul className="ehome-done">
-              {awaiting.slice(0, 3).map((item) => (
-                <DoneRow key={item.id} item={item} onLog={setLogging} />
+      {desk ? (
+        <div className="ehome-desk-body">
+          <section className="ehome__moves" aria-labelledby="ehome-moves">
+            <h2 className="ehome__section-title" id="ehome-moves">
+              {C.movesHeading}
+            </h2>
+            <ul className="ehome-desk-moves" aria-label={C.movesLabel}>
+              {moveCards.map((card, i) => (
+                <li key={i}>{card}</li>
               ))}
             </ul>
-            <Link className="link ehome__more ehome-done__all" href={`${sectionHref("library")}&show=awaiting`} aria-label={C.viewAllName(awaiting.length)}>
-              {C.viewAll}
-              <Icon name="chevron" size={16} />
-            </Link>
-          </>
-        ) : (
-          <p className="ehome__empty">{C.completedEmpty}</p>
-        )}
-      </section>
-      </div>
+          </section>
+          <SidePanel
+            className="ehome-desk-side"
+            sections={[
+              {
+                id: "ehome-upcoming",
+                heading: C.upcoming,
+                count: deadlines.length,
+                children: <Deadlines date={date} desk />,
+              },
+              {
+                id: "ehome-completed",
+                heading: C.completed,
+                count: awaiting.length,
+                children: awaiting.length ? (
+                  <ul className="ehome-done">
+                    {awaiting.slice(0, 3).map((item) => (
+                      <DoneRow key={item.id} item={item} onLog={setLogging} />
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="ehome__empty">{C.completedEmpty}</p>
+                ),
+                footer: awaiting.length ? (
+                  <Link className="link ehome__more ehome-done__all" href={`${sectionHref("library")}&show=awaiting`} aria-label={C.viewAllName(awaiting.length)}>
+                    {C.viewAll}
+                    <Icon name="chevron" size={16} />
+                  </Link>
+                ) : undefined,
+              },
+            ]}
+          />
+        </div>
+      ) : (
+        <>
+          <section className="ehome__moves" aria-labelledby="ehome-moves">
+            <h2 className="ehome__section-title" id="ehome-moves">
+              {C.movesHeading}
+            </h2>
+            <CardCarousel label={C.movesLabel} items={moveCards.map((node, i) => ({ id: `${day}-${i}`, node }))} />
+          </section>
+
+          <section className="ehome__upcoming" aria-labelledby="ehome-upcoming">
+            <h2 className="ehome__section-title" id="ehome-upcoming">
+              {C.upcoming}
+            </h2>
+            <Deadlines date={date} desk={false} />
+          </section>
+
+          <section className="ehome__completed" aria-labelledby="ehome-completed">
+            <h2 className="ehome__section-title" id="ehome-completed">
+              {C.completed}
+            </h2>
+            {awaiting.length ? (
+              <>
+                <ul className="ehome-done">
+                  {awaiting.slice(0, 3).map((item) => (
+                    <DoneRow key={item.id} item={item} onLog={setLogging} />
+                  ))}
+                </ul>
+                <Link className="link ehome__more ehome-done__all" href={`${sectionHref("library")}&show=awaiting`} aria-label={C.viewAllName(awaiting.length)}>
+                  {C.viewAll}
+                  <Icon name="chevron" size={16} />
+                </Link>
+              </>
+            ) : (
+              <p className="ehome__empty">{C.completedEmpty}</p>
+            )}
+          </section>
+        </>
+      )}
 
       <OpportunityTakeover o={details?.o ?? null} top={details?.top} onClose={() => setDetails(null)} />
 
@@ -163,15 +206,22 @@ export function HomeToday() {
       {checkInOpen ? <CheckInChat day={day} onClose={() => setCheckInOpen(false)} /> : null}
       {logging ? <LogChat item={logging} onClose={() => setLogging(null)} /> : null}
 
-      <WinPopUp moves={today.moves} onAdd={addWin} />
+      <WelcomePopUp day={day} />
     </div>
   );
 }
 
-const WIN_COPY = {
-  later: "Not now",
-  close: "Close",
-};
+/** What ExecEngine is, over Home the first time she arrives, on Day 1. Get started, the cross or
+ *  Escape closes it, and it stays closed. */
+function WelcomePopUp({ day }: { day: number }) {
+  const seen = useWelcomeSeen();
+  return (
+    <Sheet open={day === 1 && !seen} onClose={markWelcomeSeen} label={GAMEPLAN_WELCOME.heading} size="modal" className="welcome-pop">
+      <CloseButton className="win-pop__close" label={GAMEPLAN_WELCOME.close} onClick={markWelcomeSeen} />
+      <GameplanWelcome headingId="welcome-pop-heading" copy={GAMEPLAN_WELCOME} onStart={markWelcomeSeen} />
+    </Sheet>
+  );
+}
 
 type WinMove = Extract<Move, { kind: "win" }>;
 
@@ -191,64 +241,51 @@ function useAddWin() {
   };
 }
 
-/** A win she hasn't answered pops up over Home a moment after she lands, rather than waiting in
- *  the carousel to be found. Add the win adds it to her Signal Picture and takes her there to see
- *  it; Not now, the cross or Escape leaves it as a card in Your Next Moves. Either way it doesn't
- *  pop up again. */
-function WinPopUp({ moves, onAdd }: { moves: readonly Move[]; onAdd: (win: WinMove) => void }) {
+/** A win she hasn't answered, as a note at the top of Home rather than a pop-up. Add the win
+ *  adds it to her Signal Picture and takes her there to see it; the X leaves it as a card in Your
+ *  Next Moves. Either way the note doesn't come back. */
+function WinNote({ moves, onAdd }: { moves: readonly Move[]; onAdd: (win: WinMove) => void }) {
   const home = useHome();
+  const router = useRouter();
   const win = moves.find((m): m is WinMove => m.kind === "win" && !home.winsSeen.includes(m.id) && !home.winsDone.includes(m.id));
-  const [shown, setShown] = useState(false);
-  useEffect(() => {
-    if (!win) return;
-    const t = window.setTimeout(() => setShown(true), 700);
-    return () => window.clearTimeout(t);
-  }, [win]);
   if (!win) return null;
-  const done = () => {
-    setShown(false);
-    seeWin(win.id);
-  };
   return (
-    <Sheet open={shown} onClose={done} label={win.title} size="modal" className="win-pop">
-      <CloseButton className="win-pop__close" label={WIN_COPY.close} onClick={done} />
-      <span className="win-pop__picture" aria-hidden="true">
-        <Icon name={MOVE_LOOK.win.icon} size={28} />
-      </span>
-      <Badge icon={MOVE_LOOK.win.icon}>{MOVE_LOOK.win.tag}</Badge>
-      <h2 className="win-pop__title">{win.title}</h2>
-      <p className="win-pop__body">{win.body}</p>
-      <div className="win-pop__actions">
-        <Button variant="ghost" onClick={done}>
-          {WIN_COPY.later}
-        </Button>
-        <Link
-          href={sectionHref("presence")}
-          className="btn btn--primary btn--md"
-          onClick={() => {
-            setShown(false);
-            onAdd(win);
-          }}
-        >
-          {win.action}
-        </Link>
-      </div>
-    </Sheet>
+    <PageNote
+      className="ehome__note"
+      tone="win"
+      icon={MOVE_LOOK.win.icon}
+      title={win.title}
+      body={win.body}
+      action={{
+        label: win.action,
+        onClick: () => {
+          onAdd(win);
+          router.push(sectionHref("presence"));
+        },
+      }}
+      dismissLabel={PAGE_NOTE_COPY.dismiss}
+      onDismiss={() => seeWin(win.id)}
+    />
   );
 }
 
 /** Upcoming: the pitches she saved that have a deadline, as a list of dates, soonest first. She
  *  marks one submitted when it's sent, or takes it off. Side by side on the desktop. */
-function Deadlines({ date, desk }: { date: string; desk: boolean }) {
+function useMyDeadlines() {
   const home = useHome();
-  const mine = home.deadlines
+  return home.deadlines
     .map((d) => ({ ...d, o: oppById(d.id) }))
     .filter((d): d is { id: string; submitted: boolean; o: Opportunity } => !d.submitted && Boolean(d.o?.dueOn))
     .sort((a, b) => a.o.dueOn!.localeCompare(b.o.dueOn!));
+}
+
+function Deadlines({ date, desk }: { date: string; desk: boolean }) {
+  // On the desktop's Home they sit in the side panel.
+  const mine = useMyDeadlines();
   return (
     <div className="ehome-deadlines">
       <DeadlineList
-        layout={desk ? "row" : "column"}
+        layout={desk ? "panel" : "column"}
         items={mine.map(({ id, o }) => {
           const due = new Date(`${o.dueOn}T00:00:00Z`);
           return { id, month: MONTHS[due.getUTCMonth()], day: due.getUTCDate(), name: o.name, what: o.deadline ?? "", left: C.daysLeft(daysBetween(date, o.dueOn!)) };

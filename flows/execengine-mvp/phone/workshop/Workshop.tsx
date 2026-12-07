@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BuilderStep } from "@/components/playbook/BuilderStep";
 import { DraftRing } from "@/components/playbook/DraftRing";
-import { SavedNotice } from "@/components/playbook/SavedNotice";
+import { PageNote } from "@/components/layout/PageNote";
 import { Badge } from "@/components/primitives/Badge";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { ChipGroup } from "@/components/form/ChipGroup";
@@ -15,8 +15,7 @@ import { Select } from "@/components/form/Select";
 import { Sheet } from "@/components/layout/Sheet";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
-import { SAVED_NOTICE_COPY } from "@/mock/playbook";
-import { OPPORTUNITIES, PITCH_BUILDER as B, PITCH_TARGETS, pitchDraft, revise, type Opportunity, type PitchTarget } from "@/mock/eric";
+import { OPPORTUNITIES, PAGE_NOTE_COPY, PITCH_BUILDER as B, PITCH_TARGETS, pitchDraft, revise, type Opportunity, type PitchTarget } from "@/mock/eric";
 import { FORMATS, KIND_DETAILS, KINDS, kindOf, targetOf, type Kind } from "./kinds";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
 import { saveDraft } from "@/flows/execengine-mvp/store";
@@ -396,6 +395,19 @@ export function Workshop() {
     </>
   );
 
+  // Draft saved, as a note at the top of the page (of the draft, on the phone) until she closes it.
+  const savedNote = savedShown ? (
+    <PageNote
+      className="ework__note"
+      tone="success"
+      icon="success"
+      title={PAGE_NOTE_COPY.saved.title}
+      action={{ label: PAGE_NOTE_COPY.saved.link, href: sectionHref("library") }}
+      dismissLabel={PAGE_NOTE_COPY.dismiss}
+      onDismiss={() => setSavedShown(false)}
+    />
+  ) : null;
+
   return (
     <div className="ehome ework ework--mvp">
       {from ? (
@@ -406,6 +418,7 @@ export function Workshop() {
           </Link>
         </nav>
       ) : null}
+      {desk ? savedNote : null}
       <header className="ehome__head">
         <h1 className="ehome__greeting" id="ework-heading" tabIndex={-1}>
           {COPY.heading}
@@ -549,21 +562,12 @@ export function Workshop() {
               <p className="ehome-card__eyebrow">{COPY.draftLabel(draft.version)}</p>
               <CloseButton className="ehome-sheet__close" label={COPY.close} onClick={() => setOpen(false)} />
             </div>
+            {/* On the phone the draft opens over the page, so the note sits at its top. */}
+            {savedNote}
             {draftParts(draft, "h2")}
           </>
         ) : null}
       </Sheet>
-      {savedShown ? (
-        <SavedNotice
-          title={SAVED_NOTICE_COPY.title}
-          body={SAVED_NOTICE_COPY.body}
-          linkLabel={SAVED_NOTICE_COPY.link}
-          href={sectionHref("library")}
-          closeLabel={SAVED_NOTICE_COPY.close}
-          onClose={() => setSavedShown(false)}
-          className="ework__saved-notice"
-        />
-      ) : null}
     </div>
   );
 }

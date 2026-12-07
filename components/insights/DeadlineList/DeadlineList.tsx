@@ -1,4 +1,5 @@
 import { Button } from "@/components/primitives/Button";
+import { CloseButton } from "@/components/primitives/CloseButton";
 import { Icon } from "@/components/primitives/Icon";
 
 export interface DeadlineListItem {
@@ -28,8 +29,10 @@ export interface DeadlineListProps {
     /** Said in place of the list when there is nothing on it. */
     empty: string;
   };
-  /** `row` lays the deadlines side by side, as on the desktop's Insights; `column` stacks them. */
-  layout?: "column" | "row";
+  /** `row` lays the deadlines side by side, as on the desktop's Insights; `column` stacks them;
+   *  `panel` stacks them as rows in a narrow panel, as on the desktop's Home: each name on a line
+   *  of its own with an X to remove it, then the date and what's due. */
+  layout?: "column" | "row" | "panel";
   className?: string;
 }
 
@@ -43,13 +46,19 @@ export function DeadlineList({ items, onSubmitted, onRemove, labels, layout = "c
   return (
     <ul className={["ehome-deadlines__list", layout === "row" ? "ehome-deadlines__list--row" : null, className].filter(Boolean).join(" ")}>
       {items.map((d) => (
-        <li key={d.id} className="ehome-deadline">
+        <li key={d.id} className={layout === "panel" ? "ehome-deadline ehome-deadline--panel" : "ehome-deadline"}>
+          {layout === "panel" ? (
+            <div className="ehome-deadline__head">
+              <p className="ehome-deadline__name">{d.name}</p>
+              <CloseButton className="ehome-deadline__x" label={labels.removeName(d.name)} onClick={() => onRemove(d.id)} />
+            </div>
+          ) : null}
           <p className="ehome-deadline__date" aria-hidden="true">
             <span>{d.month}</span>
             <b>{d.day}</b>
           </p>
           <div className="ehome-deadline__text">
-            <p className="ehome-deadline__name">{d.name}</p>
+            {layout === "panel" ? null : <p className="ehome-deadline__name">{d.name}</p>}
             <p className="ehome-deadline__what">{d.what}</p>
             <p className="ehome-deadline__left">
               <Icon name="clock" size={16} />
@@ -62,9 +71,11 @@ export function DeadlineList({ items, onSubmitted, onRemove, labels, layout = "c
               </p>
             ) : null}
             <div className="ehome-deadline__actions">
-              <button type="button" className="link ehome-deadline__remove" onClick={() => onRemove(d.id)} aria-label={labels.removeName(d.name)}>
-                {labels.remove}
-              </button>
+              {layout === "panel" ? null : (
+                <button type="button" className="link ehome-deadline__remove" onClick={() => onRemove(d.id)} aria-label={labels.removeName(d.name)}>
+                  {labels.remove}
+                </button>
+              )}
               <Button variant="secondary" size="sm" onClick={() => onSubmitted(d.id)} aria-label={labels.submittedName(d.name)}>
                 {labels.submitted}
               </Button>

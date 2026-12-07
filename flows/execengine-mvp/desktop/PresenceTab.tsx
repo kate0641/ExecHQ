@@ -18,8 +18,12 @@ import { useEricVisit } from "@/lib/eric-visit";
 import { whenPhrase } from "@/lib/loop";
 import { useLoop } from "@/lib/loop-store";
 import { noteWins, saveSignalReport, useSignalReports } from "@/flows/execengine-mvp/signal-reports";
+import Link from "next/link";
+import { profileFileId, saveProfileFiles, useProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
+import { sectionHref } from "@/flows/execengine-mvp/sections";
 import {
   FILL_FROM_FILE,
+  filesPhrase,
   PRESENCE_LAYOUT_COPY as L,
   PRESENCE_PROFILE as P,
   SIGNAL_DATA_COPY as SD,
@@ -51,11 +55,17 @@ const lines = (text: string) =>
 
 type ListBoxId = Exclude<WhoBoxId, "direction">;
 
+const isImage = (file: string) => /\.(png|jpe?g|heic|gif|webp)$/i.test(file);
 /** Leadership impact starts from her resume: ExecEngine reads her results out of it, and the box
  *  says so until she edits it. */
 const FROM_RESUME = "From your resume";
 /** Core Strengths and Leadership Impact once ExecEngine has filled them in from what she shared. */
-const fromFile = (file: string) => (/\.(png|jpe?g|heic|gif|webp)$/i.test(file) ? "From your screenshot" : "From your file");
+const fromFiles = (files: readonly string[]) =>
+  files.length > 1 ? "From your files" : isImage(files[0] ?? "") ? "From your screenshot" : "From your file";
+/** A file of hers in the Content Library: Yours, with it open. */
+const libraryHref = (name: string) => `${sectionHref("library")}&show=own&open=${profileFileId(name)}`;
+/** After a tag that links to her files, for screen readers. */
+const TAG_LINK = "(opens in your Content Library)";
 /** How long the prototype takes to "read" what she shared. */
 const READ_MS = 1600;
 
@@ -82,8 +92,9 @@ function WhoBox({
   id: WhoBoxId;
   heading: string;
   sub?: string;
-  /** Where what's in it came from, when she didn't type it: her resume. */
-  tag?: string;
+  /** Where what's in it came from, when she didn't type it: her resume, or what she shared. It
+   *  links to that file in her Content Library while it is there. */
+  tag?: { label: string; href?: string };
   /** Nothing in it yet: what it will do for her, an example, and the button that adds it. */
   empty?: { why: string; example: string; add: string };
   onEdit: () => void;
@@ -104,9 +115,18 @@ function WhoBox({
         )}
       </div>
       {tag && !empty ? (
-        <Badge icon="document" className="who-box__tag">
-          {tag}
-        </Badge>
+        tag.href ? (
+          <Link href={tag.href} className="who-box__tag-link">
+            <Badge icon="document" className="who-box__tag">
+              {tag.label}
+            </Badge>
+            <span className="u-visually-hidden"> {TAG_LINK}</span>
+          </Link>
+        ) : (
+          <Badge icon="document" className="who-box__tag">
+            {tag.label}
+          </Badge>
+        )
       ) : null}
       {empty ? (
         <>
@@ -193,8 +213,16 @@ export function PresenceTab(props: {
   // On her first visit (the dock's first state), the sample has told ExecEngine nothing about
   // herself yet, so the four cards of Who you are show what filling them in will do.
   const firstVisit = useEricVisit()?.state === "welcome";
+  // From Day 3 on she has filled them in.
+  const whoFilled = useHome().day > 1;
   return (
-    <PresenceTabInner key={saved ? "saved" : firstVisit ? "first-visit" : "sample"} saved={saved} firstVisit={firstVisit} {...props} />
+    <PresenceTabInner
+      key={saved ? "saved" : firstVisit ? `first-visit-${whoFilled}` : "sample"}
+      saved={saved}
+      firstVisit={firstVisit}
+      whoFilled={whoFilled}
+      {...props}
+    />
   );
 }
 
@@ -205,6 +233,7 @@ function PresenceTabInner({
   onOpenedWin,
   saved,
   firstVisit,
+  whoFilled,
   asPage,
 }: {
   headingId: string;
@@ -215,6 +244,7 @@ function PresenceTabInner({
   onOpenedWin?: () => void;
   saved: NorthStarSaved | null;
   firstVisit: boolean;
+  whoFilled: boolean;
 }) {
   const loop = useLoop();
   // Through onboarding, she started the day she first finished it (never later than the dock's
@@ -238,14 +268,17 @@ function PresenceTabInner({
     direction: loop.account.direction,
     role: P.aspiredRole.role as string,
     roleDetail: P.aspiredRole.detail as string,
-    goals: firstVisit ? [] : ([...P.goals.items] as string[]),
-    strengths: firstVisit ? [] : ([...P.strengths.items] as string[]),
+    goals: firstVisit && !whoFilled ? [] : ([...P.goals.items] as string[]),
+    strengths: firstVisit && !whoFilled ? [] : ([...P.strengths.items] as string[]),
     // From her resume, on the first visit too: the one box ExecEngine fills in for her.
     impact: [...P.impact.items] as string[],
-    obstacles: firstVisit ? [] : ([...P.obstacles.items] as string[]),
+    obstacles: firstVisit && !whoFilled ? [] : ([...P.obstacles.items] as string[]),
   });
-  // The sample stands for someone who uploaded her resume, as the Library's files do.
-  const hasResume = saved ? saved.story.includes("resume") : true;
+  // Her resume and LinkedIn screenshots, as her Content Library keeps them: from onboarding, the
+  // sample's, or what she adds here. Her resume is the file that isn't a screenshot.
+  const files = useProfileFiles();
+  const resume = files.find((f) => !isImage(f));
+  const hasResume = Boolean(resume);
   const [sampleImpactOwn, setSampleImpactOwn] = useState(false);
   const suggestion = saved && saved.aspiredRole === undefined ? nextRole(today) : null;
   const who = saved
@@ -260,14 +293,15 @@ function PresenceTabInner({
         impact: saved.impact.length ? saved.impact : hasResume ? ([...P.impact.items] as string[]) : [],
         obstacles: saved.obstacles,
       }
-    : { ...sample, today, suggested: false };
+    : // The sample's impact came from her resume: with her resume gone, so is it, until she adds her own.
+      { ...sample, impact: sampleImpactOwn || hasResume ? sample.impact : [], today, suggested: false };
   const impactFromResume = saved ? saved.impact.length === 0 && hasResume : !sampleImpactOwn;
 
   // Filling Core Strengths and Leadership Impact in from a screenshot or file she shares. In the
   // prototype nothing is read: after a moment both take the sample's, and Undo puts back what was there.
-  const [fill, setFill] = useState<{ status: FillFromFileStatus; file: string; before?: { strengths: string[]; impact: string[]; own: boolean } }>({
+  const [fill, setFill] = useState<{ status: FillFromFileStatus; read: string[]; before?: { strengths: string[]; impact: string[]; own: boolean } }>({
     status: "idle",
-    file: "",
+    read: [],
   });
   const readTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(readTimer.current), []);
@@ -275,11 +309,13 @@ function PresenceTabInner({
     if (saved) updateNorthStar(v);
     else setSample((w) => ({ ...w, ...v }));
   };
-  const fillFrom = (file: string) => {
+  // What she picks here goes into her Content Library with the rest, then it reads that one; Fill
+  // in from these reads all she has.
+  const fillFrom = (read: string[]) => {
     const before = saved
       ? { strengths: saved.strengths, impact: saved.impact, own: sampleImpactOwn }
       : { strengths: sample.strengths, impact: sample.impact, own: sampleImpactOwn };
-    setFill({ status: "reading", file, before });
+    setFill({ status: "reading", read, before });
     clearTimeout(readTimer.current);
     readTimer.current = setTimeout(() => {
       putStrengthsImpact({ strengths: [...P.strengths.items], impact: [...P.impact.items] });
@@ -293,9 +329,21 @@ function PresenceTabInner({
       putStrengthsImpact(fill.before);
       setSampleImpactOwn(fill.before.own);
     }
-    setFill({ status: "idle", file: "" });
+    setFill({ status: "idle", read: [] });
   };
-  const filledTag = fill.status === "filled" ? fromFile(fill.file) : undefined;
+  const addFile = (name: string) => {
+    if (!files.includes(name)) saveProfileFiles([...files, name]);
+    fillFrom([name]);
+  };
+  // Still in her Library, what it read links there: one file to itself, several to Yours.
+  const readHere = fill.read.filter((f) => files.includes(f));
+  const filledTag =
+    fill.status === "filled"
+      ? {
+          label: fromFiles(fill.read),
+          href: readHere.length === 1 ? libraryHref(readHere[0]) : readHere.length ? `${sectionHref("library")}&show=own` : undefined,
+        }
+      : undefined;
   const [editing, setEditing] = useState<WhoBoxId | null>(null);
   const [draft, setDraft] = useState<Record<string, string>>({});
   // Her statement can be said instead of typed.
@@ -331,7 +379,7 @@ function PresenceTabInner({
     else setSample((w) => ({ ...w, [id]: lines(draft.list) }));
     if (id === "impact" && !saved) setSampleImpactOwn(true);
     // Once she edits what it filled in, it's hers: the callout goes back to its offer.
-    if (id === "strengths" || id === "impact") setFill({ status: "idle", file: "" });
+    if (id === "strengths" || id === "impact") setFill({ status: "idle", read: [] });
     setEditing(null);
   }
   const cancel = () => {
@@ -486,7 +534,13 @@ function PresenceTabInner({
       id={id}
       heading={heading}
       sub={id === "strengths" ? L.strengthsSub : undefined}
-      tag={(id === "strengths" || id === "impact") && filledTag ? filledTag : id === "impact" && impactFromResume ? FROM_RESUME : undefined}
+      tag={
+        (id === "strengths" || id === "impact") && filledTag
+          ? filledTag
+          : id === "impact" && impactFromResume && resume
+            ? { label: FROM_RESUME, href: libraryHref(resume) }
+            : undefined
+      }
       empty={who[id].length === 0 ? L.empty[id] : undefined}
       onEdit={() => edit(id)}
     >
@@ -746,7 +800,15 @@ function PresenceTabInner({
             {L.who}
           </h3>
         </div>
-        <FillFromFile status={fill.status} fileName={fill.file} onChoose={fillFrom} onUndo={undoFill} labels={FILL_FROM_FILE} />
+        <FillFromFile
+          status={fill.status}
+          files={files.map((name) => ({ name, href: libraryHref(name) }))}
+          readFrom={filesPhrase(fill.read)}
+          onChoose={addFile}
+          onFill={() => fillFrom(files)}
+          onUndo={undoFill}
+          labels={FILL_FROM_FILE}
+        />
         {listBox("goals", P.goals.heading)}
         {listBox("strengths", P.strengths.heading)}
         {listBox("impact", P.impact.heading)}
