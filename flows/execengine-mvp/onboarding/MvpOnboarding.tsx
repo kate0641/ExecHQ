@@ -8,9 +8,7 @@ import { CodeField } from "@/components/form/CodeField";
 import { Input } from "@/components/form/Input";
 import { Sheet } from "@/components/layout/Sheet";
 import { AccountPicker } from "@/components/login/AccountPicker";
-import { MailNotification } from "@/components/login/MailNotification";
 import { ProviderButtons } from "@/components/login/ProviderButtons";
-import { SignInEmail } from "@/components/login/SignInEmail";
 import { DetailPanel } from "@/components/profile/DetailPanel";
 import { GuidePage, type SkyGlow } from "@/components/onboarding/GuidePage";
 import { Notice } from "@/components/onboarding/Notice";
@@ -31,6 +29,7 @@ import { startDay } from "@/flows/execengine-mvp/store";
 import { resetWelcome } from "@/flows/execengine-mvp/phone/home/welcome-seen";
 import { NorthStar } from "./NorthStar";
 import { LiteSteps } from "./LiteSteps";
+import { VERIFY_WHY } from "@/mock/eric";
 import { useStatusBarTone } from "@/lib/device-tone";
 import { useStepNav } from "@/lib/step-nav";
 import { useViewport } from "@/lib/viewport-context";
@@ -40,11 +39,9 @@ import {
   checkEmail,
 } from "@/mock/onboarding";
 import {
-  EMAIL_DELAY_MS,
   LOGIN_COPY,
   LOGIN_PROVISIONAL,
   RESEND_SECONDS,
-  SIGN_IN_CODE,
   type Provider,
 } from "@/mock/login";
 
@@ -460,12 +457,8 @@ function AccountPage({
 }
 
 /**
- * Confirming a typed address: the same 6-digit code as Login, emailed and
- * typed here. The email arrives a moment later as the phone's notification;
- * tapping it opens the drawn email. Login's wrong and expired code screens
- * are used here too (2026-10-08): only the code in the email confirms the
- * address, five wrong tries or the email's "open it again later" show the
- * code expired.
+ * Confirming a typed address: the same 6-digit code as Login, typed here. In the prototype no
+ * email is drawn: any six digits confirm it and move on, so a demo never waits on an inbox.
  */
 function VerifyPage({
   flow,
@@ -477,23 +470,8 @@ function VerifyPage({
   const c = GUIDE_C3.verify;
   const email = state.answers.email ?? "";
   const [code, setCode] = useState("");
-  const [wrong, setWrong] = useState(false);
-  const [expired, setExpired] = useState(false);
-  const codeBox = useRef<HTMLDivElement>(null);
-  const [arrived, setArrived] = useState(false);
-  const [reading, setReading] = useState(false);
   const [resendLeft, setResendLeft] = useState(RESEND_SECONDS);
   const [message, setMessage] = useState("");
-
-  // The email arrives a moment after it is sent, and again after a resend.
-  useEffect(() => {
-    if (arrived || expired) return;
-    const timer = window.setTimeout(() => {
-      setArrived(true);
-      setMessage(c.arrived);
-    }, EMAIL_DELAY_MS);
-    return () => window.clearTimeout(timer);
-  }, [arrived, expired, c.arrived]);
 
   // The resend waits a little, so it cannot be pressed over and over.
   useEffect(() => {
@@ -502,128 +480,49 @@ function VerifyPage({
     return () => window.clearTimeout(timer);
   }, [resendLeft]);
 
-  // Expired and back is a change of screen, so focus goes to its heading.
-  const wasExpired = useRef(expired);
-  useEffect(() => {
-    if (wasExpired.current === expired) return;
-    wasExpired.current = expired;
-    document.getElementById("verify-heading")?.focus();
-  }, [expired]);
-
   function confirm() {
-    // Erik Lite, for demos: any six digits confirm it, as if
-    // she had opened the email. No wrong code, so no wrong tries either.
     if (code.length !== 6) return;
     dispatch({ type: "verify-email" });
     onDone();
   }
 
-  /** A new code: the cells cleared, and the email on its way again. */
-  function send() {
+  function resend() {
     setCode("");
-    setWrong(false);
-    setExpired(false);
-    setArrived(false);
-    setReading(false);
     setResendLeft(RESEND_SECONDS);
+    setMessage(c.resent);
   }
 
-  // Lite: a modal over the Account page she just filled
-  // in, which stays in view behind it, in place of a page with a drawer. The
-  // card rises in and its rows build one after another; the email arrives
-  // inside it, above the code. Closing it goes back to Account.
+  // Lite: a modal over the Account page she just filled in, which stays in view behind it.
+  // Closing it goes back to Account.
   const headingId = "verify-heading";
-  const resend = () => {
-    send();
-    setMessage(c.resent);
-  };
   return (
     <>
       {behind}
-      <Sheet
-        open={!reading}
-        onClose={onOtherAddress}
-        label={expired ? LOGIN_COPY.expired.heading : c.title}
-        size="modal" className="lite-verify"
-      >
+      <Sheet open onClose={onOtherAddress} label={c.title} size="modal" className="lite-verify">
         <CloseButton className="lite-modal__close" label={c.otherAddress} onClick={onOtherAddress} />
         <p className="t-eyebrow lite-modal__kicker">{c.kicker}</p>
-        {expired ? (
-          <>
-            <h2 className="lite-modal__title" id={headingId} tabIndex={-1}>
-              {LOGIN_COPY.expired.heading}
-            </h2>
-            <p className="lite-modal__lede">{c.expiredLede(email)}</p>
-            <div className="lite-modal__actions">
-              <Button fullWidth onClick={resend}>
-                {LOGIN_COPY.expired.send}
-              </Button>
-              <Button variant="secondary" fullWidth onClick={onOtherAddress}>
-                {c.otherAddress}
-              </Button>
-            </div>
-          </>
-        ) : (
-          <>
-            <h2 className="lite-modal__title" id={headingId} tabIndex={-1}>
-              {c.title}
-            </h2>
-            <p className="lite-modal__lede">{c.lede(email)}</p>
-            <p className="login__small">{c.why}</p>
-            {arrived ? (
-              <div className="lite-verify__arrived">
-                <MailNotification
-                  from={LOGIN_COPY.email.from}
-                  subject={c.email.subject}
-                  preview={c.email.preview}
-                  onOpen={() => setReading(true)}
-                />
-              </div>
-            ) : null}
-            <div ref={codeBox}>
-              <CodeField
-                label={c.ask}
-                value={code}
-                error={wrong ? LOGIN_COPY.inbox.wrongCode : undefined}
-                onChange={(value) => {
-                  setCode(value);
-                  setWrong(false);
-                }}
-              />
-            </div>
-            {/* One line, to keep the card short enough for the page behind to show. */}
-            <p className="login__small lite-verify__help">
-              {c.nothing}{" "}
-              {resendLeft > 0 ? (
-                c.resendIn(resendLeft)
-              ) : (
-                <button type="button" className="login__link" onClick={resend}>
-                  {c.resend}
-                </button>
-              )}
-            </p>
-            <div className="lite-modal__actions">
-              <Button fullWidth disabled={code.length !== 6} onClick={confirm}>
-                {c.cta}
-              </Button>
-            </div>
-          </>
-        )}
-      </Sheet>
-      <Sheet open={reading} onClose={() => setReading(false)} label={c.email.subject} size="tall">
-        {reading ? (
-          <SignInEmail
-            email={email}
-            code={SIGN_IN_CODE}
-            message={c.email}
-            headingId="verify-email-heading"
-            onBack={() => setReading(false)}
-            onExpired={() => {
-              setReading(false);
-              setExpired(true);
-            }}
-          />
-        ) : null}
+        <h2 className="lite-modal__title" id={headingId} tabIndex={-1}>
+          {c.title}
+        </h2>
+        <p className="lite-modal__lede">{c.lede(email)}</p>
+        <p className="login__small">{VERIFY_WHY}</p>
+        <CodeField label={c.ask} value={code} onChange={setCode} />
+        {/* One line, to keep the card short enough for the page behind to show. */}
+        <p className="login__small lite-verify__help">
+          {c.nothing}{" "}
+          {resendLeft > 0 ? (
+            c.resendIn(resendLeft)
+          ) : (
+            <button type="button" className="login__link" onClick={resend}>
+              {c.resend}
+            </button>
+          )}
+        </p>
+        <div className="lite-modal__actions">
+          <Button fullWidth disabled={code.length !== 6} onClick={confirm}>
+            {c.cta}
+          </Button>
+        </div>
       </Sheet>
       <output className="u-visually-hidden">{message}</output>
     </>

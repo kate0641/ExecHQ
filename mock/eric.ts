@@ -1475,3 +1475,7 @@ export const CHECK_IN_COPY = {
   soon: "Coming soon. Each week ExecEngine will go back over your Positioning Statement with you, your goals, strengths, impact and obstacles, and ask how your week went.",
   close: "Close the check-in",
 };
+
+/** ExecEngine MVP onboarding, Check your email: why it asks, in the MVP's words. */
+export const VERIFY_WHY =
+  "So the account is yours: only someone with your inbox can open it, and it\u2019s where your Next Moves and your story come back to you.";
