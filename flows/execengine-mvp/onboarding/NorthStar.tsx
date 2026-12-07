@@ -23,14 +23,14 @@ import { saveProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
  * today, and where she wants to go, where she can tap more than one and Show more opens the rest. Go deeper opens Eric's questions on the same
  * page. Continue gathers what she said into a card and hands over to the advisor, as a
  * conversation: her resume, now or later, then the card closes up into one sentence, her
- * statement, with what it does. Then ExecEngine asks whether to build her plan from it (step 5):
- * Get started goes to her plan; Go deeper opens the advisor's drawer to sharpen the statement with
+ * statement, with what it does. Then ExecEngine asks whether to get started with it (step 5):
+ * Get started goes to Home; Go deeper opens the advisor's drawer to sharpen the statement with
  * questions she has not answered yet (step 6); Edit it opens the sentence to change by hand.
  */
 
 type Frame = Pick<ComponentProps<typeof GuidePage>, "headingId" | "progress">;
 
-/** What the plan gives her, said on this page and again when she lands on her plan. */
+/** What her Positioning Statement gives her, said on this page. */
 export const PLAN_GIVES = ["Something to work on each day", "Insights to level up", "A check-in each week to adjust your trajectory"] as const;
 /** The icon in front of each, as bullets on this page. */
 const GIVES_ICONS = ["target", "lightbulb", "calendar"] as const;
@@ -63,7 +63,7 @@ export interface NorthStarAnswers {
 type Step = "gathered" | "done" | "editing";
 
 /** Erik Lite: before Continue the step is three screens, each flying in from the right. The
- *  intro draws the map (two dots, a line between them) and drops in what her plan gives her;
+ *  intro draws the map (two dots, a line between them) and drops in what her Positioning Statement gives her;
  *  then where she is now (the left dot pulsing); then where she wants to go (the line joins
  *  the dots, the right one pulsing). */
 type Stage = "intro" | "now" | "go";
@@ -160,7 +160,7 @@ const COPY = {
   kicker: "Your Positioning Statement",
   title: "Where you are, and where you’re going",
   lede: "Your Positioning Statement steers the guidance and insights I give you to help you get from where you are to where you want to go.",
-  /** What the plan gives her, as tags under the lede. */
+  /** What her Positioning Statement gives her, as tags under the lede. */
   planGives: PLAN_GIVES,
   optional: "Optional",
   /** The Next buttons say where they go. */
@@ -226,7 +226,7 @@ const COPY = {
           "A restructure has changed the picture":
             "Restructures change who decides and what matters. That can open doors as well as close them, especially for people who move early.",
         },
-        heard: "Thanks, that helps. Knowing what’s in the way tells me where your plan should start.",
+        heard: "Thanks, that helps. Knowing what’s in the way tells me where your moves should start.",
       },
       {
         id: "success",
@@ -273,7 +273,7 @@ const COPY = {
         reacts: {
           "Strategic thinking": "That’s the skill that most separates the next level from this one: less how, more why and what next.",
           "Executive presence": "Presence is mostly clarity under pressure: short answers, a clear view, calm in the room. It can be practised.",
-          "Influence without authority": "Essential once your work crosses teams. It’s built one relationship at a time, and your plan can help with that.",
+          "Influence without authority": "Essential once your work crosses teams. It’s built one relationship at a time, and your Next Moves can help with that.",
           "Building a stronger team": "A strong team is what frees you for bigger work, and senior leaders notice who builds one.",
           "Commercial and financial sense": "Speaking in revenue and cost is how ideas get funded. Well worth building now.",
           "Speaking to the board and C-suite": "Few people get practice at this before they need it, so practising early sets you apart.",
@@ -319,7 +319,7 @@ const COPY = {
           "Building relationships",
         ],
         reacts: {
-          "Strategic thinking": "That’s the strength the next level runs on. Your plan will help you show it, not just use it.",
+          "Strategic thinking": "That’s the strength the next level runs on. Your Next Moves will help you show it, not just use it.",
           "Getting things done": "A strong base. Leaders trust people who deliver; the next step is being known for the why as well as the how.",
           "Developing people": "That one travels well. Senior leaders notice who makes the people around them better.",
           "Clear communication": "Underrated and valuable. Clarity is what senior leaders want most from the people around them.",
@@ -361,12 +361,12 @@ const COPY = {
           })[a] ?? (a === "No set date" ? "" : `By when: ${lowerFirst(a)}.`),
         options: ["Within a year", "In one to two years", "In three years or more", "No set date"],
         reacts: {
-          "Within a year": "A year is focused. I’ll keep your plan tight.",
+          "Within a year": "A year is focused. I’ll keep your moves tight.",
           "In one to two years": "That leaves room to build your case properly.",
           "In three years or more": "A long view: room to build your name as well as your record.",
-          "No set date": "That’s fine. Your plan works on momentum, not deadlines.",
+          "No set date": "That’s fine. Your moves work on momentum, not deadlines.",
         },
-        heard: "Got it. I’ll pace your plan to match.",
+        heard: "Got it. I’ll pace your moves to match.",
       },
       {
         id: "known",
@@ -387,7 +387,7 @@ const COPY = {
   },
   cta: "Continue",
   /** While ExecEngine writes her north star, after Continue. */
-  /** Under her statement: into her plan. */
+  /** Under her statement: on to Home. */
   /** Erik Lite: under the statement, Rework to where she wants to go, and Ready to Go. */
   start: "Ready to Go",
   /** Beside it, back to where she wants to go, to rework her answers. */
@@ -395,7 +395,7 @@ const COPY = {
   /** Her resume, on the page with the two questions, not asked in the conversation. */
   resume: {
     ask: "Upload (optional)",
-    why: "ExecEngine reads it for what you’ve done, so your statement and your plan start from your record, not a blank page.",
+    why: "ExecEngine reads it for what you’ve done, so your statement and your moves start from your record, not a blank page.",
     choose: "Choose files",
     /** Once one is in, the same button adds the next. */
     addAnother: "Add another",
@@ -420,13 +420,13 @@ const COPY = {
   },
   /** Step 5, under her statement. */
   build: {
-    ask: "Want ExecEngine to build your plan from this and get started, or go deeper first?",
+    ask: "Want ExecEngine to get started from this, or go deeper first?",
     // Erik Lite: it opens the chat, as Ask or go does elsewhere.
     deeper: "Refine It",
     edit: "Edit",
-    sharpened: "That’s your Positioning Statement now. Build your plan from it, or keep going?",
-    kept: "No change, then. Build your plan from it, or edit it?",
-    edited: "Got it, in your words. Build your plan from it?",
+    sharpened: "That’s your Positioning Statement now. Get started with it, or keep going?",
+    kept: "No change, then. Get started with it, or edit it?",
+    edited: "Got it, in your words. Get started with it?",
     editLabel: "Your Positioning Statement, in your words",
     save: "Save it",
     cancel: "Cancel",
@@ -444,7 +444,7 @@ const COPY = {
     files: "Your resume and LinkedIn",
     usesLabel: "What it does",
     uses: [
-      "Steers your plan: what you work on each day, and what ExecEngine brings you.",
+      "Steers your Next Moves: what you work on each day, and what ExecEngine brings you.",
       "Changes when you do. Edit it any time, and ExecEngine adjusts your course to match.",
     ],
   },
@@ -736,7 +736,7 @@ export function NorthStar({ frame, onDone, steps = false }: { frame: Frame; onDo
             </>
           )}
           {talking || stage === "intro" ? (
-            <ul className="north__gives" aria-label="What your plan gives you">
+            <ul className="north__gives" aria-label="What your Positioning Statement gives you">
               {COPY.planGives.map((give, index) => (
                 <li key={give} style={{ "--i": index } as CSSProperties}>
                   <Icon name={GIVES_ICONS[index]} size={16} className="north__gives-icon" />
