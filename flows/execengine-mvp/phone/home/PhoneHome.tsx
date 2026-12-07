@@ -90,6 +90,7 @@ export function HomeToday() {
 
       <InsightOfDay
         {...today.insight}
+        why={{ label: C.insightWhy, text: today.insight.fit }}
         headingId="ehome-insight"
         labels={{
           eyebrow: C.insightLabel,

@@ -11,6 +11,8 @@ export interface InsightOfDayProps {
   length?: string;
   /** Where it is. Opens in a new tab. */
   href: string;
+  /** Why it fits her: a green box under where it is from, as on the Insights cards. */
+  why?: { label: string; text: string };
   /** The heading's id, so the page can point at it. */
   headingId: string;
   labels: {
@@ -32,9 +34,10 @@ const TILE: Record<InsightMedium, IconName> = { read: "book", listen: "mic", wat
  * The insight of the day on Home: a light card in the family of Your Next Moves, not a dark band.
  * A tile says what it is (a read, a podcast or a talk), then the quote cut to two lines (four on the
  * phone, where the tile sits beside the label and the quote takes the full width), where it is
- * from, and Read it, Listen or Watch at the card's bottom right, opening it in a new tab.
+ * from, why it fits her in a green box as on the Insights cards, and Read it, Listen or Watch at
+ * the card's bottom right, opening it in a new tab.
  */
-export function InsightOfDay({ medium, quote, title, source, length, href, headingId, labels, demo, className }: InsightOfDayProps) {
+export function InsightOfDay({ medium, quote, title, source, length, href, why, headingId, labels, demo, className }: InsightOfDayProps) {
   return (
     <section className={["insight-card", className].filter(Boolean).join(" ")} aria-labelledby={headingId}>
       <span className="insight-card__tile" aria-hidden="true">
@@ -52,6 +55,12 @@ export function InsightOfDay({ medium, quote, title, source, length, href, headi
             {length ? ` · ${length}` : null}
           </figcaption>
         </figure>
+        {why ? (
+          <p className="insight-card__why">
+            <b>{why.label}</b>
+            {why.text}
+          </p>
+        ) : null}
         <div className="insight-card__actions">
           <a
             className={["btn btn--strong btn--sm insight-card__take", demo ? `is-${demo}` : null].filter(Boolean).join(" ")}

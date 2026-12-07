@@ -8,6 +8,7 @@ const read = {
   title: "How planning season decides who gets new work",
   source: "Marlow Management Review",
   href: "#",
+  why: { label: "Why it fits", text: "You lead planning, and this shows how the Q1 review hands out new scope before a role is posted." },
   headingId: "demo-insight-of-day",
   labels: { eyebrow: "Insight of the day", take: "Read it", takeName: "Read it: How planning season decides who gets new work (opens in a new tab)" },
 };
@@ -18,7 +19,7 @@ export const insightOfDayStates = defineComponentStates({
   status: "draft",
   flows: ["execengine-mvp"],
   description:
-    "The insight of the day on Home, as a light card beside Your Next Moves rather than a dark band: a tile for what it is (a read, a podcast or a talk), the quote cut to two lines (four on the phone, where it takes the full width), where it is from, and Read it, Listen or Watch at the bottom right, opening it in a new tab. View more insights stays under the card, on the page.",
+    "The insight of the day on Home, as a light card beside Your Next Moves rather than a dark band: a tile for what it is (a read, a podcast or a talk), the quote cut to two lines (four on the phone, where it takes the full width), where it is from, why it fits her in a green box as on the Insights cards, and Read it, Listen or Watch at the bottom right, opening it in a new tab. View more insights stays under the card, on the page.",
   component: InsightOfDay,
   notApplicable: {
     disabled: "There is always something to open.",
@@ -62,6 +63,7 @@ export const insightOfDayStates = defineComponentStates({
         title: "How planning season decides who gets new work, and why the people writing the plan are the ones who end up running it",
       },
     },
+    { label: "Without why it fits", props: { ...read, why: undefined } },
     { label: "Read it — hover", props: { ...read, demo: "hover" as const } },
     { label: "Read it — focus", props: { ...read, demo: "focus" as const } },
     { label: "Read it — pressed", props: { ...read, demo: "active" as const } },

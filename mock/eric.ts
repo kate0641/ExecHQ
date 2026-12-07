@@ -1027,6 +1027,7 @@ export const LISTEN_WATCH = {
     source: "Signal & Noise",
     length: "32 min",
     href: "https://signalandnoise.example/episodes/bigger-remit",
+    fit: "You want to lead a team. This is how the people who get one make the case before anyone asks.",
   },
   watch: {
     quote: "The plan sales trusts isn’t the most accurate one. It’s the one they helped write.",
@@ -1034,6 +1035,7 @@ export const LISTEN_WATCH = {
     source: "Commercial Strategy Summit 2026",
     length: "18 min",
     href: "https://commercialstrategysummit.example/talks/planning-sales-trusts",
+    fit: "You lead planning across three regions. This is how to write the plan with sales, so it is yours they trust.",
   },
 } as const;
 

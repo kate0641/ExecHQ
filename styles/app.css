@@ -21873,7 +21873,8 @@ ul.who-box__bullets {
   outline-offset: var(--focus-ring-offset);
 }
 
-.feed-card__why {
+.feed-card__why,
+.insight-card__why {
   margin: 0;
   padding: var(--space-xs) var(--space-sm);
   border-inline-start: var(--border-width-thick) solid var(--color-border-her-band);
@@ -21883,7 +21884,8 @@ ul.who-box__bullets {
   line-height: var(--leading-normal);
 }
 
-.feed-card__why b {
+.feed-card__why b,
+.insight-card__why b {
   display: block;
   font-family: var(--font-display);
   font-size: var(--text-xs);
@@ -30637,7 +30639,7 @@ ul.north__upload {
 
 /* On the phone the tile sits small beside the label, and the quote takes the card's full width. */
 [data-viewport="mobile"] .insight-card {
-  grid-template-areas: "tile eyebrow" "quote quote" "actions actions";
+  grid-template-areas: "tile eyebrow" "quote quote" "why why" "actions actions";
   gap: var(--space-xs) var(--space-sm);
   align-items: center;
 }
@@ -30669,6 +30671,10 @@ ul.north__upload {
 [data-viewport="mobile"] .insight-card__quote blockquote {
   -webkit-line-clamp: 4;
   line-clamp: 4;
+}
+
+[data-viewport="mobile"] .insight-card__why {
+  grid-area: why;
 }
 
 [data-viewport="mobile"] .insight-card__actions {

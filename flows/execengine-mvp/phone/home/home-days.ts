@@ -1,5 +1,5 @@
 import { WEEK_REVIEW_COPY } from "./week-review";
-import { LISTEN_WATCH, OPPORTUNITIES, PUBLISHER_SITES, SAMPLE_WIN, type Opportunity } from "@/mock/eric";
+import { LISTEN_WATCH, OPPORTUNITIES, PUBLISHER_SITES, READ_FIT, SAMPLE_WIN, type Opportunity } from "@/mock/eric";
 import { publisherName, TODAYS_READS } from "@/mock/briefing";
 
 /**
@@ -19,6 +19,7 @@ export const HOME_COPY = {
   sourceFact: "Source",
   onTap: "Here’s what’s on tap:",
   insightLabel: "Insight of the day",
+  insightWhy: "Why it fits",
   /** What she does with the insight of the day, by what it is: read it, listen, or watch. */
   take: { read: "Read it", listen: "Listen", watch: "Watch" },
   takeName: { read: "Read it:", listen: "Listen to", watch: "Watch" },
@@ -193,11 +194,13 @@ export interface Insight {
   length?: string;
   /** Where it is: the publication, the episode or the talk. Opens in a new tab. */
   href: string;
+  /** Why it fits her, in a sentence: the card's green box, as on Insights. */
+  fit: string;
 }
 
 const insight = (i: number): Insight => {
   const read = TODAYS_READS[i] ?? TODAYS_READS[0];
-  return { medium: "read", quote: read.passage, title: read.title, source: publisherName(read.publisherId), href: PUBLISHER_SITES[read.publisherId] };
+  return { medium: "read", quote: read.passage, title: read.title, source: publisherName(read.publisherId), href: PUBLISHER_SITES[read.publisherId], fit: READ_FIT[read.id]?.fit ?? read.reason };
 };
 const listen: Insight = { medium: "listen", ...LISTEN_WATCH.listen };
 const watch: Insight = { medium: "watch", ...LISTEN_WATCH.watch };
