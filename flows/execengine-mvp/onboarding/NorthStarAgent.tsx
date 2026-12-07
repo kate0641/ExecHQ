@@ -51,7 +51,7 @@ export type AgentMode = "direction" | "sharpen";
 const COUNT = ["", "One question", "Two questions", "Three questions", "Four questions", "Five questions"];
 
 /** A line of the conversation. A statement is her north star, shown as a card in the thread. */
-/** Erik Lite: a question, with its example, is set apart in a bordered box. */
+/** Erik Lite: a question, with its example under it, no box. */
 type Asked = { ask: string; example?: string };
 type Message = { id: number; from: "you" | "advisor"; text: string; statement?: boolean; question?: Asked };
 type Line = string | { statement: string } | { question: Asked };
@@ -383,7 +383,7 @@ export function NorthStarAgent({
                     {/* An open question: she answers in the box below, or skips. */}
                     {asking && !asking.options.length ? (
                       <div className="north-agent__pick-actions" key={`open-${at}`}>
-                        <button type="button" className="choice-pill quick-replies__chip is-quiet" onClick={() => answerPicks([], COPY.skip)}>
+                        <button type="button" className="link north-agent__skip" onClick={() => answerPicks([], COPY.skip)}>
                           {COPY.skip}
                         </button>
                       </div>
@@ -412,7 +412,7 @@ export function NorthStarAgent({
                           })}
                         </div>
                         <div className="north-agent__pick-actions">
-                          <button type="button" className="choice-pill quick-replies__chip is-quiet" onClick={() => answerPicks([], COPY.skip)}>
+                          <button type="button" className="link north-agent__skip" onClick={() => answerPicks([], COPY.skip)}>
                             {COPY.skip}
                           </button>
                           <Button
