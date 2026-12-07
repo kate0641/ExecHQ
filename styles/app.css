@@ -28897,16 +28897,12 @@ ul.north__upload {
   .north-agent__pick-actions { animation-delay: 250ms; }
 }
 
-/* Erik Lite (Erik, 3 Dec): each question, with its example, in a bordered box and in bold, so
-   it stands out from ExecEngine's replies around it. */
+/* Erik Lite (Erik, 7 Dec): each question reads as the advisor talking, like an LLM's reply: no
+   box, the question a touch heavier than the lines around it, its example under it, quieter. */
 .north-agent__question {
   display: flex;
   flex-direction: column;
   gap: var(--space-2xs);
-  padding: var(--space-sm) var(--space-md);
-  border: var(--border-width-medium) solid var(--color-border-strong);
-  border-radius: var(--radius-card);
-  background-color: var(--color-surface-raised);
 }
 
 .north-agent__question > p {
@@ -28914,14 +28910,19 @@ ul.north__upload {
 }
 
 .north-agent__question-ask {
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
   color: var(--color-text-primary);
 }
 
 .north-agent__question-example {
   font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
   color: var(--color-text-secondary);
+}
+
+/* Skip is a text link, a way past the question rather than an answer. */
+.north-agent__skip {
+  min-height: var(--button-target);
+  font-size: var(--type-body-sm-size);
 }
 
 /* Her north star, as ExecEngine rewrites it: a card in the conversation, in the serif, so it reads
@@ -32946,4 +32947,43 @@ ul.ewr-tiles {
   inline-size: min(100%, 24rem);
   min-block-size: var(--space-2xl);
   font-size: var(--text-md);
+}
+
+/* Erik Lite on web (Erik, 7 Dec): where she is now and where she's going in two columns. The dark
+   header holds the left half, full height, and the questions and the way on sit on the right,
+   centred in it, so she answers beside what she's being asked rather than below it. */
+[data-viewport="web"] .guide.erik-north.north--now:not(:where([data-viewport="mobile"] *)),
+[data-viewport="web"] .guide.erik-north.north--go:not(:where([data-viewport="mobile"] *)) {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: 0;
+  row-gap: var(--space-xl);
+  padding: 0;
+}
+
+[data-viewport="web"] .guide.erik-north.north--now:not(:where([data-viewport="mobile"] *)) > .guide__head,
+[data-viewport="web"] .guide.erik-north.north--go:not(:where([data-viewport="mobile"] *)) > .guide__head {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-3xl);
+}
+
+[data-viewport="web"] .guide.erik-north.north--now:not(:where([data-viewport="mobile"] *)) > .guide__body,
+[data-viewport="web"] .guide.erik-north.north--go:not(:where([data-viewport="mobile"] *)) > .guide__body {
+  grid-column: 2;
+  grid-row: 2;
+  padding-inline: var(--space-3xl);
+}
+
+[data-viewport="web"] .guide.north.erik-north.erik-north.north--now:not(:where([data-viewport="mobile"] *)) > .guide__actions,
+[data-viewport="web"] .guide.north.erik-north.erik-north.north--go:not(:where([data-viewport="mobile"] *)) > .guide__actions {
+  grid-column: 2;
+  grid-row: 3;
+  margin: 0;
+  padding: 0 var(--space-3xl) var(--space-3xl);
 }
