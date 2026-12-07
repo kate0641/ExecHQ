@@ -31,9 +31,9 @@ import { saveProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
 type Frame = Pick<ComponentProps<typeof GuidePage>, "headingId" | "progress">;
 
 /** What her Positioning Statement gives her, said on this page. */
-export const PLAN_GIVES = ["Something to work on each day", "Insights to level up", "A check-in each week to adjust your trajectory"] as const;
+export const PLAN_GIVES = ["Something to work on each day", "Insights to level up", "A check-in each week to adjust your trajectory", "Private to you: your organization never sees it"] as const;
 /** The icon in front of each, as bullets on this page. */
-const GIVES_ICONS = ["target", "lightbulb", "calendar"] as const;
+const GIVES_ICONS = ["target", "lightbulb", "calendar", "lock"] as const;
 
 /** Where she can go: the five first, then the rest behind Show more. Not sure is left to go deeper. */
 const DIRECTIONS = [...FIRST_DIRECTIONS, ...MORE_DIRECTIONS];
@@ -395,7 +395,8 @@ const COPY = {
   /** Her resume, on the page with the two questions, not asked in the conversation. */
   resume: {
     ask: "Upload (optional)",
-    why: "ExecEngine reads it for what you’ve done, so your statement and your moves start from your record, not a blank page.",
+    /** After the note: why she would. */
+    why: "ExecEngine reads them for what you’ve already done, so your Positioning Statement and your Next Moves start from your record, not a blank page.",
     choose: "Choose files",
     /** Once one is in, the same button adds the next. */
     addAnother: "Add another",
@@ -674,7 +675,7 @@ export function NorthStar({ frame, onDone, steps = false }: { frame: Frame; onDo
             </Button>
           ) : null}
           <p className="north__note" id="north-upload-note">
-            {COPY.resume.note}
+            {COPY.resume.note} {COPY.resume.why}
           </p>
         </div>
       ) : null}
