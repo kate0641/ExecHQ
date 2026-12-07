@@ -332,61 +332,47 @@ function PresenceTabInner({
       { ...sample, impact: sampleImpactOwn || hasResume ? sample.impact : [], today, suggested: false };
   const impactFromResume = saved ? saved.impact.length === 0 && hasResume : !sampleImpactOwn;
 
-  // Filling Core Strengths and Leadership Impact in from a screenshot or file she shares. In the
-  // prototype nothing is read: after a moment both take the sample's, and Undo puts back what was there.
-  const [fill, setFill] = useState<{ status: FillFromFileStatus; read: string[]; before?: { strengths: string[]; impact: string[]; own: boolean } }>({
-    status: "idle",
-    read: [],
-  });
+  // Filling Core Strengths and Leadership Impact in from her resume and screenshots. In the
+  // prototype nothing is read: after a moment both take the sample's. Onboarding reads what she
+  // uploads, so with files she lands on Filled in for you. `read` is what was read on this visit,
+  // for the tag on the boxes it filled in.
+  const [fill, setFill] = useState<{ reading: boolean; read: string[] }>({ reading: false, read: [] });
   const readTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(readTimer.current), []);
   const putStrengthsImpact = (v: { strengths: string[]; impact: string[] }) => {
     if (saved) updateNorthStar(v);
     else setSample((w) => ({ ...w, ...v }));
   };
-  // What she picks here goes into her Content Library with the rest, then it reads that one; Fill
-  // in from these reads all she has.
   const fillFrom = (read: string[]) => {
-    const before = saved
-      ? { strengths: saved.strengths, impact: saved.impact, own: sampleImpactOwn }
-      : { strengths: sample.strengths, impact: sample.impact, own: sampleImpactOwn };
-    setFill({ status: "reading", read, before });
+    setFill({ reading: true, read });
     clearTimeout(readTimer.current);
     readTimer.current = setTimeout(() => {
       putStrengthsImpact({ strengths: [...P.strengths.items], impact: [...P.impact.items] });
       if (!saved) setSampleImpactOwn(true);
-      setFill((f) => ({ ...f, status: "filled" }));
+      setFill((f) => ({ ...f, reading: false }));
     }, READ_MS);
   };
-  const undoFill = () => {
-    clearTimeout(readTimer.current);
-    if (fill.before && fill.status === "filled") {
-      putStrengthsImpact(fill.before);
-      setSampleImpactOwn(fill.before.own);
-    }
-    setFill({ status: "idle", read: [] });
-  };
-  const addFile = (name: string) => {
-    setRemoved(null);
-    if (!files.includes(name)) saveProfileFiles([...files, name]);
+  // Her first file, from the offer: kept in her Library and read.
+  const addFirst = (name: string) => {
+    saveProfileFiles([name]);
     fillFrom([name]);
   };
-  // Taken out with its ×: gone from her Library too, and said with Undo, which puts it back where
-  // it was. What was already filled in from it stays until she fills in again.
-  const [removed, setRemoved] = useState<{ name: string; at: number } | null>(null);
-  const removeFile = (name: string) => {
-    setRemoved({ name, at: files.indexOf(name) });
-    saveProfileFiles(files.filter((f) => f !== name));
+  // Update: the list she is changing, kept only once she saves. Save puts it in her Library and, if
+  // anything changed and something is left, fills in again from all of it; with nothing left, what
+  // it filled in stays for her to edit.
+  const [draftFiles, setDraftFiles] = useState<string[] | null>(null);
+  const saveFiles = () => {
+    if (!draftFiles) return;
+    const changed = draftFiles.join("\n") !== files.join("\n");
+    saveProfileFiles(draftFiles);
+    setDraftFiles(null);
+    if (changed && draftFiles.length) fillFrom(draftFiles);
   };
-  const restoreFile = () => {
-    if (!removed) return;
-    if (!files.includes(removed.name)) saveProfileFiles([...files.slice(0, removed.at), removed.name, ...files.slice(removed.at)]);
-    setRemoved(null);
-  };
+  const fillStatus: FillFromFileStatus = fill.reading ? "reading" : draftFiles ? "updating" : files.length ? "filled" : "empty";
   // Still in her Library, what it read links there: one file to itself, several to Yours.
   const readHere = fill.read.filter((f) => files.includes(f));
   const filledTag =
-    fill.status === "filled"
+    !fill.reading && fill.read.length
       ? {
           label: fromFiles(fill.read),
           href: readHere.length === 1 ? libraryHref(readHere[0]) : readHere.length ? `${sectionHref("library")}&show=own` : undefined,
@@ -427,7 +413,7 @@ function PresenceTabInner({
     else setSample((w) => ({ ...w, [id]: lines(draft.list) }));
     if (id === "impact" && !saved) setSampleImpactOwn(true);
     // Once she edits what it filled in, it's hers: the callout goes back to its offer.
-    if (id === "strengths" || id === "impact") setFill({ status: "idle", read: [] });
+    if (id === "strengths" || id === "impact") setFill({ reading: false, read: [] });
     setEditing(null);
   }
   const cancel = () => {
@@ -853,18 +839,14 @@ function PresenceTabInner({
           </h3>
         </div>
         <FillFromFile
-          status={fill.status}
-          files={files.map((name) => ({ name, href: libraryHref(name) }))}
-          readFrom={filesPhrase(fill.read)}
-          onChoose={addFile}
-          onFill={() => {
-            setRemoved(null);
-            fillFrom(files);
-          }}
-          onUndo={undoFill}
-          onRemove={removeFile}
-          lastRemoved={removed?.name}
-          onRestore={restoreFile}
+          status={fillStatus}
+          files={(draftFiles ?? files).map((name) => ({ name, href: libraryHref(name) }))}
+          readFrom={filesPhrase(fill.reading ? fill.read : files)}
+          onChoose={(name) => (draftFiles ? setDraftFiles((d) => (d && !d.includes(name) ? [...d, name] : d)) : addFirst(name))}
+          onUpdate={() => setDraftFiles([...files])}
+          onRemove={(name) => setDraftFiles((d) => d && d.filter((f) => f !== name))}
+          onSave={saveFiles}
+          onCancel={() => setDraftFiles(null)}
           labels={FILL_FROM_FILE}
         />
         {listBox("goals", P.goals.heading)}

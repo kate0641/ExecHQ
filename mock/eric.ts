@@ -202,24 +202,25 @@ export const SIGNAL_DATA_COPY = {
  *  a screenshot or a file she shares. An upload she makes, not a connection. */
 export const FILL_FROM_FILE = {
   heading: "Let ExecEngine fill these in",
-  addedHeading: "Your resume and screenshots",
   filledHeading: "Filled in for you",
+  updatingHeading: "Update your files",
+  readingHeading: "Your resume and screenshots",
   body: "Share a screenshot of your LinkedIn profile, your resume or a recent review, and ExecEngine fills in your core strengths and leadership impact. You can edit anything after.",
-  addedBody: "They’re kept in your Content Library. ExecEngine can fill in your core strengths and leadership impact from them, and you can edit anything after.",
+  filled: (what: string) => `From ${what}, kept in your Content Library. Check your core strengths and leadership impact below, and edit anything that’s off.`,
+  updatingBody: "Take out any that are out of date and add new ones. When you save, ExecEngine fills in your strengths and impact again from what’s here.",
+  noneLeft: "No files left. Save, and your strengths and impact stay as they are for you to edit.",
   choose: "Add a screenshot or file",
+  update: "Update",
+  updateName: "Update your resume and screenshots",
   addAnother: "Add another",
-  fill: "Fill in from these",
+  save: "Save",
+  cancel: "Cancel",
   filesLabel: "Your files in the Content Library",
   inLibrary: "(opens in your Content Library)",
   reading: (what: string) => `Reading ${what}…`,
-  filled: (what: string) => `Filled in from ${what}. Check your strengths and impact below, and edit anything that’s off.`,
-  undo: "Undo",
-  /** The × after each file, for screen readers. */
+  /** The × after each file while updating, for screen readers. */
   remove: (name: string) => `Remove ${name}`,
-  /** Said where it was, with Undo after it. */
-  removed: (name: string) => `Removed ${name}.`,
-  restoreName: (name: string) => `Undo: put back ${name}`,
-} as const;
+} as const
 
 /** What it read, in a few words: one file by name, else "your resume and 2 screenshots". */
 export function filesPhrase(names: readonly string[]): string {

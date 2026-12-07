@@ -20936,8 +20936,7 @@ ul.who-box__bullets {
   gap: var(--space-sm) var(--space-md);
 }
 
-.fill-file__another,
-.fill-file__undo {
+.fill-file__another {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2xs);
@@ -20970,16 +20969,27 @@ ul.who-box__bullets {
   outline-offset: var(--focus-ring-offset);
 }
 
-/* What she just took out, with Undo after it. */
-.fill-file__removed {
-  display: flex;
-  flex-wrap: wrap;
+/* Updating: a file's name, not a link, while she changes the list. */
+.fill-file__name {
+  min-inline-size: 0;
+  color: var(--color-text-primary);
+}
+
+/* Cancel and Save at the end of the line, Save last. */
+.fill-file__end {
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-2xs) var(--space-sm);
-  margin: 0;
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
-  overflow-wrap: anywhere;
+  gap: var(--space-md);
+  margin-inline-start: auto;
+}
+
+.fill-file__heading:focus {
+  outline: none;
+}
+
+.fill-file__heading:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* Reading: a bar that runs while ExecEngine reads the file. */
