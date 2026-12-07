@@ -11,7 +11,6 @@ const saved = {
   action: { label: PAGE_NOTE_COPY.saved.link, href: "#" },
   dismissLabel: PAGE_NOTE_COPY.dismiss,
   onDismiss: noop,
-  inPlace: true,
 };
 const win = {
   tone: "win" as const,
@@ -21,7 +20,6 @@ const win = {
   action: { label: "Add the win", onClick: noop },
   dismissLabel: PAGE_NOTE_COPY.dismiss,
   onDismiss: noop,
-  inPlace: true,
 };
 
 export const pageNoteStates = defineComponentStates({
@@ -30,7 +28,7 @@ export const pageNoteStates = defineComponentStates({
   status: "draft",
   flows: ["execengine-mvp"],
   description:
-    "A note that flies in at the foot of the screen she is looking at, wherever she is on the page: an icon, a line in bold, maybe a line under it, one link and an X. Green for something done, gold for good news to act on, each with its own icon. It goes on its own after a few seconds, waiting while the pointer or focus is on it, never takes focus, and is announced politely. For a draft saved and a win to add. Drawn in place here.",
+    "A small note at the top of a page, in the page rather than over it: an icon, a line in bold, maybe a line under it, one link and an X. Green for something done, gold for good news to act on, each with its own icon. It stays until she closes it or follows its link, never takes focus, and is announced politely. For a win to add, at the top of Home; something kept (a draft, a save to her library or Upcoming) is SuccessToast's green bar.",
   component: PageNote,
   notApplicable: {
     disabled: "Its link and X always work.",

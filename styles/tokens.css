@@ -343,6 +343,13 @@
   --color-note-win-border: var(--brand-yellow-700);
   --color-note-win-icon: var(--brand-yellow-800);
 
+  /* SuccessToast: the green bar at the top of the screen when something has been kept. White on
+     green-700 is 6:1. */
+  --color-toast-success-surface: var(--brand-green-700);
+  --color-toast-success-text: var(--brand-white);
+  --color-toast-success-check: var(--brand-green-700);
+  --color-toast-success-hover: color-mix(in srgb, var(--brand-white) 18%, transparent);
+
   --color-feedback-info-dot: var(--brand-blue-500);
   --color-feedback-info-halo: color-mix(in srgb, var(--brand-blue-200) 75%, var(--brand-white));
   --color-feedback-success-dot: var(--brand-green-600);

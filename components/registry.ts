@@ -33,6 +33,7 @@ import { sidePanelStates } from "./homepage/SidePanel/SidePanel.states";
 import { gameplanWelcomeStates } from "./homepage/GameplanWelcome/GameplanWelcome.states";
 import { insightOfDayStates } from "./homepage/InsightOfDay/InsightOfDay.states";
 import { pageNoteStates } from "./layout/PageNote/PageNote.states";
+import { successToastStates } from "./layout/SuccessToast/SuccessToast.states";
 import { columnChartStates } from "./charts/ColumnChart/ColumnChart.states";
 import { lineChartStates } from "./charts/LineChart/LineChart.states";
 import { builderStepStates } from "./playbook/BuilderStep/BuilderStep.states";
@@ -250,6 +251,7 @@ export const registry: RegisteredComponent[] = [
   gameplanWelcomeStates,
   insightOfDayStates,
   pageNoteStates,
+  successToastStates,
   columnChartStates,
   lineChartStates,
   builderStepStates,

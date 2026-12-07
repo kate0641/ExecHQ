@@ -6,6 +6,7 @@ import { DesktopFrame } from "./desktop/EricPage";
 import { useDayBarControl } from "./phone/home/day-bar";
 import { PhoneSections } from "./phone/home/PhoneHome";
 import { MvpMenu } from "./phone/MvpMenu";
+import { Notices } from "./Notices";
 
 /**
  * ExecEngine MVP: the Main Hub and Erik Lite as one product. The desktop gets the
@@ -16,12 +17,19 @@ import { MvpMenu } from "./phone/MvpMenu";
 function Sized() {
   const { viewport } = useViewport();
   useDayBarControl();
-  if (viewport === "web") return <DesktopFrame />;
+  if (viewport === "web")
+    return (
+      <>
+        <DesktopFrame />
+        <Notices />
+      </>
+    );
   return (
     // The Main Hub's class keeps the old navigation and the chat bar off: no chat in V1.
     <div className="mvp-phone playbook-page--eric">
       <PhoneSections />
       <MvpMenu />
+      <Notices />
     </div>
   );
 }

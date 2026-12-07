@@ -32052,6 +32052,11 @@ ul.north__upload {
 }
 
 /* Notes at the top of Home and the Workshop (and of the draft, on the phone), before the rest. */
+/* The win note at the top of Home, before the rest. */
+.ehome__note {
+  margin-block-end: var(--space-md);
+}
+
 /* Every draft is saved as it's written: said under Copy and Share, not a button. */
 .ework-draft__saved {
   grid-column: 1 / -1;
@@ -33623,7 +33628,7 @@ ul.ewr-tiles {
   display: none;
 }
 
-/* PageNote: a note that flies in at the foot of the screen she is looking at. */
+/* PageNote: a small dismissable note at the top of a page, in the page rather than over it. */
 .page-note {
   display: flex;
   align-items: flex-start;
@@ -33632,51 +33637,6 @@ ul.ewr-tiles {
   border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-card);
   background-color: var(--color-surface-raised);
-}
-
-/* Flying in: over the device screen (or the window), at its foot, above any sheet. */
-.page-note--fly {
-  position: absolute;
-  inset-inline: var(--space-screen-side);
-  bottom: var(--space-lg);
-  z-index: calc(var(--z-scrim) + 1);
-  max-inline-size: 28rem;
-  margin-inline: auto;
-  box-shadow: var(--shadow-lg);
-  animation: page-note-in var(--duration-slow) var(--easing-standard) both;
-}
-
-body > .page-note--fly {
-  position: fixed;
-}
-
-.page-note--fly.is-leaving {
-  opacity: 0;
-  transform: translateY(var(--space-md));
-  transition:
-    opacity var(--duration-base) var(--easing-standard),
-    transform var(--duration-base) var(--easing-standard);
-}
-
-@keyframes page-note-in {
-  from {
-    opacity: 0;
-    transform: translateY(var(--space-2xl));
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page-note--fly {
-    animation: none;
-  }
-
-  .page-note--fly.is-leaving {
-    transform: none;
-  }
 }
 
 .page-note--success {
@@ -33766,6 +33726,134 @@ button.page-note__action {
 .page-note__dismiss:focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
+}
+
+/* SuccessToast: a green bar that drops in at the top of the screen when something has been kept. */
+.success-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-xs) var(--space-sm) var(--space-md);
+  border-radius: var(--radius-card);
+  background-color: var(--color-toast-success-surface);
+  color: var(--color-toast-success-text);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Dropping in: over the device screen (or the window), at its top, above any sheet. */
+.success-toast--fly {
+  position: absolute;
+  inset-inline: var(--space-screen-side);
+  top: var(--space-sm);
+  z-index: calc(var(--z-scrim) + 1);
+  max-inline-size: 28rem;
+  margin-inline: auto;
+  animation: success-toast-in var(--duration-slow) var(--easing-standard) both;
+}
+
+body > .success-toast--fly {
+  position: fixed;
+  top: var(--space-md);
+}
+
+.success-toast--fly.is-leaving {
+  opacity: 0;
+  transform: translateY(calc(var(--space-md) * -1));
+  transition:
+    opacity var(--duration-base) var(--easing-standard),
+    transform var(--duration-base) var(--easing-standard);
+}
+
+@keyframes success-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--space-2xl) * -1));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .success-toast--fly {
+    animation: none;
+  }
+
+  .success-toast--fly.is-leaving {
+    transform: none;
+  }
+}
+
+/* A white disc with the check in green, as the bar's own colour. */
+.success-toast__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--space-lg);
+  block-size: var(--space-lg);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-toast-success-text);
+  color: var(--color-toast-success-check);
+}
+
+.success-toast__text {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3xs) var(--space-sm);
+  min-inline-size: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.success-toast__message {
+  margin: 0;
+  font-weight: var(--weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.success-toast__action {
+  color: inherit;
+  font-weight: var(--weight-regular);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.success-toast__action:hover,
+.success-toast__action.is-hover {
+  text-decoration-thickness: 2px;
+}
+
+.success-toast__action:focus-visible,
+.success-toast__action.is-focus,
+.success-toast__dismiss:focus-visible {
+  outline: var(--border-width-medium) solid var(--color-toast-success-text);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--radius-sm);
+}
+
+.success-toast__dismiss {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--space-xl);
+  block-size: var(--space-xl);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.success-toast__dismiss:hover {
+  background-color: var(--color-toast-success-hover);
+}
+
+.success-toast__dismiss:focus-visible {
+  border-radius: var(--radius-pill);
 }
 
 /* GameplanWelcome: what ExecEngine is, in Eric's words. */

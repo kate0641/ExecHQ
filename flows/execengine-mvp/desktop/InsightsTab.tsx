@@ -7,7 +7,7 @@ import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { Button } from "@/components/primitives/Button";
 import { HOME_COPY, dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
 import { FEED_KINDS, feedOn, type FeedEntry, type FeedKind } from "@/flows/execengine-mvp/phone/insights/feed";
-import { useHome } from "@/flows/execengine-mvp/store";
+import { notify, useHome } from "@/flows/execengine-mvp/store";
 import { photoOf } from "@/flows/execengine-mvp/photos";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
@@ -156,6 +156,7 @@ export function InsightsTab({
   // Saving an opportunity: one with a deadline goes to Upcoming, one without to the Library.
   const isSaved = (o: Opportunity) => (o.deadline ? onList(o.id) : saved.includes(o.id));
   const toggleDeadline = (id: string) => {
+    if (!onList(id)) notify("upcoming");
     onDeadlines((all) => (all.some((d) => d.id === id) ? all.filter((d) => d.id !== id) : [...all, { id, done: false }]));
   };
   // Drafting a pitch for one with a deadline puts it in Upcoming, marked as started.

@@ -86,6 +86,7 @@ export const startDay = (day: Day) => write(startOf(day));
 /** Saved to Upcoming, or taken off. */
 export function toggleDeadline(id: string) {
   const was = read();
+  if (!was.deadlines.some((d) => d.id === id)) notify("upcoming");
   write({
     ...was,
     deadlines: was.deadlines.some((d) => d.id === id) ? was.deadlines.filter((d) => d.id !== id) : [...was.deadlines, { id, submitted: false }],
@@ -102,6 +103,7 @@ export function setSubmitted(id: string, submitted: boolean) {
 
 export function toggleSaved(id: string) {
   const was = read();
+  if (!was.saved.includes(id)) notify("library");
   write({ ...was, saved: was.saved.includes(id) ? was.saved.filter((s) => s !== id) : [...was.saved, id] });
 }
 
@@ -161,6 +163,7 @@ export function toggleDraft(draft: SavedDraft) {
 
 export function addOwn(item: OwnItem) {
   const was = read();
+  notify("library");
   write({ ...was, own: [...was.own, item] });
 }
 
@@ -186,4 +189,36 @@ export function replaceDeadlines(list: readonly DesktopDeadline[]) {
       return { id: d.id, submitted: d.done, submittedOn, drafted: d.drafted };
     }),
   });
+}
+
+/**
+ * What was just kept, for the green bar at the top of the screen: added to her library, to
+ * Upcoming, or saved to her drafts. Only for this moment, never kept between visits. Each call is a
+ * new notice, so the same one twice shows twice.
+ */
+export type NoticeKind = "library" | "upcoming" | "drafts";
+export type Notice = { kind: NoticeKind; key: number };
+
+let notice: Notice | null = null;
+const noticeListeners = new Set<() => void>();
+
+export function notify(kind: NoticeKind) {
+  notice = { kind, key: (notice?.key ?? 0) + 1 };
+  for (const listener of noticeListeners) listener();
+}
+
+export function clearNotice() {
+  notice = null;
+  for (const listener of noticeListeners) listener();
+}
+
+export function useNotice(): Notice | null {
+  return useSyncExternalStore(
+    (listener) => {
+      noticeListeners.add(listener);
+      return () => noticeListeners.delete(listener);
+    },
+    () => notice,
+    () => null
+  );
 }
