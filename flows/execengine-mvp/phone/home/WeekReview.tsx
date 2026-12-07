@@ -1,18 +1,24 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/primitives/Button";
 import { ColumnChart } from "@/components/charts/ColumnChart";
 import { LineChart } from "@/components/charts/LineChart";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
 import { Icon } from "@/components/primitives/Icon";
 import { workshopHref } from "@/flows/execengine-mvp/sections";
-import { POST_VIEWS, WEEK_DAYS, WEEK_MADE, WEEK_REVIEW_COPY as C } from "./week-review";
+import { reviewText, WEEK_1, WEEK_REVIEW_COPY as C, type WeekReviewWeek } from "./week-review";
 
 /**
- * Her week in review, from the card on Day 7's Home: a full-screen card with the
+ * Her week in review, from the card on Day 7's Home (her first) or from Your past weeks on
+ * Presence (any week): a full-screen card with the
  * week's headline number, what she made as tiles, her moves day by day as bars, how her post
  * landed as a line, an affirmation about her progress, and one idea for the week ahead.
+ *
+ * Under its dates, Download, Copy and Share take the week away as text: copied, shared from the
+ * browser's own menu where there is one (the phone's), or saved as a text file.
  *
  * Both charts are one series in the chart ink, so they need no legend; the heading names each.
  * Each column is a button (bigger than its mark) that sets the readout above the chart, the
@@ -21,13 +27,13 @@ import { POST_VIEWS, WEEK_DAYS, WEEK_MADE, WEEK_REVIEW_COPY as C } from "./week-
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 
-function DayBars() {
+function DayBars({ week }: { week: WeekReviewWeek }) {
   return (
     <ColumnChart
       heading={C.daysHeading}
       headingId="ewr-days"
       lead={C.daysLead}
-      points={WEEK_DAYS.map((d) => ({ label: d.day, short: d.short, value: d.moves, note: d.what }))}
+      points={week.days.map((d) => ({ label: d.day, short: d.short, value: d.moves, note: d.what }))}
       readout={(p) => C.dayRead(p.label, p.value, p.note ?? "")}
       table={{ caption: C.tableLabel(C.daysHeading), labelColumn: C.dayCol, valueColumn: C.movesCol }}
     />
@@ -35,25 +41,76 @@ function DayBars() {
 }
 
 /** The plot's size in its own units; the SVG stretches to the column's width. */
-function PostLine() {
+function PostLine({ week }: { week: WeekReviewWeek }) {
   return (
     <LineChart
-      heading={C.postHeading}
+      heading={week.postHeading}
       headingId="ewr-post"
-      subject={C.postTitle}
-      lead={C.postLead}
-      points={POST_VIEWS.map((p) => ({ label: p.day, short: p.short, value: p.views }))}
+      subject={week.postTitle}
+      lead={week.postLead}
+      points={week.postViews.map((p) => ({ label: p.day, short: p.short, value: p.views }))}
       readout={(p) => C.postRead(p.label, fmt(p.value))}
-      facts={C.postFacts}
-      table={{ caption: C.tableLabel(C.postHeading), labelColumn: C.dayCol, valueColumn: C.viewsCol }}
+      facts={week.postFacts}
+      table={{ caption: C.tableLabel(week.postHeading), labelColumn: C.dayCol, valueColumn: C.viewsCol }}
       format={fmt}
     />
   );
 }
 
-export function WeekReview({ open, onClose }: { open: boolean; onClose: () => void }) {
+/** Download, Copy and Share, and a polite line saying what happened. */
+function Tools({ week }: { week: WeekReviewWeek }) {
+  const [said, setSaid] = useState("");
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  function say(text: string) {
+    setSaid(text);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setSaid(""), 4000);
+  }
+  function copy(text = C.copied) {
+    void navigator.clipboard?.writeText(reviewText(week)).catch(() => undefined);
+    say(text);
+  }
+  function share() {
+    if (typeof navigator.share === "function") {
+      navigator.share({ title: week.heading, text: reviewText(week) }).catch(() => undefined);
+      return;
+    }
+    copy(C.shareCopied);
+  }
+  function download() {
+    const url = URL.createObjectURL(new Blob([reviewText(week)], { type: "text/plain" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `ExecEngine - ${week.heading} (${week.dates}).txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+    say(C.downloaded);
+  }
   return (
-    <Sheet open={open} onClose={onClose} label={C.heading} size="full" className="ewr">
+    <div className="ewr__tools">
+      <Button variant="secondary" size="sm" onClick={download}>
+        <Icon name="download" size={16} />
+        {C.download}
+      </Button>
+      <Button variant="secondary" size="sm" onClick={() => copy()}>
+        <Icon name="copy" size={16} />
+        {C.copy}
+      </Button>
+      <Button variant="secondary" size="sm" onClick={share}>
+        <Icon name="share" size={16} />
+        {C.share}
+      </Button>
+      <output className="ewr__tools-said" aria-live="polite">
+        {said}
+      </output>
+    </div>
+  );
+}
+
+export function WeekReview({ open, onClose, week = WEEK_1 }: { open: boolean; onClose: () => void; week?: WeekReviewWeek }) {
+  return (
+    <Sheet open={open} onClose={onClose} label={week.heading} size="full" className="ewr">
       {open ? (
         <>
           <div className="ehome-takeover__bar">
@@ -61,14 +118,15 @@ export function WeekReview({ open, onClose }: { open: boolean; onClose: () => vo
           </div>
           <div className="ehome-takeover__body ewr__body">
             <header className="ewr__head">
-              <h2 className="ehome-takeover__title">{C.heading}</h2>
-              <p className="ehome-takeover__desc">{C.dates}</p>
+              <h2 className="ehome-takeover__title">{week.heading}</h2>
+              <p className="ehome-takeover__desc">{week.dates}</p>
+              <Tools week={week} />
             </header>
 
             <p className="ewr__hero">
-              <span className="ewr__hero-value">{C.hero.value}</span>
-              <span className="ewr__hero-label">{C.hero.label}</span>
-              <span className="ewr__hero-sub">{C.hero.sub}</span>
+              <span className="ewr__hero-value">{week.hero.value}</span>
+              <span className="ewr__hero-label">{week.hero.label}</span>
+              <span className="ewr__hero-sub">{week.hero.sub}</span>
             </p>
 
             <section className="ewr__made" aria-labelledby="ewr-made">
@@ -76,7 +134,7 @@ export function WeekReview({ open, onClose }: { open: boolean; onClose: () => vo
                 {C.madeHeading}
               </h3>
               <ul className="ewr-tiles">
-                {WEEK_MADE.map((m) => (
+                {week.made.map((m) => (
                   <li key={m.label} className={`ewr-tiles__tile${m.value ? "" : " is-zero"}`}>
                     <Icon name={m.icon} size={16} />
                     <span className="ewr-tiles__value">{m.value}</span>
@@ -87,8 +145,8 @@ export function WeekReview({ open, onClose }: { open: boolean; onClose: () => vo
             </section>
 
             <div className="ewr__charts">
-              <DayBars />
-              <PostLine />
+              <DayBars week={week} />
+              <PostLine week={week} />
             </div>
 
             <section className="ewr__note ewr__note--progress" aria-labelledby="ewr-progress">
@@ -96,7 +154,7 @@ export function WeekReview({ open, onClose }: { open: boolean; onClose: () => vo
                 <Icon name="star" size={16} />
                 {C.affirmationLabel}
               </h3>
-              <p>{C.affirmation}</p>
+              <p>{week.affirmation}</p>
             </section>
 
             <section className="ewr__note" aria-labelledby="ewr-idea">
@@ -104,9 +162,9 @@ export function WeekReview({ open, onClose }: { open: boolean; onClose: () => vo
                 <Icon name="lightbulb" size={16} />
                 {C.ideaLabel}
               </h3>
-              <p>{C.idea}</p>
+              <p>{week.idea}</p>
               <Link className="btn btn--primary btn--sm ewr__note-go" href={workshopHref({ target: "LinkedIn post", from: "home" })}>
-                {C.ideaAction}
+                {week.ideaAction}
               </Link>
             </section>
           </div>

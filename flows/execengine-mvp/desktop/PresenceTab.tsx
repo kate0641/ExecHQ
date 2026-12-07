@@ -29,18 +29,22 @@ import {
   SIGNAL_DATA_COPY as SD,
   GOAL_SIGNALS,
   PROOF_POINTS,
-  SAMPLE_WIN,
   SIGNAL_SOURCES,
   type SignalSourceId,
   type WhoBoxId,
 } from "@/mock/eric";
 import { FillFromFile, type FillFromFileStatus } from "@/components/presence/FillFromFile";
 import { StatementCard } from "@/components/presence/StatementCard";
+import { PastWeeks, type PastWeek } from "@/components/presence/PastWeeks";
+import { CheckInChat } from "@/flows/execengine-mvp/phone/home/CheckInChat";
+import { useCheckIns } from "@/flows/execengine-mvp/phone/home/check-in-store";
+import { WeekReview } from "@/flows/execengine-mvp/phone/home/WeekReview";
+import { CHECK_INS_TAKEN_AS_HAD, PAST_WEEKS, PAST_WEEKS_COPY as PW, type WeekReviewWeek } from "@/flows/execengine-mvp/phone/home/week-review";
 import { useOpenWin } from "./open-win";
 import { useHome } from "@/flows/execengine-mvp/store";
 import { dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
 import { useSignalNumbers } from "./signal-numbers";
-import { signalWins, type SignalWin } from "./signal-wins";
+import { type SignalWin } from "./signal-wins";
 
 const num = (s: string | number) => (typeof s === "number" ? s : Number(String(s).replace(/[^\d.-]/g, "")) || 0);
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -247,16 +251,47 @@ function PresenceTabInner({
   whoFilled: boolean;
 }) {
   const loop = useLoop();
-  // Through onboarding, she started the day she first finished it (never later than the dock's
-  // today, so a state set earlier still reads).
-  const startedOn = saved
-    ? saved.startedOn && saved.startedOn <= loop.today
-      ? saved.startedOn
-      : loop.today
-    : loop.account.plan.startedOn;
   // Her Signal Picture counts from Day 1, the day after onboarding, as the rest of the MVP does.
   const since = shortCapsDate(dayDate(1));
   const day = useHome().day;
+  const checkIns = useCheckIns();
+  const [reviewWeek, setReviewWeek] = useState<WeekReviewWeek | null>(null);
+  const [checkInDay, setCheckInDay] = useState<number | null>(null);
+  // Newest week first. A review once its day has come; a check-in once its day has passed unhad.
+  const pastWeeks: PastWeek[] = [...PAST_WEEKS]
+    .reverse()
+    .map((week) => ({
+      id: `week-${week.n}`,
+      name: PW.weekName(week.n),
+      dates: week.dates,
+      items: [
+        ...(week.review && week.review.day <= day
+          ? [
+              {
+                kind: "review" as const,
+                title: week.review.week.heading,
+                detail: week.review.summary,
+                action: PW.reviewAction,
+                actionName: PW.reviewName(week.n),
+                onClick: () => setReviewWeek(week.review!.week),
+              },
+            ]
+          : []),
+        ...(week.checkInDay < day && !checkIns.doneDays.includes(week.checkInDay) && !CHECK_INS_TAKEN_AS_HAD.includes(week.checkInDay)
+          ? [
+              {
+                kind: "check-in" as const,
+                title: PW.checkInTitle(week.checkInDay === 1),
+                detail: PW.checkInDetail,
+                action: PW.checkInAction,
+                actionName: PW.checkInName(week.n),
+                onClick: () => setCheckInDay(week.checkInDay),
+              },
+            ]
+          : []),
+      ],
+    }))
+    .filter((week) => week.items.length > 0);
 
   // What she has said about herself. Her role today is the one Profile shows, her job title. From
   // onboarding when she went through it (her north star, the aspired role she set here or else the
@@ -456,20 +491,6 @@ function PresenceTabInner({
   const winSignal = win ? signals.find((s) => s.id === win.signal)! : null;
   const [adding, setAdding] = useState<string | null>(null);
 
-  // Her latest step, under the road: the newest win since she started (the prototype's sample
-  // stands in, as it does for the reminder), else a signal that has grown, else the day she started.
-  const wins = firstVisit
-    ? []
-    : [...signalWins(loop.records, startedOn), ...(day === 20 ? [{ ...SAMPLE_WIN, on: loop.today }] : [])].sort((a, b) => (a.on < b.on ? 1 : -1));
-  const newest = wins[0];
-  const latestStep = newest
-    ? newest.kind === "post"
-      ? L.latestPost(newest.name, whenPhrase(newest.on, loop.today))
-      : L.latestPitch(newest.name, whenPhrase(newest.on, loop.today))
-    : grown[0]
-      ? L.latestGrew(grown[0].label, fmt(grown[0].grew), since)
-      : L.latestStart(since);
-
   // Opening the form for a win raises that signal by one, ready to save.
   function startUpdating(from?: SignalWin) {
     setNumDraft(
@@ -610,7 +631,6 @@ function PresenceTabInner({
         today={who.today}
         headed={who.role}
         roadLabels={{ today: L.today, headed: L.headed, noToday: L.noToday, noHeaded: L.noAspired }}
-        latest={{ label: L.latest, text: latestStep }}
         // Said on her first day only: by the next, the suggestion is simply where she's headed.
         suggested={who.suggested && day === 1 ? L.suggested : undefined}
       />
@@ -792,6 +812,10 @@ function PresenceTabInner({
         <output className="u-visually-hidden" aria-live="polite">
           {news}
         </output>
+
+        {/* Her past weeks, under her Signal Picture: each week in review, and any check-in she
+            hasn't had, so they don't go when their day on Home has passed. */}
+        {pastWeeks.length ? <PastWeeks headingId="presence-past-weeks" labels={PW} weeks={pastWeeks} /> : null}
       </section>
 
       <section className="presence-col presence-col--who" aria-labelledby="presence-who">
@@ -814,6 +838,9 @@ function PresenceTabInner({
         {listBox("impact", P.impact.heading)}
         {listBox("obstacles", P.obstacles.heading)}
       </section>
+
+      <WeekReview open={reviewWeek !== null} onClose={() => setReviewWeek(null)} week={reviewWeek ?? undefined} />
+      {checkInDay !== null ? <CheckInChat day={checkInDay} onClose={() => setCheckInDay(null)} /> : null}
     </div>
   );
 }

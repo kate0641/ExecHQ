@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import type { ChartPoint } from "@/components/charts/ColumnChart";
 
 export interface LineChartProps {
@@ -78,7 +78,7 @@ export function LineChart({ heading, headingId, subject, lead, points, readout, 
             <span>{format(max)}</span>
             <span>{format(max / 2)}</span>
           </span>
-          <div className="ewr-line__hits">
+          <div className="ewr-line__hits" style={{ "--cols": points.length } as CSSProperties}>
             {points.map((p, i) => (
               <button key={p.label} type="button" className={demo && i === 0 ? `is-${demo}` : undefined} aria-pressed={i === at} aria-label={readout(p)} onClick={() => setAt(i)} />
             ))}

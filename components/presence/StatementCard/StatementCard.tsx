@@ -14,8 +14,6 @@ export interface StatementCardProps {
   today: string;
   headed: string;
   roadLabels: { today: string; headed: string; noToday: string; noHeaded: string };
-  /** "Latest step:" and what it was. */
-  latest: { label: string; text: string };
   /** Said when the role she is aiming for was suggested, not typed. */
   suggested?: string;
   /** Catalogue only: shows Edit in a state a static page can't reach. */
@@ -24,10 +22,9 @@ export interface StatementCardProps {
 
 /**
  * Her Positioning Statement, on a navy card at the top of Presence: her sentence, then her role
- * today, an arrow, and the role she is aiming for, then her latest step. Edit opens the statement
- * to change.
+ * today, an arrow, and the role she is aiming for. Edit opens the statement to change.
  */
-export function StatementCard({ heading, headingId, editLabel, onEdit, statement, today, headed, roadLabels, latest, suggested, demo }: StatementCardProps) {
+export function StatementCard({ heading, headingId, editLabel, onEdit, statement, today, headed, roadLabels, suggested, demo }: StatementCardProps) {
   return (
     <section className="who-box who-box--navy north-star" aria-labelledby={headingId}>
       <div className="north-star__top">
@@ -41,9 +38,6 @@ export function StatementCard({ heading, headingId, editLabel, onEdit, statement
       </div>
       {statement ? <p className="ns-statement">{statement}</p> : null}
       <StatementArrow today={today} headed={headed} labels={roadLabels} />
-      <p className="north-star__latest">
-        <b>{latest.label}</b> {latest.text}
-      </p>
       {suggested ? (
         <p className="who-box__detail who-box__suggested">
           <Icon name="spark" size={16} />

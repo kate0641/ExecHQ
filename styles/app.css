@@ -33052,7 +33052,8 @@ ul.ewr-tiles {
 /* Bars: each day is a button, taller and wider than its bar. */
 .ewr-bars {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  /* One column a day, however many days the week has. */
+  grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr));
   gap: var(--space-2xs);
   border-block-end: var(--border-width-thin) solid var(--color-chart-grid);
 }
@@ -33180,15 +33181,20 @@ ul.ewr-tiles {
   pointer-events: none;
 }
 
-.ewr-line__axis span {
-  transform: translateY(-120%);
+/* Each label just under its gridline, at the left, where the line is clear of it. */
+.ewr-line__axis span:first-child {
+  transform: translateY(var(--space-3xs));
+}
+
+.ewr-line__axis span:last-child {
+  transform: translateY(calc(100% + var(--space-3xs)));
 }
 
 .ewr-line__hits {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr));
   margin-inline: calc(-1 * var(--space-sm));
 }
 
@@ -34628,4 +34634,169 @@ button.page-note__action {
   position: absolute;
   inset-block-start: var(--space-sm);
   inset-inline-end: var(--space-sm);
+}
+
+/* PastWeeks: her past weeks on Presence, under her Signal Picture. A card like the Signal
+   Picture's, each week a name and its dates over its rows: an icon, what it is, a line under it,
+   and a button at the end. */
+.past-weeks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-feature-padding);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-raised);
+}
+
+.past-weeks__heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  color: var(--color-text-primary);
+}
+
+.past-weeks__lede {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.past-weeks__weeks,
+.past-weeks__items {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.past-weeks__weeks {
+  gap: var(--space-md);
+  margin-block-start: var(--space-xs);
+}
+
+.past-weeks__week-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3xs) var(--space-xs);
+  margin: 0 0 var(--space-2xs);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.past-weeks__dates {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-secondary);
+}
+
+.past-weeks__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+  padding-block: var(--space-sm);
+  border-top: var(--border-width-thin) solid var(--list-divider);
+}
+
+.past-weeks__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--space-2xl);
+  block-size: var(--space-2xl);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-feature);
+  color: var(--color-text-primary);
+}
+
+.past-weeks__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  min-inline-size: 0;
+}
+
+.past-weeks__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.past-weeks__detail {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.past-weeks__action {
+  flex: none;
+}
+
+.past-weeks__more {
+  align-self: flex-start;
+}
+
+/* See more's modal: its heading and close at the top, then the earlier weeks, without the card. */
+.past-weeks-more .sheet__panel {
+  gap: var(--space-sm);
+}
+
+.past-weeks-more__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.past-weeks--in-modal {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.past-weeks--in-modal .past-weeks__weeks {
+  margin-block-start: 0;
+}
+
+/* A narrow card (the phone, or a narrow window) puts the button under the words, so they keep the
+   width. Measured on the card itself, not the window. */
+.past-weeks {
+  container-type: inline-size;
+  /* Measuring itself, it can't take its width from what it holds, so it fills its column. */
+  inline-size: 100%;
+}
+
+@container (max-width: 28rem) {
+  .past-weeks__item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .past-weeks__action {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+/* The week in review's Download, Copy and Share, under its dates; what each did follows them. */
+.ewr__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin-block-start: var(--space-sm);
+}
+
+.ewr__tools-said {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
 }

@@ -13,7 +13,6 @@ const base = {
   today: "Senior Director, Campaigns",
   headed: "VP of Marketing",
   roadLabels: { today: L.today, headed: L.headed, noToday: L.noToday, noHeaded: L.noAspired },
-  latest: { label: L.latest, text: "Your pitch to the Marketing Leaders podcast landed today." },
 };
 
 export const statementCardStates = defineComponentStates({
@@ -22,7 +21,7 @@ export const statementCardStates = defineComponentStates({
   status: "draft",
   flows: ["execengine-mvp"],
   description:
-    "Her Positioning Statement on a navy card: her sentence, her role today, an arrow and the role she is aiming for on one line, and her latest step. Her role today sits at the left and where she's headed at the right, at every width. A long role wraps within its own side.",
+    "Her Positioning Statement on a navy card: her sentence, her role today, an arrow and the role she is aiming for on one line. Her role today sits at the left and where she's headed at the right, at every width. A long role wraps within its own side.",
   component: StatementCard,
   notApplicable: {
     disabled: "Edit is always there: her statement can always be changed.",

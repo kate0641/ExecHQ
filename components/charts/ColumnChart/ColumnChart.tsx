@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 
 export interface ChartPoint {
   /** In full, for the readout and the table: "Thu 3 Dec". */
@@ -50,7 +50,7 @@ export function ColumnChart({ heading, headingId, lead, points, readout, columnL
       <output className="ewr__readout" aria-live="polite">
         {chosen ? readout(chosen) : null}
       </output>
-      <div className="ewr-bars">
+      <div className="ewr-bars" style={{ "--cols": points.length } as CSSProperties}>
         {points.map((p, i) => (
           <button key={p.label} type="button" className={i === demoAt ? `ewr-bars__col is-${demo}` : "ewr-bars__col"} aria-pressed={i === at} aria-label={columnLabel({ ...p, note: undefined })} onClick={() => setAt(i)}>
             <span className="ewr-bars__track" aria-hidden="true">

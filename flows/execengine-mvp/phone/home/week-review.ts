@@ -37,6 +37,13 @@ export const WEEK_REVIEW_COPY = {
   dayCol: "Day",
   movesCol: "Moves",
   viewsCol: "Views in all",
+  /** To take the week away: Download, Copy and Share, and what each did. */
+  download: "Download",
+  copy: "Copy",
+  share: "Share",
+  copied: "Copied, ready to paste.",
+  shareCopied: "Copied, so you can paste it where you want to share it.",
+  downloaded: "Downloaded.",
 };
 
 /** What she made this week, as tiles: articles published is zero, which the idea picks up. A tile
@@ -69,3 +76,136 @@ export const POST_VIEWS: { day: string; short: string; views: number }[] = [
   { day: "Mon 7 Dec", short: "Mon", views: 720 },
   { day: "Tue 8 Dec", short: "Tue", views: 800 },
 ];
+
+/** One week in review, everything that differs from week to week. */
+export interface WeekReviewWeek {
+  n: number;
+  heading: string;
+  dates: string;
+  hero: { value: string; label: string; sub: string };
+  made: { label: string; value: number; icon: IconName }[];
+  days: { day: string; short: string; moves: number; what: string }[];
+  postHeading: string;
+  postTitle: string;
+  postLead: string;
+  postViews: { day: string; short: string; views: number }[];
+  postFacts: string;
+  affirmation: string;
+  idea: string;
+  ideaAction: string;
+}
+
+export const WEEK_1: WeekReviewWeek = {
+  n: 1,
+  heading: WEEK_REVIEW_COPY.heading,
+  dates: WEEK_REVIEW_COPY.dates,
+  hero: WEEK_REVIEW_COPY.hero,
+  made: WEEK_MADE,
+  days: WEEK_DAYS,
+  postHeading: WEEK_REVIEW_COPY.postHeading,
+  postTitle: WEEK_REVIEW_COPY.postTitle,
+  postLead: WEEK_REVIEW_COPY.postLead,
+  postViews: POST_VIEWS,
+  postFacts: WEEK_REVIEW_COPY.postFacts,
+  affirmation: WEEK_REVIEW_COPY.affirmation,
+  idea: WEEK_REVIEW_COPY.idea,
+  ideaAction: WEEK_REVIEW_COPY.ideaAction,
+};
+
+/**
+ * Her second week, Days 7 to 13, Wed 9 to Tue 15 Dec, matching the rest of the prototype: her
+ * weekly check-in on Day 7, The Commercial Strategy Summit saved to Upcoming, her talk draft for the
+ * AdTech Measurement Forum, the Planning Leaders meetup on Day 12, and two reads saved. No post or
+ * pitch went out; her first post kept finding readers.
+ */
+export const WEEK_2: WeekReviewWeek = {
+  n: 2,
+  heading: "Your second week in review",
+  dates: "Wed 9 – Tue 15 Dec",
+  hero: { value: "6", label: "moves this week", sub: "Across 5 of your 7 days" },
+  made: [
+    { label: "LinkedIn posts", value: 0, icon: "linkedin" },
+    { label: "Pitches sent", value: 0, icon: "mic" },
+    { label: "Events attended", value: 1, icon: "calendar" },
+    { label: "Drafts written", value: 1, icon: "edit" },
+    { label: "Articles published", value: 0, icon: "pencil" },
+    { label: "Reads saved", value: 2, icon: "bookmark" },
+  ],
+  days: [
+    { day: "Wed 9 Dec", short: "Wed", moves: 2, what: "Your weekly check-in, and The Commercial Strategy Summit saved" },
+    { day: "Thu 10 Dec", short: "Thu", moves: 1, what: "Saved a read on scope and scale" },
+    { day: "Fri 11 Dec", short: "Fri", moves: 1, what: "Worked on your talk draft for the AdTech Measurement Forum" },
+    { day: "Sat 12 Dec", short: "Sat", moves: 0, what: "A day off" },
+    { day: "Sun 13 Dec", short: "Sun", moves: 0, what: "A day off" },
+    { day: "Mon 14 Dec", short: "Mon", moves: 1, what: "The Planning Leaders meetup, online" },
+    { day: "Tue 15 Dec", short: "Tue", moves: 1, what: "Saved a read on planning season" },
+  ],
+  postHeading: "How your post is still landing",
+  postTitle: WEEK_REVIEW_COPY.postTitle,
+  postLead: "Views on LinkedIn in its second week, in all since you posted it.",
+  postViews: [
+    { day: "Wed 9 Dec", short: "Wed", views: 860 },
+    { day: "Thu 10 Dec", short: "Thu", views: 920 },
+    { day: "Fri 11 Dec", short: "Fri", views: 960 },
+    { day: "Sat 12 Dec", short: "Sat", views: 980 },
+    { day: "Sun 13 Dec", short: "Sun", views: 990 },
+    { day: "Mon 14 Dec", short: "Mon", views: 1010 },
+    { day: "Tue 15 Dec", short: "Tue", views: 1030 },
+  ],
+  postFacts: "28 reactions · 6 comments · 5 new followers",
+  affirmation:
+    "A quieter week out loud, and a useful one underneath. You set up the month at your check-in, put The Commercial Strategy Summit on your list, and showed up to a room of planning leaders. Your first post kept finding readers a week on, past a thousand views.",
+  idea: "You haven’t posted since your first week. Write up one thing you heard at the Planning Leaders meetup while it’s fresh: a short post keeps your name in front of the people you met.",
+  ideaAction: "Write it in the Workshop",
+};
+
+/**
+ * Her past weeks, as Presence keeps them so nothing from Home goes away: each week's week in review
+ * once it is out, and its weekly check-in if she hasn't had it. Check-ins come on Days 1, 7 and 14,
+ * and each week's review on the first day of the next. The prototype has no Day 14, so its check-in
+ * counts as had (its week in review shows from Day 20); Days 1 and 7 count as had once she has finished them in this browser.
+ */
+export const PAST_WEEKS_COPY = {
+  heading: "Your past weeks",
+  lede: "Each week in review, and any check-in you haven’t had yet. They stay here.",
+  weekName: (n: number) => `Week ${n}`,
+  reviewAction: "See your week",
+  reviewName: (n: number) => `See your week in review, week ${n}`,
+  checkInTitle: (first: boolean) => (first ? "Your first weekly check-in" : "Your weekly check-in"),
+  checkInDetail: "Not had yet. It still counts, and it shapes your Next Moves.",
+  checkInAction: "Start my check-in",
+  checkInName: (n: number) => `Start your check-in for week ${n}`,
+  more: "See more",
+  moreName: (n: number) => `See your ${n} earlier ${n === 1 ? "week" : "weeks"}`,
+  moreHeading: "Your earlier weeks",
+  close: "Close your earlier weeks",
+};
+
+/** A week in review as text, to copy, share or download: its headline, what she made, her
+ *  progress and the idea for the week ahead. */
+export function reviewText(week: WeekReviewWeek): string {
+  return [
+    `${week.heading}, ${week.dates}`,
+    `${week.hero.value} ${week.hero.label}. ${week.hero.sub}.`,
+    `${WEEK_REVIEW_COPY.madeHeading}: ${week.made.map((m) => `${m.value} ${m.label.toLowerCase()}`).join(", ")}.`,
+    `${WEEK_REVIEW_COPY.affirmationLabel}: ${week.affirmation}`,
+    `${WEEK_REVIEW_COPY.ideaLabel}: ${week.idea}`,
+  ].join("\n\n");
+}
+
+export interface PastWeekPlan {
+  n: number;
+  dates: string;
+  /** The day her check-in for this week came, on Home. */
+  checkInDay: number;
+  /** The day this week's review comes out, and what it says in a line; none written yet, none shown. */
+  review: { day: number; week: WeekReviewWeek; summary: string } | null;
+}
+
+export const PAST_WEEKS: readonly PastWeekPlan[] = [
+  { n: 1, dates: "Thu 3 – Tue 8 Dec", checkInDay: 1, review: { day: 7, week: WEEK_1, summary: "Nine moves in six days." } },
+  { n: 2, dates: "Wed 9 – Tue 15 Dec", checkInDay: 7, review: { day: 14, week: WEEK_2, summary: "Six moves, and a room of planning leaders." } },
+];
+
+/** The days whose check-in the prototype takes as had, whatever this browser kept. */
+export const CHECK_INS_TAKEN_AS_HAD: readonly number[] = [14];
