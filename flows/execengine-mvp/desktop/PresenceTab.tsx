@@ -367,8 +367,21 @@ function PresenceTabInner({
     setFill({ status: "idle", read: [] });
   };
   const addFile = (name: string) => {
+    setRemoved(null);
     if (!files.includes(name)) saveProfileFiles([...files, name]);
     fillFrom([name]);
+  };
+  // Taken out with its ×: gone from her Library too, and said with Undo, which puts it back where
+  // it was. What was already filled in from it stays until she fills in again.
+  const [removed, setRemoved] = useState<{ name: string; at: number } | null>(null);
+  const removeFile = (name: string) => {
+    setRemoved({ name, at: files.indexOf(name) });
+    saveProfileFiles(files.filter((f) => f !== name));
+  };
+  const restoreFile = () => {
+    if (!removed) return;
+    if (!files.includes(removed.name)) saveProfileFiles([...files.slice(0, removed.at), removed.name, ...files.slice(removed.at)]);
+    setRemoved(null);
   };
   // Still in her Library, what it read links there: one file to itself, several to Yours.
   const readHere = fill.read.filter((f) => files.includes(f));
@@ -844,8 +857,14 @@ function PresenceTabInner({
           files={files.map((name) => ({ name, href: libraryHref(name) }))}
           readFrom={filesPhrase(fill.read)}
           onChoose={addFile}
-          onFill={() => fillFrom(files)}
+          onFill={() => {
+            setRemoved(null);
+            fillFrom(files);
+          }}
           onUndo={undoFill}
+          onRemove={removeFile}
+          lastRemoved={removed?.name}
+          onRestore={restoreFile}
           labels={FILL_FROM_FILE}
         />
         {listBox("goals", P.goals.heading)}

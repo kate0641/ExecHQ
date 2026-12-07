@@ -214,6 +214,11 @@ export const FILL_FROM_FILE = {
   reading: (what: string) => `Reading ${what}…`,
   filled: (what: string) => `Filled in from ${what}. Check your strengths and impact below, and edit anything that’s off.`,
   undo: "Undo",
+  /** The × after each file, for screen readers. */
+  remove: (name: string) => `Remove ${name}`,
+  /** Said where it was, with Undo after it. */
+  removed: (name: string) => `Removed ${name}.`,
+  restoreName: (name: string) => `Undo: put back ${name}`,
 } as const;
 
 /** What it read, in a few words: one file by name, else "your resume and 2 screenshots". */

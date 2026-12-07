@@ -20943,6 +20943,45 @@ ul.who-box__bullets {
   gap: var(--space-2xs);
 }
 
+/* The × after each file's name, so it plainly goes with that file: quiet until pointed at. */
+.fill-file__remove {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--space-xl);
+  block-size: var(--space-xl);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.fill-file__remove:hover,
+.fill-file__remove.is-hover {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text-primary);
+}
+
+.fill-file__remove:focus-visible,
+.fill-file__remove.is-focus {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* What she just took out, with Undo after it. */
+.fill-file__removed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xs) var(--space-sm);
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
 /* Reading: a bar that runs while ExecEngine reads the file. */
 .fill-file__bar {
   display: block;
