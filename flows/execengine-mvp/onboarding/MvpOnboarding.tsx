@@ -239,6 +239,7 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
                 statement: said.statement,
                 direction: said.direction,
                 role: said.role,
+                aspiredRole: said.aspiredRole,
                 goals: answers("growth"),
                 strengths: [],
                 impact: answers("impact"),

@@ -1479,3 +1479,13 @@ export const CHECK_IN_COPY = {
 /** ExecEngine MVP onboarding, Check your email: why it asks, in the MVP's words. */
 export const VERIFY_WHY =
   "So the account is yours: only someone with your inbox can open it, and it\u2019s where your Next Moves and your story come back to you.";
+
+/** ExecEngine MVP onboarding: what each field's mic "hears" in the prototype. */
+export const ONBOARDING_VOICE = {
+  role: { full: "Director of Marketing" },
+  aspired: { full: "VP of Marketing" },
+  statement: {
+    full: "I lead marketing teams that turn strategy into growth, and I’m ready to lead the whole function.",
+    addition: "and known for building teams that last.",
+  },
+} as const;

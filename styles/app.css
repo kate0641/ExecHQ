@@ -27850,12 +27850,31 @@ output.spark-signals__said:empty {
 
 .north__suggest {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: stretch;
   gap: var(--space-between-pills);
   min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
+}
+
+/* One bubble a line, each the column's full width, its words at the start: a list to pick from,
+   her own words (Enter in the field) first. */
+.north__suggest > .choice-pill {
+  justify-content: flex-start;
+  inline-size: 100%;
+  text-align: start;
+}
+
+.north__suggest > .north__more {
+  align-self: flex-start;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .north__own-pill {
+    animation: lite-build-in var(--duration-slow) var(--easing-standard) both;
+  }
 }
 
 .north__deeper-card {

@@ -14,6 +14,7 @@ import { LiteSteps } from "./LiteSteps";
 import { POSITIONING_MOMENT_MS, PositioningMoment } from "./PositioningMoment";
 import { readFor, sharpenedFor } from "./north-read";
 import { saveProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
+import { ONBOARDING_VOICE } from "@/mock/eric";
 
 /**
  * ExecEngine Lite: Your north star. The first thing she does after her account:
@@ -56,6 +57,8 @@ export interface NorthStarAnswers {
   /** Whether she added her resume, and the statement the card closed up into. */
   resume: boolean;
   statement: string;
+  /** The role she aims for, if she set it in Edit. */
+  aspiredRole?: string;
 }
 
 /** After Continue: what she said, gathered on a card; then her statement ("editing" while she
@@ -439,9 +442,13 @@ const COPY = {
     label: "Your Positioning Statement",
     editName: "Edit your Positioning Statement",
     /** Her role under the statement, as Presence shows it. */
-    today: "Today",
-    aspired: "Aspired role",
+    today: "Your role today",
+    aspired: "Your aspired role",
     notAdded: "Not added",
+    /** Edit's fields for the two roles. */
+    todayLabel: "Your role today",
+    aspiredLabel: "Your aspired role",
+    aspiredPlaceholder: "The role you’re working toward",
     files: "Your resume and LinkedIn",
     usesLabel: "What it does",
     uses: [
@@ -494,9 +501,14 @@ export function NorthStar({ frame, onDone, steps = false }: { frame: Frame; onDo
   const [roleText, setRoleText] = useState("");
   const [dirText, setDirText] = useState("");
   const dirDictation = useDictation(dirText, setDirText);
+  const roleDictation = useDictation(roleText, setRoleText, ONBOARDING_VOICE.role);
+  // The role she aims for: only set in Edit, under her statement.
+  const [aspired, setAspired] = useState("");
   // The directions she tapped, as many as fit, in the order she tapped them.
   const [picks, setPicks] = useState<string[]>([]);
   const [showMore, setShowMore] = useState(false);
+  // Her own words, each a bubble once she presses Enter in the field, listed first.
+  const [own, setOwn] = useState<string[]>([]);
   // I can't decide: go deeper opens the advisor in a drawer; its suggestion fills her direction in.
   const [agentOpen, setAgentOpen] = useState(false);
   const [suggested, setSuggested] = useState("");
@@ -525,7 +537,15 @@ export function NorthStar({ frame, onDone, steps = false }: { frame: Frame; onDo
   }, []);
   const typed = dirText.trim();
   const direction = joinDirections([...picks, ...(typed ? [typed] : [])]);
-  const source: NorthStarAnswers["source"] = !typed || typed === suggested ? "prompted" : "free";
+  const source: NorthStarAnswers["source"] =
+    own.some((text) => picks.includes(text)) || (typed && typed !== suggested) ? "free" : "prompted";
+  /** Enter in the field: what she typed becomes a bubble of its own, chosen, and the field clears. */
+  const addOwn = () => {
+    if (!typed) return;
+    setOwn((all) => (all.includes(typed) ? all : [typed, ...all]));
+    setPicks((all) => (all.includes(typed) ? all : [...all, typed]));
+    setDirText("");
+  };
   const togglePick = (text: string) => setPicks((all) => (all.includes(text) ? all.filter((t) => t !== text) : [...all, text]));
   const showMoreButton = useRef<HTMLButtonElement>(null);
 
@@ -599,15 +619,25 @@ export function NorthStar({ frame, onDone, steps = false }: { frame: Frame; onDo
   const statement = shaped ?? said;
   const stated = talking && !thinking && (step === "done" || step === "editing");
   // Erik Lite: Refine It is gone. Edit opens the statement in place, to change by hand.
+  // Edit changes the sentence and both roles together, each field with a mic.
   const [draft, setDraft] = useState("");
+  const [roleDraft, setRoleDraft] = useState("");
+  const [aspiredDraft, setAspiredDraft] = useState("");
+  const draftDictation = useDictation(draft, setDraft, ONBOARDING_VOICE.statement);
+  const roleDraftDictation = useDictation(roleDraft, setRoleDraft, ONBOARDING_VOICE.role);
+  const aspiredDictation = useDictation(aspiredDraft, setAspiredDraft, ONBOARDING_VOICE.aspired);
   function startEdit() {
     setDraft(statement);
+    setRoleDraft(role);
+    setAspiredDraft(aspired);
     setStep("editing");
   }
   function saveEdit() {
     const text = draft.trim();
     if (!text) return;
     setShaped(text);
+    setRoleText(roleDraft.trim());
+    setAspired(aspiredDraft.trim());
     setStep("done");
   }
   /** Rework (was Previous): back to where she wants to go, with her answers as she left them. */
@@ -703,7 +733,7 @@ export function NorthStar({ frame, onDone, steps = false }: { frame: Frame; onDo
           foot: (
             <StageNav
               label={COPY.start}
-              onNext={() => onDone({ role, direction, source, deeper, resume, statement })}
+              onNext={() => onDone({ role, direction, source, deeper, resume, statement, aspiredRole: aspired || undefined })}
               onPrevious={goBack}
               previousLabel={COPY.rework}
             />
@@ -775,6 +805,21 @@ export function NorthStar({ frame, onDone, steps = false }: { frame: Frame; onDo
                   label={COPY.build.editLabel}
                   value={draft}
                   onChange={(event) => setDraft(event.target.value)}
+                  adornment={<MicButton listening={draftDictation.listening} onToggle={draftDictation.toggle} />}
+                />
+                <Input
+                  label={COPY.statement.todayLabel}
+                  value={roleDraft}
+                  placeholder={COPY.role.placeholder}
+                  onChange={(event) => setRoleDraft(event.target.value)}
+                  adornment={<MicButton listening={roleDraftDictation.listening} onToggle={roleDraftDictation.toggle} />}
+                />
+                <Input
+                  label={COPY.statement.aspiredLabel}
+                  value={aspiredDraft}
+                  placeholder={COPY.statement.aspiredPlaceholder}
+                  onChange={(event) => setAspiredDraft(event.target.value)}
+                  adornment={<MicButton listening={aspiredDictation.listening} onToggle={aspiredDictation.toggle} />}
                 />
                 <div className="who-box__actions">
                   <Button variant="primary" size="sm" onClick={saveEdit} disabled={!draft.trim()}>
@@ -794,16 +839,18 @@ export function NorthStar({ frame, onDone, steps = false }: { frame: Frame; onDo
                 ))}
               </p>
             )}
-            <dl className="epres__roles">
-              <div>
-                <dt>{COPY.statement.today}</dt>
-                <dd>{role}</dd>
-              </div>
-              <div>
-                <dt>{COPY.statement.aspired}</dt>
-                <dd className="is-empty">{COPY.statement.notAdded}</dd>
-              </div>
-            </dl>
+            {step === "editing" ? null : (
+              <dl className="epres__roles">
+                <div>
+                  <dt>{COPY.statement.today}</dt>
+                  <dd>{role}</dd>
+                </div>
+                <div>
+                  <dt>{COPY.statement.aspired}</dt>
+                  {aspired ? <dd>{aspired}</dd> : <dd className="is-empty">{COPY.statement.notAdded}</dd>}
+                </div>
+              </dl>
+            )}
             {resume && files.length ? (
               <div className="epres__files" style={{ "--i": 1 } as CSSProperties}>
                 <p className="epres__files-label">{COPY.statement.files}</p>
@@ -841,6 +888,7 @@ export function NorthStar({ frame, onDone, steps = false }: { frame: Frame; onDo
               placeholder={COPY.role.placeholder}
               value={roleText}
               onChange={(event) => setRoleText(event.target.value)}
+              adornment={<MicButton listening={roleDictation.listening} onToggle={roleDictation.toggle} />}
             />
           </div>
           {resumeSection}
@@ -856,10 +904,26 @@ export function NorthStar({ frame, onDone, steps = false }: { frame: Frame; onDo
               placeholder={COPY.direction.placeholder}
               value={dirText}
               onChange={(event) => setDirText(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
+                event.preventDefault();
+                addOwn();
+              }}
               adornment={<MicButton listening={dirDictation.listening} onToggle={dirDictation.toggle} />}
             />
             <fieldset className="north__suggest">
               <legend className="u-visually-hidden">{COPY.direction.suggestLabel}</legend>
+              {own.map((text) => (
+                <button
+                  key={`own-${text}`}
+                  type="button"
+                  className="choice-pill north__own-pill"
+                  aria-pressed={picks.includes(text)}
+                  onClick={() => togglePick(text)}
+                >
+                  <span className="u-bold-hold" data-label={text}>{text}</span>
+                </button>
+              ))}
               {(showMore ? DIRECTIONS : FIRST_DIRECTIONS).map((prompt, index) => (
                 <button
                   key={prompt.id}
@@ -910,8 +974,9 @@ export function NorthStar({ frame, onDone, steps = false }: { frame: Frame; onDo
               setSuggested(result.direction);
               setDirText(result.direction);
               setAgentOpen(false);
-              // Her direction is filled in: focus goes to it, so she can read or change it.
-              window.requestAnimationFrame(() => dirField.current?.querySelector("input")?.focus());
+              // Use this is her answer: her Positioning Statement builds from it straight away, as
+              // Continue does. Rework brings her back to the direction, filled in, to change.
+              handOver();
             }}
           />
 

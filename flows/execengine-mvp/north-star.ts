@@ -65,7 +65,7 @@ export function saveNorthStar(saved: NorthStarSaved, { revisit = false }: { revi
   if (!before) resetSignalReports("onboarded");
   write(
     before
-      ? { ...saved, startedOn: before.startedOn ?? saved.startedOn, aspiredRole: before.aspiredRole, roleDetail: before.roleDetail }
+      ? { ...saved, startedOn: before.startedOn ?? saved.startedOn, aspiredRole: saved.aspiredRole ?? before.aspiredRole, roleDetail: before.roleDetail }
       : saved
   );
 }

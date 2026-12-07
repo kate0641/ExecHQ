@@ -20,7 +20,7 @@ const ALL_DIRECTIONS = [...FIRST_DIRECTIONS, ...MORE_DIRECTIONS];
  * ExecEngine Lite: I can't decide, go deeper. The advisor opens in a drawer, the
  * way the navigation's Ask or go does (a sheet on the phone, a card on tablet and web), and asks
  * Eric's questions one at a time. She answers in her own words or taps an answer. From what she
- * says it suggests a direction; Use this fills in her direction on the page and closes.
+ * says it suggests a direction; Use this closes it and builds her Positioning Statement from that direction.
  *
  * The same drawer sharpens her north star once it is said (step 6): it asks what she
  * has not answered yet, shows her statement with her answers in it, and Use this keeps that.
