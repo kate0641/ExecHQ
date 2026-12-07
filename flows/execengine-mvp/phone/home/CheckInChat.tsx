@@ -337,10 +337,12 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
       : !step
         ? []
         : step.kind === "rate"
-          ? [...RATINGS.map((label) => ({ label })), { label: COPY.skip, quiet: true }]
+          ? RATINGS.map((label) => ({ label }))
           : step.kind === "confirm" && !updating
-            ? [{ label: COPY.stillTrue }, { label: COPY.update }, { label: COPY.skip, quiet: true }]
-            : [{ label: COPY.skip, quiet: true }];
+            ? [{ label: COPY.stillTrue }, { label: COPY.update }]
+            : [];
+  // Every question can be skipped: a text link under its answers, as in onboarding's Go deeper.
+  const skippable = Boolean(!typing && !ended && step);
   // The box takes her words for an open question, an update, or anything else on her mind.
   const typeable = Boolean(step && (step.kind === "open" || step.kind === "win" || step.kind === "feedback" || (step.kind === "confirm" && updating)));
 
@@ -409,6 +411,13 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
                     {replies.length ? (
                       <div className="north-agent__replies" key={`replies-${at}-${updating}`}>
                         <QuickReplies label="Answers" replies={replies} onChoose={choose} />
+                      </div>
+                    ) : null}
+                    {skippable ? (
+                      <div className="north-agent__pick-actions" key={`skip-${at}-${updating}`}>
+                        <button type="button" className="link north-agent__skip" onClick={() => choose(COPY.skip)}>
+                          {COPY.skip}
+                        </button>
                       </div>
                     ) : null}
                   </div>
