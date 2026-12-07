@@ -175,10 +175,8 @@ export const PAST_WEEKS_COPY = {
   checkInDetail: "Not had yet. It still counts, and it shapes your Next Moves.",
   checkInAction: "Start my check-in",
   checkInName: (n: number) => `Start your check-in for week ${n}`,
-  more: "See more",
-  moreName: (n: number) => `See your ${n} earlier ${n === 1 ? "week" : "weeks"}`,
-  moreHeading: "Your earlier weeks",
-  close: "Close your earlier weeks",
+  earlier: (week: string) => (week ? `Earlier week, ${week}` : "Earlier week, none before this one"),
+  later: (week: string) => (week ? `Later week, ${week}` : "Later week, this is the newest"),
 };
 
 /** A week in review as text, to copy, share or download: its headline, what she made, her

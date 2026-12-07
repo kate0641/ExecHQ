@@ -34758,7 +34758,6 @@ body > .success-toast--fly {
   color: var(--color-text-secondary);
 }
 
-.past-weeks__weeks,
 .past-weeks__items {
   display: flex;
   flex-direction: column;
@@ -34767,17 +34766,47 @@ body > .success-toast--fly {
   list-style: none;
 }
 
-.past-weeks__weeks {
-  gap: var(--space-md);
-  margin-block-start: var(--space-xs);
+/* The week between its arrows: earlier on the left, later on the right, the name and dates centred. */
+.past-weeks__pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-block: var(--space-xs) var(--space-2xs);
+}
+
+/* The same quiet outlined circles as the carousel's arrows; one that can't go further fades. */
+.past-weeks__arrow.btn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: var(--border-width-thin) solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-raised);
+  color: var(--color-text-primary);
+}
+
+.past-weeks__arrow.btn:hover:not(:disabled) {
+  background-color: var(--color-surface-hover);
+}
+
+.past-weeks__arrow.btn:disabled {
+  border-color: var(--color-border-subtle);
+  background-color: transparent;
+  color: var(--color-text-disabled);
 }
 
 .past-weeks__week-name {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-3xs) var(--space-xs);
-  margin: 0 0 var(--space-2xs);
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3xs);
+  margin: 0;
+  text-align: center;
   font-family: var(--font-display);
   font-size: var(--text-md);
   font-weight: var(--weight-semibold);
@@ -34834,32 +34863,6 @@ body > .success-toast--fly {
 
 .past-weeks__action {
   flex: none;
-}
-
-.past-weeks__more {
-  align-self: flex-start;
-}
-
-/* See more's modal: its heading and close at the top, then the earlier weeks, without the card. */
-.past-weeks-more .sheet__panel {
-  gap: var(--space-sm);
-}
-
-.past-weeks-more__bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-}
-
-.past-weeks--in-modal {
-  padding: 0;
-  border: 0;
-  background: none;
-}
-
-.past-weeks--in-modal .past-weeks__weeks {
-  margin-block-start: 0;
 }
 
 /* A narrow card (the phone, or a narrow window) puts the button under the words, so they keep the

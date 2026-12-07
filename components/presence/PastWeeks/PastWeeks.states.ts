@@ -47,7 +47,7 @@ export const pastWeeksStates = defineComponentStates({
   status: "draft",
   flows: ["execengine-mvp"],
   description:
-    "Her past weeks on Presence, under her Signal Picture, so nothing from Home goes away when its day has passed: each week's week in review, and its weekly check-in if she hasn't had it yet. Newest week first; the newest three show, and See more opens the rest in a modal. Each button opens what it did on Home.",
+    "Her past weeks on Presence, under her Signal Picture, so nothing from Home goes away when its day has passed: each week's week in review, and its weekly check-in if she hasn't had it yet. One week at a time, so the card never grows: the week's name and dates between two arrows, earlier on the left and later on the right, opening on the newest. An arrow with no week that way fades out. With one week there are no arrows. Each button opens what it did on Home.",
   component: PastWeeks,
   notApplicable: {
     disabled: "Each week in review and check-in can always be opened.",
@@ -58,11 +58,11 @@ export const pastWeeksStates = defineComponentStates({
   },
   variants: [
     { label: "Default — a week in review and a check-in not had", props: base },
-    { label: "Two weeks, newest first", props: { ...base, weeks: [week(2, [review(2, SUMMARIES[1]), checkIn(2)]), week1] } },
+    { label: "Two weeks — opens on the newest", description: "Later is faded: this is the newest week.", props: { ...base, weeks: [week(2, [review(2, SUMMARIES[1]), checkIn(2)]), week1] } },
+    { label: "Two weeks — on the earlier one", description: "Earlier is faded: there is none before Week 1.", props: { ...base, weeks: [week(2, [review(2, SUMMARIES[1]), checkIn(2)]), week1], startAt: 1 } },
     { label: "Only a week in review", description: "She had that week's check-in.", props: { ...base, weeks: [week(1, [review(1, SUMMARIES[0])])] } },
     { label: "Only a check-in", description: "Before her first week in review is out.", props: { ...base, weeks: [week(1, [checkIn(1)])] } },
-    { label: "More than three weeks — See more", description: "The newest three show; See more opens the other two.", props: { ...base, weeks: five } },
-    { label: "See more — open", description: "The modal with her earlier weeks.", props: { ...base, weeks: five, demo: "more-open" as const } },
+    { label: "Five weeks — one in the middle", description: "Both arrows work.", props: { ...base, weeks: five, startAt: 2 } },
     {
       label: "Long text",
       props: {

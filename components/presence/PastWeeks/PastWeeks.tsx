@@ -1,9 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Sheet } from "@/components/layout/Sheet";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/primitives/Button";
-import { CloseButton } from "@/components/primitives/CloseButton";
 import { Icon } from "@/components/primitives/Icon";
 
 export type PastWeekItemKind = "review" | "check-in";
@@ -34,12 +32,9 @@ export interface PastWeeksLabels {
   heading: string;
   /** A line under the heading saying what it keeps. */
   lede: string;
-  /** "See more", and its full name: "See your 2 earlier weeks". */
-  more: string;
-  moreName: (n: number) => string;
-  /** The modal's heading, and its close button's name. */
-  moreHeading: string;
-  close: string;
+  /** The arrows' names for screen readers: "Earlier week, Week 1", "Later week, Week 3". */
+  earlier: (week: string) => string;
+  later: (week: string) => string;
 }
 
 export interface PastWeeksProps {
@@ -47,96 +42,89 @@ export interface PastWeeksProps {
   labels: PastWeeksLabels;
   /** Newest first. Weeks with nothing to show are left out by the page. */
   weeks: readonly PastWeek[];
-  /** How many weeks show on the page; the rest open in a modal from See more. */
-  shown?: number;
-  /** Catalogue only: shows the first button in a state a static page can't hold, or the modal open in place. */
-  demo?: "hover" | "focus" | "active" | "more-open";
+  /** Catalogue only: which week shows first (0 is the newest), or the first button in a state a
+   *  static page can't hold. */
+  startAt?: number;
+  demo?: "hover" | "focus" | "active";
   className?: string;
 }
 
 const ICONS = { review: "chart-bar", "check-in": "message" } as const;
 
-function WeekList({ weeks, demo }: { weeks: readonly PastWeek[]; demo?: PastWeeksProps["demo"] }) {
-  return (
-    <ol className="past-weeks__weeks">
-      {weeks.map((week, w) => (
-        <li key={week.id} className="past-weeks__week">
-          <h5 className="past-weeks__week-name">
-            {week.name}
-            <span className="past-weeks__dates">{week.dates}</span>
-          </h5>
-          <ul className="past-weeks__items">
-            {week.items.map((item, i) => (
-              <li key={item.kind} className={`past-weeks__item past-weeks__item--${item.kind}`}>
-                <span className="past-weeks__icon" aria-hidden="true">
-                  <Icon name={ICONS[item.kind]} size={20} />
-                </span>
-                <span className="past-weeks__text">
-                  <span className="past-weeks__title">{item.title}</span>
-                  <span className="past-weeks__detail">{item.detail}</span>
-                </span>
-                <Button
-                  variant={item.kind === "check-in" ? "primary" : "secondary"}
-                  size="sm"
-                  className={["past-weeks__action", demo && demo !== "more-open" && w === 0 && i === 0 ? `is-${demo}` : null].filter(Boolean).join(" ")}
-                  aria-label={item.actionName}
-                  aria-haspopup="dialog"
-                  onClick={item.onClick}
-                >
-                  {item.action}
-                </Button>
-              </li>
-            ))}
-          </ul>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 /**
  * Her past weeks on Presence, so nothing from Home goes away when its day has passed: each week's
- * week in review, and its weekly check-in if she hasn't had it yet.
- * Newest week first; the newest three show, and See more opens the rest in a modal. Each item
- * opens what it did on Home.
+ * week in review, and its weekly check-in if she hasn't had it yet. One week at a time, so the
+ * card never grows: the week's name and dates sit between two arrows, earlier on the left and
+ * later on the right, and it opens on the newest. Each item opens what it did on Home.
  */
-export function PastWeeks({ headingId, labels, weeks, shown = 3, demo, className }: PastWeeksProps) {
-  const [moreOpen, setMoreOpen] = useState(false);
-  const first = weeks.slice(0, shown);
-  const rest = weeks.slice(shown);
+export function PastWeeks({ headingId, labels, weeks, startAt = 0, demo, className }: PastWeeksProps) {
+  const [at, setAt] = useState(Math.min(startAt, Math.max(0, weeks.length - 1)));
+  const earlierButton = useRef<HTMLButtonElement>(null);
+  const laterButton = useRef<HTMLButtonElement>(null);
+  // Reaching either end turns that arrow off, so focus moves to the other rather than being lost.
+  // Once drawn, because the other arrow was off a moment before.
+  const refocus = useRef<"earlier" | "later" | null>(null);
+  useEffect(() => {
+    if (!refocus.current) return;
+    (refocus.current === "later" ? laterButton : earlierButton).current?.focus();
+    refocus.current = null;
+  }, [at]);
+  const shown = Math.min(at, weeks.length - 1);
+  const week = weeks[shown];
+  if (!week) return null;
+  // Newest first, so earlier is further along the list.
+  const earlier = weeks[shown + 1];
+  const later = weeks[shown - 1];
+  const go = (to: number) => {
+    setAt(to);
+    if (to === weeks.length - 1) refocus.current = "later";
+    else if (to === 0) refocus.current = "earlier";
+  };
   return (
     <section className={["past-weeks", className].filter(Boolean).join(" ")} aria-labelledby={headingId}>
       <h4 className="past-weeks__heading" id={headingId}>
         {labels.heading}
       </h4>
       <p className="past-weeks__lede">{labels.lede}</p>
-      <WeekList weeks={first} demo={demo} />
-      {rest.length ? (
-        <Button variant="secondary" size="sm" className="past-weeks__more" aria-label={labels.moreName(rest.length)} aria-haspopup="dialog" onClick={() => setMoreOpen(true)}>
-          {labels.more}
-        </Button>
-      ) : null}
-      {rest.length ? (
-        <Sheet
-          open={moreOpen || demo === "more-open"}
-          inline={demo === "more-open"}
-          onClose={() => setMoreOpen(false)}
-          label={labels.moreHeading}
-          size="modal"
-          className="past-weeks-more"
-          returnFocusTo={() => document.querySelector<HTMLElement>(".past-weeks__more")}
-        >
-          <div className="past-weeks-more__bar">
-            <h4 className="past-weeks__heading" tabIndex={-1}>
-              {labels.moreHeading}
-            </h4>
-            <CloseButton label={labels.close} onClick={() => setMoreOpen(false)} />
-          </div>
-          <div className="past-weeks past-weeks--in-modal">
-            <WeekList weeks={rest} />
-          </div>
-        </Sheet>
-      ) : null}
+      <div className="past-weeks__pager">
+        {weeks.length > 1 ? (
+          <Button variant="secondary" size="sm" ref={earlierButton} className="past-weeks__arrow" aria-label={earlier ? labels.earlier(earlier.name) : labels.earlier("")} disabled={!earlier} onClick={() => go(shown + 1)}>
+            <Icon name="chevron-left" size={16} />
+          </Button>
+        ) : null}
+        <h5 className="past-weeks__week-name" aria-live="polite">
+          {week.name}
+          <span className="past-weeks__dates">{week.dates}</span>
+        </h5>
+        {weeks.length > 1 ? (
+          <Button variant="secondary" size="sm" ref={laterButton} className="past-weeks__arrow" aria-label={later ? labels.later(later.name) : labels.later("")} disabled={!later} onClick={() => go(shown - 1)}>
+            <Icon name="chevron" size={16} />
+          </Button>
+        ) : null}
+      </div>
+      <ul className="past-weeks__items">
+        {week.items.map((item, i) => (
+          <li key={item.kind} className={`past-weeks__item past-weeks__item--${item.kind}`}>
+            <span className="past-weeks__icon" aria-hidden="true">
+              <Icon name={ICONS[item.kind]} size={20} />
+            </span>
+            <span className="past-weeks__text">
+              <span className="past-weeks__title">{item.title}</span>
+              <span className="past-weeks__detail">{item.detail}</span>
+            </span>
+            <Button
+              variant={item.kind === "check-in" ? "primary" : "secondary"}
+              size="sm"
+              className={["past-weeks__action", demo && i === 0 ? `is-${demo}` : null].filter(Boolean).join(" ")}
+              aria-label={item.actionName}
+              aria-haspopup="dialog"
+              onClick={item.onClick}
+            >
+              {item.action}
+            </Button>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
