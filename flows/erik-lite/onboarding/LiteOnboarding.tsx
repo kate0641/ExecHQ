@@ -25,7 +25,6 @@ import { loopActions } from "@/lib/loop-store";
 import { liteHref, toLite } from "@/flows/erik-lite/href";
 import { seedCheckIn } from "@/flows/erik-lite/home/check-in-store";
 import { startDay } from "@/flows/erik-lite/home/home-store";
-import { sectionHref } from "@/flows/erik-lite/sections";
 import { NorthStar } from "./NorthStar";
 import { saveNorthStar } from "@/flows/erik-lite/plan/welcome";
 import { LiteSteps } from "./LiteSteps";
@@ -91,6 +90,9 @@ const GLOW_FOR: Partial<Record<PageId, SkyGlow>> = {
   account: "top-right",
   verify: "bottom-right",
 };
+
+/** Where Ready to Go leaves for (Erik, 7 Dec): the ExecEngine MVP's Home, on the deployed prototype. */
+const MVP_HOME = "https://exechq-prototype.vercel.app/execengine-mvp/home";
 
 const STEP_NAV = PAGES.filter((page) => !page.offBar).map((page) => ({ id: page.id, label: page.label }));
 /** Changing her direction from the Plan: her north star again. */
@@ -230,12 +232,13 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
             saveNorthStar({ statement: said.statement, direction: said.direction });
             // Changing it from the Plan goes back to the Plan.
             if (edit) return router.push(toLite(EDIT_FLOW_COPY.backTo));
-            // Erik Lite (Erik, 3 Dec): Ready to Go (was Looks Good) goes to Home on Day 1, not to the plan,
-            // whatever day the reviewer last left Home on (Erik, 4 Dec). What she told go deeper comes
-            // back in her first weekly check-in, to check.
+            // Erik Lite: what she told go deeper comes back in her first weekly check-in, to check, and
+            // Erik Lite's own Home starts on Day 1 should she go there.
             startDay(1);
             seedCheckIn(Object.fromEntries(Object.entries(said.deeper).map(([id, all]) => [id, all.join(", ")]).filter(([, a]) => a)));
-            router.push(sectionHref("home"));
+            // Ready to Go (Erik, 7 Dec): on to the ExecEngine MVP's Home on the deployed prototype,
+            // not Erik Lite's own Home.
+            window.location.assign(MVP_HOME);
           }}
         />
       );
