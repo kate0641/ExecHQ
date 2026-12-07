@@ -32931,3 +32931,19 @@ ul.ewr-tiles {
     transform: translateY(var(--space-sm));
   }
 }
+
+/* Erik Lite's Get started on tablet and web (Erik, 7 Dec): never smaller than on the phone, where it
+   runs the width of the screen (about 22rem). The shared rule sizes it to its words beyond the
+   phone; here it keeps a phone's width, centred, with its words a step larger. */
+[data-viewport="tablet"] .erik-welcome .step-actions__row:not(:where([data-viewport="mobile"] *)),
+[data-viewport="web"] .erik-welcome .step-actions__row:not(:where([data-viewport="mobile"] *)) {
+  justify-content: center;
+}
+
+[data-viewport="tablet"] .erik-welcome .step-actions__row > .btn:not(:where([data-viewport="mobile"] *)),
+[data-viewport="web"] .erik-welcome .step-actions__row > .btn:not(:where([data-viewport="mobile"] *)) {
+  flex: none;
+  inline-size: min(100%, 24rem);
+  min-block-size: var(--space-2xl);
+  font-size: var(--text-md);
+}
