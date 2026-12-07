@@ -395,7 +395,7 @@ export function Workshop() {
     </>
   );
 
-  // Draft saved, as a note at the top of the page (of the draft, on the phone) until she closes it.
+  // Draft saved, as a note that flies in at the foot of the screen, wherever she is.
   const savedNote = savedShown ? (
     <PageNote
       className="ework__note"

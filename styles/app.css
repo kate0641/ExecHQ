@@ -30611,6 +30611,126 @@ ul.north__upload {
   justify-content: flex-end;
 }
 
+/* The insight of the day on Home: a light card in the family of Your Next Moves, not a dark band.
+   A tile for what it is, the quote cut to two lines, and Read it at the bottom right. */
+.insight-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: start;
+  padding: var(--space-md);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+}
+
+.insight-card__tile {
+  display: grid;
+  place-items: center;
+  inline-size: calc(var(--space-2xl) + var(--space-lg));
+  block-size: calc(var(--space-2xl) + var(--space-lg));
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-feature);
+  color: var(--color-action-strong);
+}
+
+/* On the phone the tile sits small beside the label, and the quote takes the card's full width. */
+[data-viewport="mobile"] .insight-card {
+  grid-template-areas: "tile eyebrow" "quote quote" "actions actions";
+  gap: var(--space-xs) var(--space-sm);
+  align-items: center;
+}
+
+[data-viewport="mobile"] .insight-card__body {
+  display: contents;
+}
+
+[data-viewport="mobile"] .insight-card__tile {
+  grid-area: tile;
+  inline-size: var(--space-xl);
+  block-size: var(--space-xl);
+  border-radius: var(--radius-sm);
+}
+
+[data-viewport="mobile"] .insight-card__tile svg {
+  inline-size: var(--space-md);
+  block-size: var(--space-md);
+}
+
+[data-viewport="mobile"] .insight-card__eyebrow {
+  grid-area: eyebrow;
+}
+
+[data-viewport="mobile"] .insight-card__quote {
+  grid-area: quote;
+}
+
+[data-viewport="mobile"] .insight-card__quote blockquote {
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+
+[data-viewport="mobile"] .insight-card__actions {
+  grid-area: actions;
+}
+
+.insight-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.insight-card__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-action-strong);
+}
+
+.insight-card__quote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  margin: 0;
+}
+
+.insight-card__quote blockquote {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.insight-card__quote figcaption {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.insight-card__quote cite {
+  font-style: normal;
+}
+
+/* Read it, Listen or Watch at the card's bottom right. */
+.insight-card__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.insight-card__take {
+  flex: none;
+}
+
 .ehome__insight-more {
   align-self: flex-start;
   margin-block-start: calc(var(--space-sm) * -1);
@@ -31932,16 +32052,6 @@ ul.north__upload {
 }
 
 /* Notes at the top of Home and the Workshop (and of the draft, on the phone), before the rest. */
-.ehome__note,
-.ework__note {
-  margin-block-end: var(--space-md);
-}
-
-/* In the phone's draft sheet, in line with the draft. */
-.ework-draft .ework__note {
-  margin-inline: var(--space-screen-side);
-}
-
 /* Every draft is saved as it's written: said under Copy and Share, not a button. */
 .ework-draft__saved {
   grid-column: 1 / -1;
@@ -33201,8 +33311,8 @@ ul.ewr-tiles {
   max-width: var(--column-max-width);
 }
 
-/* Your Next Moves on the left, the first wide and the next two under it, and Upcoming and Awaiting
-   Feedback in a panel at the right. */
+/* Your Next Moves on the left, four cards two by two, and Upcoming and Awaiting Feedback in a
+   panel at the right. */
 .ehome-desk-body {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
@@ -33230,33 +33340,6 @@ ul.ewr-tiles {
 
 .ehome-desk-moves .feed-card__actions {
   margin-block-start: auto;
-}
-
-/* The first move leads: one wide card across the top, its picture at the left, with the next
-   two under it. */
-.ehome-desk-moves > li:first-child {
-  grid-column: 1 / -1;
-}
-
-.ehome--mvp.ehome--desk .ehome-desk-moves > li:first-child > .feed-card {
-  flex: 1;
-  flex-direction: row;
-}
-
-.ehome--mvp.ehome--desk .ehome-desk-moves > li:first-child .feed-card__media {
-  display: flex;
-  flex: 0 0 40%;
-}
-
-.ehome--mvp.ehome--desk .ehome-desk-moves > li:first-child .feed-card__image {
-  flex: 1;
-  aspect-ratio: auto;
-  min-block-size: 100%;
-}
-
-.ehome--mvp.ehome--desk .ehome-desk-moves > li:first-child .feed-card__body {
-  flex: 1;
-  padding: var(--space-lg);
 }
 
 /* On the phone, Upcoming and Awaiting Feedback follow the moves, one column, as Erik drew it. */
@@ -33534,7 +33617,7 @@ ul.ewr-tiles {
   display: none;
 }
 
-/* PageNote: a small dismissable note at the top of a page, in the page rather than over it. */
+/* PageNote: a note that flies in at the foot of the screen she is looking at. */
 .page-note {
   display: flex;
   align-items: flex-start;
@@ -33543,6 +33626,51 @@ ul.ewr-tiles {
   border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-card);
   background-color: var(--color-surface-raised);
+}
+
+/* Flying in: over the device screen (or the window), at its foot, above any sheet. */
+.page-note--fly {
+  position: absolute;
+  inset-inline: var(--space-screen-side);
+  bottom: var(--space-lg);
+  z-index: calc(var(--z-scrim) + 1);
+  max-inline-size: 28rem;
+  margin-inline: auto;
+  box-shadow: var(--shadow-lg);
+  animation: page-note-in var(--duration-slow) var(--easing-standard) both;
+}
+
+body > .page-note--fly {
+  position: fixed;
+}
+
+.page-note--fly.is-leaving {
+  opacity: 0;
+  transform: translateY(var(--space-md));
+  transition:
+    opacity var(--duration-base) var(--easing-standard),
+    transform var(--duration-base) var(--easing-standard);
+}
+
+@keyframes page-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2xl));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-note--fly {
+    animation: none;
+  }
+
+  .page-note--fly.is-leaving {
+    transform: none;
+  }
 }
 
 .page-note--success {
@@ -33892,8 +34020,8 @@ button.page-note__action {
   display: grid;
   gap: var(--space-2xs);
   margin: var(--space-3xs) 0 0;
-  padding: 0;
-  list-style: none;
+  padding-inline-start: var(--space-md);
+  list-style: disc;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -34439,6 +34567,49 @@ button.page-note__action {
 
 [data-viewport="web"] .guide.north.erik-north.erik-north.north--now:not(:where([data-viewport="mobile"] *)) > .guide__actions,
 [data-viewport="web"] .guide.north.erik-north.erik-north.north--go:not(:where([data-viewport="mobile"] *)) > .guide__actions {
+  grid-column: 2;
+  grid-row: 3;
+  margin: 0;
+  padding: 0 var(--space-3xl) var(--space-3xl);
+}
+
+/* Her Positioning Statement on web, in the same two columns: the dark card holds the left half,
+   full height, and what it does and the way on sit on the right, centred in it. The body and the
+   statement take the page's grid (subgrid), so the card and the band can each find their place. */
+[data-viewport="web"] .guide.erik-north.north--stated:not(:where([data-viewport="mobile"] *)) {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: 0;
+  row-gap: var(--space-xl);
+  padding: 0;
+}
+
+[data-viewport="web"] .guide.erik-north.north--stated:not(:where([data-viewport="mobile"] *)) > .guide__body,
+[data-viewport="web"] .erik-north.north--stated .north-pos:not(:where([data-viewport="mobile"] *)) {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  gap: inherit;
+}
+
+[data-viewport="web"] .erik-north.north--stated .north-pos__card:not(:where([data-viewport="mobile"] *)) {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  justify-content: center;
+  padding: var(--space-3xl);
+}
+
+[data-viewport="web"] .erik-north.north--stated .north-pos .feed-card__why:not(:where([data-viewport="mobile"] *)) {
+  grid-column: 2;
+  grid-row: 2;
+  margin-inline: var(--space-3xl);
+}
+
+[data-viewport="web"] .guide.north.erik-north.erik-north.north--stated:not(:where([data-viewport="mobile"] *)) > .guide__actions {
   grid-column: 2;
   grid-row: 3;
   margin: 0;

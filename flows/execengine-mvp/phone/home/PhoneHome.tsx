@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { DeadlineList } from "@/components/insights/DeadlineList";
 import { FeedCard } from "@/components/insights/FeedCard";
+import { InsightOfDay } from "@/components/homepage/InsightOfDay";
 import { CardCarousel } from "@/components/layout/CardCarousel";
 import { SidePanel } from "@/components/homepage/SidePanel";
 import { GameplanWelcome } from "@/components/homepage/GameplanWelcome";
@@ -38,7 +39,7 @@ import { OpportunityCard, OpportunityTakeover } from "./OpportunityCard";
 
 /**
  * ExecEngine MVP's Home, Erik Lite's: mobile first, and where she lands after onboarding. A greeting,
- * the insight of the day, and Your Next Moves, three cards in a carousel she swipes through. The
+ * the insight of the day, and Your Next Moves, four cards in a carousel she swipes through (two by two on the desktop). The
  * reviewer picks Day 1, 3, 7 or 20 from the bar at the top of the window. Picking Day 1 starts
  * her check-ins again, so Day 7 can be seen after a fresh Day 1.
  *
@@ -87,30 +88,15 @@ export function HomeToday() {
         <p className="ehome__on-tap">{today.note ?? C.onTap}</p>
       </header>
 
-      <section className="ehome__insight" aria-labelledby="ehome-insight">
-        <h2 className="ehome__eyebrow" id="ehome-insight">
-          <Icon name="lightbulb" size={16} />
-          {C.insightLabel}
-        </h2>
-        <figure className="ehome__quote">
-          <blockquote>“{today.insight.quote}”</blockquote>
-          <figcaption>
-            — {today.insight.title}, <cite>{today.insight.source}</cite>
-          </figcaption>
-        </figure>
-        <div className="ehome__insight-links">
-          <a
-            className="btn btn--primary btn--sm ehome__take"
-            href={today.insight.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={C.takeAll(C.takeName[today.insight.medium], today.insight.title, today.insight.length)}
-          >
-            {C.take[today.insight.medium]}
-            <Icon name="external-link" size={14} />
-          </a>
-        </div>
-      </section>
+      <InsightOfDay
+        {...today.insight}
+        headingId="ehome-insight"
+        labels={{
+          eyebrow: C.insightLabel,
+          take: C.take[today.insight.medium],
+          takeName: C.takeAll(C.takeName[today.insight.medium], today.insight.title, today.insight.length),
+        }}
+      />
       <Link className="link ehome__more ehome__insight-more" href={`${sectionHref("insights")}&show=read`}>
         {C.moreInsights}
         <Icon name="chevron" size={16} />
@@ -241,9 +227,9 @@ function useAddWin() {
   };
 }
 
-/** A win she hasn't answered, as a note at the top of Home rather than a pop-up. Add the win
- *  adds it to her Signal Picture and takes her there to see it; the X leaves it as a card in Your
- *  Next Moves. Either way the note doesn't come back. */
+/** A win she hasn't answered, as a note that flies in at the foot of the screen. Add the win
+ *  adds it to her Signal Picture and takes her there to see it; the X, or letting it go on its own,
+ *  leaves it as a card in Your Next Moves. Either way the note doesn't come back. */
 function WinNote({ moves, onAdd }: { moves: readonly Move[]; onAdd: (win: WinMove) => void }) {
   const home = useHome();
   const router = useRouter();

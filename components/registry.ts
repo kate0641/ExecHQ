@@ -30,6 +30,7 @@ import { deadlineStripStates } from "./insights/DeadlineStrip/DeadlineStrip.stat
 import { deadlineListStates } from "./insights/DeadlineList/DeadlineList.states";
 import { sidePanelStates } from "./homepage/SidePanel/SidePanel.states";
 import { gameplanWelcomeStates } from "./homepage/GameplanWelcome/GameplanWelcome.states";
+import { insightOfDayStates } from "./homepage/InsightOfDay/InsightOfDay.states";
 import { pageNoteStates } from "./layout/PageNote/PageNote.states";
 import { columnChartStates } from "./charts/ColumnChart/ColumnChart.states";
 import { lineChartStates } from "./charts/LineChart/LineChart.states";
@@ -245,6 +246,7 @@ export const registry: RegisteredComponent[] = [
   deadlineListStates,
   sidePanelStates,
   gameplanWelcomeStates,
+  insightOfDayStates,
   pageNoteStates,
   columnChartStates,
   lineChartStates,

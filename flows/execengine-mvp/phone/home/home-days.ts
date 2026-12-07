@@ -6,7 +6,7 @@ import { publisherName, TODAYS_READS } from "@/mock/briefing";
  * Erik Lite's Home on four days: Day 1, the day after onboarding; Day 3; Day 7,
  * when the weekly check-in comes round again, with her first week in review; and Day 20. The reviewer
  * picks the day from the bar at the top of the window. Each day: a greeting, the insight of the
- * day (a passage from one of the day's reads), and Your Next Moves, three cards in a carousel.
+ * day (a passage from one of the day's reads), and Your Next Moves, four cards in a carousel.
  */
 export type Day = 1 | 3 | 7 | 20;
 export const DAYS: readonly Day[] = [1, 3, 7, 20];
@@ -220,7 +220,12 @@ export const HOME_DAYS: Record<Day, HomeDay> = {
   1: {
     greeting: `Good to see you, ${HOME_COPY.name}.`,
     insight: insight(0),
-    moves: [CHECK_IN_FIRST, SIGNALS_FIRST, { kind: "opportunity", eyebrow: "Today’s top move", opportunity: opp("adtech-measurement-forum") }],
+    moves: [
+      CHECK_IN_FIRST,
+      SIGNALS_FIRST,
+      { kind: "opportunity", eyebrow: "Today’s top move", opportunity: opp("adtech-measurement-forum") },
+      { kind: "opportunity", eyebrow: "Also a strong match", opportunity: opp("planning-leaders-conference") },
+    ],
   },
   3: {
     greeting: `Welcome back, ${HOME_COPY.name}.`,
@@ -229,6 +234,7 @@ export const HOME_DAYS: Record<Day, HomeDay> = {
       { kind: "opportunity", eyebrow: "Today’s top move", opportunity: opp("attribution-is-broken") },
       { kind: "opportunity", eyebrow: "Also a strong match", opportunity: opp("marketing-leaders-podcast") },
       { kind: "opportunity", eyebrow: "Worth a look", opportunity: opp("cmo-letter-roundup") },
+      { kind: "opportunity", eyebrow: "Also worth a look", opportunity: opp("scope-and-scale") },
     ],
   },
   7: {
@@ -245,6 +251,7 @@ export const HOME_DAYS: Record<Day, HomeDay> = {
       // Her first week in review, in place of updating her Signal Picture.
       { kind: "review", ...WEEK_REVIEW_COPY.card },
       { kind: "opportunity", eyebrow: "Today’s top move", opportunity: opp("commercial-strategy-summit") },
+      { kind: "opportunity", eyebrow: "Also a strong match", opportunity: opp("commercial-leader-quarterly") },
     ],
   },
   20: {
@@ -269,6 +276,7 @@ export const HOME_DAYS: Record<Day, HomeDay> = {
         reminder: SAMPLE_WIN.id,
       },
       { kind: "opportunity", eyebrow: "Today’s top move", opportunity: opp("signal-and-noise") },
+      { kind: "opportunity", eyebrow: "Also a strong match", opportunity: opp("scope-and-scale") },
     ],
   },
 };

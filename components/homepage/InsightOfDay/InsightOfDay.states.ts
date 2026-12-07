@@ -1,0 +1,69 @@
+import { defineComponentStates } from "@/components/types";
+import { NOT_AN_INPUT } from "@/components/not-applicable";
+import { InsightOfDay } from "./InsightOfDay";
+
+const read = {
+  medium: "read" as const,
+  quote: "The remit goes to whoever has already described the problem it solves, usually in the planning document itself.",
+  title: "How planning season decides who gets new work",
+  source: "Marlow Management Review",
+  href: "#",
+  headingId: "demo-insight-of-day",
+  labels: { eyebrow: "Insight of the day", take: "Read it", takeName: "Read it: How planning season decides who gets new work (opens in a new tab)" },
+};
+
+export const insightOfDayStates = defineComponentStates({
+  name: "InsightOfDay",
+  group: "cards",
+  status: "draft",
+  flows: ["execengine-mvp"],
+  description:
+    "The insight of the day on Home, as a light card beside Your Next Moves rather than a dark band: a tile for what it is (a read, a podcast or a talk), the quote cut to two lines (four on the phone, where it takes the full width), where it is from, and Read it, Listen or Watch at the bottom right, opening it in a new tab. View more insights stays under the card, on the page.",
+  component: InsightOfDay,
+  notApplicable: {
+    disabled: "There is always something to open.",
+    loading: "The day's insight is kept on the device; there is nothing to wait for.",
+    error: "Nothing on it can fail.",
+    empty: "Home always has an insight of the day.",
+    filled: NOT_AN_INPUT,
+  },
+  variants: [
+    { label: "Default — a read", props: read },
+    {
+      label: "A podcast, with its length",
+      props: {
+        ...read,
+        medium: "listen" as const,
+        quote: "Nobody hands you scope for doing your job well. They hand it to you for making the next problem yours before anyone asks.",
+        title: "Making the case for a bigger remit",
+        source: "Signal & Noise",
+        length: "32 min",
+        labels: { ...read.labels, take: "Listen", takeName: "Listen to Making the case for a bigger remit, 32 min (opens in a new tab)" },
+      },
+    },
+    {
+      label: "A talk, with its length",
+      props: {
+        ...read,
+        medium: "watch" as const,
+        quote: "The plan sales trusts isn’t the most accurate one. It’s the one they helped write.",
+        title: "Planning that sales actually trusts",
+        source: "Commercial Strategy Summit 2026",
+        length: "18 min",
+        labels: { ...read.labels, take: "Watch", takeName: "Watch Planning that sales actually trusts, 18 min (opens in a new tab)" },
+      },
+    },
+    {
+      label: "Long text — the quote stops at two lines",
+      props: {
+        ...read,
+        quote:
+          "Ask a leader how they came to run something new and the answer rarely starts with a job posting. It starts in a planning meeting, months earlier, when a gap in next year’s plan needed an owner, and someone in the room had already written it down.",
+        title: "How planning season decides who gets new work, and why the people writing the plan are the ones who end up running it",
+      },
+    },
+    { label: "Read it — hover", props: { ...read, demo: "hover" as const } },
+    { label: "Read it — focus", props: { ...read, demo: "focus" as const } },
+    { label: "Read it — pressed", props: { ...read, demo: "active" as const } },
+  ],
+});
