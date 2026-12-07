@@ -24,7 +24,7 @@ import { useCheckIns } from "./check-in-store";
 import { useAwaiting } from "./awaiting";
 import { useDayBar } from "./day-bar";
 import { dayDate, HOME_COPY as C, HOME_DAYS, type DoneItem, type DoneKind, type Move } from "./home-days";
-import { seeWin, setSubmitted, setWinDone, toggleDeadline, useHome } from "@/flows/execengine-mvp/store";
+import { notify, seeWin, setSubmitted, setWinDone, toggleDeadline, useHome } from "@/flows/execengine-mvp/store";
 import { useNorthStar } from "@/flows/execengine-mvp/north-star";
 import { noteWins, saveSignalReport, useSignalReports } from "@/flows/execengine-mvp/signal-reports";
 import { useSignalNumbers } from "@/flows/execengine-mvp/desktop/signal-numbers";
@@ -212,7 +212,7 @@ function WelcomePopUp({ day }: { day: number }) {
 type WinMove = Extract<Move, { kind: "win" }>;
 
 /** Add the win: one more on the signal it counts towards, in her Signal Picture, with nothing
- *  for her to fill in. It then shows there, and the win is done on Home. */
+ *  for her to fill in. It then shows there, the win is done on Home, and the green bar says so. */
 function useAddWin() {
   const saved = useNorthStar();
   const who = saved ? "onboarded" : "sample";
@@ -224,6 +224,7 @@ function useAddWin() {
     noteWins(who, win.reminder ? [win.id, win.reminder] : [win.id]);
     setWinDone(win.id);
     seeWin(win.id);
+    notify("win");
   };
 }
 

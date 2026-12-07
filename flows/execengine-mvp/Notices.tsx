@@ -9,6 +9,7 @@ const WHERE: Record<NoticeKind, string> = {
   library: `${sectionHref("library")}&show=saved`,
   upcoming: MVP_HREF,
   drafts: `${sectionHref("library")}&show=drafts`,
+  win: sectionHref("presence"),
 };
 
 /** The green bar at the top of the screen when something she did has been kept, wherever she is. */

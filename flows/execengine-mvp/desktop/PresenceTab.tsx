@@ -41,7 +41,7 @@ import { useCheckIns } from "@/flows/execengine-mvp/phone/home/check-in-store";
 import { WeekReview } from "@/flows/execengine-mvp/phone/home/WeekReview";
 import { CHECK_INS_TAKEN_AS_HAD, PAST_WEEKS, PAST_WEEKS_COPY as PW, type WeekReviewWeek } from "@/flows/execengine-mvp/phone/home/week-review";
 import { useOpenWin } from "./open-win";
-import { useHome } from "@/flows/execengine-mvp/store";
+import { notify, useHome } from "@/flows/execengine-mvp/store";
 import { dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
 import { useSignalNumbers } from "./signal-numbers";
 import { type SignalWin } from "./signal-wins";
@@ -502,6 +502,18 @@ function PresenceTabInner({
     setNews("");
     setUpdating(true);
   }
+  // Add it: ExecEngine adds the win for her, one more on the signal it counts towards, with no
+  // form to fill in; what went up shows on the strip, and the green bar says it was added.
+  function addWin(from: SignalWin) {
+    const s = signals.find((x) => x.id === from.signal);
+    if (s) {
+      const now = (s.now ?? 0) + 1;
+      saveSignalReport(reportsFor, s.id, { now, start: mine[s.id]?.start ?? (s.now === null ? 0 : undefined) });
+      setJustGrew(s.now === null ? [] : [{ label: s.label, by: fmt(1), now: fmt(now) }]);
+    }
+    noteWins(reportsFor, [from.id]);
+    notify("win");
+  }
   // Saving keeps where she started; a first number for a signal nothing else knew is where she
   // started.
   function stopUpdating(save: boolean) {
@@ -534,12 +546,12 @@ function PresenceTabInner({
     setNews(SD_ZERO.done);
   }
 
-  // Sent from the box on Insights with a win: open the form with it, as Add it does here.
+  // Sent from the box on Insights with a win: add it, as Add it does here.
   const openedWin = useRef(false);
   useEffect(() => {
     if (openedWin.current || !openWin || win?.id !== openWin) return;
     openedWin.current = true;
-    startUpdating(win);
+    addWin(win);
     onOpenedWin?.();
   });
 
@@ -720,7 +732,10 @@ function PresenceTabInner({
                   dismissLabel: SD.notNow,
                   dismissName: () => SD.notNowName(winSignal.label),
                   closeIcon: true,
-                  onAction: () => startUpdating(win),
+                  onAction: () => {
+                    addWin(win);
+                    updateButton.current?.focus();
+                  },
                   onDismiss: (id) => {
                     noteWins(reportsFor, [id]);
                     updateButton.current?.focus();

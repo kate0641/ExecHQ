@@ -193,10 +193,10 @@ export function replaceDeadlines(list: readonly DesktopDeadline[]) {
 
 /**
  * What was just kept, for the green bar at the top of the screen: added to her library, to
- * Upcoming, or saved to her drafts. Only for this moment, never kept between visits. Each call is a
+ * Upcoming, saved to her drafts, or a win added to her Signal Picture. Only for this moment, never kept between visits. Each call is a
  * new notice, so the same one twice shows twice.
  */
-export type NoticeKind = "library" | "upcoming" | "drafts";
+export type NoticeKind = "library" | "upcoming" | "drafts" | "win";
 export type Notice = { kind: NoticeKind; key: number };
 
 let notice: Notice | null = null;
