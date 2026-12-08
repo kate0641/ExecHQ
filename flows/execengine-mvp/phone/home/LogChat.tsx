@@ -224,8 +224,9 @@ export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void
     : ended
       ? [{ label: COPY.done }]
       : question
-        ? [...(question.options ?? []).map((label) => ({ label })), { label: COPY.skip, quiet: true }]
+        ? (question.options ?? []).map((label) => ({ label }))
         : [];
+  const skippable = Boolean(!typing && !ended && question);
 
   return (
     <>
@@ -280,6 +281,13 @@ export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void
                     {replies.length ? (
                       <div className="north-agent__replies" key={`replies-${at}`}>
                         <QuickReplies label="Answers" replies={replies} onChoose={(label) => (ended ? finish() : answer(label))} />
+                      </div>
+                    ) : null}
+                    {skippable ? (
+                      <div className="north-agent__pick-actions" key={`skip-${at}`}>
+                        <button type="button" className="link north-agent__skip" onClick={() => answer(COPY.skip)}>
+                          {COPY.skip}
+                        </button>
                       </div>
                     ) : null}
                   </div>
