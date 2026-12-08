@@ -12694,7 +12694,7 @@ ul.login__never {
 }
 
 /* The band is measured against the whole screen. */
-.device__content:has(.map-home) {
+.device__content:has(.map-home, .sky-home) {
   container-type: inline-size;
 }
 
@@ -12704,7 +12704,7 @@ ul.login__never {
    share one wash, each showing its own slice of it, so it runs unbroken from
    the top of the screen to the bottom of the greeting. Tablet and web have no
    status bar, so the band alone is as tall as the phone's two together. */
-.device__display:has(.map-home) {
+.device__display:has(.map-home, .sky-home) {
   --home-header-band: calc(var(--device-statusbar-height) + 2.5rem);
   --home-header-height: var(--home-header-band);
   --home-header-jewel:
@@ -12754,7 +12754,7 @@ ul.login__never {
     linear-gradient(var(--color-sky-night-top), var(--color-sky-night) 60%, var(--color-sky-night-low));
 }
 
-.device__display:has(.map-home) {
+.device__display:has(.map-home, .sky-home) {
   --home-sky-tail: 18.25rem;
   --home-sky-total: calc(var(--home-header-height) + var(--home-sky-tail));
   --sky-top-edge: var(--color-sky-day);
@@ -12885,18 +12885,18 @@ ul.login__never {
   color: var(--color-text-secondary);
 }
 
-.device__display:has(.map-home) > .device__top,
-.device__display:has(.map-home) .map-home__greeting {
+.device__display:has(.map-home, .sky-home) > .device__top,
+.device__display:has(.map-home, .sky-home) .map-home__greeting {
   background-image: var(--home-sky-full);
   background-size: 100% var(--home-sky-total);
   background-repeat: no-repeat;
 }
 
-.device__display:has(.map-home) > .device__top {
+.device__display:has(.map-home, .sky-home) > .device__top {
   background-position: 0 0;
 }
 
-.device__display:has(.map-home) .map-home__greeting {
+.device__display:has(.map-home, .sky-home) .map-home__greeting {
   background-position: 0 calc(var(--home-header-band) - var(--home-header-height));
 }
 
@@ -12933,17 +12933,17 @@ ul.login__never {
   color: var(--color-text-inverse);
 }
 
-.device--mobile > .device__display:has(.map-home) {
+.device--mobile > .device__display:has(.map-home, .sky-home) {
   --home-header-band: 2.5rem;
   --home-header-height: calc(var(--device-statusbar-height) + var(--browser-address-height) + var(--home-header-band));
 }
 
 /* The tablet's wash runs on up behind Safari's address bar too. */
-.device--tablet > .device__display:has(.map-home) {
+.device--tablet > .device__display:has(.map-home, .sky-home) {
   --home-header-height: calc(var(--browser-address-height) + var(--home-header-band));
 }
 
-.device__display:has(.map-home) > .device__top {
+.device__display:has(.map-home, .sky-home) > .device__top {
   background-image: var(--home-sky-full);
   background-position: 0 0;
   background-size: 100% var(--home-sky-total);
@@ -12953,7 +12953,7 @@ ul.login__never {
 /* As she scrolls, the status bar's slice of sky scrolls with the page, so
    the status bar and the sky under it stay one sky with no edge, and holds
    once the sky's middle colour reaches it (--sky-scrolled, in px). */
-.device__display:has(.map-home) > .device__top {
+.device__display:has(.map-home, .sky-home) > .device__top {
   background-position: 0 calc(-1 * var(--sky-scrolled, 0px));
 }
 
@@ -28975,23 +28975,23 @@ ul.north__upload {
    edge: the bar shows its own slice of the same wash, between the status bar's and the greeting's,
    and moves it as she scrolls, as the status bar does. The greeting's slice starts a bar lower.
    The day's date takes the logo's place there. */
-.device__display:has(.lite-home) {
+.device__display:has(.lite-home, .sky-home) {
   --lite-bar-height: calc(var(--space-2xl) + 2 * var(--space-2xs));
   --lite-above-bar: 0px;
   --home-header-height: calc(var(--lite-bar-height) + var(--home-header-band));
 }
 
-.device--mobile > .device__display:has(.lite-home) {
+.device--mobile > .device__display:has(.lite-home, .sky-home) {
   --lite-above-bar: calc(var(--device-statusbar-height) + var(--browser-address-height));
   --home-header-height: calc(var(--lite-above-bar) + var(--lite-bar-height) + var(--home-header-band));
 }
 
-.device--tablet > .device__display:has(.lite-home) {
+.device--tablet > .device__display:has(.lite-home, .sky-home) {
   --lite-above-bar: var(--browser-address-height);
   --home-header-height: calc(var(--lite-above-bar) + var(--lite-bar-height) + var(--home-header-band));
 }
 
-.device__screen:has(.lite-home) > .lite-bar {
+.device__screen:has(.lite-home, .sky-home) > .lite-bar {
   border-bottom: 0;
   background-color: transparent;
   background-image: var(--home-sky-full);
@@ -30598,6 +30598,44 @@ ul.north__upload {
   font-weight: var(--type-body-weight);
   line-height: var(--type-body-leading);
   color: var(--color-text-secondary);
+}
+
+/* ExecEngine MVP's Home on the phone and tablet: the greeting sits in Home's sky, the time-of-day
+   header from the earlier Home, through the same rules (.sky-home joins .map-home and .lite-home
+   there). The sky runs from the top of the screen through the menu bar to the greeting, and its
+   tail fades into the page behind the insight of the day. */
+.ehome.sky-home {
+  isolation: isolate;
+}
+
+.sky-home > .map-home__greeting {
+  /* The band reaches back over the chrome's top padding and Home's own, to meet the menu bar. */
+  --home-reach-top: calc(var(--space-screen-top) * 2);
+  gap: var(--space-2xs);
+  padding-block: var(--space-md) var(--space-lg);
+}
+
+/* At night the greeting, the line under it, the logo and her initials turn light on the navy
+   (the muted light grey was too faint on the sky's blue). */
+.map-home__greeting[data-sky="night"] .ehome__greeting {
+  color: var(--color-text-inverse);
+}
+
+.map-home__greeting[data-sky="night"] .ehome__on-tap {
+  color: var(--color-text-inverse);
+}
+
+.device__display:has(.sky-home > .map-home__greeting[data-sky="night"]) .lite-bar__logo .logo__exec {
+  fill: var(--color-logo-exec-on-inverse);
+}
+
+.device__display:has(.sky-home > .map-home__greeting[data-sky="night"]) .lite-bar__logo .logo__engine {
+  fill: var(--color-logo-engine-on-inverse);
+}
+
+.device__display:has(.sky-home > .map-home__greeting[data-sky="night"]) .lite-bar__me {
+  background-color: var(--color-surface-raised);
+  color: var(--color-text-primary);
 }
 
 .ehome__eyebrow,

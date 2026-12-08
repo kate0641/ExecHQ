@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useSky } from "@/components/hub/SnapshotPicker/use-sky";
 import { DeadlineList } from "@/components/insights/DeadlineList";
 import { FeedCard } from "@/components/insights/FeedCard";
 import { InsightOfDay } from "@/components/homepage/InsightOfDay";
@@ -66,6 +67,8 @@ export function HomeToday() {
   const addWin = useAddWin();
   // On the desktop: the moves two across, with Upcoming and Awaiting Feedback in a panel beside them.
   const desk = useViewport().viewport === "web";
+  const sky = useSky();
+  const homeRef = useSkyScroll(!desk);
   const deadlines = useMyDeadlines();
   const moveCards = today.moves.map((move, i) => (
     <MoveCard
@@ -81,9 +84,9 @@ export function HomeToday() {
   ));
 
   return (
-    <div className={desk ? "ehome ehome--mvp ehome--desk" : "ehome ehome--mvp"} key={day}>
+    <div className={desk ? "ehome ehome--mvp ehome--desk" : "ehome ehome--mvp sky-home"} key={day} ref={homeRef}>
       <WinNote moves={today.moves} onAdd={addWin} />
-      <header className="ehome__head">
+      <header className={desk ? "ehome__head" : "ehome__head map-home__greeting"} data-sky={desk ? undefined : sky}>
         <h1 className="ehome__greeting">{today.greeting}</h1>
         <p className="ehome__on-tap">{today.note ?? C.onTap}</p>
       </header>
@@ -196,6 +199,31 @@ export function HomeToday() {
       <WelcomePopUp day={day} />
     </div>
   );
+}
+
+/** Home's sky on the phone and tablet: as she scrolls, the status bar's and the menu bar's slices
+ *  of sky move with the page, so they stay one sky with the greeting, and hold once the sky's
+ *  middle colour reaches them, about when the insight of the day does (as on the earlier Home). */
+function useSkyScroll(on: boolean) {
+  const homeRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const home = homeRef.current;
+    const screen = home?.closest<HTMLElement>(".device__display");
+    const scroller = home?.closest<HTMLElement>(".device__content");
+    if (!on || !home || !screen || !scroller) return;
+    const update = () => {
+      const insight = home.querySelector<HTMLElement>(".insight-card");
+      const reach = Math.max(60, (insight?.getBoundingClientRect().top ?? 0) - scroller.getBoundingClientRect().top + scroller.scrollTop);
+      screen.style.setProperty("--sky-scrolled", `${Math.min(reach, Math.max(0, scroller.scrollTop))}px`);
+    };
+    update();
+    scroller.addEventListener("scroll", update, { passive: true });
+    return () => {
+      scroller.removeEventListener("scroll", update);
+      screen.style.removeProperty("--sky-scrolled");
+    };
+  }, [on]);
+  return homeRef;
 }
 
 /** What ExecEngine is, over Home the first time she arrives, on Day 1. Get started, the cross or
