@@ -2153,7 +2153,7 @@ export const GUIDE_C3 = {
   file: { label: "What\u2019s saved", added: "Added" },
   welcome: {
     wordmark: "ExecEngine",
-    title: "The private, personalized career growth platform for executives",
+    title: "The private career momentum platform for executives",
     lede: "Built exclusively around your goals, your ambitions and your path forward.",
     quote: "Part executive coach, part advisor, part confidant.",
     cta: "Get started",

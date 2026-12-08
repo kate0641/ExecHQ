@@ -162,7 +162,7 @@ interface DeeperQuestion {
 const COPY = {
   kicker: "Your Positioning Statement",
   title: "Where you are, and where you’re going",
-  lede: "Your Positioning Statement steers the guidance and insights I give you to help you get from where you are to where you want to go.",
+  lede: "Your Positioning Statement steers the guidance and insights to help you get from where you are to where you want to go.",
   /** What her Positioning Statement gives her, as tags under the lede. */
   planGives: PLAN_GIVES,
   optional: "Optional",
@@ -172,11 +172,11 @@ const COPY = {
   previous: "Previous",
   now: {
     title: "Where you are now",
-    lede: "Just giving your current title is enough, but if you have a resume or a LinkedIn screenshot you can upload, we can get to know you more quickly.",
+    lede: "Your title is enough to start. Your resume or LinkedIn bio adds detail about your experience and strengths, so your plan begins with a comprehensive picture.",
   },
   go: {
     title: "Where do you want to go?",
-    lede: "Tell me where you want to be next, or what kind of change you’d like to see in your career. I can also help you along if you are unsure.",
+    lede: "Where do you want to grow next? Describe the role, impact, or change you’re working toward. Not sure yet? ExecEngine can help you explore your options.",
     /** The field's label. */
     label: "Where you want to go, in your words",
   },
