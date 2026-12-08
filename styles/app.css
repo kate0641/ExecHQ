@@ -21793,7 +21793,7 @@ ul.who-box__bullets {
   flex-direction: column;
   overflow: hidden;
   border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   background-color: var(--color-surface-raised);
 }
 
@@ -21883,16 +21883,16 @@ ul.who-box__bullets {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--space-xs);
-  padding: var(--space-md);
+  gap: var(--space-title-copy);
+  padding: var(--space-card-padding);
 }
 
 .feed-card__name {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--type-heading-font);
   font-size: var(--text-lg);
-  font-weight: var(--weight-bold);
-  line-height: var(--leading-snug);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-leading);
 }
 
 /* One link to the thing itself: what she'd do there, and where (Kate 3 Dec). */
@@ -21929,17 +21929,19 @@ ul.who-box__bullets {
   border-inline-start: var(--border-width-thick) solid var(--color-border-her-band);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   background-color: var(--color-surface-her-band);
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
+  font-family: var(--type-body-sm-font);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-leading);
 }
 
 .feed-card__why b,
 .insight-card__why b {
   display: block;
-  font-family: var(--font-display);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--tracking-wide);
+  font-family: var(--type-eyebrow-font);
+  font-size: var(--type-eyebrow-size);
+  font-weight: var(--type-eyebrow-weight);
+  line-height: var(--type-eyebrow-leading);
+  letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
   color: var(--color-text-on-her-band);
 }
@@ -21988,7 +21990,7 @@ ul.who-box__bullets {
   justify-content: flex-end;
   gap: var(--space-xs) var(--space-sm);
   margin-block-start: auto;
-  padding-block-start: var(--space-xs);
+  padding-block-start: var(--space-before-actions);
 }
 
 /* Save, on the picture at the top right. */
@@ -30568,9 +30570,9 @@ ul.north__upload {
 .ehome {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xl);
+  gap: var(--space-between-sections);
   /* The page's sides come from the chrome around it. */
-  padding: var(--space-lg) 0 var(--space-3xl);
+  padding: var(--space-screen-top) 0 var(--space-3xl);
 }
 
 .ehome__head {
@@ -30581,16 +30583,20 @@ ul.north__upload {
 
 .ehome__greeting {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-2xl);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-tight);
+  font-family: var(--type-title-font);
+  font-size: var(--type-title-size);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+  letter-spacing: var(--type-title-tracking);
   color: var(--color-text-primary);
 }
 
 .ehome__on-tap {
   margin: 0;
-  font-size: var(--text-md);
+  font-family: var(--type-body-font);
+  font-size: var(--type-body-size);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-leading);
   color: var(--color-text-secondary);
 }
 
@@ -30669,11 +30675,10 @@ ul.north__upload {
   grid-template-columns: auto minmax(0, 1fr);
   gap: var(--space-md);
   align-items: start;
-  padding: var(--space-md);
+  padding: var(--space-card-padding);
   border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   background-color: var(--color-surface-raised);
-  box-shadow: var(--shadow-md);
 }
 
 .insight-card__tile {
@@ -30717,11 +30722,6 @@ ul.north__upload {
   grid-area: quote;
 }
 
-[data-viewport="mobile"] .insight-card__quote blockquote {
-  -webkit-line-clamp: 4;
-  line-clamp: 4;
-}
-
 [data-viewport="mobile"] .insight-card__why {
   grid-area: why;
 }
@@ -30741,11 +30741,13 @@ ul.north__upload {
   align-items: center;
   gap: var(--space-3xs);
   margin: 0;
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  letter-spacing: 0.08em;
+  font-family: var(--type-eyebrow-font);
+  font-size: var(--type-eyebrow-size);
+  font-weight: var(--type-eyebrow-weight);
+  line-height: var(--type-eyebrow-leading);
+  letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--color-action-strong);
+  color: var(--color-eyebrow);
 }
 
 .insight-card__quote {
@@ -30755,20 +30757,20 @@ ul.north__upload {
   margin: 0;
 }
 
+/* The whole passage, never cut short. */
 .insight-card__quote blockquote {
-  display: -webkit-box;
-  overflow: hidden;
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: var(--text-lg);
-  line-height: var(--leading-snug);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  font-family: var(--type-editorial-font);
+  font-size: var(--type-editorial-size-md);
+  font-weight: var(--type-editorial-weight);
+  line-height: var(--type-editorial-leading);
+  letter-spacing: var(--type-editorial-tracking);
 }
 
 .insight-card__quote figcaption {
-  font-size: var(--text-sm);
+  font-family: var(--type-body-sm-font);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-leading);
   color: var(--color-text-secondary);
 }
 
@@ -30803,10 +30805,12 @@ ul.north__upload {
 }
 
 .ehome__section-title {
-  margin: 0 0 var(--space-sm);
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  font-weight: var(--weight-semibold);
+  margin: 0 0 var(--space-group-title);
+  font-family: var(--type-heading-font);
+  font-size: var(--type-heading-size);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-leading);
+  letter-spacing: var(--type-heading-tracking);
   color: var(--color-text-primary);
 }
 
@@ -30971,10 +30975,9 @@ ul.north__upload {
   display: none;
 }
 
-/* The next moves wear Insights' feed card, with a little more lift. */
+/* The next moves wear Insights' feed card: outlined, no shadow, like every white card. */
 .ehome-move {
   flex: 1;
-  box-shadow: var(--shadow-md);
 }
 
 .ehome-move__image {
@@ -31006,7 +31009,9 @@ ul.north__upload {
 
 
 .ehome-move .feed-card__desc {
-  font-size: var(--text-md);
+  font-family: var(--type-body-font);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-leading);
 }
 
 /* Erik Lite: the days left to pitch on a deadline move. Main's feed cards no
