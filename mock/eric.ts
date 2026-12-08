@@ -1267,7 +1267,7 @@ export const PROFILE_TAB_COPY = {
   data: {
     heading: "Your data",
     download: "Download your data",
-    downloadBody: "Everything you’ve made and everything you told ExecEngine happened, as a PDF.",
+    downloadBody: "Everything you’ve made and everything you've shared with ExecEngine, as a PDF.",
     downloadButton: "Download",
     signOutBody: "On this browser.",
     deleteBody: "Removes your plan and everything you’ve made.",

@@ -43,7 +43,7 @@ import { useViewport } from "@/lib/viewport-context";
 const COPY = {
   /** The page's name is its headline, as on Presence; the question it asks is the line under it. */
   heading: "Workshop",
-  byline: "What will you put out there? Choose what you want to make, and I’ll help you write it.",
+  byline: "What do you want to build today? ExecEngine will help you shape it in your own voice.",
   builder: "Make something",
   stepOf: (n: number) => `Step ${n}`,
   steps: ["What’s it for?", "What’s it about?", "What do you want to say?", "Shape it"],

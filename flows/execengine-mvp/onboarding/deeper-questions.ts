@@ -20,7 +20,7 @@ export const AGENT_QUESTIONS: OpenQuestion[] = [
     id: "obstacle",
     topic: "Biggest career obstacle",
     ask: "What’s your biggest career obstacle right now?",
-    example: "I’m not being considered for board roles despite my experience",
+    example: "I’m not being considered for an SVP role despite my experience",
     options: [],
     react: replyTo(
       [
