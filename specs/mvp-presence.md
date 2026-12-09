@@ -30,7 +30,7 @@ The Positioning Statement is first set in [Onboarding](/specs/mvp-onboarding). W
 | From | To |
 | --- | --- |
 | A next move's button (Write a LinkedIn post, Pitch a podcast, Pitch a talk, Write a post, Pitch the trade press) | The Workshop, set on that kind, with the way back to Presence |
-| A next move's button for events (Find an AdTech event) | Insights & Opportunities |
+| A next move's button for events (Find an AdTech event) | Insights & Opportunities, on its Attend filter (`&show=attend`) |
 | See your week (Your past weeks) | Week in Review, over the page |
 | Start my check-in (Your past weeks) | The check-in, over the page |
 | A file, or a box's "From your resume" tag | The Library, Yours, with that file open |
@@ -103,7 +103,7 @@ It is a table of six signals, each with an icon, its **Start** number and its **
 | Podcast interviews | Mic | Get onto a podcast or two | Pitch a podcast | Workshop, a show |
 | Speaking opportunities | People | Take more speaking slots | Pitch a talk | Workshop, a stage |
 | Articles | Pencil | Publish more of your own writing | Write a post | Workshop, post |
-| Events attended | Calendar | Attend more events in your field | Find an event | Insights |
+| Events attended | Calendar | Attend more events in your field | Find an event | Insights, on Attend |
 | Press mentions | Document | Get quoted in the trade press | Pitch the trade press | Workshop, press |
 
 **Nothing added yet.** All six show 0 at Start and Now, so she sees what ExecEngine tracks. Under them:
@@ -307,7 +307,6 @@ Any other result shows as she wrote it.
 - **Signals without a LinkedIn connection.** She types every number herself. How often should ExecEngine ask her to update them, and where (a Next Moves card, an email)?
 - **Start numbers.** A signal's first number becomes its Start and can't be changed. Should she be able to correct a Start she got wrong?
 - **Reading files.** What does ExecEngine read from a resume or a screenshot, and what does it do with a recent review? (Also in Onboarding's open questions.)
-- **The next move's events button.** The table says "Find an AdTech event" for the sample and "Find an event" for her. It goes to all of Insights, not to its Attend filter. Should it open Attend?
 - **"The advisor’s coaching."** The empty Obstacles box says "the advisor’s coaching aim at it first". The advisor is now the Workshop, and there is no coaching in V1. Should the line change?
 - **Desktop at narrow widths.** At about 800px wide the two columns get very narrow and the statement card's road wraps.
 

@@ -43,7 +43,7 @@ On her very first visit, a welcome opens over all of it.
 | Read it / Listen / Watch | The piece itself, in a new tab |
 | An opportunity's Pitch button | Workshop, set up for that opportunity, with the way back to Home |
 | Add my numbers | Presence |
-| Finish your pitch | Workshop |
+| Finish your pitch | Workshop, with the draft she kept for that opportunity open |
 | Add the win (card or note) | Adds the win, then Presence |
 | View all (Awaiting Feedback) | Library, Awaiting Feedback |
 | Logged in your Library | Library, Logged |
@@ -131,7 +131,7 @@ Four cards a day. On the phone and tablet they sit in a carousel:
 | Weekly check-in | Weekly check-in | Start my check-in | Opens the check-in over Home. |
 | Signal Picture | Signal Picture | Add my numbers | Goes to Presence. |
 | Week in review | Week in review | See your week | Opens Week in Review over Home. |
-| Deadline coming up | Deadline coming up | Finish your pitch | Goes to the Workshop. Shows "*n* weeks left to pitch". |
+| Deadline coming up | Deadline coming up | Finish your pitch | Opens the draft she kept for it in the Workshop, or the Workshop set up for it if she has none. Shows "*n* weeks left to pitch". |
 | A win | Momentum | Add the win | Adds it (4.6) and goes to Presence. |
 | Opportunity | Top Move, or how well it matches | Pitch button (4.5) | See 4.5. |
 

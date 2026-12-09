@@ -206,7 +206,7 @@ Then the page shows **her statement**, and it takes focus so it is read whole. T
 
 - A dark card, "Your Positioning Statement", with **Edit** at its top right.
 - The statement in quotes, written in her voice, appearing word by word. For example: "I’m a director of operations. Now I’m ready for more scope and a bigger leadership role." It is built from:
-  - her role
+  - her role: one she tapped reads in lower case ("a director"); one she typed stays exactly as she wrote it ("a Director of Operations")
   - her record, if she uploaded files
   - her leadership impact, if she gave it
   - where she is going: the first direction she picked, in her voice, then the rest
@@ -303,7 +303,6 @@ The first time, it also starts her signals afresh and starts her on Day 1, with 
 - **Work addresses.** The product asks for a personal email, so the account stays hers wherever her career goes. But a Google or Apple account can be a work one, and nothing can tell them apart. Do we warn, refuse, or allow?
 - **Apple’s Hide My Email.** A relay address can't be matched to the email on her invitation. How do we link the two?
 - **Leaving part way.** If she leaves after making her account but before Ready to Go, what does she see next time? Back on the step she left, or on Home with no statement?
-- **Her title in the statement.** A title she types in capitals ("Director of Operations") comes back lower-cased ("a director of operations"). Should her own words stay exactly as she wrote them?
 - **Invite code rules.** What makes a code valid, and does a code expire or run out?
 - **Boards in go deeper.** The 12-month question's example is "Named to one board, keynote at one major conference", and ExecEngine has a reply for answers about boards. Boards were taken out of the product on 18 November, because members aren't part of them. Should the example and the reply change?
 - **What the files are read for.** The prototype takes one line from the resume ("fourteen years in operations, the last five leading teams"). What production reads from a resume or LinkedIn screenshots, and what it puts in the statement, is not decided.

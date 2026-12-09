@@ -81,6 +81,11 @@ Her title is the same "role today" Presence shows on her Positioning Statement. 
 - **Save** checks the fields.
   - **With errors:** each shows under its field.
   - **Without:** it saves, closes the fields and says "Saved."
+  - **With a new email:** her name and title save, but the email doesn't change yet. In place of the fields: **Confirm your new email**, "We’ve sent a 6-digit code to *the new address*. Your email changes once you enter it. The code works for 10 minutes." Then the code boxes ("Type the code from the email."), **Send it again** and **Keep my current email**. Focus goes to the code.
+    - **The right code:** the email changes, and the line says "Saved. Your email is now *the new address*."
+    - **A wrong code:** the boxes clear and "That code doesn’t match. Check the latest email and try again." shows under them.
+    - **Send it again:** a new code goes out, and the line says "Sent again."
+    - **Keep my current email:** nothing more changes: "Saved. Your email is still *her email*."
 - **Cancel** closes without saving.
 - **Focus** goes back to Edit either way.
 - **A message clears** as soon as she types in its field.
@@ -108,7 +113,7 @@ Nothing in this group can be changed.
 
 ### 4.4 Your data
 
-**Download your data:** "Everything you’ve made and everything you've shared with ExecEngine, as a PDF."
+**Download your data:** "Everything you’ve made and everything you’ve shared with ExecEngine, as a PDF."
 
 - **Download** starts it.
 - The button reads "Downloading…" and is held for 2 seconds.
@@ -133,9 +138,9 @@ A dialog: a sheet on the phone and tablet, centred on the desktop. Titled **Dele
 **The list:**
 
 - "Your account and *her email*"
-- "Your direction and onboarding answers"
-- "Your *n* drafts" ("Your draft" for one), when she has any
-- "Your Loop record"
+- "Your Positioning Statement and onboarding answers"
+- "Your *n* drafts" ("Your draft" for one), when she has any: every draft in her Library, at every size
+- "Your logs and Signal Picture"
 
 **Want a copy first? Download**: the same download as 4.4.
 
@@ -172,6 +177,8 @@ The whole page becomes:
 | Account | Editing | Four fields; Save, Cancel. |
 | Account | An error | Message under its field. |
 | Account | Saved | "Saved." |
+| Account | New email, waiting for its code | Confirm your new email; code boxes; Send it again, Keep my current email. |
+| Account | New email confirmed | "Saved. Your email is now …" |
 | Account | No name / no title | "Add your name" / "Not added". |
 | Email | Before a change | "ExecEngine sends these by email…" |
 | Email | After a change | "… emails: on." / "… emails: off." |
@@ -218,14 +225,10 @@ The whole page becomes:
 
 ## 9. Open questions
 
-- **Changing her email.** Saving a new email changes it at once. Production should confirm the new address with a code first, as onboarding does. The messaging sheet already says "email change by code".
 - **Sign out has no confirmation.** The copy for a "Sign out?" dialog ("Next time, we’ll email a login code to…", Stay signed in) exists but isn't used. Should it ask?
-- **The delete list's words are out of date.** "Your direction and onboarding answers" should be "Your Positioning Statement and onboarding answers". "Your Loop record" is an internal name she has never seen: it should say what it is, for example "Your logs and Signal Picture".
-- **The draft count.** On the desktop the delete list counts only older records, not her Workshop drafts, so it can say no drafts when she has some. The phone counts both. It should count everything in her Library.
-- **What the PDF holds.** "Everything you’ve made and everything you've shared." What goes in it, and how is it delivered: downloaded at once, or emailed when ready?
+- **What the PDF holds.** "Everything you’ve made and everything you’ve shared." What goes in it, and how is it delivered: downloaded at once, or emailed when ready?
 - **The organization.** Can she leave an organization, or join one later with a code? Who does she contact if the access code was wrong?
 - **"What it sees."** "Totals for the whole group, refreshed weekly" must match the Admin Dashboard exactly, and Login's "Only you see this". Check it against the Admin Dashboard spec.
-- **Mixed apostrophes.** "everything you've shared" uses a straight apostrophe where the rest of the copy uses a curly one.
 
 ---
 
@@ -234,4 +237,5 @@ The whole page becomes:
 - **The sample member** is Maya Chen, in the Northgate Leadership Program, who joined the day before Day 1.
 - **Download** makes no file: it only shows "Downloading…".
 - **Sign out and Delete** only change this page. Nothing is signed out or deleted, and Reset this page brings Profile back.
-- **Saving the account** keeps it in this browser only. Production saves it to her account, and confirms a new email first.
+- **Saving the account** keeps it in this browser only. Production saves it to her account.
+- **The email code.** Any six digits but 000000 confirm a new email, and nothing is sent. Production sends the code to the new address and checks it.

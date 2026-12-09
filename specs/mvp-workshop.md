@@ -1,6 +1,6 @@
 # Workshop — interaction spec
 
-ExecEngine MVP, written 8 December 2026 from the built prototype ([open it](/execengine-mvp/home?tab=advisor)). The Workshop is where she makes something with ExecEngine: a LinkedIn post, a pitch to a stage or a show, or a pitch to the press.
+ExecEngine MVP, written 8 December 2026 from the built prototype ([open it](/execengine-mvp/home?tab=workshop)). The Workshop is where she makes something with ExecEngine: a LinkedIn post, a pitch to a stage or a show, or a pitch to the press.
 
 She answers four steps, one at a time:
 
@@ -17,14 +17,14 @@ The Library, Home and Insights are in [Library](/specs/mvp-library), [Home](/spe
 
 ## 1. Ways in and out
 
-**In.** The address is `?tab=advisor`, plus what it is for.
+**In.** The address is `?tab=workshop`, plus what it is for.
 
 | From | Opens | Address |
 | --- | --- | --- |
-| The rail or the menu: **Workshop**, "Write pitches and posts" | Empty, at step 1 | `?tab=advisor` |
+| The rail or the menu: **Workshop**, "Write pitches and posts" | Empty, at step 1 | `?tab=workshop` |
 | A pitch button on an opportunity, on Home or Insights (Draft my proposal, Draft my guest pitch, Draft my pitch) | Set up for that opportunity, at step 3 (2.1) | `&opp=<id>&from=home` or `insights` |
 | Write the post (Insights), Write it in the Workshop (Week in Review) | Set on a post, at step 1 | `&target=LinkedIn post` |
-| Finish your pitch (Home's deadline card) | Empty, at step 1 | `?tab=advisor` |
+| Finish your pitch (Home's deadline card) | Set up for that opportunity, with the draft she kept for it open as Your draft (on the phone and tablet, over the page). With no draft kept, set up for the opportunity at step 3. | `&opp=<id>&draft=<id>&from=home` |
 
 The desktop's Insights cards send a pitch through `&target=<where>&from=<id>`. It opens set on that kind, at step 1, without the listing.
 
@@ -157,7 +157,7 @@ At the top:
 - **The bar** (phone and tablet): "Your draft", "Your draft · Version 2", and so on, with × ("Close the draft").
 - **Its kind**, as a badge: Post, Pitch or Press.
 - **Its title**, then "For *opportunity*" when it came from one.
-- **What changed**, after a revision: "Changed: shorter, add a number". A note she typed shows as "Noted: “…”".
+- **What changed**, after a revision: "Changed: shorter, add a number". A note she typed shows as "Rewritten from your note: “…”".
 - **The draft**, in paragraphs.
 
 **What should change?** Under the draft:
@@ -165,7 +165,7 @@ At the top:
 - **Quick changes**, as chips she can pick several of: Shorter · More personal · Add a number · Stronger close.
 - **Anything else to change?** A box with the mic. Placeholder: "e.g. Lead with the dashboard story". It grows as she types.
 - **Revise the draft:** held until she picks a chip or types a note.
-  - It rewrites the draft and adds one to the version.
+  - It rewrites the draft from the chips and the note together, and adds one to the version. The note can ask for anything: say what to lead with, change the tone, cut a section.
   - The Library keeps the latest version.
   - The chips and the box clear.
 
@@ -258,13 +258,10 @@ The steps she filled in aren't kept. Leaving the Workshop clears them.
 
 - **How the draft is written.** In production ExecEngine writes from her steps, her Positioning Statement and what she has told it. What does it draw on, how long does it take, and what happens if it fails?
 - **Rewrite makes a second draft.** Rewrite from these saves a new draft in the Library beside the first. Should it replace the first, as a revision does?
-- **Notes in the revise box.** In the prototype only the quick changes change the draft; a typed note is only shown back. In production the note should drive the rewrite.
 - **Older versions.** The Library keeps only the latest version. Should she be able to go back a version?
-- **Home's Finish your pitch.** The deadline card opens an empty Workshop, not her saved draft or the opportunity. Should it open the draft she started, or the Workshop set up for that opportunity?
 - **Desktop versus phone from Insights.** On the phone a pitch opens with the listing filled in at step 3. The desktop's cards open set on the kind only, at step 1, without the listing. Which is right? Should drafting also put it in Upcoming, as the desktop does?
 - **Leaving part way.** The steps she filled in are lost if she leaves. Should they be kept?
 - **Start fresh** keeps step 3 and the tone. Is that right?
-- **The address.** The Workshop is still `?tab=advisor`, from when it was the Growth Advisor (also in Shared behaviour's open questions).
 - **What it posts.** Share hands the text to the device. ExecEngine never posts to LinkedIn for her in V1, as there are no connections. Is that right?
 
 ---
@@ -272,6 +269,6 @@ The steps she filled in aren't kept. Leaving the Workshop clears them.
 ## Prototype versus production
 
 - **The draft is written in** from a few sample themes: measurement, where AdTech is heading, leading through change, building a team, and a turnaround. Her theme picks the nearest by its words. It takes 1.2 seconds. Production writes it fresh with ExecEngine.
-- **The quick changes** shorten, add a sample line or swap the close. A typed note is shown back but doesn't change anything.
+- **The quick changes** shorten, add a sample line or swap the close. A typed note is read only for those same four, and for what to lead with ("Lead with the dashboard story" moves the paragraph that mentions it to the top). Anything else it shows back as "Noted: “…”" with what a note can ask for here. Production rewrites from the whole note.
 - **What the listing says** (theme, kind, audience) is written in for each sample opportunity. Production reads the listing.
 - **Drafts are kept in this browser only.** Picking a day on the day bar resets them. Production keeps them on her account.

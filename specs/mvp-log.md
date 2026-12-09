@@ -28,7 +28,7 @@ It opens over the page it came from and never changes the address.
 
 ## 2. Layout
 
-Laid out as the check-in: a sheet on the phone, and a centred card at the foot on tablet and desktop.
+Laid out as the check-in: a sheet on the phone and tablet, and a centred card at the foot on the desktop.
 
 At the top of the conversation, before ExecEngine speaks, it shows the item it is about:
 
@@ -64,7 +64,7 @@ ExecEngine opens with a line for the kind of item, then asks its questions one a
 
 ### 3.2 A LinkedIn post
 
-**Opening:** "Log how your post did. It keeps track of what works & guides how future posts can improve."
+**Opening:** "Log how your post did. It keeps track of what works and guides how future posts can improve."
 
 **1. "How many replies or comments did it get?"** She taps **None yet**, **1 to 5**, **6 to 20** or **More than 20**, or types a number.
 
@@ -165,8 +165,6 @@ Skipped questions are left out. Logging the same item again replaces the earlier
 - **What ExecEngine does with a log.** Its replies promise to shape her next pitch, track posts and look for moves. In production, what does a log change?
 - **Logging again.** Once logged, the item can't be logged again or edited. Should she be able to add to it later, for example when a "still waiting" pitch hears back?
 - **Replies in production.** As with the check-in: written replies chosen by matching her words, or written by the AI?
-- **"&" in the post opening.** "…what works & guides how…" is the only ampersand in a sentence in ExecEngine's copy. Should it be "and"?
-- **Tablet.** As with the check-in, tablet opens the desktop card, not the phone's sheet.
 
 ---
 

@@ -80,7 +80,7 @@ Up to four stats in a row. Each has a short bar of its number against what it's 
 1. "*Two weeks in*, **38 of the 50 leaders** you expected have joined and 33 have set their Positioning Statement."
    - The week count is spelled out to ten ("One week in", "Two weeks in"), then "After 12 weeks". In the first week: "In the first week".
 2. "**26 were active** *last week*, and 13 added to their Signal Picture."
-   - When Active has a direction (6.4), ", more than a week ago" or ", fewer than a week ago" follows the dates.
+   - When Active has a direction (6.4), ", more than the week before" or ", fewer than the week before" follows the dates.
    - Active has no "of", so its bar is drawn against everyone who joined.
 3. "They’ve sent **7 of the 21 pitches** they saved to Upcoming *last week*. The other 14 are still in Upcoming." The second sentence only when some are waiting.
 4. Once How their career feels shows (3.3): "**16 of the 24 who answered** feel better about their career than when they started."
@@ -175,7 +175,7 @@ One paragraph, with a shield:
 
 "Totals for the whole cohort. *Northgate* never sees a participant, their Positioning Statement, drafts, pitches or Signal Picture. Figures show once 10 or more are active in the dates you choose, and update every Monday. {Arrows show a change since a week ago, only when at least 10 participants are behind it.} Sources: codes redeemed, and setup, sign-ins, weekly check-ins, the Workshop, Upcoming and each participant’s Signal Picture, recorded in ExecEngine. Prepared by ExecEngine."
 
-- *Northgate* is the organization's name.
+- *Northgate* is the organization's name: the admin's own, filled in.
 - The sentence in braces shows only when arrows can show (6.4).
 
 ### 3.10 Every figure
@@ -344,15 +344,12 @@ Nothing about any one participant is sent to this page. Totals and the minimum m
 ## 12. Open questions
 
 - **Login tells members "Your employer can’t see that you have an account".** The admin sees how many joined with the code, even below the minimum, and the header says "1 person" when there is one. Login's line, or the Joined rule, has to change.
-- **Career answers: first and latest.** The check-in keeps only her latest career rating ("The latest replaces the last"). This card needs her first one too.
 - **Disclosure.** Nothing on the check-in tells her that her career rating counts in her organization's totals. Carried over from the archived spec: the privacy policy (Eric) has to cover it, or the check-in should say so.
 - **"Sent" against "submitted".** The member marks a pitch submitted; the admin sees "Pitches sent". One word for both. A pitch with no deadline never reaches Upcoming, so it is never counted.
 - **Drafts written.** The Workshop's Rewrite makes a second Library draft (a Workshop open question), so one pitch can count twice.
 - **What "Active" means.** "Did at least one thing": does opening Home count, or reading an insight?
 - **The Signal Picture.** With no LinkedIn connection, every number is typed in by her. What counts as "went up": a new number, a logged win, or both? "Events attended" has no clear source in the member app.
-- **The direction clause.** "26 were active last week, more than a week ago" reads wrongly. It should say "more than the week before".
 - **When the update arrives.** What time on Monday, in whose time zone, and when it counts as late.
-- **The organization's name.** The footer's "Northgate" is written into the words; production fills in the organization's own name.
 - **Small counts above the minimum.** Pitch and draft counts are shown whatever their size, once 10 people are active ("7 of 21 pitches"). Confirm that's acceptable.
 
 ---

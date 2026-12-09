@@ -29,7 +29,7 @@ It opens over the page it came from. It never changes the address.
 
 ## 2. Layout by size
 
-| | Phone | Tablet and desktop |
+| | Phone and tablet | Desktop |
 | --- | --- | --- |
 | Where | A sheet rising from the foot, over the whole screen once the chat starts | A card at the foot of the screen, centred: at most 600px wide and 680px tall, with room above it |
 | Behind it | Inert, under a scrim | Inert, under a scrim |
@@ -181,7 +181,7 @@ Saved only on **Done**:
 | What | How |
 | --- | --- |
 | Her answers to the four | By question. A new or changed answer replaces the old one. A skipped one leaves the old one as it was. |
-| Her two ratings | Career and ExecEngine: Good, Indifferent or Bad. The latest replaces the last. |
+| Her two ratings | Career and ExecEngine: Good, Indifferent or Bad. The latest replaces the last, and her first of each is kept beside it, never replaced, so her organization's totals can compare how the cohort felt at the start with how it feels now. |
 | The best thing this week | In her words. |
 | Anything else | In her words. |
 | The day she had it | Added to the days she has had a check-in. |
@@ -203,7 +203,6 @@ Onboarding's go deeper fills both these answers and three of the boxes on Presen
 - **Closing part way.** Closing before Done keeps nothing. Should what she has answered so far be kept?
 - **ExecEngine's replies in production.** The prototype picks a reply by matching words in her answer. In production, is this a written reply chosen the same way, or written by the AI?
 - **Missed check-ins.** One whose day has passed shows on Presence as "Not had yet". Does a missed check-in also stay on Home, and does the next one wait seven days from the missed day or from when she has it?
-- **Tablet.** Tablet keeps the phone's layout everywhere else, but the check-in opens as the desktop card on tablet. Should it be the phone's sheet?
 - **One set of answers.** The check-in's answers and Presence's boxes are kept apart after onboarding, and "Success in 12 months" has no box on Presence, though the closing line sends her there to add what she skipped. Should they be one set? (Also in Presence's open questions.)
 - **Boards.** The 12-month example is "Named to one board…", as in onboarding's open question.
 

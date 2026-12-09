@@ -16,7 +16,7 @@ One signed-in product with five sections and Profile:
 | --- | --- | --- | --- |
 | Home | Home | What’s on tap today | `/execengine-mvp/home` |
 | Insights | Insights & Opportunities | Matched to your goals | `?tab=insights` |
-| Workshop | Workshop | Write pitches and posts | `?tab=advisor` |
+| Workshop | Workshop | Write pitches and posts | `?tab=workshop` |
 | Presence | Presence & Signal Data | Where you stand | `?tab=presence` |
 | Library | Content Library | Everything you’ve made | `?tab=library` |
 | Profile | (her initials) | — | `?tab=profile` |
@@ -42,8 +42,9 @@ Every section has its own address, so any link, notice or email can open a secti
 | `tab` | all | Which section shows. Missing or unknown means Home. |
 | `opp` | Workshop | The opportunity she pressed Pitch on; the Workshop starts set up for it. |
 | `target` | Workshop | Where the piece is going (LinkedIn post, Stages, Shows, Press). |
-| `from` | Workshop | The section that sent her, so the Workshop can offer the way back. Never `advisor` itself. |
-| `show` | Library, Insights | Which tab or filter to open on (`saved`, `drafts`, `read`, …). |
+| `draft` | Workshop | A draft she kept, opened as her draft to pick up again (Home's Finish your pitch). |
+| `from` | Workshop | The section that sent her, so the Workshop can offer the way back. Never `workshop` itself. |
+| `show` | Library, Insights | Which tab or filter to open on (`saved`, `drafts`, `read`, `attend`, …). |
 | `open` | Library | Which piece to open on arrival. |
 
 Back and forward in the browser move between sections, because each change of section is a new address. Changing section does not scroll the window to the top on desktop; the new section's heading takes focus instead (see 6).
@@ -193,7 +194,6 @@ The tablet, phone and desktop read and write the same record, so what she does a
 ## 8. Open questions
 
 - **Deep links from email and notifications.** Every section has an address, but which emails link to which section has not been decided. The notifications sheet lists the emails but not their links.
-- **The section `advisor`.** The Workshop's address still says `advisor` from its earlier name. Engineering may want `workshop`.
 
 ---
 

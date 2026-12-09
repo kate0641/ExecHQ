@@ -83,7 +83,7 @@ Edit is the only control, one for the section (4.2). Only the name and job title
 A card with five rules:
 
 - "Totals for the whole cohort. Never a participant, their Positioning Statement, drafts, pitches or Signal Picture."
-- "Every figure stays hidden until 10 or more participants are active in the dates you choose."
+- "Every figure but how many joined stays hidden until 10 or more participants are active in the dates you choose."
 - "A signal in the Signal Picture shows only when 10 or more are behind it."
 - "Figures update every Monday."
 - "Exports carry the same totals, with no row for any person."
@@ -162,7 +162,6 @@ Pressing a row shows its section on the right and marks the row. Focus stays on 
 
 ## 8. Open questions
 
-- **"Every figure stays hidden until 10 or more…"** isn't quite true. Joined shows below the minimum on the dashboard. The rule should say "Every figure but how many joined".
 - **Changing the work email.** The admin's email changes "through their ExecEngine contact". That support process is still to be written up. Carried over from the archived spec.
 - **More than one cohort, or more than one admin.** The page assumes one admin with one cohort. What happens when an organization runs two programs, or two people manage one?
 - **Sign out has no confirmation.** It matches the member Profile, which also signs out at once. Confirm that's wanted on both.

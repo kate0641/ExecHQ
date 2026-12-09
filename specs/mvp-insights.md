@@ -68,7 +68,7 @@ They behave as tabs:
 
 - The arrow keys move between them, and the chosen one shows its picks.
 - Choosing one filters the days, and leaves out any day with none of that kind.
-- The choice isn't kept in the address. Leaving and coming back opens on All, unless the link asks for a filter.
+- The choice isn't kept. Leaving and coming back always opens on All, showing everything, unless the link asks for a filter. This is decided.
 
 **None of a kind this week:** "No *kind* picks this week yet. New ones arrive every morning." (with the kind in lower case).
 
@@ -236,7 +236,6 @@ Saved and Upcoming are the same lists Home and the Library show. A pick saved he
 - **When they arrive.** The times (7:30 AM to 4:50 PM) are samples. Do picks arrive through the day or all in the morning, and in her time zone?
 - **The phone and the desktop differ.** The desktop's cards show every fact, have pictures, and put a drafted pitch in Upcoming with "Continue my draft". The phone's rows show one fact, and drafting adds nothing. Which is right for both?
 - **Leaving the feed.** A pick she didn't save is gone after seven days. Is that right, or should she be able to find an older one?
-- **The filter in the address.** Leaving and coming back resets the filter to All. Should the chosen filter be kept?
 - **Desktop at narrow widths.** Three cards across get very narrow on a desktop window around 800px wide, as on Home.
 
 ---

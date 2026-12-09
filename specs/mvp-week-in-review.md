@@ -137,7 +137,7 @@ All three take the same text:
 
 1. the heading and dates
 2. the headline number and its line
-3. "What you put out there:" and each tile, for example "1 linkedin posts, 1 pitches sent, …"
+3. "What you put out there:" and each tile, for example "1 LinkedIn post, 1 pitch sent, 3 reads saved, …": singular for one, and names keep their capitals.
 4. "Your progress:" and the note
 5. "One idea for the week ahead:" and the idea
 
@@ -202,7 +202,6 @@ What it says shows beside the buttons for 4 seconds, and is announced politely. 
 - **The idea's button.** Week 1's idea is a LinkedIn article, but the button opens a LinkedIn post in the Workshop. Should the Workshop have an article target, or should the idea say post?
 - **Weeks without a check-in.** Does a week in review still come out if she skipped the week's check-in, or had no moves?
 - **Home after Day 7.** Week 2's review is only on Presence. Should each new week's review also take a card in Your Next Moves on its first day, as week 1's does?
-- **"1 linkedin posts".** The text she downloads or copies lower-cases the tile labels and doesn't make them singular. It should read "1 LinkedIn post".
 
 ---
 

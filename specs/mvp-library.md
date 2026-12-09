@@ -269,7 +269,6 @@ Drafts, saves and files are the same records the Workshop, Insights, Home and Pr
 
 - **Remove has no confirmation or undo.** Removing a draft or a file deletes it at once. Should it ask first, or offer Undo in the green bar? Should a removed draft go to a bin?
 - **What a file is for.** "Later, ExecEngine will read what you add." In V1, is anything she adds read, or only kept? Where are files stored, and how large can they be?
-- **The order of what she sent.** The prototype sorts sent, posted and went by a day it can't find in the line, so they don't sort by date among her drafts. Production should sort everything by its real date.
 - **Copying from a logged item** copies the draft but not what she logged. Should it copy both?
 - **Editing.** Nothing in the Library can be edited: a draft can't go back to the Workshop, and her own items can't be renamed or retagged. Should a draft open in the Workshop to keep working on it?
 - **Removing an onboarding file.** It also takes it off Presence, but leaves what ExecEngine filled in from it. Is that right?

@@ -114,7 +114,7 @@ Two cases always land there:
 A dialog, **What you can see**, with the same five rules and quote as the [Admin profile](/specs/admin-mvp-profile) (3.3):
 
 - "Totals for the whole cohort. Never a participant, their Positioning Statement, drafts, pitches or Signal Picture."
-- "Every figure stays hidden until 10 or more participants are active in the dates you choose."
+- "Every figure but how many joined stays hidden until 10 or more participants are active in the dates you choose."
 - "A signal in the Signal Picture shows only when 10 or more are behind it."
 - "Figures update every Monday."
 - "Exports carry the same totals, with no row for any person."
