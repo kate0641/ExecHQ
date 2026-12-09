@@ -35341,11 +35341,15 @@ body > .success-toast--fly {
 
 /* The welcome in navy (9 Dec, the designer's pick over a white card and a navy top): a first-visit
    moment, the headline in gold, the reading in light blue, the section icons in the nav's dawn
-   discs and Get started yellow. The focus ring turns light to keep 3:1 on navy. */
+   discs and Get started yellow. The focus ring turns light to keep 3:1 on navy. No horizon line
+   along its top: the navy card stands out from the dimmed page on its own, and the line has not
+   been paired with a navy card anywhere else. */
 .welcome-pop .sheet__panel {
   --color-focus: var(--color-focus-inverse);
   --focus-ring: var(--focus-ring-width) solid var(--color-focus-inverse);
+  border-top: 0;
   background-color: var(--color-surface-inverse);
+  background-image: none;
   color: var(--color-text-inverse);
 }
 
