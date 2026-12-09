@@ -619,32 +619,41 @@ function PresenceTabInner({
   const editingList = editing && editing !== "direction" ? editing : null;
   const listHeading = (id: ListBoxId) => P[id].heading;
 
+  const statementCard = (
+    <StatementCard
+      heading={STATEMENT}
+      headingId="who-direction-heading"
+      editLabel={L.edit}
+      onEdit={() => edit("direction")}
+      statement={who.direction || undefined}
+      today={who.today}
+      headed={who.role}
+      roadLabels={{ today: L.today, headed: L.headed, noToday: L.noToday, noHeaded: L.noAspired }}
+      // Said on her first day only: by the next, the suggestion is simply where she's headed.
+      suggested={who.suggested && day === 1 ? L.suggested : undefined}
+    />
+  );
+
   return (
     <div className="eric-presence eric-presence--banner eric-presence--mvp">
-      {asPage ? (
-        <h1 className="ehome__greeting" id={headingId}>
-          Presence & Signal Data
-        </h1>
-      ) : (
-        <h2 className="eric-panel__heading" id={headingId}>
-          Presence & Signal Data
-        </h2>
-      )}
-
       {/* Her north star across the top, Where you stand in the wide column under it, the four
-          boxes of Who you are in the narrow one. */}
-      <StatementCard
-        heading={STATEMENT}
-        headingId="who-direction-heading"
-        editLabel={L.edit}
-        onEdit={() => edit("direction")}
-        statement={who.direction || undefined}
-        today={who.today}
-        headed={who.role}
-        roadLabels={{ today: L.today, headed: L.headed, noToday: L.noToday, noHeaded: L.noAspired }}
-        // Said on her first day only: by the next, the suggestion is simply where she's headed.
-        suggested={who.suggested && day === 1 ? L.suggested : undefined}
-      />
+          boxes of Who you are in the narrow one. On the phone the title and the statement share
+          the page's glow, as Home's greeting and insight do. */}
+      {asPage ? (
+        <div className="presence-head">
+          <h1 className="ehome__greeting" id={headingId}>
+            Presence & Signal Data
+          </h1>
+          {statementCard}
+        </div>
+      ) : (
+        <>
+          <h2 className="eric-panel__heading" id={headingId}>
+            Presence & Signal Data
+          </h2>
+          {statementCard}
+        </>
+      )}
 
       <Sheet open={editing === "direction"} onClose={cancel} label={STATEMENT} size="modal" className="north-star-edit"
         // Closing, focus goes back to Edit.
