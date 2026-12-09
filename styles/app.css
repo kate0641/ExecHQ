@@ -32214,14 +32214,15 @@ ul.north__upload {
   border-block-end: 0;
 }
 
-/* Shorter feed cards (9 Dec): no hairline under the details, so "Why it fits" sits one group gap
-   below them instead of 41px; the kind label gets room of its own above the title. */
+/* Shorter feed cards (9 Dec): no hairline under the details, and the foot (Why it fits and the
+   button) sits the same distance below them as it does below a Pitch card's More details; the kind
+   label gets room of its own above the title. */
 .efeed--mvp .efeed__list > .feed-card .feed-card__stamp {
   margin-block-end: var(--space-2xs);
 }
 
 .efeed--mvp .efeed__list > .feed-card .feed-card__meta {
-  margin-block-end: var(--space-2xs);
+  margin-block-end: 0;
   padding-block-end: 0;
   border-block-end: 0;
 }
@@ -32235,6 +32236,7 @@ ul.north__upload {
 
 .efeed--mvp .efeed__list > .feed-card > .feed-card__body > .ehome-move__more {
   align-self: flex-start;
+  margin-block-start: var(--space-2xs);
   margin-inline: 0;
 }
 
