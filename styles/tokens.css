@@ -668,6 +668,9 @@
   --tool-chip-heart: var(--color-sky-heart-light);
   --tool-chip-ring: var(--color-sky-heart-warm);
   --tool-chip-sky: var(--color-sky-dawn);
+  /* The dawn disc behind a nav icon: the desktop rail's tabs, the Playbook tool chip, and the Day 1
+     welcome that walks through the same sections (9 Dec). */
+  --gradient-tool-chip: radial-gradient(circle at 50% 100%, var(--tool-chip-heart), var(--tool-chip-ring) 45%, var(--tool-chip-sky) 90%);
 
   --briefing-picture-1: var(--brand-blue-300);
   --briefing-picture-1-ink: var(--brand-blue-700);

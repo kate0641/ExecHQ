@@ -45,7 +45,7 @@ export function GameplanWelcome({ headingId, copy, onStart, demo, className }: G
         {copy.parts.map((part) => (
           <li key={part.id} className="gameplan-welcome__part">
             <span className="gameplan-welcome__icon" aria-hidden="true">
-              <Icon name={part.icon} size={20} />
+              <Icon name={part.icon} size={16} />
             </span>
             <span>
               <b className="gameplan-welcome__name">{part.name}</b>
