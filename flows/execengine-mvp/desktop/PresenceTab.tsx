@@ -90,6 +90,7 @@ function WhoBox({
   sub,
   tag,
   empty,
+  icon,
   onEdit,
   children,
 }: {
@@ -101,6 +102,8 @@ function WhoBox({
   tag?: { label: string; href?: string };
   /** Nothing in it yet: what it will do for her, an example, and the button that adds it. */
   empty?: { why: string; example: string; add: string };
+  /** A mark before the title on the strip, as Filled in for you has. */
+  icon?: IconName;
   onEdit: () => void;
   children: ReactNode;
 }) {
@@ -108,6 +111,11 @@ function WhoBox({
   return (
     <section className={`who-box ${empty ? "who-box--empty" : "card"}`} aria-labelledby={headingId}>
       <div className="who-box__top">
+        {icon ? (
+          <span className="fill-file__mark who-box__mark" aria-hidden="true">
+            <Icon name={icon} size={20} />
+          </span>
+        ) : null}
         <h4 className="who-box__heading" id={headingId}>
           {heading}
         </h4>
@@ -584,6 +592,7 @@ function PresenceTabInner({
             : undefined
       }
       empty={who[id].length === 0 ? L.empty[id] : undefined}
+      icon={id === "goals" ? "target" : undefined}
       onEdit={() => edit(id)}
     >
       {id === "strengths" ? (
@@ -617,6 +626,18 @@ function PresenceTabInner({
             );
           })}
         </ul>
+      ) : id === "goals" ? (
+        // Her goals are numbered, each in a small circle, so each reads as one goal of its own.
+        <ol className="who-box__numbered">
+          {who.goals.map((item, index) => (
+            <li key={item}>
+              <span className="who-box__num" aria-hidden="true">
+                {index + 1}
+              </span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ol>
       ) : (
         <ul className="who-box__bullets">
           {who[id].map((item) => (
