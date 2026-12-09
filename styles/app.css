@@ -36071,8 +36071,9 @@ body > .success-toast--fly {
     grid-column: 1 / -1;
   }
 
+  /* As far under the words as the row's line is under it: the divided-item space less the row gap. */
   .eric-presence--mvp .past-weeks__action {
     grid-column: 1 / -1;
-    margin-block-start: var(--space-xs);
+    margin-block-start: calc(var(--space-divided-item) - var(--space-3xs));
   }
 }
