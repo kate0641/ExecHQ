@@ -36139,10 +36139,6 @@ body > .success-toast--fly {
   align-items: stretch;
 }
 
-.fill-file__files {
-  gap: var(--space-xs);
-}
-
 /* One height whether or not her files can be taken out: each box holds the × (32) from the start,
    so Update changes what's in a box, never its size. */
 .fill-file__file {
@@ -36244,10 +36240,6 @@ body > .success-toast--fly {
   margin-block-start: calc(var(--space-card-padding) - var(--space-xs) - var(--space-2xs));
 }
 
-.eric-presence--mvp .presence-col--who .eric-section__chips {
-  gap: var(--space-xs);
-}
-
 /* Leadership Impact: the first result 16 under where it came from. */
 .eric-presence--mvp .presence-col--who .who-box__proof:first-child {
   padding-block-start: calc(var(--space-card-padding) - var(--space-xs));
@@ -36339,6 +36331,45 @@ ol.who-box__numbered {
   color: var(--color-text-primary);
 }
 
-ol.who-box__numbered {
+/* --- LIST SPACING ROLES (9 Dec) ---
+   Every list takes one of four gaps, named on the list itself, so a list of the same kind is spaced
+   the same on every screen:
+   tight    8   small things to tap, grouped: chips, file boxes, tiles, file links
+   text     16  lines of words, bulleted or numbered
+   cards    12  cards stacked in a list (the gap between cards anywhere)
+   divided  20  rows split by hairlines: the space sits inside each row, above and below its words */
+:is(ul, ol).list-gap--tight {
+  gap: var(--space-list-tight);
+}
+
+:is(ul, ol).list-gap--text {
   gap: var(--space-list-item);
+}
+
+:is(ul, ol).list-gap--cards {
+  gap: var(--space-between-cards);
+}
+
+:is(ul, ol).list-gap--divided {
+  gap: 0;
+}
+
+:is(ul, ol).list-gap--divided > * {
+  padding-block: var(--space-divided-item);
+}
+
+/* The plus box is one more of her files' boxes: tight to the list, not a part of its own. */
+.fill-file__files + .fill-file__add {
+  margin-block-start: calc(var(--space-list-tight) - var(--space-md));
+}
+
+/* On web, onboarding's older rule spaces this list tighter; the text role holds there too. */
+[data-viewport="web"] .erik-north .north__gives.list-gap--text:not(:where([data-viewport="mobile"] *)) {
+  gap: var(--space-list-item);
+}
+
+/* A text list under a paragraph sits a step further off than its own lines are from each other
+   (24 against 16), so it reads as its own group. */
+.guide__lede + .north__gives.list-gap--text {
+  margin-block-start: var(--space-lg);
 }

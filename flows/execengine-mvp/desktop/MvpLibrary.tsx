@@ -136,7 +136,7 @@ export function MvpLibrary({
             />
             <div role="tabpanel" id={`${TABS}-panel`} aria-labelledby={`${TABS}-tab-${filter}`}>
               {shown.length ? (
-                <ul className="reading__list" aria-label={COPY.listLabel}>
+                <ul className="reading__list list-gap--cards" aria-label={COPY.listLabel}>
                   {shown.map((row) => (
                     <li key={row.id}>
                       <button type="button" className="reading-row" aria-current={row.id === chosen?.id ? "true" : undefined} onClick={() => choose(row.id)}>

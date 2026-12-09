@@ -273,7 +273,7 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
           <div role="tabpanel" id="elib-filters-panel" aria-labelledby={`elib-filters-tab-${filter}`}>
 
           {shown.length ? (
-            <ul className="elib__list" aria-label={LIB_COPY.heading}>
+            <ul className="elib__list list-gap--cards" aria-label={LIB_COPY.heading}>
               {shown.map((row) => (
                 <li key={row.id} className={`elib__row elib__row--${row.filter}`}>
                   <span className="elib__icon" aria-hidden="true">
@@ -453,7 +453,7 @@ export function rowParts(
       <>
         <p className="ehome-takeover__desc">{own.source}</p>
         {own.tags.length ? (
-          <ul className="eric-section__chips" aria-label={A.meta.tags}>
+          <ul className="eric-section__chips list-gap--tight" aria-label={A.meta.tags}>
             {own.tags.map((t) => (
               <li key={t} className="eric-section__chip">
                 {t}

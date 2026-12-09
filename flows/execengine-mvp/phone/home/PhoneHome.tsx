@@ -113,7 +113,7 @@ export function HomeToday() {
             <h2 className="ehome__section-title" id="ehome-moves">
               {C.movesHeading}
             </h2>
-            <ul className="ehome-desk-moves" aria-label={C.movesLabel}>
+            <ul className="ehome-desk-moves list-gap--cards" aria-label={C.movesLabel}>
               {moveCards.map((card, i) => (
                 <li key={i}>{card}</li>
               ))}
@@ -133,7 +133,7 @@ export function HomeToday() {
                 heading: C.completed,
                 count: awaiting.length,
                 children: awaiting.length ? (
-                  <ul className="ehome-done">
+                  <ul className="ehome-done list-gap--cards">
                     {awaiting.slice(0, 3).map((item) => (
                       <DoneRow key={item.id} item={item} onLog={setLogging} />
                     ))}
@@ -173,7 +173,7 @@ export function HomeToday() {
             </h2>
             {awaiting.length ? (
               <>
-                <ul className="ehome-done ehome-done--navy">
+                <ul className="ehome-done ehome-done--navy list-gap--cards">
                   {awaiting.slice(0, 3).map((item) => (
                     <DoneRow key={item.id} item={item} onLog={setLogging} />
                   ))}

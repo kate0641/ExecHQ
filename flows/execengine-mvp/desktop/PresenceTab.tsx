@@ -605,7 +605,7 @@ function PresenceTabInner({
       onEdit={() => edit(id)}
     >
       {id === "strengths" ? (
-        <ul className="eric-section__chips">
+        <ul className="eric-section__chips list-gap--tight">
           {who.strengths.map((s) => (
             <li key={s} className="eric-section__chip">
               {s}
@@ -637,7 +637,7 @@ function PresenceTabInner({
         </ul>
       ) : (
         // Her goals and her obstacles are numbered, each in a small circle, so each reads as one of its own.
-        <ol className="who-box__numbered">
+        <ol className="who-box__numbered list-gap--text">
           {who[id].map((item, index) => (
             <li key={item}>
               <span className="who-box__num" aria-hidden="true">

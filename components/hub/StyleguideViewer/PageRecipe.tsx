@@ -197,6 +197,12 @@ const RULES: { title: string; note: string; rules: Rule[] }[] = [
         uses: ["--space-group-title", "--space-list-item", "--space-divided-item"],
       },
       {
+        rule: "Every list takes one of four gaps, named on the list itself: tight 8 for small things to tap in a group (chips, file boxes, tiles, file links); text 16 for lines of words, bulleted or numbered; cards 12 for cards stacked in a list; divided 20 inside each row for rows split by hairlines. A list sits further from the words above it than its items sit from each other.",
+        why: "Lists of the same kind were 4, 8, 12 or 16 apart from screen to screen. Naming the role on the list (list-gap--tight, --text, --cards, --divided) makes the same kind of list look the same everywhere, and tells dev which it is.",
+        from: "ExecEngine MVP",
+        uses: [".list-gap--tight", ".list-gap--text", ".list-gap--cards", ".list-gap--divided", "--space-list-tight", "--space-list-item", "--space-between-cards", "--space-divided-item"],
+      },
+      {
         rule: "Lists are indented: numbers or bullets sit inside the text's margin and the lines indent after them. Nothing hangs past the padding.",
         why: "Hanging numbers in the advisor's answers ran out past the edge every other line respects.",
         from: "Navigation",

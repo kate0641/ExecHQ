@@ -134,7 +134,7 @@ export function FillFromFile({ status, files = [], readFrom = "", onChoose, onUp
         </output>
         {status === "reading" ? <span className="fill-file__bar" aria-hidden="true" /> : null}
         {has && status !== "empty" ? (
-          <ul className="fill-file__files" aria-label={labels.filesLabel}>
+          <ul className="fill-file__files list-gap--tight" aria-label={labels.filesLabel}>
             {files.map((file, i) => (
               <li key={file.name} className="fill-file__file">
                 <Icon name={isImage(file.name) ? "image" : "document"} size={16} />

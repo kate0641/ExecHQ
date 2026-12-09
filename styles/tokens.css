@@ -584,7 +584,8 @@
   --space-copy-card: var(--space-md);      /* 16px */
   --space-group-title: var(--space-sm);     /* 12px */
   --space-card-title: var(--space-md-lg);   /* 20px */
-  --space-list-item: var(--space-md);       /* 16px */
+  --space-list-tight: var(--space-xs);      /* 8px: chips, file boxes, tiles, small links in a group */
+  --space-list-item: var(--space-md);       /* 16px: lines of words, bulleted or numbered */
   --space-divided-item: var(--space-md-lg); /* 20px */
   --space-copy-action: var(--space-md-lg);
   --space-before-actions: var(--space-lg);  /* 24px */

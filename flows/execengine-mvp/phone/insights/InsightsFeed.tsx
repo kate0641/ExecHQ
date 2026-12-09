@@ -107,7 +107,7 @@ export function InsightsFeed() {
               <h2 className="efeed__date" id={`efeed-${d.date}`}>
                 {dayLabel(d.date)}
               </h2>
-              <ul className="efeed__list">
+              <ul className="efeed__list list-gap--cards">
                 {d.entries.map((e) => (
                   <FeedRow key={`${d.date}-${e.item.id}`} entry={e} onDetails={setDetails} />
                 ))}

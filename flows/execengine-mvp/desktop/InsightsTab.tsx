@@ -317,7 +317,7 @@ export function InsightsTab({
               <h3 className="efeed__date" id={`feed-day-${d.date}`}>
                 {dayLabel(d.date)}
               </h3>
-              <ul className="insights-feed__list" aria-label={F.feedLabel}>
+              <ul className="insights-feed__list list-gap--cards" aria-label={F.feedLabel}>
                 {d.entries.map((e) => card(e))}
               </ul>
             </section>

@@ -678,7 +678,7 @@ export function NorthStar({
       </div>
       <div aria-live="polite">
         {upload === "read" ? (
-          <ul className="north__files" ref={resumeBox} tabIndex={-1} aria-label={COPY.resume.uploadedLabel}>
+          <ul className="north__files list-gap--tight" ref={resumeBox} tabIndex={-1} aria-label={COPY.resume.uploadedLabel}>
             {files.map((name, index) => (
               <li key={name} className="north__resume-file north__file north__file--done" style={{ "--i": index } as CSSProperties}>
                 <span className="north__file-check">
@@ -698,7 +698,7 @@ export function NorthStar({
       {upload === "adding" ? (
         <div className="north__upload">
           {files.length > 0 ? (
-            <ul className="north__files">
+            <ul className="north__files list-gap--tight">
               {files.map((name) => (
                 <li key={name} className="north__resume-file north__file">
                   <Icon name={name.endsWith(".pdf") ? "document" : "image"} />
@@ -788,7 +788,7 @@ export function NorthStar({
             </>
           )}
           {talking || stage === "intro" ? (
-            <ul className="north__gives" aria-label="What your Positioning Statement gives you">
+            <ul className="north__gives list-gap--text" aria-label="What your Positioning Statement gives you">
               {COPY.planGives.map((give, index) => (
                 <li key={give} style={{ "--i": index } as CSSProperties}>
                   <Icon name={GIVES_ICONS[index]} size={16} className="north__gives-icon" />
@@ -875,7 +875,7 @@ export function NorthStar({
             {resume && files.length ? (
               <div className="epres__files" style={{ "--i": 1 } as CSSProperties}>
                 <p className="epres__files-label">{COPY.statement.files}</p>
-                <ul className="epres__file-links">
+                <ul className="epres__file-links list-gap--tight">
                   {files.map((name) => (
                     <li key={name} className="north-pos__file">
                       <Icon name={name.endsWith(".pdf") ? "document" : "image"} size={16} />
