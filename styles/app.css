@@ -21843,9 +21843,11 @@ ul.who-box__bullets {
   background-image: url("./images/mvp-podcast.jpg");
 }
 
-/* The LinkedIn post: soft green light through leaves, out of focus (made by the designer in Midjourney, 8 Dec). */
+/* The LinkedIn post: green light through leaves, out of focus. iStock, "Blur nature background"
+   by SandroSalomon, https://www.istockphoto.com/photo/blur-nature-background-gm856291978-140959701
+   This is iStock's watermarked preview: licence it before launch. */
 .photo--mvp-post {
-  background-image: url("./images/mvp-post.webp");
+  background-image: url("./images/mvp-post.jpg");
 }
 
 .photo--mvp-magazine {
