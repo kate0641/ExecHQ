@@ -32,3 +32,11 @@ const COVERS: Record<string, string> = {
 
 /** The stand-in cover's colour for a podcast, or undefined when it has none. */
 export const coverToneOf = (id: string): string | undefined => COVERS[id];
+
+/**
+ * The art every podcast shows for now (8 Dec): one stand-in cover, the real show "AI and Design"
+ * (Dan Saffer and Nik Martelaro), from its Spotify page,
+ * https://open.spotify.com/show/12uwSiaDHpzcFqHbLRNb6c. Someone else's artwork, not licensed:
+ * replace before launch. Drawn from styles/app.css as `cover--mvp-podcast-cover`.
+ */
+export const PODCAST_COVER_ART = "mvp-podcast-cover";

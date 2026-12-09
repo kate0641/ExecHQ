@@ -21860,6 +21860,45 @@ ul.who-box__bullets {
 .feed-card__cover--podcast { background-color: var(--color-image-podcast); }
 .feed-card__cover--article { background-color: var(--color-image-article); }
 
+/* With real art: the band is the cover itself, blown up and blurred, under a light navy veil,
+   and the sharp square sits on top. */
+.feed-card__image--art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  filter: var(--image-filter);
+}
+
+.feed-card__image--art::before,
+.feed-card__image--art::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+}
+
+.feed-card__image--art::before {
+  inset: calc(var(--space-xl) * -1);
+  background-image: var(--cover-art);
+  background-position: center;
+  background-size: cover;
+  filter: var(--blur-cover);
+}
+
+.feed-card__image--art::after {
+  inset: 0;
+  background-color: var(--color-cover-veil);
+}
+
+.feed-card__image--art .feed-card__cover {
+  background-image: var(--cover-art);
+}
+
+/* The stand-in cover art: "AI and Design" (Dan Saffer and Nik Martelaro), from Spotify,
+   https://open.spotify.com/show/12uwSiaDHpzcFqHbLRNb6c. Not licensed: replace before launch. */
+.cover--mvp-podcast-cover {
+  --cover-art: url("./images/mvp-podcast-cover.webp");
+}
+
 /* The stand-in's show name, as cover art would carry it. */
 .feed-card__cover-name {
   font-family: var(--font-display);

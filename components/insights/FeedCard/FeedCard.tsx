@@ -12,9 +12,10 @@ export interface FeedCardFact {
   urgent?: boolean;
 }
 
-/** A square cover, such as a podcast's show art, set whole inside a navy band rather than filling
- *  it. `art` names its `cover--<name>` class in styles/app.css; without it, a stand-in square
- *  in `tone` (a picture colour: read, event, podcast, article) carries the show's name. */
+/** A square cover, such as a podcast's show art, set whole inside the band rather than filling it.
+ *  `art` names its `cover--<name>` class in styles/app.css: the art, sharp in the middle and blown
+ *  up and blurred behind it. Without it, the band is navy and a stand-in square in `tone` (a
+ *  picture colour: read, event, podcast, article) carries the show's name. */
 export interface FeedCardCover {
   name: string;
   tone: string;
@@ -90,7 +91,7 @@ export function FeedCard({
           className={[
             "feed-card__image",
             `feed-card__image--${picture.tone}`,
-            picture.cover ? "feed-card__image--cover" : picture.photo ? `feed-card__image--photo photo--${picture.photo}` : null,
+            picture.cover ? `feed-card__image--cover${picture.cover.art ? ` feed-card__image--art cover--${picture.cover.art}` : ""}` : picture.photo ? `feed-card__image--photo photo--${picture.photo}` : null,
             picture.className,
           ]
             .filter(Boolean)
@@ -99,7 +100,7 @@ export function FeedCard({
         >
           {picture.cover ? (
             <span
-              className={["feed-card__cover", picture.cover.art ? `cover--${picture.cover.art}` : `feed-card__cover--${picture.cover.tone}`].join(" ")}
+              className={["feed-card__cover", picture.cover.art ? null : `feed-card__cover--${picture.cover.tone}`].filter(Boolean).join(" ")}
             >
               {picture.cover.art ? null : <span className="feed-card__cover-name">{picture.cover.name}</span>}
             </span>

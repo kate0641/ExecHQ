@@ -9,7 +9,7 @@ import { Sheet } from "@/components/layout/Sheet";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { INSIGHTS_COPY, type Opportunity } from "@/mock/eric";
 import { workshopHref } from "@/flows/execengine-mvp/sections";
-import { coverToneOf, photoOf } from "@/flows/execengine-mvp/photos";
+import { coverToneOf, photoOf, PODCAST_COVER_ART } from "@/flows/execengine-mvp/photos";
 import { HOME_COPY as C } from "./home-days";
 import { toggleDeadline, toggleSaved, useHome } from "@/flows/execengine-mvp/store";
 
@@ -59,10 +59,10 @@ function ActionButtons({ o, more }: { o: Opportunity; more?: ReactNode }) {
   );
 }
 
-/** A podcast's square cover, whole inside a navy band, in place of a photo. */
-function coverOf(o: Opportunity): { name: string; tone: string } | undefined {
+/** A podcast's square cover, whole inside a band of its own art blurred, in place of a photo. */
+function coverOf(o: Opportunity): { name: string; tone: string; art: string } | undefined {
   const tone = o.kind === "podcast" ? coverToneOf(o.id) : undefined;
-  return tone ? { name: o.name, tone } : undefined;
+  return tone ? { name: o.name, tone, art: PODCAST_COVER_ART } : undefined;
 }
 
 /** The line under its name, as on the post card: who posted it, how often a show runs, when and

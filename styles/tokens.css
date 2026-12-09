@@ -161,6 +161,8 @@
   --color-cover-light: var(--brand-white);
   --color-image-veil: rgb(3 21 31 / 0.6);
   --color-image-veil-clear: rgb(3 21 31 / 0);
+  /* A podcast cover's blurred backdrop: a light navy veil ties each show's colours to the system. */
+  --color-cover-veil: rgb(3 21 31 / 0.25);
   --image-filter: none;
 
   --color-text-primary: var(--brand-stone-900);
@@ -313,6 +315,8 @@
   /* A lighter scrim, for a modal that blurs the page behind it instead of darkening it. */
   --color-overlay-soft: rgb(var(--shadow-rgb) / 0.2);
   --blur-scrim: blur(8px);
+  /* A podcast cover, blown up and blurred into the band behind it. */
+  --blur-cover: blur(24px);
 
   --color-listening-pulse: rgb(var(--shadow-rgb) / 0.28);
   --color-listening-pulse-end: rgb(var(--shadow-rgb) / 0);
@@ -769,6 +773,7 @@
   --shadow-rgb: 0 0 0;
   --color-image-veil: rgb(0 0 0 / 0.6);
   --color-image-veil-clear: rgb(0 0 0 / 0);
+  --color-cover-veil: rgb(0 0 0 / 0.25);
   --image-filter: grayscale(1);
 
   --color-action: var(--brand-stone-800);
