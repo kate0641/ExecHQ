@@ -1,0 +1,217 @@
+# Weekly check-in — interaction spec
+
+ExecEngine MVP, written 8 December 2026 from the built prototype ([open it](/execengine-mvp/home)). Open it from Home on Day 1 or Day 7, under **Start my check-in**.
+
+The weekly check-in is a short chat with ExecEngine, once every seven days. ExecEngine says back her Positioning Statement. It asks the four questions from onboarding's go deeper, or checks the answers she gave before. Then come three quick ones: how she feels about her career, the best thing she did that week, and how she feels about ExecEngine. Last, anything else on her mind. Everything she says is kept and steers her next week of moves.
+
+Home, Presence and the shared pieces (the mic, what is kept between visits) are in [Home](/specs/mvp-home), [Presence](/specs/mvp-presence) and [Shared behaviour and navigation](/specs/mvp-shared). The four questions and ExecEngine's replies to them are the same ones as onboarding's go deeper, in [Onboarding](/specs/mvp-onboarding).
+
+Where the prototype fakes something, the production behaviour is stated under **Prototype versus production** at the end.
+
+---
+
+## 1. Ways in and out
+
+**In:**
+
+- Home, Your Next Moves: the check-in card's **Start my check-in** (Day 1: "Have your first weekly check-in"; Day 7: "Your weekly check-in").
+- Home, once it is done: the card's **Look back over it** opens it again, from the top.
+- Presence, past weeks: a check-in whose day has passed without one shows "Your weekly check-in" (or "Your first weekly check-in"), "Not had yet. It still counts, and it shapes your Next Moves." and **Start my check-in**.
+
+**Out:**
+
+- **Done**, at the end: saves everything and closes it. The check-in card on Home then shows "✓ Done".
+- **The ×** ("Close the check-in"), **Escape** or **a tap outside**: closes it at any point. Nothing from this check-in is saved, and the card stays as it was.
+
+It opens over the page it came from. It never changes the address.
+
+---
+
+## 2. Layout by size
+
+| | Phone | Tablet and desktop |
+| --- | --- | --- |
+| Where | A sheet rising from the foot, over the whole screen once the chat starts | A card at the foot of the screen, centred: at most 600px wide and 680px tall, with room above it |
+| Behind it | Inert, under a scrim | Inert, under a scrim |
+| Motion | Rises over about 380ms | Grows from a pill into the card over 420ms |
+
+Inside, top to bottom:
+
+- the bar, with its label and the ×
+- the conversation, which scrolls
+- the answers to tap and **Skip**, under the newest question
+- the box at the foot: "Answer in your words", with the mic and Send
+
+With reduced motion it appears and goes at once, and ExecEngine's lines appear without the typing dots.
+
+---
+
+## 3. The conversation
+
+ExecEngine speaks first. Before each of its turns it shows typing dots for 650ms. Her answers appear on the right in her words, or as the label she tapped.
+
+### 3.1 The opening
+
+**Her first check-in** (Day 1, none done before):
+
+1. "Welcome to your first weekly check-in. It’s how ExecEngine gets to know you, so your Next Moves start from a solid base."
+2. "Here’s your Positioning Statement, as you set it:"
+3. Her statement, in a card labelled **Your Positioning Statement**.
+
+**Any later one:**
+
+1. "Welcome back. It’s been a week, so let’s look at where things stand."
+2. "Your Positioning Statement, as it is now:"
+3. Her statement, in the same card.
+
+Then one of two lines:
+
+- **If she has answered any of the four before:** "First, what you told me before. For each, tell me if you still feel aligned with it, or if something’s changed."
+- **If she hasn't:** "A few questions about where you are, then some quick ones about how things are going. Skip anything you like."
+
+Her answers from onboarding's go deeper count as answered before. A first check-in after she answered go deeper therefore opens with the first-check-in welcome and the "what you told me before" line.
+
+### 3.2 The four questions
+
+In this order:
+
+| Topic | Question | Example |
+| --- | --- | --- |
+| Biggest career obstacle | What’s your biggest career obstacle right now? | I’m not being considered for an SVP role despite my experience |
+| Success in 12 months | What does success look like in 12 months? | Named to one board, keynote at one major conference |
+| Core growth goals | What are your core growth goals? | Become a more respected event speaker, create content that generates meaningful engagement |
+| Leadership impact | How would you describe your leadership impact? (optional) | (as in onboarding) |
+
+Each one is asked in one of two ways.
+
+**Not answered before: an open question.**
+
+- She sees the question, then "**For example:** “…”".
+- She types her answer in the box, or speaks it with the mic, and sends it.
+- ExecEngine replies to what she said, using the same replies as onboarding's go deeper.
+
+**Answered before: a check.**
+
+- She sees the topic, her earlier answer in quotes, and "Do you still feel aligned with this?"
+- She taps one of two answers:
+  - **Still aligned**: the answer stays as it was. ExecEngine says one of "Good. I’ll keep it as it is.", "Noted, nothing’s changed there." or "Great, still on track then."
+  - **Something’s changed**: ExecEngine asks "What’s changed? Tell me in your own words." She types or speaks it, and it replaces the old answer. ExecEngine says "Got it. I’ve updated it, and I’ll steer your moves by it."
+
+The box only takes her words when an answer in words is wanted. That covers an open question, after "Something’s changed", the best thing this week, and anything else on her mind. At other times Send and the mic are held.
+
+### 3.3 The quick ones
+
+ExecEngine says "Now a few quick ones." and asks, in order:
+
+**1. "How are you feeling about your career right now?"** She taps **Good**, **Indifferent** or **Bad**.
+
+- Good: "Good to hear. Let’s use the momentum."
+- Indifferent: "That’s honest, and common. A few small wins usually shift it."
+- Bad: "Thanks for telling me. I’ll keep this week’s moves manageable, and aimed at what matters most."
+
+**2. "What was the best thing you accomplished this week?"**
+
+- Example: "Posted my first LinkedIn piece, and two people I don’t know reached out"
+- She answers in her words.
+- ExecEngine says "That’s worth celebrating. I’ll build on it next week."
+
+**3. "And how are you feeling about ExecEngine so far?"** She taps **Good**, **Indifferent** or **Bad**.
+
+- Good: "Glad it’s helping."
+- Indifferent: "Fair. Tell me below what would make it more useful."
+- Bad: "Sorry it’s not there yet. Tell me below what isn’t working, and I’ll adjust."
+
+### 3.4 Anything else
+
+"Anything else on your mind? Feedback on ExecEngine, or anything about your week. Type it below, or skip."
+
+If she writes something, ExecEngine says "Thank you. That goes straight into how I choose your moves each week."
+
+### 3.5 Skip
+
+Every step has **Skip**, a text link under its answers.
+
+- Her side shows "Skip".
+- ExecEngine says one of "No problem. We can come back to it.", "That’s fine. Let’s keep going." or "Sure, we’ll leave that one."
+- A skipped open question keeps nothing.
+- A skipped check keeps her earlier answer as it was.
+
+### 3.6 The end
+
+ExecEngine says:
+
+1. "Thanks, *her first name*. I’ve saved all of this, and it’ll steer your moves for the next week."
+2. **If she skipped any open question:** "You skipped *the topics*. No problem: you can add them any time in Presence & Signal Data." With one topic it says "it" instead of "them". Several topics are joined with commas and "and", in lower case. For example: "You skipped biggest career obstacle and leadership impact."
+3. "I’ll check in again in 7 days."
+
+One answer is offered: **Done**. It saves the check-in and closes it.
+
+---
+
+## 4. States
+
+| State | What shows |
+| --- | --- |
+| ExecEngine typing | Typing dots; no answers to tap; Send and the mic held. |
+| Open question | Question and example; box takes her words; Skip. |
+| Check | Topic, earlier answer, "Do you still feel aligned with this?"; Still aligned, Something’s changed; Skip. |
+| Something’s changed | "What’s changed?…"; box takes her words; Skip. |
+| Rating | Good, Indifferent, Bad; Skip. |
+| Ended | The wrap-up lines; Done. |
+| Closed before the end | Nothing saved; Home's card unchanged. |
+| Done | Home's check-in card shows "✓ Done" and Look back over it. |
+
+---
+
+## 5. Accessibility
+
+- It is a modal dialog named "ExecEngine: your weekly check-in". The page behind is inert, Tab stays inside, and Escape closes it.
+- On opening, focus goes to the box. On closing, focus must return to the button that opened it. The prototype doesn't do this yet.
+- The conversation is a log ("Conversation"), so new lines are announced as they arrive.
+- The answers to tap are a labelled group ("Answers").
+- New lines scroll into view, but never so far that the newest question scrolls off the top.
+- The mic is labelled "Speak your answer" and "Stop listening", as everywhere (see Shared behaviour).
+
+---
+
+## 6. Data
+
+Saved only on **Done**:
+
+| What | How |
+| --- | --- |
+| Her answers to the four | By question. A new or changed answer replaces the old one. A skipped one leaves the old one as it was. |
+| Her two ratings | Career and ExecEngine: Good, Indifferent or Bad. The latest replaces the last. |
+| The best thing this week | In her words. |
+| Anything else | In her words. |
+| The day she had it | Added to the days she has had a check-in. |
+
+Read when it opens:
+
+- her Positioning Statement and her first name
+- her answers to the four, from onboarding's go deeper and every check-in since
+- whether she has had a check-in before
+
+The answers to the four are the same ones she sees and edits on Presence & Signal Data. A change there shows here next time, and a change here shows there.
+
+---
+
+## 7. Open questions
+
+- **What ExecEngine does with it.** The check-in says it "steers your moves". In production, which answers change which moves, and how fast? Does a Bad career rating really make the week's moves "manageable"?
+- **What is kept, and who sees it.** The ratings and "anything else" are feedback on ExecEngine too. Are they kept with her account only, or seen by the ExecEngine team? If seen, the privacy line on Login ("Only you see this") needs checking against it.
+- **Closing part way.** Closing before Done keeps nothing. Should what she has answered so far be kept?
+- **ExecEngine's replies in production.** The prototype picks a reply by matching words in her answer. In production, is this a written reply chosen the same way, or written by the AI?
+- **Missed check-ins.** One whose day has passed shows on Presence as "Not had yet". Does a missed check-in also stay on Home, and does the next one wait seven days from the missed day or from when she has it?
+- **Tablet.** Tablet keeps the phone's layout everywhere else, but the check-in opens as the desktop card on tablet. Should it be the phone's sheet?
+- **Boards.** The 12-month example is "Named to one board…", as in onboarding's open question.
+
+---
+
+## Prototype versus production
+
+- **Her statement.** If onboarding hasn't saved one, the prototype uses a sample: "I’m a VP of Marketing, and I’m ready to become a thought leader." The first name is always Maya.
+- **Earlier answers.** From Day 3 on, the prototype assumes she has had her first check-in. Sample answers stand in for anything this browser hasn't kept.
+- **The day bar.** Picking Day 1 clears her check-ins, so a reviewer can have a first check-in and then Day 7's.
+- **ExecEngine's replies** are written in and chosen by matching words in what she said.
+- **Everything is kept in this browser only.** Production keeps it on her account.
