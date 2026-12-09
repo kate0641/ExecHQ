@@ -238,6 +238,14 @@
   --color-feed-glow-warm: var(--brand-yellow-300);
   --color-feed-glow-light: var(--brand-white);
 
+  /* The Workshop's header glow (9 Dec): yellow at the top left, a sunset of peach climbing the right,
+     white light between. */
+  --color-workshop-glow: var(--brand-yellow-200);
+  --color-workshop-glow-sun: var(--brand-yellow-300);
+  --color-workshop-glow-warm: var(--brand-orange-300);
+  --color-workshop-glow-warm-soft: var(--brand-orange-200);
+  --color-workshop-glow-light: var(--brand-white);
+
   /* Insights' four kinds, one colour each (9 Dec): a line down the card's left edge and a dot before
      its label. Each dot is outlined one step darker (-edge), as the pills it replaced were. Subtle on purpose: they set a rhythm down the feed, and the label always names the kind. */
   --color-kind-read: var(--brand-blue-300);

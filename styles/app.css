@@ -32201,6 +32201,20 @@ ul.north__upload {
   color: var(--color-text-primary);
 }
 
+/* The Workshop's header (9 Dec): the same frame as Insights', in its own glow. */
+.ework--mvp:not(.ehome--desk) > .ehome__head {
+  margin: calc(var(--space-screen-top) * -2) calc(var(--space-screen-side) * -1) 0;
+  padding: calc(var(--space-screen-top) * 1.5) var(--space-screen-side) var(--space-lg);
+  background:
+    radial-gradient(ellipse 60% 80% at 10% 0%, var(--color-workshop-glow-sun), transparent 75%),
+    radial-gradient(ellipse 110% 120% at 100% 100%, var(--color-workshop-glow-warm), transparent 70%),
+    radial-gradient(ellipse 60% 80% at 80% 90%, var(--color-workshop-glow-warm-soft), transparent 80%),
+    radial-gradient(ellipse 45% 55% at 60% 10%, var(--color-workshop-glow-light), transparent 80%),
+    var(--color-workshop-glow);
+}
+
+.ework--mvp:not(.ehome--desk) > .ehome__head p { color: var(--color-text-primary); }
+
 /* The tabs sit right under the glow (9 Dec): 8px below its edge rather than a section's gap, so they
    read as the header's filter and the feed starts sooner. */
 .efeed--mvp:not(.ehome--desk) .efeed__tabs {
