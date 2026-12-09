@@ -202,7 +202,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 
 **Still open:**
 
-- **Deep links from email and notifications.** Every section has an address, but which emails link to which section has not been decided. The notifications sheet lists the emails but not their links.
+- **Deep links from email.** Messages are in the web app only, with no push. The only emails carry a code she asked for, with no link, or the link to her data. So the one link to decide is where the data email goes. The [in-app messages sheet](https://claude.ai/artifact/1StmY8VsBPpyHuVUiQgAAJ) lists every message and email.
 
 ---
 

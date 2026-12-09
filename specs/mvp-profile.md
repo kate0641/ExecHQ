@@ -1,6 +1,6 @@
 # Profile — interaction spec
 
-ExecEngine MVP, written 8 December 2026 from the built prototype ([open it](/execengine-mvp/home?tab=profile)). Profile holds her account and her settings: her name, email and title, the one email choice she has, her organization, and her data. From here she can download her data, sign out, or delete her account.
+ExecEngine MVP, written 8 December 2026 from the built prototype ([open it](/execengine-mvp/home?tab=profile)). Profile holds her account and her settings: her name, email and title, her organization, and her data. From here she can download her data, sign out, or delete her account.
 
 Who she is (her Positioning Statement, goals, strengths, impact and obstacles) lives on [Presence](/specs/mvp-presence), not here. Her resume and LinkedIn screenshots live in the [Library](/specs/mvp-library). Signing back in is [Login](/specs/mvp-login). The frame and her initials are in [Shared behaviour and navigation](/specs/mvp-shared).
 
@@ -38,9 +38,8 @@ Top to bottom:
 
 1. the pointer to Presence
 2. Your account
-3. Email
-4. Your organization
-5. Your data
+3. Your organization
+4. Your data
 
 ---
 
@@ -90,13 +89,7 @@ Her title is the same "role today" Presence shows on her Positioning Statement. 
 - **Focus** goes back to Edit either way.
 - **A message clears** as soon as she types in its field.
 
-### 4.2 Email
-
-One row, **Moves and follow-ups**: "A question after you use something, and a nudge when a move is due." A switch at the right turns it on or off.
-
-Under the row, a line says what changed: "Moves and follow-ups emails: on." or "… off." Before any change it says "ExecEngine sends these by email. There are no app or push notifications."
-
-### 4.3 Your organization
+### 4.2 Your organization
 
 **When she joined through an organization:**
 
@@ -123,7 +116,7 @@ Under the row, a line says what changed: "Moves and follow-ups emails: on." or "
 
 Nothing else in this group can be changed.
 
-### 4.4 Your data
+### 4.3 Your data
 
 **Download your data:** "Everything you’ve made and everything you’ve shared with ExecEngine, as a PDF. A link comes by email when it’s ready." Its button is **Request**.
 
@@ -154,7 +147,7 @@ A dialog: a sheet on the phone and tablet, centred on the desktop. Titled **Dele
 - "Your *n* drafts" ("Your draft" for one), when she has any: every draft in her Library, at every size
 - "Your logs and Signal Picture"
 
-**Want a copy first? Download**: the same download as 4.4.
+**Want a copy first? Download**: the same download as 4.3.
 
 **The buttons:**
 
@@ -192,9 +185,7 @@ The whole page becomes:
 | Account | New email, waiting for its code | Confirm your new email; code boxes; Send it again, Keep my current email. |
 | Account | New email confirmed | "Saved. Your email is now …" |
 | Account | No name / no title | "Add your name" / "Not added". |
-| Email | Before a change | "ExecEngine sends these by email…" |
-| Email | After a change | "… emails: on." / "… emails: off." |
-| Organization | Member / none | As 4.3. |
+| Organization | Member / none | As 4.2. |
 | Data | Requested | "Requesting…", held; "Your PDF is being prepared. The link will go to *her email*." |
 | Delete dialog | Open | The list; Download; Delete my account; Keep my account. |
 | Page | Signed out | "You’re signed out"; Sign back in. |
@@ -206,7 +197,6 @@ The whole page becomes:
 
 - **Headings.** **Profile** is the page's heading on the phone and tablet. Each group is a heading under it. On desktop the logo is level one, so all of these move down a level.
 - **Named buttons.** Edit and Delete say what they act on: "Edit your account", "Delete your account".
-- **The switch** is labelled "Moves and follow-ups", and its change is announced in the line under it.
 - **The access code's dots** are hidden from screen readers, which hear "ending 7Q2K".
 - **Messages.** Field errors are tied to their fields and announced. "Saved." and the download line are announced politely.
 - **The delete dialog** is modal: Tab stays inside, Escape closes it, and focus returns to Delete.
@@ -219,7 +209,6 @@ The whole page becomes:
 **Reads:**
 
 - her name, email and title (shared with Presence)
-- her email choice
 - her organization, when she joined, her access code's last four, and what it sees
 - how many drafts she has
 
@@ -229,7 +218,6 @@ The whole page becomes:
 | --- | --- |
 | First name, last name, email | Save |
 | Title (her role today) | The same Save. Shared with Presence. |
-| Moves and follow-ups email, on or off | The switch |
 | Her organization, from today, and the code's last four | Join |
 | Her organization taken away; her account kept | Leave |
 | Her session ended | Sign out |
@@ -241,6 +229,7 @@ The whole page becomes:
 
 Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
 
+- **No email settings.** ExecEngine's messages are in the web app only: no push, and no email but the codes and links she asks for. The Email group and its Moves and follow-ups switch are gone.
 - **Sign out asks first.** "Sign out? Next time, we'll email a login code to …", with Stay signed in.
 - **Download your data** holds everything: her answers, statement, signals, drafts, logs and files. A link comes by email when it's ready. *Not yet in the prototype.*
 - **The organization.** She can join one later with a code, and leave one, both in Profile. Leaving keeps her account and everything in it.

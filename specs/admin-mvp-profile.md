@@ -92,7 +92,7 @@ Then "What participants are told, in their own Profile:" and, quoted:
 
 > What it sees: Totals for the whole group, refreshed weekly. What stays private: Your name, email and role. Your Positioning Statement, drafts, pitches and Signal Picture.
 
-The quote is built from the member Profile's own words, so the two can't drift apart ([Profile](/specs/mvp-profile), 4.3).
+The quote is built from the member Profile's own words, so the two can't drift apart ([Profile](/specs/mvp-profile), 4.2).
 
 ---
 

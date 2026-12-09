@@ -4,17 +4,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Input } from "@/components/form/Input";
-import { Switch } from "@/components/form/Switch";
 import { Sheet } from "@/components/layout/Sheet";
 import { ConfirmDialog } from "@/components/layout/ConfirmDialog";
-import { NOTIFY_TOPICS } from "@/components/profile/NotificationsDetail";
 import { DeletionDetail } from "@/components/profile/DeletionDetail";
 import { Button } from "@/components/primitives/Button";
 import { EmailCode } from "@/flows/execengine-mvp/phone/profile/EmailCode";
 import { Icon } from "@/components/primitives/Icon";
 import { fullDate } from "@/lib/loop";
 import { loopActions, useLoop } from "@/lib/loop-store";
-import { MVP_DELETE_BODY, MVP_FOLLOW_UPS, MVP_ORG_NEVER, fullName } from "@/mock/account";
+import { MVP_DELETE_BODY, MVP_ORG_NEVER, fullName } from "@/mock/account";
 import { ACCESS_CODE, ERIC_TABS, PROFILE_TAB_COPY as C } from "@/mock/eric";
 import { PROFILE_COPY as P } from "@/mock/profile";
 import { conceptHref } from "@/lib/manifest";
@@ -131,7 +129,6 @@ export function Profile() {
   const roleToday = useRoleToday();
   const [editing, setEditing] = useState(false);
   const [saved, setSaved] = useState("");
-  const [emailSaved, setEmailSaved] = useState("");
   const [dataSaid, setDataSaid] = useState("");
   const [downloading, setDownloading] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -147,8 +144,6 @@ export function Profile() {
     if (closed) editButton.current?.focus();
   }, [closed]);
   const endHeading = useRef<HTMLHeadingElement>(null);
-  const plan = MVP_FOLLOW_UPS;
-  const on = NOTIFY_TOPICS.plan.every((topic) => account.notify[topic]);
 
   function download() {
     setDownloading(true);
@@ -236,25 +231,6 @@ export function Profile() {
         )}
       </Group>
 
-      <Group id="eprof-email" heading={C.email.heading} after={<output className="eprof__said">{emailSaved || P.notifications.lead}</output>}>
-        <Row
-          label={plan.label}
-          end={
-            <Switch
-              checked={on}
-              label={plan.label}
-              onChange={(next) => {
-                const notify = { ...account.notify };
-                for (const topic of NOTIFY_TOPICS.plan) notify[topic] = next;
-                loopActions.updateAccount({ notify });
-                setEmailSaved(next ? P.notifications.savedOn(plan.label) : P.notifications.savedOff(plan.label));
-              }}
-            />
-          }
-        >
-          <span className="eprof__muted">{plan.hint}</span>
-        </Row>
-      </Group>
 
       <Group id="eprof-org" heading={C.org.heading} after={<output className="eprof__said">{orgSaid}</output>}>
         {account.org ? (
