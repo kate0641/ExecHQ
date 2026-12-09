@@ -2,35 +2,47 @@ import { notFound } from "next/navigation";
 import { SpecDocument } from "@/components/hub/SpecDocument";
 import { HubChrome } from "@/components/layout/HubChrome";
 import { TextLink } from "@/components/primitives/TextLink";
+import { PAGE_SPECS } from "@/lib/hub-pages";
 import { flows, getFlow } from "@/lib/manifest";
 import { getSpec } from "@/lib/specs";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return flows.filter((flow) => !flow.experimental).map((flow) => ({ flow: flow.slug }));
+  return [
+    ...flows.filter((flow) => !flow.experimental).map((flow) => ({ flow: flow.slug })),
+    ...PAGE_SPECS.map((item) => ({ flow: item.slug })),
+  ];
+}
+
+/** The spec's title: a flow's, or one of the current pages' own specs. */
+function specTitle(slug: string): string | undefined {
+  const page = PAGE_SPECS.find((item) => item.slug === slug);
+  if (page) return page.name;
+  return getFlow(slug)?.title;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ flow: string }> }) {
-  const flow = getFlow((await params).flow);
-  return { title: flow ? `${flow.title} — interaction spec` : "Interaction spec" };
+  const title = specTitle((await params).flow);
+  return { title: title ? `${title} — interaction spec` : "Interaction spec" };
 }
 
 /**
- * One flow's interaction spec, read from `specs/<flow-slug>.md` at build time
- * and shown on its own page. The hub links here instead of carrying the spec
- * inline.
+ * One interaction spec, read from `specs/<slug>.md` at build time and shown on
+ * its own page: a flow's, or one of the current pages' own (`PAGE_SPECS`). The
+ * hub links here instead of carrying the spec inline.
  */
 export default async function SpecPage({ params }: { params: Promise<{ flow: string }> }) {
-  const flow = getFlow((await params).flow);
-  if (!flow) notFound();
-  const spec = getSpec(flow.slug);
+  const slug = (await params).flow;
+  const title = specTitle(slug);
+  if (!title) notFound();
+  const spec = getSpec(slug);
 
   return (
     <HubChrome
       page="hub"
       bare
-      title={`${flow.title}: interaction spec`}
+      title={`${title}: interaction spec`}
       intro={
         <p>
           <TextLink href="/" tone="standalone">

@@ -3981,6 +3981,14 @@ ol.concierge-list {
   color: var(--color-text-secondary);
 }
 
+.hub-pages__specs {
+  display: grid;
+  gap: var(--space-2xs);
+  margin: 0 0 var(--space-2xs);
+  padding: 0;
+  list-style: none;
+}
+
 .hub__section-intro {
   color: var(--color-text-secondary);
 }

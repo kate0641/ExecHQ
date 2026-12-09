@@ -107,30 +107,56 @@ export function getHubPage(key: HubPageKey): HubPage {
   return page;
 }
 
+/** One interaction spec: its file is `specs/<slug>.md`, its page `/specs/<slug>`. */
+export interface PageSpec {
+  slug: string;
+  name: string;
+}
+
 /** The pages to review now, one row each in one table (option C, Kate 3 Dec): the page's name as its
  *  link, one line on what it is, its status and its interaction spec. Grouped as the ExecEngine MVP,
  *  then the Admin Dashboard MVP. Each row names a concept in the manifest; its status and link
- *  come from there. `spec` is the flow whose spec it has, if any. The hub's table and the dock's
+ *  come from there. `specs` are its interaction specs for engineering, one per part of the page,
+ *  each read from `specs/<slug>.md`; the hub links the written ones. The hub's table and the dock's
  *  panel both read this list. */
 export const CURRENT_PAGES: readonly {
   title: string;
-  rows: readonly { flow: string; concept: string; name: string; line: string; spec?: string }[];
+  rows: readonly { flow: string; concept: string; name: string; line: string; specs?: readonly PageSpec[] }[];
 }[] = [
   {
     title: "ExecEngine MVP",
     rows: [
-      { flow: "execengine-mvp", concept: "home", name: "ExecEngine MVP", line: "The Main Hub on the desktop and Erik Lite on the tablet and phone, as one product." },
-      { flow: "execengine-mvp", concept: "onboarding", name: "Onboarding", line: "Erik\u2019s onboarding: Welcome, Account, then her north star. Ends on Home." },
+      { flow: "execengine-mvp", concept: "home",
+        name: "ExecEngine MVP",
+        line: "The Main Hub on the desktop and Erik Lite on the tablet and phone, as one product.",
+        specs: [
+          { slug: "mvp-shared", name: "Shared behaviour and navigation" },
+          { slug: "mvp-home", name: "Home" },
+          { slug: "mvp-check-in", name: "Weekly check-in" },
+          { slug: "mvp-log", name: "Log what happened" },
+          { slug: "mvp-week-in-review", name: "Week in Review" },
+          { slug: "mvp-insights", name: "Insights & Opportunities" },
+          { slug: "mvp-workshop", name: "Workshop" },
+          { slug: "mvp-presence", name: "Presence & Signal Data" },
+          { slug: "mvp-library", name: "Content Library" },
+          { slug: "mvp-profile", name: "Profile" },
+        ],
+      },
+      { flow: "execengine-mvp", concept: "onboarding", name: "Onboarding", line: "Erik\u2019s onboarding: Welcome, Account, then her north star. Ends on Home.", specs: [{ slug: "mvp-onboarding", name: "Onboarding" }] },
+      { flow: "execengine-mvp", concept: "login", name: "Login", line: "How a member gets back in: emailed code, Google or Apple.", specs: [{ slug: "mvp-login", name: "Login" }] },
     ],
   },
   {
     title: "Admin Dashboard MVP",
     rows: [
-      { flow: "admin-mvp", concept: "dashboard", name: "Admin Dashboard", line: "What the program admin sees: the cohort, never a person." },
+      { flow: "admin-mvp", concept: "dashboard", name: "Admin Dashboard", line: "What the program admin sees: the cohort, never a person.", specs: [{ slug: "admin-mvp-dashboard", name: "Admin Dashboard" }] },
       { flow: "admin-mvp", concept: "weekly-letter", name: "The weekly letter", line: "The dashboard as a Monday letter instead." },
-      { flow: "admin-mvp", concept: "profile", name: "Admin profile", line: "The admin\u2019s own account, from the dashboard\u2019s header." },
-      { flow: "admin-mvp", concept: "login", name: "Admin login", line: "How an admin gets back in: emailed code, Google or Apple." },
+      { flow: "admin-mvp", concept: "profile", name: "Admin profile", line: "The admin\u2019s own account, from the dashboard\u2019s header.", specs: [{ slug: "admin-mvp-profile", name: "Admin profile" }] },
+      { flow: "admin-mvp", concept: "login", name: "Admin login", line: "How an admin gets back in: emailed code, Google or Apple.", specs: [{ slug: "admin-mvp-login", name: "Admin login" }] },
     ],
   },
 ];
+
+/** Every interaction spec the current pages list, for the spec pages' routes. */
+export const PAGE_SPECS: readonly PageSpec[] = CURRENT_PAGES.flatMap((group) => group.rows.flatMap((row) => row.specs ?? []));
 
