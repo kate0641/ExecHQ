@@ -36223,3 +36223,18 @@ body > .success-toast--fly {
   outline: var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
 }
+
+/* Set strip cards breathe (9 Dec): the body starts the card's padding under the strip, as at its
+   sides and foot. In Filled in for you the words, the files and the buttons are 16 apart, double
+   the 8 between one file and the next. */
+.eric-presence--mvp .presence-col--who .who-box__top {
+  margin-block-end: calc(var(--space-card-padding) - var(--space-xs));
+}
+
+.eric-presence--mvp .presence-col--who .fill-file__top {
+  margin-block-end: calc(var(--space-card-padding) - var(--space-sm));
+}
+
+.eric-presence--mvp .presence-col--who .fill-file__text {
+  gap: var(--space-md);
+}
