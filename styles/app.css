@@ -30838,8 +30838,17 @@ ul.north__upload {
   background: none;
 }
 
+/* No book tile: the label alone heads the insight. */
+.ehome--glow .insight-card {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-viewport="mobile"] .ehome--glow .insight-card {
+  grid-template-areas: "eyebrow" "quote" "why" "actions";
+}
+
 .ehome--glow .insight-card__tile {
-  background-color: color-mix(in srgb, var(--color-surface-raised) 60%, transparent);
+  display: none;
 }
 
 .ehome--glow .insight-card__quote blockquote {
