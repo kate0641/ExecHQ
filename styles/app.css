@@ -35794,3 +35794,106 @@ body > .success-toast--fly {
   line-height: var(--type-caption-leading);
   letter-spacing: var(--type-caption-tracking);
 }
+
+
+/* Presence & Signal Data, in step with Home, Insights and the Workshop (9 Dec). */
+/* Where you stand and Who you are: section titles as on Home, without the heavy rule under them. */
+.eric-presence--mvp .presence-col__head {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.eric-presence--mvp .presence-col__heading {
+  font-family: var(--type-heading-font);
+  font-size: var(--type-heading-size);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-leading);
+  letter-spacing: var(--type-heading-tracking);
+}
+
+/* The Positioning Statement keeps to two faces: the statement in Libre, everything else in
+   Inter (the roles were Rethink). */
+.eric-presence--mvp .north-star__role {
+  font-family: var(--font-body);
+}
+
+/* Leadership Impact: hairline rows, not boxes inside the card. */
+.eric-presence--mvp .who-box__proof {
+  padding: var(--space-divided-item) 0;
+  border: 0;
+  border-block-start: var(--border-width-thin) solid var(--list-divider);
+  border-radius: 0;
+}
+
+.eric-presence--mvp .who-box__proof:first-child {
+  padding-block-start: var(--space-2xs);
+  border-block-start: 0;
+}
+
+.eric-presence--mvp .who-box__proof:last-child {
+  padding-block-end: 0;
+}
+
+.eric-presence--mvp .who-box__proofs {
+  gap: 0;
+}
+
+/* Where the words came from: a quiet label with its icon, not a pill that reads as a button; an
+   underline when it opens the file. */
+.eric-presence--mvp .who-box__tag {
+  gap: var(--space-2xs);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+.eric-presence--mvp .who-box__tag-link .who-box__tag {
+  text-decoration: underline;
+  text-underline-offset: var(--space-3xs);
+}
+
+/* Core Strengths are hers: green tags, filled, no edge. */
+.eric-presence--mvp .eric-section__chip {
+  border-color: transparent;
+  background-color: var(--color-surface-her-band);
+  color: var(--color-text-on-her-band);
+  font-family: var(--type-label-font);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+}
+
+/* Lists and notes in the cards on the type roles. */
+.eric-presence--mvp :is(ul.who-box__bullets, .who-box__proof) {
+  font-family: var(--type-body-sm-font);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-leading);
+}
+
+.eric-presence--mvp :is(.who-box__sub, .who-box__proves) {
+  font-family: var(--type-caption-font);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-leading);
+}
+
+/* Your past weeks: rows at the divided-list spacing, and each button at the right, under its
+   words, where the thumb is. */
+.eric-presence--mvp .past-weeks__item {
+  padding-block: var(--space-divided-item);
+}
+
+@container (max-width: 28rem) {
+  .eric-presence--mvp .past-weeks__action {
+    justify-self: end;
+  }
+}
+
+/* Start me at zero and Add your numbers are peers of one size (Kate's spec: a skip is never a
+   link). Where they don't fit side by side, each takes the card's width. */
+.eric-presence--mvp .presence-signals__foot .who-box__actions {
+  align-self: stretch;
+}
+
+.eric-presence--mvp .presence-signals__foot .who-box__actions > .btn {
+  flex: 1 1 auto;
+}

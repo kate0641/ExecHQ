@@ -790,7 +790,7 @@ function PresenceTabInner({
               <div className="presence-signals__foot">
                 <p className="eric-section__text">{SD.pictureEmpty}</p>
                 <div className="who-box__actions">
-                  <Button variant="ghost" size="sm" onClick={startAtZero}>
+                  <Button variant="secondary" size="sm" onClick={startAtZero}>
                     {SD_ZERO.button}
                   </Button>
                   <Button variant="secondary" size="sm" ref={updateButton} onClick={() => startUpdating()}>
