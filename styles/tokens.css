@@ -505,8 +505,6 @@
   --type-editorial-leading-quote: var(--leading-normal);
   --type-editorial-size-phone: var(--text-xl);
   --type-editorial-weight: var(--weight-regular);
-  /* The Insight of the day's headline on Home only: the one serif headline set at 600 (8 Dec). */
-  --type-editorial-weight-insight: var(--weight-semibold);
   --type-editorial-leading: var(--leading-snug);
   --type-editorial-tracking: var(--tracking-normal);
 

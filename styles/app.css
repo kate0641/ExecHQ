@@ -30965,13 +30965,15 @@ ul.north__upload {
 }
 
 /* The label and the quote read as one; the source line stands a step apart below. */
+/* 16px above the headline, matching the 16px below it to the source line (the card's 8px row
+   gap plus 8px). */
 .ehome--glow .insight-card__quote {
   gap: var(--space-md);
+  margin-block-start: calc(var(--space-md) - var(--space-xs));
 }
 
 .ehome--glow .insight-card__quote blockquote {
   font-size: var(--type-editorial-size);
-  font-weight: var(--type-editorial-weight-insight);
   color: var(--color-text-primary);
 }
 

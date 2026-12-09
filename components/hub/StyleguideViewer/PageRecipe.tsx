@@ -208,12 +208,6 @@ const RULES: { title: string; note: string; rules: Rule[] }[] = [
         uses: ["--type-editorial-size", "--type-editorial-size-md", "--type-editorial-size-sm", "--type-editorial-size-xs", "--type-editorial-weight-xs"],
       },
       {
-        rule: "The Insight of the day's quote on Home is the one serif headline set at 600: 28px Libre Baskerville, semibold, centred on the glow. Nothing else uses the 600 serif.",
-        why: "At the regular weight the quote read lighter than the greeting above it and the button below. 600 makes it the headline of the header without turning it into a newspaper banner, as 700 did.",
-        from: "Home",
-        uses: ["--type-editorial-weight-insight"],
-      },
-      {
         rule: "Numbers in circles are one style everywhere: a 16px numeral in a 28px navy circle, the copy starting 16px past it, and 16px between items.",
         why: "The smallest circle that still holds the numeral comfortably. Larger circles outweighed the copy beside them; smaller numerals were hard to read.",
         from: "Onboarding",
