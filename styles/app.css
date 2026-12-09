@@ -31494,8 +31494,8 @@ ul.north__upload {
 .ehome--mvp .ehome-deadline--dated .ehome-deadline__actions {
   justify-content: space-between;
 }
-/* Each date above its card, outside it, as the heading of its group (8 Dec, the designer): larger
-   than the card's name, in the regular dark text. */
+/* Each date above its card, outside it, as the heading of its group (8 Dec, the designer): 16, in
+   the regular dark text, a step under the card's name (18) so the event leads. */
 .ehome-deadline-group {
   display: flex;
   flex-direction: column;
@@ -31507,7 +31507,7 @@ ul.north__upload {
 .ehome-deadline__day {
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--text-lg);
+  font-size: var(--text-md);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-snug);
   color: var(--color-text-primary);
@@ -31517,6 +31517,11 @@ ul.north__upload {
    divided-item space top and bottom (20), as the moves' cards have. */
 .ehome--mvp :is(.ehome-deadline, .ehome-done__item) {
   padding: var(--space-divided-item) var(--space-card-padding);
+}
+/* The event's name leads its card (8 Dec, the designer): 18, a step above the date over the card
+   (16) and the lines inside it (14). Upcoming and Awaiting Feedback alike, so their titles match. */
+.ehome--mvp :is(.ehome-deadline__name, .ehome-done__title) {
+  font-size: var(--text-lg);
 }
 /* Opened up (8 Dec, the designer): the lines sit a title's distance apart (8), and the buttons are
    their own group, 24 below the copy, as on the moves' cards. */
