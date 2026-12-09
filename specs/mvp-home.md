@@ -334,7 +334,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **The follow-up.** A week after she logs "Not yet, still waiting", a Next Moves card asks "Any news on your pitch?" with Log it.
 - **Week in Review** takes a card in Your Next Moves every week, not only week 1.
 - **No "I".** The Signal Picture card says "…shows where your strengths are…".
-- **Desktop at narrow widths.** Below 1024px wide, the desktop shows the tablet layout (the phone's, wider). *Not yet in the prototype.*
+- **Desktop at narrow widths.** Below 1024px wide, the desktop shows the tablet layout (the phone's, wider). See [Shared behaviour](/specs/mvp-shared).
 
 **Still open:**
 

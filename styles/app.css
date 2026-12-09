@@ -35014,3 +35014,15 @@ body > .success-toast--fly {
   gap: var(--space-sm);
   margin-top: var(--space-sm);
 }
+
+/* Profile: Join an organization, under None, opening the access code's field. */
+.eprof__join,
+.settings-list__join {
+  margin-top: var(--space-sm);
+}
+
+.org-join {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}

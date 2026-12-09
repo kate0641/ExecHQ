@@ -237,7 +237,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **How many, and when.** Three to five picks each morning, in her time zone.
 - **How long a pick stays.** Seven days, unless she saves it; saved ones stay in the Library or Upcoming.
 - **The phone and the desktop.** Drafting a pitch puts it in Upcoming on both, with Continue my draft. Each keeps its own card: full cards on the desktop, short rows on the phone.
-- **Desktop at narrow widths.** Below 1024px wide, the tablet layout. *Not yet in the prototype.*
+- **Desktop at narrow widths.** Below 1024px wide, the tablet layout. See [Shared behaviour](/specs/mvp-shared).
 
 **Still open:**
 

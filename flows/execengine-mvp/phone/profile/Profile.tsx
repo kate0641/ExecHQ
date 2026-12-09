@@ -20,8 +20,9 @@ import { PROFILE_COPY as P } from "@/mock/profile";
 import { conceptHref } from "@/lib/manifest";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
 import { useHome } from "@/flows/execengine-mvp/store";
+import { JoinOrg, leaveOrg, ORG_COPY } from "@/flows/execengine-mvp/org-membership";
 import { saveRoleToday, useRoleToday } from "@/flows/execengine-mvp/north-star";
-import { JOINED } from "@/flows/execengine-mvp/phone/home/home-days";
+import { dayDate, JOINED } from "@/flows/execengine-mvp/phone/home/home-days";
 import { sectionHref } from "@/flows/execengine-mvp/sections";
 
 /**
@@ -135,6 +136,9 @@ export function Profile() {
   const [downloading, setDownloading] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
+  // Her organization: joining with a code, or leaving after she says so.
+  const [leaving, setLeaving] = useState(false);
+  const [orgSaid, setOrgSaid] = useState("");
   const [ended, setEnded] = useState<"deleted" | "signed-out" | null>(null);
   const editButton = useRef<HTMLButtonElement>(null);
   // When the fields close, focus goes back to Edit, once it is on the page again.
@@ -252,19 +256,19 @@ export function Profile() {
         </Row>
       </Group>
 
-      <Group id="eprof-org" heading={C.org.heading}>
+      <Group id="eprof-org" heading={C.org.heading} after={<output className="eprof__said">{orgSaid}</output>}>
         {account.org ? (
           <>
             <Row label={C.org.membership}>
               {account.org.name}
-              <span className="eprof__muted eprof__line">{C.org.joined(fullDate(JOINED))}</span>
+              <span className="eprof__muted eprof__line">{C.org.joined(fullDate(account.org.code ? account.org.joinedOn : JOINED))}</span>
             </Row>
             <Row label={C.accessCode.label}>
               <span className="eprof__code" aria-hidden="true">
-                {C.accessCode.masked(ACCESS_CODE.last4)}
+                {C.accessCode.masked(account.org.code ?? ACCESS_CODE.last4)}
               </span>
-              <span className="u-visually-hidden">{C.accessCode.last4Name(ACCESS_CODE.last4)}</span>
-              <span className="eprof__muted eprof__line">{C.accessCode.from}</span>
+              <span className="u-visually-hidden">{C.accessCode.last4Name(account.org.code ?? ACCESS_CODE.last4)}</span>
+              <span className="eprof__muted eprof__line">{account.org.code ? C.accessCode.fromJoined : C.accessCode.from}</span>
             </Row>
             <Row label={C.org.sees}>
               <span className="eprof__muted">{sentence(account.org.sees)}</span>
@@ -272,11 +276,26 @@ export function Profile() {
             <Row label={C.org.private}>
               <span className="eprof__muted">{sentence(MVP_ORG_NEVER)}</span>
             </Row>
+            <Row
+              label={ORG_COPY.leaveLabel}
+              end={
+                <Button variant="secondary" size="sm" aria-label={ORG_COPY.leaveName(account.org.name)} onClick={() => setLeaving(true)}>
+                  {ORG_COPY.leave}
+                </Button>
+              }
+            >
+              <span className="eprof__muted">{ORG_COPY.leaveBody}</span>
+            </Row>
           </>
         ) : (
           <Row label={C.org.membership}>
             {P.rows.noOrganization}
             <span className="eprof__muted eprof__line">{P.organization.noneLead}</span>
+            <JoinOrg className="eprof__join" today={dayDate(home.day)} onJoined={(name) => {
+                setOrgSaid(ORG_COPY.joined(name));
+                // The form is gone: focus goes to Leave, the group's one button now.
+                window.setTimeout(() => document.querySelector<HTMLElement>(`[aria-label="${ORG_COPY.leaveName(name)}"]`)?.focus(), 50);
+              }} />
           </Row>
         )}
       </Group>
@@ -328,6 +347,23 @@ export function Profile() {
           end("signed-out");
         }}
         onCancel={() => setSigningOut(false)}
+      />
+      <ConfirmDialog
+        open={leaving && Boolean(account.org)}
+        tone="danger"
+        heading={ORG_COPY.leaveHeading(account.org?.name ?? "")}
+        body={ORG_COPY.leaveAsk(account.org?.name ?? "")}
+        confirm={ORG_COPY.leaveConfirm}
+        cancel={ORG_COPY.stay}
+        onConfirm={() => {
+          const name = account.org?.name ?? "";
+          setLeaving(false);
+          leaveOrg();
+          setOrgSaid(ORG_COPY.left(name));
+          // Leave is gone: focus goes to Join an organization, which takes its place.
+          window.setTimeout(() => document.querySelector<HTMLElement>(".eprof__join button")?.focus(), 50);
+        }}
+        onCancel={() => setLeaving(false)}
       />
       <Sheet open={deleting} onClose={() => setDeleting(false)} label={P.delete.heading}>
         <DeletionDetail

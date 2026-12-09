@@ -1312,6 +1312,7 @@ export const PROFILE_TAB_COPY = {
     masked: (last4: string) => `•••• •••• ${last4}`,
     last4Name: (last4: string) => `ending ${last4}`,
     from: "It linked your account to the program when you signed up.",
+    fromJoined: "It linked your account to the program when you joined.",
   },
   data: {
     heading: "Your data",

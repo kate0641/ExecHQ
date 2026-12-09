@@ -55,6 +55,8 @@ Back and forward in the browser move between sections, because each change of se
 
 The prototype draws three sizes. **Desktop** is the web width. **Tablet** and **phone** share one layout: the phone's menu and screens. Tablet is the same design at 820px wide. This is decided: tablet does not get a layout of its own.
 
+**Below 1024px wide, the desktop shows the tablet layout.** A browser window narrower than that gets the phone's menu and screens, wider. In the prototype, Web picked in a window under 1024px shows the tablet; the viewport toggle keeps Web picked, and its Web option says "Under 1024px wide, so it shows the tablet layout". Widen the window and the desktop comes back.
+
 ExecEngine runs in the phone's browser, not as an app. On the phone the page gets only the space between Safari's address bar and its toolbar (670px tall on the prototype's 393×852 frame). Nothing may rely on more than that. Sheets and menus open inside that space.
 
 ### Desktop
@@ -196,7 +198,7 @@ The tablet, phone and desktop read and write the same record, so what she does a
 Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
 
 - **ExecEngine never says "I"**, on any page or in any conversation.
-- **Desktop at narrow widths.** Below 1024px wide, the desktop shows the tablet layout. *Not yet in the prototype.*
+- **Desktop at narrow widths.** Below 1024px wide, the desktop shows the tablet layout.
 
 **Still open:**
 

@@ -31,7 +31,7 @@ const VIEWPORT_WIDTHS: Record<Viewport, string> = {
  * pointer users through the tooltip.
  */
 export function ViewportToggle() {
-  const { selected, viewport, setViewport, locked, lockReason } = useViewport();
+  const { selected, viewport, setViewport, locked, lockReason, narrowReason } = useViewport();
   const [announcement, setAnnouncement] = useState("");
   const hasInteracted = useRef(false);
 
@@ -50,7 +50,9 @@ export function ViewportToggle() {
       description:
         unavailable && lockReason
           ? `Unavailable. ${lockReason}`
-          : VIEWPORT_WIDTHS[option],
+          : option === "web" && narrowReason
+            ? narrowReason
+            : VIEWPORT_WIDTHS[option],
     };
   });
 

@@ -109,7 +109,19 @@ Under the row, a line says what changed: "Moves and follow-ups emails: on." or "
 
 **When she didn't:** one row, Membership: "None", with "You are not part of an organization. This account is yours alone."
 
-Nothing in this group can be changed.
+**Leave the organization** (a member): the last row, "Your account and everything in it stay yours.", with **Leave** ("Leave *organization*").
+
+- It asks first: "Leave *organization*?", "Your account and everything in it stay yours. *Organization* stops counting you in its totals. To join again, you’ll need an access code." **Leave** (a danger button) and **Stay a member**. Stay a member, Escape or a tap outside closes it and nothing changes.
+- Leave takes her out of the organization. The group shows None, and announces "You’ve left *organization*. This account is yours alone." Focus goes to Join an organization.
+
+**Join an organization** (not a member): under None, a button. It opens **Access code** ("From your program’s invitation email."), focused, with **Join** and **Cancel**.
+
+- Empty, Join says "Enter your access code."
+- Join links her to the organization the code belongs to, from today. The group shows it as a member's, with "Joined *today*", the code's last four, and "It linked your account to the program when you joined." It announces "You’ve joined *organization*. It sees only totals for the whole group." Focus goes to Leave.
+- Cancel closes the field and focus returns to the button.
+- In the prototype any code is taken, and it joins the sample program.
+
+Nothing else in this group can be changed.
 
 ### 4.4 Your data
 
@@ -218,6 +230,8 @@ The whole page becomes:
 | First name, last name, email | Save |
 | Title (her role today) | The same Save. Shared with Presence. |
 | Moves and follow-ups email, on or off | The switch |
+| Her organization, from today, and the code's last four | Join |
+| Her organization taken away; her account kept | Leave |
 | Her session ended | Sign out |
 | Her account and everything in it, deleted | Delete my account |
 
@@ -229,7 +243,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 
 - **Sign out asks first.** "Sign out? Next time, we'll email a login code to …", with Stay signed in.
 - **Download your data** holds everything: her answers, statement, signals, drafts, logs and files. A link comes by email when it's ready. *Not yet in the prototype.*
-- **The organization.** She can join one later with a code, and leave one, both in Profile. Leaving keeps her account and everything in it. *Not yet in the prototype.*
+- **The organization.** She can join one later with a code, and leave one, both in Profile. Leaving keeps her account and everything in it.
 
 **Still open:**
 

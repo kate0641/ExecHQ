@@ -26,6 +26,8 @@ export interface Organization {
   sees: string[];
   /** What it never sees. */
   never: string[];
+  /** The last four of the access code she joined with, when she joined from Profile. */
+  code?: string;
 }
 
 export interface Account {

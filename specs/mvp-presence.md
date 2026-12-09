@@ -314,7 +314,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **Events attended** grows from an event she logs (one she went to), or a number she types.
 - **Files.** Everything she adds is read.
 - **The empty Obstacles box** says "… so ExecEngine aims your moves at it first".
-- **Desktop at narrow widths.** Below 1024px wide, the tablet layout. *Not yet in the prototype.*
+- **Desktop at narrow widths.** Below 1024px wide, the tablet layout. See [Shared behaviour](/specs/mvp-shared).
 
 **Still open:**
 
