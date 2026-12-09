@@ -36267,3 +36267,13 @@ body > .success-toast--fly {
   overflow: hidden;
   resize: none;
 }
+
+/* Signal Picture on MVP Presence (9 Dec): the counts take only what three short figures and an arrow
+   need, so the names get the room and mostly sit on one line. */
+.eric-presence--mvp :is(.baseline-list__heads, .baseline-list__row) {
+  grid-template-columns: minmax(0, 1fr) 6.5rem;
+}
+
+.eric-presence--mvp .baseline-list__counts {
+  grid-template-columns: minmax(0, 1fr) var(--space-lg) minmax(0, 1fr);
+}
