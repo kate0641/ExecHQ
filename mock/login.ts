@@ -172,3 +172,43 @@ export const LOGIN_PROVISIONAL = {
 export function looksLikeEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
 }
+
+/**
+ * The MVP's way back in when her main inbox is gone (Eric, 9 December): a code to the backup
+ * email she added in Profile, then a new main email, confirmed by its own code. Without a
+ * backup, the support team checks it's her and moves the account. Nothing says whether her
+ * account has a backup, so no one can find out from Login.
+ */
+export const MVP_RECOVERY_COPY = {
+  lost: {
+    heading: "Can’t get into that inbox?",
+    lede: "If you added a backup email in Profile, we can send a code there. Then you choose a new email to log in with.",
+    send: "Send a code to my backup email",
+    noBackup: "No backup email?",
+    back: "Back to my code",
+  },
+  backupCode: {
+    heading: "Enter the code from your backup email",
+    lede: (email: string) =>
+      `If the account for ${email} has a backup email, we’ve sent a 6-digit code to it. It works for 10 minutes.`,
+    codeLabel: "Type the code from your backup email.",
+  },
+  newEmail: {
+    heading: "Choose your new email",
+    lede: "This becomes the email you log in with. We’ll send a code to it, to make sure it’s yours.",
+    label: "New email",
+    send: "Send a code",
+    same: "That’s the email you can’t get into. Use a different one.",
+  },
+  newCode: {
+    heading: "Confirm your new email",
+    lede: (email: string) => `We’ve sent a 6-digit code to ${email}. It works for 10 minutes.`,
+    codeLabel: "Type the code from the email.",
+  },
+  done: (email: string) => `Logged in. Your email is now ${email}. We’ve let your old address and your backup know.`,
+  support: {
+    heading: "No backup email?",
+    body: "Write to support@execengine.com from any address. Our support team checks details only you would know, then moves your account to a new email. Both addresses are told when it changes.",
+    close: "Close",
+  },
+} as const;

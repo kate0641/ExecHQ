@@ -106,7 +106,7 @@ Behaviour:
 - **The code** is six digits, works for 10 minutes, and works once. A new code stops the old one working.
 - **Send it again** shows "Send it again in *n*s" for the first 30 seconds, then becomes a link. Pressing it sends a new code, clears the boxes, restarts the 30 seconds and announces "Sent again."
 - **Use a different address** goes back to the first screen.
-- **Can’t get into that inbox?** opens the recovery dialog (4.6).
+- **Can’t get into that inbox?** opens the recovery screens (4.6).
 
 The email: subject "Your login code", preview "Here’s the code you asked for." Inside it says "Type this code in ExecEngine to log in:", then the code in two groups of three, then "This code works for 10 minutes and only once. If you didn’t ask for it, you can ignore this email. No one can log in without it." There is no button or link in it.
 
@@ -143,13 +143,36 @@ Opens **Only you see this**, with three lines, each marked with a cross:
 
 ### 4.6 "Can’t get into that inbox?"
 
-"Your account is tied to your personal email so it always stays with you. If you’ve lost access to it, write to us from any address and we’ll check it’s you before moving the account." **Close** closes it.
+Self-service through her backup email, added in Profile (see [Profile](/specs/mvp-profile)), and the support team when she has none. Nothing on any of these screens says whether her account has a backup, so no one can find that out from Login.
 
-In V1 recovery is handled by a person on the support team, who checks she owns the account before changing its address. There is no self-service route.
+**Can’t get into that inbox?**
+
+- "If you added a backup email in Profile, we can send a code there. Then you choose a new email to log in with."
+- **Send a code to my backup email** (full width), then two links: **No backup email?** and **Back to my code** (back to the code screen).
+
+**Enter the code from your backup email**
+
+- "If the account for *her address* has a backup email, we’ve sent a 6-digit code to it. It works for 10 minutes."
+- The code boxes, labelled "Type the code from your backup email.", working as on the code screen: checked at the sixth digit, a wrong code clears them, five wrong tries show "That code has expired".
+- **Send it again** (after 30 seconds) and **No backup email?**
+- The email is **Your recovery code** (in the in-app messages sheet).
+
+**Choose your new email**
+
+- "This becomes the email you log in with. We’ll send a code to it, to make sure it’s yours."
+- One field, **New email**, and **Send a code**. The first screen's two messages apply, and one more: "That’s the email you can’t get into. Use a different one."
+
+**Confirm your new email**
+
+- "We’ve sent a 6-digit code to *the new address*. It works for 10 minutes."
+- The code boxes ("Type the code from the email."), **Send it again** and **Use a different address** (back to Choose your new email).
+- The right code changes her main email, signs her in and goes to Home, announcing "Logged in. Your email is now *the new address*. We’ve let your old address and your backup know." **Your main email changed** goes to both.
+
+**No backup email?** opens a dialog: "Write to support@execengine.com from any address. Our support team checks details only you would know, then moves your account to a new email. Both addresses are told when it changes." **Close** closes it.
 
 ### 4.7 Dialogs
 
-The provider windows, Learn more and the recovery dialog all work the same way:
+The provider windows, Learn more and No backup email? all work the same way:
 
 - A sheet rising from the foot on phone and tablet, and a centred dialog on desktop. At most 85% of the screen's height and 68ch wide.
 - Modal: the page behind is inert. Focus moves into it, Tab stays inside, and focus returns to what opened it on close.
@@ -170,6 +193,10 @@ The provider windows, Learn more and the recovery dialog all work the same way:
 | Code | Resent | Boxes cleared; "Sent again." announced. |
 | Expired | — | Heading, line, Send a new code, Use a different address. |
 | Different account | — | Heading, line, Log in with my email, Start fresh. |
+| Can’t get into that inbox? | — | Heading, line, Send a code to my backup email, No backup email?, Back to my code. |
+| Backup code | As Code | Six boxes; Send it again; No backup email? |
+| New email | Empty / error | New email field; Send a code; message under the field. |
+| New email's code | As Code | Six boxes; Send it again; Use a different address. |
 | Any later screen, phone and tablet | Compact | Dark panel shrunk to a band with the wordmark. |
 | Dialog open | — | Page inert behind it. |
 
@@ -193,6 +220,7 @@ The provider windows, Learn more and the recovery dialog all work the same way:
 
 - **Reads:** her account, by email address or by the address Google or Apple returns.
 - **Writes:** her signed-in session on this device, lasting 30 days with Keep me logged in, or until the browser closes without it.
+- **Through recovery,** her new main email, once its code is right.
 - Nothing else. Signing in does not change anything she has saved.
 
 ---
@@ -205,7 +233,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **Linking Google, Apple and email.** Not in V1. "That's a different account" sends her to the email code.
 - **Keep me logged in** lasts 30 days.
 - **What Login promises about her organization**. "Learn more" says "If you joined through your organization, it sees only totals for the whole group. Never you or your work." in place of "Your employer can't see that you have an account", which the Admin Dashboard's Joined count broke.
-- **Recovery**. An optional backup email in Profile, confirmed by a code. "Can't get into that inbox?" sends a code to the backup, and she sets a new main email; both addresses are told when the main one changes. Without a backup, the support team checks details only she would know and moves the account. *Not yet in the prototype.*
+- **Recovery**. An optional backup email in Profile, confirmed by a code. "Can't get into that inbox?" sends a code to the backup, and she sets a new main email; both addresses are told when the main one changes. Without a backup, the support team checks details only she would know and moves the account.
 
 ---
 
@@ -216,3 +244,4 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **Google and Apple** open a stand-in window, each offering one account that matches and one that doesn't: a work Google account, or Apple's Hide My Email. In the prototype, notes on the stand-ins and on "That's a different account" say what is still to be decided. They are for reviewers and are not in the product. Production uses the providers' real windows, following their brand rules.
 - **Signing in** goes to Home in whatever day the reviewer last picked. Production opens Home with her real account.
 - **Nothing is stored.** Keep me logged in has no effect in the prototype.
+- **Recovery** sends nothing and has no drawn email. Any six digits pass both codes, whether or not a backup was added in Profile. The new email replaces the sample's in this browser; production also sends Your main email changed.

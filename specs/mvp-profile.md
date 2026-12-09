@@ -64,6 +64,7 @@ A card:
 | --- | --- |
 | Name | Her first and last name, or "Add your name" |
 | Email | Her email |
+| Backup email | Her backup email, or "Not added", over "If you can’t get into your main email, we send a code here so you can get back in." Its button is **Add**, or **Change** when she has one. |
 | Current title | Her title, or "Not added" |
 
 Her title is the same "role today" Presence shows on her Positioning Statement. Changing it in one place changes it in the other.
@@ -81,13 +82,31 @@ Her title is the same "role today" Presence shows on her Positioning Statement. 
   - **With errors:** each shows under its field.
   - **Without:** it saves, closes the fields and says "Saved."
   - **With a new email:** her name and title save, but the email doesn't change yet. In place of the fields: **Confirm your new email**, "We’ve sent a 6-digit code to *the new address*. Your email changes once you enter it. The code works for 10 minutes." Then the code boxes ("Type the code from the email."), **Send it again** and **Keep my current email**. Focus goes to the code.
-    - **The right code:** the email changes, and the line says "Saved. Your email is now *the new address*."
+    - **The right code:** the email changes, and the line says "Saved. Your email is now *the new address*. We’ve let your old address know too." The **Your main email changed** email goes to her old address and her backup.
     - **A wrong code:** the boxes clear and "That code doesn’t match. Check the latest email and try again." shows under them.
     - **Send it again:** a new code goes out, and the line says "Sent again."
     - **Keep my current email:** nothing more changes: "Saved. Your email is still *her email*."
 - **Cancel** closes without saving.
 - **Focus** goes back to Edit either way.
 - **A message clears** as soon as she types in its field.
+
+#### The backup email
+
+Optional. If she can't get into her main email, Login sends a code here so she can get back in (see [Login](/specs/mvp-login)). It is edited on its own row, not with Edit.
+
+- **Add** (named "Add a backup email") or **Change** ("Change your backup email") opens one field in place of the row, focused: **Backup email**, "A personal address you can always get into. Not the one you log in with.", holding her backup if she has one. Under it, **Send a code** and **Cancel**, and, if she has one, a **Remove backup email** link.
+- **Send a code** checks the field:
+  - Empty: "Enter an email, or cancel."
+  - Not an email: "Check the email. It should look like name@example.com."
+  - Her main email: "That’s the email you log in with. Use a different one."
+  - The backup she already has: it closes and says "Saved. Nothing changed."
+  - Otherwise: **Confirm your backup email**, "We’ve sent a 6-digit code to *the address*. It’s added once you enter it. The code works for 10 minutes." Then the code boxes ("Type the code from the email."), **Send it again** and **Don’t add it**. Focus goes to the code.
+- **The right code:** it's added: "Saved. Your backup email is *the address*."
+- **A wrong code, Send it again:** as for a new main email.
+- **Don’t add it:** "Your backup email wasn’t changed."
+- **Remove backup email:** it goes at once, with no dialog, since she can add it again: "Removed. Without a backup email, our support team can still help you get back in."
+- **Cancel** closes without a message.
+- **Focus** goes back to Add or Change when it closes. Its messages show on the group's line under Your account.
 
 ### 4.2 Your organization
 
@@ -183,7 +202,11 @@ The whole page becomes:
 | Account | An error | Message under its field. |
 | Account | Saved | "Saved." |
 | Account | New email, waiting for its code | Confirm your new email; code boxes; Send it again, Keep my current email. |
-| Account | New email confirmed | "Saved. Your email is now …" |
+| Account | New email confirmed | "Saved. Your email is now … We’ve let your old address know too." |
+| Backup email | None / added | "Not added", Add / her backup, Change. |
+| Backup email | Editing | Backup email field; Send a code, Cancel; Remove backup email if she has one. |
+| Backup email | Waiting for its code | Confirm your backup email; code boxes; Send it again, Don’t add it. |
+| Backup email | Added / removed | "Saved. Your backup email is …" / "Removed. …" |
 | Account | No name / no title | "Add your name" / "Not added". |
 | Organization | Member / none | As 4.2. |
 | Data | Requested | "Requesting…", held; "Your PDF is being prepared. The link will go to *her email*." |
@@ -196,7 +219,7 @@ The whole page becomes:
 ## 7. Accessibility
 
 - **Headings.** **Profile** is the page's heading on the phone and tablet. Each group is a heading under it. On desktop the logo is level one, so all of these move down a level.
-- **Named buttons.** Edit and Delete say what they act on: "Edit your account", "Delete your account".
+- **Named buttons.** Edit, Delete, Add and Change say what they act on: "Edit your account", "Delete your account", "Add a backup email", "Change your backup email".
 - **The access code's dots** are hidden from screen readers, which hear "ending 7Q2K".
 - **Messages.** Field errors are tied to their fields and announced. "Saved." and the download line are announced politely.
 - **The delete dialog** is modal: Tab stays inside, Escape closes it, and focus returns to Delete.
@@ -217,6 +240,7 @@ The whole page becomes:
 | What | When |
 | --- | --- |
 | First name, last name, email | Save |
+| Backup email | The right code; cleared by Remove backup email |
 | Title (her role today) | The same Save. Shared with Presence. |
 | Her organization, from today, and the code's last four | Join |
 | Her organization taken away; her account kept | Leave |
@@ -232,6 +256,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **No email settings.** ExecEngine's messages are in the web app only: no push, and no email but the codes and links she asks for. The Email group and its Moves and follow-ups switch are gone.
 - **Sign out asks first.** "Sign out? Next time, we'll email a login code to …", with Stay signed in.
 - **Download your data** holds everything: her answers, statement, signals, drafts, logs and files. A link comes by email when it's ready. *Not yet in the prototype.*
+- **Getting back in.** An optional backup email, here, confirmed by a code. If she can't get into her main email, Login sends a code to the backup and she sets a new main one. Without a backup, the support team checks details only she would know and moves the account. Both addresses are told when the main one changes.
 - **The organization.** She can join one later with a code, and leave one, both in Profile. Leaving keeps her account and everything in it.
 
 **Still open:**
@@ -246,4 +271,5 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **Download** makes no file: it only shows "Downloading…".
 - **Sign out and Delete** only change this page. Nothing is signed out or deleted, and Reset this page brings Profile back.
 - **Saving the account** keeps it in this browser only. Production saves it to her account.
-- **The email code.** Any six digits but 000000 confirm a new email, and nothing is sent. Production sends the code to the new address and checks it.
+- **The email code.** Any six digits but 000000 confirm a new email or a backup, and nothing is sent. Production sends the code to the new address and checks it, and sends Your main email changed.
+- **The backup email** is kept in this browser only, apart from the rest of the account.

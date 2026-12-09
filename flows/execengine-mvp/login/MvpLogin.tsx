@@ -20,10 +20,12 @@ import { useStatusBarTone } from "@/lib/device-tone";
 import { MVP_HREF } from "@/flows/execengine-mvp/sections";
 import { conceptHref } from "@/lib/manifest";
 import { MAYA } from "@/mock/account";
+import { loopActions } from "@/lib/loop-store";
 import {
   EMAIL_DELAY_MS,
   LOGIN_COPY as C,
   LOGIN_PROVISIONAL,
+  MVP_RECOVERY_COPY as R,
   PROVIDER_ACCOUNTS,
   RESEND_SECONDS,
   SIGN_IN_CODE,
@@ -52,6 +54,10 @@ import {
  * Google and Apple open a stand-in for their own pickers, which offer
  * the case that matters: a work account, or a hidden relay address.
  *
+ * Can't get into that inbox? sends a code to her backup email, if she added one in Profile, then
+ * she chooses a new email and confirms it with its own code. Without a backup, the support team
+ * moves the account.
+ *
  * A successful sign-in goes to the MVP's Home; New to ExecEngine? goes to the MVP's onboarding.
  * Nothing is sent and nothing is stored.
  */
@@ -60,7 +66,7 @@ const HOME = MVP_HREF;
 const ONBOARDING = conceptHref("execengine-mvp", "onboarding");
 const HEADING = "login-heading";
 
-type Screen = "sign-in" | "inbox" | "expired" | "other-account";
+type Screen = "sign-in" | "inbox" | "expired" | "other-account" | "lost" | "backup-code" | "new-email" | "new-code";
 type SheetId = Provider | "email" | "recovery" | "private" | null;
 
 export function MvpLogin() {
@@ -83,6 +89,9 @@ export function MvpLogin() {
   const [sheet, setSheet] = useState<SheetId>(null);
   const [otherWhy, setOtherWhy] = useState<Provider>("google");
   const [message, setMessage] = useState("");
+  // Getting back in without the main inbox: the new email she chooses.
+  const [newEmail, setNewEmail] = useState("");
+  const [newEmailError, setNewEmailError] = useState<string>();
   const moved = useRef(false);
 
   // Each screen change moves focus to its heading. Not on first paint.
@@ -122,9 +131,18 @@ export function MvpLogin() {
     setScreen("inbox");
   }
 
-  function signIn() {
+  /** A fresh code for one of the recovery steps. */
+  function freshCode(next: Screen) {
+    setCode("");
+    setTries(0);
+    setWrong(false);
+    setResendLeft(RESEND_SECONDS);
+    setScreen(next);
+  }
+
+  function signIn(said: string = C.signedIn) {
     setSheet(null);
-    setMessage(C.signedIn);
+    setMessage(said);
     router.push(HOME);
   }
 
@@ -174,13 +192,10 @@ export function MvpLogin() {
     }
     if (sheet === "recovery") {
       return (
-        <DetailPanel heading={C.recovery.heading} headingId="login-sheet-heading" onClose={() => setSheet(null)}>
-          <p className="detail-panel__body">{C.recovery.body}</p>
-          <Notice tone="explain" label={LOGIN_PROVISIONAL.label}>
-            {LOGIN_PROVISIONAL.recovery}
-          </Notice>
+        <DetailPanel heading={R.support.heading} headingId="login-sheet-heading" onClose={() => setSheet(null)}>
+          <p className="detail-panel__body">{R.support.body}</p>
           <Button variant="secondary" fullWidth onClick={() => setSheet(null)}>
-            {C.recovery.close}
+            {R.support.close}
           </Button>
         </DetailPanel>
       );
@@ -207,12 +222,61 @@ export function MvpLogin() {
     sheet === "email"
       ? C.email.subject
       : sheet === "recovery"
-        ? C.recovery.heading
+        ? R.support.heading
         : sheet === "private"
           ? C.private.heading
           : sheet
             ? C.picker.heading(C.signIn.providers[sheet])
             : "";
+
+  /** The six boxes, as on the inbox screen: a wrong code clears them, and after five it stops working. */
+  function codeBoxes(label: string, onRight: () => void) {
+    return (
+      <div ref={codeBox}>
+        <CodeField
+          label={label}
+          value={code}
+          error={wrong ? C.inbox.wrongCode : undefined}
+          onChange={(value) => {
+            setCode(value);
+            setWrong(false);
+            if (value.length < 6) return;
+            if (isAcceptedCode(value)) {
+              onRight();
+              return;
+            }
+            const used = tries + 1;
+            setTries(used);
+            setCode("");
+            if (used >= WRONG_CODE_TRIES) {
+              setScreen("expired");
+              return;
+            }
+            setWrong(true);
+            codeBox.current?.querySelector("input")?.focus();
+          }}
+        />
+      </div>
+    );
+  }
+
+  /** Send it again, after a short wait, for a recovery code. */
+  function resendLink() {
+    return resendLeft > 0 ? (
+      <span className="login__small">{C.inbox.resendIn(resendLeft)}</span>
+    ) : (
+      <button
+        type="button"
+        className="login__link"
+        onClick={() => {
+          setResendLeft(RESEND_SECONDS);
+          setMessage(C.inbox.resent);
+        }}
+      >
+        {C.inbox.resend}
+      </button>
+    );
+  }
 
   /** What the sheet shows for the current screen. */
   let view: { eyebrow?: string; title: string; description?: string; children: React.ReactNode; footer?: React.ReactNode };
@@ -327,8 +391,108 @@ export function MvpLogin() {
           </p>
           <p className="login__small">
             {C.inbox.nothing}{" "}
-            <button type="button" className="login__link" onClick={() => setSheet("recovery")}>
+            <button type="button" className="login__link" onClick={() => setScreen("lost")}>
               {C.inbox.lostAccess}
+            </button>
+          </p>
+        </>
+      ),
+    };
+  } else if (screen === "lost") {
+    view = {
+      title: R.lost.heading,
+      description: R.lost.lede,
+      children: (
+        <div className="login__buttons">
+          <Button fullWidth onClick={() => freshCode("backup-code")}>
+            {R.lost.send}
+          </Button>
+          <button type="button" className="login__link" onClick={() => setSheet("recovery")}>
+            {R.lost.noBackup}
+          </button>
+          <button type="button" className="login__link" onClick={() => setScreen("inbox")}>
+            {R.lost.back}
+          </button>
+        </div>
+      ),
+    };
+  } else if (screen === "backup-code") {
+    view = {
+      title: R.backupCode.heading,
+      description: R.backupCode.lede(sentTo),
+      children: (
+        <>
+          {codeBoxes(R.backupCode.codeLabel, () => {
+            setNewEmail("");
+            setNewEmailError(undefined);
+            setScreen("new-email");
+          })}
+          <p className="login__actions">
+            {resendLink()}
+            <button type="button" className="login__link" onClick={() => setSheet("recovery")}>
+              {R.lost.noBackup}
+            </button>
+          </p>
+        </>
+      ),
+    };
+  } else if (screen === "new-email") {
+    view = {
+      title: R.newEmail.heading,
+      description: R.newEmail.lede,
+      children: (
+        <form
+          className="login__form"
+          noValidate
+          onSubmit={(event) => {
+            event.preventDefault();
+            const value = newEmail.trim();
+            const problem = !value
+              ? C.signIn.empty
+              : !looksLikeEmail(value)
+                ? C.signIn.malformed
+                : value.toLowerCase() === sentTo.toLowerCase()
+                  ? R.newEmail.same
+                  : undefined;
+            setNewEmailError(problem);
+            if (problem) return;
+            setNewEmail(value);
+            freshCode("new-code");
+          }}
+        >
+          <Input
+            variant="pill"
+            label={R.newEmail.label}
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            value={newEmail}
+            error={newEmailError}
+            onChange={(event) => {
+              setNewEmail(event.target.value);
+              setNewEmailError(undefined);
+            }}
+          />
+          <Button type="submit" fullWidth>
+            {R.newEmail.send}
+          </Button>
+        </form>
+      ),
+    };
+  } else if (screen === "new-code") {
+    view = {
+      title: R.newCode.heading,
+      description: R.newCode.lede(newEmail),
+      children: (
+        <>
+          {codeBoxes(R.newCode.codeLabel, () => {
+            loopActions.updateAccount({ email: newEmail });
+            signIn(R.done(newEmail));
+          })}
+          <p className="login__actions">
+            {resendLink()}
+            <button type="button" className="login__link" onClick={() => setScreen("new-email")}>
+              {C.inbox.otherAddress}
             </button>
           </p>
         </>

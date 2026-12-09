@@ -99,7 +99,7 @@ export const PROFILE_COPY = {
       resend: "Send it again",
       resent: "Sent again.",
       keep: "Keep my current email",
-      changed: (email: string) => `Saved. Your email is now ${email}.`,
+      changed: (email: string) => `Saved. Your email is now ${email}. We’ve let your old address know too.`,
       kept: (email: string) => `Saved. Your email is still ${email}.`,
     },
   },

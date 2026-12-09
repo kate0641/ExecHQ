@@ -9,6 +9,7 @@ import { ConfirmDialog } from "@/components/layout/ConfirmDialog";
 import { DeletionDetail } from "@/components/profile/DeletionDetail";
 import { Button } from "@/components/primitives/Button";
 import { EmailCode } from "@/flows/execengine-mvp/phone/profile/EmailCode";
+import { BackupEmail } from "@/flows/execengine-mvp/backup-email";
 import { Icon } from "@/components/primitives/Icon";
 import { fullDate } from "@/lib/loop";
 import { loopActions, useLoop } from "@/lib/loop-store";
@@ -226,6 +227,7 @@ export function Profile() {
           <>
             <Row label={C.account.name}>{fullName(account) || P.noName}</Row>
             <Row label={C.account.email}>{account.email}</Row>
+            <BackupEmail main={account.email} Row={Row} formClassName="eprof__form" mutedClassName="eprof__muted" lineClassName="eprof__line" saidClassName="eprof__said" onSaid={setSaved} />
             <Row label={C.account.title}>{roleToday || <span className="eprof__muted">{C.account.noTitle}</span>}</Row>
           </>
         )}

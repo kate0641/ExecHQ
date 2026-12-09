@@ -8,6 +8,7 @@ import { ConfirmDialog } from "@/components/layout/ConfirmDialog";
 import { DeletionDetail } from "@/components/profile/DeletionDetail";
 import { Button } from "@/components/primitives/Button";
 import { EmailCode } from "@/flows/execengine-mvp/phone/profile/EmailCode";
+import { BackupEmail } from "@/flows/execengine-mvp/backup-email";
 import { Icon } from "@/components/primitives/Icon";
 import { saveRoleToday, useRoleToday } from "@/flows/execengine-mvp/north-star";
 import { dayDate, JOINED } from "@/flows/execengine-mvp/phone/home/home-days";
@@ -229,6 +230,7 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
             <>
               <Row label={C.account.name}>{fullName(account) || P.noName}</Row>
               <Row label={C.account.email}>{account.email}</Row>
+            <BackupEmail main={account.email} Row={Row} formClassName="eprof__form" mutedClassName="settings-list__muted" lineClassName="settings-list__line" saidClassName="settings-list__said" onSaid={setSaved} />
               <Row label={C.account.title}>{roleToday || <span className="settings-list__muted">{C.account.noTitle}</span>}</Row>
             </>
           )}
