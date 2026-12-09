@@ -32214,6 +32214,22 @@ ul.north__upload {
   border-block-end: 0;
 }
 
+/* Each kind's colour (9 Dec): a 4px line down the card's left edge, drawn inside its rounded corner,
+   and the label tinted to match. */
+.efeed--mvp .efeed__list > .efeed__card--read { --kind: var(--color-kind-read); --kind-soft: var(--color-kind-read-soft); --kind-edge: var(--color-kind-read-edge); }
+.efeed--mvp .efeed__list > .ehome-move--opportunity { --kind: var(--color-kind-pitch); --kind-soft: var(--color-kind-pitch-soft); --kind-edge: var(--color-kind-pitch-edge); }
+.efeed--mvp .efeed__list > .efeed__card--post { --kind: var(--color-kind-post); --kind-soft: var(--color-kind-post-soft); --kind-edge: var(--color-kind-post-edge); }
+.efeed--mvp .efeed__list > .efeed__card--attend { --kind: var(--color-kind-attend); --kind-soft: var(--color-kind-attend-soft); --kind-edge: var(--color-kind-attend-edge); }
+
+.efeed--mvp .efeed__list > .feed-card {
+  box-shadow: inset var(--space-2xs) 0 0 var(--kind, transparent);
+}
+
+.efeed--mvp .efeed__list > .feed-card .feed-card__stamp .badge {
+  border-color: var(--kind-edge, var(--color-border));
+  background-color: var(--kind-soft, transparent);
+}
+
 .efeed--mvp .efeed__more {
   font-weight: var(--weight-regular);
   color: var(--color-text-secondary);
