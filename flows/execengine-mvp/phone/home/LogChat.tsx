@@ -36,7 +36,7 @@ const COPY = {
   done: "Done",
   opening: {
     pitch: "Let’s log how your pitch went. It helps me see what lands, so your next one is stronger.",
-    post: "Let’s log how your post did. It shows me what your network responds to.",
+    post: "Log how your post did. It keeps track of what works & guides how future posts can improve.",
     event: "Let’s log the event while it’s fresh. What you took from it shapes your next moves.",
   } as Record<DoneKind, string>,
   skipped: "That’s fine.",

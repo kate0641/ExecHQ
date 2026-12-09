@@ -38,7 +38,7 @@ const COPY = {
   exampleLabel: "For example:",
   statementLabel: "Your Positioning Statement",
   first: [
-    "Welcome to your first weekly check-in. It’s how I get to know you, so your Next Moves start from a solid base.",
+    "Welcome to your first weekly check-in. It’s how ExecEngine gets to know you, so your Next Moves start from a solid base.",
     "Here’s your Positioning Statement, as you set it:",
   ],
   firstThen: "A few questions about where you are, then some quick ones about how things are going. Skip anything you like.",
