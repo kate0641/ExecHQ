@@ -36149,8 +36149,12 @@ body > .success-toast--fly {
   gap: var(--space-xs);
 }
 
+/* One height whether or not her files can be taken out: each box holds the × (32) from the start,
+   so Update changes what's in a box, never its size. */
 .eric-presence--mvp .fill-file__file {
-  padding: var(--space-sm);
+  box-sizing: border-box;
+  min-block-size: calc(var(--space-xl) + var(--space-xs) * 2 + var(--border-width-thin) * 2);
+  padding: var(--space-xs) var(--space-sm);
   border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-md);
 }
