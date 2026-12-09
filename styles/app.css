@@ -35733,3 +35733,64 @@ body > .success-toast--fly {
   letter-spacing: var(--type-caption-tracking);
   color: var(--color-text-secondary);
 }
+
+/* The Workshop on the design system's roles (9 Dec). Values that were set by hand now come from
+   the spacing and type roles, so the page spaces and sets type the way Home and Insights do. */
+/* Steps are hairline rows: 20px above and below each line, as every divided list. */
+.ework--mvp .ework__step {
+  padding-block: var(--space-divided-item);
+}
+
+.ework--mvp .ework__step:last-child {
+  padding-block-end: 0;
+}
+
+.ework--mvp .ework__builder {
+  padding: var(--space-card-padding);
+}
+
+/* Buttons after a form are their own group: 24px above them, as after a heading. */
+.ework--mvp .ework__go,
+.ework--mvp .ework-draft__revise > .btn {
+  margin-block-start: calc(var(--space-before-actions) - var(--space-sm));
+}
+
+/* What she chose, under a done step: small body text. */
+.ework--mvp .ework__summary {
+  font-family: var(--type-body-sm-font);
+  font-size: var(--type-body-sm-size);
+  font-weight: var(--type-body-sm-weight);
+  line-height: var(--type-body-sm-leading);
+  letter-spacing: var(--type-body-sm-tracking);
+}
+
+/* What's missing reads as every field's error. */
+.ework--mvp .ework__missing {
+  font-family: var(--type-caption-font);
+  font-size: var(--type-caption-size);
+  font-weight: var(--weight-semibold);
+  line-height: var(--type-caption-leading);
+  letter-spacing: var(--type-caption-tracking);
+}
+
+/* The draft: a card's padding, paragraphs a paragraph apart, body text. */
+.ework--mvp .ework-draft__doc {
+  gap: var(--space-paragraph);
+  padding: var(--space-card-padding);
+}
+
+.ework--mvp .ework-draft__doc p {
+  font-family: var(--type-body-font);
+  font-size: var(--type-body-size);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-leading);
+  letter-spacing: var(--type-body-tracking);
+}
+
+/* Notes about the draft (what changed, that it's copied): captions. */
+.ework--mvp :is(.ework-draft__changed, .ework-draft__kept, .ework-draft__for) {
+  font-family: var(--type-caption-font);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-leading);
+  letter-spacing: var(--type-caption-tracking);
+}
