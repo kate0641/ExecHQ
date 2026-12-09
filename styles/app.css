@@ -35353,11 +35353,12 @@ body > .success-toast--fly {
   color: var(--color-text-inverse-muted);
 }
 
-.welcome-pop :is(.gameplan-welcome__heading, .gameplan-welcome__closing) {
+/* Gold for the headlines and each section's name (9 Dec). */
+.welcome-pop :is(.gameplan-welcome__heading, .gameplan-welcome__closing, .gameplan-welcome__name) {
   color: var(--color-headline-on-inverse);
 }
 
-.welcome-pop :is(.gameplan-welcome__lead, .gameplan-welcome__part, .gameplan-welcome__name, .win-pop__close) {
+.welcome-pop :is(.gameplan-welcome__lead, .gameplan-welcome__part, .win-pop__close) {
   color: var(--color-text-inverse);
 }
 
