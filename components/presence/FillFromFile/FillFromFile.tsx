@@ -69,7 +69,7 @@ const isImage = (name: string) => /\.(png|jpe?g|heic|gif|webp)$/i.test(name);
  * yet, it offers to take one and fill in her core strengths and leadership impact from it. With
  * some (from onboarding, which reads them, or added here) it says it filled those in from them,
  * lists them, each a link to it in her Content Library, and offers Update. Updating, each file has
- * an × to take it out and Add another brings in a new one; Save keeps the change, in her Library
+ * an × to take it out and an empty box with a plus after them brings in a new one; Save keeps the change, in her Library
  * too, and fills in again from what's left, and Cancel leaves them as they were. An upload, not a
  * connection: she picks the file.
  *
@@ -159,6 +159,13 @@ export function FillFromFile({ status, files = [], readFrom = "", onChoose, onUp
             ))}
           </ul>
         ) : null}
+        {status === "updating" ? (
+          // After her files, an empty box of the same size with a plus: where another one goes.
+          <button type="button" className="fill-file__add" onClick={pick}>
+            <Icon name="plus" size={20} />
+            <span className="u-visually-hidden">{labels.addAnother}</span>
+          </button>
+        ) : null}
         {status === "empty" ? (
           <div className="fill-file__actions">
             <Button variant="secondary" size="sm" className={["fill-file__choose", demoClass].filter(Boolean).join(" ")} onClick={pick}>
@@ -177,10 +184,6 @@ export function FillFromFile({ status, files = [], readFrom = "", onChoose, onUp
         ) : null}
         {status === "updating" ? (
           <div className="fill-file__actions">
-            <button type="button" className="link link--standalone fill-file__another" onClick={pick}>
-              <Icon name="upload" size={16} />
-              {labels.addAnother}
-            </button>
             <span className="fill-file__end">
               <button type="button" className="link link--standalone fill-file__cancel" onClick={onCancel}>
                 {labels.cancel}

@@ -20977,12 +20977,6 @@ ul.who-box__bullets {
   gap: var(--space-sm) var(--space-md);
 }
 
-.fill-file__another {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2xs);
-}
-
 /* The × after each file's name, so it plainly goes with that file: quiet until pointed at. */
 .fill-file__remove {
   display: grid;
@@ -36141,17 +36135,17 @@ body > .success-toast--fly {
   background: transparent;
 }
 
-.eric-presence--mvp .fill-file__text {
+.fill-file__text {
   align-items: stretch;
 }
 
-.eric-presence--mvp .fill-file__files {
+.fill-file__files {
   gap: var(--space-xs);
 }
 
 /* One height whether or not her files can be taken out: each box holds the × (32) from the start,
    so Update changes what's in a box, never its size. */
-.eric-presence--mvp .fill-file__file {
+.fill-file__file {
   box-sizing: border-box;
   min-block-size: calc(var(--space-xl) + var(--space-xs) * 2 + var(--border-width-thin) * 2);
   padding: var(--space-xs) var(--space-sm);
@@ -36159,7 +36153,7 @@ body > .success-toast--fly {
   border-radius: var(--radius-md);
 }
 
-.eric-presence--mvp .fill-file__remove {
+.fill-file__remove {
   margin-inline-start: auto;
 }
 
@@ -36203,4 +36197,29 @@ body > .success-toast--fly {
 .eric-presence--mvp .presence-col--who .fill-file__top {
   box-sizing: border-box;
   min-block-size: calc(var(--space-lg) + var(--space-card-padding) * 2);
+}
+
+/* While updating, after her files: an empty box of the same size with a plus, the way to add
+   another. The plus is grey until pointed at, as the × is. */
+.fill-file__add {
+  display: grid;
+  box-sizing: border-box;
+  place-items: center;
+  min-block-size: calc(var(--space-xl) + var(--space-xs) * 2 + var(--border-width-thin) * 2);
+  padding: var(--space-xs) var(--space-sm);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.fill-file__add:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-hover);
+}
+
+.fill-file__add:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
