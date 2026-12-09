@@ -36034,7 +36034,7 @@ body > .success-toast--fly {
 
 /* Every card has an edge (9 Dec): neutral cards already carry the stone outline, so the blue cards
    take the same thin line one step darker than their fill. */
-:is(.home-card, .ework__pane, .fill-file, .eprof--mvp .eprof__pointer) {
+:is(.home-card, .ework__pane, .fill-file:not(.eric-presence--mvp .fill-file), .eprof--mvp .eprof__pointer) {
   border: var(--border-width-thin) solid var(--color-border-light-blue);
 }
 
@@ -36125,4 +36125,36 @@ body > .success-toast--fly {
 
 .eric-presence--mvp .past-weeks__item:last-child {
   padding-block-end: 0;
+}
+
+/* Filled in for you on the MVP (9 Dec): a neutral card, white with the stone edge like the cards
+   under it, and each of her files in a small box of its own, full width, icon then name. */
+.eric-presence--mvp .fill-file {
+  padding: var(--space-card-padding);
+  border: var(--border-width-thin) solid var(--color-border);
+  background: var(--color-surface-raised);
+}
+
+.eric-presence--mvp .fill-file__mark {
+  inline-size: auto;
+  block-size: auto;
+  background: transparent;
+}
+
+.eric-presence--mvp .fill-file__text {
+  align-items: stretch;
+}
+
+.eric-presence--mvp .fill-file__files {
+  gap: var(--space-xs);
+}
+
+.eric-presence--mvp .fill-file__file {
+  padding: var(--space-sm);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.eric-presence--mvp .fill-file__remove {
+  margin-inline-start: auto;
 }
