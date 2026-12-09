@@ -39,8 +39,11 @@ export const coverToneOf = (id: string): string | undefined => COVERS[id];
  *   Spotify page, https://open.spotify.com/show/12uwSiaDHpzcFqHbLRNb6c. Someone else's artwork,
  *   not licensed: replace before launch.
  * - mvp-podcast-cover-scope: an abstract painting in yellow and orange, supplied by the designer.
+ * - mvp-podcast-cover-marketing: floating cream cubes and spheres on deep violet, supplied by the
+ *   designer.
  */
 const COVER_ART: Record<string, string> = {
+  "marketing-leaders-podcast": "mvp-podcast-cover-marketing",
   "scope-and-scale": "mvp-podcast-cover-scope",
 };
 

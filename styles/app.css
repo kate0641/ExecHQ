@@ -21904,6 +21904,12 @@ ul.who-box__bullets {
   --cover-art: url("./images/mvp-podcast-cover-scope.webp");
 }
 
+/* The Marketing Leaders podcast's stand-in: floating cream cubes and spheres on deep violet,
+   supplied by the designer. */
+.cover--mvp-podcast-cover-marketing {
+  --cover-art: url("./images/mvp-podcast-cover-marketing.webp");
+}
+
 /* The stand-in's show name, as cover art would carry it. */
 .feed-card__cover-name {
   font-family: var(--font-display);
