@@ -30817,6 +30817,11 @@ ul.north__upload {
     var(--color-insight-glow);
 }
 
+.ehome--glow .ehome__head {
+  align-items: center;
+  text-align: center;
+}
+
 .ehome--glow .ehome__greeting {
   font-family: var(--type-subheading-font);
   font-size: var(--type-subheading-size);
