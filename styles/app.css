@@ -35919,36 +35919,39 @@ body > .success-toast--fly {
     var(--color-presence-glow);
 }
 
-/* The statement in the light blue accent card, edged a step deeper now every light card has an
-   edge (9 Dec); the for-her words, Edit a plain link. */
+/* The statement in a navy card (9 Dec), the page's one Strong card: her sentence and where she's
+   headed in yellow, her role today and Edit in the light words, the eyebrows in the sky step. */
 .mvp-presence .presence-head > .who-box--navy.north-star {
   padding: var(--space-lg) var(--space-card-padding);
   border-radius: var(--radius-card);
-  background: var(--color-surface-feature);
-  color: var(--color-text-on-for-her);
+  background: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
 }
-
 
 .mvp-presence .presence-head .north-star :is(.who-box__heading, .who-box__label),
 .mvp-presence .presence-head .north-star__end > .who-box__label {
-  color: var(--color-eyebrow-on-for-her);
+  color: var(--color-eyebrow-on-inverse);
 }
 
-.mvp-presence .presence-head .north-star :is(.north-star__role, .north-star__role--to, .ns-statement) {
-  color: var(--color-text-on-for-her);
+.mvp-presence .presence-head .north-star .north-star__role {
+  color: var(--color-text-inverse);
+}
+
+.mvp-presence .presence-head .north-star :is(.ns-statement, .north-star__role--to) {
+  color: var(--color-headline-on-inverse);
 }
 
 .mvp-presence .presence-head .north-star .ns-arrow__icon {
-  color: var(--color-text-on-for-her-muted);
+  color: var(--color-text-inverse-muted);
 }
 
 .mvp-presence .presence-head .north-star .link,
 .mvp-presence .presence-head .north-star .link:visited {
-  color: var(--color-text-on-for-her);
+  color: var(--color-text-inverse);
 }
 
 .mvp-presence .presence-head .north-star .link:focus-visible {
-  outline-color: var(--color-text-on-for-her);
+  outline-color: var(--color-focus-inverse);
 }
 
 /* The Presence header centred (9 Dec): the title, the statement's eyebrow, her sentence, Edit under
@@ -36006,7 +36009,7 @@ body > .success-toast--fly {
    the small icon size so the two roles lead (9 Dec). */
 .mvp-presence .presence-head .ns-arrow {
   padding-block-start: var(--space-lg);
-  border-block-start: var(--border-width-thin) solid var(--color-border-on-for-her);
+  border-block-start: var(--border-width-thin) solid var(--color-border-inverse);
 }
 
 .mvp-presence .presence-head .north-star__edit {
@@ -36026,10 +36029,6 @@ body > .success-toast--fly {
 /* Every card has an edge (9 Dec): neutral cards already carry the stone outline, so the blue cards
    take the same thin line one step darker than their fill. */
 :is(.home-card, .ework__pane, .fill-file, .eprof--mvp .eprof__pointer) {
-  border: var(--border-width-thin) solid var(--color-border-light-blue);
-}
-
-.mvp-presence .presence-head > .who-box--navy.north-star {
   border: var(--border-width-thin) solid var(--color-border-light-blue);
 }
 
