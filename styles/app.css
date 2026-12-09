@@ -27,6 +27,12 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* No typographic orphans: the browser rebalances a paragraph's last lines so it never ends on one
+   word alone. :where() keeps it at zero specificity, so a rule that balances a heading wins. */
+:where(p, li, dt, dd, figcaption, blockquote, h1, h2, h3, h4, h5, h6, label, legend) {
+  text-wrap: pretty;
+}
+
 img,
 svg,
 video {
@@ -21989,6 +21995,7 @@ ul.who-box__bullets {
 }
 
 .ehome-move .feed-card__why b {
+  margin-block-end: var(--space-xs);
   color: var(--color-eyebrow);
 }
 
@@ -30945,6 +30952,11 @@ ul.north__upload {
 .ehome--glow .insight-card__why b,
 .ehome--glow .ehome__insight-more {
   color: var(--color-text-primary);
+}
+
+/* Why it fits on Home: 8px from its label to the reason, as on the moves below. */
+.ehome--glow .insight-card__why b {
+  margin-block-end: var(--space-xs);
 }
 
 .ehome--glow .insight-card__why {
