@@ -40,6 +40,10 @@ export const HOME_COPY = {
   remove: "Remove",
   removeName: (name: string) => `Remove ${name} from Upcoming`,
   daysLeft: (n: number) => (n <= 0 ? "Due today" : n === 1 ? "1 day left" : n < 14 ? `${n} days left` : `${Math.floor(n / 7)} weeks left`),
+  /** Upcoming shows its 3 soonest; View all opens the rest in place (8 Dec, the designer). */
+  upcomingShown: 3,
+  upcomingAllName: (n: number) => `View all ${n} upcoming deadlines`,
+  upcomingFewer: "Show fewer",
   completed: "Awaiting Feedback",
   completedEmpty: "Nothing yet. When you send a pitch, publish a post or go to an event, it shows here so you can log how it went.",
   viewAll: "View all",

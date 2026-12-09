@@ -272,7 +272,12 @@ function useMyDeadlines() {
 
 function Deadlines({ date, desk }: { date: string; desk: boolean }) {
   // On the desktop's Home they sit in the side panel.
-  const mine = useMyDeadlines();
+  const all = useMyDeadlines();
+  // On the phone, the 3 soonest, as Awaiting Feedback shows 3; View all opens the rest in place,
+  // since no other page lists them (8 Dec, the designer).
+  const [open, setOpen] = useState(false);
+  const capped = !desk && all.length > C.upcomingShown;
+  const mine = capped && !open ? all.slice(0, C.upcomingShown) : all;
   return (
     <div className="ehome-deadlines">
       <DeadlineList
@@ -285,6 +290,18 @@ function Deadlines({ date, desk }: { date: string; desk: boolean }) {
         onRemove={toggleDeadline}
         labels={{ submitted: C.markSubmitted, submittedName: C.markSubmittedName, remove: C.remove, removeName: C.removeName, empty: C.deadlinesEmpty }}
       />
+      {capped ? (
+        <button
+          type="button"
+          className="link ehome__more ehome-deadlines__all"
+          aria-expanded={open}
+          aria-label={open ? undefined : C.upcomingAllName(all.length)}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? C.upcomingFewer : C.viewAll}
+          <Icon name="chevron" size={16} className={open ? "ehome-deadlines__fewer" : "ehome-deadlines__more"} />
+        </button>
+      ) : null}
     </div>
   );
 }

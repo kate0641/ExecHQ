@@ -32148,7 +32148,8 @@ ul.north__upload {
 }
 
 /* Awaiting Feedback's View all, and the full list it opens. */
-.ehome-done__all {
+.ehome-done__all,
+.ehome-deadlines__all {
   margin-block-start: var(--space-sm);
   padding: 0;
   border: 0;
@@ -32160,6 +32161,14 @@ ul.north__upload {
 
 .ehome-done--all {
   align-self: stretch;
+}
+
+/* Upcoming's View all opens the rest in place, so its chevron points down, and up for Show fewer. */
+.ehome-deadlines__more {
+  transform: rotate(90deg);
+}
+.ehome-deadlines__fewer {
+  transform: rotate(-90deg);
 }
 
 .ehome-done__item .ehome-deadline__actions .link {
