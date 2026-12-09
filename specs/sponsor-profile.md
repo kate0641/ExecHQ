@@ -1,5 +1,7 @@
 # Admin profile — interaction spec
 
+**Superseded on 8 December 2026.** This spec describes a page that is now archived and is kept as history. Build from the ExecEngine MVP's spec instead: [Admin profile](/specs/admin-mvp-profile).
+
 Concept: **Concept 1 — Sections** (status: approved, 2026-10-26). It is written so a developer can build it without the prototype open. Where the prototype fakes something, production behavior is stated under "Prototype versus production". The route is still `/sponsor-profile`; the page was renamed from Sponsor profile on 2026-10-26.
 
 ---

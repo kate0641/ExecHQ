@@ -1,5 +1,7 @@
 # Homepage — interaction spec
 
+**Superseded on 8 December 2026.** This spec describes a page that is now archived and is kept as history. Build from the ExecEngine MVP's spec instead: [Home](/specs/mvp-home).
+
 Approved concept: **Concept 4b — With the weekly check-in**, as of 2026-10-26. It is Concept 4 — Combined (approved 2026-10-06) with one addition: a weekly check-in card in Stay on track (section 4.5). The Briefing card (section 5) was changed on 2026-10-12 to show all three reads with their publishers: the lead in the serif, the other two as small bullets. It is written so a developer can build it without the prototype open. Where the prototype fakes something, production behavior is stated under "Prototype versus production". What changed from Concept 4 is summed up for developers in the handoff note "Homepage: the weekly check-in".
 
 Concepts 1, 2 and 3 were the three ideas Concept 4 was built from. They are not specified here. Concept 4 itself is on the `scratch` branch.

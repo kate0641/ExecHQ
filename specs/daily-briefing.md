@@ -1,5 +1,7 @@
 # Daily Briefing — interaction spec
 
+**Superseded on 8 December 2026.** This spec describes a page that is now archived and is kept as history. Build from the ExecEngine MVP's spec instead: [Insights & Opportunities](/specs/mvp-insights).
+
 Approved concept: **Concept 2 — News app**, as of 2026-10-19, with the web reading pane chosen the same day, and **On Your Radar** added after the reads on 2026-11-18 (3.4a). It is written so a developer can build it without the prototype open. Where the prototype fakes something, production behavior is stated under "Prototype versus production".
 
 Concepts 1 (Front page) and 3 (Annotated) were the other ideas tried for this page. They are kept on the `scratch` branch and are not specified here.

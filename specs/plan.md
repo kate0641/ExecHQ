@@ -1,5 +1,7 @@
 # Plan — interaction spec
 
+**Superseded on 8 December 2026.** This spec describes a page that is now archived and is kept as history. Build from the ExecEngine MVP's spec instead: [Home](/specs/mvp-home) and [Presence & Signal Data](/specs/mvp-presence).
+
 Approved concept: **Concept 3 — Guided check-in**, as of 2026-10-08. It is written so a developer can build it without the prototype open. Where the prototype fakes something, production behavior is stated under "Prototype versus production".
 
 Concepts 1 (Steps forward), 2 (Road forward) and 4 were the other ideas tried for the Plan. They are kept on the `scratch` branch and are not specified here.

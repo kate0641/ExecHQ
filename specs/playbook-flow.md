@@ -1,5 +1,7 @@
 # Playbook flow — interaction spec
 
+**Superseded on 8 December 2026.** This spec describes a page that is now archived and is kept as history. Build from the ExecEngine MVP's spec instead: [Workshop](/specs/mvp-workshop).
+
 Approved concept: **Concept 3 — Interview**, as of 2026-10-19, with the web layout "the page leads" chosen the same day. It is written so a developer can build it without the prototype open. Where the prototype fakes something, production behavior is stated under "Prototype versus production".
 
 This was the "Toolbox artifact flow" until 2026-10-19. Concepts 1 (Guided steps) and 2 (Document workspace) were the other ideas tried. They are kept on the `scratch` branch and are not specified here. What each of the four tools asks, what its draft says and what comes after its outcome are in the builder pages (`/builders/…`); this spec covers how every tool works.

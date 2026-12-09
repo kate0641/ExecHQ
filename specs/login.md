@@ -1,5 +1,7 @@
 # Login — interaction spec
 
+**Superseded on 8 December 2026.** This spec describes a page that is now archived and is kept as history. Build from the ExecEngine MVP's spec instead: [Login](/specs/mvp-login).
+
 Approved concept: **Concept 1 — Open page**, with the welcome from the start of onboarding as of 2026-10-01. It is written so a developer can build it without the prototype open. Where the prototype fakes something, production behavior is stated under "Prototype versus production".
 
 ---

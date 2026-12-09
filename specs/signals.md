@@ -1,5 +1,7 @@
 # Signal Picture — interaction spec
 
+**Superseded on 8 December 2026.** This spec describes a page that is now archived and is kept as history. Build from the ExecEngine MVP's spec instead: [Presence & Signal Data](/specs/mvp-presence).
+
 Approved concept: **Concept 2 — Momentum first**, as of 2026-10-08. It is written so a developer can build it without the prototype open. Where the prototype fakes something, production behavior is stated under "Prototype versus production".
 
 Concepts 1 (How you've grown) and 3 were the other ideas tried for this page. They are kept on the `scratch` branch and are not specified here.
