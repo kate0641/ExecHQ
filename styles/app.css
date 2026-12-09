@@ -36017,3 +36017,8 @@ body > .success-toast--fly {
   width: var(--space-md);
   height: var(--space-md);
 }
+
+/* Where she's headed at the same size as her role today (9 Dec). */
+.mvp-presence .presence-head .north-star__role--to {
+  font-size: inherit;
+}
