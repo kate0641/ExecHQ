@@ -972,7 +972,7 @@ export const INSIGHTS_COPY = {
     saved: "In your Library",
     saveName: (title: string) => `Save to Library: ${title}`,
     /** The one button says what ExecEngine does: a draft is waiting in the Growth Advisor (W2, Kate 3 Dec). */
-    pitch: { Stages: "Draft my proposal", Shows: "Draft my guest pitch", "LinkedIn post": "Draft my reply", Press: "Draft my pitch" } as Record<PitchTarget, string>,
+    pitch: { Stages: "Draft my proposal", Shows: "Draft my pitch", "LinkedIn post": "Draft my reply", Press: "Draft my pitch" } as Record<PitchTarget, string>,
     pitchName: (action: string, title: string) => `${action}: ${title}`,
     /** How well it fits her, in words not a number (option C, Kate 3 Dec). */
     matchWord: (n: number) => (n >= 85 ? "Strong match" : n >= 70 ? "Good match" : "Worth a look"),
