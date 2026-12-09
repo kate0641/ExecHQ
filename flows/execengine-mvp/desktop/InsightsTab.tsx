@@ -159,15 +159,10 @@ export function InsightsTab({
     if (!onList(id)) notify("upcoming");
     onDeadlines((all) => (all.some((d) => d.id === id) ? all.filter((d) => d.id !== id) : [...all, { id, done: false }]));
   };
-  // Drafting a pitch for one with a deadline puts it in Upcoming, marked as started.
-  const draft = (o: Opportunity) => {
-    if (o.deadline)
-      onDeadlines((all) =>
-        all.some((d) => d.id === o.id) ? all.map((d) => (d.id === o.id ? { ...d, drafted: true } : d)) : [...all, { id: o.id, done: false, drafted: true }]
-      );
-    onPitch(o);
-  };
-  const isDrafted = (id: string) => deadlines.some((d) => d.id === id && d.drafted);
+  // The Workshop puts a pitch with a deadline in Upcoming, marked as started, once she drafts it
+  // (as on the phone). Then the button reopens her draft.
+  const draft = (o: Opportunity) => onPitch(o);
+  const isDrafted = (id: string) => deadlines.some((d) => d.id === id && d.drafted) || home.drafts.some((d) => d.opp === id);
 
   /** An opportunity's card in the feed. */
   function oppCard(o: Opportunity, entry?: FeedEntry) {

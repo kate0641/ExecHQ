@@ -152,7 +152,7 @@ An opportunity to pitch: a stage, a show or the press.
   - **Draft my pitch** (the press)
   - It opens the Workshop set up for this opportunity.
 
-**Drafting puts it in Upcoming (desktop).** Drafting a pitch for an opportunity with a deadline puts it in Upcoming, marked as started, and its button then reads **Continue my draft**. The phone doesn’t do this yet; it will (see Decided, and still open).
+**Drafting puts it in Upcoming.** Writing a draft for an opportunity with a deadline puts it in Upcoming, marked as started, on the phone and the desktop. Once she has a draft for it, its button reads **Continue my draft** and opens that draft.
 
 ### 3.6 A post
 
@@ -198,7 +198,7 @@ Saved and Upcoming are the same lists Home and the Library show. A pick saved he
 | A pick | Saved | Save filled and pressed; "In your Library" or "In Upcoming". |
 | A pitch | Deadline under two weeks | Days left; bold on desktop. |
 | A pitch | Due today | "Due today". |
-| A pitch (desktop) | Draft started | Continue my draft. |
+| A pitch | Draft started | Continue my draft. |
 
 ---
 
@@ -236,7 +236,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 
 - **How many, and when.** Three to five picks each morning, in her time zone.
 - **How long a pick stays.** Seven days, unless she saves it; saved ones stay in the Library or Upcoming.
-- **The phone and the desktop.** Drafting a pitch puts it in Upcoming on both, with Continue my draft. Each keeps its own card: full cards on the desktop, short rows on the phone. *Not yet in the prototype.*
+- **The phone and the desktop.** Drafting a pitch puts it in Upcoming on both, with Continue my draft. Each keeps its own card: full cards on the desktop, short rows on the phone.
 - **Desktop at narrow widths.** Below 1024px wide, the tablet layout. *Not yet in the prototype.*
 
 **Still open:**

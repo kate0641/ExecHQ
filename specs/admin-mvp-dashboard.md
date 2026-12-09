@@ -347,7 +347,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 
 - **Disclosure.** The privacy policy covers the career rating counting in the totals. Nothing on the check-in says so.
 - **"Submitted" on both.** The admin sees "Pitches submitted".
-- **Which pitches count.** Every pitch a member marks submitted or logs, deadline or not, out of every pitch she started (saved to Upcoming or drafted). The dashboard's words say so. *Not yet in the prototype:* a pitch with no deadline can't be marked submitted in the member app yet.
+- **Which pitches count.** Every pitch a member marks submitted or logs, deadline or not, out of every pitch she started (saved to Upcoming or drafted). The dashboard's words say so. A pitch with no deadline is marked submitted from its draft in the member's Library.
 - **Drafts.** Rewrite keeps both drafts, so the dashboard counts drafts started.
 - **Active** means she did something in the dates: a check-in, a save, a draft or a log. Opening ExecEngine alone doesn't count.
 - **The Signal Picture.** "Added" is a higher number she entered or a win she added, counted once per signal. Events attended grows from an Attend pick logged as went, or a number she types.

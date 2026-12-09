@@ -2,12 +2,15 @@
 
 import { kindOf } from "@/flows/execengine-mvp/phone/workshop/kinds";
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
 import { ConfirmDialog } from "@/components/layout/ConfirmDialog";
 import { Button } from "@/components/primitives/Button";
+import { Input } from "@/components/form/Input";
+import { VersionHistory } from "@/components/playbook/VersionHistory";
+import { VERSION_COPY } from "@/mock/playbook";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { AddOwn, type OwnItem } from "@/flows/execengine-mvp/desktop/AddOwn";
 import { publisherName } from "@/mock/briefing";
@@ -15,7 +18,7 @@ import { INSIGHTS_COPY, LIBRARY_PANE_COPY, OPPORTUNITIES } from "@/mock/eric";
 import { useAwaiting } from "@/flows/execengine-mvp/phone/home/awaiting";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
 import { dayDate, onDay, type DoneItem } from "@/flows/execengine-mvp/phone/home/home-days";
-import { addOwn, removeOwn, toggleDraft, toggleSaved, useHome, type LogEntry, type SavedDraft } from "@/flows/execengine-mvp/store";
+import { addOwn, markSubmitted, removeOwn, renameOwn, restoreVersion, toggleDraft, toggleSaved, useHome, type LogEntry, type SavedDraft } from "@/flows/execengine-mvp/store";
 import { LogChat, stillWaiting } from "@/flows/execengine-mvp/phone/home/LogChat";
 import { feedItem, type FeedItem } from "@/flows/execengine-mvp/phone/insights/feed";
 import { profileFileId, removeProfileFile, useProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
@@ -49,6 +52,23 @@ export const LIB_COPY = {
   copied: "Copied to your clipboard.",
   remove: "Remove from Library",
   removed: (title: string) => `Removed “${title}” from your Library.`,
+  /** A draft goes back to the Workshop, at its revise step. */
+  continueIt: "Continue in Workshop",
+  continueName: (title: string) => `Continue in Workshop: ${title}`,
+  /** A pitch with no deadline is marked submitted here, as one with a deadline is in Upcoming. */
+  sentIt: "Sent it?",
+  markSubmitted: "Mark as submitted",
+  markSubmittedName: (name: string) => `Mark your pitch to ${name} as submitted`,
+  /** A version she isn't looking at is shown here, over the draft. */
+  showingVersion: (n: number) => `Showing version ${n}.`,
+  /** Her own things can be renamed. */
+  rename: "Rename",
+  renameName: (title: string) => `Rename ${title}`,
+  renameLabel: "Name",
+  renameSave: "Save",
+  renameCancel: "Cancel",
+  renameMissing: "Give it a name.",
+  renamed: (title: string) => `Renamed “${title}”.`,
   /** Asked every time, before anything is removed. */
   ask: {
     heading: (row: Row) =>
@@ -203,6 +223,125 @@ export function useLibraryRows(): Row[] {
       })
     ),
   ];
+}
+
+/** A draft in full, with Mark as submitted when it was for an opportunity, and the versions
+ *  before this one under it: she can look at any, and bring one back. */
+function DraftBody({ draft }: { draft: SavedDraft }) {
+  const home = useHome();
+  const versions = [...(draft.versions ?? []), { title: draft.title, paragraphs: draft.paragraphs, on: draft.at ?? draft.on ?? home.day, what: draft.what }];
+  const latest = versions.length;
+  const [showing, setShowing] = useState(latest);
+  const [said, setSaid] = useState("");
+  const shown = versions[Math.min(showing, latest) - 1];
+  const opp = draft.opp ? OPPORTUNITIES.find((o) => o.id === draft.opp) : undefined;
+  const sent = opp ? home.deadlines.some((d) => d.id === opp.id && d.submitted) : false;
+  return (
+    <>
+      {showing !== latest ? <p className="ework-draft__changed">{LIB_COPY.showingVersion(showing)}</p> : null}
+      <div className="ework-draft__doc">
+        {shown.paragraphs.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+      </div>
+      {opp && !sent ? (
+        <p className="elib-view__sent">
+          {LIB_COPY.sentIt}{" "}
+          <Button
+            variant="secondary"
+            size="sm"
+            aria-label={LIB_COPY.markSubmittedName(opp.name)}
+            // The draft moves to Awaiting Feedback with the pitch; the green bar says so.
+            onClick={() => markSubmitted(opp.id)}
+          >
+            {LIB_COPY.markSubmitted}
+          </Button>
+        </p>
+      ) : null}
+      <output className="u-visually-hidden">{said}</output>
+      {latest > 1 ? (
+        <VersionHistory
+          className="elib-view__versions"
+          versions={versions.map((v, i) => ({ n: i + 1, when: onDay(v.on), what: v.what ?? (i === 0 ? "First draft" : VERSION_COPY.number(i + 1)) }))}
+          showing={Math.min(showing, latest)}
+          onView={setShowing}
+          onRestore={(n) => {
+            restoreVersion(draft.id, n - 1, VERSION_COPY.restoredWhat(n));
+            setShowing(latest + 1);
+            setSaid(VERSION_COPY.restored(n));
+            // The button she pressed is gone: focus goes to the first of the list's buttons.
+            requestAnimationFrame(() => document.querySelector<HTMLElement>(".elib-view__versions button")?.focus());
+          }}
+        />
+      ) : null}
+    </>
+  );
+}
+
+/** Her own file or link, renamed: Rename opens the name in a field, with Save and Cancel. */
+function RenameOwn({ own }: { own: OwnItem }) {
+  const [editing, setEditing] = useState(false);
+  const [name, setName] = useState(own.title);
+  const [tried, setTried] = useState(false);
+  const [said, setSaid] = useState("");
+  // Focus goes to the field as it opens, and back to Rename as it closes: what had it is gone.
+  const box = useRef<HTMLDivElement>(null);
+  const wasEditing = useRef(false);
+  useEffect(() => {
+    if (editing) box.current?.querySelector("input")?.focus({ preventScroll: true });
+    else if (wasEditing.current) box.current?.querySelector("button")?.focus({ preventScroll: true });
+    wasEditing.current = editing;
+  }, [editing]);
+  return <div ref={box}>{renameParts()}</div>;
+  function renameParts() {
+  if (!editing)
+    return (
+      <p className="elib-view__rename">
+        <button type="button" className="link link--standalone" aria-label={LIB_COPY.renameName(own.title)} onClick={() => setEditing(true)}>
+          <Icon name="edit" size={16} />
+          {LIB_COPY.rename}
+        </button>
+        <output className="u-visually-hidden">{said}</output>
+      </p>
+    );
+  return (
+    <form
+      className="elib-view__rename-form"
+      onSubmit={(event) => {
+        event.preventDefault();
+        setTried(true);
+        if (!name.trim()) return;
+        renameOwn(own.id, name.trim());
+        setSaid(LIB_COPY.renamed(name.trim()));
+        setEditing(false);
+      }}
+    >
+      <Input
+        label={LIB_COPY.renameLabel}
+        value={name}
+        onChange={(event) => setName(event.target.value)}
+        error={tried && !name.trim() ? LIB_COPY.renameMissing : undefined}
+      />
+      <div className="who-box__actions">
+        <Button type="submit" size="sm">
+          {LIB_COPY.renameSave}
+        </Button>
+        <Button
+          type="button"
+          variant="secondary"
+          size="sm"
+          onClick={() => {
+            setName(own.title);
+            setTried(false);
+            setEditing(false);
+          }}
+        >
+          {LIB_COPY.renameCancel}
+        </Button>
+      </div>
+    </form>
+  );
+  }
 }
 
 /** Keys that hold no words she would search for. */
@@ -435,16 +574,17 @@ export function rowParts(
   );
 
   if (row.kind === "draft") {
-    body = (
-      <div className="ework-draft__doc">
-        {row.draft.paragraphs.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
-      </div>
-    );
+    body = <DraftBody key={row.draft.id} draft={row.draft} />;
     foot = (
       <>
         {removeButton}
+        <Link
+          className="btn btn--secondary btn--md"
+          href={workshopHref({ draft: row.draft.id, opp: row.draft.opp, from: "library" })}
+          aria-label={LIB_COPY.continueName(row.draft.title)}
+        >
+          {LIB_COPY.continueIt}
+        </Link>
         <Button onClick={() => onCopy(`${row.draft.title}\n\n${row.draft.paragraphs.join("\n\n")}`)}>{LIB_COPY.copy}</Button>
       </>
     );
@@ -522,6 +662,7 @@ export function rowParts(
         ) : null}
         <p className="ehome-takeover__desc">{own.note || A.noNote}</p>
         <p className="elib-view__note">{A.later}</p>
+        <RenameOwn key={own.id} own={own} />
       </>
     );
     foot = (

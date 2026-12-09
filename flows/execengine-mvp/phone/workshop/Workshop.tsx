@@ -17,7 +17,7 @@ import { Icon } from "@/components/primitives/Icon";
 import { OPPORTUNITIES, PITCH_BUILDER as B, PITCH_TARGETS, leadWith, pitchDraft, readNote, revise, type Opportunity, type PitchTarget } from "@/mock/eric";
 import { FORMATS, KIND_DETAILS, KINDS, kindOf, targetOf, type Kind } from "./kinds";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
-import { notify, saveDraft, useHome } from "@/flows/execengine-mvp/store";
+import { markDrafted, notify, saveDraft, saveSteps, useHome, useHomeReady, type WorkshopSteps } from "@/flows/execengine-mvp/store";
 import { SECTIONS, sectionHref } from "@/flows/execengine-mvp/sections";
 import { useDictation } from "@/flows/execengine-mvp/onboarding/shared/useDictation";
 import { VOICE } from "@/flows/execengine-mvp/voice-samples";
@@ -94,6 +94,9 @@ const COPY = {
   paneWait: "It fills as you answer. Your draft appears here.",
   paneReady: "Ready to write.",
   answered: (n: number) => `${n} of 4 steps answered`,
+  /** What made a version, for the Library's list of versions. */
+  firstWhat: "First draft",
+  noteWhat: "Rewritten from your note",
 };
 
 /** Step 3, said for what it's for: a post is her take, a pitch an idea and the story behind it. */
@@ -186,14 +189,42 @@ export function Workshop() {
   const [open, setOpen] = useState(false);
   const [changes, setChanges] = useState<string[]>([]);
   const [note, setNote] = useState("");
-  // A draft she kept, picked up again (`&draft=`, from Home's Finish your pitch): it opens as her
-  // draft, ready to revise. The store arrives after the first paint, so it is shown once it has.
-  const kept = useHome().drafts.find((d) => d.id === params.get("draft"));
+  // A draft she kept, picked up again: from the Library's Continue in Workshop or Home's Finish
+  // your pitch (`&draft=`), or an opportunity she has already drafted for (Continue my draft). It
+  // opens as her draft, ready to revise. The store arrives after the first paint, so it is shown
+  // once it has.
+  const home = useHome();
+  const ready = useHomeReady();
+  const draftId = params.get("draft");
+  const kept = draftId ? home.drafts.find((d) => d.id === draftId) : opp ? home.drafts.find((d) => d.opp === opp.id) : undefined;
   const [picked, setPicked] = useState<string | null>(null);
   if (kept && picked !== kept.id) {
     setPicked(kept.id);
-    setDraft({ id: kept.id, target: kept.target as PitchTarget, title: kept.title, paragraphs: kept.paragraphs, version: 1, for: opp?.name, source: false });
+    const keptFor = OPPORTUNITIES.find((o) => o.id === kept.opp)?.name ?? opp?.name;
+    setDraft({ id: kept.id, target: kept.target as PitchTarget, title: kept.title, paragraphs: kept.paragraphs, version: (kept.versions?.length ?? 0) + 1, for: keptFor, source: false });
     if (!desk) setOpen(true);
+  }
+
+  // The steps she filled in are kept if she leaves before writing, and are there when she comes
+  // back the same way: from the same opportunity, or to a new piece. Not when picking up a draft.
+  const stepsKey = draftId ? null : (opp?.id ?? "new");
+  const [restored, setRestored] = useState(false);
+  const keptSteps = stepsKey ? home.steps[stepsKey] : undefined;
+  if (ready && !restored) {
+    setRestored(true);
+    if (keptSteps) {
+      setTarget(keptSteps.target as Kind | "");
+      setFormat(keptSteps.format);
+      setTheme(keptSteps.theme);
+      setSource(keptSteps.source);
+      setSay(keptSteps.say);
+      setTone(keptSteps.tone);
+      setOwnTone(keptSteps.ownTone);
+      setAudience(keptSteps.audience);
+      setOwnAudience(keptSteps.ownAudience);
+      setActive(keptSteps.active as StepN | 0);
+      setReached(keptSteps.reached as StepN);
+    }
   }
   const noteDictation = useDictation(note, setNote, VOICE.note);
   const builder = useRef<HTMLElement>(null);
@@ -208,6 +239,15 @@ export function Workshop() {
     box.style.height = "";
     if (note) box.style.height = `${box.scrollHeight}px`;
   }, [note]);
+
+  // Kept as she goes, once what was kept before has been put back.
+  useEffect(() => {
+    if (!restored || !stepsKey || draft) return;
+    const now: WorkshopSteps = { target, format, theme, source, say, tone, ownTone, audience, ownAudience, active, reached };
+    const was = home.steps[stepsKey];
+    if (was && JSON.stringify(was) === JSON.stringify(now)) return;
+    saveSteps(stepsKey, now);
+  }, [restored, stepsKey, draft, target, format, theme, source, say, tone, ownTone, audience, ownAudience, active, reached, home.steps]);
 
   const done: Record<StepN, boolean> = {
     1: Boolean(target && format),
@@ -281,7 +321,11 @@ export function Workshop() {
       setActive(0);
       const made: Draft = { id: `draft-${Date.now()}`, target: to, ...written, version: 1, for: opp?.name, source: Boolean(source.trim()) };
       setDraft(made);
-      saveDraft({ id: made.id, target: made.target, title: made.title, paragraphs: made.paragraphs, opp: opp?.id });
+      saveDraft({ id: made.id, target: made.target, title: made.title, paragraphs: made.paragraphs, opp: opp?.id, what: COPY.firstWhat });
+      // Written: the steps aren't kept any more. Drafting a pitch with a deadline puts it in
+      // Upcoming, marked as started, on the phone and the desktop alike.
+      if (stepsKey) saveSteps(stepsKey, null);
+      if (opp?.deadline) markDrafted(opp.id);
       // Saved to her drafts: the green bar at the top of the screen says so.
       notify("drafts");
       if (!desk) setOpen(true);
@@ -304,8 +348,9 @@ export function Workshop() {
       noteRead: Boolean(asked.changes.length || led?.moved),
     };
     setDraft(next);
-    // The Library keeps the latest version.
-    saveDraft({ id: next.id, target: next.target, title: next.title, paragraphs: next.paragraphs, opp: opp?.id });
+    // The Library keeps the latest version, with the earlier ones under it.
+    const keptOpp = home.drafts.find((d) => d.id === next.id)?.opp ?? opp?.id;
+    saveDraft({ id: next.id, target: next.target, title: next.title, paragraphs: next.paragraphs, opp: keptOpp, what: next.changed ? B.changed(next.changed) : COPY.noteWhat });
     setChanges([]);
     setNote("");
   }

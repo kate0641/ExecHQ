@@ -1393,6 +1393,7 @@ export const SUCCESS_TOAST_COPY = {
   upcoming: { message: "Added to Upcoming", link: "See Upcoming" },
   drafts: { message: "Saved to your drafts", link: "Open your drafts" },
   win: { message: "Win added to your Signal Picture", link: "See your Signal Picture" },
+  submitted: { message: "Marked submitted", link: "See Awaiting Feedback" },
 };
 
 /** What ExecEngine is, in Eric's words (2 Dec), back as a modal over the MVP's Home on her first

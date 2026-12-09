@@ -166,7 +166,7 @@ At the top:
 - **Anything else to change?** A box with the mic. Placeholder: "e.g. Lead with the dashboard story". It grows as she types.
 - **Revise the draft:** held until she picks a chip or types a note.
   - It rewrites the draft from the chips and the note together, and adds one to the version. The note can ask for anything: say what to lead with, change the tone, cut a section.
-  - The Library keeps the latest version.
+  - The Library keeps the latest version, with the earlier ones under it ([Library](/specs/mvp-library), Versions).
   - The chips and the box clear.
 
 **At the foot:**
@@ -199,7 +199,13 @@ When she comes from an opportunity's pitch button:
 - **Clears:** everything: where it's going, kind, theme, source, what she wrote in step 3, the tone and the audience.
 - **Then:** reopens step 1. The "Pitching…" line stays.
 
-**The draft names it:** "For The AdTech Measurement Forum". In the Library it is kept with the opportunity.
+**The draft names it:** "For The AdTech Measurement Forum". In the Library it is kept with the opportunity, where she can mark it submitted.
+
+**Upcoming.** Writing the draft puts an opportunity with a deadline in Upcoming, marked as started, on the phone and the desktop alike. Its Pitch button on Insights then reads **Continue my draft**, and opens the draft she wrote.
+
+**Picking up a draft.** From the Library's **Continue in Workshop**, Home's **Finish your pitch**, or **Continue my draft**, the Workshop opens with her draft, ready to revise. Its version number carries on from the Library's.
+
+**Leaving part way.** The steps she has filled in are kept, by where she started (an opportunity, or a new piece), and are there when she comes back the same way. Writing the draft or **Start fresh** clears them.
 
 ---
 
@@ -246,7 +252,9 @@ When she comes from an opportunity's pitch button:
 **Writes:**
 
 - **A draft, saved to her Library** when written: its kind, title, paragraphs, and the opportunity if any.
-- **A revision** replaces it with the latest version.
+- **A revision** replaces it with the latest version; the one before goes under it, with what made it and the day.
+- **The steps she has filled in**, as she goes, by where she started; cleared once the draft is written.
+- **Upcoming:** an opportunity with a deadline, marked as started, once its draft is written.
 - **Rewrite from these** saves a new draft beside the first.
 
 The steps she filled in aren't kept. Leaving the Workshop clears them.
@@ -258,9 +266,9 @@ The steps she filled in aren't kept. Leaving the Workshop clears them.
 Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
 
 - **Rewrite keeps both drafts.** The Admin Dashboard counts drafts started.
-- **Older versions.** She can go back to an earlier version, shown under the draft. *Not yet in the prototype.*
-- **From a pick, on both sizes**, the Workshop opens at step 3 with the listing filled in, and drafting puts the pitch in Upcoming. *Not yet in the prototype.*
-- **Leaving part way.** The steps she filled in are kept. *Not yet in the prototype.*
+- **Older versions.** She can go back to an earlier version, shown under the draft in the Library.
+- **From a pick, on both sizes**, the Workshop opens at step 3 with the listing filled in, and drafting puts the pitch in Upcoming.
+- **Leaving part way.** The steps she filled in are kept.
 - **Start fresh** clears everything, the tone too.
 
 **Still open:**

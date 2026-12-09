@@ -34982,3 +34982,35 @@ body > .success-toast--fly {
   max-width: 28rem;
   margin-inline: auto;
 }
+
+/* The Library's draft: Mark as submitted under it, then its earlier versions.
+   Her own item: Rename, opening the name in a field. */
+.elib-view__sent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+  margin-top: var(--space-md);
+  color: var(--color-text-secondary);
+}
+
+.elib-view__versions {
+  margin-top: var(--space-lg);
+}
+
+.elib-view__rename {
+  margin-top: var(--space-sm);
+}
+
+.elib-view__rename .link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.elib-view__rename-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}

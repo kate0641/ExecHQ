@@ -146,14 +146,14 @@ Newest first:
 
 | Kind | Shows | Actions |
 | --- | --- | --- |
-| Draft | Its paragraphs | Remove from Library · **Copy text** |
+| Draft | Its paragraphs. A draft written for an opportunity adds "Sent it?" with **Mark as submitted**. A draft revised at least once adds **Versions** under it. | Remove from Library · **Continue in Workshop** · **Copy text** |
 | Awaiting Feedback | "Awaiting feedback. Log how it went, and it’s kept here with it." Then **Your draft** (title and paragraphs), when she wrote one for it. | Copy text (if a draft) · **Log what happened** |
 | Logged | **What you logged**: each question and her answer, or "Logged, with every question skipped." Then **Your draft**, if any. | **Copy text** (if a draft) |
 | Saved read | Its standfirst; Why it fits | Remove from Library |
 | Saved opportunity | What it is; Why it fits; its deadline | Remove from Library · **Pitch this** |
 | Saved post idea | Why it fits; "Start from: “…”" | Remove from Library · **Write it** |
 | Saved event | What going gets her; Why it fits; date and place | Remove from Library · **Visit site** |
-| Her file or link | Its file name or link; its tags as chips; her note, or "No note."; "ExecEngine reads what you add, and uses it to shape your moves and drafts." | Remove from Library · **Copy link** (links only) |
+| Her file or link | Its file name or link; its tags as chips; her note, or "No note."; "ExecEngine reads what you add, and uses it to shape your moves and drafts."; **Rename** | Remove from Library · **Copy link** (links only) |
 | Onboarding file | "You added this when you set up ExecEngine. It reads it for what you’ve done, so your statement, your pitches and your Next Moves start from your record. Change your files from your Positioning Statement." | Remove from Library · **Go to your Positioning Statement** |
 
 Things awaiting feedback or logged can't be removed.
@@ -172,6 +172,10 @@ Things awaiting feedback or logged can't be removed.
     - **A saved pick** is unsaved. It shows as not saved on Insights and Home too.
     - **Her file or link** is deleted.
     - **An onboarding file** is taken out of her files. Presence's fill-in box then lists one fewer.
+- **Continue in Workshop** opens the draft in the [Workshop](/specs/mvp-workshop), ready to revise: on the phone the draft opens over the steps; on the desktop it shows beside them. Its name for screen readers is "Continue in Workshop: *title*".
+- **Mark as submitted** (a draft for an opportunity, not yet marked): the pitch goes to Awaiting Feedback with the draft under it, as one with a deadline does from Upcoming. The green bar says "Marked submitted", with **See Awaiting Feedback**. Its name for screen readers is "Mark your pitch to *opportunity* as submitted". This is how a pitch with no deadline is marked submitted.
+- **Versions** lists every version, newest first: what made it ("First draft", "Changed: shorter", "Rewritten from your note", "Version 1, brought back") and "Version *n* · *day*". The one showing says **Showing**; the rest have **View**. Viewing an older one shows it in place of the draft, under "Showing version *n*.", with **Bring this back**. Bringing one back saves it as a new version, so nothing is lost; it announces "Version *n* is back, saved as a new version. Nothing was lost." and focus moves to the list.
+- **Rename** (her own file or link) opens its name in a field, focused, with **Save** and **Cancel**. An empty name says "Give it a name." Save renames it everywhere and announces "Renamed “*title*”."; Cancel puts the name back. Either way, focus returns to Rename.
 
 ---
 
@@ -261,6 +265,9 @@ Under them, with a spark: "ExecEngine reads what you add, and uses it to shape y
 | Something she added (a file or link, name, tags, note, the day) | Add to library |
 | A draft, a saved pick, something she added, or a file, taken out | Remove from Library |
 | A log | Through Log what happened |
+| A pitch marked submitted, and the day | Mark as submitted |
+| An earlier version brought back, as a new version | Bring this back |
+| A new name for her file or link | Rename |
 
 Drafts, saves and files are the same records the Workshop, Insights, Home and Presence use. A change in one shows in all.
 
@@ -273,8 +280,8 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **Remove asks first.** "Remove this draft?" (or file) every time, before anything is deleted.
 - **What a file is for.** Everything she adds is read, and shapes her moves and drafts. The Library's "Later, ExecEngine will read what you add" changes to match.
 - **Copying a logged item** copies the draft only.
-- **Continue in Workshop.** A draft opens in the Workshop at its revise step. Her own items can be renamed. *Not yet in the prototype.*
-- **Older versions** of a draft show under it. *Not yet in the prototype.*
+- **Continue in Workshop.** A draft opens in the Workshop at its revise step. Her own items can be renamed.
+- **Older versions** of a draft show under it.
 - **Removing an onboarding file** takes the file only. What ExecEngine filled in from it stays, and she edits it on Presence.
 - **Search** looks at everything: a draft's full text and her tags.
 

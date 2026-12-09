@@ -216,8 +216,9 @@ function FeedRow({
           {COPY.details}
           <Icon name="chevron" size={16} />
         </button>
+        {/* Once she has drafted a pitch for it, it reopens that draft. */}
         <Link href={workshopHref({ opp: o.id, from: "insights" })} className="btn btn--primary btn--sm" aria-label={F.pitchName(F.pitch[o.pitch], o.name)}>
-          {F.pitch[o.pitch]}
+          {home.deadlines.some((d) => d.id === o.id && d.drafted) || home.drafts.some((d) => d.opp === o.id) ? F.continueDraft : F.pitch[o.pitch]}
         </Link>
       </>
     );
