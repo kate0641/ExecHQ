@@ -1,6 +1,7 @@
 import { WEEK_REVIEW_COPY } from "./week-review";
 import { LISTEN_WATCH, OPPORTUNITIES, PUBLISHER_SITES, READ_FIT, SAMPLE_WIN, type Opportunity } from "@/mock/eric";
 import { publisherName, TODAYS_READS } from "@/mock/briefing";
+import { monthDay } from "@/components/dates";
 
 /**
  * Erik Lite's Home on four days: Day 1, the day after onboarding; Day 3; Day 7,
@@ -87,11 +88,11 @@ export const shortDay = (iso: string) => {
   const d = new Date(`${iso}T00:00:00Z`);
   return `${SHORT_DAYS[d.getUTCDay()]}, ${SHORT_MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`;
 };
-/** Any day of her first weeks as a date: Day 2 → "Fri, Dec 4". */
+/** Any day of her first weeks as a date, in the short form since it is always recent: Day 2 → "Dec 4". */
 export const onDay = (n: number) => {
   const d = new Date(`${START}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + n - 1);
-  return shortDay(d.toISOString().slice(0, 10));
+  return monthDay(d.toISOString().slice(0, 10));
 };
 
 export function dayDate(day: Day): string {
