@@ -36238,3 +36238,17 @@ body > .success-toast--fly {
 .eric-presence--mvp .presence-col--who .fill-file__text {
   gap: var(--space-md);
 }
+
+/* Core Strengths: her strengths 16 under the line that introduces them, 8 apart each way. */
+.eric-presence--mvp .presence-col--who .who-box__sub + .eric-section__chips {
+  margin-block-start: calc(var(--space-card-padding) - var(--space-xs) - var(--space-2xs));
+}
+
+.eric-presence--mvp .presence-col--who .eric-section__chips {
+  gap: var(--space-xs);
+}
+
+/* Leadership Impact: the first result 16 under where it came from. */
+.eric-presence--mvp .presence-col--who .who-box__proof:first-child {
+  padding-block-start: calc(var(--space-card-padding) - var(--space-xs));
+}
