@@ -61,7 +61,6 @@ Each figure maps to something the member app records:
 6. **Four cards:** Putting it into practice across the full width, then Staying with it, Showing up in the world and Getting started (3.4 to 3.7).
 7. **Still to join**, with the cohort's code (3.8).
 8. **The footer paragraph** (3.9).
-9. **The assistant bar**, floating at the foot of the window (section 8).
 
 ### 3.1 The header band
 
@@ -243,7 +242,7 @@ If this Monday's update hasn't arrived, the page shows the one before and says s
 
 ## 6. Privacy rules
 
-These are the promise participants are given, in their Profile: what the organization sees is "Totals for the whole group, refreshed weekly", and it never sees "your name, email and role" or "your Positioning Statement, drafts, pitches and Signal Picture". The rules hold on the page, in the export and in the assistant.
+These are the promise participants are given, in their Profile: what the organization sees is "Totals for the whole group, refreshed weekly", and it never sees "your name, email and role" or "your Positioning Statement, drafts, pitches and Signal Picture". The rules hold on the page and in the export.
 
 1. **The minimum is 10.** Below 10 active in the dates chosen, only Joined shows (5.3).
 2. **Signals below 10 are held back** and named together in a fixed order (3.6). A podcast or a press mention is public and could be searched for.
@@ -264,7 +263,7 @@ These are the promise participants are given, in their Profile: what the organiz
 
 The **Export** menu, beside the dates, has two items.
 
-- **PDF** prints the page. The dates, Export, the assistant bar and the code are left out. The dates are said in words in the header. The export holds the figures, never the means of joining.
+- **PDF** prints the page. The dates, Export and the code are left out. The dates are said in words in the header. The export holds the figures, never the means of joining.
 - **CSV** downloads the figures as a spreadsheet, one row per figure. Columns: Figure, Value, Out of, Since a week ago, Covers, As of, What it counts, Note.
   - **Rows:** the seven figures in section 2, then "Added to their Signal Picture (any signal)", then one "Signal Picture: *signal*" row for each of the six.
   - **A hidden figure** stays hidden, with the reason in Note. A held-back signal reads "Fewer than 10".
@@ -272,23 +271,7 @@ The **Export** menu, beside the dates, has two items.
 
 ---
 
-## 8. The assistant
-
-A floating bar at the foot of the window: "**Your cohort** · Ask about your cohort". Pressing it opens a card over a soft scrim.
-
-- **It opens on** "What would you like to know?", with three suggestions:
-  - "What should I tell my leadership about what they’re sending?"
-  - "Draft a two-line update for my CHRO"
-  - "What can I do to get more people set up?"
-- **Its rule**, stated in the card: "Answers come from your cohort’s totals only, never about one person, and only once 10 or more are active."
-- **It answers** from the cohort's totals for the dates chosen, in the page's own words.
-- **A question about a person** ("who", "which participants", "names") gets: "Nothing here is about any one person. That promise is why leaders use ExecEngine honestly." and then how many have joined.
-- **Below the minimum** it says only how many joined: "There’s more to say once 10 or more are active, so no figure can point to one person."
-- **New chat** clears the conversation. Escape, the scrim or the close button shut the card and return focus to the bar. While it is open, the page behind is inert.
-
----
-
-## 9. States
+## 8. States
 
 | What | State | What shows |
 | --- | --- | --- |
@@ -303,11 +286,10 @@ A floating bar at the foot of the window: "**Your cohort** · Ask about your coh
 | A week in the trend | Under 10 | A gap. |
 | A figure | Direction | Arrow and words under it. |
 | Code | Open / new code made / closed | As 3.8.1. |
-| Assistant | Closed / open / answering | Bar; card with suggestions; the answer. |
 
 ---
 
-## 10. Accessibility
+## 9. Accessibility
 
 - **Headings.** The cohort's name is level 1. Each card's heading, How their career feels included, is level 2. The code's heading is level 3.
 - **Figures are text.** Rings, bars, the chain and the trend are hidden from screen readers, which hear the figure, a sentence or a table.
@@ -316,11 +298,11 @@ A floating bar at the foot of the window: "**Your cohort** · Ask about your coh
 - **Focus** is visible on every control. When the setup changes screen, focus moves to the new heading.
 - **Announcements.** Picking dates, copying the code, making a new code and closing the cohort are announced politely.
 - **Contrast.** Text 4.5:1 and non-text 3:1, including the lightest bar parts against their track.
-- **Motion.** The assistant card, the picker and the page's opening animation respect `prefers-reduced-motion`.
+- **Motion.** The picker and the page's opening animation respect `prefers-reduced-motion`.
 
 ---
 
-## 11. Data
+## 10. Data
 
 **Reads**, for the admin's cohort:
 
@@ -341,7 +323,7 @@ Nothing about any one participant is sent to this page. Totals and the minimum m
 
 ---
 
-## 12. Decided, and still open
+## 11. Decided, and still open
 
 Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
 
@@ -353,6 +335,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **The Signal Picture.** "Added" is a higher number she entered or a win she added, counted once per signal. Events attended grows from an Attend pick logged as went, or a number she types.
 - **The weekly update** arrives by 6 AM Monday in the organization's time zone, and counts as late after noon.
 - **Small counts** show at any size once 10 are active.
+- **No assistant.** The "Ask about your cohort" bar is cut. The dashboard has no chat.
 
 **Still open:**
 
@@ -368,6 +351,5 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 | Figures are worked out from the archived dashboard's sample cohorts, in proportion. The dates are autumn 2026, not the member MVP's December. | Figures come from the weekly update. |
 | Career answers are a sample. | They come from participants' weekly check-ins. |
 | The dock's Update late switch, or `?late=1`, shows the late state. | Shown when this Monday's update hasn't arrived. |
-| The assistant answers its suggestions and refuses "who" questions. Anything else gets "This prototype answers the suggested questions." | It answers any question from the totals, under the same rules. |
 | PDF uses the browser's print. CSV is built in the page. | The same, or a server-made file with the same content. |
 | A new code or a closed cohort lasts until the dock's cohort changes. | Stored. |

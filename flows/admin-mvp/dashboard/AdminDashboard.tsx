@@ -47,7 +47,6 @@ import {
   type DateRange,
 } from "@/mock/enterprise";
 import { downloadCsv } from "../downloadCsv";
-import { CohortConcierge } from "./CohortConcierge";
 import { useCohort, useShownCohortId, type CohortControls } from "../useCohort";
 
 const C = C1_COPY;
@@ -558,8 +557,6 @@ function Dashboard({ controls, headingRef }: { controls: CohortControls; heading
             {M.footer(mvpComparesWeeks(cohort, window), SPONSOR_PERSON.org)}
           </p>
         </footer>
-
-        <CohortConcierge cohort={cohort} window={window} />
       </div>
     </>
   );
