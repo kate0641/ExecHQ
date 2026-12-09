@@ -30851,6 +30851,11 @@ ul.north__upload {
   display: none;
 }
 
+/* The label and the quote read as one; the source line stands a step apart below. */
+.ehome--glow .insight-card__quote {
+  gap: var(--space-md);
+}
+
 .ehome--glow .insight-card__quote blockquote {
   font-size: var(--type-editorial-size);
   color: var(--color-text-primary);
