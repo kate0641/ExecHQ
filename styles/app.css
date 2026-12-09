@@ -32252,6 +32252,12 @@ ul.north__upload {
   box-shadow: inset var(--space-2xs) 0 0 var(--kind, transparent);
 }
 
+/* The card's padding starts from the colour line, not the card's edge, so the content keeps its
+   full 16px of room beside the line. */
+.efeed--mvp .efeed__list > .feed-card > .feed-card__body {
+  padding-inline-start: calc(var(--space-card-padding) + var(--space-2xs));
+}
+
 /* The kind's label is a colour dot and the word, with no box (9 Dec): a pill read as a button, since
    every button is a pill. The dot matches the card's left line; the word names the kind. The same
    label marks a draft's kind in the Workshop (.badge--kind, with a .kind--<name> class). */
