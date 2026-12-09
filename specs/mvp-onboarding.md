@@ -305,6 +305,7 @@ The first time, it also starts her signals afresh and starts her on Day 1, with 
 - **Leaving part way.** If she leaves after making her account but before Ready to Go, what does she see next time? Back on the step she left, or on Home with no statement?
 - **Her title in the statement.** A title she types in capitals ("Director of Operations") comes back lower-cased ("a director of operations"). Should her own words stay exactly as she wrote them?
 - **Invite code rules.** What makes a code valid, and does a code expire or run out?
+- **Boards in go deeper.** The 12-month question's example is "Named to one board, keynote at one major conference", and ExecEngine has a reply for answers about boards. Boards were taken out of the product on 18 November, because members aren't part of them. Should the example and the reply change?
 - **What the files are read for.** The prototype takes one line from the resume ("fourteen years in operations, the last five leading teams"). What production reads from a resume or LinkedIn screenshots, and what it puts in the statement, is not decided.
 
 ---
