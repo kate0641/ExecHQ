@@ -13,14 +13,20 @@ import { VOICE } from "@/flows/execengine-mvp/voice-samples";
 import { AGENT_QUESTIONS, type OpenQuestion } from "@/flows/execengine-mvp/onboarding/deeper-questions";
 import { useNorthStar } from "@/flows/execengine-mvp/north-star";
 import { answersOn, saveCheckIn, savePartial, useCheckIns, type Rating } from "./check-in-store";
+import { Input } from "@/components/form/Input";
+import { Button } from "@/components/primitives/Button";
+import { saveSignalReport, useSignalReports } from "@/flows/execengine-mvp/signal-reports";
+import { useSignalNumbers } from "@/flows/execengine-mvp/desktop/signal-numbers";
+import { SIGNAL_DATA_COPY } from "@/mock/eric";
 
 /**
  * Erik Lite's weekly check-in, from Your Next Moves on Home. A chat, in the drawer
  * the advisor uses elsewhere. ExecEngine says back her Positioning Statement, then asks Eric's four
  * questions, the ones I can't decide asks in onboarding, each with its example. Anything she has
  * answered before comes back as she said it: does she still feel aligned, or has
- * something changed. Then three quick ratings (her
- * career, then the best thing she did this week in her words, then ExecEngine) and anything else she wants to say. Every step can be
+ * something changed. Then the quick ones (her
+ * career, then the best thing she did this week in her words, then whether any of her numbers moved,
+ * then ExecEngine) and anything else she wants to say. Every step can be
  * skipped; what she skips of the four, it tells her where to find later. What she says is kept,
  * and steers her next week of moves. It comes round every 7 days.
  */
@@ -76,6 +82,20 @@ const COPY = {
     example: "Posted my first LinkedIn piece, and two people I don’t know reached out",
     thanks: "That’s worth celebrating. Next week’s moves will build on it.",
   },
+  /** One quick step a week for her Signal Picture: the numbers only she can give. */
+  signals: {
+    ask: "Have any of your numbers moved this week? Followers, podcasts, talks, articles, events or press.",
+    yes: "Yes, update them",
+    no: "No change",
+    // Her own words, so "my" is hers.
+    said: "Updated my numbers.",
+    how: "Type what each one is now. Leave any that haven’t moved.",
+    now: (n: number | null) => (n === null ? "Not added yet" : `Was ${n.toLocaleString("en-US")}`),
+    formLabel: "Your numbers",
+    save: "Save my numbers",
+    noChange: "Fine. Your Signal Picture stays as it is.",
+    saved: "Saved. Your Signal Picture is up to date.",
+  },
   feedback: "Anything else on your mind? Feedback on ExecEngine, or anything about your week. Type it below, or skip.",
   thanksFeedback: "Thank you. That goes straight into how your moves are chosen each week.",
   wrap: "Thanks, Maya. All of this is saved, and it’ll steer your moves for the next week.",
@@ -96,6 +116,7 @@ type Step =
   | { kind: "confirm"; question: OpenQuestion; said: string }
   | { kind: "rate"; id: RatingId; ask: string }
   | { kind: "win" }
+  | { kind: "signals" }
   | { kind: "feedback" };
 
 type Asked = { ask: string; example?: string; topic?: string; said?: string };
@@ -111,8 +132,8 @@ function stepsFrom(known: Record<string, string>): Step[] {
     ...AGENT_QUESTIONS.map((question): Step =>
       known[question.id] ? { kind: "confirm", question, said: known[question.id] } : { kind: "open", question }
     ),
-    // How she feels about her career, the best thing she did this week, then ExecEngine.
-    ...COPY.ratings.flatMap((r, i): Step[] => [...(i === 1 ? [{ kind: "win" } as Step] : []), { kind: "rate", id: r.id, ask: r.ask }]),
+    // How she feels about her career, the best thing she did this week, her numbers, then ExecEngine.
+    ...COPY.ratings.flatMap((r, i): Step[] => [...(i === 1 ? [{ kind: "win" } as Step, { kind: "signals" } as Step] : []), { kind: "rate", id: r.id, ask: r.ask }]),
     { kind: "feedback" },
   ];
 }
@@ -139,6 +160,12 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
   // The step being asked; steps.length is the end; -1 is ExecEngine talking.
   const [at, setAt] = useState(-1);
   const [updating, setUpdating] = useState(false);
+  // Her numbers, open under the question once she says some have moved.
+  const [numbersOpen, setNumbersOpen] = useState(false);
+  const [numbers, setNumbers] = useState<Record<string, string>>({});
+  const reportsFor = north ? "onboarded" : "sample";
+  const signals = useSignalNumbers(north);
+  const mine = useSignalReports(reportsFor);
   const [draft, setDraft] = useState("");
   const dictation = useDictation(draft, setDraft, VOICE.checkIn);
   // Closed part way today: it picks up on the step she left, with what she had said.
@@ -186,6 +213,7 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
     if (step.kind === "confirm") return [{ question: COPY.before(step.question.topic, step.said) }];
     if (step.kind === "rate") return [{ question: { ask: step.ask } }];
     if (step.kind === "win") return [{ question: { ask: COPY.win.ask, example: COPY.win.example } }];
+    if (step.kind === "signals") return [{ question: { ask: COPY.signals.ask } }];
     return [{ question: { ask: COPY.feedback } }];
   }
 
@@ -199,7 +227,7 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
     }
     // The ratings start with a line of their own.
     reached.current = i;
-    const intro = list[i].kind === "rate" && list[i - 1]?.kind !== "rate" && list[i - 1]?.kind !== "win" ? [COPY.ratingsIntro] : [];
+    const intro = list[i].kind === "rate" && !["rate", "win", "signals"].includes(list[i - 1]?.kind ?? "") ? [COPY.ratingsIntro] : [];
     advisor([...before, ...intro, ...linesFor(list[i])], () => setAt(i));
   }
 
@@ -279,6 +307,7 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
     const i = at;
     setAt(-1);
     setUpdating(false);
+    setNumbersOpen(false);
     ask(steps, i + 1, [reply]);
   }
 
@@ -312,6 +341,19 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
       });
       return;
     }
+    if (step.kind === "signals") {
+      you(label);
+      if (label === COPY.signals.no) return next(COPY.signals.noChange);
+      // Some have moved: the fields open under ExecEngine's line.
+      setAt(-1);
+      advisor([COPY.signals.how], () => {
+        setNumbersOpen(true);
+        setAt(at);
+        // Into the first field, so she can type straight away.
+        window.setTimeout(() => document.querySelector<HTMLInputElement>(".check-in-chat__numbers input")?.focus(), 0);
+      });
+      return;
+    }
     if (step.kind === "rate") {
       you(label);
       ratings.current[step.id] = label as Rating;
@@ -324,7 +366,7 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
   function send(text: string) {
     const said = text.trim();
     if (!said || typing || !step) return;
-    if (step.kind === "rate") return;
+    if (step.kind === "rate" || step.kind === "signals") return;
     you(said);
     if (step.kind === "feedback") {
       feedback.current = said;
@@ -337,6 +379,28 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
     answers.current[step.question.id] = said;
     if (step.kind === "confirm") return next(COPY.updated);
     return next(step.question.react?.(said) ?? COPY.kept[0]);
+  }
+
+  /** Her numbers, saved as Presence saves them: where she started stays, and what went up is said. */
+  function saveNumbers() {
+    const gains: { label: string; by: string; now: string }[] = [];
+    let changed = 0;
+    for (const sig of signals) {
+      const typed = (numbers[sig.id] ?? "").replace(/[^\d]/g, "");
+      if (!typed) continue;
+      const now = Number(typed);
+      if (now === sig.now) continue;
+      if (sig.now !== null && now > sig.now) gains.push({ label: sig.label, by: (now - sig.now).toLocaleString("en-US"), now: now.toLocaleString("en-US") });
+      saveSignalReport(reportsFor, sig.id, { now, start: mine[sig.id]?.start ?? (sig.now === null ? now : undefined) });
+      changed++;
+    }
+    setNumbers({});
+    // Saved with nothing new is the same as no change.
+    you(changed ? COPY.signals.said : COPY.signals.no);
+    if (!changed) next(COPY.signals.noChange);
+    else next(gains.length ? `${SIGNAL_DATA_COPY.goodJob} ${SIGNAL_DATA_COPY.justGrew(gains)} ${COPY.signals.saved}` : COPY.signals.saved);
+    // The form goes, so focus moves to the next question's answers once they are there.
+    window.setTimeout(() => document.querySelector<HTMLElement>(".check-in-chat .north-agent__replies button")?.focus(), reduced() ? 50 : TYPING_MS + 100);
   }
 
   function finish() {
@@ -355,7 +419,9 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
           ? RATINGS.map((label) => ({ label }))
           : step.kind === "confirm" && !updating
             ? [{ label: COPY.stillTrue }, { label: COPY.update }]
-            : [];
+            : step.kind === "signals" && !numbersOpen
+              ? [{ label: COPY.signals.yes }, { label: COPY.signals.no }]
+              : [];
   // Every question can be skipped: a text link under its answers, as in onboarding's Go deeper.
   const skippable = Boolean(!typing && !ended && step);
   // The box takes her words for an open question, an update, or anything else on her mind.
@@ -428,8 +494,33 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
                         <QuickReplies label="Answers" replies={replies} onChoose={choose} />
                       </div>
                     ) : null}
+                    {step?.kind === "signals" && numbersOpen && !typing ? (
+                      <form
+                        className="check-in-chat__numbers"
+                        aria-label={COPY.signals.formLabel}
+                        onSubmit={(event) => {
+                          event.preventDefault();
+                          saveNumbers();
+                        }}
+                      >
+                        {signals.map((sig) => (
+                          <Input
+                            key={sig.id}
+                            label={sig.label}
+                            inputMode="numeric"
+                            autoComplete="off"
+                            hint={COPY.signals.now(sig.now)}
+                            value={numbers[sig.id] ?? ""}
+                            onChange={(event) => setNumbers((all) => ({ ...all, [sig.id]: event.target.value }))}
+                          />
+                        ))}
+                        <Button type="submit" size="sm">
+                          {COPY.signals.save}
+                        </Button>
+                      </form>
+                    ) : null}
                     {skippable ? (
-                      <div className="north-agent__pick-actions" key={`skip-${at}-${updating}`}>
+                      <div className="north-agent__pick-actions" key={`skip-${at}-${updating}-${numbersOpen}`}>
                         <button type="button" className="link north-agent__skip" onClick={() => choose(COPY.skip)}>
                           {COPY.skip}
                         </button>

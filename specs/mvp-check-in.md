@@ -2,7 +2,7 @@
 
 ExecEngine MVP, written 8 December 2026 from the built prototype ([open it](/execengine-mvp/home)). Open it from Home on Day 1 or Day 7, under **Start my check-in**.
 
-The weekly check-in is a short chat with ExecEngine, once every seven days, counted from the last one she had. ExecEngine says back her Positioning Statement. It asks the four questions from onboarding's go deeper, or checks the answers she gave before. Then come three quick ones: how she feels about her career, the best thing she did that week, and how she feels about ExecEngine. Last, anything else on her mind. Everything she says is kept and steers her next week of moves.
+The weekly check-in is a short chat with ExecEngine, once every seven days, counted from the last one she had. ExecEngine says back her Positioning Statement. It asks the four questions from onboarding's go deeper, or checks the answers she gave before. Then come four quick ones: how she feels about her career, the best thing she did that week, whether any of her numbers moved, and how she feels about ExecEngine. Last, anything else on her mind. Everything she says is kept and steers her next week of moves.
 
 Home, Presence and the shared pieces (the mic, what is kept between visits) are in [Home](/specs/mvp-home), [Presence](/specs/mvp-presence) and [Shared behaviour and navigation](/specs/mvp-shared). The four questions and ExecEngine's replies to them are the same ones as onboarding's go deeper, in [Onboarding](/specs/mvp-onboarding).
 
@@ -97,7 +97,7 @@ Each one is asked in one of two ways.
   - **Still aligned**: the answer stays as it was. ExecEngine says one of "Good. It stays as it is.", "Noted, nothing’s changed there." or "Great, still on track then."
   - **Something’s changed**: ExecEngine asks "What’s changed? Say it in your own words." She types or speaks it, and it replaces the old answer. ExecEngine says "Got it. It’s updated, and your moves will follow it."
 
-The box only takes her words when an answer in words is wanted. That covers an open question, after "Something’s changed", the best thing this week, and anything else on her mind. At other times Send and the mic are held.
+The box only takes her words when an answer in words is wanted, and is held while her numbers are open. That covers an open question, after "Something’s changed", the best thing this week, and anything else on her mind. At other times Send and the mic are held.
 
 ### 3.3 The quick ones
 
@@ -115,7 +115,15 @@ ExecEngine says "Now a few quick ones." and asks, in order:
 - She answers in her words.
 - ExecEngine says "That’s worth celebrating. Next week’s moves will build on it."
 
-**3. "And how are you feeling about ExecEngine so far?"** She taps **Good**, **Indifferent** or **Bad**.
+**3. "Have any of your numbers moved this week? Followers, podcasts, talks, articles, events or press."** She taps **Yes, update them** or **No change**.
+
+- No change: "Fine. Your Signal Picture stays as it is."
+- Yes, update them: ExecEngine says "Type what each one is now. Leave any that haven’t moved." Under it, a field for each of her six signals, two to a row, labelled as on Presence (LinkedIn followers, Podcast interviews, Speaking opportunities, Articles, Events attended, Press mentions). Under each label, "Was *her number*", or "Not added yet" for a signal she has no number for. Then **Save my numbers**. Focus goes to the first field.
+- On Save, her side shows "Updated my numbers." and ExecEngine says "Saved. Your Signal Picture is up to date." If any went up, it starts with Presence's good-work line: "Good work. LinkedIn followers went up by 60, to 1,300." Focus goes to the next question's answers.
+- Saved with nothing typed, or only the numbers she already had, it is the same as **No change**.
+- They are saved as Presence saves them (see [Presence](/specs/mvp-presence)): the number she types replaces the one shown, and where she started stays. A first number for a signal she hadn't added is where she started.
+
+**4. "And how are you feeling about ExecEngine so far?"** She taps **Good**, **Indifferent** or **Bad**.
 
 - Good: "Glad it’s helping."
 - Indifferent: "Fair. Say below what would make it more useful."
@@ -157,6 +165,8 @@ One answer is offered: **Done**. It saves the check-in and closes it.
 | Check | Topic, earlier answer, "Do you still feel aligned with this?"; Still aligned, Something’s changed; Skip. |
 | Something’s changed | "What’s changed?…"; box takes her words; Skip. |
 | Rating | Good, Indifferent, Bad; Skip. |
+| Her numbers | Yes, update them, No change; Skip. |
+| Her numbers open | Six fields and Save my numbers; Skip. |
 | Ended | The wrap-up lines; Done. |
 | Closed before the end | Nothing saved; Home's card unchanged. |
 | Done | Home's check-in card shows "✓ Done" and Look back over it. |
@@ -169,6 +179,7 @@ One answer is offered: **Done**. It saves the check-in and closes it.
 - On opening, focus goes to the box. On closing, focus must return to the button that opened it. The prototype doesn't do this yet.
 - The conversation is a log ("Conversation"), so new lines are announced as they arrive.
 - The answers to tap are a labelled group ("Answers").
+- Her numbers are a form named "Your numbers". Each field has its label, and its "Was…" line is its description. The fields ask for numbers (a number keypad on the phone).
 - New lines scroll into view, but never so far that the newest question scrolls off the top.
 - The mic is labelled "Speak your answer" and "Stop listening", as everywhere (see Shared behaviour).
 
@@ -183,6 +194,7 @@ Saved on **Done**. Closed part way, her answers to the four are saved at once, a
 | Her answers to the four | By question. A new or changed answer replaces the old one. A skipped one leaves the old one as it was. |
 | Her two ratings | Career and ExecEngine: Good, Indifferent or Bad. The latest replaces the last, and her first of each is kept beside it, never replaced, so her organization's totals can compare how the cohort felt at the start with how it feels now. |
 | The best thing this week | In her words. |
+| Her numbers | Saved on **Save my numbers**, not on Done, into her Signal Picture on Presence. |
 | Anything else | In her words. |
 | The day she had it | Added to the days she has had a check-in. |
 
