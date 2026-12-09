@@ -162,7 +162,7 @@ export function CardCarousel({
                 </Fragment>
               ))}
             </span>
-            {position(current + 1, total)}
+            <span className="card-carousel__count">{position(current + 1, total)}</span>
           </span>
           <Button variant="secondary" size="sm" aria-label={nextLabel} disabled={current === total - 1} onClick={() => go(current + 1)}>
             <Icon name="chevron" size={16} />

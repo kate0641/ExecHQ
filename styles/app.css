@@ -13507,6 +13507,17 @@ ul.card-carousel__track {
   color: var(--color-text-secondary);
 }
 
+/* Home's Your Next Moves (8 Dec, the designer): the dots alone. "1 of 4" is still read out. */
+.ehome--mvp .card-carousel__count {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .card-carousel__dots {
   display: inline-flex;
   gap: var(--space-2xs);
