@@ -34,9 +34,15 @@ const COVERS: Record<string, string> = {
 export const coverToneOf = (id: string): string | undefined => COVERS[id];
 
 /**
- * The art every podcast shows for now (8 Dec): one stand-in cover, the real show "AI and Design"
- * (Dan Saffer and Nik Martelaro), from its Spotify page,
- * https://open.spotify.com/show/12uwSiaDHpzcFqHbLRNb6c. Someone else's artwork, not licensed:
- * replace before launch. Drawn from styles/app.css as `cover--mvp-podcast-cover`.
+ * Each podcast's stand-in cover art (8 Dec), drawn from styles/app.css as `cover--<name>`:
+ * - mvp-podcast-cover: the real show "AI and Design" (Dan Saffer and Nik Martelaro), from its
+ *   Spotify page, https://open.spotify.com/show/12uwSiaDHpzcFqHbLRNb6c. Someone else's artwork,
+ *   not licensed: replace before launch.
+ * - mvp-podcast-cover-scope: an abstract painting in yellow and orange, supplied by the designer.
  */
-export const PODCAST_COVER_ART = "mvp-podcast-cover";
+const COVER_ART: Record<string, string> = {
+  "scope-and-scale": "mvp-podcast-cover-scope",
+};
+
+/** The cover art for a podcast: its own, or the shared stand-in. */
+export const coverArtOf = (id: string): string => COVER_ART[id] ?? "mvp-podcast-cover";

@@ -21899,6 +21899,11 @@ ul.who-box__bullets {
   --cover-art: url("./images/mvp-podcast-cover.webp");
 }
 
+/* Scope & Scale's stand-in: an abstract painting in yellow and orange, supplied by the designer. */
+.cover--mvp-podcast-cover-scope {
+  --cover-art: url("./images/mvp-podcast-cover-scope.webp");
+}
+
 /* The stand-in's show name, as cover art would carry it. */
 .feed-card__cover-name {
   font-family: var(--font-display);
