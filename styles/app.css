@@ -35970,8 +35970,9 @@ body > .success-toast--fly {
   justify-content: center;
 }
 
+/* Edit sits the card's own gap under her sentence, the same as the eyebrow above it. */
 .mvp-presence .presence-head .north-star__edit {
-  margin-block-start: calc(var(--space-2xs) - var(--space-md));
+  margin-block-start: 0;
 }
 
 .mvp-presence .presence-head .ns-arrow {
