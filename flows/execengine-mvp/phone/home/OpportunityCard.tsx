@@ -44,7 +44,7 @@ function SaveIt({ o, className }: { o: Opportunity; className: string }) {
       aria-pressed={isSaved}
       onClick={() => (o.dueOn ? toggleDeadline(o.id) : toggleSaved(o.id))}
     >
-      <Icon name="bookmark" size={18} />
+      <Icon name="bookmark" size={24} />
     </button>
   );
 }

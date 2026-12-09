@@ -599,6 +599,8 @@
   /* The open rail's edge on the desktop Playbook: falls to the right only. */
   --shadow-rail-edge: 6px 0 16px -12px rgb(var(--shadow-rgb) / 0.2);
   --shadow-device: 0 14px 34px rgb(var(--shadow-rgb) / 0.16);
+  /* A soft dark halo behind a light icon set straight on a photo, so it holds on the photo's light patches. */
+  --shadow-icon-on-photo: drop-shadow(0 0 2px rgb(var(--shadow-rgb) / 0.5)) drop-shadow(0 1px 6px rgb(var(--shadow-rgb) / 0.35));
 
   /* --- FOCUS --- */
   --focus-ring-width: 2px;
