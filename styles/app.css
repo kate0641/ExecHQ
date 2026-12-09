@@ -32201,6 +32201,12 @@ ul.north__upload {
   color: var(--color-text-primary);
 }
 
+/* The tabs sit right under the glow (9 Dec): 8px below its edge rather than a section's gap, so they
+   read as the header's filter and the feed starts sooner. */
+.efeed--mvp:not(.ehome--desk) .efeed__tabs {
+  margin-block-start: calc(var(--space-xs) - var(--space-between-sections));
+}
+
 .efeed--mvp .efeed__more {
   font-weight: var(--weight-regular);
   color: var(--color-text-secondary);
