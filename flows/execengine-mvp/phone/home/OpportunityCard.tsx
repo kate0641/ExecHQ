@@ -52,10 +52,11 @@ function SaveIt({ o, className }: { o: Opportunity; className: string }) {
 /** Pitch it, at the bottom right; on a card, More details just before it. Save is never down
  *  here: it sits at the top right of the picture. */
 function ActionButtons({ o, more, from = "home" }: { o: Opportunity; more?: ReactNode; from?: "home" | "insights" }) {
+  // In the Insights feed the button is the small size (9 Dec): a list she scans, one action a card.
   return (
     <>
       {more}
-      <Link href={workshopHref({ opp: o.id, from })} className="btn btn--primary btn--md" aria-label={F.pitchName(F.pitch[o.pitch], o.name)}>
+      <Link href={workshopHref({ opp: o.id, from })} className={`btn btn--primary ${from === "insights" ? "btn--sm" : "btn--md"}`} aria-label={F.pitchName(F.pitch[o.pitch], o.name)}>
         {F.pitch[o.pitch]}
       </Link>
     </>

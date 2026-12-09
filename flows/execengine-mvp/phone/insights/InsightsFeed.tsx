@@ -184,7 +184,7 @@ function FeedRow({
     byline = { icon: "book", text: publisherName(r.publisherId), srLabel: COPY.publishedIn };
     under = line("clock", COPY.minutes(minutesOf(r)));
     action = (
-      <a className="btn btn--primary btn--md" href={PUBLISHER_SITES[r.publisherId]} target="_blank" rel="noopener noreferrer" aria-label={COPY.readItName(r.title)}>
+      <a className="btn btn--primary btn--sm" href={PUBLISHER_SITES[r.publisherId]} target="_blank" rel="noopener noreferrer" aria-label={COPY.readItName(r.title)}>
         {COPY.readIt}
         <Icon name="external-link" size={14} />
       </a>
@@ -195,7 +195,7 @@ function FeedRow({
     why = p.why;
     byline = { icon: "pencil", text: `${COPY.startFrom}: “${p.opener}”`, srLabel: "" };
     action = (
-      <Link href={workshopHref({ target: "LinkedIn post", from: "insights" })} className="btn btn--primary btn--md" aria-label={COPY.writeItName(p.title)}>
+      <Link href={workshopHref({ target: "LinkedIn post", from: "insights" })} className="btn btn--primary btn--sm" aria-label={COPY.writeItName(p.title)}>
         {COPY.writeIt}
       </Link>
     );
@@ -206,7 +206,7 @@ function FeedRow({
     byline = { icon: "calendar", text: ev.date, srLabel: COPY.eventOn };
     under = line("pin", ev.where);
     action = (
-      <a className="btn btn--primary btn--md" href={ev.site} target="_blank" rel="noopener noreferrer" aria-label={COPY.visitName(ev.name)}>
+      <a className="btn btn--primary btn--sm" href={ev.site} target="_blank" rel="noopener noreferrer" aria-label={COPY.visitName(ev.name)}>
         {COPY.visit}
         <Icon name="external-link" size={14} />
       </a>
