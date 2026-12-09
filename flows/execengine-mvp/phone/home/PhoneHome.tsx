@@ -173,7 +173,7 @@ export function HomeToday() {
             </h2>
             {awaiting.length ? (
               <>
-                <ul className="ehome-done">
+                <ul className="ehome-done ehome-done--navy">
                   {awaiting.slice(0, 3).map((item) => (
                     <DoneRow key={item.id} item={item} onLog={setLogging} />
                   ))}

@@ -31676,6 +31676,22 @@ ul.north__upload {
   background-color: var(--color-image-podcast);
 }
 
+/* Awaiting Feedback on the phone's Home in navy cards (8 Dec, the designer): the Strong level on
+   stone, so what she has already done reads apart from what's coming up. Its links go light. */
+.ehome-done--navy .ehome-done__item {
+  border-color: var(--color-surface-inverse);
+  background-color: var(--color-surface-inverse);
+}
+.ehome-done--navy .ehome-done__title {
+  color: var(--color-text-inverse);
+}
+.ehome-done--navy .ehome-done__detail {
+  color: var(--color-text-inverse-muted);
+}
+.ehome-done--navy :is(.link, .ehome-done__logged) {
+  color: var(--color-text-inverse);
+}
+
 .ehome-done__text {
   display: flex;
   flex-direction: column;
