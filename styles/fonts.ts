@@ -36,6 +36,8 @@ export const serifFont = Libre_Baskerville({
 export const bodyFont = Inter({
   subsets: ["latin"],
   display: "swap",
+  // Italic for the date that matters on Home's move cards (8 Dec), drawn, not slanted by the browser.
+  style: ["normal", "italic"],
   variable: "--font-body-face",
 });
 
