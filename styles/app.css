@@ -30852,7 +30852,17 @@ ul.north__upload {
 }
 
 [data-viewport="mobile"] .ehome--glow .insight-card {
-  grid-template-areas: "eyebrow" "quote" "why" "actions";
+  grid-template-areas: "eyebrow" "quote" "actions" "why";
+}
+
+/* Read it sits under the source line, before Why it fits, its own group: 24px above it. The
+   tablet's insight is a column, so the same order comes from order there. */
+.ehome--glow .insight-card__actions {
+  margin-block-start: calc(var(--space-before-actions) - var(--space-xs));
+}
+
+.ehome--glow .insight-card__why {
+  order: 1;
 }
 
 .ehome--glow .insight-card__tile {
@@ -30878,7 +30888,7 @@ ul.north__upload {
 }
 
 .ehome--glow .insight-card__why {
-  margin-top: var(--space-xs);
+  margin-top: var(--space-md);
   padding: var(--space-md) 0 0;
   border: 0;
   border-top: var(--border-width-thin) solid color-mix(in srgb, var(--color-text-primary) 25%, transparent);
