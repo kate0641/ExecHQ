@@ -32181,6 +32181,26 @@ ul.north__upload {
 /* ExecEngine MVP's feed: Save at the top right of each pick, on its stamp line; its button at the
    bottom right, with More details just before it. */
 /* A fact's less important half, in grey after it: · 5 weeks left. */
+/* Insights' header glow on the phone and tablet (9 Dec), full bleed under the menu bar like Home's:
+   lime from the top centre, yellow from the bottom left, a light on the right edge, so the three
+   hold a triangle rather than two colours against one. Its foot is a clean coloured edge above the
+   tabs. */
+.efeed--mvp:not(.ehome--desk) .ehome__head {
+  margin: calc(var(--space-screen-top) * -2) calc(var(--space-screen-side) * -1) 0;
+  padding: calc(var(--space-screen-top) * 1.5) var(--space-screen-side) var(--space-lg);
+  background:
+    radial-gradient(ellipse 55% 70% at 50% 0%, var(--color-feed-glow-strong), transparent 75%),
+    radial-gradient(ellipse 80% 90% at 50% 30%, var(--color-feed-glow-soft), transparent 75%),
+    radial-gradient(ellipse 65% 80% at 0% 100%, var(--color-feed-glow-warm), transparent 75%),
+    radial-gradient(ellipse 50% 60% at 100% 50%, var(--color-feed-glow-light), transparent 85%),
+    var(--color-feed-glow);
+}
+
+/* On the glow the intro reads near-black, as Home's line under the greeting does. */
+.efeed--mvp:not(.ehome--desk) .ehome__head :is(p) {
+  color: var(--color-text-primary);
+}
+
 .efeed--mvp .efeed__more {
   font-weight: var(--weight-regular);
   color: var(--color-text-secondary);

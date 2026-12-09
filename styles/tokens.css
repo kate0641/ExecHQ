@@ -229,6 +229,15 @@
   --color-insight-glow-cool: var(--brand-blue-400);
   --color-insight-glow-light: var(--brand-white);
 
+  /* Insights & Opportunities' header glow (9 Dec), built like Home's: a pale lime ground, lime glowing
+     from the top centre, yellow from the bottom left and a light on the right edge. Every step is 400
+     or lighter, so its words stay dark. */
+  --color-feed-glow: var(--brand-green-200);
+  --color-feed-glow-strong: var(--brand-green-400);
+  --color-feed-glow-soft: var(--brand-green-300);
+  --color-feed-glow-warm: var(--brand-yellow-300);
+  --color-feed-glow-light: var(--brand-white);
+
   --color-sky-heart-light: var(--brand-yellow-200);
   --color-sky-heart-warm: var(--brand-orange-300);
   --color-sky-day-heart: var(--brand-yellow-400);
