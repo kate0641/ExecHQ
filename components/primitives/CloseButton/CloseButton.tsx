@@ -9,9 +9,9 @@ export interface CloseButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEl
 }
 
 /**
- * The one close button for every sheet, takeover and modal: a raised white circle with a soft
- * shadow, so it reads over a picture or a full-screen card as well as on a plain surface. Where
- * it sits is the caller's: pass a class for placement only.
+ * The one close button for every sheet, takeover and modal: a flat X in a 44px round tap area,
+ * tinted only while pressed (9 Dec; it was a raised white circle). It never sits over a picture,
+ * so it needs no backing. Where it sits is the caller's: pass a class for placement only.
  *
  * `className` is merged so the catalogue can pass `is-hover` / `is-focus` / `is-active`, which
  * sit on the same rules as the real `:hover` / `:focus-visible` / `:active`.

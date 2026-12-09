@@ -31492,8 +31492,6 @@ ul.north__upload {
   block-size: var(--button-target);
   border: 0;
   border-radius: var(--radius-pill);
-  background-color: var(--color-surface-raised);
-  box-shadow: var(--shadow-sm);
   color: var(--color-text-primary);
   cursor: pointer;
 }
@@ -34185,6 +34183,9 @@ ul.ewr-tiles {
 /* --- CloseButton: the one close button for every sheet, takeover and modal. A raised white
    circle with a soft shadow, so it reads over a picture as well as on a plain surface. It comes
    last, so a placement class passed with it keeps only its placement. --- */
+/* The close button is a flat X (9 Dec, the designer's "One Close" of 9 Nov): no white circle and no
+   shadow, the 44px round tap area kept, a tint only while pressed or hovered. It was a raised white
+   circle in the MVP (4 Dec). */
 .close-btn {
   display: grid;
   place-items: center;
@@ -34193,8 +34194,8 @@ ul.ewr-tiles {
   padding: 0;
   border: 0;
   border-radius: var(--radius-pill);
-  background-color: var(--color-surface-raised);
-  box-shadow: var(--shadow-sm);
+  background-color: transparent;
+  box-shadow: none;
   color: var(--color-text-primary);
   cursor: pointer;
 }
@@ -34490,11 +34491,13 @@ body > .success-toast--fly {
   color: var(--color-text-secondary);
 }
 
+/* The list stands off its lead line by as much as the closing line stands off the list (9 Dec): the
+   page's 12px gap plus 8px above and below it, so it reads as one group in the middle. */
 .gameplan-welcome__parts {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
-  margin: 0;
+  margin: var(--space-xs) 0 0;
   padding: 0;
   list-style: none;
 }
