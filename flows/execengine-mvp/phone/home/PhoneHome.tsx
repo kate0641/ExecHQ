@@ -16,6 +16,7 @@ import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
+import { shortCapsDate } from "@/components/dates";
 import { useViewport } from "@/lib/viewport-context";
 import { GAMEPLAN_WELCOME, INSIGHTS_COPY, PAGE_NOTE_COPY, OPPORTUNITIES, type Opportunity } from "@/mock/eric";
 import { sectionHref } from "@/flows/execengine-mvp/sections";
@@ -281,10 +282,10 @@ function Deadlines({ date, desk }: { date: string; desk: boolean }) {
   return (
     <div className="ehome-deadlines">
       <DeadlineList
-        layout={desk ? "panel" : "column"}
+        layout={desk ? "panel" : "timeline"}
         items={mine.map(({ id, o }) => {
           const due = new Date(`${o.dueOn}T00:00:00Z`);
-          return { id, month: MONTHS[due.getUTCMonth()], day: due.getUTCDate(), name: o.name, what: o.deadline ?? "", left: C.daysLeft(daysBetween(date, o.dueOn!)) };
+          return { id, month: MONTHS[due.getUTCMonth()], day: due.getUTCDate(), name: o.name, what: o.deadline ?? "", left: C.daysLeft(daysBetween(date, o.dueOn!)), date: shortCapsDate(o.dueOn!) };
         })}
         onSubmitted={(id) => setSubmitted(id, true)}
         onRemove={toggleDeadline}

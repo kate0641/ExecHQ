@@ -44,6 +44,18 @@ export const deadlineListStates = defineComponentStates({
       label: "In a panel — long text",
       props: { ...base, layout: "panel" as const, items: [{ ...base.items[0], name: "The Retail Media and Commerce Marketing Leadership Summit for Regional Directors" }, base.items[1]] },
     },
+    {
+      label: "Timeline — date as an eyebrow, along a vertical horizon line",
+      description: "As on the phone's Home: no calendar leaf; each deadline sits on a vertical horizon line with a dot, its date over its name.",
+      props: {
+        ...base,
+        layout: "timeline" as const,
+        items: [
+          { ...base.items[0], date: "Fri, Jan 15, 2027" },
+          { ...base.items[1], date: "Mon, Feb 1, 2027" },
+        ],
+      },
+    },
     { label: "Draft started", props: { ...base, items: [{ ...base.items[0], started: "Draft started" }, base.items[1]] } },
     { label: "Empty — none saved", props: { ...base, items: [] } },
     {

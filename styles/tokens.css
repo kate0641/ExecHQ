@@ -119,6 +119,8 @@
   --ring-today-width: calc(var(--border-width-thin) * 2);
   --gradient-horizon: linear-gradient(90deg, var(--brand-blue-200), var(--brand-orange-300) 55%, var(--brand-yellow-200));
   --horizon-line-height: calc(var(--border-width-thin) * 4);
+  /* The horizon line stood upright, top to bottom: the timeline in Upcoming. */
+  --gradient-horizon-vertical: linear-gradient(180deg, var(--brand-blue-200), var(--brand-orange-300) 55%, var(--brand-yellow-200));
   --color-surface-for-her: var(--brand-blue-200);
   --color-text-on-for-her: var(--brand-blue-800);
   --color-text-on-for-her-muted: var(--brand-blue-700);

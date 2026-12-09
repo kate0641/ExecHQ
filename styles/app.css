@@ -31477,6 +31477,48 @@ ul.north__upload {
   grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
 }
 
+/* Upcoming on the phone's Home as a timeline (8 Dec, the designer): the horizon line stood upright
+   in a gutter on the left, from the first deadline's dot down, and each card beside it with a dot on
+   the line level with its date. The date is the card's eyebrow, in place of the calendar leaf. */
+.ehome-deadlines__list.ehome-deadlines__list--timeline {
+  position: relative;
+  padding-inline-start: var(--space-lg);
+}
+.ehome-deadlines__list--timeline::before {
+  content: "";
+  position: absolute;
+  inset-block: calc(var(--space-sm) + var(--space-xs)) 0;
+  inset-inline-start: calc((var(--space-lg) - var(--horizon-line-height)) / 2 - var(--space-2xs));
+  inline-size: var(--horizon-line-height);
+  border-radius: var(--radius-pill);
+  background: var(--gradient-horizon-vertical);
+}
+.ehome-deadline.ehome-deadline--timeline {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ehome-deadline--timeline::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(var(--space-sm) + var(--space-2xs));
+  inset-inline-start: calc(var(--space-lg) * -1 + var(--space-2xs) / 2);
+  inline-size: var(--space-sm);
+  block-size: var(--space-sm);
+  border: var(--border-width-thick) solid var(--color-eyebrow);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-raised);
+}
+.ehome-deadline__eyebrow {
+  margin: 0 0 var(--space-2xs);
+  font-family: var(--type-eyebrow-font);
+  font-size: var(--type-eyebrow-size);
+  font-weight: var(--type-eyebrow-weight);
+  line-height: var(--type-eyebrow-leading);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-eyebrow);
+}
+
 /* A deadline: its date as a calendar leaf, then what it is and how long is left. */
 .ehome-deadline {
   display: grid;
