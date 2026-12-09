@@ -35919,12 +35919,12 @@ body > .success-toast--fly {
     var(--color-presence-glow);
 }
 
-/* The statement in the sky blue card, the system's card on a light page for what is written for
-   her (as the story draft's): the for-her surface and words, Edit a plain link. */
+/* The statement in the light blue accent card, edged a step deeper now every light card has an
+   edge (9 Dec); the for-her words, Edit a plain link. */
 .mvp-presence .presence-head > .who-box--navy.north-star {
   padding: var(--space-lg) var(--space-card-padding);
   border-radius: var(--radius-card);
-  background: var(--color-surface-for-her);
+  background: var(--color-surface-feature);
   color: var(--color-text-on-for-her);
 }
 
@@ -36030,7 +36030,7 @@ body > .success-toast--fly {
 }
 
 .mvp-presence .presence-head > .who-box--navy.north-star {
-  border: var(--border-width-thin) solid var(--color-border-on-for-her);
+  border: var(--border-width-thin) solid var(--color-border-light-blue);
 }
 
 .story-draft__card {
