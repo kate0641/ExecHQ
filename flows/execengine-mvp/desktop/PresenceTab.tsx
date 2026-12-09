@@ -621,6 +621,7 @@ function PresenceTabInner({
 
   const statementCard = (
     <StatementCard
+      editBelow={asPage}
       heading={STATEMENT}
       headingId="who-direction-heading"
       editLabel={L.edit}
@@ -657,7 +658,7 @@ function PresenceTabInner({
 
       <Sheet open={editing === "direction"} onClose={cancel} label={STATEMENT} size="modal" className="north-star-edit"
         // Closing, focus goes back to Edit.
-        returnFocusTo={() => document.querySelector<HTMLElement>(".north-star__top .link")}
+        returnFocusTo={() => document.querySelector<HTMLElement>(".north-star__edit")}
       >
         <CloseButton className="lite-modal__close" label={L.cancel} onClick={cancel} />
         <h2 className="lite-modal__title">{STATEMENT}</h2>

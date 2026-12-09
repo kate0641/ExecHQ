@@ -35949,3 +35949,32 @@ body > .success-toast--fly {
 .mvp-presence .presence-head .north-star .link:focus-visible {
   outline-color: var(--color-text-on-for-her);
 }
+
+/* The Presence header centred (9 Dec): the title, the statement's eyebrow, her sentence, Edit under
+   it, and the road from her role today to where she's headed, all on the page's centre line. */
+.mvp-presence .presence-head {
+  align-items: center;
+  text-align: center;
+}
+
+.mvp-presence .presence-head > .north-star {
+  align-items: center;
+  align-self: stretch;
+}
+
+.mvp-presence .presence-head .north-star__top {
+  justify-content: center;
+}
+
+.mvp-presence .presence-head .north-star__edit {
+  margin-block-start: calc(var(--space-2xs) - var(--space-md));
+}
+
+.mvp-presence .presence-head .ns-arrow {
+  align-self: stretch;
+}
+
+.mvp-presence .presence-head .north-star__end {
+  align-items: center;
+  text-align: center;
+}
