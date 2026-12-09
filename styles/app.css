@@ -32214,6 +32214,18 @@ ul.north__upload {
   border-block-end: 0;
 }
 
+/* Shorter feed cards (9 Dec): no hairline under the details, so "Why it fits" sits one group gap
+   below them instead of 41px; the kind label gets room of its own above the title. */
+.efeed--mvp .efeed__list > .feed-card .feed-card__stamp {
+  margin-block-end: var(--space-2xs);
+}
+
+.efeed--mvp .efeed__list > .feed-card .feed-card__meta {
+  margin-block-end: var(--space-2xs);
+  padding-block-end: 0;
+  border-block-end: 0;
+}
+
 /* Each kind's colour (9 Dec): a 4px line down the card's left edge, drawn inside its rounded corner,
    and a dot of it before the label. */
 .efeed--mvp .efeed__list > .efeed__card--read { --kind: var(--color-kind-read); --kind-edge: var(--color-kind-read-edge); }
