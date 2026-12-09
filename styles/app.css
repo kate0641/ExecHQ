@@ -35853,7 +35853,7 @@ body > .success-toast--fly {
   text-underline-offset: var(--space-3xs);
 }
 
-/* Core Strengths are hers: green tags, filled, no edge. */
+/* Core Strengths are hers: tags filled in her colour, no edge. */
 .eric-presence--mvp .eric-section__chip {
   border-color: transparent;
   background-color: var(--color-surface-her-band);
