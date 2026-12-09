@@ -30910,12 +30910,6 @@ ul.north__upload {
   background: none;
 }
 
-.ehome--glow .insight-card__take {
-  border-color: transparent;
-  background-color: var(--color-surface-raised);
-  color: var(--color-text-primary);
-}
-
 /* Read it, Listen or Watch: the same button as Read it on Insights, at the right. */
 .ehome__take {
   flex: none;
