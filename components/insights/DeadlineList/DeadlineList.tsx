@@ -51,6 +51,12 @@ export function DeadlineList({ items, onSubmitted, onRemove, labels, layout = "c
     <ul className={["ehome-deadlines__list", layout === "row" ? "ehome-deadlines__list--row" : null, className].filter(Boolean).join(" ")}>
       {items.map((d) => {
         const Card = layout === "dated" ? "div" : "li";
+        const timeLeft = (
+          <p className="ehome-deadline__left">
+            <Icon name="clock" size={16} />
+            {d.left}
+          </p>
+        );
         const card = (
         <Card key={d.id} className={layout === "panel" || layout === "dated" ? `ehome-deadline ehome-deadline--${layout}` : "ehome-deadline"}>
           {layout === "panel" ? (
@@ -66,12 +72,11 @@ export function DeadlineList({ items, onSubmitted, onRemove, labels, layout = "c
             </p>
           )}
           <div className="ehome-deadline__text">
+            {/* Dated: how long is left leads the card, over the name. */}
+            {layout === "dated" ? timeLeft : null}
             {layout === "panel" ? null : <p className="ehome-deadline__name">{d.name}</p>}
             <p className="ehome-deadline__what">{d.what}</p>
-            <p className="ehome-deadline__left">
-              <Icon name="clock" size={16} />
-              {d.left}
-            </p>
+            {layout === "dated" ? null : timeLeft}
             {d.started ? (
               <p className="ehome-deadline__status">
                 <Icon name="pencil" size={16} />
