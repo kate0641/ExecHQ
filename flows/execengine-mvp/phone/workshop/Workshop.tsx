@@ -257,7 +257,12 @@ export function Workshop() {
     setFormat("");
     setTheme("");
     setSource("");
+    // Everything goes: what she wants to say and the tone too.
+    setSay("");
+    setTone("");
+    setOwnTone("");
     setAudience("");
+    setOwnAudience("");
     setActive(1);
     setReached(1);
     setTried({});

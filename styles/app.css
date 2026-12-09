@@ -21133,6 +21133,20 @@ ul.who-box__bullets {
   gap: var(--space-sm);
 }
 
+/* Correcting a Start: the same fields, under a line saying when to. */
+.presence-signals__starts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.presence-signals__fix {
+  align-self: flex-start;
+}
+
 /* Growth Advisor: the Pitch Builder, a column of choices, then the draft
    with its feedback; Sparks in the column at the right. */
 .pitch-builder {
@@ -34953,4 +34967,18 @@ body > .success-toast--fly {
 .ewr__tools-said {
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
+}
+
+/* ConfirmDialog: one short question. On a wide screen the card keeps to a
+   readable width in the middle, rather than stretching across the page. */
+.confirm-dialog .sheet__panel {
+  align-items: stretch;
+  text-align: start;
+}
+
+[data-viewport="web"] .confirm-dialog .sheet__panel:not(:where([data-viewport="mobile"] *)),
+[data-viewport="tablet"] .confirm-dialog .sheet__panel:not(:where([data-viewport="mobile"] *)) {
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
 }

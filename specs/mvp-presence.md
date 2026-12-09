@@ -126,7 +126,7 @@ The form opens inside the card, in place of the table: "Your numbers as of today
 - **Save:**
   - Each number she changed becomes Now.
   - A signal's **first** number is also its Start.
-  - Start never changes after that.
+  - After that, Start changes only if she corrects it: under the fields, **Correct where you started** shows one more field per signal that has a Start ("*signal*, at the start"), filled with it, under "Where you started. Change one only if it was wrong." Focus goes to the first. A changed one becomes the new Start when she saves.
 - **Cancel:** closes without saving.
 - **Focus** returns to Update your numbers either way.
 
@@ -306,7 +306,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 
 - **One set of answers.** Her check-in answers and these boxes are the same answers, and a Success in 12 months box joins them. *Not yet in the prototype.*
 - **Wins.** A pitch she logs as "Yes, it landed" becomes a win to add here and on Home. *Not yet in the prototype.*
-- **Start numbers** can be corrected: Edit on Start, as on any number. *Not yet in the prototype.*
+- **Start numbers** can be corrected: Edit on Start, as on any number.
 - **Events attended** grows from an Attend pick she logs as went, or a number she types. *Not yet in the prototype.*
 - **Files.** Everything she adds is read.
 - **The empty Obstacles box** says "… so ExecEngine aims your moves at it first".

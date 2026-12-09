@@ -7,7 +7,8 @@
  *
  * - Set up: she set her Positioning Statement, the end of onboarding.
  * - Checked in weekly: she finished the weekly check-in.
- * - Pitches submitted: of the pitches saved to Upcoming, how many were marked submitted.
+ * - Pitches submitted: of the pitches started (saved to Upcoming or drafted in the Workshop),
+ *   how many were marked submitted, deadline or not.
  * - Drafts written in the Workshop, and how many were sent or published (Awaiting Feedback or
  *   Logged).
  * - The Signal Picture's six signals: whose number went up.
@@ -135,7 +136,7 @@ export interface MvpCounts {
   active: number;
   /** Active and finished the weekly check-in in every week of the dates. */
   checkedIn: number;
-  /** Pitches saved to Upcoming, and how many were marked sent. */
+  /** Pitches started (saved to Upcoming or drafted), and how many were marked submitted. */
   pitchesSaved: number;
   pitchesSent: number;
   /** Drafts written in the Workshop, and how many were sent or published. */
@@ -157,7 +158,7 @@ export function mvpCountsIn(cohort: Cohort, window: Period): MvpCounts {
   };
 }
 
-/** Pitches submitted, and the rest still in Upcoming. */
+/** Pitches submitted, and the rest not submitted yet. */
 export function sentSplit(cohort: Cohort, window: Period): { sent: number; waiting: number } {
   const c = mvpCountsIn(cohort, window);
   return { sent: c.pitchesSent, waiting: c.pitchesSaved - c.pitchesSent };
@@ -218,8 +219,8 @@ export const MVP_POINTS: Record<MvpPointId, MvpPoint> = {
     label: "Pitches submitted",
     question: "following",
     definition:
-      "Of the pitches participants saved to Upcoming in the dates chosen, how many they have submitted. A pitch saved recently may not be due yet, so this rises as deadlines come.",
-    brief: "Of the pitches saved to Upcoming, how many were submitted. Recent ones may not be due yet.",
+      "Of the pitches participants started in the dates chosen, saved to Upcoming or drafted in the Workshop, how many they have submitted, deadline or not. A pitch started recently may not be due yet, so this rises as deadlines come.",
+    brief: "Of the pitches started, how many were submitted, deadline or not. Recent ones may not be due yet.",
   },
   drafts: {
     label: "Drafts written",
@@ -284,7 +285,7 @@ export function mvpFigureFor(cohort: Cohort, id: MvpPointId, window: Period): Mv
     },
     sent: {
       value: share(c.pitchesSent, c.pitchesSaved),
-      detail: `${n(c.pitchesSent)} of ${n(c.pitchesSaved)} pitches saved`,
+      detail: `${n(c.pitchesSent)} of ${n(c.pitchesSaved)} pitches started`,
       fraction: fraction(c.pitchesSent, c.pitchesSaved),
     },
     drafts: {
@@ -485,10 +486,10 @@ export function mvpStoryFor(cohort: Cohort, window: Period): StoryPart[][] | und
     [`${whenWords(cohort)}, `, { strong: `${n(cohort.joined)} of the ${n(cohort.expectedSize)} leaders` }, ` you expected have joined and ${n(cohort.activated)} have set their Positioning Statement.`],
     [{ strong: `${n(c.active)} were active` }, ` ${long}${since}, and ${n(mvpSignalsIn(cohort, window).any)} added to their Signal Picture.`],
     [
-      `They’ve sent `,
+      `They’ve submitted `,
       { strong: `${n(c.pitchesSent)} of the ${n(c.pitchesSaved)} pitches` },
-      ` they saved to Upcoming ${long}.`,
-      waiting > 0 ? ` The other ${n(waiting)} are still in Upcoming.` : "",
+      ` they started ${long}.`,
+      waiting > 0 ? ` The other ${n(waiting)} aren’t submitted yet.` : "",
     ],
   ];
   const career = careerFor(cohort);
@@ -552,7 +553,7 @@ export const MVP_DASHBOARD_COPY = {
   },
   sentKey: {
     sent: "sent",
-    waiting: "still in Upcoming",
+    waiting: "not submitted yet",
   },
   /** Said once for the page, at its foot, with the admin's own organization named. */
   footer: (comparing: boolean, org: string) =>
@@ -677,11 +678,11 @@ export function mvpAssistantAnswer(cohort: Cohort, window: Period, key: MvpAssis
   }
   switch (key) {
     case "sent":
-      return `${weeksIn(day)}, participants have submitted ${n(c.pitchesSent)} of the ${n(c.pitchesSaved)} pitches they saved to Upcoming, ${share(c.pitchesSent, c.pitchesSaved)}, and sent or published ${n(c.draftsOut)} of the ${n(c.drafts)} drafts they wrote. Some pitches aren’t due yet, so expect this to rise.\n\nA line you could use: “Leaders are getting their ideas out: ${n(c.pitchesSent)} pitches submitted so far.”`;
+      return `${weeksIn(day)}, participants have submitted ${n(c.pitchesSent)} of the ${n(c.pitchesSaved)} pitches they started, ${share(c.pitchesSent, c.pitchesSaved)}, and sent or published ${n(c.draftsOut)} of the ${n(c.drafts)} drafts they wrote. Some pitches aren’t due yet, so expect this to rise.\n\nA line you could use: “Leaders are getting their ideas out: ${n(c.pitchesSent)} pitches submitted so far.”`;
     case "summary": {
       const moved = mvpDirectionFor(cohort, "active", window);
       const since = moved ? `, ${CLAUSE[moved]}` : "";
-      return `${cohort.name}, ${weeksIn(day).toLowerCase()}: ${n(cohort.joined)} of the ${n(cohort.expectedSize)} leaders we expected have joined, and ${n(cohort.activated)} have set up. ${n(c.active)} of those set up were active ${inWindow(window)}${since}, and they’ve sent ${n(c.pitchesSent)} of the ${n(c.pitchesSaved)} pitches they saved.\n\nTotals only: ExecEngine never shows ${sponsor} a participant, their Positioning Statement, drafts or pitches.`;
+      return `${cohort.name}, ${weeksIn(day).toLowerCase()}: ${n(cohort.joined)} of the ${n(cohort.expectedSize)} leaders we expected have joined, and ${n(cohort.activated)} have set up. ${n(c.active)} of those set up were active ${inWindow(window)}${since}, and they’ve submitted ${n(c.pitchesSent)} of the ${n(c.pitchesSaved)} pitches they started.\n\nTotals only: ExecEngine never shows ${sponsor} a participant, their Positioning Statement, drafts or pitches.`;
     }
     case "setup":
       return notYetSetUp === 0
@@ -704,7 +705,7 @@ export function mvpAssistantAnswer(cohort: Cohort, window: Period, key: MvpAssis
 /** The letter's own words, where they differ from the archived letter's. */
 export const MVP_LETTER_COPY = {
   /** What they sent leads. Below the minimum, only how many joined can be said. */
-  headline: (sent: number, saved: number) => `Participants have submitted ${n(sent)} of the ${n(saved)} pitches they saved to Upcoming`,
+  headline: (sent: number, saved: number) => `Participants have submitted ${n(sent)} of the ${n(saved)} pitches they started`,
   numbers: {
     sent: "pitches submitted",
   },

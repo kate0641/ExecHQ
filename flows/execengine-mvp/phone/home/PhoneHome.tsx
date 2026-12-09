@@ -33,7 +33,7 @@ import { PhonePresence } from "@/flows/execengine-mvp/phone/presence/PhonePresen
 import { Workshop } from "@/flows/execengine-mvp/phone/workshop/Workshop";
 import { Library } from "@/flows/execengine-mvp/phone/library/Library";
 import { Profile } from "@/flows/execengine-mvp/phone/profile/Profile";
-import { LogChat } from "./LogChat";
+import { LogChat, stillWaiting } from "./LogChat";
 import { WeekReview } from "./WeekReview";
 import { OpportunityCard, OpportunityTakeover } from "./OpportunityCard";
 
@@ -291,7 +291,8 @@ function Deadlines({ date, desk }: { date: string; desk: boolean }) {
  *  A pitch she just marked submitted can go back to Upcoming if it wasn't sent after all. */
 function DoneRow({ item, onLog }: { item: DoneItem; onLog: (item: DoneItem) => void }) {
   const home = useHome();
-  const logged = Boolean(home.logs[item.id]);
+  // A pitch still waiting to hear back can be logged again.
+  const logged = Boolean(home.logs[item.id]) && !stillWaiting(home.logs[item.id]);
   const deadlineId = item.id.startsWith("submitted-") ? item.id.slice("submitted-".length) : null;
   return (
     <li className={`ehome-done__item${logged ? " is-logged" : ""}`}>

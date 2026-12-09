@@ -196,8 +196,7 @@ When she comes from an opportunity's pitch button:
 
 **Start fresh:**
 
-- **Clears:** where it's going, kind, theme, source and audience.
-- **Keeps:** what she wrote in step 3 and the tone.
+- **Clears:** everything: where it's going, kind, theme, source, what she wrote in step 3, the tone and the audience.
 - **Then:** reopens step 1. The "Pitching…" line stays.
 
 **The draft names it:** "For The AdTech Measurement Forum". In the Library it is kept with the opportunity.
@@ -262,7 +261,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **Older versions.** She can go back to an earlier version, shown under the draft. *Not yet in the prototype.*
 - **From a pick, on both sizes**, the Workshop opens at step 3 with the listing filled in, and drafting puts the pitch in Upcoming. *Not yet in the prototype.*
 - **Leaving part way.** The steps she filled in are kept. *Not yet in the prototype.*
-- **Start fresh** clears everything, the tone too. *Not yet in the prototype.*
+- **Start fresh** clears everything, the tone too.
 
 **Still open:**
 

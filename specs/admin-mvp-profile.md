@@ -118,7 +118,7 @@ Pressing a row shows its section on the right and marks the row. Focus stays on 
 
 ### 4.3 Sign out
 
-**Sign out** signs the admin out and goes to the Admin login. There is no confirmation.
+**Sign out** asks first: "Sign out?", "Next time, you’ll log in with your work email.", with **Sign out** and **Stay signed in**. Sign out goes to the Admin login; Stay signed in, Escape or a tap outside closes it and focus goes back to Sign out.
 
 ---
 
@@ -165,7 +165,7 @@ Pressing a row shows its section on the right and marks the row. Focus stays on 
 Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
 
 - **Changing the work email** goes through a general support address, named on the page.
-- **Sign out asks first**, as for members. *Not yet in the prototype.*
+- **Sign out asks first**, as for members.
 
 **Still open:**
 

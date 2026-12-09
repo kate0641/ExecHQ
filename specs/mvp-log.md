@@ -125,7 +125,7 @@ Done saves the log, even if she skipped every question. An item logged with noth
 | Type only (the event's questions, anything else) | Skip; the box takes her words. |
 | Ended | "Got it…"; Done. |
 | Closed before the end | Nothing saved; still waiting. |
-| Logged | On Home: "✓ Logged in your Library", a link to the Library's Logged tab. In the Library: under Logged, led by her first answer. |
+| Logged | Still waiting: the button stays (see Logging again). Otherwise, on Home: "✓ Logged in your Library", a link to the Library's Logged tab. In the Library: under Logged, led by her first answer. |
 
 ---
 
@@ -152,7 +152,9 @@ Focus should return to the button that opened it when it closes. The prototype d
 - its title and kind
 - each question she answered, with what she said (the label she tapped, or her words), in order
 
-Skipped questions are left out. Logging the same item again replaces the earlier log. (Once logged, the button is gone, so this only happens if the item comes back as waiting.)
+Skipped questions are left out.
+
+**Logging again.** A pitch whose latest answer to "Was the pitch successful?" is **Not yet, still waiting** keeps its **Log what happened** button, on Home and in the Library. Logging it again opens with "Any news on your pitch? Let’s log what happened." and asks the same questions; what she says is added after what she said before. Once it lands or doesn't, the button goes.
 
 **Read when it opens:** the item, meaning its kind, title and line.
 
@@ -165,7 +167,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **A pitch that landed** becomes a win to add on Home and Presence; Add the win adds it to the matching signal. *Not yet in the prototype.*
 - **The follow-up.** "Not yet, still waiting" sets a Next Moves card a week later: "Any news from …?" with Log it. *Not yet in the prototype.*
 - **What a log changes.** Next week's moves: a landed pitch brings similar ones.
-- **Logging again.** An item logged as still waiting can be logged again when she hears back. *Not yet in the prototype.*
+- **Logging again.** An item logged as still waiting can be logged again when she hears back.
 - **Replies** are written by the AI, under rules.
 - **No "I".** "I'll add it to your Signal Picture" and "I'll remind you…" are reworded without "I".
 

@@ -41,7 +41,7 @@ Each figure maps to something the member app records:
 | Set up | Of those who joined, how many set their Positioning Statement | The end of onboarding |
 | Active | Of those set up, how many signed in and did at least one thing in the dates | Any use |
 | Checked in weekly | Of those active, how many finished the weekly check-in in **every** week of the dates | [Weekly check-in](/specs/mvp-check-in) |
-| Pitches submitted | Of the pitches saved to Upcoming in the dates, how many were marked submitted | Upcoming, then Awaiting Feedback ([Home](/specs/mvp-home)) |
+| Pitches submitted | Of the pitches started in the dates (saved to Upcoming or drafted in the Workshop), how many were marked submitted, deadline or not | Upcoming, then Awaiting Feedback ([Home](/specs/mvp-home)) |
 | Drafts written | Pitches and posts written in the Workshop in the dates | [Workshop](/specs/mvp-workshop) |
 | Sent or published | Of those drafts, how many are waiting on a reply or logged in the Library | Awaiting Feedback, or [Log](/specs/mvp-log) |
 | Added to their Signal Picture | Of those active, how many went up on at least one of the six signals, and on each | [Presence](/specs/mvp-presence) |
@@ -82,7 +82,7 @@ Up to four stats in a row. Each has a short bar of its number against what it's 
 2. "**26 were active** *last week*, and 13 added to their Signal Picture."
    - When Active has a direction (6.4), ", more than the week before" or ", fewer than the week before" follows the dates.
    - Active has no "of", so its bar is drawn against everyone who joined.
-3. "They’ve sent **7 of the 21 pitches** they saved to Upcoming *last week*. The other 14 are still in Upcoming." The second sentence only when some are waiting.
+3. "They’ve submitted **7 of the 21 pitches** they started *last week*. The other 14 aren’t submitted yet." The second sentence only when some are waiting.
 4. Once How their career feels shows (3.3): "**16 of the 24 who answered** feel better about their career than when they started."
 
 *Last week* is the dates in a sentence: "last week", "in the last 4 weeks", "since the program started".
@@ -109,7 +109,7 @@ A card of its own, under the opening.
 Full width. Left: the heading, a sentence and the lead figure. Right: two figures as rows.
 
 - **Sentence:** "They wrote 32 drafts in the Workshop *last week* and sent or published 11 of them."
-- **Pitches submitted**, large, in a ring: "33%", "7 of 21 pitches saved". Beside it a key: "**7** submitted", "**14** still in Upcoming" (hidden from screen readers; the figure says it). Definition: "Of the pitches saved to Upcoming, how many were sent. Recent ones may not be due yet."
+- **Pitches submitted**, large, in a ring: "33%", "7 of 21 pitches started". Beside it a key: "**7** submitted", "**14** not submitted yet" (hidden from screen readers; the figure says it). Definition: "Of the pitches started, how many were submitted, deadline or not. Recent ones may not be due yet."
 - **Drafts written:** "32", "Pitches and posts, *last week*". Definition: "Counts what they write in the Workshop, in the dates chosen."
 - **Sent or published:** "34%", "11 of the 32 drafts written". Definition: "Drafts sent or published, waiting on a reply or logged in their Library."
 
@@ -347,7 +347,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 
 - **Disclosure.** The privacy policy covers the career rating counting in the totals. Nothing on the check-in says so.
 - **"Submitted" on both.** The admin sees "Pitches submitted".
-- **Which pitches count.** Every pitch a member marks submitted or logs, deadline or not. *Not yet in the prototype.*
+- **Which pitches count.** Every pitch a member marks submitted or logs, deadline or not, out of every pitch she started (saved to Upcoming or drafted). The dashboard's words say so. *Not yet in the prototype:* a pitch with no deadline can't be marked submitted in the member app yet.
 - **Drafts.** Rewrite keeps both drafts, so the dashboard counts drafts started.
 - **Active** means she did something in the dates: a check-in, a save, a draft or a log. Opening ExecEngine alone doesn't count.
 - **The Signal Picture.** "Added" is a higher number she entered or a win she added, counted once per signal. Events attended grows from an Attend pick logged as went, or a number she types.

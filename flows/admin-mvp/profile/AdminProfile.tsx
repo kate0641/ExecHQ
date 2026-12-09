@@ -8,6 +8,7 @@ import { SettingsGroup } from "@/components/profile/SettingsGroup";
 import { SettingsRow } from "@/components/profile/SettingsRow";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
+import { ConfirmDialog } from "@/components/layout/ConfirmDialog";
 import { conceptHref } from "@/lib/manifest";
 import { SPONSOR_PERSON, SPONSOR_PROFILE_COPY as C, abbrevDate, programDay } from "@/mock/enterprise";
 import { MVP_PRIVACY_COPY as P } from "@/mock/admin-mvp";
@@ -129,6 +130,7 @@ export function AdminProfile() {
   const [section, setSection] = useState<SectionId>("you");
   const [editing, setEditing] = useState(false);
   const [status, setStatus] = useState("");
+  const [signingOut, setSigningOut] = useState(false);
   const router = useRouter();
   const paneRef = useRef<HTMLElement>(null);
   const wasEditing = useRef(false);
@@ -235,11 +237,20 @@ export function AdminProfile() {
       </div>
 
       <footer className="admin-profile__foot">
-        <Button variant="secondary" onClick={() => router.push(LOGIN)}>
+        <Button variant="secondary" onClick={() => setSigningOut(true)}>
           <Icon name="sign-out" size={20} />
           {C.signOut.label}
         </Button>
       </footer>
+      <ConfirmDialog
+        open={signingOut}
+        heading={C.signOut.heading}
+        body={C.signOut.body}
+        confirm={C.signOut.label}
+        cancel={C.signOut.stay}
+        onConfirm={() => router.push(LOGIN)}
+        onCancel={() => setSigningOut(false)}
+      />
     </div>
   );
 }

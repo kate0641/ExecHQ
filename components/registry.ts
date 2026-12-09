@@ -56,6 +56,7 @@ import { panelStates } from "./layout/Panel/Panel.states";
 import { placeholderStateStates } from "./layout/PlaceholderState/PlaceholderState.states";
 import { stepBarStates } from "./layout/StepBar/StepBar.states";
 import { sheetStates } from "./layout/Sheet/Sheet.states";
+import { confirmDialogStates } from "./layout/ConfirmDialog/ConfirmDialog.states";
 import { drawerStates } from "./layout/Drawer/Drawer.states";
 import { entryDrawerStates } from "./plan/EntryDrawer/EntryDrawer.states";
 import { reportDrawerStates } from "./plan/ReportDrawer/ReportDrawer.states";
@@ -201,6 +202,7 @@ export const registry: RegisteredComponent[] = [
   placeholderStateStates,
   stepBarStates,
   sheetStates,
+  confirmDialogStates,
   listStates,
   drawerStates,
   stepHeaderStates,

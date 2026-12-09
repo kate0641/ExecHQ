@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Input } from "@/components/form/Input";
 import { Switch } from "@/components/form/Switch";
 import { Sheet } from "@/components/layout/Sheet";
+import { ConfirmDialog } from "@/components/layout/ConfirmDialog";
 import { NOTIFY_TOPICS } from "@/components/profile/NotificationsDetail";
 import { DeletionDetail } from "@/components/profile/DeletionDetail";
 import { Button } from "@/components/primitives/Button";
@@ -130,6 +131,7 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
   const [dataSaid, setDataSaid] = useState("");
   const [downloading, setDownloading] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
   const [ended, setEnded] = useState<"deleted" | "signed-out" | null>(null);
   const editButton = useRef<HTMLButtonElement>(null);
   // When the fields close, focus goes back to Edit, once it is on the page again.
@@ -313,7 +315,7 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
           <Row
             label={P.rows.signOut}
             end={
-              <Button variant="secondary" size="sm" onClick={() => end("signed-out")}>
+              <Button variant="secondary" size="sm" onClick={() => setSigningOut(true)}>
                 {P.rows.signOut}
               </Button>
             }
@@ -335,6 +337,18 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
         </Group>
       </div>
 
+      <ConfirmDialog
+        open={signingOut}
+        heading={P.signOut.heading}
+        body={P.signOut.body(account.email)}
+        confirm={P.signOut.confirm}
+        cancel={P.signOut.stay}
+        onConfirm={() => {
+          setSigningOut(false);
+          end("signed-out");
+        }}
+        onCancel={() => setSigningOut(false)}
+      />
       <Sheet open={deleting} onClose={() => setDeleting(false)} label={P.delete.heading}>
         <DeletionDetail
           email={account.email}

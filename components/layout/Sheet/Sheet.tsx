@@ -73,6 +73,10 @@ export function Sheet({
     start?.focus({ preventScroll: true });
 
     function onKey(event: KeyboardEvent) {
+      // With a sheet open over another (a question over an open draft), only
+      // the top one answers Escape and keeps Tab inside.
+      const open = document.querySelectorAll(".sheet__panel");
+      if (open.length > 1 && open[open.length - 1] !== panel.current) return;
       if (event.key === "Escape") {
         event.preventDefault();
         handlers.current.onClose();
@@ -83,7 +87,8 @@ export function Sheet({
     document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("keydown", onKey);
-      if (content) content.inert = false;
+      // The screen stays inert while another sheet is still open over it.
+      if (content && !host?.querySelector(".sheet__panel")) content.inert = false;
       // After React has swapped in whatever replaced the opener. A timeout,
       // not an animation frame: frames pause in a background tab.
       window.setTimeout(() => {

@@ -305,6 +305,10 @@ export const PRESENCE_LAYOUT_COPY = {
   /** One form for all six. */
   update: "Update your numbers",
   updateLead: "Your numbers as of today, counting everything so far.",
+  /** A Start she got wrong can be put right. */
+  fixStart: "Correct where you started",
+  startLead: "Where you started. Change one only if it was wrong.",
+  startLabel: (signal: string) => `${signal}, at the start`,
   updated: "Your signals are updated.",
 };
 

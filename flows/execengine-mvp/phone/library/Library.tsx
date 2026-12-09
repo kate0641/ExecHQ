@@ -6,6 +6,7 @@ import { useState, type ReactNode } from "react";
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
+import { ConfirmDialog } from "@/components/layout/ConfirmDialog";
 import { Button } from "@/components/primitives/Button";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { AddOwn, type OwnItem } from "@/flows/execengine-mvp/desktop/AddOwn";
@@ -15,7 +16,7 @@ import { useAwaiting } from "@/flows/execengine-mvp/phone/home/awaiting";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
 import { dayDate, onDay, type DoneItem } from "@/flows/execengine-mvp/phone/home/home-days";
 import { addOwn, removeOwn, toggleDraft, toggleSaved, useHome, type LogEntry, type SavedDraft } from "@/flows/execengine-mvp/store";
-import { LogChat } from "@/flows/execengine-mvp/phone/home/LogChat";
+import { LogChat, stillWaiting } from "@/flows/execengine-mvp/phone/home/LogChat";
 import { feedItem, type FeedItem } from "@/flows/execengine-mvp/phone/insights/feed";
 import { profileFileId, removeProfileFile, useProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
 import { sectionHref, workshopHref } from "@/flows/execengine-mvp/sections";
@@ -48,6 +49,23 @@ export const LIB_COPY = {
   copied: "Copied to your clipboard.",
   remove: "Remove from Library",
   removed: (title: string) => `Removed “${title}” from your Library.`,
+  /** Asked every time, before anything is removed. */
+  ask: {
+    heading: (row: Row) =>
+      row.kind === "draft"
+        ? "Remove this draft?"
+        : row.kind === "profile" || (row.kind === "own" && row.own.kind === "file")
+          ? "Remove this file?"
+          : row.kind === "own"
+            ? "Remove this link?"
+            : row.kind === "saved"
+              ? "Remove this pick?"
+              : "Remove this?",
+    body: (row: Row) =>
+      `“${row.title}” will be gone from your Library. This can’t be undone.${row.kind === "profile" ? " What ExecEngine filled in from it stays." : ""}`,
+    confirm: "Remove",
+    cancel: "Keep it",
+  },
   awaiting: "Awaiting feedback",
   logged: "What you logged",
   yourDraft: "Your draft",
@@ -187,6 +205,44 @@ export function useLibraryRows(): Row[] {
   ];
 }
 
+/** Keys that hold no words she would search for. */
+const NOT_SEARCHED = new Set(["id", "icon", "filter", "kind", "opp", "on", "href", "image", "url"]);
+
+/** Every word in a row, for search: the title and two lines, and also a draft's full text, a
+ *  file's tags and note, and what she logged. */
+function wordsIn(value: unknown): string {
+  if (typeof value === "string") return value;
+  if (typeof value === "number" || value === null || value === undefined || typeof value === "boolean") return "";
+  if (Array.isArray(value)) return value.map(wordsIn).join(" ");
+  if (typeof value === "object")
+    return Object.entries(value as Record<string, unknown>)
+      .filter(([key]) => !NOT_SEARCHED.has(key))
+      .map(([, v]) => wordsIn(v))
+      .join(" ");
+  return "";
+}
+
+/** Whether a row matches what she typed, already trimmed and lower-cased. */
+export function rowMatches(row: Row, q: string): boolean {
+  return !q || wordsIn(row).toLowerCase().includes(q);
+}
+
+/** The question before anything is removed. */
+export function RemoveAsk({ row, onRemove, onKeep }: { row: Row | null; onRemove: (row: Row) => void; onKeep: () => void }) {
+  return (
+    <ConfirmDialog
+      open={row !== null}
+      tone="danger"
+      heading={row ? LIB_COPY.ask.heading(row) : ""}
+      body={row ? LIB_COPY.ask.body(row) : ""}
+      confirm={LIB_COPY.ask.confirm}
+      cancel={LIB_COPY.ask.cancel}
+      onConfirm={() => row && onRemove(row)}
+      onCancel={onKeep}
+    />
+  );
+}
+
 /** Removes a row from her Library: a draft, a saved pick, something she added, or a file. */
 export function removeRow(row: Row) {
   if (row.kind === "draft") toggleDraft(row.draft);
@@ -207,7 +263,7 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
   const rows = useLibraryRows();
   const count = (f: Filter) => (f === "all" ? rows.length : rows.filter((r) => r.filter === f).length);
   const q = query.trim().toLowerCase();
-  const shown = rows.filter((r) => (filter === "all" || r.filter === filter) && (!q || `${r.title} ${r.lead} ${r.eyebrow}`.toLowerCase().includes(q)));
+  const shown = rows.filter((r) => (filter === "all" || r.filter === filter) && rowMatches(r, q));
   const opened = rows.find((r) => r.id === openId) ?? null;
 
   async function copy(text: string) {
@@ -219,8 +275,10 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
     setSaid(LIB_COPY.copied);
   }
 
+  const [asking, setAsking] = useState<Row | null>(null);
   function remove(row: Row) {
     removeRow(row);
+    setAsking(null);
     setOpenId(null);
     setSaid(LIB_COPY.removed(row.title));
   }
@@ -284,7 +342,7 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
                       {row.title}
                     </button>
                     <p className="elib__lead">{row.lead}</p>
-                    {row.kind === "done" && !row.log ? (
+                    {row.kind === "done" && (!row.log || stillWaiting(row.log)) ? (
                       <Button variant="secondary" size="sm" className="elib__log" aria-haspopup="dialog" aria-label={LIB_COPY.logItName(row.title)} onClick={() => setLogging(row.done)}>
                         {LIB_COPY.logIt}
                       </Button>
@@ -302,8 +360,10 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
       )}
 
       <Sheet open={opened !== null} onClose={() => setOpenId(null)} label={opened?.title ?? ""} size="full" className="elib-view elib-view--mvp">
-        {opened ? <View row={opened} onClose={() => setOpenId(null)} onCopy={copy} onRemove={remove} onLog={(d) => { setOpenId(null); setLogging(d); }} /> : null}
+        {opened ? <View row={opened} onClose={() => setOpenId(null)} onCopy={copy} onRemove={setAsking} onLog={(d) => { setOpenId(null); setLogging(d); }} /> : null}
       </Sheet>
+
+      <RemoveAsk row={asking} onRemove={remove} onKeep={() => setAsking(null)} />
 
       <Sheet open={adding} onClose={() => setAdding(false)} label={A.heading}>
         {adding ? (
@@ -430,7 +490,7 @@ export function rowParts(
         {LIB_COPY.copy}
       </Button>
     ) : null;
-    foot = row.log ? copyDraft : (
+    foot = row.log && !stillWaiting(row.log) ? copyDraft : (
       <>
         {copyDraft}
         <Button onClick={() => onLog(row.done)}>{LIB_COPY.logIt}</Button>

@@ -89,7 +89,7 @@ Every tab always shows, even at 0, so she sees where things will go. They behave
 
 ### 3.2 Search
 
-- **What it matches:** the title, the line from it and the small line, as she types, ignoring case.
+- **What it matches:** every word in the item, as she types, ignoring case: the title, the line from it and the small line, and also a draft's full text, a file's or link's tags, note and address, a saved pick's details, and what she logged.
 - **Where:** within the chosen tab.
 - **No matches:** "Nothing matches “*her words*”."
 - **On desktop**, a polite line says "*n* matches" while she searches.
@@ -163,7 +163,8 @@ Things awaiting feedback or logged can't be removed.
 - **Copy text** copies the title and the paragraphs. **Copy link** copies the link. Both say "Copied to your clipboard."
 - **Log what happened** opens [Log what happened](/specs/mvp-log) over the page. On the phone the full view closes first. On the desktop, focus comes back to the pane's heading when the log closes.
 - **Remove from Library:**
-  - takes it out at once, with no confirmation
+  - asks first, every time: "Remove this draft?" (or file, link, pick, or "Remove this?" for a logged item), "“*title*” will be gone from your Library. This can’t be undone." An onboarding file adds "What ExecEngine filled in from it stays." **Remove** (a danger button) and **Keep it**. Keep it, Escape or a tap outside closes it and nothing changes. On the phone it opens over the full view.
+  - Remove takes it out
   - closes the full view on the phone
   - announces "Removed “*title*” from your Library."
   - What it does depends on the kind:
@@ -269,13 +270,13 @@ Drafts, saves and files are the same records the Workshop, Insights, Home and Pr
 
 Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
 
-- **Remove asks first.** "Remove this draft?" (or file) every time, before anything is deleted. *Not yet in the prototype.*
+- **Remove asks first.** "Remove this draft?" (or file) every time, before anything is deleted.
 - **What a file is for.** Everything she adds is read, and shapes her moves and drafts. The Library's "Later, ExecEngine will read what you add" changes to match.
 - **Copying a logged item** copies the draft only.
 - **Continue in Workshop.** A draft opens in the Workshop at its revise step. Her own items can be renamed. *Not yet in the prototype.*
 - **Older versions** of a draft show under it. *Not yet in the prototype.*
 - **Removing an onboarding file** takes the file only. What ExecEngine filled in from it stays, and she edits it on Presence.
-- **Search** looks at everything: a draft's full text and her tags. *Not yet in the prototype.*
+- **Search** looks at everything: a draft's full text and her tags.
 
 **Still open:**
 

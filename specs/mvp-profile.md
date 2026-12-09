@@ -19,7 +19,7 @@ The address is `?tab=profile`.
 **Out:**
 
 - **Go to Presence:** Presence.
-- **Sign out:** the signed-out screen (5.3), then **Sign back in** goes to Login.
+- **Sign out:** "Sign out?" first, then the signed-out screen (5.3), then **Sign back in** goes to Login.
 - **Delete:** the delete dialog (5.4), then the deleted screen.
 
 ---
@@ -121,7 +121,7 @@ Nothing in this group can be changed.
 
 **Sign out:** "On this browser."
 
-- **Sign out** signs her out at once, with no confirmation (5.3).
+- **Sign out** asks first: "Sign out?", "Next time, we’ll email a login code to *her email*.", with **Sign out** and **Stay signed in**. Stay signed in, Escape or a tap outside closes it and focus goes back to Sign out. Sign out goes to the signed-out screen (5.3).
 
 **Delete account**, its label in the danger colour: "Removes your Positioning Statement and everything you’ve made."
 
@@ -227,7 +227,7 @@ The whole page becomes:
 
 Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
 
-- **Sign out asks first.** "Sign out? Next time, we'll email a login code to …", with Stay signed in. *Not yet in the prototype.*
+- **Sign out asks first.** "Sign out? Next time, we'll email a login code to …", with Stay signed in.
 - **Download your data** holds everything: her answers, statement, signals, drafts, logs and files. A link comes by email when it's ready. *Not yet in the prototype.*
 - **The organization.** She can join one later with a code, and leave one, both in Profile. Leaving keeps her account and everything in it. *Not yet in the prototype.*
 

@@ -1217,6 +1217,9 @@ export const SPONSOR_PROFILE_COPY = {
   /** Lands on the Admin login (2026-10-23). */
   signOut: {
     label: "Sign out",
+    heading: "Sign out?",
+    body: "Next time, you’ll log in with your work email.",
+    stay: "Stay signed in",
   },
 } as const;
 

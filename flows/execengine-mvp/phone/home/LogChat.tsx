@@ -11,7 +11,7 @@ import { useViewport } from "@/lib/viewport-context";
 import { useDictation } from "@/flows/execengine-mvp/onboarding/shared/useDictation";
 import { VOICE } from "@/flows/execengine-mvp/voice-samples";
 import type { DoneItem, DoneKind } from "./home-days";
-import { saveLog } from "@/flows/execengine-mvp/store";
+import { saveLog, useHome, type LogEntry } from "@/flows/execengine-mvp/store";
 
 /**
  * Log what happened, from Completed on Home: a short chat about something she did.
@@ -39,6 +39,8 @@ const COPY = {
     post: "Log how your post did. It keeps track of what works and guides how future posts can improve.",
     event: "Let’s log the event while it’s fresh. What you took from it shapes your next moves.",
   } as Record<DoneKind, string>,
+  /** A pitch she logged as still waiting, logged again when she hears back. */
+  again: "Any news on your pitch? Let’s log what happened.",
   skipped: "That’s fine.",
   wrap: "Got it. All of this is logged with it in your Library.",
 };
@@ -49,11 +51,14 @@ const NOTES: Question = {
   react: () => "Noted.",
 };
 
+const WAITING = "Not yet, still waiting";
+const OUTCOMES = ["Yes, it landed", WAITING, "No, not this time"];
+
 const QUESTIONS: Record<DoneKind, Question[]> = {
   pitch: [
     {
       ask: "Was the pitch successful?",
-      options: ["Yes, it landed", "Not yet, still waiting", "No, not this time"],
+      options: OUTCOMES,
       react: (said) =>
         said.startsWith("Yes")
           ? "That’s a real win. It’s waiting on Home to add to your Signal Picture."
@@ -110,6 +115,12 @@ const TYPING_MS = 650;
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Mounted afresh each time it opens. */
+/** A pitch whose latest outcome is still waiting: she can log it again when she hears back. */
+export function stillWaiting(log?: LogEntry): boolean {
+  const outcome = log ? [...log.lines].reverse().find((l) => OUTCOMES.includes(l.said)) : undefined;
+  return outcome?.said === WAITING;
+}
+
 export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void }) {
   const { viewport } = useViewport();
   // The phone and the tablet share one layout: the sheet from the foot. The desktop gets the card.
@@ -124,6 +135,9 @@ export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void
   const [at, setAt] = useState(-1);
   const [draft, setDraft] = useState("");
   const dictation = useDictation(draft, setDraft, VOICE.log);
+  // Logged before as still waiting: what she said then is kept, and this adds to it.
+  const earlier = useHome().logs[item.id];
+  const again = stillWaiting(earlier);
   const lines = useRef<{ ask: string; said: string }[]>([]);
   const nextId = useRef(0);
   const body = useRef<HTMLDivElement>(null);
@@ -153,7 +167,7 @@ export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void
   useEffect(() => {
     if (started.current) return;
     started.current = true;
-    ask(0, [COPY.opening[item.kind]]);
+    ask(0, [again ? COPY.again : COPY.opening[item.kind]]);
     // Started once, when it opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -216,7 +230,7 @@ export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void
   }
 
   function finish() {
-    saveLog(item.id, { title: item.title, kind: item.kind, lines: lines.current });
+    saveLog(item.id, { title: item.title, kind: item.kind, lines: [...(again && earlier ? earlier.lines : []), ...lines.current] });
     close();
   }
 

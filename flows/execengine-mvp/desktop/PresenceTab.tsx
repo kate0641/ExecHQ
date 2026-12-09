@@ -431,6 +431,13 @@ function PresenceTabInner({
   const mine = useSignalReports(reportsFor);
   const [updating, setUpdating] = useState(false);
   const [numDraft, setNumDraft] = useState<Partial<Record<SignalSourceId, string>>>({});
+  const [startDraft, setStartDraft] = useState<Partial<Record<SignalSourceId, string>>>({});
+  const [fixingStart, setFixingStart] = useState(false);
+  // The link gives way to the fields, so focus goes to the first of them.
+  const startsBox = useRef<HTMLFieldSetElement>(null);
+  useEffect(() => {
+    if (fixingStart) startsBox.current?.querySelector("input")?.focus();
+  }, [fixingStart]);
   const [news, setNews] = useState("");
   const updateButton = useRef<HTMLButtonElement>(null);
   const updateForm = useRef<HTMLFormElement>(null);
@@ -497,6 +504,8 @@ function PresenceTabInner({
         signals.map((s) => [s.id, from?.signal === s.id ? String((s.now ?? 0) + 1) : s.now === null ? "" : String(s.now)])
       )
     );
+    setStartDraft(Object.fromEntries(signals.map((s) => [s.id, s.start === null ? "" : String(s.start)])));
+    setFixingStart(false);
     setAdding(from?.id ?? null);
     setNews("");
     setUpdating(true);
@@ -520,12 +529,15 @@ function PresenceTabInner({
       const gains: { label: string; by: string; now: string }[] = [];
       for (const s of signals) {
         const typed = numDraft[s.id] ?? "";
-        if (typed === "") continue;
-        const now = num(typed);
-        if (now === s.now) continue;
+        // A corrected Start, only for a signal that has one.
+        const typedStart = fixingStart ? (startDraft[s.id] ?? "") : "";
+        const fixed = typedStart !== "" && s.start !== null && num(typedStart) !== s.start ? num(typedStart) : undefined;
+        if (typed === "" && fixed === undefined) continue;
+        const now = typed === "" ? s.now : num(typed);
+        if (now === null || (now === s.now && fixed === undefined)) continue;
         if (s.now !== null && now > s.now) gains.push({ label: s.label, by: fmt(now - s.now), now: fmt(now) });
-        if (firstVisit) setFirstNumbers((n) => ({ ...n, [s.id]: { start: n[s.id]?.start ?? now, now } }));
-        else saveSignalReport(reportsFor, s.id, { now, start: mine[s.id]?.start ?? (s.now === null ? now : undefined) });
+        if (firstVisit) setFirstNumbers((n) => ({ ...n, [s.id]: { start: fixed ?? n[s.id]?.start ?? now, now } }));
+        else saveSignalReport(reportsFor, s.id, { now, start: fixed ?? mine[s.id]?.start ?? (s.now === null ? now : undefined) });
       }
       setJustGrew(gains);
       if (adding) noteWins(reportsFor, [adding]);
@@ -773,6 +785,29 @@ function PresenceTabInner({
                     placeholder=""
                   />
                 ))}
+                {signals.some((s) => s.start !== null) ? (
+                  fixingStart ? (
+                    <fieldset className="presence-signals__starts" ref={startsBox}>
+                      <legend className="eric-section__text">{L.startLead}</legend>
+                      {signals
+                        .filter((s) => s.start !== null)
+                        .map((s) => (
+                          <NumberField
+                            key={s.id}
+                            label={L.startLabel(s.label)}
+                            value={startDraft[s.id] ?? ""}
+                            onChange={(value) => setStartDraft((d) => ({ ...d, [s.id]: value }))}
+                            size={s.id === "linkedin" ? "wide" : "compact"}
+                            placeholder=""
+                          />
+                        ))}
+                    </fieldset>
+                  ) : (
+                    <button type="button" className="link link--standalone presence-signals__fix" onClick={() => setFixingStart(true)}>
+                      {L.fixStart}
+                    </button>
+                  )
+                ) : null}
                 <div className="who-box__actions">
                   <Button type="submit" variant="primary" size="sm">
                     {L.save}
