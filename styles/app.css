@@ -35334,6 +35334,32 @@ body > .success-toast--fly {
   inset-inline-end: var(--space-sm);
 }
 
+/* The welcome in navy (9 Dec, the designer's pick over a white card and a navy top): a first-visit
+   moment, the headline in gold, the reading in light blue, the section icons in the nav's dawn
+   discs and Get started yellow. The focus ring turns light to keep 3:1 on navy. */
+.welcome-pop .sheet__panel {
+  --color-focus: var(--color-focus-inverse);
+  --focus-ring: var(--focus-ring-width) solid var(--color-focus-inverse);
+  background-color: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+}
+
+.welcome-pop .gameplan-welcome__heading {
+  color: var(--color-headline-on-inverse);
+}
+
+.welcome-pop .gameplan-welcome__body {
+  color: var(--color-text-inverse-muted);
+}
+
+.welcome-pop :is(.gameplan-welcome__lead, .gameplan-welcome__part, .gameplan-welcome__name, .gameplan-welcome__closing, .win-pop__close) {
+  color: var(--color-text-inverse);
+}
+
+.welcome-pop .win-pop__close:is(:hover, :active) {
+  background-color: var(--color-surface-inverse-hover);
+}
+
 /* On the MVP's welcome (9 Dec), the flat X sits level with the heading's first line at the top
    right, its glyph lined up with the panel's 24px side margin, so the heading starts at the top of
    the card; the heading keeps clear of it. */
