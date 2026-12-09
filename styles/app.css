@@ -35984,3 +35984,15 @@ body > .success-toast--fly {
 .mvp-presence .presence-head > h1 {
   text-align: start;
 }
+
+/* Her role today over where she's headed, the arrow pointing down between them (9 Dec). */
+.mvp-presence .presence-head .ns-arrow {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.mvp-presence .presence-head .ns-arrow__icon {
+  margin: 0;
+  transform: rotate(90deg);
+}
