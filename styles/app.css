@@ -36329,3 +36329,11 @@ ol.who-box__numbered {
   font-variant-numeric: tabular-nums;
   color: var(--color-text-primary);
 }
+
+/* The goal and obstacle numbers in yellow (9 Dec): the button yellow, its edge a step deeper, the
+   number in the ink buttons use on it. */
+.who-box__num {
+  border-color: var(--color-action-edge);
+  background-color: var(--color-action);
+  color: var(--color-text-on-action);
+}
