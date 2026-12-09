@@ -54,8 +54,10 @@ export interface FeedCardProps {
   /** What it is, in a sentence. */
   desc?: string;
   /** The green box: why it fits, headed with how well it matches. `fold` closes it behind its
-   *  label, a disclosure she opens with a tap, as in a feed where every card has one. */
-  why?: { label: string; text: string; fold?: boolean };
+   *  label, a disclosure she opens with a tap, as in a feed where every card has one. `inActions`
+   *  moves the folded one into the foot, left of the buttons, when `after` holds a link she wants
+   *  first (a Pitch card's More details, 9 Dec). */
+  why?: { label: string; text: string; fold?: boolean; inActions?: boolean };
   facts?: readonly FeedCardFact[];
   /** Anything between the facts and the buttons, such as the date that matters. */
   after?: ReactNode;
@@ -89,6 +91,15 @@ export function FeedCard({
   actions,
 }: FeedCardProps) {
   const Heading = headingLevel === 4 ? "h4" : "h3";
+  const whyFold = why?.fold ? (
+    <details className="feed-card__why feed-card__why--fold">
+      <summary>
+        <b>{why.label}</b>
+        <Icon name="chevron-down" size={16} className="feed-card__why-caret" />
+      </summary>
+      <p>{why.text}</p>
+    </details>
+  ) : null;
   return (
     <Tag className={["feed-card", picture ? null : "feed-card--bare", className].filter(Boolean).join(" ")}>
       {picture ? (
@@ -164,15 +175,9 @@ export function FeedCard({
           </p>
         ) : null}
         {desc ? <p className="feed-card__desc">{desc}</p> : null}
-        {why?.fold ? (
-          <details className="feed-card__why feed-card__why--fold">
-            <summary>
-              <b>{why.label}</b>
-              <Icon name="chevron-down" size={16} className="feed-card__why-caret" />
-            </summary>
-            <p>{why.text}</p>
-          </details>
-        ) : why ? (
+        {why?.fold && !why.inActions ? (
+          whyFold
+        ) : why && !why.fold ? (
           <p className="feed-card__why">
             <b>{why.label}</b>
             {why.text}
@@ -195,7 +200,10 @@ export function FeedCard({
           </dl>
         ) : null}
         {after}
-        <div className="feed-card__actions">{actions}</div>
+        <div className="feed-card__actions">
+          {why?.inActions ? whyFold : null}
+          {actions}
+        </div>
       </div>
     </Tag>
   );
