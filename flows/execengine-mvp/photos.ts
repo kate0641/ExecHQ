@@ -1,8 +1,8 @@
 /**
  * Which cards have a real photo, by the id of what they show. The rest keep their tint and
  * icon, so the prototype shows both: a card with a picture, and one without.
- * Each photo is from Unsplash, free to use under the Unsplash License, and drawn from
- * styles/app.css as `photo--<name>`.
+ * Each photo is from Unsplash, free to use under the Unsplash License, except the post's
+ * (mvp-post, made by the designer in Midjourney), and each is drawn from styles/app.css as `photo--<name>`.
  */
 const PHOTOS: Record<string, string> = {
   "adtech-measurement-forum": "mvp-adtech-forum",

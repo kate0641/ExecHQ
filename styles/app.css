@@ -21843,8 +21843,9 @@ ul.who-box__bullets {
   background-image: url("./images/mvp-podcast.jpg");
 }
 
+/* The LinkedIn post: soft green light through leaves, out of focus (made by the designer in Midjourney, 8 Dec). */
 .photo--mvp-post {
-  background-image: url("./images/mvp-post.jpg");
+  background-image: url("./images/mvp-post.webp");
 }
 
 .photo--mvp-magazine {
