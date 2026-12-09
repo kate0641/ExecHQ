@@ -22315,13 +22315,13 @@ ul.who-box__bullets {
 }
 
 /* On the MVP's cards (8 Dec, the designer): Save is the bookmark alone, no white button behind it,
-   and larger. The tap area stays the full 44px target. It is dark on a light band (the colour
+   and larger. The tap area stays the full 44px target. It is navy (9 Dec) on a light band (the colour
    stand-ins) and light on a dark one (navy, a logo, a podcast's cover, a photo). On a photo or cover art it
    gets a soft dark halo, so it holds on the picture's light patches. Saved fills it. */
 .ehome--mvp .feed-card__save {
   background-color: transparent;
   box-shadow: none;
-  color: var(--color-text-primary);
+  color: var(--color-action-strong);
 }
 .ehome--mvp :is(.feed-card__image--cover, .feed-card__image--logo, .feed-card__image--photo) ~ .feed-card__save {
   color: var(--color-text-inverse);
@@ -22329,7 +22329,7 @@ ul.who-box__bullets {
 .ehome--mvp .feed-card__save:hover,
 .ehome--mvp .feed-card__save[aria-pressed="true"] {
   background-color: transparent;
-  color: var(--color-text-primary);
+  color: var(--color-action-strong);
 }
 .ehome--mvp :is(.feed-card__image--cover, .feed-card__image--logo, .feed-card__image--photo) ~ .feed-card__save:is(:hover, [aria-pressed="true"]) {
   color: var(--color-text-inverse);
