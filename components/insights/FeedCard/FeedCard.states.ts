@@ -70,6 +70,20 @@ export const feedCardStates = defineComponentStates({
       },
     },
     {
+      label: "With a byline and a deadline — an article's call for answers",
+      description: "The date that matters sits under the byline, in the same group, before why it fits.",
+      props: {
+        picture: { icon: "document" as const, tone: "article" },
+        tag: { label: "Good match" },
+        name: "The Oakmont CMO Letter: reader roundup on measurement",
+        byline: { icon: "document" as const, text: "The Oakmont CMO Letter", srLabel: "Published in" },
+        underByline: createElement("p", { className: "ehome-move__date" }, "Answers in by Fri 29 January 2027"),
+        size: "large" as const,
+        why: { label: "Why it fits", text: "A two-line answer could be your first press mention this year." },
+        actions: createElement(Button, null, "Draft my pitch"),
+      },
+    },
+    {
       label: "A move on Home",
       description: "What she does next, with what it is in a sentence in place of why it fits.",
       props: {

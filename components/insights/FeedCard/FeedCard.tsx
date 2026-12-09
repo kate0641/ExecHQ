@@ -30,6 +30,8 @@ export interface FeedCardProps {
   /** Under the name: who made it, with an icon for where, as a LinkedIn post's author. The icon's
    *  meaning is said in `srLabel`, read before the name. */
   byline?: { icon: IconName; text: string; srLabel: string };
+  /** Under the byline, in the same group: the date that matters, such as a deadline. */
+  underByline?: ReactNode;
   headingLevel?: 3 | 4;
   /** `large` for a card that stands alone, as Home's moves do. */
   size?: "default" | "large";
@@ -61,6 +63,7 @@ export function FeedCard({
   stamp,
   name,
   byline,
+  underByline,
   headingLevel = 3,
   size = "default",
   link,
@@ -100,12 +103,17 @@ export function FeedCard({
           </p>
         ) : null}
         <Heading className={size === "large" ? "feed-card__gets" : "feed-card__name"}>{name}</Heading>
-        {byline ? (
-          <p className="feed-card__byline">
-            <Icon name={byline.icon} size={16} />
-            <span className="u-visually-hidden">{byline.srLabel} </span>
-            {byline.text}
-          </p>
+        {byline || underByline ? (
+          <div className="feed-card__meta">
+            {byline ? (
+              <p className="feed-card__byline">
+                <Icon name={byline.icon} size={16} />
+                <span className="u-visually-hidden">{byline.srLabel} </span>
+                {byline.text}
+              </p>
+            ) : null}
+            {underByline}
+          </div>
         ) : null}
         {link ? (
           <p className="feed-card__from">

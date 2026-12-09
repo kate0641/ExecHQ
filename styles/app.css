@@ -21998,7 +21998,15 @@ ul.who-box__bullets {
 
 /* On Home's moves, a hairline under the byline sets the post's title and author apart from why it
    fits: 20px either side of it, the hairline-row spacing. */
-.ehome-move .feed-card__byline {
+/* The byline and the date that matters are one group, 4px apart, with the divider under both. */
+.feed-card__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+}
+
+.ehome-move .feed-card__meta {
   padding-block-end: var(--space-divided-item);
   border-block-end: var(--border-width-thin) solid var(--color-border-subtle);
   margin-block-end: calc(var(--space-divided-item) - var(--space-title-copy));

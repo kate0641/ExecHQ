@@ -71,7 +71,7 @@ function bylineOf(o: Opportunity): { icon: IconName; text: string; srLabel: stri
 
 /**
  * An opportunity on Home: its picture with one tag (Top Move, or how well it
- * matches), its name, why it fits, the date that matters (its deadline, or when it is), then
+ * matches), its name, its byline and the date that matters (its deadline, or when it is), why it fits, then
  * More details and Pitch this at the bottom right, with Save at the top right of its picture.
  */
 export function OpportunityCard({
@@ -93,8 +93,7 @@ export function OpportunityCard({
       name={o.name}
       byline={bylineOf(o)}
       size="large"
-      why={{ label: F.whyFits, text: o.why }}
-      after={
+      underByline={
         key ? (
           <p className="ehome-move__date">
             <Icon name={o.deadline ? "clock" : "calendar"} size={16} />
@@ -102,6 +101,7 @@ export function OpportunityCard({
           </p>
         ) : null
       }
+      why={{ label: F.whyFits, text: o.why }}
       actions={
         <ActionButtons
           o={o}
