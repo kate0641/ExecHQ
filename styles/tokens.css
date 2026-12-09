@@ -246,6 +246,13 @@
   --color-workshop-glow-warm-soft: var(--brand-orange-200);
   --color-workshop-glow-light: var(--brand-white);
 
+  /* Presence & Signal Data's header glow (9 Dec): sky blue, a lighter blue at the top left, her
+     lime climbing in from the bottom right, white light between. */
+  --color-presence-glow: var(--brand-blue-200);
+  --color-presence-glow-sky: var(--brand-blue-300);
+  --color-presence-glow-her: var(--brand-green-200);
+  --color-presence-glow-light: var(--brand-white);
+
   /* Insights' four kinds, one colour each (9 Dec): a line down the card's left edge and a dot before
      its label. Each dot is outlined one step darker (-edge), as the pills it replaced were. Subtle on purpose: they set a rhythm down the feed, and the label always names the kind. */
   --color-kind-read: var(--brand-blue-300);
