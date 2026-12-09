@@ -36001,3 +36001,19 @@ body > .success-toast--fly {
 .mvp-presence .presence-head .north-star__edit {
   margin-block-end: var(--space-xs);
 }
+
+/* A hairline between her sentence and the road from today to where she's headed; the arrow at
+   the small icon size so the two roles lead (9 Dec). */
+.mvp-presence .presence-head .ns-arrow {
+  padding-block-start: var(--space-lg);
+  border-block-start: var(--border-width-thin) solid var(--color-border-on-for-her);
+}
+
+.mvp-presence .presence-head .north-star__edit {
+  margin-block-end: 0;
+}
+
+.mvp-presence .presence-head .ns-arrow__icon svg {
+  width: var(--space-md);
+  height: var(--space-md);
+}
