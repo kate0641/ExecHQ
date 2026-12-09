@@ -13522,10 +13522,10 @@ ul.card-carousel__track {
 .eric-presence--mvp .past-weeks__arrow.btn:hover:not(:disabled) {
   background-color: transparent;
 }
+/* An arrow that can't go further isn't shown (9 Dec); it keeps its place so the rest stays put. */
 .ehome--mvp .card-carousel__controls > .btn:disabled,
 .eric-presence--mvp .past-weeks__arrow.btn:disabled {
-  background-color: transparent;
-  color: var(--color-text-disabled);
+  visibility: hidden;
 }
 .ehome--mvp .card-carousel__controls > .btn svg,
 .eric-presence--mvp .past-weeks__arrow.btn svg {
