@@ -32207,6 +32207,11 @@ ul.north__upload {
   margin-block-start: calc(var(--space-xs) - var(--space-between-sections));
 }
 
+/* No hairline under each day's date (9 Dec): the date heads its cards on its own. */
+.efeed--mvp .efeed__date {
+  border-block-end: 0;
+}
+
 .efeed--mvp .efeed__more {
   font-weight: var(--weight-regular);
   color: var(--color-text-secondary);
