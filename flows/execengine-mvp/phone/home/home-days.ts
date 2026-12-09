@@ -82,12 +82,12 @@ export const JOINED = (() => {
 
 const SHORT_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-/** "2027-01-29" → "Fri 29 Jan". */
+/** "2027-01-29" → "Fri, Jan 29": US order, no year. */
 export const shortDay = (iso: string) => {
   const d = new Date(`${iso}T00:00:00Z`);
-  return `${SHORT_DAYS[d.getUTCDay()]} ${d.getUTCDate()} ${SHORT_MONTHS[d.getUTCMonth()]}`;
+  return `${SHORT_DAYS[d.getUTCDay()]}, ${SHORT_MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`;
 };
-/** Any day of her first weeks as a date: Day 2 → "Fri 4 Dec". */
+/** Any day of her first weeks as a date: Day 2 → "Fri, Dec 4". */
 export const onDay = (n: number) => {
   const d = new Date(`${START}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + n - 1);
@@ -274,7 +274,7 @@ export const HOME_DAYS: Record<Day, HomeDay> = {
       {
         kind: "deadline",
         title: "Your talk pitch is due in 3 weeks",
-        body: "Talk proposals for the AdTech Measurement Forum close Fri 15 January. Your draft is in the Workshop, ready to finish.",
+        body: "Talk proposals for the AdTech Measurement Forum close Fri, Jan 15. Your draft is in the Workshop, ready to finish.",
         action: "Finish your pitch",
         opportunity: opp("adtech-measurement-forum"),
       },

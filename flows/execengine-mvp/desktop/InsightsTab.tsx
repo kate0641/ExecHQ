@@ -46,10 +46,10 @@ const KIND_ICON: Record<OpportunityKind, IconName> = { event: "calendar", podcas
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-/** "2027-01-15" → "Fri 15 Jan": no year, since a deadline in the feed is never more than months off. */
+/** "2027-01-15" → "Fri, Jan 15": US order, no year, since a deadline in the feed is never more than months off. */
 const shortDay = (iso: string) => {
   const d = new Date(`${iso}T00:00:00Z`);
-  return `${DAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
+  return `${DAYS[d.getUTCDay()]}, ${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`;
 };
 /** Under two weeks to go, the deadline line turns bold. */
 const URGENT_DAYS = 14;
