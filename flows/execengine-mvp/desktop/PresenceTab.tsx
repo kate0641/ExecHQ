@@ -154,25 +154,35 @@ function WhoBox({
 function Editor({ children, onSave, onCancel, canSave }: { children: ReactNode; onSave: () => void; onCancel: () => void; canSave: boolean }) {
   // Opening, focus goes to the first field.
   const form = useRef<HTMLFormElement>(null);
+  // Each text box grows to show all she wrote, so nothing sits hidden below its edge.
+  const fit = (area: HTMLTextAreaElement) => {
+    area.style.height = "auto";
+    area.style.height = `${area.scrollHeight + area.offsetHeight - area.clientHeight}px`;
+  };
   useEffect(() => {
+    form.current?.querySelectorAll("textarea").forEach(fit);
     form.current?.querySelector<HTMLElement>("input, textarea")?.focus();
   }, []);
   return (
     <form
       ref={form}
       className="who-box__editor"
+      onInput={(event) => {
+        if (event.target instanceof HTMLTextAreaElement) fit(event.target);
+      }}
       onSubmit={(event) => {
         event.preventDefault();
         if (canSave) onSave();
       }}
     >
       {children}
-      <div className="who-box__actions">
-        <Button type="submit" variant="primary" size="sm" disabled={!canSave}>
-          {L.save}
-        </Button>
-        <Button type="button" variant="secondary" size="sm" onClick={onCancel}>
+      {/* The way out is a link beside the one main action, both at the right, as in Filled in for you. */}
+      <div className="who-box__actions who-box__actions--editor">
+        <button type="button" className="link link--standalone" onClick={onCancel}>
           {L.cancel}
+        </button>
+        <Button type="submit" variant="primary" disabled={!canSave}>
+          {L.save}
         </Button>
       </div>
     </form>

@@ -36252,3 +36252,18 @@ body > .success-toast--fly {
 .eric-presence--mvp .presence-col--who .who-box__proof:first-child {
   padding-block-start: calc(var(--space-card-padding) - var(--space-xs));
 }
+
+/* The Presence edit pop-up's foot (9 Dec): Cancel as a link, then Save at the standard size, both at
+   the right, a heading's space (24) under the last field. */
+.north-star-edit .who-box__actions--editor {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-md);
+  margin-block-start: calc(var(--space-before-actions) - var(--space-sm));
+}
+
+.north-star-edit .who-box__editor textarea {
+  overflow: hidden;
+  resize: none;
+}
