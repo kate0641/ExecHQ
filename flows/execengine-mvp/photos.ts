@@ -2,7 +2,7 @@
  * Which cards have a real photo, by the id of what they show. The rest keep their tint and
  * icon, so the prototype shows both: a card with a picture, and one without.
  * Each photo is from Unsplash, free to use under the Unsplash License, except the post's
- * (mvp-post: iStock's watermarked preview of "Blur nature background" by SandroSalomon, not yet
+ * (mvp-post: a crop of iStock's preview of "Blur nature background" by SandroSalomon, not yet
  * licensed, https://www.istockphoto.com/photo/blur-nature-background-gm856291978-140959701).
  * Each is drawn from styles/app.css as `photo--<name>`.
  */

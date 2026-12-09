@@ -21845,9 +21845,9 @@ ul.who-box__bullets {
 
 /* The LinkedIn post: green light through leaves, out of focus. iStock, "Blur nature background"
    by SandroSalomon, https://www.istockphoto.com/photo/blur-nature-background-gm856291978-140959701
-   This is iStock's watermarked preview: licence it before launch. */
+   A crop of iStock's preview, clear of its watermark, not yet licensed: licence it before launch. */
 .photo--mvp-post {
-  background-image: url("./images/mvp-post.jpg");
+  background-image: url("./images/mvp-post.webp");
 }
 
 .photo--mvp-magazine {
