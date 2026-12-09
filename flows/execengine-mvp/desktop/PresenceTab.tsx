@@ -800,10 +800,11 @@ function PresenceTabInner({
               <div className="presence-signals__foot">
                 <p className="eric-section__text">{SD.pictureEmpty}</p>
                 <div className="who-box__actions">
-                  <Button variant="secondary" size="sm" onClick={startAtZero}>
+                  {/* The card's main choice, so the standard 44 on the phone; small beside the desktop's. */}
+                  <Button variant="secondary" size={asPage ? undefined : "sm"} onClick={startAtZero}>
                     {SD_ZERO.button}
                   </Button>
-                  <Button variant="secondary" size="sm" ref={updateButton} onClick={() => startUpdating()}>
+                  <Button variant="secondary" size={asPage ? undefined : "sm"} ref={updateButton} onClick={() => startUpdating()}>
                     <Icon name="plus" size={16} />
                     {SD.addMissing}
                   </Button>
