@@ -32216,10 +32216,10 @@ ul.north__upload {
 
 /* Each kind's colour (9 Dec): a 4px line down the card's left edge, drawn inside its rounded corner,
    and a dot of it before the label. */
-.efeed--mvp .efeed__list > .efeed__card--read { --kind: var(--color-kind-read); }
-.efeed--mvp .efeed__list > .ehome-move--opportunity { --kind: var(--color-kind-pitch); }
-.efeed--mvp .efeed__list > .efeed__card--post { --kind: var(--color-kind-post); }
-.efeed--mvp .efeed__list > .efeed__card--attend { --kind: var(--color-kind-attend); }
+.efeed--mvp .efeed__list > .efeed__card--read { --kind: var(--color-kind-read); --kind-edge: var(--color-kind-read-edge); }
+.efeed--mvp .efeed__list > .ehome-move--opportunity { --kind: var(--color-kind-pitch); --kind-edge: var(--color-kind-pitch-edge); }
+.efeed--mvp .efeed__list > .efeed__card--post { --kind: var(--color-kind-post); --kind-edge: var(--color-kind-post-edge); }
+.efeed--mvp .efeed__list > .efeed__card--attend { --kind: var(--color-kind-attend); --kind-edge: var(--color-kind-attend-edge); }
 
 .efeed--mvp .efeed__list > .feed-card {
   box-shadow: inset var(--space-2xs) 0 0 var(--kind, transparent);
@@ -32228,11 +32228,11 @@ ul.north__upload {
 /* The kind's label is a colour dot and the word, with no box (9 Dec): a pill read as a button, since
    every button is a pill. The dot matches the card's left line; the word names the kind. The same
    label marks a draft's kind in the Workshop (.badge--kind, with a .kind--<name> class). */
-.kind--read { --kind: var(--color-kind-read); }
-.kind--pitch { --kind: var(--color-kind-pitch); }
-.kind--post { --kind: var(--color-kind-post); }
-.kind--attend { --kind: var(--color-kind-attend); }
-.kind--press { --kind: var(--color-kind-press); }
+.kind--read { --kind: var(--color-kind-read); --kind-edge: var(--color-kind-read-edge); }
+.kind--pitch { --kind: var(--color-kind-pitch); --kind-edge: var(--color-kind-pitch-edge); }
+.kind--post { --kind: var(--color-kind-post); --kind-edge: var(--color-kind-post-edge); }
+.kind--attend { --kind: var(--color-kind-attend); --kind-edge: var(--color-kind-attend-edge); }
+.kind--press { --kind: var(--color-kind-press); --kind-edge: var(--color-kind-press-edge); }
 
 :is(.efeed--mvp .efeed__list > .feed-card .feed-card__stamp .badge, .badge--kind) {
   gap: var(--space-xs);
@@ -32248,8 +32248,10 @@ ul.north__upload {
 
 :is(.efeed--mvp .efeed__list > .feed-card .feed-card__stamp .badge, .badge--kind)::before {
   content: "";
-  inline-size: var(--space-xs);
-  block-size: var(--space-xs);
+  box-sizing: border-box;
+  inline-size: calc(var(--space-xs) + var(--space-3xs));
+  block-size: calc(var(--space-xs) + var(--space-3xs));
+  border: var(--border-width-thin) solid var(--kind-edge, var(--color-border-strong));
   border-radius: var(--radius-pill);
   background-color: var(--kind, var(--color-border));
 }

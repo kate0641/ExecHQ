@@ -239,13 +239,18 @@
   --color-feed-glow-light: var(--brand-white);
 
   /* Insights' four kinds, one colour each (9 Dec): a line down the card's left edge and a dot before
-     its label. Subtle on purpose: they set a rhythm down the feed, and the label always names the kind. */
+     its label. Each dot is outlined one step darker (-edge), as the pills it replaced were. Subtle on purpose: they set a rhythm down the feed, and the label always names the kind. */
   --color-kind-read: var(--brand-blue-300);
+  --color-kind-read-edge: var(--brand-blue-400);
   --color-kind-pitch: var(--brand-green-300);
+  --color-kind-pitch-edge: var(--brand-green-400);
   --color-kind-post: var(--brand-yellow-300);
+  --color-kind-post-edge: var(--brand-yellow-400);
   --color-kind-attend: var(--brand-orange-300);
+  --color-kind-attend-edge: var(--brand-orange-400);
   /* Press is the Workshop's alone, never in the feed: stone, so it takes no other kind's colour. */
   --color-kind-press: var(--brand-stone-400);
+  --color-kind-press-edge: var(--brand-stone-500);
 
   --color-sky-heart-light: var(--brand-yellow-200);
   --color-sky-heart-warm: var(--brand-orange-300);
