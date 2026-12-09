@@ -35678,3 +35678,58 @@ body > .success-toast--fly {
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
 }
+
+
+/* The Workshop, in step with Home and Insights (9 Dec). */
+/* The draft waiting on the page reads as a feed card: the kind's line down its left edge, the
+   padding counted from the line, the kind label with room of its own, and the title at the feed's
+   size. */
+.ework--mvp .ework__waiting {
+  gap: var(--space-title-copy);
+  padding: var(--space-card-padding);
+  padding-inline-start: calc(var(--space-card-padding) + var(--space-2xs));
+  box-shadow: inset var(--space-2xs) 0 0 var(--kind, transparent);
+}
+
+.ework--mvp .ework__waiting > .badge--kind {
+  margin-block-end: var(--space-2xs);
+}
+
+.ework--mvp .ework__waiting-title {
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+}
+
+/* The open draft: Your draft and its kind on one line at the top, not stacked; the close button
+   at the right. */
+.ework--mvp .ework-draft__bar {
+  justify-content: flex-start;
+  gap: var(--space-sm);
+}
+
+.ework--mvp .ework-draft__bar .ehome-card__eyebrow {
+  margin: 0;
+}
+
+.ework--mvp .ework-draft__bar .ehome-sheet__close {
+  margin-inline-start: auto;
+}
+
+/* What should change: space above it, not a hairline (as in the feed cards), and Quick changes
+   on its own line under the question, as a field's hint is. Revise the draft is small: Copy and
+   Share are the draft's main actions. */
+.ework--mvp .ework-draft__revise {
+  padding-block-start: var(--space-sm);
+  border-block-start: 0;
+}
+
+.ework--mvp .ework-draft__revise .chip-group__note {
+  display: block;
+  margin-block-start: var(--space-3xs);
+  font-family: var(--type-caption-font);
+  font-size: var(--type-caption-size);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-leading);
+  letter-spacing: var(--type-caption-tracking);
+  color: var(--color-text-secondary);
+}
