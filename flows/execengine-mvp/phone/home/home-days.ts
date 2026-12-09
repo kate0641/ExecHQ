@@ -56,6 +56,10 @@ export const HOME_COPY = {
   closeDetails: "Close",
   topMove: "Top Move",
   postBy: "LinkedIn post by",
+  // The byline's words for a screen reader, before what each card shows (8 Dec).
+  podcastRuns: "Podcast:",
+  eventOn: "Event:",
+  publishedIn: "Published in",
   save: "Save to Upcoming",
   saved: "In Upcoming",
   saveName: (name: string) => `Save to Upcoming: ${name}`,

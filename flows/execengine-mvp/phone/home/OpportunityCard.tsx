@@ -59,6 +59,16 @@ function ActionButtons({ o, more }: { o: Opportunity; more?: ReactNode }) {
   );
 }
 
+/** The line under its name, as on the post card: who posted it, how often a show runs, when and
+ *  where an event is, or the publication. None when it has none of them. */
+function bylineOf(o: Opportunity): { icon: IconName; text: string; srLabel: string } | undefined {
+  if (o.post) return { icon: "linkedin", text: o.post.by, srLabel: C.postBy };
+  if (o.show) return { icon: "mic", text: o.show.cadence, srLabel: C.podcastRuns };
+  if (o.kind === "event" && o.date) return { icon: "calendar", text: o.where ? `${o.date} · ${o.where}` : o.date, srLabel: C.eventOn };
+  if (o.from) return { icon: "document", text: o.from, srLabel: C.publishedIn };
+  return undefined;
+}
+
 /**
  * An opportunity on Home: its picture with one tag (Top Move, or how well it
  * matches), its name, why it fits, the date that matters (its deadline, or when it is), then
@@ -81,7 +91,7 @@ export function OpportunityCard({
       tag={{ label: top ? C.topMove : F.matchWord(o.relevance), icon: top ? "star" : undefined }}
       corner={<SaveIt o={o} className="feed-card__save" />}
       name={o.name}
-      byline={o.post ? { icon: "linkedin", text: o.post.by, srLabel: C.postBy } : undefined}
+      byline={bylineOf(o)}
       size="large"
       why={{ label: F.whyFits, text: o.why }}
       after={
