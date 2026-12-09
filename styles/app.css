@@ -34477,8 +34477,10 @@ body > .success-toast--fly {
 }
 
 .gameplan-welcome__body,
+/* "Everything comes together…" opens its own section, the list it leads (9 Dec): 24px above it,
+   twice the 12px between paragraphs, so it reads as a new group rather than a paragraph break. */
 .gameplan-welcome__lead {
-  margin: 0;
+  margin: calc(var(--space-lg) - var(--space-sm)) 0 0;
   line-height: var(--leading-normal);
 }
 
