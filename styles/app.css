@@ -35366,11 +35366,11 @@ body > .success-toast--fly {
   background-color: var(--color-surface-inverse-hover);
 }
 
-/* On the MVP's welcome (9 Dec), the flat X sits level with the heading's first line at the top
-   right, its glyph lined up with the panel's 24px side margin, so the heading starts at the top of
-   the card; the heading keeps clear of it. */
+/* On the MVP's welcome (9 Dec), the flat X sits in the card's corner, 12px from the top and the
+   right as on Home's other sheets: it belongs to the card, not to the heading, so it stays put
+   whatever the heading does. The heading starts at the top of the card and keeps clear of it. */
 .welcome-pop .win-pop__close {
-  inset-block-start: var(--space-lg);
+  inset-block-start: var(--space-sm);
   inset-inline-end: var(--space-sm);
 }
 
