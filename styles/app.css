@@ -35899,34 +35899,34 @@ body > .success-toast--fly {
 }
 
 
-/* Presence & Signal Data's header (9 Dec), as Home's: the glow runs from the top of the page to
-   Where you stand, with the title and the Positioning Statement on it. The statement sits on the
-   glow itself, not in a card, so it reads as the page's headline. */
+/* Presence & Signal Data's header (9 Dec): the title in the page's glow, as Insights' and the
+   Workshop's; the Positioning Statement under it in a light blue card, centred. */
 .mvp-presence .presence-head {
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
   grid-column: 1 / -1;
-  margin: calc(var(--space-screen-top) * -2) calc(var(--space-screen-side) * -1) 0;
-  padding: calc(var(--space-screen-top) * 1.5) var(--space-screen-side) var(--space-xl);
-  background:
-    radial-gradient(ellipse 60% 50% at 15% 0%, var(--color-presence-glow-sky), transparent 75%),
-    radial-gradient(ellipse 90% 70% at 100% 100%, var(--color-presence-glow-her), transparent 72%),
-    radial-gradient(ellipse 50% 35% at 60% 10%, var(--color-presence-glow-light), transparent 80%),
-    var(--color-presence-glow);
 }
 
 .mvp-presence .presence-head > h1 {
-  margin: 0;
+  align-self: stretch;
+  margin: calc(var(--space-screen-top) * -2) calc(var(--space-screen-side) * -1) 0;
+  padding: calc(var(--space-screen-top) * 1.5) var(--space-screen-side) var(--space-lg);
+  background:
+    radial-gradient(ellipse 60% 80% at 15% 0%, var(--color-presence-glow-sky), transparent 75%),
+    radial-gradient(ellipse 90% 110% at 100% 100%, var(--color-presence-glow-her), transparent 72%),
+    radial-gradient(ellipse 45% 55% at 60% 10%, var(--color-presence-glow-light), transparent 80%),
+    var(--color-presence-glow);
 }
 
-/* The statement on the glow: no navy box; dark words, the eyebrows in blue 600, Edit a plain link. */
+/* The statement in a light blue card: dark words, the eyebrows in blue 600, Edit a plain link. */
 .mvp-presence .presence-head > .who-box--navy.north-star {
-  padding: 0;
-  border-radius: 0;
-  background: transparent;
+  padding: var(--space-lg) var(--space-card-padding);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-feature);
   color: var(--color-text-on-for-her);
 }
+
 
 .mvp-presence .presence-head .north-star :is(.who-box__heading, .who-box__label),
 .mvp-presence .presence-head .north-star__end > .who-box__label {
