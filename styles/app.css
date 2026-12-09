@@ -36391,3 +36391,21 @@ ol.who-box__numbered {
   background-color: var(--color-surface-for-her);
   color: var(--color-text-primary);
 }
+
+/* Who you are, measured to the letters (9 Dec): a line of text carries its leading above and below
+   the letters, so 16 to a text box looked bigger than 16 to a chip or a file box. Trimming each text
+   block to its capitals and baseline makes 16 read as 16 whether a card starts or ends on words or
+   on boxes. Browsers without text-box keep the old spacing. */
+.eric-presence--mvp .presence-col--who :is(.who-box__sub, .fill-file__body) {
+  text-box: trim-both cap alphabetic;
+}
+
+/* In the numbered lists and the results, each item lays its lines out on its own, so the trim goes
+   on the words that open and close the card. (The number circles are boxes and keep their 16.) */
+.eric-presence--mvp .presence-col--who :is(.who-box__numbered > li:last-child > span:last-child, .who-box__proof:last-child > :last-child) {
+  text-box: trim-end cap alphabetic;
+}
+
+.eric-presence--mvp .presence-col--who .who-box__proof:first-child > :first-child {
+  text-box: trim-start cap alphabetic;
+}
