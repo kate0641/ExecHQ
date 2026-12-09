@@ -160,11 +160,16 @@ Pressing a row shows its section on the right and marks the row. Focus stays on 
 
 ---
 
-## 8. Open questions
+## 8. Decided, and still open
 
-- **Changing the work email.** The admin's email changes "through their ExecEngine contact". That support process is still to be written up. Carried over from the archived spec.
-- **More than one cohort, or more than one admin.** The page assumes one admin with one cohort. What happens when an organization runs two programs, or two people manage one?
-- **Sign out has no confirmation.** It matches the member Profile, which also signs out at once. Confirm that's wanted on both.
+Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
+
+- **Changing the work email** goes through a general support address, named on the page. *Not yet in the prototype.*
+- **Sign out asks first**, as for members. *Not yet in the prototype.*
+
+**Still open:**
+
+- **More than one cohort, or more than one admin**: question 5 in [the team's open questions](https://claude.ai/artifact/RVVjdyQLG2BSQpecbf1LsC).
 
 ---
 

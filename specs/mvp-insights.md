@@ -152,7 +152,7 @@ An opportunity to pitch: a stage, a show or the press.
   - **Draft my pitch** (the press)
   - It opens the Workshop set up for this opportunity.
 
-**Drafting puts it in Upcoming (desktop).** Drafting a pitch for an opportunity with a deadline puts it in Upcoming, marked as started, and its button then reads **Continue my draft**. The phone doesn't do this yet (see Open questions).
+**Drafting puts it in Upcoming (desktop).** Drafting a pitch for an opportunity with a deadline puts it in Upcoming, marked as started, and its button then reads **Continue my draft**. The phone doesn’t do this yet; it will (see Decided, and still open).
 
 ### 3.6 A post
 
@@ -230,13 +230,18 @@ Saved and Upcoming are the same lists Home and the Library show. A pick saved he
 
 ---
 
-## 7. Open questions
+## 7. Decided, and still open
 
-- **How picks are found and matched.** The match number (Strong, Good, Worth a look) and "Why it fits" come from her Positioning Statement and goals. What decides them, and how many picks come each day? The prototype uses three to five.
-- **When they arrive.** The times (7:30 AM to 4:50 PM) are samples. Do picks arrive through the day or all in the morning, and in her time zone?
-- **The phone and the desktop differ.** The desktop's cards show every fact, have pictures, and put a drafted pitch in Upcoming with "Continue my draft". The phone's rows show one fact, and drafting adds nothing. Which is right for both?
-- **Leaving the feed.** A pick she didn't save is gone after seven days. Is that right, or should she be able to find an older one?
-- **Desktop at narrow widths.** Three cards across get very narrow on a desktop window around 800px wide, as on Home.
+Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
+
+- **How many, and when.** Three to five picks each morning, in her time zone.
+- **How long a pick stays.** Seven days, unless she saves it; saved ones stay in the Library or Upcoming.
+- **The phone and the desktop.** Drafting a pitch puts it in Upcoming on both, with Continue my draft. Each keeps its own card: full cards on the desktop, short rows on the phone. *Not yet in the prototype.*
+- **Desktop at narrow widths.** Below 1024px wide, the tablet layout. *Not yet in the prototype.*
+
+**Still open:**
+
+- **How picks are matched.** What decides the match (Strong, Good, Worth a look) and "Why it fits".
 
 ---
 

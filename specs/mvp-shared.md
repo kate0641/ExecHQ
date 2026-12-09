@@ -191,7 +191,14 @@ The tablet, phone and desktop read and write the same record, so what she does a
 
 ---
 
-## 8. Open questions
+## 8. Decided, and still open
+
+Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
+
+- **ExecEngine never says "I"**, on any page or in any conversation. *Not yet in the prototype.*
+- **Desktop at narrow widths.** Below 1024px wide, the desktop shows the tablet layout. *Not yet in the prototype.*
+
+**Still open:**
 
 - **Deep links from email and notifications.** Every section has an address, but which emails link to which section has not been decided. The notifications sheet lists the emails but not their links.
 

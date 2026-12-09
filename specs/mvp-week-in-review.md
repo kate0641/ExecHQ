@@ -193,15 +193,20 @@ What it says shows beside the buttons for 4 seconds, and is announced politely. 
 
 ---
 
-## 7. Open questions
+## 7. Decided, and still open
 
-- **What counts as a move.** The headline and the day-by-day chart count moves. Which actions count in production, and does a saved read count the same as a sent pitch?
-- **Which post.** The line chart follows one post. In a week with two posts, or none (week 2 follows her week-1 post), which does it show? With no post ever, is the chart left out?
-- **Where the post numbers come from.** Views, reactions, comments and followers come from LinkedIn. With no LinkedIn connection in V1, does she enter them, or is the chart left out?
-- **Who writes the progress note and the idea**, and what are the rules? For example: always true to her numbers, and nothing about leaving her company.
-- **The idea's button.** Week 1's idea is a LinkedIn article, but the button opens a LinkedIn post in the Workshop. Should the Workshop have an article target, or should the idea say post?
-- **Weeks without a check-in.** Does a week in review still come out if she skipped the week's check-in, or had no moves?
-- **Home after Day 7.** Week 2's review is only on Presence. Should each new week's review also take a card in Your Next Moves on its first day, as week 1's does?
+Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
+
+- **What counts as a move.** What she sends, posts or attends. Saving or reading doesn't.
+- **Where the post numbers come from.** No chart until she adds numbers. Logging a post asks for its numbers once, a week later.
+- **Which post.** Her latest post with numbers. With none ever, no chart.
+- **The progress note and the idea** are written by the AI, under fixed rules: always true to her numbers, never about leaving her company. The team reviews samples.
+- **The idea** says post, not article, to match its button. *Not yet in the prototype.*
+- **Home.** Every week's review takes a card in Your Next Moves on its first day. *Not yet in the prototype.*
+
+**Still open:**
+
+- **Weeks without a check-in**: question 3 in [the team's open questions](https://claude.ai/artifact/RVVjdyQLG2BSQpecbf1LsC).
 
 ---
 

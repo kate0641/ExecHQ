@@ -315,12 +315,20 @@ Upcoming, Saved and Awaiting Feedback are the same records Insights and the Libr
 
 ---
 
-## 8. Open questions
+## 8. Decided, and still open
 
-- **How ExecEngine picks the day's moves.** The prototype has four fixed days. In production, what decides the four cards each day? That covers which opportunities, in what order, when a check-in, Signal Picture or week-in-review card appears, and when a deadline card shows (how many weeks before).
-- **How a win is found.** The win on Day 20 (a guest spot confirmed) is written in. How does ExecEngine learn about a win: from her log, from her saying so, or from something else?
-- **The Signal Picture card's "me".** "…helps me understand your current strengths…" speaks as "I", while the cards around it don't. Should ExecEngine speak as "I" on Home?
-- **Desktop at narrow widths.** On a desktop window around 800px wide, the moves column gets too narrow beside the side panel. At what width should desktop Home stack the side panel under the moves, or switch to the tablet layout?
+Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
+
+- **How the day's four cards are picked.** Most urgent first: a deadline coming up, then a win to add, then the check-in, then the best-matched opportunities.
+- **A deadline card** shows from 14 days before the deadline.
+- **Wins.** A pitch she logs as "Yes, it landed" becomes a win to add, on Home and on Presence. *Not yet in the prototype.*
+- **The follow-up.** A week after she logs "Not yet, still waiting", a Next Moves card asks "Any news from …?" with Log it. *Not yet in the prototype.*
+- **Week in Review** takes a card in Your Next Moves on the first day of every week, not only week 1. *Not yet in the prototype.*
+- **No "I".** The Signal Picture card says "…shows where your strengths are…". *Not yet in the prototype.*
+- **Desktop at narrow widths.** Below 1024px wide, the desktop shows the tablet layout (the phone's, wider). *Not yet in the prototype.*
+
+**Still open:**
+
 - **Days between.** The prototype shows Days 1, 3, 7 and 20. What Home looks like on the other days follows the same rules, but nobody has reviewed them.
 
 ---

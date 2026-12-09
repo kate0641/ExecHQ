@@ -265,14 +265,21 @@ Drafts, saves and files are the same records the Workshop, Insights, Home and Pr
 
 ---
 
-## 9. Open questions
+## 9. Decided, and still open
 
-- **Remove has no confirmation or undo.** Removing a draft or a file deletes it at once. Should it ask first, or offer Undo in the green bar? Should a removed draft go to a bin?
-- **What a file is for.** "Later, ExecEngine will read what you add." In V1, is anything she adds read, or only kept? Where are files stored, and how large can they be?
-- **Copying from a logged item** copies the draft but not what she logged. Should it copy both?
-- **Editing.** Nothing in the Library can be edited: a draft can't go back to the Workshop, and her own items can't be renamed or retagged. Should a draft open in the Workshop to keep working on it?
-- **Removing an onboarding file.** It also takes it off Presence, but leaves what ExecEngine filled in from it. Is that right?
-- **Search** looks only at the title and the two lines, not at a draft's full text or her tags. Should it look at everything?
+Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
+
+- **Remove asks first.** "Remove this draft?" (or file) every time, before anything is deleted. *Not yet in the prototype.*
+- **What a file is for.** Everything she adds is read, and shapes her moves and drafts. The Library's "Later, ExecEngine will read what you add" changes to match. *Not yet in the prototype.*
+- **Copying a logged item** copies the draft only.
+- **Continue in Workshop.** A draft opens in the Workshop at its revise step. Her own items can be renamed. *Not yet in the prototype.*
+- **Older versions** of a draft show under it. *Not yet in the prototype.*
+- **Removing an onboarding file** takes the file only. What ExecEngine filled in from it stays, and she edits it on Presence.
+- **Search** looks at everything: a draft's full text and her tags. *Not yet in the prototype.*
+
+**Still open:**
+
+- **Files.** Where files are stored, and how large they can be.
 
 ---
 

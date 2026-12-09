@@ -254,15 +254,20 @@ The steps she filled in aren't kept. Leaving the Workshop clears them.
 
 ---
 
-## 8. Open questions
+## 8. Decided, and still open
+
+Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
+
+- **Rewrite keeps both drafts.** The Admin Dashboard counts drafts started.
+- **Older versions.** She can go back to an earlier version, shown under the draft. *Not yet in the prototype.*
+- **From a pick, on both sizes**, the Workshop opens at step 3 with the listing filled in, and drafting puts the pitch in Upcoming. *Not yet in the prototype.*
+- **Leaving part way.** The steps she filled in are kept. *Not yet in the prototype.*
+- **Start fresh** clears everything, the tone too. *Not yet in the prototype.*
+
+**Still open:**
 
 - **How the draft is written.** In production ExecEngine writes from her steps, her Positioning Statement and what she has told it. What does it draw on, how long does it take, and what happens if it fails?
-- **Rewrite makes a second draft.** Rewrite from these saves a new draft in the Library beside the first. Should it replace the first, as a revision does?
-- **Older versions.** The Library keeps only the latest version. Should she be able to go back a version?
-- **Desktop versus phone from Insights.** On the phone a pitch opens with the listing filled in at step 3. The desktop's cards open set on the kind only, at step 1, without the listing. Which is right? Should drafting also put it in Upcoming, as the desktop does?
-- **Leaving part way.** The steps she filled in are lost if she leaves. Should they be kept?
-- **Start fresh** keeps step 3 and the tone. Is that right?
-- **What it posts.** Share hands the text to the device. ExecEngine never posts to LinkedIn for her in V1, as there are no connections. Is that right?
+- **What it posts.** Share hands the text to the device. ExecEngine never posts to LinkedIn for her in V1, as there are no connections.
 
 ---
 

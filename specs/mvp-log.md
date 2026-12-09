@@ -158,13 +158,20 @@ Skipped questions are left out. Logging the same item again replaces the earlier
 
 ---
 
-## 7. Open questions
+## 7. Decided, and still open
 
-- **"I’ll add it to your Signal Picture."** When a pitch landed, ExecEngine says it will count it, but nothing is added. Should a pitch that landed add to the matching signal, as Add the win does on Home? Or should the line change?
-- **"I’ll remind you to follow up in a week."** No reminder exists. Should "Not yet, still waiting" set one, and where would it appear (a Next Moves card, an email)? Or should the line change?
-- **What ExecEngine does with a log.** Its replies promise to shape her next pitch, track posts and look for moves. In production, what does a log change?
-- **Logging again.** Once logged, the item can't be logged again or edited. Should she be able to add to it later, for example when a "still waiting" pitch hears back?
-- **Replies in production.** As with the check-in: written replies chosen by matching her words, or written by the AI?
+Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
+
+- **A pitch that landed** becomes a win to add on Home and Presence; Add the win adds it to the matching signal. *Not yet in the prototype.*
+- **The follow-up.** "Not yet, still waiting" sets a Next Moves card a week later: "Any news from …?" with Log it. *Not yet in the prototype.*
+- **What a log changes.** Next week's moves: a landed pitch brings similar ones.
+- **Logging again.** An item logged as still waiting can be logged again when she hears back. *Not yet in the prototype.*
+- **Replies** are written by the AI, under rules.
+- **No "I".** "I'll add it to your Signal Picture" and "I'll remind you…" are reworded without "I". *Not yet in the prototype.*
+
+**Still open:**
+
+- None.
 
 ---
 

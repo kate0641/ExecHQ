@@ -300,15 +300,21 @@ Any other result shows as she wrote it.
 
 ---
 
-## 9. Open questions
+## 9. Decided, and still open
 
-- **Her check-in answers and these boxes are kept apart.** Onboarding's go deeper fills both: Goals from "Core growth goals", Leadership Impact from "Leadership impact", Biggest Obstacles from "Biggest career obstacle". After that they are kept separately. A change in a check-in doesn't reach Presence, and an edit here doesn't reach the next check-in. "Success in 12 months" has no box here at all. Should they be one set of answers, and if so, where does "Success in 12 months" live?
-- **Where wins come from.** In the prototype a win waiting here comes from a sample, not from what she logs. Should a pitch she logs as "Yes, it landed" (see Log what happened) become a win to add here?
-- **Signals without a LinkedIn connection.** She types every number herself. How often should ExecEngine ask her to update them, and where (a Next Moves card, an email)?
-- **Start numbers.** A signal's first number becomes its Start and can't be changed. Should she be able to correct a Start she got wrong?
-- **Reading files.** What does ExecEngine read from a resume or a screenshot, and what does it do with a recent review? (Also in Onboarding's open questions.)
-- **"The advisor’s coaching."** The empty Obstacles box says "the advisor’s coaching aim at it first". The advisor is now the Workshop, and there is no coaching in V1. Should the line change?
-- **Desktop at narrow widths.** At about 800px wide the two columns get very narrow and the statement card's road wraps.
+Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
+
+- **One set of answers.** Her check-in answers and these boxes are the same answers, and a Success in 12 months box joins them. *Not yet in the prototype.*
+- **Wins.** A pitch she logs as "Yes, it landed" becomes a win to add here and on Home. *Not yet in the prototype.*
+- **Start numbers** can be corrected: Edit on Start, as on any number. *Not yet in the prototype.*
+- **Events attended** grows from an Attend pick she logs as went, or a number she types. *Not yet in the prototype.*
+- **Files.** Everything she adds is read.
+- **The empty Obstacles box** says "… so ExecEngine aims your moves at it first". *Not yet in the prototype.*
+- **Desktop at narrow widths.** Below 1024px wide, the tablet layout. *Not yet in the prototype.*
+
+**Still open:**
+
+- **How often she is asked to update her signals**: question 4 in [the team's open questions](https://claude.ai/artifact/RVVjdyQLG2BSQpecbf1LsC).
 
 ---
 

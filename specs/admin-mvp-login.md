@@ -174,12 +174,18 @@ The provider windows, Learn more and the recovery dialog work the same way:
 
 ---
 
-## 7. Open questions
+## 7. Decided, and still open
 
-- **The work email and Google or Apple.** Must the admin's work Google account be on the same domain as the work email? What if the organization doesn't use Google or Apple at all?
-- **Who the ExecEngine contact is.** The page sends the admin to "your ExecEngine contact" three times but never says who that is or how to reach them. Should the recovery dialog give an address?
-- **Changing the work email.** It's the same support process as the Admin profile's open question, still to be written up.
-- **Keep me logged in on this computer.** How long does it last for an admin, who sees organization-wide totals? Should it be shorter than a member's?
+Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
+
+- **Google or Apple** works only for an account whose address is the work email. Otherwise, and where the organization uses neither, the admin logs in by email.
+- **Who to contact** is a general support address, named in the recovery dialog. *Not yet in the prototype.*
+- **Changing the work email** goes through that support address.
+- **Keep me logged in** lasts 7 days for an admin (30 for a member).
+
+**Still open:**
+
+- None.
 
 ---
 

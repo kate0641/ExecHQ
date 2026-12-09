@@ -192,19 +192,26 @@ Read when it opens:
 - her answers to the four, from onboarding's go deeper and every check-in since
 - whether she has had a check-in before
 
-Onboarding's go deeper fills both these answers and three of the boxes on Presence & Signal Data (Goals, Leadership Impact and Biggest Obstacles). After that, the two are kept apart: a change here doesn't reach Presence, and an edit on Presence doesn't reach the next check-in. See [Presence](/specs/mvp-presence), open questions.
+Onboarding's go deeper fills both these answers and three of the boxes on Presence & Signal Data (Goals, Leadership Impact and Biggest Obstacles). After that, the two are kept apart: a change here doesn't reach Presence, and an edit on Presence doesn’t reach the next check-in. That changes: they become one set (see Decided, and still open).
 
 ---
 
-## 7. Open questions
+## 7. Decided, and still open
 
-- **What ExecEngine does with it.** The check-in says it "steers your moves". In production, which answers change which moves, and how fast? Does a Bad career rating really make the week's moves "manageable"?
-- **What is kept, and who sees it.** The ratings and "anything else" are feedback on ExecEngine too. Are they kept with her account only, or seen by the ExecEngine team? If seen, the privacy line on Login ("Only you see this") needs checking against it.
-- **Closing part way.** Closing before Done keeps nothing. Should what she has answered so far be kept?
-- **ExecEngine's replies in production.** The prototype picks a reply by matching words in her answer. In production, is this a written reply chosen the same way, or written by the AI?
-- **Missed check-ins.** One whose day has passed shows on Presence as "Not had yet". Does a missed check-in also stay on Home, and does the next one wait seven days from the missed day or from when she has it?
-- **One set of answers.** The check-in's answers and Presence's boxes are kept apart after onboarding, and "Success in 12 months" has no box on Presence, though the closing line sends her there to add what she skipped. Should they be one set? (Also in Presence's open questions.)
-- **Boards.** The 12-month example is "Named to one board…", as in onboarding's open question.
+Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
+
+- **What it changes.** Next week's moves. A Bad career rating makes them fewer and smaller; a landed pitch brings similar ones.
+- **Who sees it.** Her ratings and "anything else" stay with her account. The ExecEngine team sees the ratings only counted across everyone, and no person reads her words.
+- **Telling her the career rating counts in her organization's totals.** The privacy policy covers it. Nothing on screen says so.
+- **ExecEngine's replies** are written by the AI, under rules. The prototype still picks a written reply by matching her words.
+- **Closing part way.** What she has answered is kept, and she picks up where she left. *Not yet in the prototype.*
+- **One set of answers.** The check-in checks and edits the same answers Presence shows, and Presence gains a Success in 12 months box. *Not yet in the prototype.*
+- **Boards** leave the 12-month example, and the reply about boards goes. *Not yet in the prototype.*
+- **ExecEngine never says "I"** (see [Shared behaviour](/specs/mvp-shared)). *Not yet in the prototype.*
+
+**Still open:**
+
+- **Missed check-ins.** Whether a missed check-in stays on Home, and when the next one comes: question 3 in [the team's open questions](https://claude.ai/artifact/RVVjdyQLG2BSQpecbf1LsC).
 
 ---
 

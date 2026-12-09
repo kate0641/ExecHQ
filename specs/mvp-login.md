@@ -197,11 +197,18 @@ The provider windows, Learn more and the recovery dialog all work the same way:
 
 ---
 
-## 8. Open questions
+## 8. Decided, and still open
 
-- **"Wherever you work."** The recovery dialog says the account "stays yours wherever you work". ExecEngine helps her grow inside her company, and onboarding's email hint was changed to "so your account always stays with you". Should this line change to match?
-- **Linking Google, Apple and email.** In V1 a work Google account or Apple's Hide My Email can't sign in to an account made with a personal address. Is that acceptable for launch, or does she need a way to link them?
-- **Recovery.** Who on the support team handles "Can't get into that inbox?", and how do they check she owns the account?
+Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
+
+- **"Wherever you work"** becomes "… so it always stays with you", as in onboarding. *Not yet in the prototype.*
+- **Linking Google, Apple and email.** Not in V1. "That's a different account" sends her to the email code.
+- **Keep me logged in** lasts 30 days.
+
+**Still open:**
+
+- **Recovery.** How she gets back in when she can't get into her inbox (a backup email, or support): question 2 in [the team's open questions](https://claude.ai/artifact/RVVjdyQLG2BSQpecbf1LsC).
+- **What Login promises about her employer**, against the dashboard's Joined count: question 1 in [the team's open questions](https://claude.ai/artifact/RVVjdyQLG2BSQpecbf1LsC).
 
 ---
 

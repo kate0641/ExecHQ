@@ -341,16 +341,22 @@ Nothing about any one participant is sent to this page. Totals and the minimum m
 
 ---
 
-## 12. Open questions
+## 12. Decided, and still open
 
-- **Login tells members "Your employer can’t see that you have an account".** The admin sees how many joined with the code, even below the minimum, and the header says "1 person" when there is one. Login's line, or the Joined rule, has to change.
-- **Disclosure.** Nothing on the check-in tells her that her career rating counts in her organization's totals. Carried over from the archived spec: the privacy policy (Eric) has to cover it, or the check-in should say so.
-- **"Sent" against "submitted".** The member marks a pitch submitted; the admin sees "Pitches sent". One word for both. A pitch with no deadline never reaches Upcoming, so it is never counted.
-- **Drafts written.** The Workshop's Rewrite makes a second Library draft (a Workshop open question), so one pitch can count twice.
-- **What "Active" means.** "Did at least one thing": does opening Home count, or reading an insight?
-- **The Signal Picture.** With no LinkedIn connection, every number is typed in by her. What counts as "went up": a new number, a logged win, or both? "Events attended" has no clear source in the member app.
-- **When the update arrives.** What time on Monday, in whose time zone, and when it counts as late.
-- **Small counts above the minimum.** Pitch and draft counts are shown whatever their size, once 10 people are active ("7 of 21 pitches"). Confirm that's acceptable.
+Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
+
+- **Disclosure.** The privacy policy covers the career rating counting in the totals. Nothing on the check-in says so.
+- **"Submitted" on both.** The admin sees "Pitches submitted". *Not yet in the prototype.*
+- **Which pitches count.** Every pitch a member marks submitted or logs, deadline or not. *Not yet in the prototype.*
+- **Drafts.** Rewrite keeps both drafts, so the dashboard counts drafts started.
+- **Active** means she did something in the dates: a check-in, a save, a draft or a log. Opening ExecEngine alone doesn't count.
+- **The Signal Picture.** "Added" is a higher number she entered or a win she added, counted once per signal. Events attended grows from an Attend pick logged as went, or a number she types.
+- **The weekly update** arrives by 6 AM Monday in the organization's time zone, and counts as late after noon.
+- **Small counts** show at any size once 10 are active.
+
+**Still open:**
+
+- **Login tells members "Your employer can't see that you have an account"**, while the admin sees Joined: question 1 in [the team's open questions](https://claude.ai/artifact/RVVjdyQLG2BSQpecbf1LsC).
 
 ---
 

@@ -223,12 +223,17 @@ The whole page becomes:
 
 ---
 
-## 9. Open questions
+## 9. Decided, and still open
 
-- **Sign out has no confirmation.** The copy for a "Sign out?" dialog ("Next time, we’ll email a login code to…", Stay signed in) exists but isn't used. Should it ask?
-- **What the PDF holds.** "Everything you’ve made and everything you’ve shared." What goes in it, and how is it delivered: downloaded at once, or emailed when ready?
-- **The organization.** Can she leave an organization, or join one later with a code? Who does she contact if the access code was wrong?
-- **"What it sees."** "Totals for the whole group, refreshed weekly" must match the Admin Dashboard exactly, and Login's "Only you see this". Check it against the Admin Dashboard spec.
+Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
+
+- **Sign out asks first.** "Sign out? Next time, we'll email a login code to …", with Stay signed in. *Not yet in the prototype.*
+- **Download your data** holds everything: her answers, statement, signals, drafts, logs and files. A link comes by email when it's ready. *Not yet in the prototype.*
+- **The organization.** She can join one later with a code, and leave one, both in Profile. Leaving keeps her account and everything in it. *Not yet in the prototype.*
+
+**Still open:**
+
+- **"What it sees."** "Totals for the whole group, refreshed weekly" must match the Admin Dashboard exactly. Check it against the Admin Dashboard spec.
 
 ---
 
