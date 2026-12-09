@@ -35978,3 +35978,8 @@ body > .success-toast--fly {
   align-items: center;
   text-align: center;
 }
+
+/* The title stays at the left, as on Insights and the Workshop; only the statement is centred. */
+.mvp-presence .presence-head > h1 {
+  text-align: start;
+}
