@@ -84,6 +84,19 @@ export const feedCardStates = defineComponentStates({
       },
     },
     {
+      label: "With a logo — a site that gives only its logo",
+      description: "A newsletter or article whose page gives no photo, only its logo: the logo whole in the middle of a navy band. Here the publication's name, set as a wordmark, stands in for the logo the real product loads.",
+      props: {
+        picture: { icon: "document" as const, tone: "article", logo: "The Oakmont CMO Letter" },
+        tag: { label: "Good match" },
+        name: "The Oakmont CMO Letter: reader roundup on measurement",
+        byline: { icon: "document" as const, text: "The Oakmont CMO Letter", srLabel: "Published in" },
+        size: "large" as const,
+        why: { label: "Why it fits", text: "A two-line answer could be your first press mention this year." },
+        actions: createElement(Button, null, "Draft my pitch"),
+      },
+    },
+    {
       label: "With a square cover — a podcast",
       description: "A podcast's square show art, whole inside a navy band rather than filling it. This is a stand-in square carrying the show's name; the real product loads the show's own cover.",
       props: {

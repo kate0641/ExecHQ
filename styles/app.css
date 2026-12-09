@@ -21914,6 +21914,23 @@ ul.who-box__bullets {
 }
 
 /* The stand-in's show name, as cover art would carry it. */
+/* A site that gives only its logo: the logo whole in the middle of a navy band, never stretched
+   or cropped. In the prototype the publication's name, set as a wordmark, stands in for it. A dark
+   logo would vanish on navy (a blue one measures about 1.8:1): the real product gives dark logos a
+   stone band instead (see the Card picture rules page). */
+.feed-card__image--logo {
+  background-color: var(--color-surface-inverse);
+}
+.feed-card__logo {
+  max-inline-size: 70%;
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  color: var(--color-text-inverse);
+  text-align: center;
+  text-wrap: balance;
+}
 .feed-card__cover-name {
   font-family: var(--font-display);
   font-size: var(--text-sm);

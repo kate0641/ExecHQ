@@ -28,8 +28,10 @@ export interface FeedCardProps {
   className?: string;
   /** The picture across the top: its icon and its colour (`read`, `event`, `podcast`,
    *  `article`, or a move such as `check-in`), or a photo in place of the icon, named for its
-   *  `photo--<name>` class in styles/app.css. The tint shows behind it while it loads. */
-  picture: { icon: IconName; tone: string; photo?: string; cover?: FeedCardCover; className?: string };
+   *  `photo--<name>` class in styles/app.css. The tint shows behind it while it loads. `logo` is a
+   *  site that gives only its logo: whole in the middle of a navy band. Here its name, set as a
+   *  wordmark, stands in for the logo the real product loads. */
+  picture: { icon: IconName; tone: string; photo?: string; cover?: FeedCardCover; logo?: string; className?: string };
   /** One tag on the picture, at the top left: Top Move, Strong match, Weekly check-in. */
   tag?: { label: string; icon?: IconName };
   /** At the picture's top right: Save. */
@@ -91,7 +93,7 @@ export function FeedCard({
           className={[
             "feed-card__image",
             `feed-card__image--${picture.tone}`,
-            picture.cover ? `feed-card__image--cover${picture.cover.art ? ` feed-card__image--art cover--${picture.cover.art}` : ""}` : picture.photo ? `feed-card__image--photo photo--${picture.photo}` : null,
+            picture.cover ? `feed-card__image--cover${picture.cover.art ? ` feed-card__image--art cover--${picture.cover.art}` : ""}` : picture.logo ? "feed-card__image--logo" : picture.photo ? `feed-card__image--photo photo--${picture.photo}` : null,
             picture.className,
           ]
             .filter(Boolean)
@@ -104,6 +106,8 @@ export function FeedCard({
             >
               {picture.cover.art ? null : <span className="feed-card__cover-name">{picture.cover.name}</span>}
             </span>
+          ) : picture.logo ? (
+            <span className="feed-card__logo">{picture.logo}</span>
           ) : picture.photo ? null : (
             <Icon name={picture.icon} size={40} />
           )}

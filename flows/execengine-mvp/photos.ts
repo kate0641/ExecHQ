@@ -49,3 +49,12 @@ const COVER_ART: Record<string, string> = {
 
 /** The cover art for a podcast: its own, or the shared stand-in. */
 export const coverArtOf = (id: string): string => COVER_ART[id] ?? "mvp-podcast-cover";
+
+/**
+ * Sites that give only their logo, no photo (8 Dec): the card shows the logo whole on a navy band.
+ * The prototype sets the publication's name as a wordmark in its place.
+ */
+const LOGOS = new Set(["cmo-letter-roundup"]);
+
+/** Whether this item's picture is its site's logo. */
+export const hasLogo = (id: string): boolean => LOGOS.has(id);

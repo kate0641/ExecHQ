@@ -9,7 +9,7 @@ import { Sheet } from "@/components/layout/Sheet";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { INSIGHTS_COPY, type Opportunity } from "@/mock/eric";
 import { workshopHref } from "@/flows/execengine-mvp/sections";
-import { coverArtOf, coverToneOf, photoOf } from "@/flows/execengine-mvp/photos";
+import { coverArtOf, coverToneOf, hasLogo, photoOf } from "@/flows/execengine-mvp/photos";
 import { HOME_COPY as C } from "./home-days";
 import { toggleDeadline, toggleSaved, useHome } from "@/flows/execengine-mvp/store";
 
@@ -93,7 +93,7 @@ export function OpportunityCard({
   return (
     <FeedCard
       className="ehome-move ehome-move--opportunity"
-      picture={{ icon: KIND_ICON[o.kind], tone: o.kind, photo: photoOf(o.id), cover: coverOf(o), className: "ehome-move__image" }}
+      picture={{ icon: KIND_ICON[o.kind], tone: o.kind, photo: photoOf(o.id), cover: coverOf(o), logo: hasLogo(o.id) ? (o.from ?? o.source) : undefined, className: "ehome-move__image" }}
       tag={{ label: top ? C.topMove : F.matchWord(o.relevance), icon: top ? "star" : undefined }}
       corner={<SaveIt o={o} className="feed-card__save" />}
       name={o.name}
