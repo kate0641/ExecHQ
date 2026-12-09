@@ -13507,6 +13507,27 @@ ul.card-carousel__track {
   color: var(--color-text-secondary);
 }
 
+/* Home's Your Next Moves (8 Dec, the designer): Previous and Next are the chevron alone, larger
+   (24), with no circle. Each keeps its 44px tap area; at the first or last card it greys out. */
+.ehome--mvp .card-carousel__controls > .btn {
+  width: var(--button-target);
+  height: var(--button-target);
+  border: 0;
+  background-color: transparent;
+  color: var(--color-text-primary);
+}
+.ehome--mvp .card-carousel__controls > .btn:hover:not(:disabled) {
+  background-color: transparent;
+}
+.ehome--mvp .card-carousel__controls > .btn:disabled {
+  background-color: transparent;
+  color: var(--color-text-disabled);
+}
+.ehome--mvp .card-carousel__controls > .btn svg {
+  width: var(--space-lg);
+  height: var(--space-lg);
+}
+
 /* Home's Your Next Moves (8 Dec, the designer): the dots alone. "1 of 4" is still read out. */
 .ehome--mvp .card-carousel__count {
   position: absolute;
