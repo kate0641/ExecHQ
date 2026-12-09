@@ -62,7 +62,7 @@ const COPY = {
   opening: {
     direction: (n: number) => [
       "Not knowing yet is more common than you’d think at this point in a career. Let’s work it out together.",
-      `${COUNT[n]}, and I’ll suggest a direction from what you tell me. Answer in your own words, or skip any of them.`,
+      `${COUNT[n]}, and ExecEngine will suggest a direction from what you tell me. Answer in your own words, or skip any of them.`,
     ],
     sharpen: (n: number) => [
       "Good start. A few details will make your Positioning Statement yours, not anyone’s.",
