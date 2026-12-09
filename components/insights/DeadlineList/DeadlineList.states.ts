@@ -45,11 +45,11 @@ export const deadlineListStates = defineComponentStates({
       props: { ...base, layout: "panel" as const, items: [{ ...base.items[0], name: "The Retail Media and Commerce Marketing Leadership Summit for Regional Directors" }, base.items[1]] },
     },
     {
-      label: "Timeline — date as an eyebrow, along a vertical horizon line",
-      description: "As on the phone's Home: no calendar leaf; each deadline sits on a vertical horizon line with a dot, its date over its name.",
+      label: "Dated — horizon line on top, date as an eyebrow",
+      description: "As on the phone's Home: no calendar leaf; each card has the horizon line along its top edge and its date over its name.",
       props: {
         ...base,
-        layout: "timeline" as const,
+        layout: "dated" as const,
         items: [
           { ...base.items[0], date: "Fri, Jan 15, 2027" },
           { ...base.items[1], date: "Mon, Feb 1, 2027" },

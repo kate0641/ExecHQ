@@ -14,7 +14,7 @@ export interface DeadlineListItem {
   left: string;
   /** Said under the name once she has started a draft for it. */
   started?: string;
-  /** The date as an eyebrow over the name, in the timeline: "Fri, Jan 15, 2027". */
+  /** The date as an eyebrow over the name, in the `dated` layout: "Fri, Jan 15, 2027". */
   date?: string;
 }
 
@@ -33,10 +33,10 @@ export interface DeadlineListProps {
   };
   /** `row` lays the deadlines side by side, as on the desktop's Insights; `column` stacks them;
    *  `panel` stacks them as rows in a narrow panel, as on the desktop's Home: each name on a line
-   *  of its own with an X to remove it, then the date and what's due; `timeline` stacks them along
-   *  a vertical horizon line, a dot for each, with the date as an eyebrow over the name in place of
-   *  the calendar leaf, as on the phone's Home. */
-  layout?: "column" | "row" | "panel" | "timeline";
+   *  of its own with an X to remove it, then the date and what's due; `dated` stacks them as cards
+   *  with the horizon line along the top and the date as an eyebrow over the name in place of the
+   *  calendar leaf, as on the phone's Home. */
+  layout?: "column" | "row" | "panel" | "dated";
   className?: string;
 }
 
@@ -48,23 +48,23 @@ export interface DeadlineListProps {
 export function DeadlineList({ items, onSubmitted, onRemove, labels, layout = "column", className }: DeadlineListProps) {
   if (!items.length) return <p className={["ehome__empty", className].filter(Boolean).join(" ")}>{labels.empty}</p>;
   return (
-    <ul className={["ehome-deadlines__list", layout === "row" || layout === "timeline" ? `ehome-deadlines__list--${layout}` : null, className].filter(Boolean).join(" ")}>
+    <ul className={["ehome-deadlines__list", layout === "row" ? "ehome-deadlines__list--row" : null, className].filter(Boolean).join(" ")}>
       {items.map((d) => (
-        <li key={d.id} className={layout === "panel" || layout === "timeline" ? `ehome-deadline ehome-deadline--${layout}` : "ehome-deadline"}>
+        <li key={d.id} className={layout === "panel" || layout === "dated" ? `ehome-deadline ehome-deadline--${layout}` : "ehome-deadline"}>
           {layout === "panel" ? (
             <div className="ehome-deadline__head">
               <p className="ehome-deadline__name">{d.name}</p>
               <CloseButton className="ehome-deadline__x" label={labels.removeName(d.name)} onClick={() => onRemove(d.id)} />
             </div>
           ) : null}
-          {layout === "timeline" ? null : (
+          {layout === "dated" ? null : (
             <p className="ehome-deadline__date" aria-hidden="true">
               <span>{d.month}</span>
               <b>{d.day}</b>
             </p>
           )}
           <div className="ehome-deadline__text">
-            {layout === "timeline" && d.date ? <p className="ehome-deadline__eyebrow">{d.date}</p> : null}
+            {layout === "dated" && d.date ? <p className="ehome-deadline__eyebrow">{d.date}</p> : null}
             {layout === "panel" ? null : <p className="ehome-deadline__name">{d.name}</p>}
             <p className="ehome-deadline__what">{d.what}</p>
             <p className="ehome-deadline__left">

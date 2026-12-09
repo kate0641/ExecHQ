@@ -31477,42 +31477,32 @@ ul.north__upload {
   grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
 }
 
-/* Upcoming on the phone's Home as a timeline (8 Dec, the designer): the horizon line stood upright
-   in a gutter on the left, from the first deadline's dot down, and each card beside it with a dot on
-   the line level with its date. The date is the card's eyebrow, in place of the calendar leaf. */
-.ehome-deadlines__list.ehome-deadlines__list--timeline {
-  position: relative;
-  padding-inline-start: var(--space-lg);
-}
-.ehome-deadlines__list--timeline::before {
-  content: "";
-  position: absolute;
-  inset-block: calc(var(--space-sm) + var(--space-xs)) 0;
-  inset-inline-start: calc((var(--space-lg) - var(--horizon-line-height)) / 2 - var(--space-2xs));
-  inline-size: var(--horizon-line-height);
-  border-radius: var(--radius-pill);
-  background: var(--gradient-horizon-vertical);
-}
-.ehome-deadline.ehome-deadline--timeline {
-  position: relative;
+/* Upcoming on the phone's Home (8 Dec, the designer): each deadline a card with the horizon line
+   along its top edge, as the sheets and drawers have, and its date as the eyebrow over the name in
+   place of the calendar leaf. The line is drawn in the top border, so the card's corners round it. */
+.ehome-deadline.ehome-deadline--dated {
   grid-template-columns: minmax(0, 1fr);
-}
-.ehome-deadline--timeline::before {
-  content: "";
-  position: absolute;
-  inset-block-start: calc(var(--space-sm) + var(--space-2xs));
-  inset-inline-start: calc(var(--space-lg) * -1 + var(--space-2xs) / 2);
-  inline-size: var(--space-sm);
-  block-size: var(--space-sm);
-  border: var(--border-width-thick) solid var(--color-eyebrow);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-surface-raised);
+  border-top: var(--horizon-line-height) solid transparent;
+  background-image: var(--gradient-horizon);
+  background-origin: border-box;
+  background-size: 100% var(--horizon-line-height);
+  background-position: top;
+  background-repeat: no-repeat;
 }
 /* Remove sits on the left, in line with the copy; Mark submitted stays at the right, as More details
    and the main button sit on the moves' cards. */
-.ehome--mvp .ehome-deadline--timeline .ehome-deadline__actions {
+.ehome--mvp .ehome-deadline--dated .ehome-deadline__actions {
   justify-content: space-between;
 }
+.ehome-deadline__eyebrow {
+  font-family: var(--font-display);
+  font-size: inherit;
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 .ehome-deadline__eyebrow {
   margin: 0 0 var(--space-2xs);
   font-family: var(--type-eyebrow-font);

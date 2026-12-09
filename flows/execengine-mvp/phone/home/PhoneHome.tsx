@@ -282,7 +282,7 @@ function Deadlines({ date, desk }: { date: string; desk: boolean }) {
   return (
     <div className="ehome-deadlines">
       <DeadlineList
-        layout={desk ? "panel" : "timeline"}
+        layout={desk ? "panel" : "dated"}
         items={mine.map(({ id, o }) => {
           const due = new Date(`${o.dueOn}T00:00:00Z`);
           return { id, month: MONTHS[due.getUTCMonth()], day: due.getUTCDate(), name: o.name, what: o.deadline ?? "", left: C.daysLeft(daysBetween(date, o.dueOn!)), date: shortCapsDate(o.dueOn!) };
