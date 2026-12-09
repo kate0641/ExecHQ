@@ -36067,8 +36067,9 @@ body > .success-toast--fly {
     display: contents;
   }
 
+  /* The icon hangs: the line under the title starts where the title does. */
   .eric-presence--mvp .past-weeks__detail {
-    grid-column: 1 / -1;
+    grid-column: 2;
   }
 
   /* As far under the words as the row's line is under it: the divided-item space less the row gap. */
@@ -36076,4 +36077,37 @@ body > .success-toast--fly {
     grid-column: 1 / -1;
     margin-block-start: calc(var(--space-divided-item) - var(--space-3xs));
   }
+}
+
+/* Your past weeks (9 Dec): the week switcher is a navy band across the card, edge to edge, so the
+   card's intro sits above and the calendar below. The week in yellow, its dates and arrows light;
+   the band replaces the line over the first row. */
+.eric-presence--mvp .past-weeks__pager {
+  margin-inline: calc(var(--space-feature-padding) * -1);
+  padding: var(--space-xs);
+  background-color: var(--color-surface-inverse);
+}
+
+.eric-presence--mvp .past-weeks__week-name {
+  color: var(--color-headline-on-inverse);
+}
+
+.eric-presence--mvp .past-weeks__dates {
+  color: var(--color-text-inverse);
+}
+
+.eric-presence--mvp .past-weeks__pager .past-weeks__arrow.btn {
+  color: var(--color-text-inverse);
+}
+
+.eric-presence--mvp .past-weeks__pager .past-weeks__arrow.btn:disabled {
+  color: var(--color-text-inverse-muted);
+}
+
+.eric-presence--mvp .past-weeks__pager .past-weeks__arrow.btn:focus-visible {
+  outline-color: var(--color-focus-inverse);
+}
+
+.eric-presence--mvp .past-weeks__item:first-child {
+  border-top: 0;
 }
