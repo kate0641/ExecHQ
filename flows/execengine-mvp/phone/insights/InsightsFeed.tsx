@@ -152,7 +152,7 @@ function FeedRow({
 
   if (item.kind === "pitch") {
     const o = item.opp;
-    return <OpportunityCard as="li" o={o} stamp={stamp} why={o.fit} from="insights" onDetails={onDetails} />;
+    return <OpportunityCard as="li" o={o} stamp={stamp} why={o.fit} fold from="insights" onDetails={onDetails} />;
   }
 
   const save = (name: string) => (
@@ -229,7 +229,7 @@ function FeedRow({
       byline={byline}
       underByline={under}
       size="large"
-      why={{ label: F.whyFits, text: why }}
+      why={{ label: F.whyFits, text: why, fold: true }}
       actions={action}
     />
   );

@@ -22176,6 +22176,42 @@ ul.who-box__bullets {
   color: var(--color-eyebrow);
 }
 
+/* Why it fits, folded (9 Dec): in the Insights feed every card has one, so it closes behind its
+   label and opens with a tap. The label is the button, with a chevron that turns over when open;
+   its tap target is 44px tall without moving anything, as the LinkedIn upload's help does. */
+.feed-card__why--fold summary {
+  display: flex;
+  inline-size: fit-content;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-block-size: var(--button-target);
+  margin-block: calc((var(--button-target) - 1lh) / -2);
+  list-style: none;
+  cursor: pointer;
+}
+
+.feed-card__why--fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.ehome-move .feed-card__why--fold summary b {
+  margin: 0;
+}
+
+.feed-card__why--fold .feed-card__why-caret {
+  flex: none;
+  color: var(--color-eyebrow);
+  transition: transform var(--duration-fast) ease;
+}
+
+.feed-card__why--fold[open] .feed-card__why-caret {
+  transform: rotate(180deg);
+}
+
+.feed-card__why--fold p {
+  margin: var(--space-xs) 0 0;
+}
+
 .feed-card__facts {
   display: grid;
   gap: var(--space-2xs);

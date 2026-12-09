@@ -91,6 +91,7 @@ export function OpportunityCard({
   stamp,
   why,
   from,
+  fold,
 }: {
   o: Opportunity;
   top?: boolean;
@@ -101,6 +102,8 @@ export function OpportunityCard({
   stamp?: FeedCardProps["stamp"];
   why?: string;
   from?: "home" | "insights";
+  /** In the feed, Why it fits is folded behind its label. */
+  fold?: boolean;
 }) {
   const key = o.deadline ?? o.date;
   return (
@@ -122,7 +125,7 @@ export function OpportunityCard({
           </p>
         ) : null
       }
-      why={{ label: F.whyFits, text: why ?? o.why }}
+      why={{ label: F.whyFits, text: why ?? o.why, fold }}
       actions={
         <ActionButtons
           o={o}

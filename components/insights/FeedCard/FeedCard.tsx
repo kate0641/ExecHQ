@@ -51,8 +51,9 @@ export interface FeedCardProps {
   link?: { text: string; href: string; newTabLabel: string };
   /** What it is, in a sentence. */
   desc?: string;
-  /** The green box: why it fits, headed with how well it matches. */
-  why?: { label: string; text: string };
+  /** The green box: why it fits, headed with how well it matches. `fold` closes it behind its
+   *  label, a disclosure she opens with a tap, as in a feed where every card has one. */
+  why?: { label: string; text: string; fold?: boolean };
   facts?: readonly FeedCardFact[];
   /** Anything between the facts and the buttons, such as the date that matters. */
   after?: ReactNode;
@@ -152,7 +153,15 @@ export function FeedCard({
           </p>
         ) : null}
         {desc ? <p className="feed-card__desc">{desc}</p> : null}
-        {why ? (
+        {why?.fold ? (
+          <details className="feed-card__why feed-card__why--fold">
+            <summary>
+              <b>{why.label}</b>
+              <Icon name="chevron-down" size={16} className="feed-card__why-caret" />
+            </summary>
+            <p>{why.text}</p>
+          </details>
+        ) : why ? (
           <p className="feed-card__why">
             <b>{why.label}</b>
             {why.text}
