@@ -213,5 +213,17 @@ export const PAST_WEEKS: readonly PastWeekPlan[] = [
   { n: 2, dates: "Wed 9 – Tue 15 Dec", checkInDay: 7, review: { day: 14, week: WEEK_2, summary: "Six moves, and a room of planning leaders." } },
 ];
 
+/** The week whose review is out on a day: from the day it comes out until the next one. Home
+ *  gives it a card in Your Next Moves. */
+export function reviewOn(day: number): PastWeekPlan | undefined {
+  return [...PAST_WEEKS].reverse().find((w) => w.review && w.review.day <= day && day - w.review.day < 7);
+}
+
+/** Its card on Home: the first week's as written, the others from what the week says in a line. */
+export const reviewCard = (w: PastWeekPlan) =>
+  w.n === 1
+    ? WEEK_REVIEW_COPY.card
+    : { ...WEEK_REVIEW_COPY.card, title: w.review!.week.heading, body: `${w.review!.summary} See what you put out there, how it landed, and one idea for the week ahead.` };
+
 /** The days whose check-in the prototype takes as had, whatever this browser kept. */
 export const CHECK_INS_TAKEN_AS_HAD: readonly number[] = [14];

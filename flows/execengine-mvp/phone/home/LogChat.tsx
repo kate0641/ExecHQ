@@ -12,6 +12,7 @@ import { useDictation } from "@/flows/execengine-mvp/onboarding/shared/useDictat
 import { VOICE } from "@/flows/execengine-mvp/voice-samples";
 import type { DoneItem, DoneKind } from "./home-days";
 import { saveLog, useHome, type LogEntry } from "@/flows/execengine-mvp/store";
+import { useAddToSignal } from "@/flows/execengine-mvp/add-to-signal";
 
 /**
  * Log what happened, from Completed on Home: a short chat about something she did.
@@ -43,6 +44,8 @@ const COPY = {
   again: "Any news on your pitch? Let’s log what happened.",
   skipped: "That’s fine.",
   wrap: "Got it. All of this is logged with it in your Library.",
+  /** An event she logs is one she went to: it counts in her Events attended. */
+  wrapEvent: "Got it. It’s counted in your Events attended, and all of this is logged with it in your Library.",
 };
 
 const NOTES: Question = {
@@ -52,7 +55,8 @@ const NOTES: Question = {
 };
 
 const WAITING = "Not yet, still waiting";
-const OUTCOMES = ["Yes, it landed", WAITING, "No, not this time"];
+const LANDED = "Yes, it landed";
+const OUTCOMES = [LANDED, WAITING, "No, not this time"];
 
 const QUESTIONS: Record<DoneKind, Question[]> = {
   pitch: [
@@ -117,9 +121,15 @@ const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefe
 /** Mounted afresh each time it opens. */
 /** A pitch whose latest outcome is still waiting: she can log it again when she hears back. */
 export function stillWaiting(log?: LogEntry): boolean {
-  const outcome = log ? [...log.lines].reverse().find((l) => OUTCOMES.includes(l.said)) : undefined;
-  return outcome?.said === WAITING;
+  return outcomeOf(log) === WAITING;
 }
+
+/** A pitch whose latest outcome is that it landed: a win to add. */
+export function landed(log?: LogEntry): boolean {
+  return outcomeOf(log) === LANDED;
+}
+
+const outcomeOf = (log?: LogEntry) => (log ? [...log.lines].reverse().find((l) => OUTCOMES.includes(l.said))?.said : undefined);
 
 export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void }) {
   const { viewport } = useViewport();
@@ -136,7 +146,10 @@ export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void
   const [draft, setDraft] = useState("");
   const dictation = useDictation(draft, setDraft, VOICE.log);
   // Logged before as still waiting: what she said then is kept, and this adds to it.
-  const earlier = useHome().logs[item.id];
+  const home = useHome();
+  const day = home.day;
+  const earlier = home.logs[item.id];
+  const addToSignal = useAddToSignal();
   const again = stillWaiting(earlier);
   const lines = useRef<{ ask: string; said: string }[]>([]);
   const nextId = useRef(0);
@@ -159,7 +172,7 @@ export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void
 
   function ask(i: number, before: string[] = []) {
     const lead = before.map((text) => ({ text }));
-    if (i >= questions.length) return advisor([...lead, { text: COPY.wrap }], () => setAt(questions.length));
+    if (i >= questions.length) return advisor([...lead, { text: item.kind === "event" && !earlier ? COPY.wrapEvent : COPY.wrap }], () => setAt(questions.length));
     advisor([...lead, { text: questions[i].ask, question: true }], () => setAt(i));
   }
 
@@ -230,7 +243,9 @@ export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void
   }
 
   function finish() {
-    saveLog(item.id, { title: item.title, kind: item.kind, lines: [...(again && earlier ? earlier.lines : []), ...lines.current] });
+    saveLog(item.id, { title: item.title, kind: item.kind, lines: [...(again && earlier ? earlier.lines : []), ...lines.current], on: day });
+    // The first log of an event counts it in her Events attended.
+    if (item.kind === "event" && !earlier) addToSignal("events");
     close();
   }
 

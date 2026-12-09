@@ -12,7 +12,7 @@ import { useDictation } from "@/flows/execengine-mvp/onboarding/shared/useDictat
 import { VOICE } from "@/flows/execengine-mvp/voice-samples";
 import { AGENT_QUESTIONS, type OpenQuestion } from "@/flows/execengine-mvp/onboarding/deeper-questions";
 import { useNorthStar } from "@/flows/execengine-mvp/north-star";
-import { answersOn, saveCheckIn, useCheckIns, type Rating } from "./check-in-store";
+import { answersOn, saveCheckIn, savePartial, useCheckIns, type Rating } from "./check-in-store";
 
 /**
  * Erik Lite's weekly check-in, from Your Next Moves on Home. A chat, in the drawer
@@ -82,6 +82,8 @@ const COPY = {
   findLater: (topics: string[]) =>
     `You skipped ${(topics.length > 1 ? `${topics.slice(0, -1).join(", ")} and ${topics[topics.length - 1]}` : topics[0]).toLowerCase()}. No problem: you can add ${topics.length > 1 ? "them" : "it"} any time in Presence & Signal Data.`,
   nextWeek: "The next check-in is in 7 days.",
+  /** Closed part way, and opened again the same day. */
+  resume: "Welcome back. Let’s pick up where you left off.",
   /** Her statement, until onboarding has saved one. */
   sampleStatement: "I’m a VP of Marketing, and I’m ready to become a thought leader.",
 };
@@ -129,7 +131,7 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
   const statement = north?.statement || COPY.sampleStatement;
 
   // Set when it opens, from what she has said before.
-  const [steps] = useState<Step[]>(() => stepsFrom(answersOn(day, record)));
+  const [steps] = useState<Step[]>(() => stepsFrom(answersOn(day, record, north ? { goals: north.goals, impact: north.impact, obstacles: north.obstacles } : undefined)));
   // Her first is on Day 1; by Day 7 she has had one, whether or not this browser kept it.
   const [first] = useState(() => day === 1 && record.doneDays.length === 0);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -139,10 +141,14 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
   const [updating, setUpdating] = useState(false);
   const [draft, setDraft] = useState("");
   const dictation = useDictation(draft, setDraft, VOICE.checkIn);
+  // Closed part way today: it picks up on the step she left, with what she had said.
+  const [resumed] = useState(() => (record.partial?.day === day ? record.partial : undefined));
   const answers = useRef<Record<string, string>>({});
-  const ratings = useRef<Record<string, Rating>>({});
-  const feedback = useRef<string | undefined>(undefined);
-  const win = useRef<string | undefined>(undefined);
+  const ratings = useRef<Record<string, Rating>>({ ...resumed?.ratings });
+  const feedback = useRef<string | undefined>(resumed?.feedback);
+  const win = useRef<string | undefined>(resumed?.win);
+  // The furthest step asked, kept if she closes part way.
+  const reached = useRef(resumed?.at ?? 0);
   const skippedTopics = useRef<string[]>([]);
   const nextId = useRef(0);
   const body = useRef<HTMLDivElement>(null);
@@ -192,6 +198,7 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
       return;
     }
     // The ratings start with a line of their own.
+    reached.current = i;
     const intro = list[i].kind === "rate" && list[i - 1]?.kind !== "rate" && list[i - 1]?.kind !== "win" ? [COPY.ratingsIntro] : [];
     advisor([...before, ...intro, ...linesFor(list[i])], () => setAt(i));
   }
@@ -202,7 +209,8 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
     if (started.current) return;
     started.current = true;
     const anyKnown = steps.some((s) => s.kind === "confirm");
-    ask(steps, 0, [...(first ? COPY.first : COPY.again), { statement }, anyKnown ? COPY.againThen : COPY.firstThen]);
+    const opening: Line[] = resumed ? [COPY.resume] : [...(first ? COPY.first : COPY.again), { statement }, anyKnown ? COPY.againThen : COPY.firstThen];
+    ask(steps, resumed?.at ?? 0, opening);
     // Started once, when it opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -215,7 +223,12 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
     setShown(false);
     window.setTimeout(then, reduced() ? 0 : 380);
   }
-  const close = () => leave(onClose);
+  // Closed before the end, what she has said is kept, and where she was.
+  const finished = useRef(false);
+  const close = () => {
+    if (!finished.current) savePartial(day, reached.current, { answers: answers.current, ratings: ratings.current, feedback: feedback.current, win: win.current });
+    leave(onClose);
+  };
   const closeRef = useRef(close);
   useEffect(() => {
     closeRef.current = close;
@@ -287,8 +300,8 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
     if (label === COPY.skip) return skip();
     if (step.kind === "confirm") {
       you(label);
+      // Still aligned: the answer stays as it is.
       if (label === COPY.stillTrue) {
-        answers.current[step.question.id] = step.said;
         return next(COPY.kept[at % COPY.kept.length]);
       }
       // Update it: she says what's changed in the box below.
@@ -327,6 +340,7 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
   }
 
   function finish() {
+    finished.current = true;
     saveCheckIn(day, { answers: answers.current, ratings: ratings.current, feedback: feedback.current, win: win.current });
     close();
   }

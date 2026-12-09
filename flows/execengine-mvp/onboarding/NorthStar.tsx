@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState, type ComponentProps, type CSSProperties } from "react";
+import { keep, readKept, useClient } from "./resume";
 import { Input } from "@/components/form/Input";
 import { MicButton } from "@/components/form/MicButton";
 import { GuidePage } from "@/components/onboarding/GuidePage";
@@ -70,6 +71,22 @@ type Step = "gathered" | "done" | "editing";
  *  then where she is now (the left dot pulsing); then where she wants to go (the line joins
  *  the dots, the right one pulsing). */
 type Stage = "intro" | "now" | "go";
+
+/** What she has said on this page, kept if she leaves part way. */
+type NorthKept = {
+  stage: Stage;
+  talking: boolean;
+  roleText: string;
+  dirText: string;
+  picks: string[];
+  own: string[];
+  suggested: string;
+  deeper: Record<string, string[]>;
+  step: Step;
+  files: string[];
+  upload: "adding" | "read";
+  shaped: string | null;
+};
 
 /** Erik Lite: on the three screens before Continue, the way on is a smaller button on the right
  *  with Previous, a text link, on the left. They sit under the content, not pinned to the foot
@@ -546,6 +563,34 @@ export function NorthStar({
   // Her statement once she has edited it.
   const [shaped, setShaped] = useState<string | null>(null);
   const card = useRef<HTMLElement>(null);
+
+  // In onboarding (not when she changes it later), what she has said here is kept as she goes, and
+  // put back when she returns part way.
+  const client = useClient();
+  const [resumed, setResumed] = useState(!steps);
+  if (client && !resumed) {
+    setResumed(true);
+    const k = readKept()?.north as Partial<NorthKept> | undefined;
+    if (k) {
+      if (k.stage) setStage(k.stage);
+      if (k.talking) setTalking(k.talking);
+      setRoleText(k.roleText ?? "");
+      setDirText(k.dirText ?? "");
+      setPicks(k.picks ?? []);
+      setOwn(k.own ?? []);
+      setSuggested(k.suggested ?? "");
+      setDeeper(k.deeper ?? {});
+      if (k.step) setStep(k.step);
+      setFiles(k.files ?? []);
+      if (k.upload) setUpload(k.upload);
+      setShaped(k.shaped ?? null);
+    }
+  }
+  useEffect(() => {
+    if (!resumed || !steps) return;
+    const now: NorthKept = { stage, talking, roleText, dirText, picks, own, suggested, deeper, step, files, upload, shaped };
+    keep({ north: now });
+  }, [resumed, steps, stage, talking, roleText, dirText, picks, own, suggested, deeper, step, files, upload, shaped]);
 
   const role = roleText.trim();
   const deeperCard = useRef<HTMLButtonElement>(null);

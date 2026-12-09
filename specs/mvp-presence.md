@@ -151,7 +151,7 @@ When she has a win her numbers don't show yet, a strip shows under the title ins
 
 Either way that win doesn't come back. Focus returns to Update your numbers. One win shows at a time, newest first.
 
-The same win is offered on Home as "A win to add". Adding it in one place adds it in both.
+The same win is offered on Home as "A win to add". Adding it in one place adds it in both. A pitch she logs as "Yes, it landed" is one of these wins, newest first.
 
 ### 4.4 A next move
 
@@ -208,11 +208,12 @@ A box at the top of the column. It has four states:
 
 What she shared is named in a few words: one file by its name, otherwise "your resume and 2 screenshots", "3 files" and so on.
 
-### 5.2 The four boxes
+### 5.2 The boxes
 
 | Box | Shows | Line under heading |
 | --- | --- | --- |
 | Goals | A bulleted list | none |
+| Success in 12 Months | A bulleted list | none |
 | Core Strengths | Chips | "Your pitches lead with these." |
 | Leadership Impact | Proof points (below) | none |
 | Biggest Obstacles | A bulleted list | none |
@@ -236,7 +237,10 @@ Any other result shows as she wrote it.
 | Goals | Tell ExecEngine what you want from the next year or two. It picks insights and opportunities that move you toward it. | Be known outside the company for how campaigns are measured. | Add your goals |
 | Core Strengths | Name what you’re best at. ExecEngine leads your pitches and posts with it, so it becomes what people know you for. | Turning results around. | Add your strengths |
 | Leadership Impact | Add results you’ve led, with numbers where you have them. ExecEngine quotes them as the proof in every pitch, proposal and post it drafts for you. | Grew qualified pipeline 40% in a year. | Add your impact |
+| Success in 12 Months | Say where you want to be a year from now. ExecEngine measures your moves against it. | Promoted to VP, with two conference talks. | Add what success looks like |
 | Biggest Obstacles | Say what’s in your way right now, so ExecEngine aims your moves at it first. | Few people outside my team know what I’ve delivered. | Add your obstacles |
+
+**One set of answers.** Goals, Success in 12 Months, Leadership Impact and Biggest Obstacles are the answers her weekly check-in goes back over (Core growth goals, Success in 12 months, Leadership impact, Biggest career obstacle). What she changes here, the next check-in reads; what she changes in a check-in, these boxes show.
 
 **Edit or Add** opens a modal titled with the box's name, with its "why" as the lead.
 
@@ -304,10 +308,10 @@ Any other result shows as she wrote it.
 
 Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
 
-- **One set of answers.** Her check-in answers and these boxes are the same answers, and a Success in 12 months box joins them. *Not yet in the prototype.*
-- **Wins.** A pitch she logs as "Yes, it landed" becomes a win to add here and on Home. *Not yet in the prototype.*
+- **One set of answers.** Her check-in answers and these boxes are the same answers, and a Success in 12 months box joins them.
+- **Wins.** A pitch she logs as "Yes, it landed" becomes a win to add here and on Home.
 - **Start numbers** can be corrected: Edit on Start, as on any number.
-- **Events attended** grows from an Attend pick she logs as went, or a number she types. *Not yet in the prototype.*
+- **Events attended** grows from an event she logs (one she went to), or a number she types.
 - **Files.** Everything she adds is read.
 - **The empty Obstacles box** says "… so ExecEngine aims your moves at it first".
 - **Desktop at narrow widths.** Below 1024px wide, the tablet layout. *Not yet in the prototype.*

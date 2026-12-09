@@ -28,6 +28,8 @@ import { sectionHref } from "@/flows/execengine-mvp/sections";
 import { startDay } from "@/flows/execengine-mvp/store";
 import { resetWelcome } from "@/flows/execengine-mvp/phone/home/welcome-seen";
 import { NorthStar } from "./NorthStar";
+import { clearKept, keep, readKept, useClient } from "./resume";
+import type { OnboardingState } from "./shared/state";
 import { LiteSteps } from "./LiteSteps";
 import { VERIFY_WHY } from "@/mock/eric";
 import { useStatusBarTone } from "@/lib/device-tone";
@@ -153,6 +155,23 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
     goTo(PAGES[Math.min(i, PAGES.length - 1)].id);
   };
 
+  // Left part way, she comes back on the page she left, with what she had said. Not when changing
+  // her statement later.
+  const client = useClient();
+  const [resumed, setResumed] = useState(edit);
+  if (client && !resumed) {
+    setResumed(true);
+    const kept = readKept();
+    const page = PAGES.find((p) => p.id === kept?.page);
+    if (page && kept?.flow) {
+      dispatch({ type: "jump", state: kept.flow as OnboardingState });
+      setPageId(page.id);
+    }
+  }
+  useEffect(() => {
+    if (resumed && !edit) keep({ page: pageId, flow: state });
+  }, [resumed, edit, pageId, state]);
+
   useStepNav(edit ? EDIT_STEP_NAV : STEP_NAV, barEntry(pageId), (id) => {
     const target = PAGES[pageIndex(id as PageId)];
     flow.jumpTo(target.step);
@@ -260,6 +279,7 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
             // comes back in her first weekly check-in, to check.
             startDay(1);
             resetWelcome();
+            clearKept();
             seedCheckIn(Object.fromEntries(Object.entries(said.deeper).map(([id, all]) => [id, all.join(", ")]).filter(([, a]) => a)));
             router.push(sectionHref("home"));
           }}

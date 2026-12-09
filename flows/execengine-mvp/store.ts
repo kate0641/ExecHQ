@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import type { OwnItem } from "@/flows/execengine-mvp/desktop/AddOwn";
 import { SEED_DRAFTS, SEED_SAVED } from "@/flows/execengine-mvp/phone/library/library-data";
-import { DEADLINE_SEED, type Day } from "@/flows/execengine-mvp/phone/home/home-days";
+import { DEADLINE_SEED, LOG_SEED, type Day } from "@/flows/execengine-mvp/phone/home/home-days";
 
 /**
  * What ExecEngine MVP keeps between visits, on the phone and the desktop alike: Erik Lite's Home
@@ -16,7 +16,7 @@ const KEY = "exechq-execengine-mvp";
  *  day she sent it. */
 export type DeadlineEntry = { id: string; submitted: boolean; submittedOn?: number; /** The desktop marks one she has started a draft for. */ drafted?: boolean };
 /** A log of how something went: each question, and what she said. */
-export type LogEntry = { title: string; kind: string; lines: { ask: string; said: string }[] };
+export type LogEntry = { title: string; kind: string; lines: { ask: string; said: string }[]; /** The day she last logged it. */ on?: number };
 
 export interface HomeRecord {
   /** The day the reviewer picked. */
@@ -79,7 +79,7 @@ export type SavedDraft = {
   versions?: DraftVersion[];
 };
 
-const startOf = (day: Day): HomeRecord => ({ day, deadlines: DEADLINE_SEED[day].map((d) => ({ ...d })), saved: [...SEED_SAVED[day]], logs: {}, signals: {}, winsDone: [], winsSeen: [], drafts: SEED_DRAFTS[day].map((d) => ({ ...d })), own: [], steps: {} });
+const startOf = (day: Day): HomeRecord => ({ day, deadlines: DEADLINE_SEED[day].map((d) => ({ ...d })), saved: [...SEED_SAVED[day]], logs: { ...LOG_SEED[day] }, signals: {}, winsDone: [], winsSeen: [], drafts: SEED_DRAFTS[day].map((d) => ({ ...d })), own: [], steps: {} });
 const SERVER: HomeRecord = startOf(1);
 
 const listeners = new Set<() => void>();

@@ -21,9 +21,9 @@ The page it opens from is in [Home](/specs/mvp-home) and [Presence](/specs/mvp-p
 
 **In:**
 
-- **Home**, on the first day of a new week: Your Next Moves shows a card in place of the Signal Picture card.
+- **Home**, from the day a week's review comes out until the next: Your Next Moves shows a card for it.
   - Tag: "Week in review"
-  - Title: "Your first week in review"
+  - Title: "Your first week in review" (later weeks: the week's heading, for example "Your second week in review", and its line)
   - Line: "Nine moves in six days. See what you put out there, how it landed, and one idea for the week ahead."
   - Button: **See your week**
 - **Presence**, Your past weeks: each week whose review is out has **See your week** ("See your week in review, week *n*"). Week 1's review comes out on Day 7 and week 2's on Day 14.
@@ -202,7 +202,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **Which post.** Her latest post with numbers. With none ever, no chart.
 - **The progress note and the idea** are written by the AI, under fixed rules: always true to her numbers, never about leaving her company. The team reviews samples.
 - **The idea** says post, not article, to match its button.
-- **Home.** Every week's review takes a card in Your Next Moves on its first day. *Not yet in the prototype.*
+- **Home.** Every week's review takes a card in Your Next Moves.
 
 **Still open:**
 

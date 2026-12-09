@@ -26,8 +26,7 @@ import { useDayBar } from "./day-bar";
 import { dayDate, HOME_COPY as C, HOME_DAYS, type DoneItem, type DoneKind, type Move } from "./home-days";
 import { notify, seeWin, setSubmitted, setWinDone, toggleDeadline, useHome } from "@/flows/execengine-mvp/store";
 import { useNorthStar } from "@/flows/execengine-mvp/north-star";
-import { noteWins, saveSignalReport, useSignalReports } from "@/flows/execengine-mvp/signal-reports";
-import { useSignalNumbers } from "@/flows/execengine-mvp/desktop/signal-numbers";
+import { noteWins } from "@/flows/execengine-mvp/signal-reports";
 import { InsightsFeed } from "@/flows/execengine-mvp/phone/insights/InsightsFeed";
 import { PhonePresence } from "@/flows/execengine-mvp/phone/presence/PhonePresence";
 import { Workshop } from "@/flows/execengine-mvp/phone/workshop/Workshop";
@@ -35,6 +34,9 @@ import { Library } from "@/flows/execengine-mvp/phone/library/Library";
 import { Profile } from "@/flows/execengine-mvp/phone/profile/Profile";
 import { LogChat, stillWaiting } from "./LogChat";
 import { WeekReview } from "./WeekReview";
+import { reviewCard, reviewOn } from "./week-review";
+import { useLogMoves } from "./log-moves";
+import { useAddToSignal } from "@/flows/execengine-mvp/add-to-signal";
 import { OpportunityCard, OpportunityTakeover } from "./OpportunityCard";
 
 /**
@@ -67,14 +69,24 @@ export function HomeToday() {
   // On the desktop: the moves two across, with Upcoming and Awaiting Feedback in a panel beside them.
   const desk = useViewport().viewport === "web";
   const deadlines = useMyDeadlines();
-  const moveCards = today.moves.map((move, i) => (
+  // What her logs add (a win to add, a follow-up) comes after the check-in, before the rest.
+  const logMoves = useLogMoves();
+  const lead = today.moves.filter((m) => m.kind === "check-in").length;
+  // A check-in she closed part way today picks up where she left.
+  const resume = (m: Move): Move => (m.kind === "check-in" && record.partial?.day === day && !record.doneDays.includes(day) ? { ...m, action: C.continueCheckIn } : m);
+  // Each week's review takes a card from the day it comes out until the next.
+  const week = reviewOn(day);
+  const review: Move[] = week ? [{ kind: "review", ...reviewCard(week) }] : [];
+  const moves = [...today.moves.slice(0, lead).map(resume), ...logMoves, ...review, ...today.moves.slice(lead)];
+  const moveCards = moves.map((move, i) => (
     <MoveCard
-      key={i}
+      key={move.kind === "win" || move.kind === "follow-up" ? move.id : i}
       move={move}
       date={date}
       done={(move.kind === "check-in" && record.doneDays.includes(day)) || (move.kind === "win" && home.winsDone.includes(move.id))}
       onCheckIn={() => setCheckInOpen(true)}
       onAddWin={addWin}
+      onLog={setLogging}
       onReview={() => setReviewOpen(true)}
       onDetails={(o, top) => setDetails({ o, top })}
     />
@@ -82,7 +94,7 @@ export function HomeToday() {
 
   return (
     <div className={desk ? "ehome ehome--mvp ehome--desk" : "ehome ehome--mvp"} key={day}>
-      <WinNote moves={today.moves} onAdd={addWin} />
+      <WinNote moves={moves} onAdd={addWin} />
       <header className="ehome__head">
         <h1 className="ehome__greeting">{today.greeting}</h1>
         <p className="ehome__on-tap">{today.note ?? C.onTap}</p>
@@ -188,7 +200,7 @@ export function HomeToday() {
 
       <OpportunityTakeover o={details?.o ?? null} top={details?.top} onClose={() => setDetails(null)} />
 
-      <WeekReview open={reviewOpen} onClose={() => setReviewOpen(false)} />
+      <WeekReview open={reviewOpen} onClose={() => setReviewOpen(false)} week={week?.review?.week} />
 
       {checkInOpen ? <CheckInChat day={day} onClose={() => setCheckInOpen(false)} /> : null}
       {logging ? <LogChat item={logging} onClose={() => setLogging(null)} /> : null}
@@ -215,13 +227,10 @@ type WinMove = Extract<Move, { kind: "win" }>;
 /** Add the win: one more on the signal it counts towards, in her Signal Picture, with nothing
  *  for her to fill in. It then shows there, the win is done on Home, and the green bar says so. */
 function useAddWin() {
-  const saved = useNorthStar();
-  const who = saved ? "onboarded" : "sample";
-  const signals = useSignalNumbers(saved);
-  const mine = useSignalReports(who);
+  const who = useNorthStar() ? "onboarded" : "sample";
+  const addToSignal = useAddToSignal();
   return (win: WinMove) => {
-    const s = signals.find((x) => x.id === win.signal);
-    if (s) saveSignalReport(who, s.id, { now: (s.now ?? 0) + 1, start: mine[s.id]?.start ?? (s.now === null ? 0 : undefined) });
+    addToSignal(win.signal);
     noteWins(who, win.reminder ? [win.id, win.reminder] : [win.id]);
     setWinDone(win.id);
     seeWin(win.id);
@@ -328,12 +337,13 @@ function DoneRow({ item, onLog }: { item: DoneItem; onLog: (item: DoneItem) => v
   );
 }
 
-const MOVE_LOOK: Record<"check-in" | "signals" | "review" | "deadline" | "win", { icon: IconName; tag: string }> = {
+const MOVE_LOOK: Record<"check-in" | "signals" | "review" | "deadline" | "win" | "follow-up", { icon: IconName; tag: string }> = {
   "check-in": { icon: "message", tag: "Weekly check-in" },
   signals: { icon: "trend-up", tag: "Signal Picture" },
   review: { icon: "chart-bar", tag: "Week in review" },
   deadline: { icon: "clock", tag: "Deadline coming up" },
   win: { icon: "star", tag: "Momentum" },
+  "follow-up": { icon: "send", tag: "Follow up" },
 };
 
 function MoveCard({
@@ -342,6 +352,7 @@ function MoveCard({
   done,
   onCheckIn,
   onAddWin,
+  onLog,
   onReview,
   onDetails,
 }: {
@@ -350,6 +361,7 @@ function MoveCard({
   done: boolean;
   onCheckIn: () => void;
   onAddWin: (win: WinMove) => void;
+  onLog: (item: DoneItem) => void;
   onReview: () => void;
   onDetails: (o: Opportunity, top: boolean) => void;
 }) {
@@ -393,6 +405,10 @@ function MoveCard({
                 </button>
               )}
             </>
+          ) : move.kind === "follow-up" ? (
+            <Button variant="primary" onClick={() => onLog(move.item)} aria-haspopup="dialog">
+              {move.action}
+            </Button>
           ) : move.kind === "check-in" || move.kind === "review" ? (
             <Button variant="primary" onClick={move.kind === "review" ? onReview : onCheckIn} aria-haspopup="dialog">
               {move.action}

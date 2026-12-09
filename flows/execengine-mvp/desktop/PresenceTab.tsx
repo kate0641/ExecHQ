@@ -37,11 +37,11 @@ import { FillFromFile, type FillFromFileStatus } from "@/components/presence/Fil
 import { StatementCard } from "@/components/presence/StatementCard";
 import { PastWeeks, type PastWeek } from "@/components/presence/PastWeeks";
 import { CheckInChat } from "@/flows/execengine-mvp/phone/home/CheckInChat";
-import { useCheckIns } from "@/flows/execengine-mvp/phone/home/check-in-store";
+import { boxAnswers, questionFor, saveAnswer, useCheckIns } from "@/flows/execengine-mvp/phone/home/check-in-store";
 import { WeekReview } from "@/flows/execengine-mvp/phone/home/WeekReview";
 import { CHECK_INS_TAKEN_AS_HAD, PAST_WEEKS, PAST_WEEKS_COPY as PW, type WeekReviewWeek } from "@/flows/execengine-mvp/phone/home/week-review";
 import { useOpenWin } from "./open-win";
-import { notify, useHome } from "@/flows/execengine-mvp/store";
+import { notify, setWinDone, useHome } from "@/flows/execengine-mvp/store";
 import { dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
 import { useSignalNumbers } from "./signal-numbers";
 import { type SignalWin } from "./signal-wins";
@@ -57,7 +57,9 @@ const lines = (text: string) =>
     .map((l) => l.trim())
     .filter(Boolean);
 
-type ListBoxId = Exclude<WhoBoxId, "direction">;
+/** Her boxes: Who you are's, and Success in 12 months, which only the check-in fills in besides. */
+type BoxId = WhoBoxId | "success";
+type ListBoxId = Exclude<BoxId, "direction">;
 
 const isImage = (file: string) => /\.(png|jpe?g|heic|gif|webp)$/i.test(file);
 /** Leadership impact starts from her resume: ExecEngine reads her results out of it, and the box
@@ -93,7 +95,7 @@ function WhoBox({
   onEdit,
   children,
 }: {
-  id: WhoBoxId;
+  id: BoxId;
   heading: string;
   sub?: string;
   /** Where what's in it came from, when she didn't type it: her resume, or what she shared. It
@@ -316,7 +318,7 @@ function PresenceTabInner({
   const hasResume = Boolean(resume);
   const [sampleImpactOwn, setSampleImpactOwn] = useState(false);
   const suggestion = saved && saved.aspiredRole === undefined ? nextRole(today) : null;
-  const who = saved
+  const whoKept = saved
     ? {
         direction: saved.statement,
         today,
@@ -330,7 +332,17 @@ function PresenceTabInner({
       }
     : // The sample's impact came from her resume: with her resume gone, so is it, until she adds her own.
       { ...sample, impact: sampleImpactOwn || hasResume ? sample.impact : [], today, suggested: false };
-  const impactFromResume = saved ? saved.impact.length === 0 && hasResume : !sampleImpactOwn;
+  // One set of answers: what she said in a check-in, or here, over what the boxes kept. Success in
+  // 12 months has no other home.
+  const said = boxAnswers(useCheckIns());
+  const who = {
+    ...whoKept,
+    goals: said.goals ?? whoKept.goals,
+    impact: said.impact ?? whoKept.impact,
+    obstacles: said.obstacles ?? whoKept.obstacles,
+    success: said.success ?? (saved || (firstVisit && !whoFilled) ? [] : [...P.success.items]),
+  };
+  const impactFromResume = !said.impact && (saved ? saved.impact.length === 0 && hasResume : !sampleImpactOwn);
 
   // Filling Core Strengths and Leadership Impact in from her resume and screenshots. In the
   // prototype nothing is read: after a moment both take the sample's. Onboarding reads what she
@@ -378,13 +390,13 @@ function PresenceTabInner({
           href: readHere.length === 1 ? libraryHref(readHere[0]) : readHere.length ? `${sectionHref("library")}&show=own` : undefined,
         }
       : undefined;
-  const [editing, setEditing] = useState<WhoBoxId | null>(null);
+  const [editing, setEditing] = useState<BoxId | null>(null);
   const [draft, setDraft] = useState<Record<string, string>>({});
   // Her statement can be said instead of typed.
   const statementDictation = useDictation(draft.direction ?? "", (text) => setDraft((d) => ({ ...d, direction: text })), VOICE.northStar);
 
-  const lastEdited = useRef<WhoBoxId | null>(null);
-  function edit(id: WhoBoxId) {
+  const lastEdited = useRef<BoxId | null>(null);
+  function edit(id: BoxId) {
     lastEdited.current = id;
     setEditing(id);
     setDraft(
@@ -393,7 +405,7 @@ function PresenceTabInner({
         : { list: who[id].join("\n") }
     );
   }
-  function save(id: WhoBoxId) {
+  function save(id: BoxId) {
     statementDictation.stop();
     if (id === "direction") {
       const role = draft.role.trim();
@@ -409,8 +421,15 @@ function PresenceTabInner({
           roleDetail,
         });
       else setSample((w) => ({ ...w, direction: draft.direction.trim(), role, roleDetail }));
-    } else if (saved) updateNorthStar({ [id]: lines(draft.list) });
-    else setSample((w) => ({ ...w, [id]: lines(draft.list) }));
+    } else {
+      // One set of answers: what a box holds is what the next check-in goes back over.
+      const question = questionFor(id);
+      if (question) saveAnswer(question, lines(draft.list).join("\n"));
+      if (id !== "success") {
+        if (saved) updateNorthStar({ [id]: lines(draft.list) });
+        else setSample((w) => ({ ...w, [id]: lines(draft.list) }));
+      }
+    }
     if (id === "impact" && !saved) setSampleImpactOwn(true);
     // Once she edits what it filled in, it's hers: the callout goes back to its offer.
     if (id === "strengths" || id === "impact") setFill({ reading: false, read: [] });
@@ -520,6 +539,8 @@ function PresenceTabInner({
       setJustGrew(s.now === null ? [] : [{ label: s.label, by: fmt(1), now: fmt(now) }]);
     }
     noteWins(reportsFor, [from.id]);
+    // Done on Home too.
+    setWinDone(from.id);
     notify("win");
   }
   // Saving keeps where she started; a first number for a signal nothing else knew is where she
@@ -885,6 +906,7 @@ function PresenceTabInner({
           labels={FILL_FROM_FILE}
         />
         {listBox("goals", P.goals.heading)}
+        {listBox("success", P.success.heading)}
         {listBox("strengths", P.strengths.heading)}
         {listBox("impact", P.impact.heading)}
         {listBox("obstacles", P.obstacles.heading)}

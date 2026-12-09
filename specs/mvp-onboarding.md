@@ -27,7 +27,7 @@ The member it is built for is a senior manager to SVP who wants to grow inside h
 - **Already a member:** Welcome's "Already have an account? Log in" goes to [Login](/specs/mvp-login).
 - **Out, finished:** Ready to Go saves everything (see 7) and opens Home on her first day, with Home's first-visit introduction.
 - **Back in later, to change it:** Presence opens this flow on the Positioning Statement screens only (see 4.6). Ready to Go then returns to Presence instead of Home.
-- **Leaving part way:** nothing she has typed is kept until her account is made and, for the statement, until Ready to Go. That changes: see Decided, and still open.
+- **Leaving part way:** she comes back on the page and screen she left, with what she typed: her account details, and on the Positioning Statement her role, her direction, her picks, what she said in go deeper and her files. Ready to Go clears what was kept. Changing it later from Presence doesn't use or change it.
 
 ---
 
@@ -292,6 +292,8 @@ The first time, it also starts her signals afresh and starts her on Day 1, with 
 
 **Earlier:**
 
+- As she goes, the page she is on and what she has typed are kept, so leaving part way loses nothing; Ready to Go clears it.
+
 - The account is made when she confirms her email (typed address) or continues with Google or Apple.
 - Her invite code is stored with the account.
 - Her files are kept once she presses Done.
@@ -304,7 +306,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 
 - **Work addresses.** Allowed, with "Use a personal account, so it stays yours." beside the Google and Apple buttons.
 - **Apple's Hide My Email.** Not linked in V1: she logs in by email.
-- **Leaving part way.** She comes back on the step she left, with nothing she typed lost. *Not yet in the prototype.*
+- **Leaving part way.** She comes back on the step she left, with nothing she typed lost.
 - **Invite codes.** One code per cohort, working until the admin closes it. A new code stops the old one.
 - **Boards** leave the 12-month example, and the reply about boards goes.
 - **Files.** Everything she adds is read. Her resume and LinkedIn screenshots fill her statement and the boxes she can then edit.

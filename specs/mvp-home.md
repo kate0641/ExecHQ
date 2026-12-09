@@ -130,9 +130,18 @@ Four cards a day. On the phone and tablet they sit in a carousel:
 | --- | --- | --- | --- |
 | Weekly check-in | Weekly check-in | Start my check-in | Opens the check-in over Home. |
 | Signal Picture | Signal Picture | Add my numbers | Goes to Presence. |
-| Week in review | Week in review | See your week | Opens Week in Review over Home. |
+| Week in review | Week in review | See your week | Opens that week's Week in Review over Home. |
+| A follow-up | Follow up | Log it | Opens [Log what happened](/specs/mvp-log) for that pitch, starting "Any news on your pitch?". |
 | Deadline coming up | Deadline coming up | Finish your pitch | Opens the draft she kept for it in the Workshop, or the Workshop set up for it if she has none. Shows "*n* weeks left to pitch". |
 | A win | Momentum | Add the win | Adds it (4.6) and goes to Presence. |
+
+**Cards from what she did.** After the check-in, before the day's other cards:
+
+- **A win to add** for each pitch she logged as "Yes, it landed": "Your *pitch* landed. Add it to your Signal Picture so your momentum shows it." It pops up as the win note too, and is the same win Presence offers (adding it in either place adds it in both). It counts towards the signal the pitch was for: a show to Podcast interviews, a stage to Speaking, the press to Press mentions, an op‑ed or column to Articles; otherwise Speaking.
+- **A follow-up** for each pitch she logged as "Not yet, still waiting" seven or more days ago: "Any news on your pitch?", "A week ago you were still waiting to hear back on *your pitch*. If you’ve heard, log what happened." Logging it again takes it away, or makes it a win.
+- **Week in Review:** each week's review takes a card from the day it comes out until the next one (week 1's on Day 7, week 2's on Day 14). Week 1's reads as below; later weeks use the week's heading and its line, for example "Your second week in review", "Six moves, and a room of planning leaders. See what you put out there, how it landed, and one idea for the week ahead."
+
+**A check-in closed part way** today reads **Continue my check-in**.
 | Opportunity | Top Move, or how well it matches | Pitch button (4.5) | See 4.5. |
 
 Each card has a picture with its icon, the tag, a title, a line or two, and its button at the bottom right.
@@ -149,7 +158,7 @@ Each card has a picture with its icon, the tag, a title, a line or two, and its 
 | 1 | Have your first weekly check-in · Add your Signal Picture · Today’s top move · Also a strong match |
 | 3 | Four opportunities: Today’s top move · Also a strong match · Worth a look · Also worth a look |
 | 7 | Your weekly check-in · Your first week in review · Today’s top move · Also a strong match |
-| 20 | Your talk pitch is due in 3 weeks · A win to add · Today’s top move · Also a strong match |
+| 20 | Any news on your pitch? (her op‑ed pitch to The Commercial Leader Quarterly, logged as still waiting on Day 11) · Your second week in review · Your talk pitch is due in 3 weeks · A win to add · Today’s top move · Also a strong match |
 
 The copy for each card:
 
@@ -273,7 +282,7 @@ Under the list: **View all**, named "View all *n* awaiting feedback", which goes
 
 **Day 7.** Check-in and Week in Review; two in Upcoming; three awaiting feedback.
 
-**Day 20.** Deadline and win cards; the win note; two in Upcoming; six awaiting feedback.
+**Day 20.** A follow-up, the second week's review, deadline and win cards; the win note; two in Upcoming; seven awaiting feedback, one of them logged as still waiting.
 
 ---
 
@@ -321,9 +330,9 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 
 - **How the day's four cards are picked.** Most urgent first: a deadline coming up, then a win to add, then the check-in, then the best-matched opportunities.
 - **A deadline card** shows from 14 days before the deadline.
-- **Wins.** A pitch she logs as "Yes, it landed" becomes a win to add, on Home and on Presence. *Not yet in the prototype.*
-- **The follow-up.** A week after she logs "Not yet, still waiting", a Next Moves card asks "Any news from …?" with Log it. *Not yet in the prototype.*
-- **Week in Review** takes a card in Your Next Moves on the first day of every week, not only week 1. *Not yet in the prototype.*
+- **Wins.** A pitch she logs as "Yes, it landed" becomes a win to add, on Home and on Presence.
+- **The follow-up.** A week after she logs "Not yet, still waiting", a Next Moves card asks "Any news on your pitch?" with Log it.
+- **Week in Review** takes a card in Your Next Moves every week, not only week 1.
 - **No "I".** The Signal Picture card says "…shows where your strengths are…".
 - **Desktop at narrow widths.** Below 1024px wide, the desktop shows the tablet layout (the phone's, wider). *Not yet in the prototype.*
 

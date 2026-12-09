@@ -125,6 +125,7 @@ Done saves the log, even if she skipped every question. An item logged with noth
 | Type only (the event's questions, anything else) | Skip; the box takes her words. |
 | Ended | "Got it…"; Done. |
 | Closed before the end | Nothing saved; still waiting. |
+| Ended, an event (first log) | "Got it. It’s counted in your Events attended, and all of this is logged with it in your Library." Done adds one to Events attended. |
 | Logged | Still waiting: the button stays (see Logging again). Otherwise, on Home: "✓ Logged in your Library", a link to the Library's Logged tab. In the Library: under Logged, led by her first answer. |
 
 ---
@@ -151,6 +152,8 @@ Focus should return to the button that opened it when it closes. The prototype d
 
 - its title and kind
 - each question she answered, with what she said (the label she tapped, or her words), in order
+- the day she logged it, for the follow-up a week on
+- an event's first log adds one to Events attended
 
 Skipped questions are left out.
 
@@ -164,8 +167,10 @@ Skipped questions are left out.
 
 Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
 
-- **A pitch that landed** becomes a win to add on Home and Presence; Add the win adds it to the matching signal. *Not yet in the prototype.*
-- **The follow-up.** "Not yet, still waiting" sets a Next Moves card a week later: "Any news from …?" with Log it. *Not yet in the prototype.*
+- **A pitch that landed** becomes a win to add on Home and Presence; Add the win adds it to the matching signal.
+- **The follow-up.** "Not yet, still waiting" sets a Next Moves card a week later: "Any news on your pitch?" with Log it.
+- **An event she logs** is one she went to: the first log adds one to Events attended.
+- **Each log keeps the day** it was saved, for the follow-up.
 - **What a log changes.** Next week's moves: a landed pitch brings similar ones.
 - **Logging again.** An item logged as still waiting can be logged again when she hears back.
 - **Replies** are written by the AI, under rules.

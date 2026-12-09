@@ -21,7 +21,7 @@ Where the prototype fakes something, the production behaviour is stated under **
 **Out:**
 
 - **Done**, at the end: saves everything and closes it. The check-in card on Home then shows "✓ Done".
-- **The ×** ("Close the check-in"), **Escape** or **a tap outside**: closes it at any point. Nothing from this check-in is saved, and the card stays as it was.
+- **The ×** ("Close the check-in"), **Escape** or **a tap outside**: closes it at any point. What she has answered is kept, and the card reads **Continue my check-in**. Opened again the same day, it starts "Welcome back. Let’s pick up where you left off." and asks the step she left.
 
 It opens over the page it came from. It never changes the address.
 
@@ -176,7 +176,7 @@ One answer is offered: **Done**. It saves the check-in and closes it.
 
 ## 6. Data
 
-Saved only on **Done**:
+Saved on **Done**. Closed part way, her answers to the four are saved at once, and the step she was on, her ratings, her best thing and anything else are kept until she finishes it that day:
 
 | What | How |
 | --- | --- |
@@ -192,7 +192,7 @@ Read when it opens:
 - her answers to the four, from onboarding's go deeper and every check-in since
 - whether she has had a check-in before
 
-Onboarding's go deeper fills both these answers and three of the boxes on Presence & Signal Data (Goals, Leadership Impact and Biggest Obstacles). After that, the two are kept apart: a change here doesn't reach Presence, and an edit on Presence doesn’t reach the next check-in. That changes: they become one set (see Decided, and still open).
+Onboarding's go deeper fills both these answers and three of the boxes on Presence & Signal Data (Goals, Leadership Impact and Biggest Obstacles). After that they are one set: a change here shows in Presence's boxes, and an edit on Presence is what the next check-in goes back over. Presence keeps an answer as a list, one item per line; the check-in reads the list as one answer, items split by semicolons. "Still aligned" leaves an answer as it is.
 
 ---
 
@@ -204,8 +204,8 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **Who sees it.** Her ratings and "anything else" stay with her account. The ExecEngine team sees the ratings only counted across everyone, and no person reads her words.
 - **Telling her the career rating counts in her organization's totals.** The privacy policy covers it. Nothing on screen says so.
 - **ExecEngine's replies** are written by the AI, under rules. The prototype still picks a written reply by matching her words.
-- **Closing part way.** What she has answered is kept, and she picks up where she left. *Not yet in the prototype.*
-- **One set of answers.** The check-in checks and edits the same answers Presence shows, and Presence gains a Success in 12 months box. *Not yet in the prototype.*
+- **Closing part way.** What she has answered is kept, and she picks up where she left.
+- **One set of answers.** The check-in checks and edits the same answers Presence shows, and Presence gains a Success in 12 months box.
 - **Boards** leave the 12-month example, and the reply about boards goes.
 - **ExecEngine never says "I"** (see [Shared behaviour](/specs/mvp-shared)).
 

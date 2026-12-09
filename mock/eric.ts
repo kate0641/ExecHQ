@@ -57,6 +57,11 @@ export const PRESENCE_PROFILE = {
       "Mentored two campaign managers into senior roles",
     ],
   },
+  /** Where she wants to be a year from now: the check-in's Success in 12 months. */
+  success: {
+    heading: "Success in 12 Months",
+    items: ["Promoted to VP, Campaigns, with two conference talks and a regular byline in the trade press"],
+  },
   obstacles: {
     heading: "Biggest Obstacles",
     items: [
@@ -285,6 +290,11 @@ export const PRESENCE_LAYOUT_COPY = {
       why: "Add results you’ve led, with numbers where you have them. ExecEngine quotes them as the proof in every pitch, proposal and post it drafts for you.",
       example: "For example: Grew qualified pipeline 40% in a year.",
       add: "Add your impact",
+    },
+    success: {
+      why: "Say where you want to be a year from now. ExecEngine measures your moves against it.",
+      example: "For example: Promoted to VP, with two conference talks.",
+      add: "Add what success looks like",
     },
     obstacles: {
       why: "Say what’s in your way right now, so ExecEngine aims your moves at it first.",
