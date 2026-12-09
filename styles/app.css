@@ -31494,15 +31494,14 @@ ul.north__upload {
 .ehome--mvp .ehome-deadline--dated .ehome-deadline__actions {
   justify-content: space-between;
 }
-.ehome-deadline__eyebrow {
-  font-family: var(--font-display);
-  font-size: inherit;
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-snug);
-  letter-spacing: normal;
-  text-transform: none;
+/* Home's Upcoming and Awaiting Feedback cards take the system's card padding (16, not 12), and
+   their lines breathe a little (4 apart, not 2). */
+.ehome--mvp :is(.ehome-deadline, .ehome-done__item) {
+  padding: var(--space-card-padding);
 }
-
+.ehome--mvp :is(.ehome-deadline__text, .ehome-done__text) {
+  gap: var(--space-2xs);
+}
 .ehome-deadline__eyebrow {
   margin: 0 0 var(--space-2xs);
   font-family: var(--type-eyebrow-font);
