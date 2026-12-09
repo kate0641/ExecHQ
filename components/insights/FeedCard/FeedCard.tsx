@@ -30,8 +30,10 @@ export interface FeedCardProps {
    *  `article`, or a move such as `check-in`), or a photo in place of the icon, named for its
    *  `photo--<name>` class in styles/app.css. The tint shows behind it while it loads. `logo` is a
    *  site that gives only its logo: whole in the middle of a navy band. Here its name, set as a
-   *  wordmark, stands in for the logo the real product loads. */
-  picture: { icon: IconName; tone: string; photo?: string; cover?: FeedCardCover; logo?: string; className?: string };
+   *  wordmark, stands in for the logo the real product loads. Leave it out for a card with no
+   *  picture, as in the Insights feed (9 Dec): Save then sits at the card's top right, and the tag
+   *  follows the stamp's time. */
+  picture?: { icon: IconName; tone: string; photo?: string; cover?: FeedCardCover; logo?: string; className?: string };
   /** One tag on the picture, at the top left: Top Move, Strong match, Weekly check-in. */
   tag?: { label: string; icon?: IconName };
   /** At the picture's top right: Save. */
@@ -88,38 +90,42 @@ export function FeedCard({
 }: FeedCardProps) {
   const Heading = headingLevel === 4 ? "h4" : "h3";
   return (
-    <Tag className={["feed-card", className].filter(Boolean).join(" ")}>
-      <div className="feed-card__media">
-        <div
-          className={[
-            "feed-card__image",
-            `feed-card__image--${picture.tone}`,
-            picture.cover ? `feed-card__image--cover${picture.cover.art ? ` feed-card__image--art cover--${picture.cover.art}` : ""}` : picture.logo ? "feed-card__image--logo" : picture.photo ? `feed-card__image--photo photo--${picture.photo}` : null,
-            picture.className,
-          ]
-            .filter(Boolean)
-            .join(" ")}
-          aria-hidden="true"
-        >
-          {picture.cover ? (
-            <span
-              className={["feed-card__cover", picture.cover.art ? null : `feed-card__cover--${picture.cover.tone}`].filter(Boolean).join(" ")}
-            >
-              {picture.cover.art ? null : <span className="feed-card__cover-name">{picture.cover.name}</span>}
-            </span>
-          ) : picture.logo ? (
-            <span className="feed-card__logo">{picture.logo}</span>
-          ) : picture.photo ? null : (
-            <Icon name={picture.icon} size={40} />
-          )}
+    <Tag className={["feed-card", picture ? null : "feed-card--bare", className].filter(Boolean).join(" ")}>
+      {picture ? (
+        <div className="feed-card__media">
+          <div
+            className={[
+              "feed-card__image",
+              `feed-card__image--${picture.tone}`,
+              picture.cover ? `feed-card__image--cover${picture.cover.art ? ` feed-card__image--art cover--${picture.cover.art}` : ""}` : picture.logo ? "feed-card__image--logo" : picture.photo ? `feed-card__image--photo photo--${picture.photo}` : null,
+              picture.className,
+            ]
+              .filter(Boolean)
+              .join(" ")}
+            aria-hidden="true"
+          >
+            {picture.cover ? (
+              <span
+                className={["feed-card__cover", picture.cover.art ? null : `feed-card__cover--${picture.cover.tone}`].filter(Boolean).join(" ")}
+              >
+                {picture.cover.art ? null : <span className="feed-card__cover-name">{picture.cover.name}</span>}
+              </span>
+            ) : picture.logo ? (
+              <span className="feed-card__logo">{picture.logo}</span>
+            ) : picture.photo ? null : (
+              <Icon name={picture.icon} size={40} />
+            )}
+          </div>
+          {tag ? (
+            <p className="feed-card__tags">
+              <Badge icon={tag.icon}>{tag.label}</Badge>
+            </p>
+          ) : null}
+          {corner}
         </div>
-        {tag ? (
-          <p className="feed-card__tags">
-            <Badge icon={tag.icon}>{tag.label}</Badge>
-          </p>
-        ) : null}
-        {corner}
-      </div>
+      ) : (
+        corner
+      )}
       <div className="feed-card__body">
         {stamp ? (
           <p className="efeed__stamp feed-card__stamp">
@@ -128,6 +134,11 @@ export function FeedCard({
               <span aria-hidden={stamp.srLabel ? true : undefined}>{stamp.label}</span>
             </Badge>
             <time dateTime={stamp.dateTime}>{stamp.time}</time>
+            {!picture && tag ? <span className="feed-card__stamp-tag">{tag.label}</span> : null}
+          </p>
+        ) : !picture && tag ? (
+          <p className="feed-card__tags">
+            <Badge icon={tag.icon}>{tag.label}</Badge>
           </p>
         ) : null}
         <Heading className={size === "large" ? "feed-card__gets" : "feed-card__name"}>{name}</Heading>

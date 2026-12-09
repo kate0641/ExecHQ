@@ -92,6 +92,7 @@ export function OpportunityCard({
   why,
   from,
   fold,
+  bare,
 }: {
   o: Opportunity;
   top?: boolean;
@@ -102,8 +103,9 @@ export function OpportunityCard({
   stamp?: FeedCardProps["stamp"];
   why?: string;
   from?: "home" | "insights";
-  /** In the feed, Why it fits is folded behind its label. */
+  /** In the feed, Why it fits is folded behind its label, and the card has no picture. */
   fold?: boolean;
+  bare?: boolean;
 }) {
   const key = o.deadline ?? o.date;
   return (
@@ -111,7 +113,7 @@ export function OpportunityCard({
       as={as}
       stamp={stamp}
       className="ehome-move ehome-move--opportunity"
-      picture={{ icon: KIND_ICON[o.kind], tone: o.kind, photo: photoOf(o.id), cover: coverOf(o), logo: hasLogo(o.id) ? (o.from ?? o.source) : undefined, className: "ehome-move__image" }}
+      picture={bare ? undefined : { icon: KIND_ICON[o.kind], tone: o.kind, photo: photoOf(o.id), cover: coverOf(o), logo: hasLogo(o.id) ? (o.from ?? o.source) : undefined, className: "ehome-move__image" }}
       tag={{ label: top ? C.topMove : F.matchWord(o.relevance), icon: top ? "star" : undefined }}
       corner={<SaveIt o={o} className="feed-card__save" />}
       name={o.name}

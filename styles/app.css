@@ -22176,6 +22176,35 @@ ul.who-box__bullets {
   color: var(--color-eyebrow);
 }
 
+/* A card with no picture (9 Dec), as in the Insights feed: Save sits at the card's top right, the
+   first line keeps clear of it, and the tag (how well it matches) follows the stamp's time as an
+   eyebrow. */
+.feed-card--bare {
+  position: relative;
+}
+
+.feed-card--bare > .feed-card__save {
+  color: var(--color-text-primary);
+}
+
+.feed-card--bare .feed-card__body > :first-child {
+  padding-inline-end: var(--button-target);
+}
+
+.feed-card__stamp-tag {
+  font-family: var(--type-eyebrow-font);
+  font-size: var(--type-eyebrow-size);
+  font-weight: var(--type-eyebrow-weight);
+  line-height: var(--type-eyebrow-leading);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-eyebrow);
+}
+
+.feed-card__stamp-tag::before {
+  content: "· " / "";
+}
+
 /* Why it fits, folded (9 Dec): in the Insights feed every card has one, so it closes behind its
    label and opens with a tap. The label is the button, with a chevron that turns over when open;
    its tap target is 44px tall without moving anything, as the LinkedIn upload's help does. */

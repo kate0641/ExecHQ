@@ -13,7 +13,6 @@ import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
 import { dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
 import { toggleSaved, useHome } from "@/flows/execengine-mvp/store";
 import { OpportunityCard, OpportunityTakeover } from "@/flows/execengine-mvp/phone/home/OpportunityCard";
-import { photoOf } from "@/flows/execengine-mvp/photos";
 import { workshopHref } from "@/flows/execengine-mvp/sections";
 import { FEED_KINDS, feedOn, type FeedEntry, type FeedKind } from "./feed";
 
@@ -132,10 +131,10 @@ export function InsightsFeed() {
   );
 }
 
-/* Each pick is Home's card (8 Dec): the same picture band, Save at its top right, name, byline and
- * why it fits, with the feed's stamp (its kind and the time it came in) over the name. A pitch is
- * Home's opportunity card itself; a read, a post and an event are the same FeedCard. */
-const TONE: Record<Exclude<FeedKind, "pitch">, string> = { read: "read", post: "article", attend: "event" };
+/* Each pick is Home's card (8 Dec) without its picture (9 Dec): Save at its top right, the feed's
+ * stamp (its kind and the time it came in, then how well it matches), name, byline, and why it fits
+ * folded behind its label. A pitch is Home's opportunity card itself; a read, a post and an event
+ * are the same FeedCard. */
 
 function FeedRow({
   entry,
@@ -152,7 +151,7 @@ function FeedRow({
 
   if (item.kind === "pitch") {
     const o = item.opp;
-    return <OpportunityCard as="li" o={o} stamp={stamp} why={o.fit} fold from="insights" onDetails={onDetails} />;
+    return <OpportunityCard as="li" o={o} stamp={stamp} why={o.fit} fold bare from="insights" onDetails={onDetails} />;
   }
 
   const save = (name: string) => (
@@ -176,7 +175,6 @@ function FeedRow({
 
   let name: string;
   let why: string;
-  let photo: string | undefined;
   let byline: { icon: "book" | "calendar" | "pencil"; text: string; srLabel: string };
   let under: React.ReactNode = null;
   let action: React.ReactNode;
@@ -185,7 +183,6 @@ function FeedRow({
     const r = item.read;
     name = r.title;
     why = READ_FIT[r.id]?.fit ?? r.reason;
-    photo = photoOf(r.id);
     byline = { icon: "book", text: publisherName(r.publisherId), srLabel: COPY.publishedIn };
     under = line("clock", COPY.minutes(minutesOf(r)));
     action = (
@@ -222,7 +219,6 @@ function FeedRow({
     <FeedCard
       as="li"
       className={`ehome-move efeed__card efeed__card--${item.kind}`}
-      picture={{ icon: look.icon, tone: TONE[item.kind], photo, className: "ehome-move__image" }}
       corner={save(name)}
       stamp={stamp}
       name={name}

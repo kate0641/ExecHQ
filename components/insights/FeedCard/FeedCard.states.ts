@@ -44,6 +44,10 @@ export const feedCardStates = defineComponentStates({
       props: { ...pick, why: { ...pick.why, fold: true } },
     },
     {
+      label: "No picture — the feed's compact card, Save at its corner, the tag after the time",
+      props: { ...pick, picture: undefined, why: { ...pick.why, fold: true } },
+    },
+    {
       label: "With a photo",
       description: "A real photo fills the picture in place of the icon, and goes grey with the rest when colour is off.",
       props: { ...pick, picture: { icon: "calendar" as const, tone: "event", photo: "mvp-strategy-summit" } },
