@@ -128,7 +128,10 @@ a {
   text-underline-offset: 0.2em;
 }
 
-a:hover {
+/* A link styled as a button keeps its button's own text colour on hover: without the :not, the
+   navy Strong button's light text turned navy on navy, and on a phone the hover sticks after a tap.
+   :where keeps this at a plain link's weight, so other links' own hover colours still win. */
+a:where(:not(.btn)):hover {
   color: var(--color-text-link-hover);
 }
 
