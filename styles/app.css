@@ -32207,8 +32207,10 @@ ul.north__upload {
   margin-block-start: calc(var(--space-xs) - var(--space-between-sections));
 }
 
-/* No hairline under each day's date (9 Dec): the date heads its cards on its own. */
+/* No hairline under each day's date (9 Dec): the date heads its cards on its own, 16px above them,
+   a step more than the 12px between cards so it reads as the day's label, not one more row. */
 .efeed--mvp .efeed__date {
+  padding-block-end: var(--space-md);
   border-block-end: 0;
 }
 
