@@ -21962,6 +21962,12 @@ ul.who-box__bullets {
   color: var(--color-text-on-her-band);
 }
 
+/* On Home's moves, 20px from the picture to the title, the same as either side of the byline's
+   hairline. */
+.ehome-move .feed-card__body {
+  padding-block-start: var(--space-divided-item);
+}
+
 /* On Home's moves, a hairline under the byline sets the post's title and author apart from why it
    fits: 20px either side of it, the hairline-row spacing. */
 .ehome-move .feed-card__byline {
