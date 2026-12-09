@@ -78,6 +78,15 @@ const STATEMENT = "Your Positioning Statement";
 
 export type PresenceGo = (typeof SIGNAL_SOURCES)[number]["goTo"];
 
+/** The mark before each Who you are card's title, from the icon library: Goals a target, Core
+ *  Strengths a star, Leadership Impact a rising line, Biggest Obstacles a flag. */
+const WHO_ICONS: Record<ListBoxId, IconName> = {
+  goals: "target",
+  strengths: "star",
+  impact: "trend-up",
+  obstacles: "flag",
+};
+
 /**
  * One card of Who you are: its heading, Edit at the top right (it opens the card in a modal), a line
  * under the heading when the card says what ExecEngine does with it, then what she said. Empty (she
@@ -592,7 +601,7 @@ function PresenceTabInner({
             : undefined
       }
       empty={who[id].length === 0 ? L.empty[id] : undefined}
-      icon={id === "goals" ? "target" : undefined}
+      icon={WHO_ICONS[id]}
       onEdit={() => edit(id)}
     >
       {id === "strengths" ? (
