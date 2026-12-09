@@ -141,7 +141,7 @@ export const LOGIN_COPY = {
     more: "Learn more",
     heading: "Only you see this",
     rows: [
-      { who: "Your employer", body: "Can’t see that you have an account, or anything in it." },
+      { who: "Your organization", body: "If you joined through your organization, it sees only totals for the whole group. Never you or your work." },
       { who: "Your colleagues", body: "Nothing is shared with the people you work with." },
       { who: "Your network", body: "Nothing is posted, and no one is told you’re here." },
     ],

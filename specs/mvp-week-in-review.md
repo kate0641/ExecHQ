@@ -203,10 +203,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **The progress note and the idea** are written by the AI, under fixed rules: always true to her numbers, never about leaving her company. The team reviews samples.
 - **The idea** says post, not article, to match its button.
 - **Home.** Every week's review takes a card in Your Next Moves.
-
-**Still open:**
-
-- **Weeks without a check-in**: question 3 in [the team's open questions](https://claude.ai/artifact/RVVjdyQLG2BSQpecbf1LsC).
+- **A week without a check-in** still has its Week in Review, from what she did. The missed check-in stays on Home until she has it.
 
 ---
 

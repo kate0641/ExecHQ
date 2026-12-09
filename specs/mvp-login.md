@@ -135,7 +135,7 @@ Two cases always land on "different account":
 
 Opens **Only you see this**, with three lines, each marked with a cross:
 
-- **Your employer:** Can’t see that you have an account, or anything in it.
+- **Your organization:** If you joined through your organization, it sees only totals for the whole group. Never you or your work.
 - **Your colleagues:** Nothing is shared with the people you work with.
 - **Your network:** Nothing is posted, and no one is told you’re here.
 
@@ -204,11 +204,8 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **"Wherever you work"** becomes "… so it always stays with you", as in onboarding.
 - **Linking Google, Apple and email.** Not in V1. "That's a different account" sends her to the email code.
 - **Keep me logged in** lasts 30 days.
-
-**Still open:**
-
-- **Recovery.** How she gets back in when she can't get into her inbox (a backup email, or support): question 2 in [the team's open questions](https://claude.ai/artifact/RVVjdyQLG2BSQpecbf1LsC).
-- **What Login promises about her employer**, against the dashboard's Joined count: question 1 in [the team's open questions](https://claude.ai/artifact/RVVjdyQLG2BSQpecbf1LsC).
+- **What Login promises about her organization**. "Learn more" says "If you joined through your organization, it sees only totals for the whole group. Never you or your work." in place of "Your employer can't see that you have an account", which the Admin Dashboard's Joined count broke.
+- **Recovery**. An optional backup email in Profile, confirmed by a code. "Can't get into that inbox?" sends a code to the backup, and she sets a new main email; both addresses are told when the main one changes. Without a backup, the support team checks details only she would know and moves the account. *Not yet in the prototype.*
 
 ---
 

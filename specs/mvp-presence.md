@@ -315,10 +315,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **Files.** Everything she adds is read.
 - **The empty Obstacles box** says "… so ExecEngine aims your moves at it first".
 - **Desktop at narrow widths.** Below 1024px wide, the tablet layout. See [Shared behaviour](/specs/mvp-shared).
-
-**Still open:**
-
-- **How often she is asked to update her signals**: question 4 in [the team's open questions](https://claude.ai/artifact/RVVjdyQLG2BSQpecbf1LsC).
+- **Updating her signals** is one quick step in the weekly check-in, and comes up whenever a win does. *Not yet in the prototype.*
 
 ---
 

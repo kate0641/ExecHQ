@@ -7,7 +7,7 @@ The Admin profile is the program admin's own account: who they are, their cohort
 **What it doesn't do:**
 
 - **Edit the cohort.** The cohort is shown here, not changed. Its code and figures live on the dashboard.
-- **Hold settings that aren't needed yet:** no billing, seats, other admins, emails or Signing in section.
+- **Hold settings that aren't needed yet:** no billing, seats, emails or Signing in section. Other admins are listed, not managed.
 
 Signing back in is the [Admin login](/specs/admin-mvp-login).
 
@@ -75,6 +75,7 @@ Edit is the only control, one for the section (4.2). Only the name and job title
 | Started (Starts, before the start date) | The start date |
 | People expected | The expected size |
 | Code | "EXEC-4821 · Open to new joiners", or "… · Closed to new joiners" |
+| Admins | Every admin of the cohort, this one first: "Dana Okafor (you), Priya Shah". Under it: "Each admin sees the same dashboard. To add or remove one, write to support@execengine.com." |
 
 **With no cohort yet:** one row, **No cohort yet**, with "Set one up on your dashboard to get a code to share." There is no link here: ← Dashboard at the top is the way back.
 
@@ -166,10 +167,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 
 - **Changing the work email** goes through a general support address, named on the page.
 - **Sign out asks first**, as for members.
-
-**Still open:**
-
-- **More than one cohort, or more than one admin**: question 5 in [the team's open questions](https://claude.ai/artifact/RVVjdyQLG2BSQpecbf1LsC).
+- **Several admins on one cohort.** Each sees the same dashboard. ExecEngine adds and removes them through support; Your cohort lists them. One admin still has one cohort.
 
 ---
 
@@ -178,6 +176,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 | Prototype | Production |
 | --- | --- |
 | The admin is an invented person: Dana Okafor, Head of Leadership Development at Northgate. | The signed-in admin. |
+| The second admin, Priya Shah, is invented and the same for every cohort. | The cohort's own admins. |
 | The cohort comes from the dock's cohort picker. | The admin's own cohort. |
 | A name or title change lasts until the page is reloaded. | Stored, and shown wherever the admin's name appears. |
 | Sign out goes straight to the Admin login. | It ends the session, then goes to the Admin login. |

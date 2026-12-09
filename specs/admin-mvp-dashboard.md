@@ -335,11 +335,9 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **The Signal Picture.** "Added" is a higher number she entered or a win she added, counted once per signal. Events attended grows from an Attend pick logged as went, or a number she types.
 - **The weekly update** arrives by 6 AM Monday in the organization's time zone, and counts as late after noon.
 - **Small counts** show at any size once 10 are active.
+- **What members are told.** Login says "If you joined through your organization, it sees only totals for the whole group. Never you or your work.", which matches Joined and every other figure here.
+- **Several admins** can share one cohort, and each sees the same dashboard (see [Admin profile](/specs/admin-mvp-profile)).
 - **No assistant.** The "Ask about your cohort" bar is cut. The dashboard has no chat.
-
-**Still open:**
-
-- **Login tells members "Your employer can't see that you have an account"**, while the admin sees Joined: question 1 in [the team's open questions](https://claude.ai/artifact/RVVjdyQLG2BSQpecbf1LsC).
 
 ---
 

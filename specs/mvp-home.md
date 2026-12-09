@@ -169,7 +169,7 @@ The copy for each card:
 - **Day 20, deadline.** "Your talk pitch is due in 3 weeks". "Talk proposals for the AdTech Measurement Forum close Fri 15 January. Your draft is in the Workshop, ready to finish."
 - **Day 20, win.** "A win to add". "Your guest spot on The Marketing Leaders podcast is confirmed. Add it to your Signal Picture so your momentum shows it."
 
-The weekly check-in comes every seven days. The day before it, the greeting's line says so (Day 20).
+The weekly check-in comes every seven days. The day before it, the greeting's line says so (Day 20). A check-in she misses stays in Your Next Moves until she has it, and the next one comes 7 days after she does.
 
 ### 4.5 An opportunity card
 
@@ -333,6 +333,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **Wins.** A pitch she logs as "Yes, it landed" becomes a win to add, on Home and on Presence.
 - **The follow-up.** A week after she logs "Not yet, still waiting", a Next Moves card asks "Any news on your pitch?" with Log it.
 - **Week in Review** takes a card in Your Next Moves every week, not only week 1.
+- **A missed check-in** stays on Home until she has it; her next one is 7 days after. Week in Review still comes out.
 - **No "I".** The Signal Picture card says "…shows where your strengths are…".
 - **Desktop at narrow widths.** Below 1024px wide, the desktop shows the tablet layout (the phone's, wider). See [Shared behaviour](/specs/mvp-shared).
 

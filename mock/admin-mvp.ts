@@ -732,6 +732,15 @@ const sentence = (parts: readonly string[]) => parts.map((part) => `${part.charA
 
 /** What you can see, in the profile and behind the login's Learn more. What participants are
  *  told is quoted from their own Profile, so the two can't drift apart. */
+/** The cohort's admins, on the admin profile. A cohort can have several, each seeing the same
+ *  dashboard. ExecEngine adds them; there is no invite here. The second is invented. */
+export const MVP_ADMINS_COPY = {
+  label: "Admins",
+  others: ["Priya Shah"] as readonly string[],
+  value: (you: string, others: readonly string[]) => [`${you} (you)`, ...others].join(", "),
+  hint: "Each admin sees the same dashboard. To add or remove one, write to support@execengine.com.",
+} as const;
+
 export const MVP_PRIVACY_COPY = {
   points: [
     "Totals for the whole cohort. Never a participant, their Positioning Statement, drafts, pitches or Signal Picture.",

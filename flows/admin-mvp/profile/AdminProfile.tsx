@@ -11,7 +11,7 @@ import { Icon } from "@/components/primitives/Icon";
 import { ConfirmDialog } from "@/components/layout/ConfirmDialog";
 import { conceptHref } from "@/lib/manifest";
 import { SPONSOR_PERSON, SPONSOR_PROFILE_COPY as C, abbrevDate, programDay } from "@/mock/enterprise";
-import { MVP_PRIVACY_COPY as P } from "@/mock/admin-mvp";
+import { MVP_ADMINS_COPY as A, MVP_PRIVACY_COPY as P } from "@/mock/admin-mvp";
 import { useCohort, useShownCohortId } from "../useCohort";
 
 /** The dashboard concept chosen. */
@@ -100,6 +100,7 @@ function CohortGroup() {
           <SettingsRow kind="static" label={started ? C.cohort.started : C.cohort.starts} value={abbrevDate(cohort.startsOn)} />
           <SettingsRow kind="static" label={C.cohort.expected} value={String(cohort.expectedSize)} />
           <SettingsRow kind="static" label={C.cohort.code} value={C.cohort.codeValue(cohort.code, cohort.open)} />
+          <SettingsRow kind="static" label={A.label} value={A.value(SPONSOR_PERSON.name, A.others)} description={A.hint} />
         </>
       ) : (
         <SettingsRow kind="static" label={C.cohort.none} description={C.cohort.noneHint} value="" />

@@ -25227,8 +25227,11 @@ ul.sponsor-profile__points {
   overflow-wrap: break-word;
 }
 
+/* The words on the left take what the value leaves, and a long line under the label wraps
+   instead of pushing the value out of the card. */
 .sponsor-profile .settings-row__text {
-  flex: 1 0 auto;
+  flex: 1 1 0;
+  min-width: 40%;
 }
 
 .sponsor-profile .settings-row__value,

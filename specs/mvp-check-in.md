@@ -2,7 +2,7 @@
 
 ExecEngine MVP, written 8 December 2026 from the built prototype ([open it](/execengine-mvp/home)). Open it from Home on Day 1 or Day 7, under **Start my check-in**.
 
-The weekly check-in is a short chat with ExecEngine, once every seven days. ExecEngine says back her Positioning Statement. It asks the four questions from onboarding's go deeper, or checks the answers she gave before. Then come three quick ones: how she feels about her career, the best thing she did that week, and how she feels about ExecEngine. Last, anything else on her mind. Everything she says is kept and steers her next week of moves.
+The weekly check-in is a short chat with ExecEngine, once every seven days, counted from the last one she had. ExecEngine says back her Positioning Statement. It asks the four questions from onboarding's go deeper, or checks the answers she gave before. Then come three quick ones: how she feels about her career, the best thing she did that week, and how she feels about ExecEngine. Last, anything else on her mind. Everything she says is kept and steers her next week of moves.
 
 Home, Presence and the shared pieces (the mic, what is kept between visits) are in [Home](/specs/mvp-home), [Presence](/specs/mvp-presence) and [Shared behaviour and navigation](/specs/mvp-shared). The four questions and ExecEngine's replies to them are the same ones as onboarding's go deeper, in [Onboarding](/specs/mvp-onboarding).
 
@@ -208,10 +208,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **One set of answers.** The check-in checks and edits the same answers Presence shows, and Presence gains a Success in 12 months box.
 - **Boards** leave the 12-month example, and the reply about boards goes.
 - **ExecEngine never says "I"** (see [Shared behaviour](/specs/mvp-shared)).
-
-**Still open:**
-
-- **Missed check-ins.** Whether a missed check-in stays on Home, and when the next one comes: question 3 in [the team's open questions](https://claude.ai/artifact/RVVjdyQLG2BSQpecbf1LsC).
+- **A missed check-in** stays on Home until she has it, and her next one comes 7 days after she does. Week in Review still comes out that week, from what she did.
 
 ---
 
