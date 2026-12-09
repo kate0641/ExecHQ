@@ -36022,3 +36022,17 @@ body > .success-toast--fly {
 .mvp-presence .presence-head .north-star__role--to {
   font-size: inherit;
 }
+
+/* Every card has an edge (9 Dec): neutral cards already carry the stone outline, so the blue cards
+   take the same thin line one step darker than their fill. */
+:is(.home-card, .ework__pane, .fill-file, .eprof--mvp .eprof__pointer) {
+  border: var(--border-width-thin) solid var(--color-border-light-blue);
+}
+
+.mvp-presence .presence-head > .who-box--navy.north-star {
+  border: var(--border-width-thin) solid var(--color-border-on-for-her);
+}
+
+.story-draft__card {
+  --color-border: var(--color-border-on-for-her);
+}
