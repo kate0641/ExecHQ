@@ -32226,8 +32226,13 @@ ul.north__upload {
   border-block-end: 0;
 }
 
-/* A Pitch card in the feed (9 Dec): More details right under the details, Why it fits at the
-   foot's left, the button right. Opened, Why it fits takes the whole row and the button drops under. */
+/* Every card in the feed (9 Dec): Why it fits at the foot's left, level with the button at the
+   right, a hair closer to the details (20px, was 24). A Pitch card's More details sits right under
+   the details. Opened, Why it fits takes the whole row and the button drops under. */
+.efeed--mvp .efeed__list > .feed-card .feed-card__actions {
+  padding-block-start: var(--space-md-lg);
+}
+
 .efeed--mvp .efeed__list > .feed-card > .feed-card__body > .ehome-move__more {
   align-self: flex-start;
   margin-inline: 0;

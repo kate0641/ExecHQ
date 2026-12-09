@@ -55,8 +55,7 @@ export interface FeedCardProps {
   desc?: string;
   /** The green box: why it fits, headed with how well it matches. `fold` closes it behind its
    *  label, a disclosure she opens with a tap, as in a feed where every card has one. `inActions`
-   *  moves the folded one into the foot, left of the buttons, when `after` holds a link she wants
-   *  first (a Pitch card's More details, 9 Dec). */
+   *  moves the folded one into the foot, left of the buttons, as on every Insights card (9 Dec). */
   why?: { label: string; text: string; fold?: boolean; inActions?: boolean };
   facts?: readonly FeedCardFact[];
   /** Anything between the facts and the buttons, such as the date that matters. */

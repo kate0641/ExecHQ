@@ -223,7 +223,7 @@ function FeedRow({
       byline={byline}
       underByline={under}
       size="large"
-      why={{ label: F.whyFits, text: why, fold: true }}
+      why={{ label: F.whyFits, text: why, fold: true, inActions: true }}
       actions={action}
     />
   );
