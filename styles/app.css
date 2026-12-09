@@ -21962,6 +21962,27 @@ ul.who-box__bullets {
   color: var(--color-text-on-her-band);
 }
 
+/* On Home's moves, a hairline under the byline sets the post's title and author apart from why it
+   fits: 20px either side of it, the hairline-row spacing. */
+.ehome-move .feed-card__byline {
+  padding-block-end: var(--space-divided-item);
+  border-block-end: var(--border-width-thin) solid var(--color-border-subtle);
+  margin-block-end: calc(var(--space-divided-item) - var(--space-title-copy));
+}
+
+/* On Home's moves, Why it fits is plain type, not the green box: its label as an eyebrow, then the
+   reason. */
+.ehome-move .feed-card__why {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.ehome-move .feed-card__why b {
+  color: var(--color-eyebrow);
+}
+
 .feed-card__facts {
   display: grid;
   gap: var(--space-2xs);
