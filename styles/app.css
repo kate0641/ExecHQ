@@ -21971,6 +21971,23 @@ ul.who-box__bullets {
   color: var(--color-text-on-her-band);
 }
 
+/* The day's Top Move: its label sits in a small tab rising from the card's white into the foot of
+   the picture, like a folder tab, its words in line with the title below. */
+.ehome-move--top .feed-card__tags {
+  inset: auto auto 0 calc(var(--space-card-padding) - var(--space-sm));
+  padding: var(--space-xs) var(--space-sm) 0;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background-color: var(--color-surface-raised);
+}
+
+.ehome-move--top .feed-card__tags .badge {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--color-text-primary);
+}
+
 /* On Home's moves, 20px from the picture to the title, the same as either side of the byline's
    hairline. */
 .ehome-move .feed-card__body {

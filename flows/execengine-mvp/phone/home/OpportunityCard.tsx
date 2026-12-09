@@ -76,7 +76,7 @@ export function OpportunityCard({
   const key = o.deadline ?? o.date;
   return (
     <FeedCard
-      className="ehome-move ehome-move--opportunity"
+      className={top ? "ehome-move ehome-move--opportunity ehome-move--top" : "ehome-move ehome-move--opportunity"}
       picture={{ icon: KIND_ICON[o.kind], tone: o.kind, photo: photoOf(o.id), className: "ehome-move__image" }}
       tag={{ label: top ? C.topMove : F.matchWord(o.relevance), icon: top ? "star" : undefined }}
       corner={<SaveIt o={o} className="feed-card__save" />}
