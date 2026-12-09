@@ -110,6 +110,18 @@ export function FillFromFile({ status, files = [], readFrom = "", onChoose, onUp
         <h4 className="fill-file__heading" id={headingId} ref={headingRef} tabIndex={-1}>
           {heading}
         </h4>
+        {status === "filled" ? (
+          // Filled, the way to change her files is an Edit link on the strip, as on every card beside it.
+          <button
+            ref={updateRef}
+            type="button"
+            className={["link link--standalone fill-file__edit", demoClass].filter(Boolean).join(" ")}
+            aria-label={labels.updateName}
+            onClick={onUpdate}
+          >
+            {labels.update}
+          </button>
+        ) : null}
       </div>
       <div className="fill-file__text">
         <input
@@ -171,14 +183,6 @@ export function FillFromFile({ status, files = [], readFrom = "", onChoose, onUp
             <Button variant="secondary" size="sm" className={["fill-file__choose", demoClass].filter(Boolean).join(" ")} onClick={pick}>
               <Icon name="upload" size={16} />
               {labels.choose}
-            </Button>
-          </div>
-        ) : null}
-        {status === "filled" ? (
-          <div className="fill-file__actions">
-            <Button ref={updateRef} variant="secondary" size="sm" className={["fill-file__choose", demoClass].filter(Boolean).join(" ")} aria-label={labels.updateName} onClick={onUpdate}>
-              <Icon name="edit" size={16} />
-              {labels.update}
             </Button>
           </div>
         ) : null}

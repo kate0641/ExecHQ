@@ -36373,3 +36373,13 @@ ol.who-box__numbered {
 .guide__lede + .north__gives.list-gap--text {
   margin-block-start: var(--space-lg);
 }
+
+/* Filled in for you: Edit on its strip at the right, as on the cards beside it. */
+.fill-file__heading:has(+ .fill-file__edit) {
+  margin-inline-end: auto;
+}
+
+.eric-presence--mvp .presence-col--who .fill-file__top .link,
+.eric-presence--mvp .presence-col--who .fill-file__top .link:visited {
+  color: var(--color-text-inverse);
+}

@@ -41,7 +41,7 @@ export const fillFromFileStates = defineComponentStates({
     },
     { label: "Choose — hover", props: { ...base, demo: "hover" as const } },
     { label: "Choose — focus", props: { ...base, demo: "focus" as const } },
-    { label: "Update — focus", props: { ...filled, demo: "focus" as const } },
+    { label: "Edit — focus", props: { ...filled, demo: "focus" as const } },
     { label: "Save — focus", props: { ...updating, demo: "focus" as const } },
     { label: "Remove — hover", props: { ...updating, demo: "remove-hover" as const } },
     { label: "Remove — focus", props: { ...updating, demo: "remove-focus" as const } },
