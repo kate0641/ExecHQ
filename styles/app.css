@@ -30808,7 +30808,7 @@ ul.north__upload {
   flex-direction: column;
   gap: var(--space-between-sections);
   margin: calc(var(--space-screen-top) * -2) calc(var(--space-screen-side) * -1) 0;
-  padding: calc(var(--space-screen-top) * 2) var(--space-screen-side) var(--space-xl);
+  padding: var(--space-screen-top) var(--space-screen-side) var(--space-xl);
   background:
     radial-gradient(ellipse 55% 70% at 0% 0%, var(--color-insight-glow-warm), transparent 75%),
     radial-gradient(ellipse 80% 90% at 10% 30%, var(--color-insight-glow-warm-soft), transparent 75%),
@@ -30817,8 +30817,11 @@ ul.north__upload {
     var(--color-insight-glow);
 }
 
+/* High under the menu bar, with a wider gap below it than the sections have, so it reads as a
+   greeting above the insight rather than part of it. */
 .ehome--glow .ehome__head {
   align-items: center;
+  margin-block-end: var(--space-md);
   text-align: center;
 }
 
