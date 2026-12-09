@@ -14,7 +14,7 @@ export interface DeadlineListItem {
   left: string;
   /** Said under the name once she has started a draft for it. */
   started?: string;
-  /** The date as an eyebrow over the name, in the `dated` layout: "Fri, Jan 15, 2027". */
+  /** The date above its card, in the `dated` layout: "Fri, Jan 15, 2027". */
   date?: string;
 }
 
@@ -34,8 +34,8 @@ export interface DeadlineListProps {
   /** `row` lays the deadlines side by side, as on the desktop's Insights; `column` stacks them;
    *  `panel` stacks them as rows in a narrow panel, as on the desktop's Home: each name on a line
    *  of its own with an X to remove it, then the date and what's due; `dated` stacks them as cards
-   *  with the horizon line along the top and the date as an eyebrow over the name in place of the
-   *  calendar leaf, as on the phone's Home. */
+   *  with the horizon line along the top, each with its date above it in place of the calendar
+   *  leaf, as on the phone's Home. */
   layout?: "column" | "row" | "panel" | "dated";
   className?: string;
 }
@@ -49,8 +49,10 @@ export function DeadlineList({ items, onSubmitted, onRemove, labels, layout = "c
   if (!items.length) return <p className={["ehome__empty", className].filter(Boolean).join(" ")}>{labels.empty}</p>;
   return (
     <ul className={["ehome-deadlines__list", layout === "row" ? "ehome-deadlines__list--row" : null, className].filter(Boolean).join(" ")}>
-      {items.map((d) => (
-        <li key={d.id} className={layout === "panel" || layout === "dated" ? `ehome-deadline ehome-deadline--${layout}` : "ehome-deadline"}>
+      {items.map((d) => {
+        const Card = layout === "dated" ? "div" : "li";
+        const card = (
+        <Card key={d.id} className={layout === "panel" || layout === "dated" ? `ehome-deadline ehome-deadline--${layout}` : "ehome-deadline"}>
           {layout === "panel" ? (
             <div className="ehome-deadline__head">
               <p className="ehome-deadline__name">{d.name}</p>
@@ -64,7 +66,6 @@ export function DeadlineList({ items, onSubmitted, onRemove, labels, layout = "c
             </p>
           )}
           <div className="ehome-deadline__text">
-            {layout === "dated" && d.date ? <p className="ehome-deadline__eyebrow">{d.date}</p> : null}
             {layout === "panel" ? null : <p className="ehome-deadline__name">{d.name}</p>}
             <p className="ehome-deadline__what">{d.what}</p>
             <p className="ehome-deadline__left">
@@ -88,8 +89,18 @@ export function DeadlineList({ items, onSubmitted, onRemove, labels, layout = "c
               </Button>
             </div>
           </div>
-        </li>
-      ))}
+        </Card>
+        );
+        // Dated: the date above its card, outside it, as the group's heading.
+        return layout === "dated" ? (
+          <li key={d.id} className="ehome-deadline-group">
+            {d.date ? <p className="ehome-deadline__day">{d.date}</p> : null}
+            {card}
+          </li>
+        ) : (
+          card
+        );
+      })}
     </ul>
   );
 }

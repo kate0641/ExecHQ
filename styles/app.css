@@ -31478,15 +31478,15 @@ ul.north__upload {
 }
 
 /* Upcoming on the phone's Home (8 Dec, the designer): each deadline a card with the horizon line
-   along its top edge, as the sheets and drawers have, and its date as the eyebrow over the name in
-   place of the calendar leaf. The line is drawn in the top border, so the card's corners round it. */
+   along its foot, as the Playbook folder's cards have, and its date above it in place of the
+   calendar leaf. The line is drawn in the bottom border, so the card's corners round it. */
 .ehome-deadline.ehome-deadline--dated {
   grid-template-columns: minmax(0, 1fr);
-  border-top: var(--horizon-line-height) solid transparent;
+  border-bottom: var(--horizon-line-height) solid transparent;
   background-image: var(--gradient-horizon);
   background-origin: border-box;
   background-size: 100% var(--horizon-line-height);
-  background-position: top;
+  background-position: bottom;
   background-repeat: no-repeat;
 }
 /* Remove sits on the left, in line with the copy; Mark submitted stays at the right, as More details
@@ -31494,6 +31494,25 @@ ul.north__upload {
 .ehome--mvp .ehome-deadline--dated .ehome-deadline__actions {
   justify-content: space-between;
 }
+/* Each date above its card, outside it, as the heading of its group (8 Dec, the designer): larger
+   than the card's name, in the regular dark text. */
+.ehome-deadline-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.ehome-deadlines__list:has(> .ehome-deadline-group) {
+  gap: var(--space-lg);
+}
+.ehome-deadline__day {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  color: var(--color-text-primary);
+}
+
 /* Home's Upcoming and Awaiting Feedback cards take the system's card padding (16, not 12), and
    their lines breathe a little (4 apart, not 2). */
 .ehome--mvp :is(.ehome-deadline, .ehome-done__item) {
@@ -31502,17 +31521,6 @@ ul.north__upload {
 .ehome--mvp :is(.ehome-deadline__text, .ehome-done__text) {
   gap: var(--space-2xs);
 }
-.ehome-deadline__eyebrow {
-  margin: 0 0 var(--space-2xs);
-  font-family: var(--type-eyebrow-font);
-  font-size: var(--type-eyebrow-size);
-  font-weight: var(--type-eyebrow-weight);
-  line-height: var(--type-eyebrow-leading);
-  letter-spacing: var(--type-eyebrow-tracking);
-  text-transform: uppercase;
-  color: var(--color-eyebrow);
-}
-
 /* A deadline: its date as a calendar leaf, then what it is and how long is left. */
 .ehome-deadline {
   display: grid;
