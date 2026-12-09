@@ -52,7 +52,7 @@ Back and forward in the browser move between sections, because each change of se
 
 ## 3. Layout by size
 
-The prototype draws three sizes. **Desktop** is the web width. **Tablet** and **phone** share one layout: the phone's menu and screens. Tablet is the same design at 820px wide.
+The prototype draws three sizes. **Desktop** is the web width. **Tablet** and **phone** share one layout: the phone's menu and screens. Tablet is the same design at 820px wide. This is decided: tablet does not get a layout of its own.
 
 ExecEngine runs in the phone's browser, not as an app. On the phone the page gets only the space between Safari's address bar and its toolbar (670px tall on the prototype's 393×852 frame). Nothing may rely on more than that. Sheets and menus open inside that space.
 
@@ -192,7 +192,6 @@ The tablet, phone and desktop read and write the same record, so what she does a
 
 ## 8. Open questions
 
-- **Tablet layout.** Tablet uses the phone's layout at 820px wide. Nobody has decided whether it should get its own layout.
 - **Deep links from email and notifications.** Every section has an address, but which emails link to which section has not been decided. The notifications sheet lists the emails but not their links.
 - **The section `advisor`.** The Workshop's address still says `advisor` from its earlier name. Engineering may want `workshop`.
 
