@@ -8,9 +8,11 @@ import { Sheet } from "@/components/layout/Sheet";
 import { NOTIFY_TOPICS } from "@/components/profile/NotificationsDetail";
 import { DeletionDetail } from "@/components/profile/DeletionDetail";
 import { Button } from "@/components/primitives/Button";
+import { EmailCode } from "@/flows/execengine-mvp/phone/profile/EmailCode";
 import { Icon } from "@/components/primitives/Icon";
 import { saveRoleToday, useRoleToday } from "@/flows/execengine-mvp/north-star";
 import { JOINED } from "@/flows/execengine-mvp/phone/home/home-days";
+import { useHome } from "@/flows/execengine-mvp/store";
 import { fullDate } from "@/lib/loop";
 import { loopActions, useLoop } from "@/lib/loop-store";
 import { MVP_DELETE_BODY, MVP_FOLLOW_UPS, MVP_ORG_NEVER, fullName } from "@/mock/account";
@@ -49,11 +51,13 @@ function Group({ id, heading, children, after, end }: { id: string; heading: str
 }
 
 /** Her name, email and title, edited where they sit. */
-function AccountForm({ onDone }: { onDone: (saved: boolean) => void }) {
+function AccountForm({ onDone }: { onDone: (said: string) => void }) {
   const account = useLoop().account;
   const roleToday = useRoleToday();
   const [v, setV] = useState({ name: account.name ?? "", lastName: account.lastName ?? "", email: account.email, jobTitle: roleToday });
   const [errors, setErrors] = useState<{ name?: string; lastName?: string; email?: string }>({});
+  // A changed email waits here until she enters the code sent to it.
+  const [confirming, setConfirming] = useState("");
   const form = useRef<HTMLFormElement>(null);
   // Edit opens the fields in place, with focus on the first.
   useEffect(() => form.current?.querySelector("input")?.focus(), []);
@@ -61,6 +65,7 @@ function AccountForm({ onDone }: { onDone: (saved: boolean) => void }) {
     setV((all) => ({ ...all, [key]: event.target.value }));
     setErrors((e) => ({ ...e, [key]: undefined }));
   };
+  if (confirming) return <EmailCode className="eprof__form" email={confirming} current={account.email} onDone={onDone} />;
   return (
     <form
       ref={form}
@@ -75,10 +80,15 @@ function AccountForm({ onDone }: { onDone: (saved: boolean) => void }) {
         };
         setErrors(next);
         if (next.name || next.lastName || next.email) return;
-        loopActions.updateAccount({ name: v.name.trim(), lastName: v.lastName.trim(), email: v.email.trim() });
+        const email = v.email.trim();
+        loopActions.updateAccount({ name: v.name.trim(), lastName: v.lastName.trim() });
         // The same title Presence shows as her role today.
         saveRoleToday(v.jobTitle.trim());
-        onDone(true);
+        if (email !== account.email) {
+          setConfirming(email);
+          return;
+        }
+        onDone(P.account.saved);
       }}
     >
       <Input label={P.account.firstNameLabel} value={v.name} error={errors.name} autoComplete="given-name" onChange={set("name")} />
@@ -91,7 +101,7 @@ function AccountForm({ onDone }: { onDone: (saved: boolean) => void }) {
       </div>
       <div className="settings-list__wide settings-list__actions">
         <Button type="submit">{P.account.save}</Button>
-        <Button variant="secondary" onClick={() => onDone(false)}>
+        <Button variant="secondary" onClick={() => onDone("")}>
           {P.account.cancel}
         </Button>
       </div>
@@ -111,6 +121,7 @@ const LOGIN_HREF = conceptHref("execengine-mvp", "login");
 export function ProfileTab({ headingId, onPresence }: { headingId: string; onPresence: () => void }) {
   const router = useRouter();
   const loop = useLoop();
+  const home = useHome();
   const account = loop.account;
   const roleToday = useRoleToday();
   const [editing, setEditing] = useState(false);
@@ -207,9 +218,9 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
         >
           {editing ? (
             <AccountForm
-              onDone={(didSave) => {
+              onDone={(said) => {
                 setEditing(false);
-                setSaved(didSave ? P.account.saved : "");
+                setSaved(said);
                 setClosed((n) => n + 1);
               }}
             />
@@ -327,7 +338,7 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
       <Sheet open={deleting} onClose={() => setDeleting(false)} label={P.delete.heading}>
         <DeletionDetail
           email={account.email}
-          drafts={loop.records.length}
+          drafts={loop.records.length + home.drafts.length}
           headingId="settings-delete-heading"
           onClose={() => setDeleting(false)}
           onKeep={() => setDeleting(false)}

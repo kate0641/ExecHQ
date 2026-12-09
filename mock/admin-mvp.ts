@@ -336,7 +336,7 @@ export const MVP_DIRECTION_COPY: Partial<Record<MvpPointId, Record<Direction, st
   "checked-in": { up: "More checking in than a week ago", down: "Fewer checking in than a week ago" },
 };
 
-const CLAUSE: Record<Direction, string> = { up: "more than a week ago", down: "fewer than a week ago" };
+const CLAUSE: Record<Direction, string> = { up: "more than the week before", down: "fewer than the week before" };
 
 /* -----------------------------------------------------------------------------
    SIGNAL PICTURE
@@ -554,10 +554,10 @@ export const MVP_DASHBOARD_COPY = {
     sent: "sent",
     waiting: "still in Upcoming",
   },
-  /** Said once for the page, at its foot. */
-  footer: (comparing: boolean) =>
+  /** Said once for the page, at its foot, with the admin's own organization named. */
+  footer: (comparing: boolean, org: string) =>
     [
-      "Totals for the whole cohort. Northgate never sees a participant, their Positioning Statement, drafts, pitches or Signal Picture.",
+      `Totals for the whole cohort. ${org} never sees a participant, their Positioning Statement, drafts, pitches or Signal Picture.`,
       `Figures show once ${MIN_COHORT_SIZE} or more are active in the dates you choose, and update every Monday.`,
       comparing ? `Arrows show a change since a week ago, only when at least ${MIN_COHORT_SIZE} participants are behind it.` : null,
       "Sources: codes redeemed, and setup, sign-ins, weekly check-ins, the Workshop, Upcoming and each participant’s Signal Picture, recorded in ExecEngine. Prepared by ExecEngine.",
@@ -734,7 +734,7 @@ const sentence = (parts: readonly string[]) => parts.map((part) => `${part.charA
 export const MVP_PRIVACY_COPY = {
   points: [
     "Totals for the whole cohort. Never a participant, their Positioning Statement, drafts, pitches or Signal Picture.",
-    `Every figure stays hidden until ${MIN_COHORT_SIZE} or more participants are active in the dates you choose.`,
+    `Every figure but how many joined stays hidden until ${MIN_COHORT_SIZE} or more participants are active in the dates you choose.`,
     `A signal in the Signal Picture shows only when ${MIN_COHORT_SIZE} or more are behind it.`,
     "Figures update every Monday.",
     "Exports carry the same totals, with no row for any person.",

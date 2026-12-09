@@ -194,9 +194,12 @@ export function firstRead(base: { picks: readonly string[]; record?: string }): 
   return lines;
 }
 
-/** A role as it reads mid-sentence: a listed one in lower case, her own ("VP of Operations") as she wrote it. */
+/** The roles onboarding offers to tap. Only these read in lower case mid-sentence. */
+const LISTED_ROLES = new Set(["Senior manager", "Director", "Senior director", "Vice president", "Senior vice president"]);
+
+/** A role as it reads mid-sentence: a listed one in lower case, her own ("Director of Operations") as she wrote it. */
 function inSentence(role: string): string {
-  return /^[A-Z][a-z]/.test(role) ? lowerFirst(role) : role;
+  return LISTED_ROLES.has(role) ? lowerFirst(role) : role;
 }
 
 /** Erik Lite: where she is going, as the "now" of her north star, in her voice. Keyed by the

@@ -13,7 +13,11 @@ export type Rating = "Good" | "Indifferent" | "Bad";
 export interface CheckInRecord {
   /** Her answers to the four questions, by id, in her words. A skipped one is left out. */
   answers: Record<string, string>;
+  /** Her latest ratings, by question. */
   ratings: Record<string, Rating>;
+  /** Her first rating of each, kept beside the latest so her organization's totals can compare
+   *  how the cohort felt when they started with how they feel now. Never replaced. */
+  firstRatings?: Record<string, Rating>;
   feedback?: string;
   /** The best thing she did this week, as she said it at her last check-in. */
   win?: string;
@@ -54,11 +58,12 @@ function read(): CheckInRecord {
 }
 
 /** A finished check-in: what she answered now goes over what she said before. */
-export function saveCheckIn(day: number, update: Omit<CheckInRecord, "doneDays">) {
+export function saveCheckIn(day: number, update: Omit<CheckInRecord, "doneDays" | "firstRatings">) {
   const was = read();
   cached = {
     answers: { ...was.answers, ...update.answers },
     ratings: { ...was.ratings, ...update.ratings },
+    firstRatings: { ...update.ratings, ...was.firstRatings },
     feedback: update.feedback ?? was.feedback,
     win: update.win ?? was.win,
     doneDays: was.doneDays.includes(day) ? was.doneDays : [...was.doneDays, day],

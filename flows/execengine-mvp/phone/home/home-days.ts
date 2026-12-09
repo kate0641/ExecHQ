@@ -99,6 +99,8 @@ export interface DoneItem {
   title: string;
   /** What it was, and when, in a line. */
   detail: string;
+  /** The day she sent, posted or went: what the Library sorts by. */
+  on: number;
   /** The draft she wrote for it in the Workshop, by id, when there is one. */
   draft?: string;
   /** What she saved from Insights for it, by id, when she did: once she has gone, the two are one. */
@@ -124,12 +126,14 @@ const POST_ATTRIBUTION: DoneItem = {
   kind: "post",
   title: "“We stopped counting clicks. Here’s what we count now.”",
   detail: `LinkedIn post · published ${onDay(2)}`,
+  on: 2,
 };
 const PITCH_PODCAST: DoneItem = {
   id: "pitch-marketing-leaders",
   kind: "pitch",
   title: "Guest pitch to The Marketing Leaders podcast",
   detail: `Pitch · sent ${onDay(5)}`,
+  on: 5,
   draft: "seed-guest-podcast",
 };
 const EVENT_BREAKFAST: DoneItem = {
@@ -137,6 +141,7 @@ const EVENT_BREAKFAST: DoneItem = {
   kind: "event",
   title: "Measurement Leaders breakfast, New York",
   detail: `Event · went ${onDay(6)}`,
+  on: 6,
   saved: "attend-measurement-breakfast",
 };
 
@@ -147,9 +152,9 @@ export const AWAITING: Record<Day, DoneItem[]> = {
   3: [POST_ATTRIBUTION],
   7: [EVENT_BREAKFAST, PITCH_PODCAST, POST_ATTRIBUTION],
   20: [
-    { id: "pitch-cmo-letter", kind: "pitch", title: "Answer for The Oakmont CMO Letter roundup", detail: `Pitch · sent ${onDay(18)}` },
-    { id: "post-team", kind: "post", title: "“The analyst who changed how I run my team”", detail: `LinkedIn post · published ${onDay(15)}` },
-    { id: "event-planning-meetup", kind: "event", title: "Planning Leaders meetup, online", detail: `Event · went ${onDay(12)}` },
+    { id: "pitch-cmo-letter", kind: "pitch", title: "Answer for The Oakmont CMO Letter roundup", detail: `Pitch · sent ${onDay(18)}`, on: 18 },
+    { id: "post-team", kind: "post", title: "“The analyst who changed how I run my team”", detail: `LinkedIn post · published ${onDay(15)}`, on: 15 },
+    { id: "event-planning-meetup", kind: "event", title: "Planning Leaders meetup, online", detail: `Event · went ${onDay(12)}`, on: 12 },
     EVENT_BREAKFAST,
     PITCH_PODCAST,
     POST_ATTRIBUTION,
@@ -162,6 +167,7 @@ export const submittedItem = (id: string, name: string, day: number): DoneItem =
   kind: "pitch",
   title: `Pitch to ${name}`,
   detail: `Pitch · submitted ${onDay(day)}`,
+  on: day,
 });
 
 /** A next move: what it is, why, and its one button. */

@@ -123,10 +123,9 @@ export function useLibraryRows(): Row[] {
   const went = new Set(awaiting.map((done) => done.saved).filter(Boolean));
   // Newest first: what she sent, posted, went to or drafted, by the day she did it; then what she
   // saved, the latest save first; then what she added herself; her files from setting up last.
-  const dayOf = (text: string) => Number(/Day (\d+)/.exec(text)?.[1] ?? 0);
   const made = [
     ...home.drafts.filter((draft) => !sent.has(draft.id)).map((draft) => ({ day: draft.on ?? home.day, row: draftRow(draft) })),
-    ...awaiting.map((done) => ({ day: dayOf(done.detail), row: doneRow(done) })),
+    ...awaiting.map((done) => ({ day: done.on, row: doneRow(done) })),
   ].sort((a, b) => b.day - a.day);
   function draftRow(draft: SavedDraft): Row {
     return {

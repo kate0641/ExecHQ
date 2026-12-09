@@ -575,6 +575,11 @@ export const PITCH_BUILDER = {
     placeholder: "e.g. Lead with the dashboard story",
     revise: "Revise the draft",
     typedNote: (note: string) => `Noted: “${note}”. In the full product ExecEngine rewrites from your note; here, the quick changes show how it works.`,
+    /** ExecEngine MVP: under the draft, once a note shaped it. */
+    noteUsed: (note: string) => `Rewritten from your note: “${note}”.`,
+    /** When the prototype couldn't read what the note asks for. Production rewrites from any note. */
+    noteNotRead: (note: string) =>
+      `Noted: “${note}”. Here a note can ask for it shorter, more personal, with a number, with a stronger close, or what to lead with.`,
   },
   version: (n: number) => (n === 1 ? "First draft" : `Version ${n}`),
   changed: (what: string) => `Changed: ${what}`,
@@ -848,6 +853,36 @@ export function revise(paragraphs: string[], change: string): string[] {
     default:
       return paragraphs;
   }
+}
+
+/** What a typed note asks for, read the simple way the prototype can: the quick changes it names,
+ *  and anything she says to lead with ("Lead with the dashboard story"). Production rewrites from
+ *  the whole note. */
+export function readNote(note: string): { changes: string[]; lead?: string } {
+  const leadClause = /\b(?:lead|open|start)\s+with\s+[^,;]+/i;
+  // What she says to lead with is matched on its own, so "the dashboard story" doesn't ask for "More personal".
+  const n = note.toLowerCase().replace(leadClause, "");
+  const changes = [
+    /\b(short|shorter|shorten|cut|trim|tighter|brief)/.test(n) ? "Shorter" : "",
+    /\b(personal|story|my own|warmer|me\b)/.test(n) ? "More personal" : "",
+    /\b(number|numbers|data|figure|metric|stat|result)/.test(n) ? "Add a number" : "",
+    /\b(close|closing|ending|end|ask|call to action)\b/.test(n) ? "Stronger close" : "",
+  ].filter(Boolean);
+  const lead = /\b(?:lead|open|start)\s+with\s+(?:the\s+|my\s+|a\s+)?([^,;]+)/i.exec(note)?.[1]?.replace(/[.!]+$/, "").trim();
+  return { changes, lead: lead || undefined };
+}
+
+/** The paragraph that best matches what she wants to lead with, moved to the front. */
+export function leadWith(paragraphs: string[], what: string): { paragraphs: string[]; moved: boolean } {
+  const words = what.toLowerCase().split(/\W+/).filter((w) => w.length > 3 && !["story", "with", "about", "that"].includes(w));
+  const score = (p: string) => words.filter((w) => p.toLowerCase().includes(w)).length;
+  let best = -1;
+  paragraphs.forEach((p, i) => {
+    if (score(p) > 0 && (best < 0 || score(p) > score(paragraphs[best]))) best = i;
+  });
+  // Moved is true when the paragraph she named now leads, including when it already did.
+  if (best <= 0) return { paragraphs, moved: best === 0 };
+  return { paragraphs: [paragraphs[best], ...paragraphs.filter((_, i) => i !== best)], moved: true };
 }
 
 /** Sparks: ideas only she could write, from her own results. Build this fills in the Pitch Builder. */
@@ -1267,7 +1302,7 @@ export const PROFILE_TAB_COPY = {
   data: {
     heading: "Your data",
     download: "Download your data",
-    downloadBody: "Everything you’ve made and everything you've shared with ExecEngine, as a PDF.",
+    downloadBody: "Everything you’ve made and everything you’ve shared with ExecEngine, as a PDF.",
     downloadButton: "Download",
     signOutBody: "On this browser.",
     deleteBody: "Removes your plan and everything you’ve made.",

@@ -14,10 +14,10 @@ import { Select } from "@/components/form/Select";
 import { Sheet } from "@/components/layout/Sheet";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
-import { OPPORTUNITIES, PITCH_BUILDER as B, PITCH_TARGETS, pitchDraft, revise, type Opportunity, type PitchTarget } from "@/mock/eric";
+import { OPPORTUNITIES, PITCH_BUILDER as B, PITCH_TARGETS, leadWith, pitchDraft, readNote, revise, type Opportunity, type PitchTarget } from "@/mock/eric";
 import { FORMATS, KIND_DETAILS, KINDS, kindOf, targetOf, type Kind } from "./kinds";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
-import { notify, saveDraft } from "@/flows/execengine-mvp/store";
+import { notify, saveDraft, useHome } from "@/flows/execengine-mvp/store";
 import { SECTIONS, sectionHref } from "@/flows/execengine-mvp/sections";
 import { useDictation } from "@/flows/execengine-mvp/onboarding/shared/useDictation";
 import { VOICE } from "@/flows/execengine-mvp/voice-samples";
@@ -142,7 +142,7 @@ const one = (v: string) => (v ? [v] : []);
 const isTarget = (v: string | null): v is PitchTarget => PITCH_TARGETS.some((t) => t === v);
 const clip = (text: string, n = 90) => (text.length > n ? `${text.slice(0, n).trimEnd()}…` : text);
 
-type Draft = { id: string; target: PitchTarget; title: string; paragraphs: string[]; version: number; for?: string; source: boolean; changed?: string; note?: string };
+type Draft = { id: string; target: PitchTarget; title: string; paragraphs: string[]; version: number; for?: string; source: boolean; changed?: string; note?: string; noteRead?: boolean };
 type StepN = 1 | 2 | 3 | 4;
 
 export function Workshop() {
@@ -153,7 +153,7 @@ export function Workshop() {
   const asked = params.get("target");
   // The page that sent her here, when another one did: the way back.
   const fromId = params.get("from");
-  const from = fromId && fromId !== "advisor" ? SECTIONS.find((sec) => sec.id === fromId) : undefined;
+  const from = fromId && fromId !== "workshop" ? SECTIONS.find((sec) => sec.id === fromId) : undefined;
   // On the desktop the draft sits in a pane beside the builder; on the phone it opens over the page.
   const desk = useViewport().viewport === "web";
 
@@ -186,6 +186,15 @@ export function Workshop() {
   const [open, setOpen] = useState(false);
   const [changes, setChanges] = useState<string[]>([]);
   const [note, setNote] = useState("");
+  // A draft she kept, picked up again (`&draft=`, from Home's Finish your pitch): it opens as her
+  // draft, ready to revise. The store arrives after the first paint, so it is shown once it has.
+  const kept = useHome().drafts.find((d) => d.id === params.get("draft"));
+  const [picked, setPicked] = useState<string | null>(null);
+  if (kept && picked !== kept.id) {
+    setPicked(kept.id);
+    setDraft({ id: kept.id, target: kept.target as PitchTarget, title: kept.title, paragraphs: kept.paragraphs, version: 1, for: opp?.name, source: false });
+    if (!desk) setOpen(true);
+  }
   const noteDictation = useDictation(note, setNote, VOICE.note);
   const builder = useRef<HTMLElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
@@ -277,12 +286,17 @@ export function Workshop() {
   function reviseDraft() {
     noteDictation.stop();
     if (!draft || (!changes.length && !note.trim())) return;
+    // A typed note shapes the rewrite too: the changes it asks for, and what to lead with.
+    const asked = readNote(note);
+    const all = [...new Set([...changes, ...asked.changes])];
+    const led = asked.lead ? leadWith(all.reduce(revise, draft.paragraphs), asked.lead) : undefined;
     const next: Draft = {
       ...draft,
-      paragraphs: changes.reduce(revise, draft.paragraphs),
+      paragraphs: led ? led.paragraphs : all.reduce(revise, draft.paragraphs),
       version: draft.version + 1,
-      changed: changes.length ? changes.join(", ").toLowerCase() : undefined,
+      changed: all.length ? all.join(", ").toLowerCase() : undefined,
       note: note.trim() || undefined,
+      noteRead: Boolean(asked.changes.length || led?.moved),
     };
     setDraft(next);
     // The Library keeps the latest version.
@@ -355,7 +369,7 @@ export function Workshop() {
         <Title className="ehome-takeover__title">{draft.title}</Title>
         {draft.for ? <p className="ework-draft__for">{COPY.draftFor(draft.for)}</p> : null}
         {draft.changed ? <p className="ework-draft__changed">{B.changed(draft.changed)}</p> : null}
-        {draft.note ? <p className="ework-draft__changed">{B.feedback.typedNote(draft.note)}</p> : null}
+        {draft.note ? <p className="ework-draft__changed">{draft.noteRead ? B.feedback.noteUsed(draft.note) : B.feedback.noteNotRead(draft.note)}</p> : null}
         <div className="ework-draft__doc">
           {draft.paragraphs.map((p) => (
             <p key={p}>{p}</p>

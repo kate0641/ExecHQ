@@ -37,6 +37,7 @@ import {
 } from "@/mock/admin-mvp";
 import {
   C1_COPY,
+  SPONSOR_PERSON,
   isAboveMinimum,
   periodWords,
   resolveRange,
@@ -554,7 +555,7 @@ function Dashboard({ controls, headingRef }: { controls: CohortControls; heading
         <footer className="ent-page__foot">
           <p className="ent-page__privacy">
             <Icon name="shield" size={16} />
-            {M.footer(mvpComparesWeeks(cohort, window))}
+            {M.footer(mvpComparesWeeks(cohort, window), SPONSOR_PERSON.org)}
           </p>
         </footer>
 

@@ -9,6 +9,7 @@ import { Sheet } from "@/components/layout/Sheet";
 import { NOTIFY_TOPICS } from "@/components/profile/NotificationsDetail";
 import { DeletionDetail } from "@/components/profile/DeletionDetail";
 import { Button } from "@/components/primitives/Button";
+import { EmailCode } from "@/flows/execengine-mvp/phone/profile/EmailCode";
 import { Icon } from "@/components/primitives/Icon";
 import { fullDate } from "@/lib/loop";
 import { loopActions, useLoop } from "@/lib/loop-store";
@@ -63,10 +64,12 @@ function Group({ id, heading, children, after, end }: { id: string; heading: str
 }
 
 /** Her name, email and title, edited where they sit. */
-function AccountForm({ roleToday, onDone }: { roleToday: string; onDone: (saved: boolean) => void }) {
+function AccountForm({ roleToday, onDone }: { roleToday: string; onDone: (said: string) => void }) {
   const account = useLoop().account;
   const [v, setV] = useState({ name: account.name ?? "", lastName: account.lastName ?? "", email: account.email, jobTitle: roleToday });
   const [errors, setErrors] = useState<{ name?: string; lastName?: string; email?: string }>({});
+  // A changed email waits here until she enters the code sent to it.
+  const [confirming, setConfirming] = useState("");
   const form = useRef<HTMLFormElement>(null);
   // Edit opens the fields in place, with focus on the first.
   useEffect(() => form.current?.querySelector("input")?.focus(), []);
@@ -74,6 +77,7 @@ function AccountForm({ roleToday, onDone }: { roleToday: string; onDone: (saved:
     setV((all) => ({ ...all, [key]: event.target.value }));
     setErrors((e) => ({ ...e, [key]: undefined }));
   };
+  if (confirming) return <EmailCode className="eprof__form" email={confirming} current={account.email} onDone={onDone} />;
   return (
     <form
       ref={form}
@@ -88,10 +92,15 @@ function AccountForm({ roleToday, onDone }: { roleToday: string; onDone: (saved:
         };
         setErrors(next);
         if (next.name || next.lastName || next.email) return;
-        loopActions.updateAccount({ name: v.name.trim(), lastName: v.lastName.trim(), email: v.email.trim() });
+        const email = v.email.trim();
+        loopActions.updateAccount({ name: v.name.trim(), lastName: v.lastName.trim() });
         // The same role Presence shows as hers today.
         saveRoleToday(v.jobTitle.trim());
-        onDone(true);
+        if (email !== account.email) {
+          setConfirming(email);
+          return;
+        }
+        onDone(P.account.saved);
       }}
     >
       <Input label={P.account.firstNameLabel} value={v.name} error={errors.name} autoComplete="given-name" onChange={set("name")} />
@@ -100,7 +109,7 @@ function AccountForm({ roleToday, onDone }: { roleToday: string; onDone: (saved:
       <Input label={P.account.titleLabel} hint={P.account.titleHint} value={v.jobTitle} autoComplete="organization-title" onChange={set("jobTitle")} />
       <div className="eprof__actions">
         <Button type="submit">{P.account.save}</Button>
-        <Button variant="secondary" onClick={() => onDone(false)}>
+        <Button variant="secondary" onClick={() => onDone("")}>
           {P.account.cancel}
         </Button>
       </div>
@@ -206,9 +215,9 @@ export function Profile() {
         {editing ? (
           <AccountForm
             roleToday={roleToday}
-            onDone={(didSave) => {
+            onDone={(said) => {
               setEditing(false);
-              setSaved(didSave ? P.account.saved : "");
+              setSaved(said);
               setClosed((n) => n + 1);
             }}
           />

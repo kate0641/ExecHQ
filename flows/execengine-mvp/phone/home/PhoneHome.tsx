@@ -18,7 +18,7 @@ import { Icon, type IconName } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
 import { useViewport } from "@/lib/viewport-context";
 import { GAMEPLAN_WELCOME, INSIGHTS_COPY, PAGE_NOTE_COPY, OPPORTUNITIES, type Opportunity } from "@/mock/eric";
-import { sectionHref } from "@/flows/execengine-mvp/sections";
+import { sectionHref, workshopHref } from "@/flows/execengine-mvp/sections";
 import { CheckInChat } from "./CheckInChat";
 import { useCheckIns } from "./check-in-store";
 import { useAwaiting } from "./awaiting";
@@ -352,6 +352,7 @@ function MoveCard({
   onReview: () => void;
   onDetails: (o: Opportunity, top: boolean) => void;
 }) {
+  const home = useHome();
   if (move.kind === "opportunity") {
     const top = /top move/i.test(move.eyebrow);
     return <OpportunityCard o={move.opportunity} top={top} onDetails={(o) => onDetails(o, top)} />;
@@ -397,7 +398,12 @@ function MoveCard({
             </Button>
           ) : (
             <Link
-              href={sectionHref(move.kind === "deadline" ? "advisor" : "presence")}
+              href={
+                move.kind === "deadline"
+                  ? // The draft she started for it, when there is one; else the Workshop set up for it.
+                    workshopHref({ opp: move.opportunity.id, draft: home.drafts.find((d) => d.opp === move.opportunity.id)?.id, from: "home" })
+                  : sectionHref("presence")
+              }
               className="btn btn--primary btn--md"
               onClick={move.kind === "win" ? () => onAddWin(move) : undefined}
             >
@@ -417,7 +423,7 @@ export function PhoneSections() {
   // Keyed by the filter asked for, so a link to the feed filtered (or not) starts it fresh.
   if (tab === "insights") return <InsightsFeed key={params.get("show") ?? "all"} />;
   if (tab === "presence") return <PhonePresence />;
-  if (tab === "advisor") return <Workshop key={`${params.get("target")}-${params.get("opp")}`} />;
+  if (tab === "workshop") return <Workshop key={`${params.get("target")}-${params.get("opp")}-${params.get("draft")}`} />;
   if (tab === "library") return <Library key={`${params.get("show")}-${params.get("open")}`} show={params.get("show")} open={params.get("open")} />;
   if (tab === "profile") return <Profile />;
   return <HomeToday />;

@@ -179,13 +179,21 @@ export const PAST_WEEKS_COPY = {
   later: (week: string) => (week ? `Later week, ${week}` : "Later week, this is the newest"),
 };
 
+/** A tile's label mid-sentence: "1 LinkedIn post", "2 pitches sent". Names keep their capitals,
+ *  and one of something is singular. */
+function madeInLine(label: string, value: number): string {
+  const words = label.split(" ");
+  const said = words.map((w, i) => (i === 0 && /^[A-Z][a-z]*$/.test(w) ? w.toLowerCase() : w)).join(" ");
+  return value === 1 ? said.replace(/\b(\w+?)(?:(?<=ch)es|s)\b/, "$1") : said;
+}
+
 /** A week in review as text, to copy, share or download: its headline, what she made, her
  *  progress and the idea for the week ahead. */
 export function reviewText(week: WeekReviewWeek): string {
   return [
     `${week.heading}, ${week.dates}`,
     `${week.hero.value} ${week.hero.label}. ${week.hero.sub}.`,
-    `${WEEK_REVIEW_COPY.madeHeading}: ${week.made.map((m) => `${m.value} ${m.label.toLowerCase()}`).join(", ")}.`,
+    `${WEEK_REVIEW_COPY.madeHeading}: ${week.made.map((m) => `${m.value} ${madeInLine(m.label, m.value)}`).join(", ")}.`,
     `${WEEK_REVIEW_COPY.affirmationLabel}: ${week.affirmation}`,
     `${WEEK_REVIEW_COPY.ideaLabel}: ${week.idea}`,
   ].join("\n\n");

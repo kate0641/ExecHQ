@@ -36,7 +36,7 @@ const COPY = {
   done: "Done",
   opening: {
     pitch: "Let’s log how your pitch went. It helps me see what lands, so your next one is stronger.",
-    post: "Log how your post did. It keeps track of what works & guides how future posts can improve.",
+    post: "Log how your post did. It keeps track of what works and guides how future posts can improve.",
     event: "Let’s log the event while it’s fresh. What you took from it shapes your next moves.",
   } as Record<DoneKind, string>,
   skipped: "That’s fine.",
@@ -112,7 +112,8 @@ const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefe
 /** Mounted afresh each time it opens. */
 export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void }) {
   const { viewport } = useViewport();
-  const mobile = viewport === "mobile";
+  // The phone and the tablet share one layout: the sheet from the foot. The desktop gets the card.
+  const mobile = viewport !== "web";
   const anchor = useRef<HTMLSpanElement>(null);
   const [screen, setScreen] = useState<HTMLElement | null>(null);
   const [shown, setShown] = useState(false);

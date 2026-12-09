@@ -90,6 +90,18 @@ export const PROFILE_COPY = {
     save: "Save",
     cancel: "Cancel",
     saved: "Saved.",
+    /** A new email changes only once she enters the code sent to it. */
+    emailCode: {
+      heading: "Confirm your new email",
+      lede: (email: string) => `We’ve sent a 6-digit code to ${email}. Your email changes once you enter it. The code works for 10 minutes.`,
+      codeLabel: "Type the code from the email.",
+      wrong: "That code doesn’t match. Check the latest email and try again.",
+      resend: "Send it again",
+      resent: "Sent again.",
+      keep: "Keep my current email",
+      changed: (email: string) => `Saved. Your email is now ${email}.`,
+      kept: (email: string) => `Saved. Your email is still ${email}.`,
+    },
   },
 
   direction: {
@@ -125,9 +137,9 @@ export const PROFILE_COPY = {
     body: "This removes everything below, straight away. It can’t be undone.",
     removes: {
       account: (email: string) => `Your account and ${email}`,
-      answers: "Your direction and onboarding answers",
+      answers: "Your Positioning Statement and onboarding answers",
       drafts: (count: number) => (count === 1 ? "Your draft" : `Your ${count} drafts`),
-      loop: "Your Loop record",
+      loop: "Your logs and Signal Picture",
     },
     copyFirst: "Want a copy first?",
     confirm: "Delete my account",

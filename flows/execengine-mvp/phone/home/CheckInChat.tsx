@@ -119,7 +119,8 @@ function stepsFrom(known: Record<string, string>): Step[] {
 export function CheckInChat({ day, onClose }: { day: number; onClose: () => void }) {
   const open = true;
   const { viewport } = useViewport();
-  const mobile = viewport === "mobile";
+  // The phone and the tablet share one layout: the sheet from the foot. The desktop gets the card.
+  const mobile = viewport !== "web";
   const anchor = useRef<HTMLSpanElement>(null);
   const [screen, setScreen] = useState<HTMLElement | null>(null);
   const [shown, setShown] = useState(false);
