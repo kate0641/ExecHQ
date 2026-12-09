@@ -31513,13 +31513,19 @@ ul.north__upload {
   color: var(--color-text-primary);
 }
 
-/* Home's Upcoming and Awaiting Feedback cards take the system's card padding (16, not 12), and
-   their lines breathe a little (4 apart, not 2). */
+/* Home's Upcoming and Awaiting Feedback cards: the system's card padding at the sides (16) and the
+   divided-item space top and bottom (20), as the moves' cards have. */
 .ehome--mvp :is(.ehome-deadline, .ehome-done__item) {
-  padding: var(--space-card-padding);
+  padding: var(--space-divided-item) var(--space-card-padding);
 }
+/* Opened up (8 Dec, the designer): the lines sit a title's distance apart (8), and the buttons are
+   their own group, 24 below the copy, as on the moves' cards. */
 .ehome--mvp :is(.ehome-deadline__text, .ehome-done__text) {
-  gap: var(--space-2xs);
+  gap: var(--space-title-copy);
+}
+.ehome--mvp :is(.ehome-deadline, .ehome-done__item) .ehome-deadline__actions {
+  margin-block-start: 0;
+  padding-block-start: calc(var(--space-before-actions) - var(--space-title-copy));
 }
 /* A deadline: its date as a calendar leaf, then what it is and how long is left. */
 .ehome-deadline {
