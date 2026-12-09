@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { shortCapsDate } from "@/components/dates";
 import { FeedCard } from "@/components/insights/FeedCard";
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { Icon } from "@/components/primitives/Icon";
@@ -24,8 +25,6 @@ import { FEED_KINDS, feedOn, type FeedEntry, type FeedKind } from "./feed";
  */
 
 const F = INSIGHTS_COPY.feed;
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 const COPY = {
   heading: "Insights & Opportunities",
@@ -59,11 +58,8 @@ const COPY = {
 };
 
 
-const time = (iso: string) => new Date(`${iso}T00:00:00Z`);
-const shortDate = (iso: string) => {
-  const d = time(iso);
-  return `${WEEKDAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
-};
+// Day headings are small capitals, so they take the shared short form: "Sat, Dec 5, 2026".
+const shortDate = shortCapsDate;
 // A read with no article here (an earlier one) is put at four minutes.
 const minutesOf = (read: BriefingRead) =>
   !read.body.length ? 4 : Math.max(1, Math.ceil(read.body.flat().map((p) => (typeof p === "string" ? p : p.text)).join(" ").split(/\s+/).length / 230));

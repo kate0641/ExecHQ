@@ -1,6 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { shortCapsDate } from "@/components/dates";
 import { type Dispatch, type ReactNode, type SetStateAction, useState } from "react";
 import { FeedCard as SystemFeedCard } from "@/components/insights/FeedCard";
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
@@ -39,11 +40,8 @@ const FEED = {
   from: "Published in",
   minutes: (n: number) => `${n} min read`,
 };
-const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const shortDate = (iso: string) => {
-  const d = new Date(`${iso}T00:00:00Z`);
-  return `${WEEKDAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
-};
+// Day headings are small capitals, so they take the shared short form: "Sat, Dec 5, 2026".
+const shortDate = shortCapsDate;
 const KIND_ICON: Record<OpportunityKind, IconName> = { event: "calendar", podcast: "mic", article: "document" };
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
