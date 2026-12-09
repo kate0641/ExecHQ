@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { Badge } from "@/components/primitives/Badge";
+import { FeedCard } from "@/components/insights/FeedCard";
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { Icon } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
@@ -11,8 +11,9 @@ import { publisherName, type BriefingRead } from "@/mock/briefing";
 import { INSIGHTS_COPY, PUBLISHER_SITES, READ_FIT, type Opportunity } from "@/mock/eric";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
 import { dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
-import { toggleDeadline, toggleSaved, useHome } from "@/flows/execengine-mvp/store";
-import { OpportunityTakeover } from "@/flows/execengine-mvp/phone/home/OpportunityCard";
+import { toggleSaved, useHome } from "@/flows/execengine-mvp/store";
+import { OpportunityCard, OpportunityTakeover } from "@/flows/execengine-mvp/phone/home/OpportunityCard";
+import { photoOf } from "@/flows/execengine-mvp/photos";
 import { workshopHref } from "@/flows/execengine-mvp/sections";
 import { FEED_KINDS, feedOn, type FeedEntry, type FeedKind } from "./feed";
 
@@ -51,6 +52,8 @@ const COPY = {
   onDeadlines: "In Upcoming",
   saveDeadlineName: (name: string) => `Save to Upcoming: ${name}`,
   close: "Close",
+  publishedIn: "Published in",
+  eventOn: "When",
   noneOfKind: (kind: string) => `No ${kind.toLowerCase()} picks this week yet. New ones arrive every morning.`,
   end: "That’s the last seven days. Older picks have left the feed.",
   endNew: "That’s everything since you joined. New picks arrive every morning.",
@@ -65,13 +68,6 @@ const shortDate = (iso: string) => {
 // A read with no article here (an earlier one) is put at four minutes.
 const minutesOf = (read: BriefingRead) =>
   !read.body.length ? 4 : Math.max(1, Math.ceil(read.body.flat().map((p) => (typeof p === "string" ? p : p.text)).join(" ").split(/\s+/).length / 230));
-
-const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-/** "2027-01-29" → "Fri 29 Jan", as on the desktop's cards. */
-const shortDay = (iso: string) => {
-  const d = time(iso);
-  return `${WEEKDAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS_SHORT[d.getUTCMonth()]}`;
-};
 
 export function InsightsFeed() {
   const home = useHome();
@@ -94,7 +90,7 @@ export function InsightsFeed() {
   };
 
   return (
-    <div className="ehome efeed efeed--mvp">
+    <div className="ehome ehome--mvp efeed efeed--mvp">
       <header className="ehome__head">
         <h1 className="ehome__greeting">{COPY.heading}</h1>
         <p className="ehome__on-tap">{COPY.lead}</p>
@@ -136,6 +132,11 @@ export function InsightsFeed() {
   );
 }
 
+/* Each pick is Home's card (8 Dec): the same picture band, Save at its top right, name, byline and
+ * why it fits, with the feed's stamp (its kind and the time it came in) over the name. A pitch is
+ * Home's opportunity card itself; a read, a post and an event are the same FeedCard. */
+const TONE: Record<Exclude<FeedKind, "pitch">, string> = { read: "read", post: "article", attend: "event" };
+
 function FeedRow({
   entry,
   onDetails,
@@ -147,143 +148,89 @@ function FeedRow({
   const { item } = entry;
   const look = FEED_KINDS.find((k) => k.id === item.kind)!;
   const saved = home.saved.includes(item.id);
+  const stamp = { icon: look.icon, label: look.label, time: entry.at, dateTime: entry.on };
+
+  if (item.kind === "pitch") {
+    const o = item.opp;
+    return <OpportunityCard as="li" o={o} stamp={stamp} why={o.fit} from="insights" onDetails={onDetails} />;
+  }
 
   const save = (name: string) => (
     <button
       type="button"
-      className="feed-card__icon efeed__save"
+      className="feed-card__save"
       title={saved ? COPY.saved : COPY.save}
       aria-label={COPY.saveName(name)}
       aria-pressed={saved}
       onClick={() => toggleSaved(item.id)}
     >
-      <Icon name="bookmark" size={18} />
+      <Icon name="bookmark" size={24} />
     </button>
   );
+  const line = (icon: "clock" | "pin", text: string) => (
+    <p className="ehome-move__date">
+      <Icon name={icon} size={16} />
+      {text}
+    </p>
+  );
 
-  let title: string;
+  let name: string;
   let why: string;
-  let meta: { icon: "clock" | "calendar" | "pin" | "pencil" | "book"; text: string; more?: string }[] = [];
-  let link: { text: string; href: string } | undefined;
-  let match: string | undefined;
-  let actions: React.ReactNode;
-  let saveIt: React.ReactNode;
+  let photo: string | undefined;
+  let byline: { icon: "book" | "calendar" | "pencil"; text: string; srLabel: string };
+  let under: React.ReactNode = null;
+  let action: React.ReactNode;
 
   if (item.kind === "read") {
     const r = item.read;
-    title = r.title;
+    name = r.title;
     why = READ_FIT[r.id]?.fit ?? r.reason;
-    meta = [
-      { icon: "book", text: publisherName(r.publisherId) },
-      { icon: "clock", text: COPY.minutes(minutesOf(r)) },
-    ];
-    actions = (
-      <>
-        <a className="btn btn--primary btn--sm" href={PUBLISHER_SITES[r.publisherId]} target="_blank" rel="noopener noreferrer" aria-label={COPY.readItName(r.title)}>
-          {COPY.readIt}
-          <Icon name="external-link" size={14} />
-        </a>
-      </>
-    );
-    saveIt = save(r.title);
-  } else if (item.kind === "pitch") {
-    const o = item.opp;
-    const onList = home.deadlines.some((d) => d.id === o.id);
-    const isSaved = o.dueOn ? onList : saved;
-    title = o.name;
-    why = o.fit;
-    match = F.matchWord(o.relevance);
-    link = { text: F.linkTo[o.pitch](o.from ?? "its site"), href: o.site };
-    const today = dayDate(home.day);
-    const left = o.dueOn ? daysBetween(today, o.dueOn) : undefined;
-    if (o.dueOn && left !== undefined) meta.push({ icon: "clock", text: left <= 0 ? F.dueToday : F.dueOn(shortDay(o.dueOn)), more: left <= 0 ? undefined : F.left(left) });
-    else if (o.date) meta.push({ icon: "calendar", text: o.date });
-    saveIt = (
-      <button
-        type="button"
-        className="feed-card__icon efeed__save"
-        title={o.dueOn ? (isSaved ? COPY.onDeadlines : COPY.saveDeadline) : isSaved ? COPY.saved : COPY.save}
-        aria-label={o.dueOn ? COPY.saveDeadlineName(o.name) : COPY.saveName(o.name)}
-        aria-pressed={isSaved}
-        onClick={() => (o.dueOn ? toggleDeadline(o.id) : toggleSaved(o.id))}
-      >
-        <Icon name="bookmark" size={18} />
-      </button>
-    );
-    actions = (
-      <>
-        <button type="button" className="link ehome__more ehome-move__more" aria-haspopup="dialog" aria-label={COPY.detailsName(o.name)} onClick={() => onDetails(o)}>
-          {COPY.details}
-          <Icon name="chevron" size={16} />
-        </button>
-        <Link href={workshopHref({ opp: o.id, from: "insights" })} className="btn btn--primary btn--sm" aria-label={F.pitchName(F.pitch[o.pitch], o.name)}>
-          {F.pitch[o.pitch]}
-        </Link>
-      </>
+    photo = photoOf(r.id);
+    byline = { icon: "book", text: publisherName(r.publisherId), srLabel: COPY.publishedIn };
+    under = line("clock", COPY.minutes(minutesOf(r)));
+    action = (
+      <a className="btn btn--primary btn--md" href={PUBLISHER_SITES[r.publisherId]} target="_blank" rel="noopener noreferrer" aria-label={COPY.readItName(r.title)}>
+        {COPY.readIt}
+        <Icon name="external-link" size={14} />
+      </a>
     );
   } else if (item.kind === "post") {
     const p = item.post;
-    title = p.title;
+    name = p.title;
     why = p.why;
-    meta = [{ icon: "pencil", text: `${COPY.startFrom}: “${p.opener}”` }];
-    actions = (
-      <>
-        <Link href={workshopHref({ target: "LinkedIn post", from: "insights" })} className="btn btn--primary btn--sm" aria-label={COPY.writeItName(p.title)}>
-          {COPY.writeIt}
-        </Link>
-      </>
+    byline = { icon: "pencil", text: `${COPY.startFrom}: “${p.opener}”`, srLabel: "" };
+    action = (
+      <Link href={workshopHref({ target: "LinkedIn post", from: "insights" })} className="btn btn--primary btn--md" aria-label={COPY.writeItName(p.title)}>
+        {COPY.writeIt}
+      </Link>
     );
-    saveIt = save(p.title);
   } else {
     const ev = item.event;
-    title = ev.name;
+    name = ev.name;
     why = `${ev.value}. ${ev.why}`;
-    meta = [
-      { icon: "calendar", text: ev.date },
-      { icon: "pin", text: ev.where },
-    ];
-    actions = (
-      <>
-        <a className="btn btn--primary btn--sm" href={ev.site} target="_blank" rel="noopener noreferrer" aria-label={COPY.visitName(ev.name)}>
-          {COPY.visit}
-          <Icon name="external-link" size={14} />
-        </a>
-      </>
+    byline = { icon: "calendar", text: ev.date, srLabel: COPY.eventOn };
+    under = line("pin", ev.where);
+    action = (
+      <a className="btn btn--primary btn--md" href={ev.site} target="_blank" rel="noopener noreferrer" aria-label={COPY.visitName(ev.name)}>
+        {COPY.visit}
+        <Icon name="external-link" size={14} />
+      </a>
     );
-    saveIt = save(ev.name);
   }
 
   return (
-    <li className={`efeed__item efeed__item--${item.kind}`}>
-      <p className="efeed__stamp">
-        <Badge icon={look.icon}>{look.label}</Badge>
-        <time dateTime={entry.on}>{entry.at}</time>
-        {saveIt}
-      </p>
-      <h3 className="efeed__title">{title}</h3>
-      {link ? (
-        <a className="feed-card__visit" href={link.href} target="_blank" rel="noopener noreferrer">
-          {link.text}
-          <Icon name="external-link" size={14} />
-          <span className="u-visually-hidden">{F.newTab}</span>
-        </a>
-      ) : null}
-      <p className="feed-card__why">
-        <b>{match ? `${F.whyFits} · ${match}` : F.whyFits}</b>
-        {why}
-      </p>
-      {meta.length ? (
-        <ul className="efeed__meta">
-          {meta.map((m) => (
-            <li key={m.text}>
-              <Icon name={m.icon} size={16} />
-              {m.text}
-              {m.more ? <span className="efeed__more"> · {m.more}</span> : null}
-            </li>
-          ))}
-        </ul>
-      ) : null}
-      <div className="efeed__actions">{actions}</div>
-    </li>
+    <FeedCard
+      as="li"
+      className={`ehome-move efeed__card efeed__card--${item.kind}`}
+      picture={{ icon: look.icon, tone: TONE[item.kind], photo, className: "ehome-move__image" }}
+      corner={save(name)}
+      stamp={stamp}
+      name={name}
+      byline={byline}
+      underByline={under}
+      size="large"
+      why={{ label: F.whyFits, text: why }}
+      actions={action}
+    />
   );
 }

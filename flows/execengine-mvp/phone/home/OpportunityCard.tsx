@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { FeedCard } from "@/components/insights/FeedCard";
+import { FeedCard, type FeedCardProps } from "@/components/insights/FeedCard";
 import { Badge } from "@/components/primitives/Badge";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
@@ -51,11 +51,11 @@ function SaveIt({ o, className }: { o: Opportunity; className: string }) {
 
 /** Pitch it, at the bottom right; on a card, More details just before it. Save is never down
  *  here: it sits at the top right of the picture. */
-function ActionButtons({ o, more }: { o: Opportunity; more?: ReactNode }) {
+function ActionButtons({ o, more, from = "home" }: { o: Opportunity; more?: ReactNode; from?: "home" | "insights" }) {
   return (
     <>
       {more}
-      <Link href={workshopHref({ opp: o.id, from: "home" })} className="btn btn--primary btn--md" aria-label={F.pitchName(F.pitch[o.pitch], o.name)}>
+      <Link href={workshopHref({ opp: o.id, from })} className="btn btn--primary btn--md" aria-label={F.pitchName(F.pitch[o.pitch], o.name)}>
         {F.pitch[o.pitch]}
       </Link>
     </>
@@ -87,14 +87,26 @@ export function OpportunityCard({
   o,
   top,
   onDetails,
+  as,
+  stamp,
+  why,
+  from,
 }: {
   o: Opportunity;
   top?: boolean;
   onDetails: (o: Opportunity) => void;
+  /** In the Insights feed: a list item, stamped with its kind and the time it came in, with the
+   *  feed's own why-it-fits line, and Pitch this opening the Workshop from Insights. */
+  as?: "article" | "li";
+  stamp?: FeedCardProps["stamp"];
+  why?: string;
+  from?: "home" | "insights";
 }) {
   const key = o.deadline ?? o.date;
   return (
     <FeedCard
+      as={as}
+      stamp={stamp}
       className="ehome-move ehome-move--opportunity"
       picture={{ icon: KIND_ICON[o.kind], tone: o.kind, photo: photoOf(o.id), cover: coverOf(o), logo: hasLogo(o.id) ? (o.from ?? o.source) : undefined, className: "ehome-move__image" }}
       tag={{ label: top ? C.topMove : F.matchWord(o.relevance), icon: top ? "star" : undefined }}
@@ -110,10 +122,11 @@ export function OpportunityCard({
           </p>
         ) : null
       }
-      why={{ label: F.whyFits, text: o.why }}
+      why={{ label: F.whyFits, text: why ?? o.why }}
       actions={
         <ActionButtons
           o={o}
+          from={from}
           more={
             <button type="button" className="link ehome__more ehome-move__more" aria-haspopup="dialog" aria-label={C.detailsName(o.name)} onClick={() => onDetails(o)}>
               {C.details}

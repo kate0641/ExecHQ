@@ -32157,6 +32157,23 @@ ul.north__upload {
   margin-block: calc(var(--space-xs) * -1);
 }
 
+/* Insights on Home's cards (8 Dec): the cards stand apart by the system's gap between cards, and a
+   byline that wraps (a post's Start from) keeps its icon on the first line. */
+.efeed--mvp .efeed__list:has(> .feed-card) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-between-cards);
+}
+
+.efeed--mvp .feed-card__byline {
+  align-items: flex-start;
+}
+
+.efeed--mvp .feed-card__byline svg {
+  flex: none;
+  margin-block-start: calc((1lh - var(--space-md)) / 2);
+}
+
 .efeed--mvp .efeed__actions {
   justify-content: flex-end;
 }
