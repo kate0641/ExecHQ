@@ -21975,8 +21975,9 @@ ul.who-box__bullets {
    the picture, like a folder tab: from the card's left edge, its right side slanting down into the
    card, its words in line with the title below. */
 .ehome-move--top .feed-card__tags {
-  inset: auto auto 0 0;
-  padding: var(--space-xs) calc(var(--space-sm) + var(--space-md)) 0 var(--space-card-padding);
+  /* 1px past the picture's foot, over the card's white, so no line of photo shows between them. */
+  inset: auto auto calc(var(--border-width-thin) * -1) 0;
+  padding: var(--space-xs) calc(var(--space-sm) + var(--space-md)) var(--border-width-thin) var(--space-card-padding);
   background-color: var(--color-surface-raised);
   clip-path: polygon(0 0, calc(100% - var(--space-md)) 0, 100% 100%, 0 100%);
 }
