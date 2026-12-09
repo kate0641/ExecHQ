@@ -35996,3 +35996,8 @@ body > .success-toast--fly {
   margin: 0;
   transform: rotate(90deg);
 }
+
+/* Edit belongs to the statement: a group's gap below it before the road starts. */
+.mvp-presence .presence-head .north-star__edit {
+  margin-block-end: var(--space-xs);
+}
