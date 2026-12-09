@@ -69,6 +69,11 @@ export const iconStates = defineComponentStates({
       props: { name: "reset" },
     },
     {
+      label: "Barricade",
+      description: "A roadblock: what stands in her way (Biggest Obstacles).",
+      props: { name: "barricade" },
+    },
+    {
       label: "Flag",
       description: "A destination: where the plan is headed.",
       props: { name: "flag" },

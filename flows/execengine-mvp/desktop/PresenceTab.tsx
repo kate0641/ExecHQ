@@ -79,12 +79,12 @@ const STATEMENT = "Your Positioning Statement";
 export type PresenceGo = (typeof SIGNAL_SOURCES)[number]["goTo"];
 
 /** The mark before each Who you are card's title, from the icon library: Goals a target, Core
- *  Strengths a star, Leadership Impact a rising line, Biggest Obstacles a flag. */
+ *  Strengths a star, Leadership Impact a rising line, Biggest Obstacles a barricade. */
 const WHO_ICONS: Record<ListBoxId, IconName> = {
   goals: "target",
   strengths: "star",
   impact: "trend-up",
-  obstacles: "flag",
+  obstacles: "barricade",
 };
 
 /**
@@ -635,10 +635,10 @@ function PresenceTabInner({
             );
           })}
         </ul>
-      ) : id === "goals" ? (
-        // Her goals are numbered, each in a small circle, so each reads as one goal of its own.
+      ) : (
+        // Her goals and her obstacles are numbered, each in a small circle, so each reads as one of its own.
         <ol className="who-box__numbered">
-          {who.goals.map((item, index) => (
+          {who[id].map((item, index) => (
             <li key={item}>
               <span className="who-box__num" aria-hidden="true">
                 {index + 1}
@@ -647,12 +647,6 @@ function PresenceTabInner({
             </li>
           ))}
         </ol>
-      ) : (
-        <ul className="who-box__bullets">
-          {who[id].map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
       )}
     </WhoBox>
   );
