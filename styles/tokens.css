@@ -244,8 +244,9 @@
   --color-kind-read-edge: var(--brand-blue-400);
   --color-kind-pitch: var(--brand-green-300);
   --color-kind-pitch-edge: var(--brand-green-400);
-  --color-kind-post: var(--brand-yellow-300);
-  --color-kind-post-edge: var(--brand-yellow-400);
+  /* Post is green 500 (9 Dec): green's 300 is Pitch's lime, so Post takes the first forest step. */
+  --color-kind-post: var(--brand-green-500);
+  --color-kind-post-edge: var(--brand-green-600);
   --color-kind-attend: var(--brand-orange-300);
   --color-kind-attend-edge: var(--brand-orange-400);
   /* Press is the Workshop's alone, never in the feed: stone, so it takes no other kind's colour. */
