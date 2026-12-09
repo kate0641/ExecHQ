@@ -44,10 +44,10 @@ const RULES: { title: string; note: string; rules: Rule[] }[] = [
         uses: ["--color-surface", "--color-surface-raised", "--color-border", ".card"],
       },
       {
-        rule: "A card gets an edge only when its colour sits close to the page's. White cards take the soft stone edge; light blue cards, flat or gradient, take a blue 200 edge; darker navy on navy takes a blue 700 edge. Each edge is a step deeper than its card. Navy and dark green on stone need none: the colour already draws the line. A gradient card follows the colour it starts from.",
-        why: "The edge is there to show where a card ends, so it goes only where the fill can't. Darker navy is as close to navy (1.2:1) as white is to stone, and fades on a dim phone; navy and green stand far off stone (14:1, 10:1), where an edge only frames them. The same logic as Material's filled and outlined cards.",
-        from: "Playbook",
-        uses: ["--color-border", "--color-border-light-blue", "--color-border-inverse"],
+        rule: "Every light card has an edge, one thin line a step deeper than its fill. White takes the soft stone edge; light blue (blue 100), flat or gradient, takes blue 200; sky blue (blue 200) takes blue 300; darker navy on navy takes blue 700. Navy and dark green on stone need none: the colour already draws the line. A gradient card follows the colour it starts from. Tiles and labels inside a card take none.",
+        why: "The edge shows where a card ends, so the light cards all end the same way. Light blue and sky blue sit close to stone and blended into the page without one, where the white cards beside them were edged. Navy and green stand far off stone (14:1, 10:1), where an edge only frames them. The same logic as Material's filled and outlined cards.",
+        from: "Playbook, ExecEngine MVP Presence",
+        uses: ["--color-border", "--color-border-light-blue", "--color-border-on-for-her", "--color-border-inverse"],
       },
       {
         rule: "A card that takes her somewhere, with an icon, an eyebrow, a title and a line of copy, is always the EntryLink card: the icon on the eyebrow's line, the title, the line under it, a chevron at the right and the soft light blue to lime wash. The whole card is the link. Never a one-off restyle of the same content.",
@@ -418,6 +418,13 @@ const PAGES: { page: string; date: string; added: string[] }[] = [
       "Stay on track: every card centres its content in the white space under its band, with Save or the footer links kept at the bottom; a read-back is the band.",
       "Plan's roadmap shows 40px under every stage card's text, open or closed.",
       "With the drawn keyboard up, an answer drawer keeps its full height and the page above gives way.",
+    ],
+  },
+  {
+    page: "ExecEngine MVP Presence",
+    date: "9 December 2026",
+    added: [
+      "Every light card has an edge a step deeper than its fill: light blue cards blue 200, sky blue cards blue 300, as white cards take stone.",
     ],
   },
 ];
