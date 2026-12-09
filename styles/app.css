@@ -30793,6 +30793,83 @@ ul.north__upload {
   margin-block-start: calc(var(--space-sm) * -1);
 }
 
+/* The top of Home. On the desktop the wrapper steps aside and its three parts sit in the page. */
+.ehome__lead {
+  display: contents;
+}
+
+/* On the phone and tablet the greeting, the insight of the day and its link are one block of
+   colour, edge to edge from under the menu bar to a hard edge below the link: an orange glow at the
+   top left, blue at the bottom right, a pale light at the bottom left, on peach. The insight sits on
+   the colour with no card and is the headline; the greeting steps down to a quiet line above it.
+   Every word on the colour is near-black. */
+.ehome--glow .ehome__lead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-between-sections);
+  margin: calc(var(--space-screen-top) * -2) calc(var(--space-screen-side) * -1) 0;
+  padding: calc(var(--space-screen-top) * 2) var(--space-screen-side) var(--space-xl);
+  background:
+    radial-gradient(ellipse 55% 70% at 0% 0%, var(--color-insight-glow-warm), transparent 75%),
+    radial-gradient(ellipse 80% 90% at 10% 30%, var(--color-insight-glow-warm-soft), transparent 75%),
+    radial-gradient(ellipse 65% 80% at 100% 100%, var(--color-insight-glow-cool), transparent 75%),
+    radial-gradient(ellipse 50% 55% at 15% 100%, var(--color-insight-glow-light), transparent 85%),
+    var(--color-insight-glow);
+}
+
+.ehome--glow .ehome__greeting {
+  font-family: var(--type-subheading-font);
+  font-size: var(--type-subheading-size);
+  font-weight: var(--type-subheading-weight);
+  line-height: var(--type-subheading-leading);
+  letter-spacing: normal;
+}
+
+.ehome--glow .ehome__on-tap {
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-leading);
+  color: var(--color-text-primary);
+}
+
+.ehome--glow .insight-card {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.ehome--glow .insight-card__tile {
+  background-color: color-mix(in srgb, var(--color-surface-raised) 60%, transparent);
+}
+
+.ehome--glow .insight-card__quote blockquote {
+  font-size: var(--type-editorial-size);
+  color: var(--color-text-primary);
+}
+
+.ehome--glow .insight-card__eyebrow,
+.ehome--glow .insight-card__quote figcaption,
+.ehome--glow .insight-card__why,
+.ehome--glow .insight-card__why b,
+.ehome--glow .ehome__insight-more {
+  color: var(--color-text-primary);
+}
+
+.ehome--glow .insight-card__why {
+  margin-top: var(--space-xs);
+  padding: var(--space-md) 0 0;
+  border: 0;
+  border-top: var(--border-width-thin) solid color-mix(in srgb, var(--color-text-primary) 25%, transparent);
+  border-radius: 0;
+  background: none;
+}
+
+.ehome--glow .insight-card__take {
+  border-color: transparent;
+  background-color: var(--color-surface-raised);
+  color: var(--color-text-primary);
+}
+
 /* Read it, Listen or Watch: the same button as Read it on Insights, at the right. */
 .ehome__take {
   flex: none;

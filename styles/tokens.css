@@ -218,6 +218,15 @@
   --color-ring-complete-deep: var(--brand-blue-300);
   --color-ring-complete-light: var(--brand-white);
 
+  /* Insight of the day's glow, the colour behind the top of Home on the phone: peach, an orange
+     glow at the top left, blue at the bottom right and a pale light at the bottom left. Every step
+     is 400 or lighter, so its words stay near-black (7.5:1 at the darkest point). */
+  --color-insight-glow: var(--brand-orange-200);
+  --color-insight-glow-warm: var(--brand-orange-400);
+  --color-insight-glow-warm-soft: var(--brand-orange-300);
+  --color-insight-glow-cool: var(--brand-blue-400);
+  --color-insight-glow-light: var(--brand-white);
+
   --color-sky-heart-light: var(--brand-yellow-200);
   --color-sky-heart-warm: var(--brand-orange-300);
   --color-sky-day-heart: var(--brand-yellow-400);

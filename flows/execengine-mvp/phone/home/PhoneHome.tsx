@@ -81,27 +81,30 @@ export function HomeToday() {
   ));
 
   return (
-    <div className={desk ? "ehome ehome--mvp ehome--desk" : "ehome ehome--mvp"} key={day}>
+    <div className={desk ? "ehome ehome--mvp ehome--desk" : "ehome ehome--mvp ehome--glow"} key={day}>
       <WinNote moves={today.moves} onAdd={addWin} />
-      <header className="ehome__head">
-        <h1 className="ehome__greeting">{today.greeting}</h1>
-        <p className="ehome__on-tap">{today.note ?? C.onTap}</p>
-      </header>
+      {/* The greeting, the insight of the day and its link: one block of colour on the phone and tablet. */}
+      <div className="ehome__lead">
+        <header className="ehome__head">
+          <h1 className="ehome__greeting">{today.greeting}</h1>
+          <p className="ehome__on-tap">{today.note ?? C.onTap}</p>
+        </header>
 
-      <InsightOfDay
-        {...today.insight}
-        why={{ label: C.insightWhy, text: today.insight.fit }}
-        headingId="ehome-insight"
-        labels={{
-          eyebrow: C.insightLabel,
-          take: C.take[today.insight.medium],
-          takeName: C.takeAll(C.takeName[today.insight.medium], today.insight.title, today.insight.length),
-        }}
-      />
-      <Link className="link ehome__more ehome__insight-more" href={`${sectionHref("insights")}&show=read`}>
-        {C.moreInsights}
-        <Icon name="chevron" size={16} />
-      </Link>
+        <InsightOfDay
+          {...today.insight}
+          why={{ label: C.insightWhy, text: today.insight.fit }}
+          headingId="ehome-insight"
+          labels={{
+            eyebrow: C.insightLabel,
+            take: C.take[today.insight.medium],
+            takeName: C.takeAll(C.takeName[today.insight.medium], today.insight.title, today.insight.length),
+          }}
+        />
+        <Link className="link ehome__more ehome__insight-more" href={`${sectionHref("insights")}&show=read`}>
+          {C.moreInsights}
+          <Icon name="chevron" size={16} />
+        </Link>
+      </div>
 
       {desk ? (
         <div className="ehome-desk-body">
