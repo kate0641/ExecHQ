@@ -50,6 +50,12 @@ const RULES: { title: string; note: string; rules: Rule[] }[] = [
         uses: ["--color-border", "--color-border-light-blue", "--color-border-on-for-her", "--color-border-inverse"],
       },
       {
+        rule: "A navy strip across a card's top comes in two sizes. One card that leads its section takes the feature strip: an eyebrow and a title on the Heading role, 20px all round. Cards that repeat as a set take the set strip: a title on the Subheading role and its Edit, 16px all round. Both put the title in yellow, and nothing else goes up there.",
+        why: "Size says which card leads and which are the items under it. Five feature strips in a row would each shout; the set strip keeps the navy that ties them together at half the height.",
+        from: "Signal Picture, ExecEngine MVP Presence",
+        uses: ["--color-surface-inverse", "--color-headline-on-inverse", "--type-heading-size", "--type-subheading-size"],
+      },
+      {
         rule: "A card that takes her somewhere, with an icon, an eyebrow, a title and a line of copy, is always the EntryLink card: the icon on the eyebrow's line, the title, the line under it, a chevron at the right and the soft light blue to lime wash. The whole card is the link. Never a one-off restyle of the same content.",
         why: "Same content, same card: she learns the shape once and reads it on any page. Next on your plan was its own row with a drawing; it is now the same card Navigation uses.",
         from: "Navigation, Playbook",
@@ -425,6 +431,7 @@ const PAGES: { page: string; date: string; added: string[] }[] = [
     date: "9 December 2026",
     added: [
       "Every light card has an edge a step deeper than its fill: light blue cards blue 200, sky blue cards blue 300, as white cards take stone.",
+      "Two navy strips: the feature strip (Heading title, 20px) for a card that leads its section, the set strip (Subheading title, 16px) for cards that repeat as a set.",
     ],
   },
 ];

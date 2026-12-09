@@ -36158,3 +36158,45 @@ body > .success-toast--fly {
 .eric-presence--mvp .fill-file__remove {
   margin-inline-start: auto;
 }
+
+/* Who you are (9 Dec): each card's title in a slim navy strip, the set strip. Cards that repeat as
+   a set take it; one card that leads its section (Your Signal Picture) keeps the feature strip.
+   Title plus Edit only, on the Subheading role, in yellow; 16 all round so the strip stays slim. */
+.eric-presence--mvp .presence-col--who :is(.who-box.card, .fill-file) {
+  overflow: hidden;
+  border-top-color: var(--color-surface-inverse);
+}
+
+.eric-presence--mvp .presence-col--who :is(.who-box__top, .fill-file__top) {
+  margin: calc(var(--space-card-padding) * -1) calc(var(--space-card-padding) * -1) 0;
+  padding: var(--space-card-padding);
+  background-color: var(--color-surface-inverse);
+}
+
+.eric-presence--mvp .presence-col--who :is(.who-box__heading, .fill-file__heading) {
+  font-family: var(--type-subheading-font);
+  font-size: var(--type-subheading-size);
+  font-weight: var(--type-subheading-weight);
+  line-height: var(--type-subheading-leading);
+  letter-spacing: var(--type-subheading-tracking);
+  color: var(--color-headline-on-inverse);
+}
+
+.eric-presence--mvp .presence-col--who .fill-file__mark {
+  color: var(--color-headline-on-inverse);
+}
+
+.eric-presence--mvp .presence-col--who .who-box__top .link,
+.eric-presence--mvp .presence-col--who .who-box__top .link:visited {
+  color: var(--color-text-inverse);
+}
+
+.eric-presence--mvp .presence-col--who :is(.who-box__top, .fill-file__top) :focus-visible {
+  outline-color: var(--color-focus-inverse);
+}
+
+/* Filled in for you has no Edit; its strip keeps the same height as the cards that do. */
+.eric-presence--mvp .presence-col--who .fill-file__top {
+  box-sizing: border-box;
+  min-block-size: calc(var(--space-lg) + var(--space-card-padding) * 2);
+}
