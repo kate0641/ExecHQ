@@ -32,14 +32,14 @@ export interface FeedCardProps {
    *  site that gives only its logo: whole in the middle of a navy band. Here its name, set as a
    *  wordmark, stands in for the logo the real product loads. Leave it out for a card with no
    *  picture, as in the Insights feed (9 Dec): Save then sits at the card's top right, and the tag
-   *  follows the stamp's time. */
+   *  follows the stamp. */
   picture?: { icon: IconName; tone: string; photo?: string; cover?: FeedCardCover; logo?: string; className?: string };
   /** One tag on the picture, at the top left: Top Move, Strong match, Weekly check-in. */
   tag?: { label: string; icon?: IconName };
   /** At the picture's top right: Save. */
   corner?: ReactNode;
   /** Over the name, in a feed: its kind and the time it came in. */
-  stamp?: { icon: IconName; label: string; srLabel?: string; time: string; dateTime: string };
+  stamp?: { icon: IconName; label: string; srLabel?: string; time?: string; dateTime?: string };
   name: string;
   /** Under the name: who made it, with an icon for where, as a LinkedIn post's author. The icon's
    *  meaning is said in `srLabel`, read before the name. */
@@ -133,7 +133,7 @@ export function FeedCard({
               {stamp.srLabel ? <span className="u-visually-hidden">{stamp.srLabel}</span> : null}
               <span aria-hidden={stamp.srLabel ? true : undefined}>{stamp.label}</span>
             </Badge>
-            <time dateTime={stamp.dateTime}>{stamp.time}</time>
+            {stamp.time ? <time dateTime={stamp.dateTime}>{stamp.time}</time> : null}
             {!picture && tag ? <span className="feed-card__stamp-tag">{tag.label}</span> : null}
           </p>
         ) : !picture && tag ? (

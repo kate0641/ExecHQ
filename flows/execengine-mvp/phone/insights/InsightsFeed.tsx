@@ -143,7 +143,9 @@ function FeedRow({
   const { item } = entry;
   const look = FEED_KINDS.find((k) => k.id === item.kind)!;
   const saved = home.saved.includes(item.id);
-  const stamp = { icon: look.icon, label: look.label, time: entry.at, dateTime: entry.on };
+  // The kind alone (9 Dec): the day heading already says when a pick came in, and a second time
+  // beside an event's own date read as two times.
+  const stamp = { icon: look.icon, label: look.label };
 
   if (item.kind === "pitch") {
     const o = item.opp;

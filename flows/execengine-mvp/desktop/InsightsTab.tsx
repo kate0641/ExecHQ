@@ -26,7 +26,6 @@ const FEED = {
   end: "That’s the last seven days. Older picks have left the feed.",
   endNew: "That’s everything since you joined. New picks arrive every morning.",
   noneOfKind: (kind: string) => `No ${kind.toLowerCase()} picks this week yet. New ones arrive every morning.`,
-  came: (kind: string) => `${kind}, came in at`,
   startFrom: "Start from",
   writeIt: "Write the post",
   writeItName: (title: string) => `Write the post: ${title}`,
@@ -377,7 +376,7 @@ function FeedCard({
       as="li"
       picture={{ icon, tone: read ? "read" : (kind ?? "read"), photo }}
       corner={save}
-      stamp={entry && look ? { icon: look.icon, label: look.label, srLabel: FEED.came(look.label), time: entry.at, dateTime: entry.on } : undefined}
+      stamp={entry && look ? { icon: look.icon, label: look.label } : undefined}
       name={name}
       headingLevel={4}
       link={link && site ? { text: link, href: site, newTabLabel: F.newTab } : undefined}
