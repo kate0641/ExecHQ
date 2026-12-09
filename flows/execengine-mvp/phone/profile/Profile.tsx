@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Input } from "@/components/form/Input";
 import { Switch } from "@/components/form/Switch";
@@ -14,6 +15,7 @@ import { loopActions, useLoop } from "@/lib/loop-store";
 import { MVP_DELETE_BODY, MVP_FOLLOW_UPS, MVP_ORG_NEVER, fullName } from "@/mock/account";
 import { ACCESS_CODE, ERIC_TABS, PROFILE_TAB_COPY as C } from "@/mock/eric";
 import { PROFILE_COPY as P } from "@/mock/profile";
+import { conceptHref } from "@/lib/manifest";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
 import { useHome } from "@/flows/execengine-mvp/store";
 import { saveRoleToday, useRoleToday } from "@/flows/execengine-mvp/north-star";
@@ -106,7 +108,11 @@ function AccountForm({ roleToday, onDone }: { roleToday: string; onDone: (saved:
   );
 }
 
+/** Sign back in, after signing out: the MVP's Login. */
+const LOGIN_HREF = conceptHref("execengine-mvp", "login");
+
 export function Profile() {
+  const router = useRouter();
   useDayBar();
   const loop = useLoop();
   const home = useHome();
@@ -149,7 +155,7 @@ export function Profile() {
           {copy.doneHeading}
         </h1>
         <p className="ehome__on-tap">{copy.doneBody}</p>
-        <Button variant={ended === "deleted" ? "secondary" : "primary"} onClick={() => setEnded(null)}>
+        <Button variant={ended === "deleted" ? "secondary" : "primary"} onClick={() => (ended === "deleted" ? setEnded(null) : router.push(LOGIN_HREF))}>
           {ended === "deleted" ? P.delete.reset : P.signOut.back}
         </Button>
       </div>

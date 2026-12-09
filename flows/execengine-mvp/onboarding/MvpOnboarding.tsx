@@ -177,7 +177,7 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
       const logIn = (
         <p className="guide__login">
           {GUIDE_C3.welcome.haveAccount}{" "}
-          <Link className="link" href={conceptHref("login", "concept-1")}>
+          <Link className="link" href={conceptHref("execengine-mvp", "login")}>
             {GUIDE_C3.welcome.logIn}
           </Link>
         </p>
