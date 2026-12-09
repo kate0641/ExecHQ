@@ -36046,3 +36046,33 @@ body > .success-toast--fly {
 .eric-presence--mvp .presence-signals__foot {
   gap: var(--space-md);
 }
+
+/* Your past weeks on the phone (9 Dec): no icon circle; the icon sits on the bold line's left, and
+   the line under it, then the button, run the row's full width. */
+@container (max-width: 28rem) {
+  .eric-presence--mvp .past-weeks__item {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-3xs) var(--space-xs);
+  }
+
+  .eric-presence--mvp .past-weeks__icon {
+    inline-size: auto;
+    block-size: auto;
+    border-radius: 0;
+    background-color: transparent;
+  }
+
+  .eric-presence--mvp .past-weeks__text {
+    display: contents;
+  }
+
+  .eric-presence--mvp .past-weeks__detail {
+    grid-column: 1 / -1;
+  }
+
+  .eric-presence--mvp .past-weeks__action {
+    grid-column: 1 / -1;
+    margin-block-start: var(--space-xs);
+  }
+}
