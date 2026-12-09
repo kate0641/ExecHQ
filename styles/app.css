@@ -13508,22 +13508,27 @@ ul.card-carousel__track {
 }
 
 /* Home's Your Next Moves (8 Dec, the designer): Previous and Next are the chevron alone, larger
-   (24), with no circle. Each keeps its 44px tap area; at the first or last card it greys out. */
-.ehome--mvp .card-carousel__controls > .btn {
+   (24), with no circle. Each keeps its 44px tap area; at the first or last card it greys out.
+   Presence's past weeks take the same arrows (9 Dec). */
+.ehome--mvp .card-carousel__controls > .btn,
+.eric-presence--mvp .past-weeks__arrow.btn {
   width: var(--button-target);
   height: var(--button-target);
   border: 0;
   background-color: transparent;
   color: var(--color-text-primary);
 }
-.ehome--mvp .card-carousel__controls > .btn:hover:not(:disabled) {
+.ehome--mvp .card-carousel__controls > .btn:hover:not(:disabled),
+.eric-presence--mvp .past-weeks__arrow.btn:hover:not(:disabled) {
   background-color: transparent;
 }
-.ehome--mvp .card-carousel__controls > .btn:disabled {
+.ehome--mvp .card-carousel__controls > .btn:disabled,
+.eric-presence--mvp .past-weeks__arrow.btn:disabled {
   background-color: transparent;
   color: var(--color-text-disabled);
 }
-.ehome--mvp .card-carousel__controls > .btn svg {
+.ehome--mvp .card-carousel__controls > .btn svg,
+.eric-presence--mvp .past-weeks__arrow.btn svg {
   width: var(--space-lg);
   height: var(--space-lg);
 }
