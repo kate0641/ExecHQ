@@ -96,6 +96,19 @@ export function CardCarousel({
     return () => observer.disconnect();
   }, [total, fixed]);
 
+  // Reaching either end with an arrow turns that arrow off, so focus moves to the other rather
+  // than being lost. The move lands once the scroll settles, so the check waits for it.
+  const previousButton = useRef<HTMLButtonElement>(null);
+  const nextButton = useRef<HTMLButtonElement>(null);
+  const refocus = useRef<"previous" | "next" | null>(null);
+  useEffect(() => {
+    if (!refocus.current) return;
+    if (refocus.current === "previous" && current === total - 1) previousButton.current?.focus();
+    else if (refocus.current === "next" && current === 0) nextButton.current?.focus();
+    else return;
+    refocus.current = null;
+  }, [current, total]);
+
   if (total === 0) return null;
 
   /** The card whose left edge is nearest the track's. */
@@ -109,6 +122,13 @@ export function CardCarousel({
     );
     setCurrent(nearest);
     if (nearest !== current) onCurrent?.(items[nearest]?.id ?? "", nearest);
+  }
+
+  function step(to: number) {
+    if (to === total - 1) refocus.current = "previous";
+    else if (to === 0) refocus.current = "next";
+    else refocus.current = null;
+    go(to);
   }
 
   function go(to: number) {
@@ -150,7 +170,7 @@ export function CardCarousel({
         </div>
       ) : (
         <div className="card-carousel__controls">
-          <Button variant="secondary" size="sm" aria-label={previousLabel} disabled={current === 0} onClick={() => go(current - 1)}>
+          <Button variant="secondary" size="sm" ref={previousButton} aria-label={previousLabel} disabled={current === 0} onClick={() => step(current - 1)}>
             <Icon name="chevron" size={16} className="card-carousel__back" />
           </Button>
           <span className="card-carousel__position" aria-live="polite">
@@ -164,7 +184,7 @@ export function CardCarousel({
             </span>
             <span className="card-carousel__count">{position(current + 1, total)}</span>
           </span>
-          <Button variant="secondary" size="sm" aria-label={nextLabel} disabled={current === total - 1} onClick={() => go(current + 1)}>
+          <Button variant="secondary" size="sm" ref={nextButton} aria-label={nextLabel} disabled={current === total - 1} onClick={() => step(current + 1)}>
             <Icon name="chevron" size={16} />
           </Button>
         </div>
