@@ -549,7 +549,7 @@ export const PITCH_BUILDER = {
   audience: { label: "Target audience", options: ["Marketing leaders", "AdTech peers", "Senior executives", "Event and show hosts", "Journalists", "People early in their careers"] },
   choose: "Choose one",
   build: "Write my draft",
-  rebuild: "Rewrite from these",
+  rebuild: "Rewrite",
   /** The draft's side before it is written: a ring that fills as she gives the two things it needs. */
   waiting: {
     label: "Your draft",
