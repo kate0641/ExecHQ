@@ -21971,10 +21971,10 @@ ul.who-box__bullets {
   color: var(--color-text-on-her-band);
 }
 
-/* On every card, the picture's tag (Top Move, a match, Weekly check-in) sits in a small tab rising
-   from the card's white into the foot of the picture, like a folder tab: from the card's left edge,
-   its right side slanting down into the card, its words in line with the title below. */
-.feed-card .feed-card__tags {
+/* On the cards in Your Next Moves, the picture's tag (Top Move, a match, Weekly check-in) sits in a
+   small tab rising from the card's white into the foot of the picture, like a folder tab: from the
+   card's left edge, its right side slanting down into the card, its words in line with the title. */
+.ehome--mvp .ehome-move .feed-card__tags {
   /* 1px past the picture's foot, over the card's white, so no line of photo shows between them. */
   inset: auto auto calc(var(--border-width-thin) * -1) 0;
   padding: var(--space-xs) calc(var(--space-sm) + var(--space-md)) var(--border-width-thin) var(--space-card-padding);
@@ -21982,14 +21982,12 @@ ul.who-box__bullets {
   clip-path: polygon(0 0, calc(100% - var(--space-md)) 0, 100% 100%, 0 100%);
 }
 
-.feed-card .feed-card__tags .badge,
-.feed-card .feed-card__tags .feed-card__tag {
+.ehome--mvp .ehome-move .feed-card__tags .badge {
   padding: 0;
   border: 0;
   border-radius: 0;
   background: none;
   color: var(--color-text-primary);
-  box-shadow: none;
 }
 
 /* On Home's moves, 20px from the picture to the title, the same as either side of the byline's
