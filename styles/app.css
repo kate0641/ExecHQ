@@ -36036,3 +36036,8 @@ body > .success-toast--fly {
 .story-draft__card {
   --color-border: var(--color-border-on-for-her);
 }
+
+/* The Signal Picture's foot: the copy sits as far above the buttons as it sits under the line (9 Dec). */
+.eric-presence--mvp .presence-signals__foot {
+  gap: var(--space-md);
+}
