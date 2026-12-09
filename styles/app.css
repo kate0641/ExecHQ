@@ -21836,8 +21836,8 @@ ul.who-box__bullets {
   filter: var(--image-filter);
 }
 
-/* A square cover (a podcast's show art) set whole inside a navy band, not filling it: at the
-   right, 16px in from the edge, as tall as the band less 16px above and below. */
+/* A square cover (a podcast's show art) set whole inside a navy band, not filling it: as tall as
+   the band less 32px above and below, so it clears the tag's tab and Save. */
 .feed-card__image--cover {
   background-color: var(--color-surface-inverse);
 }
@@ -21845,10 +21845,8 @@ ul.who-box__bullets {
 .feed-card__cover {
   display: grid;
   place-items: center;
-  justify-self: end;
-  block-size: calc(100% - var(--space-md) * 2);
+  block-size: calc(100% - var(--space-xl) * 2);
   aspect-ratio: 1;
-  margin-inline-end: var(--space-md);
   padding: var(--space-xs);
   overflow: hidden;
   border-radius: var(--radius-sm);
