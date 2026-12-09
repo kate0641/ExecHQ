@@ -31508,6 +31508,11 @@ ul.north__upload {
   border-radius: var(--radius-pill);
   background-color: var(--color-surface-raised);
 }
+/* Remove sits on the left, in line with the copy; Mark submitted stays at the right, as More details
+   and the main button sit on the moves' cards. */
+.ehome--mvp .ehome-deadline--timeline .ehome-deadline__actions {
+  justify-content: space-between;
+}
 .ehome-deadline__eyebrow {
   margin: 0 0 var(--space-2xs);
   font-family: var(--type-eyebrow-font);
