@@ -9,7 +9,7 @@ import { Sheet } from "@/components/layout/Sheet";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { INSIGHTS_COPY, type Opportunity } from "@/mock/eric";
 import { workshopHref } from "@/flows/execengine-mvp/sections";
-import { photoOf } from "@/flows/execengine-mvp/photos";
+import { coverToneOf, photoOf } from "@/flows/execengine-mvp/photos";
 import { HOME_COPY as C } from "./home-days";
 import { toggleDeadline, toggleSaved, useHome } from "@/flows/execengine-mvp/store";
 
@@ -59,6 +59,12 @@ function ActionButtons({ o, more }: { o: Opportunity; more?: ReactNode }) {
   );
 }
 
+/** A podcast's square cover, whole inside a navy band, in place of a photo. */
+function coverOf(o: Opportunity): { name: string; tone: string } | undefined {
+  const tone = o.kind === "podcast" ? coverToneOf(o.id) : undefined;
+  return tone ? { name: o.name, tone } : undefined;
+}
+
 /** The line under its name, as on the post card: who posted it, how often a show runs, when and
  *  where an event is, or the publication. None when it has none of them. */
 function bylineOf(o: Opportunity): { icon: IconName; text: string; srLabel: string } | undefined {
@@ -87,7 +93,7 @@ export function OpportunityCard({
   return (
     <FeedCard
       className="ehome-move ehome-move--opportunity"
-      picture={{ icon: KIND_ICON[o.kind], tone: o.kind, photo: photoOf(o.id), className: "ehome-move__image" }}
+      picture={{ icon: KIND_ICON[o.kind], tone: o.kind, photo: photoOf(o.id), cover: coverOf(o), className: "ehome-move__image" }}
       tag={{ label: top ? C.topMove : F.matchWord(o.relevance), icon: top ? "star" : undefined }}
       corner={<SaveIt o={o} className="feed-card__save" />}
       name={o.name}

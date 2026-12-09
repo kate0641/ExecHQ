@@ -18,3 +18,17 @@ const PHOTOS: Record<string, string> = {
 
 /** The photo for a card, or undefined when it keeps its tint. */
 export const photoOf = (id: string): string | undefined => PHOTOS[id];
+
+/**
+ * A podcast's cover on Home's moves (8 Dec): the show's square art, whole, inside a navy band. The
+ * real product loads it from the show's own feed; these shows are stand-ins, so each has a
+ * stand-in square in a picture colour carrying its name.
+ */
+const COVERS: Record<string, string> = {
+  "marketing-leaders-podcast": "article",
+  "signal-and-noise": "read",
+  "scope-and-scale": "event",
+};
+
+/** The stand-in cover's colour for a podcast, or undefined when it has none. */
+export const coverToneOf = (id: string): string | undefined => COVERS[id];

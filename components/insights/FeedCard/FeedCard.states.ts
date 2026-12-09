@@ -84,6 +84,19 @@ export const feedCardStates = defineComponentStates({
       },
     },
     {
+      label: "With a square cover — a podcast",
+      description: "A podcast's square show art, whole inside a navy band rather than filling it. This is a stand-in square carrying the show's name; the real product loads the show's own cover.",
+      props: {
+        picture: { icon: "mic" as const, tone: "podcast", cover: { name: "The Marketing Leaders podcast", tone: "article" } },
+        tag: { label: "Strong match" },
+        name: "The Marketing Leaders podcast",
+        byline: { icon: "mic" as const, text: "Weekly, about 40 minutes", srLabel: "Podcast:" },
+        size: "large" as const,
+        why: { label: "Why it fits", text: "Two more interviews would complete your podcast goal, and it books guests with a clear angle." },
+        actions: createElement(Button, null, "Draft my pitch"),
+      },
+    },
+    {
       label: "A move on Home",
       description: "What she does next, with what it is in a sentence in place of why it fits.",
       props: {

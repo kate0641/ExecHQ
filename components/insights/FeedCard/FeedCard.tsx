@@ -12,6 +12,15 @@ export interface FeedCardFact {
   urgent?: boolean;
 }
 
+/** A square cover, such as a podcast's show art, set whole inside a navy band rather than filling
+ *  it. `art` names its `cover--<name>` class in styles/app.css; without it, a stand-in square
+ *  in `tone` (a picture colour: read, event, podcast, article) carries the show's name. */
+export interface FeedCardCover {
+  name: string;
+  tone: string;
+  art?: string;
+}
+
 export interface FeedCardProps {
   /** `li` in a list of cards, `article` on its own. */
   as?: "article" | "li";
@@ -19,7 +28,7 @@ export interface FeedCardProps {
   /** The picture across the top: its icon and its colour (`read`, `event`, `podcast`,
    *  `article`, or a move such as `check-in`), or a photo in place of the icon, named for its
    *  `photo--<name>` class in styles/app.css. The tint shows behind it while it loads. */
-  picture: { icon: IconName; tone: string; photo?: string; className?: string };
+  picture: { icon: IconName; tone: string; photo?: string; cover?: FeedCardCover; className?: string };
   /** One tag on the picture, at the top left: Top Move, Strong match, Weekly check-in. */
   tag?: { label: string; icon?: IconName };
   /** At the picture's top right: Save. */
@@ -78,12 +87,25 @@ export function FeedCard({
     <Tag className={["feed-card", className].filter(Boolean).join(" ")}>
       <div className="feed-card__media">
         <div
-          className={["feed-card__image", `feed-card__image--${picture.tone}`, picture.photo ? `feed-card__image--photo photo--${picture.photo}` : null, picture.className]
+          className={[
+            "feed-card__image",
+            `feed-card__image--${picture.tone}`,
+            picture.cover ? "feed-card__image--cover" : picture.photo ? `feed-card__image--photo photo--${picture.photo}` : null,
+            picture.className,
+          ]
             .filter(Boolean)
             .join(" ")}
           aria-hidden="true"
         >
-          {picture.photo ? null : <Icon name={picture.icon} size={40} />}
+          {picture.cover ? (
+            <span
+              className={["feed-card__cover", picture.cover.art ? `cover--${picture.cover.art}` : `feed-card__cover--${picture.cover.tone}`].join(" ")}
+            >
+              {picture.cover.art ? null : <span className="feed-card__cover-name">{picture.cover.name}</span>}
+            </span>
+          ) : picture.photo ? null : (
+            <Icon name={picture.icon} size={40} />
+          )}
         </div>
         {tag ? (
           <p className="feed-card__tags">
