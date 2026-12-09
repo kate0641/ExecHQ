@@ -207,7 +207,7 @@ function FeedRow({
         aria-pressed={isSaved}
         onClick={() => (o.dueOn ? toggleDeadline(o.id) : toggleSaved(o.id))}
       >
-        <Icon name={o.dueOn ? "calendar" : "bookmark"} size={18} />
+        <Icon name="bookmark" size={18} />
       </button>
     );
     actions = (

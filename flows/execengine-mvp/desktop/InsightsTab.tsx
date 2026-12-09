@@ -207,7 +207,7 @@ export function InsightsTab({
         save={
           <SaveButton
             pressed={on}
-            icon={o.deadline ? "calendar" : "bookmark"}
+            icon="bookmark"
             label={o.deadline ? (on ? HOME_COPY.saved : HOME_COPY.save) : on ? F.saved : F.save}
             name={o.deadline ? HOME_COPY.saveName(o.name) : F.saveName(o.name)}
             onClick={() => (o.deadline ? toggleDeadline(o.id) : onToggleSave(o.id))}
