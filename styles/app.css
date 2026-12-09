@@ -34525,11 +34525,14 @@ body > .success-toast--fly {
   font-weight: var(--weight-semibold);
 }
 
+/* The closing line as a headline (9 Dec): the display face, semibold, a step under the welcome's own
+   headline, gold on the navy welcome. 24px above, a new section like the list's. */
 .gameplan-welcome__closing {
-  margin: var(--space-xs) 0 0;
-  font-family: var(--font-serif);
-  font-size: var(--text-md);
-  line-height: var(--leading-normal);
+  margin: calc(var(--space-lg) - var(--space-sm)) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
 }
 
 /* Get started at the bottom right, as the main button on a modal. */
@@ -35346,15 +35349,15 @@ body > .success-toast--fly {
   color: var(--color-text-inverse);
 }
 
-.welcome-pop .gameplan-welcome__heading {
-  color: var(--color-headline-on-inverse);
-}
-
 .welcome-pop .gameplan-welcome__body {
   color: var(--color-text-inverse-muted);
 }
 
-.welcome-pop :is(.gameplan-welcome__lead, .gameplan-welcome__part, .gameplan-welcome__name, .gameplan-welcome__closing, .win-pop__close) {
+.welcome-pop :is(.gameplan-welcome__heading, .gameplan-welcome__closing) {
+  color: var(--color-headline-on-inverse);
+}
+
+.welcome-pop :is(.gameplan-welcome__lead, .gameplan-welcome__part, .gameplan-welcome__name, .win-pop__close) {
   color: var(--color-text-inverse);
 }
 
