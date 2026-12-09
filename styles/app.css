@@ -36112,3 +36112,17 @@ body > .success-toast--fly {
 .eric-presence--mvp .past-weeks__item:first-child {
   border-top: 0;
 }
+
+/* Under the band, one space throughout (9 Dec): 20 from the band to the first row, between the
+   rows' parts, and from the last button to the card's foot, the divided-item space. */
+.eric-presence--mvp .past-weeks__pager {
+  margin-block-end: 0;
+}
+
+.eric-presence--mvp .past-weeks__item:first-child {
+  padding-block-start: calc(var(--space-divided-item) - var(--space-xs));
+}
+
+.eric-presence--mvp .past-weeks__item:last-child {
+  padding-block-end: 0;
+}
