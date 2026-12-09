@@ -30855,6 +30855,20 @@ ul.north__upload {
   grid-template-areas: "eyebrow" "quote" "actions" "why";
 }
 
+/* From the greeting down to Read it, everything is centred; Why it fits and View more insights
+   below stay left. */
+.ehome--glow .insight-card__eyebrow {
+  justify-content: center;
+}
+
+.ehome--glow .insight-card__quote {
+  text-align: center;
+}
+
+.ehome--glow .insight-card__actions {
+  justify-content: center;
+}
+
 /* Read it sits under the source line, before Why it fits, its own group: 24px above it. The
    tablet's insight is a column, so the same order comes from order there. */
 .ehome--glow .insight-card__actions {
