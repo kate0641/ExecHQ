@@ -36383,3 +36383,11 @@ ol.who-box__numbered {
 .eric-presence--mvp .presence-col--who .fill-file__top .link:visited {
   color: var(--color-text-inverse);
 }
+
+/* Core Strengths in blue (9 Dec), the same blue as the goal and obstacle numbers: the fill, an edge a
+   step deeper (which also keeps them apart from the borderless blue buttons), ink words. */
+.eric-presence--mvp .eric-section__chip {
+  border-color: var(--color-border-on-for-her);
+  background-color: var(--color-surface-for-her);
+  color: var(--color-text-primary);
+}
