@@ -192,7 +192,7 @@ Read when it opens:
 - her answers to the four, from onboarding's go deeper and every check-in since
 - whether she has had a check-in before
 
-The answers to the four are the same ones she sees and edits on Presence & Signal Data. A change there shows here next time, and a change here shows there.
+Onboarding's go deeper fills both these answers and three of the boxes on Presence & Signal Data (Goals, Leadership Impact and Biggest Obstacles). After that, the two are kept apart: a change here doesn't reach Presence, and an edit on Presence doesn't reach the next check-in. See [Presence](/specs/mvp-presence), open questions.
 
 ---
 
@@ -204,6 +204,7 @@ The answers to the four are the same ones she sees and edits on Presence & Signa
 - **ExecEngine's replies in production.** The prototype picks a reply by matching words in her answer. In production, is this a written reply chosen the same way, or written by the AI?
 - **Missed check-ins.** One whose day has passed shows on Presence as "Not had yet". Does a missed check-in also stay on Home, and does the next one wait seven days from the missed day or from when she has it?
 - **Tablet.** Tablet keeps the phone's layout everywhere else, but the check-in opens as the desktop card on tablet. Should it be the phone's sheet?
+- **One set of answers.** The check-in's answers and Presence's boxes are kept apart after onboarding, and "Success in 12 months" has no box on Presence, though the closing line sends her there to add what she skipped. Should they be one set? (Also in Presence's open questions.)
 - **Boards.** The 12-month example is "Named to one board…", as in onboarding's open question.
 
 ---
