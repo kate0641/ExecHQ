@@ -7,7 +7,7 @@
  *
  * - Set up: she set her Positioning Statement, the end of onboarding.
  * - Checked in weekly: she finished the weekly check-in.
- * - Pitches sent: of the pitches saved to Upcoming, how many were marked sent.
+ * - Pitches submitted: of the pitches saved to Upcoming, how many were marked submitted.
  * - Drafts written in the Workshop, and how many were sent or published (Awaiting Feedback or
  *   Logged).
  * - The Signal Picture's six signals: whose number went up.
@@ -157,7 +157,7 @@ export function mvpCountsIn(cohort: Cohort, window: Period): MvpCounts {
   };
 }
 
-/** Pitches sent, and the rest still in Upcoming. */
+/** Pitches submitted, and the rest still in Upcoming. */
 export function sentSplit(cohort: Cohort, window: Period): { sent: number; waiting: number } {
   const c = mvpCountsIn(cohort, window);
   return { sent: c.pitchesSent, waiting: c.pitchesSaved - c.pitchesSent };
@@ -215,11 +215,11 @@ export const MVP_POINTS: Record<MvpPointId, MvpPoint> = {
     brief: "Finished their weekly check-in in every week of the dates chosen.",
   },
   sent: {
-    label: "Pitches sent",
+    label: "Pitches submitted",
     question: "following",
     definition:
-      "Of the pitches participants saved to Upcoming in the dates chosen, how many they have sent. A pitch saved recently may not be due yet, so this rises as deadlines come.",
-    brief: "Of the pitches saved to Upcoming, how many were sent. Recent ones may not be due yet.",
+      "Of the pitches participants saved to Upcoming in the dates chosen, how many they have submitted. A pitch saved recently may not be due yet, so this rises as deadlines come.",
+    brief: "Of the pitches saved to Upcoming, how many were submitted. Recent ones may not be due yet.",
   },
   drafts: {
     label: "Drafts written",
@@ -642,7 +642,7 @@ export const MVP_ASSISTANT_PROMPTS = {
   report: [
     { label: "Summarise this report for my CEO", key: "summary" },
     { label: "What should I tell my leadership about what they’re sending?", key: "sent" },
-    { label: "How are pitches sent measured?", key: "measured" },
+    { label: "How are pitches submitted measured?", key: "measured" },
   ],
   letter: [
     { label: "What’s behind the change in activity?", key: "change" },
@@ -666,18 +666,18 @@ export function mvpAssistantAnswer(cohort: Cohort, window: Period, key: MvpAssis
   const privateLine = `${sponsor} never sees their Positioning Statement, drafts or pitches`;
 
   if (key === "who") {
-    return `I can’t tell you about any one person. That promise is why leaders use ExecEngine honestly.\n\nWhat I can tell you: ${n(cohort.joined)} of the ${n(cohort.expectedSize)} leaders you expected have joined.`;
+    return `Nothing here is about any one person. That promise is why leaders use ExecEngine honestly.\n\nWhat can be said: ${n(cohort.joined)} of the ${n(cohort.expectedSize)} leaders you expected have joined.`;
   }
   if (key === "other") {
-    return "In this prototype I answer the suggested questions. In the product I’d answer from your cohort’s totals, and never about one person.";
+    return "This prototype answers the suggested questions. The product answers from your cohort’s totals, and never about one person.";
   }
   if (key === "measured") return MVP_POINTS.sent.definition;
   if (!above && key !== "note") {
-    return `I can say more once ${MIN_COHORT_SIZE} or more are active, so no figure can point to one person. So far, ${n(cohort.joined)} of the ${n(cohort.expectedSize)} leaders you expected have joined.`;
+    return `There’s more to say once ${MIN_COHORT_SIZE} or more are active, so no figure can point to one person. So far, ${n(cohort.joined)} of the ${n(cohort.expectedSize)} leaders you expected have joined.`;
   }
   switch (key) {
     case "sent":
-      return `${weeksIn(day)}, participants have sent ${n(c.pitchesSent)} of the ${n(c.pitchesSaved)} pitches they saved to Upcoming, ${share(c.pitchesSent, c.pitchesSaved)}, and sent or published ${n(c.draftsOut)} of the ${n(c.drafts)} drafts they wrote. Some pitches aren’t due yet, so expect this to rise.\n\nA line you could use: “Leaders are getting their ideas out: ${n(c.pitchesSent)} pitches sent so far.”`;
+      return `${weeksIn(day)}, participants have submitted ${n(c.pitchesSent)} of the ${n(c.pitchesSaved)} pitches they saved to Upcoming, ${share(c.pitchesSent, c.pitchesSaved)}, and sent or published ${n(c.draftsOut)} of the ${n(c.drafts)} drafts they wrote. Some pitches aren’t due yet, so expect this to rise.\n\nA line you could use: “Leaders are getting their ideas out: ${n(c.pitchesSent)} pitches submitted so far.”`;
     case "summary": {
       const moved = mvpDirectionFor(cohort, "active", window);
       const since = moved ? `, ${CLAUSE[moved]}` : "";
@@ -689,8 +689,8 @@ export function mvpAssistantAnswer(cohort: Cohort, window: Period, key: MvpAssis
         : `${n(notYetSetUp)} of the ${n(cohort.joined)} who joined haven’t set their Positioning Statement yet. ExecEngine never contacts them on your behalf, but a note from you or their manager, through your own channels, tends to help. Say that it’s private: ${privateLine}.`;
     case "change": {
       const moved = mvpDirectionFor(cohort, "active", window);
-      if (!moved) return `Activity hasn’t moved by enough to mention. I only say so when at least ${MIN_COHORT_SIZE} people are behind a change, so it can never point to one person’s week.`;
-      return `${moved === "up" ? "More" : "Fewer"} participants were active than a week ago: at least ${MIN_COHORT_SIZE} ${moved === "up" ? "more" : "fewer"}, which is the most I’ll say about a change. I can’t tell you who, or why for any one person.`;
+      if (!moved) return `Activity hasn’t moved by enough to mention. A change is only reported when at least ${MIN_COHORT_SIZE} people are behind a change, so it can never point to one person’s week.`;
+      return `${moved === "up" ? "More" : "Fewer"} participants were active than a week ago: at least ${MIN_COHORT_SIZE} ${moved === "up" ? "more" : "fewer"}, which is as precise as a change gets. Never who, or why for any one person.`;
     }
     case "note":
       return `Here’s a note you could send through your own channels:\n\n“${weeksIn(day)}, many of you are already pitching and posting. If you haven’t set your Positioning Statement, now’s a good time, and it stays private: ${sponsor} never sees your Positioning Statement, drafts or pitches.”`;
@@ -704,9 +704,9 @@ export function mvpAssistantAnswer(cohort: Cohort, window: Period, key: MvpAssis
 /** The letter's own words, where they differ from the archived letter's. */
 export const MVP_LETTER_COPY = {
   /** What they sent leads. Below the minimum, only how many joined can be said. */
-  headline: (sent: number, saved: number) => `Participants have sent ${n(sent)} of the ${n(saved)} pitches they saved to Upcoming`,
+  headline: (sent: number, saved: number) => `Participants have submitted ${n(sent)} of the ${n(saved)} pitches they saved to Upcoming`,
   numbers: {
-    sent: "pitches sent",
+    sent: "pitches submitted",
   },
   following: (drafts: number, out: number, signals: number) =>
     `They wrote ${n(drafts)} drafts in the Workshop and sent or published ${n(out)} of them, and ${n(signals)} added to their Signal Picture. Some pitches aren’t due yet, so this will rise.`,

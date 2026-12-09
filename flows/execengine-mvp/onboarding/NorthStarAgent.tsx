@@ -62,7 +62,7 @@ const COPY = {
   opening: {
     direction: (n: number) => [
       "Not knowing yet is more common than you’d think at this point in a career. Let’s work it out together.",
-      `${COUNT[n]}, and ExecEngine will suggest a direction from what you tell me. Answer in your own words, or skip any of them.`,
+      `${COUNT[n]}, and ExecEngine will suggest a direction from your answers. Answer in your own words, or skip any of them.`,
     ],
     sharpen: (n: number) => [
       "Good start. A few details will make your Positioning Statement yours, not anyone’s.",
@@ -74,9 +74,9 @@ const COPY = {
   next: "Next",
   pickAny: "Pick all that fit",
   pickUpTo: (n: number) => `Pick up to ${["", "one", "two", "three", "four", "five"][n] ?? n}`,
-  skipped: ["No problem. We can come back to it.", "That’s fine. Let’s keep going.", "Sure, we’ll leave that one.", "Fine by me."],
+  skipped: ["No problem. We can come back to it.", "That’s fine. Let’s keep going.", "Sure, we’ll leave that one.", "Fine, moving on."],
   /** Before the suggestion or the sharpened statement. */
-  wrap: "Thanks. That gives me a clear picture.",
+  wrap: "Thanks. That gives a clear picture.",
   placeholder: "Answer in your words",
   exampleLabel: "For example:",
   suggest: (direction: string) => `From what you’ve said, ExecEngine would point you here: “${direction}”.`,
@@ -102,7 +102,7 @@ const SUCCESS_POINTS: Record<string, string> = {
 /** Erik Lite: her own words, read for where they point, first match wins. Every one is a
  *  direction on the page, so it reads like a tapped one. */
 const WORDS_POINT: [RegExp, string][] = [
-  [/\b(board|keynote|speak|speaker|conference|content|thought leader|engagement|audience|publish|known for)/i, "Become a thought leader"],
+  [/\b(keynote|speak|speaker|conference|content|thought leader|engagement|audience|publish|known for)/i, "Become a thought leader"],
   [/\b(c-suite|ceo|coo|cfo|cmo|cto|chief|top table)\b/i, "Reach the C-suite within three years"],
   [/\b(visible|visibility|seen|presence|noticed|recogni[sz]ed)/i, "Be seen as an executive"],
   [/\b(move|transfer|another (team|function|part|division))/i, "Make a move within my company"],

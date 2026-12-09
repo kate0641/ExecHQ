@@ -43,11 +43,11 @@ const COPY = {
   ],
   firstThen: "A few questions about where you are, then some quick ones about how things are going. Skip anything you like.",
   again: ["Welcome back. It’s been a week, so let’s look at where things stand.", "Your Positioning Statement, as it is now:"],
-  againThen: "First, what you told me before. For each, tell me if you still feel aligned with it, or if something’s changed.",
+  againThen: "First, what you said before. For each, say if you still feel aligned with it, or if something’s changed.",
   before: (topic: string, said: string): Asked => ({ topic, said, ask: "Do you still feel aligned with this?" }),
-  whatChanged: "What’s changed? Tell me in your own words.",
-  kept: ["Good. I’ll keep it as it is.", "Noted, nothing’s changed there.", "Great, still on track then."],
-  updated: "Got it. I’ve updated it, and I’ll steer your moves by it.",
+  whatChanged: "What’s changed? Say it in your own words.",
+  kept: ["Good. It stays as it is.", "Noted, nothing’s changed there.", "Great, still on track then."],
+  updated: "Got it. It’s updated, and your moves will follow it.",
   skipped: ["No problem. We can come back to it.", "That’s fine. Let’s keep going.", "Sure, we’ll leave that one."],
   ratingsIntro: "Now a few quick ones.",
   ratings: [
@@ -57,7 +57,7 @@ const COPY = {
       react: {
         Good: "Good to hear. Let’s use the momentum.",
         Indifferent: "That’s honest, and common. A few small wins usually shift it.",
-        Bad: "Thanks for telling me. I’ll keep this week’s moves manageable, and aimed at what matters most.",
+        Bad: "Thanks for saying so. This week’s moves will be manageable, and aimed at what matters most.",
       },
     },
     {
@@ -65,8 +65,8 @@ const COPY = {
       ask: "And how are you feeling about ExecEngine so far?",
       react: {
         Good: "Glad it’s helping.",
-        Indifferent: "Fair. Tell me below what would make it more useful.",
-        Bad: "Sorry it’s not there yet. Tell me below what isn’t working, and I’ll adjust.",
+        Indifferent: "Fair. Say below what would make it more useful.",
+        Bad: "Sorry it’s not there yet. Say below what isn’t working, and it’ll change.",
       },
     },
   ] as const,
@@ -74,14 +74,14 @@ const COPY = {
   win: {
     ask: "What was the best thing you accomplished this week?",
     example: "Posted my first LinkedIn piece, and two people I don’t know reached out",
-    thanks: "That’s worth celebrating. I’ll build on it next week.",
+    thanks: "That’s worth celebrating. Next week’s moves will build on it.",
   },
   feedback: "Anything else on your mind? Feedback on ExecEngine, or anything about your week. Type it below, or skip.",
-  thanksFeedback: "Thank you. That goes straight into how I choose your moves each week.",
-  wrap: "Thanks, Maya. I’ve saved all of this, and it’ll steer your moves for the next week.",
+  thanksFeedback: "Thank you. That goes straight into how your moves are chosen each week.",
+  wrap: "Thanks, Maya. All of this is saved, and it’ll steer your moves for the next week.",
   findLater: (topics: string[]) =>
     `You skipped ${(topics.length > 1 ? `${topics.slice(0, -1).join(", ")} and ${topics[topics.length - 1]}` : topics[0]).toLowerCase()}. No problem: you can add ${topics.length > 1 ? "them" : "it"} any time in Presence & Signal Data.`,
-  nextWeek: "I’ll check in again in 7 days.",
+  nextWeek: "The next check-in is in 7 days.",
   /** Her statement, until onboarding has saved one. */
   sampleStatement: "I’m a VP of Marketing, and I’m ready to become a thought leader.",
 };

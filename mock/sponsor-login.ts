@@ -35,12 +35,12 @@ export const SPONSOR_LOGIN_COPY = {
   signIn: {
     kicker: "Welcome back",
     heading: "Log in to ExecEngine Enterprise",
-    lede: "Use the work email your ExecEngine contact set up for you.",
+    lede: "Use the work email ExecEngine set up for you.",
     emailLabel: "Your work email",
     keep: "Keep me logged in on this computer",
     send: "Log in",
     or: "or",
-    notSetUp: "Not set up yet? Your ExecEngine contact sends the invitation.",
+    notSetUp: "Not set up yet? Write to support@execengine.com.",
   },
 
   inbox: {
@@ -49,7 +49,7 @@ export const SPONSOR_LOGIN_COPY = {
 
   otherAccount: {
     heading: "That account isn’t set up",
-    lede: "No ExecEngine Enterprise account uses that address. Log in with the work email your ExecEngine contact set up.",
+    lede: "No ExecEngine Enterprise account uses that address. Log in with the work email ExecEngine set up for you.",
     back: "Log in with my work email",
   },
 
@@ -65,7 +65,7 @@ export const SPONSOR_LOGIN_COPY = {
 
   recovery: {
     heading: "Can’t get into that inbox?",
-    body: `Write to your ExecEngine contact from any address. They can check the email on your account, and send a new invitation if it has changed.`,
+    body: `Write to support@execengine.com from any address. We can check the email on your account, and send a new invitation if it has changed.`,
     close: "Close",
   },
 

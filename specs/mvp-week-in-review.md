@@ -86,7 +86,7 @@ Six tiles, each with an icon, a number and a label:
 | Tile | Icon | Week 1 | Week 2 |
 | --- | --- | --- | --- |
 | LinkedIn posts | LinkedIn | 1 | 0 |
-| Pitches sent | Mic | 1 | 0 |
+| Pitches submitted | Mic | 1 | 0 |
 | Events attended | Calendar | 1 | 1 |
 | Drafts written | Edit | 1 | 1 |
 | Articles published | Pencil | 0 | 0 |
@@ -127,7 +127,7 @@ Week 1: "You showed up three different ways in your first week: a post people re
 
 A note with a lightbulb and the label **One idea for the week ahead**, a sentence or two, and **Write it in the Workshop** (a small primary button).
 
-Week 1: "Turn your talk draft into a short LinkedIn article. You’ve already done the thinking, and an article gives the Forum’s reviewers something of yours to read before they decide."
+Week 1: "Turn your talk draft into a short LinkedIn post. You’ve already done the thinking, and a post gives the Forum’s reviewers something of yours to read before they decide."
 
 The idea picks up something from the week, such as a tile at zero or a draft she hasn't used.
 
@@ -201,7 +201,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **Where the post numbers come from.** No chart until she adds numbers. Logging a post asks for its numbers once, a week later.
 - **Which post.** Her latest post with numbers. With none ever, no chart.
 - **The progress note and the idea** are written by the AI, under fixed rules: always true to her numbers, never about leaving her company. The team reviews samples.
-- **The idea** says post, not article, to match its button. *Not yet in the prototype.*
+- **The idea** says post, not article, to match its button.
 - **Home.** Every week's review takes a card in Your Next Moves on its first day. *Not yet in the prototype.*
 
 **Still open:**

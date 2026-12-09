@@ -35,12 +35,12 @@ const COPY = {
   skip: "Skip",
   done: "Done",
   opening: {
-    pitch: "Let’s log how your pitch went. It helps me see what lands, so your next one is stronger.",
+    pitch: "Let’s log how your pitch went. It shows what lands, so your next one is stronger.",
     post: "Log how your post did. It keeps track of what works and guides how future posts can improve.",
     event: "Let’s log the event while it’s fresh. What you took from it shapes your next moves.",
   } as Record<DoneKind, string>,
   skipped: "That’s fine.",
-  wrap: "Got it. I’ve logged all of this with it in your Library.",
+  wrap: "Got it. All of this is logged with it in your Library.",
 };
 
 const NOTES: Question = {
@@ -56,16 +56,16 @@ const QUESTIONS: Record<DoneKind, Question[]> = {
       options: ["Yes, it landed", "Not yet, still waiting", "No, not this time"],
       react: (said) =>
         said.startsWith("Yes")
-          ? "That’s a real win. I’ll add it to your Signal Picture."
+          ? "That’s a real win. It’s waiting on Home to add to your Signal Picture."
           : said.startsWith("Not yet")
-            ? "I’ll remind you to follow up in a week if you haven’t heard."
+            ? "If you haven’t heard in a week, a reminder to follow up will be in your Next Moves."
             : "It happens to everyone. Each no tells us something about the fit.",
     },
     {
-      ask: "Was there any feedback? Tell me what they said, or tap below.",
+      ask: "Was there any feedback? Type what they said, or tap below.",
       options: ["No feedback"],
       type: true,
-      react: (said) => (said === "No feedback" ? "Understood." : "That’s useful. I’ll use it to shape your next pitch."),
+      react: (said) => (said === "No feedback" ? "Understood." : "That’s useful. It’ll shape your next pitch."),
     },
     NOTES,
   ],
@@ -74,7 +74,7 @@ const QUESTIONS: Record<DoneKind, Question[]> = {
       ask: "How many replies or comments did it get?",
       options: ["None yet", "1 to 5", "6 to 20", "More than 20"],
       type: true,
-      react: (said) => (/none/i.test(said) ? "Early posts often go quiet. Consistency is what builds it." : "Good. I’ll track it against your next ones."),
+      react: (said) => (/none/i.test(said) ? "Early posts often go quiet. Consistency is what builds it." : "Good. Your next ones will be measured against it."),
     },
     {
       ask: "How was it received?",
@@ -84,7 +84,7 @@ const QUESTIONS: Record<DoneKind, Question[]> = {
         /\b(well|better|great|good|strong|love|loved|positive)/i.test(said)
           ? "Then that’s a theme to come back to."
           : /\b(quiet|flat|mixed|poor|bad|nothing)/i.test(said)
-            ? "Thanks. I’ll look at what to try differently next time."
+            ? "Thanks. Next time’s moves will try something different."
             : "Thanks, that’s noted with it.",
     },
     NOTES,
@@ -93,7 +93,7 @@ const QUESTIONS: Record<DoneKind, Question[]> = {
     {
       ask: "What was one thing you took away?",
       type: true,
-      react: () => "That’s worth keeping. I’ll look for moves that build on it.",
+      react: () => "That’s worth keeping. Your next moves will build on it.",
     },
     {
       ask: "And something that inspired you?",

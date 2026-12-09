@@ -195,7 +195,7 @@ The tablet, phone and desktop read and write the same record, so what she does a
 
 Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
 
-- **ExecEngine never says "I"**, on any page or in any conversation. *Not yet in the prototype.*
+- **ExecEngine never says "I"**, on any page or in any conversation.
 - **Desktop at narrow widths.** Below 1024px wide, the desktop shows the tablet layout. *Not yet in the prototype.*
 
 **Still open:**

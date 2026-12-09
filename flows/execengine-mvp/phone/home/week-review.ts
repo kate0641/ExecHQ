@@ -31,7 +31,7 @@ export const WEEK_REVIEW_COPY = {
   affirmation:
     "You showed up three different ways in your first week: a post people read, a pitch to a show your peers listen to, and a room of measurement leaders. Most people take a month to do one of those. You’ve started being known outside your company.",
   ideaLabel: "One idea for the week ahead",
-  idea: "Turn your talk draft into a short LinkedIn article. You’ve already done the thinking, and an article gives the Forum’s reviewers something of yours to read before they decide.",
+  idea: "Turn your talk draft into a short LinkedIn post. You’ve already done the thinking, and a post gives the Forum’s reviewers something of yours to read before they decide.",
   ideaAction: "Write it in the Workshop",
   tableLabel: (what: string) => `${what}, as a table`,
   dayCol: "Day",
@@ -51,7 +51,7 @@ export const WEEK_REVIEW_COPY = {
  *  podcast, so it wears the podcast's. Drafts and reads are no signal, so theirs are their own. */
 export const WEEK_MADE: { label: string; value: number; icon: IconName }[] = [
   { label: "LinkedIn posts", value: 1, icon: "linkedin" },
-  { label: "Pitches sent", value: 1, icon: "mic" },
+  { label: "Pitches submitted", value: 1, icon: "mic" },
   { label: "Events attended", value: 1, icon: "calendar" },
   { label: "Drafts written", value: 1, icon: "edit" },
   { label: "Articles published", value: 0, icon: "pencil" },
@@ -125,7 +125,7 @@ export const WEEK_2: WeekReviewWeek = {
   hero: { value: "6", label: "moves this week", sub: "Across 5 of your 7 days" },
   made: [
     { label: "LinkedIn posts", value: 0, icon: "linkedin" },
-    { label: "Pitches sent", value: 0, icon: "mic" },
+    { label: "Pitches submitted", value: 0, icon: "mic" },
     { label: "Events attended", value: 1, icon: "calendar" },
     { label: "Drafts written", value: 1, icon: "edit" },
     { label: "Articles published", value: 0, icon: "pencil" },

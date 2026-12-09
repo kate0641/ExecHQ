@@ -56,7 +56,7 @@ const COPY = {
   sourcePlaceholder: "Paste a link or some text",
   sourceFrom: "From the listing",
   say: "What do you want to say?",
-  sayMissing: "Tell me what you want to say, in as many words as you like.",
+  sayMissing: "Say what you want to say, in as many words as you like.",
   themeMissing: "Say what it’s about, in a few words.",
   forMissing: "Choose where it’s going.",
   shapeMissing: "Choose a tone and an audience.",

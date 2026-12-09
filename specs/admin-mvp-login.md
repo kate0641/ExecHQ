@@ -9,10 +9,10 @@ The Admin login is how a program admin gets in. It works like the member [Login]
 | | Member Login | Admin login |
 | --- | --- | --- |
 | Address | Her personal email | The **work email** ExecEngine set up when the program was agreed |
-| New here | "New to ExecEngine? Start here" → onboarding | No sign-up: "Not set up yet? Your ExecEngine contact sends the invitation." |
+| New here | "New to ExecEngine? Start here" → onboarding | No sign-up: "Not set up yet? Write to support@execengine.com." |
 | A provider address that doesn't match | "That’s a different account", with Start fresh | "That account isn’t set up", with no Start fresh |
 | Privacy | "Only you see this": what her employer and network can't see | "What you can see": what the admin sees, totals only |
-| Help | ExecEngine's support team | The admin's ExecEngine contact |
+| Help | ExecEngine's support team | support@execengine.com |
 | Size | Phone, tablet and desktop | Web only |
 | Signed in | Home | The Admin Dashboard |
 
@@ -47,13 +47,13 @@ Web only. No header, no navigation, no footer.
 
 - **Eyebrow:** Welcome back
 - **Heading:** **Log in to ExecEngine Enterprise**
-- "Use the work email your ExecEngine contact set up for you."
+- "Use the work email ExecEngine set up for you."
 - **Your work email** (a field, pill-shaped)
 - **Keep me logged in on this computer** (a checkbox, ticked)
 - **Log in** (full width)
 - "or"
 - **Continue with Google**, **Continue with Apple**
-- "Not set up yet? Your ExecEngine contact sends the invitation."
+- "Not set up yet? Write to support@execengine.com."
 - **At the foot**, with a lock: "Totals for your cohort. Never a participant. **Learn more**"
 
 **Log in** checks the address:
@@ -102,7 +102,7 @@ Reached when the code is older than 10 minutes or has had five wrong tries.
 The button opens the provider's own window, where they pick an account. ExecEngine compares the address it returns with the work email on the admin's account.
 
 - **It matches:** signed in; the dashboard.
-- **It doesn't match:** **That account isn’t set up**: "No ExecEngine Enterprise account uses that address. Log in with the work email your ExecEngine contact set up." Then **Log in with my work email**, back to the first screen.
+- **It doesn't match:** **That account isn’t set up**: "No ExecEngine Enterprise account uses that address. Log in with the work email ExecEngine set up for you." Then **Log in with my work email**, back to the first screen.
 
 Two cases always land there:
 
@@ -123,7 +123,7 @@ Then "What participants are told, in their own Profile:" and the quote from the 
 
 ### 3.6 "Can’t get into that inbox?"
 
-"Write to your ExecEngine contact from any address. They can check the email on your account, and send a new invitation if it has changed." **Close** closes it.
+"Write to support@execengine.com from any address. We can check the email on your account, and send a new invitation if it has changed." **Close** closes it.
 
 ### 3.7 Dialogs
 
@@ -179,7 +179,7 @@ The provider windows, Learn more and the recovery dialog work the same way:
 Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
 
 - **Google or Apple** works only for an account whose address is the work email. Otherwise, and where the organization uses neither, the admin logs in by email.
-- **Who to contact** is a general support address, named in the recovery dialog. *Not yet in the prototype.*
+- **Who to contact** is a general support address, named in the recovery dialog.
 - **Changing the work email** goes through that support address.
 - **Keep me logged in** lasts 7 days for an admin (30 for a member).
 

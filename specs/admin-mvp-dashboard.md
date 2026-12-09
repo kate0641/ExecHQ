@@ -41,7 +41,7 @@ Each figure maps to something the member app records:
 | Set up | Of those who joined, how many set their Positioning Statement | The end of onboarding |
 | Active | Of those set up, how many signed in and did at least one thing in the dates | Any use |
 | Checked in weekly | Of those active, how many finished the weekly check-in in **every** week of the dates | [Weekly check-in](/specs/mvp-check-in) |
-| Pitches sent | Of the pitches saved to Upcoming in the dates, how many were marked sent | Upcoming, then Awaiting Feedback ([Home](/specs/mvp-home)) |
+| Pitches submitted | Of the pitches saved to Upcoming in the dates, how many were marked submitted | Upcoming, then Awaiting Feedback ([Home](/specs/mvp-home)) |
 | Drafts written | Pitches and posts written in the Workshop in the dates | [Workshop](/specs/mvp-workshop) |
 | Sent or published | Of those drafts, how many are waiting on a reply or logged in the Library | Awaiting Feedback, or [Log](/specs/mvp-log) |
 | Added to their Signal Picture | Of those active, how many went up on at least one of the six signals, and on each | [Presence](/specs/mvp-presence) |
@@ -109,7 +109,7 @@ A card of its own, under the opening.
 Full width. Left: the heading, a sentence and the lead figure. Right: two figures as rows.
 
 - **Sentence:** "They wrote 32 drafts in the Workshop *last week* and sent or published 11 of them."
-- **Pitches sent**, large, in a ring: "33%", "7 of 21 pitches saved". Beside it a key: "**7** sent", "**14** still in Upcoming" (hidden from screen readers; the figure says it). Definition: "Of the pitches saved to Upcoming, how many were sent. Recent ones may not be due yet."
+- **Pitches submitted**, large, in a ring: "33%", "7 of 21 pitches saved". Beside it a key: "**7** submitted", "**14** still in Upcoming" (hidden from screen readers; the figure says it). Definition: "Of the pitches saved to Upcoming, how many were sent. Recent ones may not be due yet."
 - **Drafts written:** "32", "Pitches and posts, *last week*". Definition: "Counts what they write in the Workshop, in the dates chosen."
 - **Sent or published:** "34%", "11 of the 32 drafts written". Definition: "Drafts sent or published, waiting on a reply or logged in their Library."
 
@@ -280,10 +280,10 @@ A floating bar at the foot of the window: "**Your cohort** · Ask about your coh
   - "What should I tell my leadership about what they’re sending?"
   - "Draft a two-line update for my CHRO"
   - "What can I do to get more people set up?"
-- **Its rule**, stated in the card: "I answer from your cohort’s totals only, never about one person, and only once 10 or more are active."
+- **Its rule**, stated in the card: "Answers come from your cohort’s totals only, never about one person, and only once 10 or more are active."
 - **It answers** from the cohort's totals for the dates chosen, in the page's own words.
-- **A question about a person** ("who", "which participants", "names") gets: "I can’t tell you about any one person. That promise is why leaders use ExecEngine honestly." and then how many have joined.
-- **Below the minimum** it says only how many joined: "I can say more once 10 or more are active, so no figure can point to one person."
+- **A question about a person** ("who", "which participants", "names") gets: "Nothing here is about any one person. That promise is why leaders use ExecEngine honestly." and then how many have joined.
+- **Below the minimum** it says only how many joined: "There’s more to say once 10 or more are active, so no figure can point to one person."
 - **New chat** clears the conversation. Escape, the scrim or the close button shut the card and return focus to the bar. While it is open, the page behind is inert.
 
 ---
@@ -346,7 +346,7 @@ Nothing about any one participant is sent to this page. Totals and the minimum m
 Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
 
 - **Disclosure.** The privacy policy covers the career rating counting in the totals. Nothing on the check-in says so.
-- **"Submitted" on both.** The admin sees "Pitches submitted". *Not yet in the prototype.*
+- **"Submitted" on both.** The admin sees "Pitches submitted".
 - **Which pitches count.** Every pitch a member marks submitted or logs, deadline or not. *Not yet in the prototype.*
 - **Drafts.** Rewrite keeps both drafts, so the dashboard counts drafts started.
 - **Active** means she did something in the dates: a check-in, a save, a draft or a log. Opening ExecEngine alone doesn't count.
@@ -368,6 +368,6 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 | Figures are worked out from the archived dashboard's sample cohorts, in proportion. The dates are autumn 2026, not the member MVP's December. | Figures come from the weekly update. |
 | Career answers are a sample. | They come from participants' weekly check-ins. |
 | The dock's Update late switch, or `?late=1`, shows the late state. | Shown when this Monday's update hasn't arrived. |
-| The assistant answers its suggestions and refuses "who" questions. Anything else gets "In this prototype I answer the suggested questions." | It answers any question from the totals, under the same rules. |
+| The assistant answers its suggestions and refuses "who" questions. Anything else gets "This prototype answers the suggested questions." | It answers any question from the totals, under the same rules. |
 | PDF uses the browser's print. CSV is built in the page. | The same, or a server-made file with the same content. |
 | A new code or a closed cohort lasts until the dock's cohort changes. | Stored. |

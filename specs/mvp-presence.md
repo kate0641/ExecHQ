@@ -236,7 +236,7 @@ Any other result shows as she wrote it.
 | Goals | Tell ExecEngine what you want from the next year or two. It picks insights and opportunities that move you toward it. | Be known outside the company for how campaigns are measured. | Add your goals |
 | Core Strengths | Name what you’re best at. ExecEngine leads your pitches and posts with it, so it becomes what people know you for. | Turning results around. | Add your strengths |
 | Leadership Impact | Add results you’ve led, with numbers where you have them. ExecEngine quotes them as the proof in every pitch, proposal and post it drafts for you. | Grew qualified pipeline 40% in a year. | Add your impact |
-| Biggest Obstacles | Say what’s in your way right now. ExecEngine starts there: your next move and the advisor’s coaching aim at it first. | Few people outside my team know what I’ve delivered. | Add your obstacles |
+| Biggest Obstacles | Say what’s in your way right now, so ExecEngine aims your moves at it first. | Few people outside my team know what I’ve delivered. | Add your obstacles |
 
 **Edit or Add** opens a modal titled with the box's name, with its "why" as the lead.
 
@@ -309,7 +309,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **Start numbers** can be corrected: Edit on Start, as on any number. *Not yet in the prototype.*
 - **Events attended** grows from an Attend pick she logs as went, or a number she types. *Not yet in the prototype.*
 - **Files.** Everything she adds is read.
-- **The empty Obstacles box** says "… so ExecEngine aims your moves at it first". *Not yet in the prototype.*
+- **The empty Obstacles box** says "… so ExecEngine aims your moves at it first".
 - **Desktop at narrow widths.** Below 1024px wide, the tablet layout. *Not yet in the prototype.*
 
 **Still open:**

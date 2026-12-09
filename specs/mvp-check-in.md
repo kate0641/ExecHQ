@@ -66,10 +66,10 @@ ExecEngine speaks first. Before each of its turns it shows typing dots for 650ms
 
 Then one of two lines:
 
-- **If she has answered any of the four before:** "First, what you told me before. For each, tell me if you still feel aligned with it, or if something’s changed."
+- **If she has answered any of the four before:** "First, what you said before. For each, say if you still feel aligned with it, or if something’s changed."
 - **If she hasn't:** "A few questions about where you are, then some quick ones about how things are going. Skip anything you like."
 
-Her answers from onboarding's go deeper count as answered before. A first check-in after she answered go deeper therefore opens with the first-check-in welcome and the "what you told me before" line.
+Her answers from onboarding's go deeper count as answered before. A first check-in after she answered go deeper therefore opens with the first-check-in welcome and the "what you said before" line.
 
 ### 3.2 The four questions
 
@@ -78,7 +78,7 @@ In this order:
 | Topic | Question | Example |
 | --- | --- | --- |
 | Biggest career obstacle | What’s your biggest career obstacle right now? | I’m not being considered for an SVP role despite my experience |
-| Success in 12 months | What does success look like in 12 months? | Named to one board, keynote at one major conference |
+| Success in 12 months | What does success look like in 12 months? | Leading a company-wide initiative, keynote at one major conference |
 | Core growth goals | What are your core growth goals? | Become a more respected event speaker, create content that generates meaningful engagement |
 | Leadership impact | How would you describe your leadership impact? (optional) | (as in onboarding) |
 
@@ -94,8 +94,8 @@ Each one is asked in one of two ways.
 
 - She sees the topic, her earlier answer in quotes, and "Do you still feel aligned with this?"
 - She taps one of two answers:
-  - **Still aligned**: the answer stays as it was. ExecEngine says one of "Good. I’ll keep it as it is.", "Noted, nothing’s changed there." or "Great, still on track then."
-  - **Something’s changed**: ExecEngine asks "What’s changed? Tell me in your own words." She types or speaks it, and it replaces the old answer. ExecEngine says "Got it. I’ve updated it, and I’ll steer your moves by it."
+  - **Still aligned**: the answer stays as it was. ExecEngine says one of "Good. It stays as it is.", "Noted, nothing’s changed there." or "Great, still on track then."
+  - **Something’s changed**: ExecEngine asks "What’s changed? Say it in your own words." She types or speaks it, and it replaces the old answer. ExecEngine says "Got it. It’s updated, and your moves will follow it."
 
 The box only takes her words when an answer in words is wanted. That covers an open question, after "Something’s changed", the best thing this week, and anything else on her mind. At other times Send and the mic are held.
 
@@ -107,25 +107,25 @@ ExecEngine says "Now a few quick ones." and asks, in order:
 
 - Good: "Good to hear. Let’s use the momentum."
 - Indifferent: "That’s honest, and common. A few small wins usually shift it."
-- Bad: "Thanks for telling me. I’ll keep this week’s moves manageable, and aimed at what matters most."
+- Bad: "Thanks for saying so. This week’s moves will be manageable, and aimed at what matters most."
 
 **2. "What was the best thing you accomplished this week?"**
 
 - Example: "Posted my first LinkedIn piece, and two people I don’t know reached out"
 - She answers in her words.
-- ExecEngine says "That’s worth celebrating. I’ll build on it next week."
+- ExecEngine says "That’s worth celebrating. Next week’s moves will build on it."
 
 **3. "And how are you feeling about ExecEngine so far?"** She taps **Good**, **Indifferent** or **Bad**.
 
 - Good: "Glad it’s helping."
-- Indifferent: "Fair. Tell me below what would make it more useful."
-- Bad: "Sorry it’s not there yet. Tell me below what isn’t working, and I’ll adjust."
+- Indifferent: "Fair. Say below what would make it more useful."
+- Bad: "Sorry it’s not there yet. Say below what isn’t working, and it’ll change."
 
 ### 3.4 Anything else
 
 "Anything else on your mind? Feedback on ExecEngine, or anything about your week. Type it below, or skip."
 
-If she writes something, ExecEngine says "Thank you. That goes straight into how I choose your moves each week."
+If she writes something, ExecEngine says "Thank you. That goes straight into how your moves are chosen each week."
 
 ### 3.5 Skip
 
@@ -140,9 +140,9 @@ Every step has **Skip**, a text link under its answers.
 
 ExecEngine says:
 
-1. "Thanks, *her first name*. I’ve saved all of this, and it’ll steer your moves for the next week."
+1. "Thanks, *her first name*. All of this is saved, and it’ll steer your moves for the next week."
 2. **If she skipped any open question:** "You skipped *the topics*. No problem: you can add them any time in Presence & Signal Data." With one topic it says "it" instead of "them". Several topics are joined with commas and "and", in lower case. For example: "You skipped biggest career obstacle and leadership impact."
-3. "I’ll check in again in 7 days."
+3. "The next check-in is in 7 days."
 
 One answer is offered: **Done**. It saves the check-in and closes it.
 
@@ -206,8 +206,8 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **ExecEngine's replies** are written by the AI, under rules. The prototype still picks a written reply by matching her words.
 - **Closing part way.** What she has answered is kept, and she picks up where she left. *Not yet in the prototype.*
 - **One set of answers.** The check-in checks and edits the same answers Presence shows, and Presence gains a Success in 12 months box. *Not yet in the prototype.*
-- **Boards** leave the 12-month example, and the reply about boards goes. *Not yet in the prototype.*
-- **ExecEngine never says "I"** (see [Shared behaviour](/specs/mvp-shared)). *Not yet in the prototype.*
+- **Boards** leave the 12-month example, and the reply about boards goes.
+- **ExecEngine never says "I"** (see [Shared behaviour](/specs/mvp-shared)).
 
 **Still open:**
 

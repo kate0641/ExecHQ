@@ -221,7 +221,7 @@ const CHECK_IN_FIRST: Move = {
 const SIGNALS_FIRST: Move = {
   kind: "signals",
   title: "Add your Signal Picture",
-  body: "Getting some baseline metrics, and keeping them updated, helps me understand your current strengths, where there are opportunities for growth, and how your momentum is tracking.",
+  body: "Getting some baseline metrics, and keeping them updated, shows where your strengths are, where there are opportunities for growth, and how your momentum is tracking.",
   action: "Add my numbers",
 };
 

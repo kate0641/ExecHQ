@@ -206,7 +206,7 @@ export function AdminProfile() {
               <SettingsGroup label={C.you.group} hideLabel>
                 <SettingsRow kind="static" label={C.you.name} value={person.name} />
                 <SettingsRow kind="static" label={C.you.role} value={person.role} />
-                <SettingsRow kind="static" label={C.you.email} value={SPONSOR_PERSON.email} />
+                <SettingsRow kind="static" label={C.you.email} value={SPONSOR_PERSON.email} description={C.you.emailHint} />
                 <SettingsRow kind="static" label={C.you.org} value={SPONSOR_PERSON.org} />
                 {/* One Edit for the section: the name and
                     job title, the only two that change here. What it changes sits at

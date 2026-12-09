@@ -85,7 +85,7 @@ Kicker "Your account", heading "Your private HQ starts here".
 - Opens the provider's own account window.
 - Once she picks an account, the email field is replaced by a card: "With Google" (or Apple), her address, and **Change**. Change clears it and brings back the email field, with the cursor in it.
 - The provider has confirmed the address, so Continue skips Check your email and goes straight to the Positioning Statement.
-- **A work account** (for example her employer's Google account) is allowed. A note beside the buttons will ask for a personal account: see Decided, and still open.
+- **A work account** (for example her employer's Google account) is allowed. Under the Google and Apple buttons: "Use a personal account, so it stays yours."
 - **Apple's Hide My Email** gives a relay address. It still makes an account.
 
 **Typed email:**
@@ -177,13 +177,13 @@ Her picks and her words join into one direction, in order: "Take on a bigger lea
 A conversation with ExecEngine: a sheet from the foot on the phone, a card on tablet and desktop. It is titled "ExecEngine: find your direction" and has a close button.
 
 - **Modal:** the page behind is inert, Escape or a tap outside closes it, Tab stays inside, and focus starts in the answer box. Closing returns focus to the card that opened it.
-- **Opening lines:** "Not knowing yet is more common than you’d think at this point in a career. Let’s work it out together." then "Four questions, and ExecEngine will suggest a direction from what you tell me. Answer in your own words, or skip any of them."
+- **Opening lines:** "Not knowing yet is more common than you’d think at this point in a career. Let’s work it out together." then "Four questions, and ExecEngine will suggest a direction from your answers. Answer in your own words, or skip any of them."
 - **Four open questions**, one at a time, each with an example under it ("For example: …"):
 
 | # | Question | Example |
 | --- | --- | --- |
 | 1 | What’s your biggest career obstacle right now? | I’m not being considered for an SVP role despite my experience |
-| 2 | What does success look like in 12 months? | Named to one board, keynote at one major conference |
+| 2 | What does success look like in 12 months? | Leading a company-wide initiative, keynote at one major conference |
 | 3 | What are your core growth goals? | Become a more respected event speaker, create content that generates meaningful engagement |
 | 4 | How would you describe your leadership impact? (optional) | I lead a team of 35 across 3 regions. Known for developing talent and driving cross-functional alignment — working on being more visible at the executive level. |
 
@@ -302,11 +302,11 @@ The first time, it also starts her signals afresh and starts her on Day 1, with 
 
 Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
 
-- **Work addresses.** Allowed, with "Use a personal account, so it stays yours." beside the Google and Apple buttons. *Not yet in the prototype.*
+- **Work addresses.** Allowed, with "Use a personal account, so it stays yours." beside the Google and Apple buttons.
 - **Apple's Hide My Email.** Not linked in V1: she logs in by email.
 - **Leaving part way.** She comes back on the step she left, with nothing she typed lost. *Not yet in the prototype.*
 - **Invite codes.** One code per cohort, working until the admin closes it. A new code stops the old one.
-- **Boards** leave the 12-month example, and the reply about boards goes. *Not yet in the prototype.*
+- **Boards** leave the 12-month example, and the reply about boards goes.
 - **Files.** Everything she adds is read. Her resume and LinkedIn screenshots fill her statement and the boxes she can then edit.
 
 **Still open:**

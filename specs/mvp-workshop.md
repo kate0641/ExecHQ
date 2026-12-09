@@ -85,7 +85,7 @@ The messages:
 | --- | --- |
 | 1 | Choose where it’s going. |
 | 2 | Say what it’s about, in a few words. |
-| 3 | Tell me what you want to say, in as many words as you like. |
+| 3 | Say what you want to say, in as many words as you like. |
 | 4 | Choose a tone and an audience. |
 
 ### 3.2 Step 1, What’s it for?

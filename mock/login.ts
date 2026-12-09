@@ -150,7 +150,7 @@ export const LOGIN_COPY = {
 
   recovery: {
     heading: "Can’t get into that inbox?",
-    body: "Your account is tied to your personal email so it stays yours wherever you work. If you’ve lost access to it, write to us from any address and we’ll check it’s you before moving the account.",
+    body: "Your account is tied to your personal email so it always stays with you. If you’ve lost access to it, write to us from any address and we’ll check it’s you before moving the account.",
     close: "Close",
   },
 

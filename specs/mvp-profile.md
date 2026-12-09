@@ -113,11 +113,11 @@ Nothing in this group can be changed.
 
 ### 4.4 Your data
 
-**Download your data:** "Everything you’ve made and everything you’ve shared with ExecEngine, as a PDF."
+**Download your data:** "Everything you’ve made and everything you’ve shared with ExecEngine, as a PDF. A link comes by email when it’s ready." Its button is **Request**.
 
 - **Download** starts it.
 - The button reads "Downloading…" and is held for 2 seconds.
-- The line under the group says "Your data is downloading as a PDF."
+- The button reads "Requesting…" for a moment, and the line under the group says "Your PDF is being prepared. The link will go to *her email*."
 
 **Sign out:** "On this browser."
 
@@ -183,7 +183,7 @@ The whole page becomes:
 | Email | Before a change | "ExecEngine sends these by email…" |
 | Email | After a change | "… emails: on." / "… emails: off." |
 | Organization | Member / none | As 4.3. |
-| Data | Downloading | "Downloading…", held; "Your data is downloading as a PDF." |
+| Data | Requested | "Requesting…", held; "Your PDF is being prepared. The link will go to *her email*." |
 | Delete dialog | Open | The list; Download; Delete my account; Keep my account. |
 | Page | Signed out | "You’re signed out"; Sign back in. |
 | Page | Deleted | "Your account is deleted"; Reset this page. |

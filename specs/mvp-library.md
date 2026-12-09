@@ -153,7 +153,7 @@ Newest first:
 | Saved opportunity | What it is; Why it fits; its deadline | Remove from Library · **Pitch this** |
 | Saved post idea | Why it fits; "Start from: “…”" | Remove from Library · **Write it** |
 | Saved event | What going gets her; Why it fits; date and place | Remove from Library · **Visit site** |
-| Her file or link | Its file name or link; its tags as chips; her note, or "No note."; "Later, ExecEngine will read what you add, and suggest how to use it." | Remove from Library · **Copy link** (links only) |
+| Her file or link | Its file name or link; its tags as chips; her note, or "No note."; "ExecEngine reads what you add, and uses it to shape your moves and drafts." | Remove from Library · **Copy link** (links only) |
 | Onboarding file | "You added this when you set up ExecEngine. It reads it for what you’ve done, so your statement, your pitches and your Next Moves start from your record. Change your files from your Positioning Statement." | Remove from Library · **Go to your Positioning Statement** |
 
 Things awaiting feedback or logged can't be removed.
@@ -198,7 +198,7 @@ Things awaiting feedback or logged can't be removed.
 - **Tags:** "Separate them with commas, e.g. talks, measurement."
 - **Note:** "Why you’re keeping it, or what to do with it." Three lines.
 
-Under them, with a spark: "Later, ExecEngine will read what you add, and suggest how to use it."
+Under them, with a spark: "ExecEngine reads what you add, and uses it to shape your moves and drafts."
 
 **Add to library:**
 
@@ -270,7 +270,7 @@ Drafts, saves and files are the same records the Workshop, Insights, Home and Pr
 Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
 
 - **Remove asks first.** "Remove this draft?" (or file) every time, before anything is deleted. *Not yet in the prototype.*
-- **What a file is for.** Everything she adds is read, and shapes her moves and drafts. The Library's "Later, ExecEngine will read what you add" changes to match. *Not yet in the prototype.*
+- **What a file is for.** Everything she adds is read, and shapes her moves and drafts. The Library's "Later, ExecEngine will read what you add" changes to match.
 - **Copying a logged item** copies the draft only.
 - **Continue in Workshop.** A draft opens in the Workshop at its revise step. Her own items can be renamed. *Not yet in the prototype.*
 - **Older versions** of a draft show under it. *Not yet in the prototype.*

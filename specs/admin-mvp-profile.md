@@ -64,7 +64,7 @@ The page uses the width:
 
 Edit is the only control, one for the section (4.2). Only the name and job title change here:
 
-- **The work email** is how the admin signs in, so it changes through their ExecEngine contact.
+- **The work email** is how the admin signs in, so it can't be changed here. Under it: "To change it, write to support@execengine.com."
 - **The organization** is set by ExecEngine.
 
 ### 3.2 Your cohort
@@ -164,7 +164,7 @@ Pressing a row shows its section on the right and marks the row. Focus stays on 
 
 Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
 
-- **Changing the work email** goes through a general support address, named on the page. *Not yet in the prototype.*
+- **Changing the work email** goes through a general support address, named on the page.
 - **Sign out asks first**, as for members. *Not yet in the prototype.*
 
 **Still open:**

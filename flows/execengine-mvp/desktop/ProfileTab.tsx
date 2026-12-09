@@ -143,7 +143,7 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
 
   function download() {
     setDownloading(true);
-    setDataSaid(P.rows.exportStarted);
+    setDataSaid(C.data.downloadStarted(account.email));
     setTimeout(() => setDownloading(false), 2000);
   }
 
@@ -304,7 +304,7 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
             end={
               <Button variant="secondary" size="sm" onClick={download} disabled={downloading}>
                 <Icon name="download" size={16} />
-                {downloading ? P.rows.exportWorking : C.data.downloadButton}
+                {downloading ? C.data.downloadWorking : C.data.downloadButton}
               </Button>
             }
           >

@@ -386,6 +386,7 @@ function AccountPage({
             ) : (
               <>
                 <ProviderButtons onChoose={setPicker} />
+                <p className="login__small">Use a personal account, so it stays yours.</p>
                 <p className="login__or">{c.or}</p>
                 <div ref={emailBox}>
                   <Input

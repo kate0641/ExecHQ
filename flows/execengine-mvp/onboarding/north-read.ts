@@ -119,7 +119,7 @@ export function readFor(answers: Answers): string[] {
       lines.push(`What’s in your way: ${inLine(saidObstacle)}. That’s more common at your level than it feels, and naming it is where your next moves start.`);
     if (saidGoal) lines.push(`A year from now, success looks like this: ${inLine(saidGoal)}. That’s specific enough to work toward.`);
     if (saidImpact) lines.push("Your leadership impact is the story to lead with, and most people at your level undersell it.");
-    if (saidGrowth) lines.push("Your growth goals tell me how we’ll get there, a little each day.");
+    if (saidGrowth) lines.push("Your growth goals show how to get there, a little each day.");
     return lines;
   }
   const obstacle = first(answers.obstacle, OBSTACLES) ?? NO_OBSTACLE;

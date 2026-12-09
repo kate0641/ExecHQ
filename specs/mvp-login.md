@@ -143,7 +143,7 @@ Opens **Only you see this**, with three lines, each marked with a cross:
 
 ### 4.6 "Can’t get into that inbox?"
 
-"Your account is tied to your personal email so it stays yours wherever you work. If you’ve lost access to it, write to us from any address and we’ll check it’s you before moving the account." **Close** closes it.
+"Your account is tied to your personal email so it always stays with you. If you’ve lost access to it, write to us from any address and we’ll check it’s you before moving the account." **Close** closes it.
 
 In V1 recovery is handled by a person on the support team, who checks she owns the account before changing its address. There is no self-service route.
 
@@ -201,7 +201,7 @@ The provider windows, Learn more and the recovery dialog all work the same way:
 
 Decided on 9 December. Those marked *Not yet in the prototype* are the rule for production; the prototype still behaves as described above.
 
-- **"Wherever you work"** becomes "… so it always stays with you", as in onboarding. *Not yet in the prototype.*
+- **"Wherever you work"** becomes "… so it always stays with you", as in onboarding.
 - **Linking Google, Apple and email.** Not in V1. "That's a different account" sends her to the email code.
 - **Keep me logged in** lasts 30 days.
 

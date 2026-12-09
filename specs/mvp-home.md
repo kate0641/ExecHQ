@@ -154,7 +154,7 @@ Each card has a picture with its icon, the tag, a title, a line or two, and its 
 The copy for each card:
 
 - **Day 1, first check-in.** "Have your first weekly check-in". "Let’s start things off by setting some goals and touching base on how your next few days are looking."
-- **Day 1, Signal Picture.** "Add your Signal Picture". "Getting some baseline metrics, and keeping them updated, helps me understand your current strengths, where there are opportunities for growth, and how your momentum is tracking."
+- **Day 1, Signal Picture.** "Add your Signal Picture". "Getting some baseline metrics, and keeping them updated, shows where your strengths are, where there are opportunities for growth, and how your momentum is tracking."
 - **Day 7, check-in.** "Your weekly check-in". "A quick look at the goals you set last week, what’s changed, and how the next few days are looking."
 - **Day 7, week in review.** "Your first week in review". "Nine moves in six days. See what you put out there, how it landed, and one idea for the week ahead."
 - **Day 20, deadline.** "Your talk pitch is due in 3 weeks". "Talk proposals for the AdTech Measurement Forum close Fri 15 January. Your draft is in the Workshop, ready to finish."
@@ -324,7 +324,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **Wins.** A pitch she logs as "Yes, it landed" becomes a win to add, on Home and on Presence. *Not yet in the prototype.*
 - **The follow-up.** A week after she logs "Not yet, still waiting", a Next Moves card asks "Any news from …?" with Log it. *Not yet in the prototype.*
 - **Week in Review** takes a card in Your Next Moves on the first day of every week, not only week 1. *Not yet in the prototype.*
-- **No "I".** The Signal Picture card says "…shows where your strengths are…". *Not yet in the prototype.*
+- **No "I".** The Signal Picture card says "…shows where your strengths are…".
 - **Desktop at narrow widths.** Below 1024px wide, the desktop shows the tablet layout (the phone's, wider). *Not yet in the prototype.*
 
 **Still open:**

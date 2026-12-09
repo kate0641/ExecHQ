@@ -281,7 +281,7 @@ const COPY = {
           "Commercial and financial sense": "Speaking in revenue and cost is how ideas get funded. Well worth building now.",
           "Speaking to the board and C-suite": "Few people get practice at this before they need it, so practising early sets you apart.",
         },
-        heard: "Good one to grow. I’ll keep it in mind for your daily moves.",
+        heard: "Good one to grow. It’ll shape your daily moves.",
       },
       {
         id: "impact",
@@ -364,12 +364,12 @@ const COPY = {
           })[a] ?? (a === "No set date" ? "" : `By when: ${lowerFirst(a)}.`),
         options: ["Within a year", "In one to two years", "In three years or more", "No set date"],
         reacts: {
-          "Within a year": "A year is focused. I’ll keep your moves tight.",
+          "Within a year": "A year is focused. Your moves will stay tight.",
           "In one to two years": "That leaves room to build your case properly.",
           "In three years or more": "A long view: room to build your name as well as your record.",
           "No set date": "That’s fine. Your moves work on momentum, not deadlines.",
         },
-        heard: "Got it. I’ll pace your moves to match.",
+        heard: "Got it. Your moves will be paced to match.",
       },
       {
         id: "known",

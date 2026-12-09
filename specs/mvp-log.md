@@ -45,20 +45,20 @@ ExecEngine opens with a line for the kind of item, then asks its questions one a
 
 ### 3.1 A pitch
 
-**Opening:** "Let’s log how your pitch went. It helps me see what lands, so your next one is stronger."
+**Opening:** "Let’s log how your pitch went. It shows what lands, so your next one is stronger."
 
 **1. "Was the pitch successful?"** She taps one answer. She can't type here.
 
 | Answer | ExecEngine says |
 | --- | --- |
-| Yes, it landed | That’s a real win. I’ll add it to your Signal Picture. |
-| Not yet, still waiting | I’ll remind you to follow up in a week if you haven’t heard. |
+| Yes, it landed | That’s a real win. It’s waiting on Home to add to your Signal Picture. |
+| Not yet, still waiting | If you haven’t heard in a week, a reminder to follow up will be in your Next Moves. |
 | No, not this time | It happens to everyone. Each no tells us something about the fit. |
 
-**2. "Was there any feedback? Tell me what they said, or tap below."** She taps **No feedback**, or types what they said.
+**2. "Was there any feedback? Type what they said, or tap below."** She taps **No feedback**, or types what they said.
 
 - No feedback: "Understood."
-- Her own words: "That’s useful. I’ll use it to shape your next pitch."
+- Her own words: "That’s useful. It’ll shape your next pitch."
 
 **3. Anything else** (3.4).
 
@@ -69,12 +69,12 @@ ExecEngine opens with a line for the kind of item, then asks its questions one a
 **1. "How many replies or comments did it get?"** She taps **None yet**, **1 to 5**, **6 to 20** or **More than 20**, or types a number.
 
 - An answer with "none" in it: "Early posts often go quiet. Consistency is what builds it."
-- Anything else: "Good. I’ll track it against your next ones."
+- Anything else: "Good. Your next ones will be measured against it."
 
 **2. "How was it received?"** She taps **Really well**, **Mixed** or **Quietly**, or types her own words.
 
 - Words like well, better, great, good, strong, love or positive: "Then that’s a theme to come back to."
-- Words like quiet, flat, mixed, poor, bad or nothing: "Thanks. I’ll look at what to try differently next time."
+- Words like quiet, flat, mixed, poor, bad or nothing: "Thanks. Next time’s moves will try something different."
 - Anything else: "Thanks, that’s noted with it."
 
 **3. Anything else** (3.4).
@@ -85,7 +85,7 @@ ExecEngine opens with a line for the kind of item, then asks its questions one a
 
 **1. "What was one thing you took away?"** She types it. There is nothing to tap.
 
-- ExecEngine says: "That’s worth keeping. I’ll look for moves that build on it."
+- ExecEngine says: "That’s worth keeping. Your next moves will build on it."
 
 **2. "And something that inspired you?"** She types it.
 
@@ -109,7 +109,7 @@ Every question has **Skip** under it.
 
 ### 3.6 The end
 
-ExecEngine says "Got it. I’ve logged all of this with it in your Library." One answer is offered: **Done**.
+ExecEngine says "Got it. All of this is logged with it in your Library." One answer is offered: **Done**.
 
 Done saves the log, even if she skipped every question. An item logged with nothing said shows in the Library as "Logged, with every question skipped."
 
@@ -167,7 +167,7 @@ Decided on 9 December. Those marked *Not yet in the prototype* are the rule for 
 - **What a log changes.** Next week's moves: a landed pitch brings similar ones.
 - **Logging again.** An item logged as still waiting can be logged again when she hears back. *Not yet in the prototype.*
 - **Replies** are written by the AI, under rules.
-- **No "I".** "I'll add it to your Signal Picture" and "I'll remind you…" are reworded without "I". *Not yet in the prototype.*
+- **No "I".** "I'll add it to your Signal Picture" and "I'll remind you…" are reworded without "I".
 
 **Still open:**
 

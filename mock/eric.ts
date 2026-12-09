@@ -287,7 +287,7 @@ export const PRESENCE_LAYOUT_COPY = {
       add: "Add your impact",
     },
     obstacles: {
-      why: "Say what’s in your way right now. ExecEngine starts there: your next move and the advisor’s coaching aim at it first.",
+      why: "Say what’s in your way right now, so ExecEngine aims your moves at it first.",
       example: "For example: Few people outside my team know what I’ve delivered.",
       add: "Add your obstacles",
     },
@@ -334,7 +334,7 @@ export const WHO_TOPICS: Record<WhoBoxId, BoxTopic> = {
       {
         label: "Is VP of Marketing the right next step?",
         answer: [
-          "It fits what you’ve told me: you already set strategy and turn results around, which is most of that job.",
+          "It fits what you’ve said: you already set strategy and turn results around, which is most of that job.",
           "The gap is visibility. A VP is chosen by people who have seen their thinking, not only their results.",
         ],
       },
@@ -1302,8 +1302,10 @@ export const PROFILE_TAB_COPY = {
   data: {
     heading: "Your data",
     download: "Download your data",
-    downloadBody: "Everything you’ve made and everything you’ve shared with ExecEngine, as a PDF.",
-    downloadButton: "Download",
+    downloadBody: "Everything you’ve made and everything you’ve shared with ExecEngine, as a PDF. A link comes by email when it’s ready.",
+    downloadButton: "Request",
+    downloadWorking: "Requesting…",
+    downloadStarted: (email: string) => `Your PDF is being prepared. The link will go to ${email}.`,
     signOutBody: "On this browser.",
     deleteBody: "Removes your plan and everything you’ve made.",
     deleteButton: "Delete",
@@ -1353,7 +1355,7 @@ export const LIBRARY_PANE_COPY = {
     tagsHint: "Optional. Separate them with commas, e.g. talks, measurement.",
     note: "Note",
     noteHint: "Optional. Why you’re keeping it, or what to do with it.",
-    later: "Later, ExecEngine will read what you add, and suggest how to use it.",
+    later: "ExecEngine reads what you add, and uses it to shape your moves and drafts.",
     save: "Add to library",
     cancel: "Cancel",
     added: (title: string) => `Added “${title}” to your library.`,
