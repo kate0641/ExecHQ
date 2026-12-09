@@ -32226,8 +32226,15 @@ ul.north__upload {
 }
 
 /* The kind's label is a colour dot and the word, with no box (9 Dec): a pill read as a button, since
-   every button is a pill. The dot matches the card's left line; the word names the kind. */
-.efeed--mvp .efeed__list > .feed-card .feed-card__stamp .badge {
+   every button is a pill. The dot matches the card's left line; the word names the kind. The same
+   label marks a draft's kind in the Workshop (.badge--kind, with a .kind--<name> class). */
+.kind--read { --kind: var(--color-kind-read); }
+.kind--pitch { --kind: var(--color-kind-pitch); }
+.kind--post { --kind: var(--color-kind-post); }
+.kind--attend { --kind: var(--color-kind-attend); }
+.kind--press { --kind: var(--color-kind-press); }
+
+:is(.efeed--mvp .efeed__list > .feed-card .feed-card__stamp .badge, .badge--kind) {
   gap: var(--space-xs);
   padding: 0;
   border: 0;
@@ -32235,11 +32242,11 @@ ul.north__upload {
   color: var(--color-text-secondary);
 }
 
-.efeed--mvp .efeed__list > .feed-card .feed-card__stamp .badge svg {
+:is(.efeed--mvp .efeed__list > .feed-card .feed-card__stamp .badge, .badge--kind) svg {
   display: none;
 }
 
-.efeed--mvp .efeed__list > .feed-card .feed-card__stamp .badge::before {
+:is(.efeed--mvp .efeed__list > .feed-card .feed-card__stamp .badge, .badge--kind)::before {
   content: "";
   inline-size: var(--space-xs);
   block-size: var(--space-xs);

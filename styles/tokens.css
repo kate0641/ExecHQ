@@ -244,6 +244,8 @@
   --color-kind-pitch: var(--brand-green-300);
   --color-kind-post: var(--brand-yellow-300);
   --color-kind-attend: var(--brand-orange-300);
+  /* Press is the Workshop's alone, never in the feed: stone, so it takes no other kind's colour. */
+  --color-kind-press: var(--brand-stone-400);
 
   --color-sky-heart-light: var(--brand-yellow-200);
   --color-sky-heart-warm: var(--brand-orange-300);

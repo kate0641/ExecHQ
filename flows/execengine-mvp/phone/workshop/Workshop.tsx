@@ -351,7 +351,7 @@ export function Workshop() {
   const draftParts = (draft: Draft, Title: "h2" | "h3") => (
     <>
       <div className="ehome-takeover__body">
-        <Badge>{kindOf(draft.target)}</Badge>
+        <Badge className={`badge--kind kind--${kindOf(draft.target).toLowerCase()}`}>{kindOf(draft.target)}</Badge>
         <Title className="ehome-takeover__title">{draft.title}</Title>
         {draft.for ? <p className="ework-draft__for">{COPY.draftFor(draft.for)}</p> : null}
         {draft.changed ? <p className="ework-draft__changed">{B.changed(draft.changed)}</p> : null}
@@ -530,7 +530,7 @@ export function Workshop() {
             {COPY.draftLabel(draft.version)}
           </h2>
           <div className="ework__waiting card">
-            <Badge>{kindOf(draft.target)}</Badge>
+            <Badge className={`badge--kind kind--${kindOf(draft.target).toLowerCase()}`}>{kindOf(draft.target)}</Badge>
             <p className="ework__waiting-title">{draft.title}</p>
             {draft.for ? <p className="ework-draft__for">{COPY.draftFor(draft.for)}</p> : null}
             <Button variant="secondary" size="sm" className="ework__waiting-open" ref={opener} aria-label={COPY.openName(draft.title)} onClick={() => setOpen(true)}>
