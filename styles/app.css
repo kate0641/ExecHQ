@@ -30902,8 +30902,9 @@ ul.north__upload {
 }
 
 .ehome--glow .insight-card__why {
-  margin-top: var(--space-xs); /* with the 8px row gap, 16px above the divider, as below it */
-  padding: var(--space-md) 0 0;
+  /* 20px either side of the divider, the hairline-row spacing (with the 8px row gap above). */
+  margin-top: calc(var(--space-divided-item) - var(--space-xs));
+  padding: var(--space-divided-item) 0 0;
   border: 0;
   border-top: var(--border-width-thin) solid color-mix(in srgb, var(--color-text-primary) 25%, transparent);
   border-radius: 0;
