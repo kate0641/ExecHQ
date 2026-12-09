@@ -36330,10 +36330,15 @@ ol.who-box__numbered {
   color: var(--color-text-primary);
 }
 
-/* The goal and obstacle numbers in yellow (9 Dec): the button yellow, its edge a step deeper, the
-   number in the ink buttons use on it. */
+/* The goal and obstacle numbers in sky blue (9 Dec): her own words, so the blue written for her,
+   its edge a step deeper; the number in ink. Yellow stays for the one main action. Her goals sit
+   at the list-item spacing role. */
 .who-box__num {
-  border-color: var(--color-action-edge);
-  background-color: var(--color-action);
-  color: var(--color-text-on-action);
+  border-color: var(--color-border-on-for-her);
+  background-color: var(--color-surface-for-her);
+  color: var(--color-text-primary);
+}
+
+ol.who-box__numbered {
+  gap: var(--space-list-item);
 }
