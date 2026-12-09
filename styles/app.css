@@ -32215,19 +32215,36 @@ ul.north__upload {
 }
 
 /* Each kind's colour (9 Dec): a 4px line down the card's left edge, drawn inside its rounded corner,
-   and the label tinted to match. */
-.efeed--mvp .efeed__list > .efeed__card--read { --kind: var(--color-kind-read); --kind-soft: var(--color-kind-read-soft); --kind-edge: var(--color-kind-read-edge); }
-.efeed--mvp .efeed__list > .ehome-move--opportunity { --kind: var(--color-kind-pitch); --kind-soft: var(--color-kind-pitch-soft); --kind-edge: var(--color-kind-pitch-edge); }
-.efeed--mvp .efeed__list > .efeed__card--post { --kind: var(--color-kind-post); --kind-soft: var(--color-kind-post-soft); --kind-edge: var(--color-kind-post-edge); }
-.efeed--mvp .efeed__list > .efeed__card--attend { --kind: var(--color-kind-attend); --kind-soft: var(--color-kind-attend-soft); --kind-edge: var(--color-kind-attend-edge); }
+   and a dot of it before the label. */
+.efeed--mvp .efeed__list > .efeed__card--read { --kind: var(--color-kind-read); }
+.efeed--mvp .efeed__list > .ehome-move--opportunity { --kind: var(--color-kind-pitch); }
+.efeed--mvp .efeed__list > .efeed__card--post { --kind: var(--color-kind-post); }
+.efeed--mvp .efeed__list > .efeed__card--attend { --kind: var(--color-kind-attend); }
 
 .efeed--mvp .efeed__list > .feed-card {
   box-shadow: inset var(--space-2xs) 0 0 var(--kind, transparent);
 }
 
+/* The kind's label is a colour dot and the word, with no box (9 Dec): a pill read as a button, since
+   every button is a pill. The dot matches the card's left line; the word names the kind. */
 .efeed--mvp .efeed__list > .feed-card .feed-card__stamp .badge {
-  border-color: var(--kind-edge, var(--color-border));
-  background-color: var(--kind-soft, transparent);
+  gap: var(--space-xs);
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.efeed--mvp .efeed__list > .feed-card .feed-card__stamp .badge svg {
+  display: none;
+}
+
+.efeed--mvp .efeed__list > .feed-card .feed-card__stamp .badge::before {
+  content: "";
+  inline-size: var(--space-xs);
+  block-size: var(--space-xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--kind, var(--color-border));
 }
 
 .efeed--mvp .efeed__more {

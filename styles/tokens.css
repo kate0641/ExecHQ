@@ -238,20 +238,12 @@
   --color-feed-glow-warm: var(--brand-yellow-300);
   --color-feed-glow-light: var(--brand-white);
 
-  /* Insights' four kinds, one colour each (9 Dec): a line down the card's left edge and a tint on its
-     label. Subtle on purpose: they set a rhythm down the feed, and the label always names the kind. */
+  /* Insights' four kinds, one colour each (9 Dec): a line down the card's left edge and a dot before
+     its label. Subtle on purpose: they set a rhythm down the feed, and the label always names the kind. */
   --color-kind-read: var(--brand-blue-300);
-  --color-kind-read-soft: var(--brand-blue-100);
-  --color-kind-read-edge: var(--brand-blue-200);
   --color-kind-pitch: var(--brand-green-300);
-  --color-kind-pitch-soft: var(--brand-green-100);
-  --color-kind-pitch-edge: var(--brand-green-200);
   --color-kind-post: var(--brand-yellow-300);
-  --color-kind-post-soft: var(--brand-yellow-100);
-  --color-kind-post-edge: var(--brand-yellow-200);
   --color-kind-attend: var(--brand-orange-300);
-  --color-kind-attend-soft: var(--brand-orange-100);
-  --color-kind-attend-edge: var(--brand-orange-200);
 
   --color-sky-heart-light: var(--brand-yellow-200);
   --color-sky-heart-warm: var(--brand-orange-300);
