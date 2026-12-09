@@ -30935,8 +30935,11 @@ ul.north__upload {
 
 /* From the greeting down to Read it, everything is centred; Why it fits and View more insights
    below stay left. */
+/* The lightbulb sits above the label, centred, 8px over it. */
 .ehome--glow .insight-card__eyebrow {
+  flex-direction: column;
   justify-content: center;
+  gap: var(--space-xs);
 }
 
 .ehome--glow .insight-card__quote {
