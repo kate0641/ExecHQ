@@ -21985,6 +21985,12 @@ ul.who-box__bullets {
   margin-block-end: calc(var(--space-divided-item) - var(--space-title-copy));
 }
 
+/* On Home's moves, More details anchors to the left of the foot; the main button stays right.
+   (Erik's 3 Dec design put it at the right, beside the button: .ehome-move__more below.) */
+.ehome-move .ehome-move__more {
+  margin-inline: 0 auto;
+}
+
 /* On Home's moves, Why it fits is plain type, not the green box: its label as an eyebrow, then the
    reason. */
 .ehome-move .feed-card__why {
