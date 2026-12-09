@@ -55,6 +55,7 @@ export const HOME_COPY = {
   detailsName: (name: string) => `More details: ${name}`,
   closeDetails: "Close",
   topMove: "Top Move",
+  postBy: "LinkedIn post by",
   save: "Save to Upcoming",
   saved: "In Upcoming",
   saveName: (name: string) => `Save to Upcoming: ${name}`,

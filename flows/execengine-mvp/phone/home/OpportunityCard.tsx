@@ -81,6 +81,7 @@ export function OpportunityCard({
       tag={{ label: top ? C.topMove : F.matchWord(o.relevance), icon: top ? "star" : undefined }}
       corner={<SaveIt o={o} className="feed-card__save" />}
       name={o.name}
+      byline={o.post ? { icon: "linkedin", text: o.post.by, srLabel: C.postBy } : undefined}
       size="large"
       why={{ label: F.whyFits, text: o.why }}
       after={

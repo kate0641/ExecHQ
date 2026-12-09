@@ -21887,6 +21887,22 @@ ul.who-box__bullets {
   padding: var(--space-card-padding);
 }
 
+/* Who made it, under the name: a LinkedIn post's author beside the LinkedIn icon. */
+.feed-card__byline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: 0;
+  font-family: var(--type-body-sm-font);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-leading);
+  color: var(--color-text-secondary);
+}
+
+.feed-card__byline svg {
+  flex: none;
+}
+
 .feed-card__name {
   margin: 0;
   font-family: var(--type-heading-font);

@@ -28,7 +28,7 @@ export const feedCardStates = defineComponentStates({
   status: "draft",
   flows: ["execengine-mvp"],
   description:
-    "One pick, or one move, as a card: its picture with one tag (a Badge), its kind and time in a feed, its name, one link out, what it is or why it fits in the green box, its facts one line each, then its buttons. The Insights feed, Home's moves and the opportunities on Home use it. A close deadline turns its fact urgent.",
+    "One pick, or one move, as a card: its picture with one tag (a Badge), its kind and time in a feed, its name (with its author and the LinkedIn icon, for a post), one link out, what it is or why it fits in the green box, its facts one line each, then its buttons. The Insights feed, Home's moves and the opportunities on Home use it. A close deadline turns its fact urgent.",
   component: FeedCard,
   notApplicable: {
     ...CONTROLS_INSIDE,
@@ -51,6 +51,19 @@ export const feedCardStates = defineComponentStates({
         picture: { icon: "document" as const, tone: "article" },
         tag: { label: "Top Move", icon: "star" as const },
         name: "“Attribution is broken. Here’s what to measure instead.”",
+        size: "large" as const,
+        why: { label: "Why it fits", text: "It is your perspective, said by someone else. A reply post puts your name next to it." },
+        actions: createElement(Button, null, "Draft my reply"),
+      },
+    },
+    {
+      label: "With a byline — a LinkedIn post",
+      description: "A post someone else wrote: the LinkedIn icon and its author under the name, so the quotes read as their words.",
+      props: {
+        picture: { icon: "document" as const, tone: "article" },
+        tag: { label: "Top Move", icon: "star" as const },
+        name: "“Attribution is broken. Here’s what to measure instead.”",
+        byline: { icon: "linkedin" as const, text: "Sam Ruiz, Head of Growth", srLabel: "LinkedIn post by" },
         size: "large" as const,
         why: { label: "Why it fits", text: "It is your perspective, said by someone else. A reply post puts your name next to it." },
         actions: createElement(Button, null, "Draft my reply"),

@@ -27,6 +27,9 @@ export interface FeedCardProps {
   /** Over the name, in a feed: its kind and the time it came in. */
   stamp?: { icon: IconName; label: string; srLabel?: string; time: string; dateTime: string };
   name: string;
+  /** Under the name: who made it, with an icon for where, as a LinkedIn post's author. The icon's
+   *  meaning is said in `srLabel`, read before the name. */
+  byline?: { icon: IconName; text: string; srLabel: string };
   headingLevel?: 3 | 4;
   /** `large` for a card that stands alone, as Home's moves do. */
   size?: "default" | "large";
@@ -44,7 +47,8 @@ export interface FeedCardProps {
 }
 
 /**
- * One pick, or one move, as a card: its picture with one tag, its name, a link out, what it is or
+ * One pick, or one move, as a card: its picture with one tag, its name (with who made it, for a
+ * post), a link out, what it is or
  * why it fits, its facts one line each, then its buttons. The Insights feed, Home's moves and the
  * opportunities on Home all use it.
  */
@@ -56,6 +60,7 @@ export function FeedCard({
   corner,
   stamp,
   name,
+  byline,
   headingLevel = 3,
   size = "default",
   link,
@@ -95,6 +100,13 @@ export function FeedCard({
           </p>
         ) : null}
         <Heading className={size === "large" ? "feed-card__gets" : "feed-card__name"}>{name}</Heading>
+        {byline ? (
+          <p className="feed-card__byline">
+            <Icon name={byline.icon} size={16} />
+            <span className="u-visually-hidden">{byline.srLabel} </span>
+            {byline.text}
+          </p>
+        ) : null}
         {link ? (
           <p className="feed-card__from">
             <a className="feed-card__visit" href={link.href} target="_blank" rel="noopener noreferrer">
