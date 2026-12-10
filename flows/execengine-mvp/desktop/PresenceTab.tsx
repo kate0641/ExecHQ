@@ -655,7 +655,6 @@ function PresenceTabInner({
 
   const statementCard = (
     <StatementCard
-      editBelow={asPage}
       heading={STATEMENT}
       headingId="who-direction-heading"
       editLabel={L.edit}

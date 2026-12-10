@@ -36529,3 +36529,43 @@ ol.who-box__numbered {
 .mvp-presence .presence-head .ns-arrow .north-star__end {
   text-box: trim-both cap alphabetic;
 }
+
+/* --- PRESENCE STATEMENT CARD, LEFT-ALIGNED (9 Dec) ---
+   The card reads as writing, left-aligned: Edit at the top right on the eyebrow's line (the page
+   recipe's place for a card's action), her statement, then her roles stacked under the hairline,
+   role today, a down arrow, where she's headed, so long titles wrap without losing the arrow.
+   Where she is now in white; from "Now I'm ready…" on, the yellow highlight: where she's going. */
+.mvp-presence .presence-head > .north-star {
+  align-items: stretch;
+  text-align: start;
+}
+
+.mvp-presence .presence-head .north-star__top {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mvp-presence .presence-head .north-star .ns-statement__line {
+  color: var(--color-text-inverse);
+}
+
+.mvp-presence .presence-head .north-star .ns-statement__line--ahead {
+  color: var(--color-headline-on-inverse);
+}
+
+.mvp-presence .presence-head .ns-arrow {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: var(--space-xs);
+}
+
+.mvp-presence .presence-head .ns-arrow > .north-star__end {
+  display: block;
+  text-align: start;
+}
+
+.mvp-presence .presence-head .ns-arrow__icon {
+  align-self: flex-start;
+  transform: rotate(90deg);
+}

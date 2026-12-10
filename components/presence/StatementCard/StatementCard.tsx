@@ -44,9 +44,9 @@ export function StatementCard({ heading, headingId, editLabel, onEdit, statement
       {statement ? (
         // Each sentence on its own line, with a paragraph's gap between: where she is, then where she's going.
         <p className="ns-statement">
-          {statement.split(/(?<=[.!?…”])\s+(?=[A-Z“‘"])/).map((line, i) => (
-            <span key={i} className="ns-statement__line">
-              {line}
+          {statementLines(statement).map((line, i) => (
+            <span key={i} className={line.ahead ? "ns-statement__line ns-statement__line--ahead" : "ns-statement__line"}>
+              {line.text}
             </span>
           ))}
         </p>
@@ -61,6 +61,17 @@ export function StatementCard({ heading, headingId, editLabel, onEdit, statement
       ) : null}
     </section>
   );
+}
+
+/**
+ * Her statement, a sentence to a line. Where she is now comes first; from "Now I'm ready…" on (or,
+ * without it, the last sentence) she looks ahead, and those lines take the highlight.
+ */
+function statementLines(statement: string) {
+  const lines = statement.split(/(?<=[.!?…”])\s+(?=[A-Z“‘"])/);
+  const now = lines.findIndex((line) => /^Now\b/.test(line));
+  const from = now > 0 ? now : lines.length > 1 ? lines.length - 1 : lines.length;
+  return lines.map((text, i) => ({ text, ahead: i >= from }));
 }
 
 interface StatementArrowProps {
