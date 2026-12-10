@@ -31128,8 +31128,8 @@ ul.north__upload {
    greeting above the insight rather than part of it. */
 .ehome--glow .ehome__head {
   align-items: center;
-  /* 40 to the insight (10 Dec, was 48): the sections' 32 plus 8. */
-  margin-block-end: var(--space-xs);
+  /* 32 to the insight (10 Dec, was 48): the sections' own gap, nothing added. */
+  margin-block-end: 0;
   text-align: center;
 }
 
