@@ -36658,9 +36658,10 @@ ol.who-box__numbered {
   margin-inline-end: calc((var(--space-xl) + var(--space-sm) - var(--space-xs)) * -1);
 }
 
-/* Insights: Why it fits shows in full (10 Dec), as its own group: 16 under the card's details. */
+/* Insights: Why it fits shows in full (10 Dec), as its own group: 24 under the card's details, so it
+   doesn't read as one more line of them. */
 .efeed__list .feed-card__why {
-  margin-block-start: var(--space-xs);
+  margin-block-start: var(--space-md);
 }
 
 /* Insights: a pitch's More details closes its details (10 Dec), 8 under the last of them. */
