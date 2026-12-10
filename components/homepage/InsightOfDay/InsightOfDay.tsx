@@ -45,7 +45,9 @@ export function InsightOfDay({ medium, quote, title, source, length, href, why, 
       </span>
       <div className="insight-card__body">
         <h2 className="insight-card__eyebrow" id={headingId}>
-          <Icon name="lightbulb" size={16} />
+          <span className="insight-card__disc" aria-hidden="true">
+            <Icon name="lightbulb" size={16} />
+          </span>
           {labels.eyebrow}
         </h2>
         <figure className="insight-card__quote">

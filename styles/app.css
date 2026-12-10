@@ -31174,6 +31174,28 @@ ul.north__upload {
   gap: var(--space-xs);
 }
 
+/* The lightbulb's holder: nothing of its own on the card. */
+.insight-card__disc {
+  display: inline-flex;
+}
+
+/* On Home's navy block the lightbulb sits in the nav's dawn disc (10 Dec), the same 40px circle and
+   gradient as the section icons in the nav, with its icon at the nav's 20px. */
+.ehome--glow .insight-card__disc {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-tool-chip);
+  color: var(--color-text-primary);
+}
+
+.ehome--glow .insight-card__disc svg {
+  inline-size: var(--space-md-lg);
+  block-size: var(--space-md-lg);
+}
+
 .ehome--glow .insight-card__quote {
   text-align: center;
 }
