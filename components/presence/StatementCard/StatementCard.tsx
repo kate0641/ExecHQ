@@ -65,12 +65,13 @@ export function StatementCard({ heading, headingId, editLabel, onEdit, statement
 
 /**
  * Her statement, a sentence to a line. Where she is now comes first; from "Now I'm ready…" on (or,
- * without it, the last sentence) she looks ahead, and those lines take the highlight.
+ * without it, the last sentence, or the only one) she looks ahead, and those lines take the highlight.
  */
 function statementLines(statement: string) {
   const lines = statement.split(/(?<=[.!?…”])\s+(?=[A-Z“‘"])/);
   const now = lines.findIndex((line) => /^Now\b/.test(line));
-  const from = now > 0 ? now : lines.length > 1 ? lines.length - 1 : lines.length;
+  // One sentence alone is where she wants to go, so it takes the highlight.
+  const from = now > 0 ? now : lines.length - 1;
   return lines.map((text, i) => ({ text, ahead: i >= from }));
 }
 
