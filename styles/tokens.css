@@ -391,9 +391,10 @@
   --color-note-success-surface: var(--brand-green-100);
   --color-note-success-border: var(--brand-green-700);
   --color-note-success-icon: var(--brand-green-700);
-  --color-note-win-surface: var(--brand-yellow-100);
-  --color-note-win-border: var(--brand-yellow-700);
-  --color-note-win-icon: var(--brand-yellow-800);
+  /* A win to add: the brand green of SuccessToast's bar, white on it. */
+  --color-note-win-surface: var(--color-toast-success-surface);
+  --color-note-win-border: var(--color-toast-success-surface);
+  --color-note-win-icon: var(--color-toast-success-text);
 
   /* SuccessToast: the green bar at the top of the screen when something has been kept. White on
      green-700 is 6:1. */

@@ -36605,8 +36605,37 @@ ol.who-box__numbered {
   margin-block-start: var(--space-xs);
 }
 
-/* The win note sits inside Home's block of colour, at its top, in the green success note style.
+/* The win note sits inside Home's block of colour, at its top, in brand green.
    The block's own gap spaces it from the greeting. */
 .ehome--glow .ehome__note {
   margin-block-end: 0;
+}
+
+/* The win note in brand green, like SuccessToast's bar: every word, the link, the X and the focus
+   ring in white on it. */
+.page-note--win {
+  --color-text-primary: var(--color-toast-success-text);
+  --color-text-secondary: var(--color-toast-success-text);
+  color: var(--color-toast-success-text);
+}
+
+.page-note--win .page-note__action,
+.page-note--win .page-note__action:visited {
+  color: var(--color-toast-success-text);
+}
+
+.page-note--win .page-note__action:focus-visible,
+.page-note--win .page-note__action.is-focus,
+.page-note--win .page-note__dismiss:focus-visible {
+  outline: var(--border-width-medium) solid var(--color-toast-success-text);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.page-note--win .page-note__dismiss {
+  color: var(--color-toast-success-text);
+}
+
+.page-note--win .page-note__dismiss:hover {
+  background-color: var(--color-toast-success-hover);
+  color: var(--color-toast-success-text);
 }

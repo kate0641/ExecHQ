@@ -245,7 +245,7 @@ function WinNote({ moves, onAdd }: { moves: readonly Move[]; onAdd: (win: WinMov
   return (
     <PageNote
       className="ehome__note"
-      tone="success"
+      tone="win"
       icon={MOVE_LOOK.win.icon}
       title={win.title}
       body={win.body}
