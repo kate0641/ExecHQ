@@ -31240,18 +31240,13 @@ ul.north__upload {
 }
 
 .ehome--glow .insight-card__why {
-  /* Its own bar (10 Dec): edge to edge across the navy, on the peach glow, no divider. 24 above it
-     (with the 8px row gap), as a group of its own; near-black words, as on the glow before. */
-  margin: calc(var(--space-lg) - var(--space-xs)) calc(var(--space-screen-side) * -1) 0;
-  padding: var(--space-lg) var(--space-screen-side);
+  /* 20px either side of the divider, the hairline-row spacing (with the 8px row gap above). */
+  margin-top: calc(var(--space-divided-item) - var(--space-xs));
+  padding: var(--space-divided-item) 0 0;
   border: 0;
+  border-top: var(--border-width-thin) solid var(--color-insight-divider);
   border-radius: 0;
-  background: var(--gradient-insight-peach);
-  color: var(--color-text-primary);
-}
-
-.ehome--glow .insight-card__why b {
-  color: var(--color-text-primary);
+  background: none;
 }
 
 /* Read it, Listen or Watch: the same button as Read it on Insights, at the right. */
