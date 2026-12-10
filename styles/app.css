@@ -36639,3 +36639,21 @@ ol.who-box__numbered {
   background-color: var(--color-toast-success-hover);
   color: var(--color-toast-success-text);
 }
+
+/* The win note's title at body size, so it leads the note; its link sits apart at the right,
+   under the thumb, with room above it. */
+.page-note--win .page-note__text {
+  align-items: stretch;
+}
+
+.page-note--win .page-note__title {
+  font-size: var(--type-body-size);
+  line-height: var(--leading-snug);
+}
+
+/* Out past the text column to line up with the X: 16 from the right edge, as the icon is from the left. */
+.page-note--win .page-note__action {
+  align-self: flex-end;
+  margin-block-start: var(--space-sm);
+  margin-inline-end: calc((var(--space-xl) + var(--space-sm) - var(--space-xs)) * -1);
+}
