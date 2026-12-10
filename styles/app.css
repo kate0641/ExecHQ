@@ -36662,3 +36662,9 @@ ol.who-box__numbered {
 .efeed__list .feed-card__why {
   margin-block-start: var(--space-xs);
 }
+
+/* Insights: a pitch's More details closes its details (10 Dec), 8 under the last of them. */
+.efeed__list .feed-card__meta .ehome-move__more {
+  align-self: flex-start;
+  margin-block-start: var(--space-2xs);
+}

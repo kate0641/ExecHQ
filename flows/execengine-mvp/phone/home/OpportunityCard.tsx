@@ -109,8 +109,8 @@ export function OpportunityCard({
   bare?: boolean;
 }) {
   const key = o.deadline ?? o.date;
-  // In the feed, More details comes straight after the details she has just read, and Why it fits
-  // moves down beside the button (9 Dec); on Home it stays at the foot, left of the button.
+  // In the feed (no picture), More details sits with the details, so she reads them and can open the
+  // rest before Why it fits (10 Dec); on Home it stays at the foot, left of the button.
   const more = (
     <button type="button" className="link ehome__more ehome-move__more" aria-haspopup="dialog" aria-label={C.detailsName(o.name)} onClick={() => onDetails(o)}>
       {C.details}
@@ -129,16 +129,19 @@ export function OpportunityCard({
       byline={bylineOf(o)}
       size="large"
       underByline={
-        key ? (
-          <p className="ehome-move__date">
-            <Icon name={o.deadline ? "clock" : "calendar"} size={16} />
-            {key}
-          </p>
-        ) : null
+        <>
+          {key ? (
+            <p className="ehome-move__date">
+              <Icon name={o.deadline ? "clock" : "calendar"} size={16} />
+              {key}
+            </p>
+          ) : null}
+          {bare ? more : null}
+        </>
       }
       why={{ label: F.whyFits, text: why ?? o.why, fold, inActions: fold }}
       after={fold ? more : undefined}
-      actions={<ActionButtons o={o} from={from} more={fold ? undefined : more} />}
+      actions={<ActionButtons o={o} from={from} more={fold || bare ? undefined : more} />}
     />
   );
 }
