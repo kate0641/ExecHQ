@@ -36409,3 +36409,64 @@ ol.who-box__numbered {
 .eric-presence--mvp .presence-col--who .who-box__proof:first-child > :first-child {
   text-box: trim-start cap alphabetic;
 }
+
+/* --- MEASURED TO THE LETTERS, ACROSS THE MVP (9 Dec) ---
+   The page-recipe rule, carried to the cards built before it: the words that open or close a card
+   are trimmed to their capitals and baseline, so the card's padding reads the same whether it meets
+   words or a box. (These classes are shared with the retired erik-lite flows, which follow too.) */
+
+/* Home needs none: its cards open on an icon or a picture and close on a button, which are boxes. */
+
+/* Library: each row ends on its preview line. That line is cut to two lines (overflow hidden), so a
+   trim would clip its letters; instead it gives back the half-leading under its last line. */
+.elib__row .elib__lead:last-child {
+  margin-block-end: calc((1em - 1lh) / 2);
+}
+
+/* Profile: hairline rows, each label over its value; every row is trimmed, so the space to a
+   hairline reads the same as the space to the card's edge. */
+.eprof__row .eprof__key {
+  text-box: trim-start cap alphabetic;
+}
+
+.eprof__row .eprof__value {
+  text-box: trim-end cap alphabetic;
+}
+
+/* Measured to the letters, each row takes the card's padding above and below (16), which is how
+   far its words already looked from the line before the trim. */
+.eprof__row {
+  padding-block: var(--space-card-padding);
+}
+
+/* Onboarding: her Positioning Statement card ends on her roles; the What it does box (and every
+   Why it fits like it) opens on its label and ends on its last point. */
+.north-pos__card .epres__roles dd {
+  text-box: trim-end cap alphabetic;
+}
+
+/* Its head row is as tall as the eyebrow; the Edit link's tap area spills evenly into the padding
+   rather than pushing the eyebrow down. */
+.north-pos__card .epres__card-head {
+  align-items: center;
+  block-size: var(--space-md);
+}
+
+.feed-card__why > :first-child {
+  text-box: trim-start cap alphabetic;
+}
+
+/* Measured to the letters, the box's 8 above and below read as cramped beside its 12 at the sides;
+   12 all round. */
+.feed-card__why {
+  padding-block: var(--space-sm);
+}
+
+.feed-card__why > :last-child > li:last-child,
+.feed-card__why > p:last-child {
+  text-box: trim-end cap alphabetic;
+}
+
+.north-pos__card .epres__card-head .epres__edit-link {
+  align-self: center;
+}
