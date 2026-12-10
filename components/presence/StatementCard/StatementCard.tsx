@@ -41,7 +41,16 @@ export function StatementCard({ heading, headingId, editLabel, onEdit, statement
         </h3>
         {editBelow ? null : edit}
       </div>
-      {statement ? <p className="ns-statement">{statement}</p> : null}
+      {statement ? (
+        // Each sentence on its own line, with a paragraph's gap between: where she is, then where she's going.
+        <p className="ns-statement">
+          {statement.split(/(?<=[.!?…”])\s+(?=[A-Z“‘"])/).map((line, i) => (
+            <span key={i} className="ns-statement__line">
+              {line}
+            </span>
+          ))}
+        </p>
+      ) : null}
       {editBelow ? edit : null}
       <StatementArrow today={today} headed={headed} labels={roadLabels} />
       {suggested ? (

@@ -34239,6 +34239,15 @@ ul.ewr-tiles {
   line-height: var(--leading-snug);
 }
 
+/* Each sentence of her statement on its own line, a paragraph's gap apart. */
+.ns-statement__line {
+  display: block;
+}
+
+.ns-statement__line + .ns-statement__line {
+  margin-block-start: var(--space-sm);
+}
+
 /* Her role today at the left, where she's headed at the right, an arrow between them, on one line. */
 .ns-arrow {
   display: flex;
