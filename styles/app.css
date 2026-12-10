@@ -1364,7 +1364,7 @@ button.link {
   border-radius: var(--radius-device-tablet);
 }
 
-/* The whole glass: Safari's bars and, between them, the page. */
+/* The whole glass: the browser's bars and, between them, the page. */
 .device__display {
   display: flex;
   flex-direction: column;
@@ -1437,14 +1437,15 @@ button.link {
    puts it — and with a 3px bezel there is nowhere else for it to go. Dimensions
    are literal pixels because this is a drawing of a physical object, not
    layout: it does not scale with the spacing scale. */
-/* Safari's top: the status bar and the address bar, tinted to the page as
-   Safari tints them. A tinted screen asks for the bar to match it. */
+/* Chrome's top: the status bar and the address bar, white with a hairline
+   under it. A tinted screen asks for the bar to match it. */
 .device__top {
   flex-shrink: 0;
   position: relative;
   z-index: 1;
-  background-color: var(--color-device-screen);
-  color: var(--color-text-primary);
+  background-color: var(--color-browser-chrome);
+  color: var(--color-browser-bar-text);
+  box-shadow: 0 var(--border-width-thin) 0 var(--color-browser-divider);
 }
 
 .device__top--sunken {
@@ -1471,7 +1472,8 @@ button.link {
   color: inherit;
 }
 
-/* Safari's toolbar and the home indicator, under the page. */
+/* Chrome's toolbar and the home indicator, under the page: back, forward,
+   new tab, tabs and menu, spread evenly across a white bar. */
 .device__bottom {
   display: flex;
   flex-direction: column;
@@ -1479,6 +1481,8 @@ button.link {
   flex-shrink: 0;
   height: var(--browser-toolbar-height);
   background-color: var(--color-browser-chrome);
+  color: var(--color-browser-bar-text);
+  border-top: var(--border-width-thin) solid var(--color-browser-divider);
 }
 
 .browser-bar {
@@ -1491,43 +1495,70 @@ button.link {
   height: var(--browser-address-height);
 }
 
-/* On the iPad the address field sits centred in a wider bar. */
+/* On the iPad, one bar: back, forward and reload, the address field, then
+   share, new tab, tabs and menu. */
 .device--tablet .browser-bar--address {
-  justify-content: center;
+  gap: var(--space-lg);
   padding: 0 var(--space-lg);
 }
 
-.device--tablet .browser-bar__pill {
-  max-width: 480px;
+.browser-bar__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  flex-shrink: 0;
 }
 
 .browser-bar--toolbar {
+  justify-content: space-around;
   width: 100%;
-  padding-top: var(--space-xs);
+  height: 50px;
+  padding: 0 var(--space-xs);
 }
 
-/* Literal pixels: a drawing of Safari, not layout. */
+/* Literal pixels: a drawing of Chrome, not layout. The domain sits in the
+   middle of the field, the site-settings mark left of it and share at the
+   right edge. */
 .browser-bar__pill {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: var(--space-xs);
   width: 100%;
-  height: 44px;
+  height: 40px;
   padding: 0 var(--space-md);
   border-radius: var(--radius-pill);
   background-color: var(--color-browser-bar);
   color: var(--color-browser-bar-text);
-  box-shadow: var(--shadow-sm);
+}
+
+.browser-bar__pill > .icon:last-child {
+  margin-left: auto;
 }
 
 .browser-bar__address {
+  margin-left: auto;
   font-family: var(--font-body);
   font-size: var(--text-sm);
 }
 
 .browser-bar__off {
   display: flex;
-  opacity: 0.5;
+  color: var(--color-browser-icon-off);
+}
+
+/* The tab count: a rounded square with the number of open tabs in it. */
+.browser-bar__tabs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: var(--border-width-medium) solid currentColor;
+  border-radius: 5px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  line-height: 1;
 }
 
 .device__home-indicator {

@@ -13,18 +13,20 @@ import { useViewport, type Viewport } from "@/lib/viewport-context";
  * corners, and a status bar area on mobile. No image assets. Web fills the
  * available width with no frame.
  *
- * ExecEngine runs in the phone's browser, not as an app, so
- * the phone and tablet draw Safari around the page: its address bar at the
- * top and, on the phone, its toolbar at the foot, both as they are when a
- * page first loads. `.device__screen` is only the space between them, the
- * page's real visible height, so every design is judged in the room it will
- * actually have. Sheets and menus open inside it, as they would in Safari.
+ * ExecEngine runs in the phone's browser, not as an app, so the phone and
+ * tablet draw Google Chrome for iOS around the page, as it is when a page
+ * first loads. On the phone: the address field on top, and at the foot the
+ * toolbar of back, forward, new tab, tabs and menu. On the iPad: one bar on
+ * top carrying all of it. `.device__screen` is only the space between them,
+ * the page's real visible height, so every design is judged in the room it
+ * will actually have. Sheets and menus open inside it, as they would in the
+ * browser.
  *
  * Content scrolls inside `.device__screen`, never the browser window, so the
  * frame stays fixed in view.
  *
  * The status bar and the address bar follow whatever tone the screen asks for
- * through `useStatusBarTone`, as Safari tints its bar to the page, so a screen
+ * through `useStatusBarTone`, tinting the bar to the page, so a screen
  * with a dark top edge can run it to the top.
  *
  * Because the frame lives in the root layout, `.device__content` survives
@@ -75,11 +77,27 @@ export function DeviceFrame({
               </div>
             ) : null}
             <div className="browser-bar browser-bar--address">
+              {viewport === "tablet" ? (
+                <span className="browser-bar__tools">
+                  <Icon name="chevron-left" size={20} />
+                  <span className="browser-bar__off">
+                    <Icon name="chevron" size={20} />
+                  </span>
+                  <Icon name="refresh" size={18} />
+                </span>
+              ) : null}
               <span className="browser-bar__pill">
-                <Icon name="menu" size={18} />
+                <Icon name="sliders" size={16} />
                 <span className="browser-bar__address">execengine.com</span>
-                <Icon name="refresh" size={18} />
+                <Icon name="share" size={16} />
               </span>
+              {viewport === "tablet" ? (
+                <span className="browser-bar__tools">
+                  <Icon name="plus" size={20} />
+                  <span className="browser-bar__tabs">1</span>
+                  <Icon name="more-horizontal" size={20} />
+                </span>
+              ) : null}
             </div>
           </div>
         )}
@@ -93,15 +111,13 @@ export function DeviceFrame({
         {viewport === "mobile" ? (
           <div className="device__bottom" aria-hidden="true">
             <div className="browser-bar browser-bar--toolbar">
-              <span className="browser-bar__pill">
-                <Icon name="chevron-left" size={18} />
-                <span className="browser-bar__off">
-                  <Icon name="chevron" size={18} />
-                </span>
-                <Icon name="share" size={18} />
-                <Icon name="book" size={18} />
-                <Icon name="copy" size={18} />
+              <Icon name="chevron-left" size={22} />
+              <span className="browser-bar__off">
+                <Icon name="chevron" size={22} />
               </span>
+              <Icon name="plus" size={22} />
+              <span className="browser-bar__tabs">1</span>
+              <Icon name="more-horizontal" size={22} />
             </div>
             <span className="device__home-indicator" />
           </div>

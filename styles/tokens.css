@@ -363,9 +363,13 @@
   --color-device-bezel: var(--brand-stone-900);
   --color-device-edge: var(--brand-stone-600);
   --color-device-screen: var(--color-surface);
-  --color-browser-chrome: var(--brand-stone-100);
-  --color-browser-bar: var(--brand-stone-600);
-  --color-browser-bar-text: var(--brand-white);
+  /* Chrome on iPhone: white bars, the address in a light grey field, dark
+     icons, and a greyed forward arrow while there is nowhere to go forward. */
+  --color-browser-chrome: var(--brand-white);
+  --color-browser-bar: var(--brand-stone-100);
+  --color-browser-bar-text: var(--brand-stone-900);
+  --color-browser-icon-off: var(--brand-stone-300);
+  --color-browser-divider: var(--brand-stone-200);
 
   /* --- TYPOGRAPHY --- */
   --font-display: var(--font-display-face), "Helvetica Neue", Arial, sans-serif;
