@@ -9,6 +9,11 @@ import { createContext, useContext, useEffect, type Dispatch, type SetStateActio
  * whose top edge is dark cannot reach it with its own styles. A screen that
  * needs the inverse status bar asks for it with `useStatusBarTone`, for as long
  * as it is mounted, and the frame goes back to the default when it unmounts.
+ *
+ * The frame draws Chrome for iOS, which keeps its bar white whatever the
+ * page, so today no frame listens and the call does nothing. Screens keep
+ * asking, so a browser that tints its bar can be drawn again without
+ * touching them.
  */
 export type StatusBarTone = "default" | "inverse" | "sunken";
 

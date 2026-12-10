@@ -1,9 +1,8 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/primitives/Icon";
-import { StatusBarToneSetter, type StatusBarTone } from "@/lib/device-tone";
 import { useViewport, type Viewport } from "@/lib/viewport-context";
 
 /**
@@ -25,9 +24,8 @@ import { useViewport, type Viewport } from "@/lib/viewport-context";
  * Content scrolls inside `.device__screen`, never the browser window, so the
  * frame stays fixed in view.
  *
- * The status bar and the address bar follow whatever tone the screen asks for
- * through `useStatusBarTone`, tinting the bar to the page, so a screen
- * with a dark top edge can run it to the top.
+ * The top bar stays white on every screen, dark-topped ones included, as
+ * Chrome's does: it does not tint itself to the page.
  *
  * Because the frame lives in the root layout, `.device__content` survives
  * navigation, and so would its scroll position. Each page's position is kept
@@ -47,7 +45,6 @@ export function DeviceFrame({
 }) {
   const { viewport: chosen } = useViewport();
   const viewport = shown ?? chosen;
-  const [tone, setTone] = useState<StatusBarTone>("default");
   const pathname = usePathname();
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -65,7 +62,7 @@ export function DeviceFrame({
     <div className={`device device--${viewport}`}>
       <div className="device__display">
         {viewport === "web" ? null : (
-          <div className={`device__top device__top--${tone}`} aria-hidden="true">
+          <div className="device__top" aria-hidden="true">
             {viewport === "mobile" ? (
               <div className="device__statusbar">
                 <span className="device__statusbar-time">9:41</span>
@@ -102,11 +99,9 @@ export function DeviceFrame({
           </div>
         )}
         <div className="device__screen">
-          <StatusBarToneSetter.Provider value={setTone}>
-            <div className="device__content" ref={contentRef}>
-              {children}
-            </div>
-          </StatusBarToneSetter.Provider>
+          <div className="device__content" ref={contentRef}>
+            {children}
+          </div>
         </div>
         {viewport === "mobile" ? (
           <div className="device__bottom" aria-hidden="true">

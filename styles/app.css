@@ -1383,7 +1383,7 @@ button.link {
   border-radius: calc(var(--radius-device-tablet) - var(--device-bezel-tablet));
 }
 
-/* The page: only the room Safari leaves it. */
+/* The page: only the room the browser leaves it. */
 .device__screen {
   display: flex;
   flex: 1;
@@ -1446,30 +1446,6 @@ button.link {
   background-color: var(--color-browser-chrome);
   color: var(--color-browser-bar-text);
   box-shadow: 0 var(--border-width-thin) 0 var(--color-browser-divider);
-}
-
-.device__top--sunken {
-  background-color: var(--color-surface-sunken);
-}
-
-/* A screen with a dark top edge asks for this through useStatusBarTone. */
-.device__top--inverse {
-  background-color: var(--color-surface-inverse);
-  color: var(--color-text-inverse);
-  /* Closes the sub-pixel seam where the white screen shows between the bar
-     and a dark screen top. */
-  box-shadow: 0 var(--border-width-thin) 0 var(--color-surface-inverse);
-}
-
-/* Behind the welcome's photograph the top takes the same darkest navy,
-   so the dark runs unbroken to the top edge. */
-.device__display:has(.welcome) > .device__top--inverse {
-  background-color: var(--color-surface-inverse-deep);
-  box-shadow: 0 var(--border-width-thin) 0 var(--color-surface-inverse-deep);
-}
-
-.device__top--inverse .device__statusbar-indicators {
-  color: inherit;
 }
 
 /* Chrome's toolbar and the home indicator, under the page: back, forward,
@@ -5311,12 +5287,6 @@ ol.concierge-list {
 .welcome__hero::before,
 .welcome__hero::after {
   content: none;
-}
-
-/* With the photograph off, the top goes back to plain navy too. */
-.device__display:has(.welcome) > .device__top--inverse {
-  background-color: var(--color-surface-inverse);
-  box-shadow: 0 var(--border-width-thin) 0 var(--color-surface-inverse);
 }
 
 /* On the phone the picture takes the screen and the sheet sits at the foot,
@@ -12739,10 +12709,8 @@ ul.login__never {
 
 /* The header is a soft wash: the soft jewel as a glow rising from the middle
    of the band's bottom edge, a bright warm heart where it is cut off, pale
-   blue deepening around it. On the phone the status bar and the greeting
-   share one wash, each showing its own slice of it, so it runs unbroken from
-   the top of the screen to the bottom of the greeting. Tablet and web have no
-   status bar, so the band alone is as tall as the phone's two together. */
+   blue deepening around it. The browser's bar stays white above it, as Chrome's
+   does, so the wash starts at the top of the page. */
 .device__display:has(.map-home) {
   --home-header-band: calc(var(--device-statusbar-height) + 2.5rem);
   --home-header-height: var(--home-header-band);
@@ -12924,15 +12892,10 @@ ul.login__never {
   color: var(--color-text-secondary);
 }
 
-.device__display:has(.map-home) > .device__top,
 .device__display:has(.map-home) .map-home__greeting {
   background-image: var(--home-sky-full);
   background-size: 100% var(--home-sky-total);
   background-repeat: no-repeat;
-}
-
-.device__display:has(.map-home) > .device__top {
-  background-position: 0 0;
 }
 
 .device__display:has(.map-home) .map-home__greeting {
@@ -12965,39 +12928,10 @@ ul.login__never {
 }
 
 /* At night the status bar and the greeting turn light. */
-.device__display:has(.map-home__greeting[data-sky="night"]) > .device__top,
-.device__display:has(.map-home__greeting[data-sky="night"]) > .device__top .device__statusbar-indicators,
 .map-home__greeting[data-sky="night"],
 .map-home__greeting[data-sky="night"] span {
   color: var(--color-text-inverse);
 }
-
-.device--mobile > .device__display:has(.map-home) {
-  --home-header-band: 2.5rem;
-  --home-header-height: calc(var(--device-statusbar-height) + var(--browser-address-height) + var(--home-header-band));
-}
-
-/* The tablet's wash runs on up behind Safari's address bar too. */
-.device--tablet > .device__display:has(.map-home) {
-  --home-header-height: calc(var(--browser-address-height) + var(--home-header-band));
-}
-
-.device__display:has(.map-home) > .device__top {
-  background-image: var(--home-sky-full);
-  background-position: 0 0;
-  background-size: 100% var(--home-sky-total);
-  background-repeat: no-repeat;
-}
-
-/* As she scrolls, the status bar's slice of sky scrolls with the page, so
-   the status bar and the sky under it stay one sky with no edge, and holds
-   once the sky's middle colour reaches it (--sky-scrolled, in px). */
-.device__display:has(.map-home) > .device__top {
-  background-position: 0 calc(-1 * var(--sky-scrolled, 0px));
-}
-
-/* Home's greeting band is the top of the screen (no signed-in page has a
-   logo bar), and on the phone its wash runs on up behind the status bar. */
 
 .map-home__greeting b {
   font-family: var(--font-display);
@@ -29025,24 +28959,14 @@ ul.north__upload {
   height: var(--lite-bar-height);
 }
 
-/* On Home the sky runs from the top of the screen down through the bar to the greeting, with no
-   edge: the bar shows its own slice of the same wash, between the status bar's and the greeting's,
-   and moves it as she scrolls, as the status bar does. The greeting's slice starts a bar lower.
+/* On Home the sky runs from the top of the page down through the bar to the greeting, with no
+   edge: the bar shows its own slice of the same wash, above the greeting's, and moves it as she
+   scrolls. The greeting's slice starts a bar lower.
    The day's date takes the logo's place there. */
 .device__display:has(.lite-home) {
   --lite-bar-height: calc(var(--space-2xl) + 2 * var(--space-2xs));
   --lite-above-bar: 0px;
   --home-header-height: calc(var(--lite-bar-height) + var(--home-header-band));
-}
-
-.device--mobile > .device__display:has(.lite-home) {
-  --lite-above-bar: calc(var(--device-statusbar-height) + var(--browser-address-height));
-  --home-header-height: calc(var(--lite-above-bar) + var(--lite-bar-height) + var(--home-header-band));
-}
-
-.device--tablet > .device__display:has(.lite-home) {
-  --lite-above-bar: var(--browser-address-height);
-  --home-header-height: calc(var(--lite-above-bar) + var(--lite-bar-height) + var(--home-header-band));
 }
 
 .device__screen:has(.lite-home) > .lite-bar {
@@ -30565,7 +30489,7 @@ ul.north__upload {
   margin-top: 0;
 }
 
-/* Phone: every screen fits the 670px Safari leaves the page, with the way on in view. The
+/* Phone: every screen fits the 670px the browser leaves the page, with the way on in view. The
    spacing is a little tighter, and the two ways to add her story are rows: icon, name, and what
    each takes at the right. */
 [data-viewport="mobile"] .guide.exec-split {
