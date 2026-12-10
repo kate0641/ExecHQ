@@ -10,7 +10,7 @@ import { VOICE } from "@/flows/execengine-mvp/voice-samples";
 import { NumberField } from "@/components/form/NumberField";
 import { SignalPicture } from "@/components/homepage/SignalPicture";
 import { Sheet } from "@/components/layout/Sheet";
-import { Badge } from "@/components/primitives/Badge";
+import { TextLink } from "@/components/primitives/TextLink";
 import { Button } from "@/components/primitives/Button";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { nextRole, saveRoleToday, updateNorthStar, useNorthStar, useRoleToday, type NorthStarSaved } from "@/flows/execengine-mvp/north-star";
@@ -18,7 +18,6 @@ import { useEricVisit } from "@/lib/eric-visit";
 import { whenPhrase } from "@/lib/loop";
 import { useLoop } from "@/lib/loop-store";
 import { noteWins, saveSignalReport, useSignalReports } from "@/flows/execengine-mvp/signal-reports";
-import Link from "next/link";
 import { profileFileId, saveProfileFiles, useProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
 import { sectionHref } from "@/flows/execengine-mvp/sections";
 import {
@@ -136,18 +135,18 @@ function WhoBox({
         )}
       </div>
       {tag && !empty ? (
-        tag.href ? (
-          <Link href={tag.href} className="who-box__tag-link">
-            <Badge icon="document" className="who-box__tag">
+        // Where the words came from: a plain link to that file in her Content Library, with the file's
+        // icon, as the file links on Filled in for you; plain words when there is no file to open.
+        <p className="who-box__source">
+          <Icon name="document" size={16} />
+          {tag.href ? (
+            <TextLink href={tag.href} srSuffix={TAG_LINK}>
               {tag.label}
-            </Badge>
-            <span className="u-visually-hidden"> {TAG_LINK}</span>
-          </Link>
-        ) : (
-          <Badge icon="document" className="who-box__tag">
-            {tag.label}
-          </Badge>
-        )
+            </TextLink>
+          ) : (
+            <span>{tag.label}</span>
+          )}
+        </p>
       ) : null}
       {empty ? (
         <>

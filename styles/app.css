@@ -21084,13 +21084,6 @@ ul.who-box__bullets {
   align-self: flex-end;
 }
 
-/* Where a card's words came from, as a link to that file in her Content Library. */
-.who-box__tag-link {
-  align-self: flex-start;
-  border-radius: var(--radius-pill);
-  text-decoration: none;
-}
-
 /* Her direction and aspired role, in navy, first. */
 .who-box--navy {
   padding: var(--space-md) var(--space-lg);
@@ -35846,21 +35839,6 @@ body > .success-toast--fly {
   gap: 0;
 }
 
-/* Where the words came from: a quiet label with its icon, not a pill that reads as a button; an
-   underline when it opens the file. */
-.eric-presence--mvp .who-box__tag {
-  gap: var(--space-2xs);
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--color-text-secondary);
-}
-
-.eric-presence--mvp .who-box__tag-link .who-box__tag {
-  text-decoration: underline;
-  text-underline-offset: var(--space-3xs);
-}
-
 /* Core Strengths are hers: tags filled in her colour, no edge. */
 .eric-presence--mvp .eric-section__chip {
   border-color: transparent;
@@ -36578,4 +36556,51 @@ ol.who-box__numbered {
   font-weight: var(--type-body-weight);
   line-height: var(--type-body-leading);
   letter-spacing: var(--type-body-tracking);
+}
+
+/* --- LEADERSHIP IMPACT (9 Dec) ---
+   Where the words came from is a plain link with its file's icon, as the file links on Filled in for
+   you: the badge it replaces looked like a label but opened her resume. */
+.who-box__source {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+  text-box: trim-both cap alphabetic;
+}
+
+.who-box__source > svg {
+  flex: none;
+}
+
+/* Each proof reads headline, sentence, footnote: 4px from the figure to what she did, 8px before what
+   it proves, so the three hold together against the 20px around each row. */
+.eric-presence--mvp .who-box__proof {
+  gap: var(--space-2xs);
+}
+
+.eric-presence--mvp .who-box__proof .who-box__proves {
+  margin-block-start: calc(var(--space-xs) - var(--space-2xs));
+}
+
+/* Measured to the letters in every row, not only the first and last: each figure trimmed at its top,
+   each row's last line at its bottom, so every hairline has 20 to the letters above and below it. */
+.eric-presence--mvp .who-box__proof .who-box__figure {
+  text-box: trim-start cap alphabetic;
+}
+
+.eric-presence--mvp .who-box__proof > :last-child {
+  text-box: trim-end cap alphabetic;
+}
+
+/* Under the source link, the first row starts a group's gap below it (16), to the letters. */
+.eric-presence--mvp .who-box__source + .who-box__proofs > .who-box__proof:first-child {
+  padding-block-start: 0;
+}
+
+.eric-presence--mvp .who-box__source + .who-box__proofs {
+  margin-block-start: var(--space-xs);
 }
