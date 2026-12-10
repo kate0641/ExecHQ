@@ -129,7 +129,7 @@ export function InsightsFeed() {
 
 /* Each pick is Home's card (8 Dec) without its picture (9 Dec): Save at its top right, the feed's
  * stamp (its kind and the time it came in, then how well it matches), name, byline, and why it fits
- * folded behind its label. A pitch is Home's opportunity card itself; a read, a post and an event
+ * in full (10 Dec: no longer folded behind its label). A pitch is Home's opportunity card itself; a read, a post and an event
  * are the same FeedCard. */
 
 function FeedRow({
@@ -149,7 +149,7 @@ function FeedRow({
 
   if (item.kind === "pitch") {
     const o = item.opp;
-    return <OpportunityCard as="li" o={o} stamp={stamp} why={o.fit} fold bare from="insights" onDetails={onDetails} />;
+    return <OpportunityCard as="li" o={o} stamp={stamp} why={o.fit} bare from="insights" onDetails={onDetails} />;
   }
 
   const save = (name: string) => (
@@ -223,7 +223,7 @@ function FeedRow({
       byline={byline}
       underByline={under}
       size="large"
-      why={{ label: F.whyFits, text: why, fold: true, inActions: true }}
+      why={{ label: F.whyFits, text: why }}
       actions={action}
     />
   );

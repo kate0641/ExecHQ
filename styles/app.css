@@ -36657,3 +36657,8 @@ ol.who-box__numbered {
   margin-block-start: var(--space-sm);
   margin-inline-end: calc((var(--space-xl) + var(--space-sm) - var(--space-xs)) * -1);
 }
+
+/* Insights: Why it fits shows in full (10 Dec), as its own group: 16 under the card's details. */
+.efeed__list .feed-card__why {
+  margin-block-start: var(--space-xs);
+}

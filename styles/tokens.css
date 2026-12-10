@@ -253,17 +253,18 @@
   --color-presence-glow-her: var(--brand-green-200);
   --color-presence-glow-light: var(--brand-white);
 
-  /* Insights' four kinds, one colour each (9 Dec): a line down the card's left edge and a dot before
-     its label. Each dot is outlined one step darker (-edge), as the pills it replaced were. Subtle on purpose: they set a rhythm down the feed, and the label always names the kind. */
-  --color-kind-read: var(--brand-blue-300);
-  --color-kind-read-edge: var(--brand-blue-400);
+  /* Insights' four kinds, one colour each: a line down the card's left edge and a dot before its
+     label. Each dot is outlined one step darker (-edge). Full strength since 10 Dec, so each reads as
+     a colour marker: Read blue 600 and Post green 600, the same darkness and lighter than navy and
+     dark green; Attend the palette orange; Pitch the palette lime. The label always names the kind. */
+  --color-kind-read: var(--brand-blue-600);
+  --color-kind-read-edge: var(--brand-blue-700);
   --color-kind-pitch: var(--brand-green-300);
   --color-kind-pitch-edge: var(--brand-green-400);
-  /* Post is green 500 (9 Dec): green's 300 is Pitch's lime, so Post takes the first forest step. */
-  --color-kind-post: var(--brand-green-500);
-  --color-kind-post-edge: var(--brand-green-600);
-  --color-kind-attend: var(--brand-orange-300);
-  --color-kind-attend-edge: var(--brand-orange-400);
+  --color-kind-post: var(--brand-green-600);
+  --color-kind-post-edge: var(--brand-green-700);
+  --color-kind-attend: var(--brand-orange-400);
+  --color-kind-attend-edge: var(--brand-orange-500);
   /* Press is the Workshop's alone, never in the feed: stone, so it takes no other kind's colour. */
   --color-kind-press: var(--brand-stone-400);
   --color-kind-press-edge: var(--brand-stone-500);
