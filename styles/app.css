@@ -36671,7 +36671,11 @@ ol.who-box__numbered {
 }
 
 /* A headline never sits at the body's own line spacing from the text under it, or it reads as the
-   paragraph's first line (10 Dec, typographic rule). Insights' title stands 12 clear of its line. */
-.efeed--mvp .ehome__head {
+   paragraph's first line (10 Dec, typographic rule). Every section's title (Insights, Workshop,
+   Library, Profile) stands 12 clear of its line. Home's greeting is built otherwise. */
+.efeed--mvp > .ehome__head,
+.ework--mvp > .ehome__head,
+.elib--mvp > .ehome__head,
+.eprof--mvp > .ehome__head {
   row-gap: var(--space-sm);
 }
