@@ -197,6 +197,12 @@ const RULES: { title: string; note: string; rules: Rule[] }[] = [
         uses: ["--space-group-title", "--space-list-item", "--space-divided-item"],
       },
       {
+        rule: "Space inside a card is measured to the letters, not to the text's line box. The words that open and close a card body are trimmed to their capitals and baseline (CSS text-box: trim cap alphabetic), so 16 from the strip or the bottom edge looks like 16 whether the card starts or ends on words, chips, file boxes or buttons.",
+        why: "A line of text carries its leading above and below the letters, about 5px at body size, so a card ending on words looked looser than one ending on chips at the same 16. Measuring to the letters makes the same number look the same. Browsers without text-box keep the old, slightly looser spacing.",
+        from: "ExecEngine MVP",
+        uses: ["text-box: trim-both cap alphabetic", "--space-card-padding"],
+      },
+      {
         rule: "Every list takes one of four gaps, named on the list itself: tight 8 for small things to tap in a group (chips, file boxes, tiles, file links); text 16 for lines of words, bulleted or numbered; cards 12 for cards stacked in a list; divided 20 inside each row for rows split by hairlines. A list sits further from the words above it than its items sit from each other.",
         why: "Lists of the same kind were 4, 8, 12 or 16 apart from screen to screen. Naming the role on the list (list-gap--tight, --text, --cards, --divided) makes the same kind of list look the same everywhere, and tells dev which it is.",
         from: "ExecEngine MVP",
