@@ -31128,7 +31128,8 @@ ul.north__upload {
    greeting above the insight rather than part of it. */
 .ehome--glow .ehome__head {
   align-items: center;
-  margin-block-end: var(--space-md);
+  /* 40 to the insight (10 Dec, was 48): the sections' 32 plus 8. */
+  margin-block-end: var(--space-xs);
   text-align: center;
 }
 
@@ -31147,7 +31148,7 @@ ul.north__upload {
 }
 
 .ehome--glow .ehome__greeting {
-  color: var(--color-insight-text);
+  color: var(--color-insight-headline);
 }
 
 .ehome--glow .insight-card {
