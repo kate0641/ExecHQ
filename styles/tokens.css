@@ -228,6 +228,20 @@
   --color-insight-glow-warm-soft: var(--brand-orange-300);
   --color-insight-glow-cool: var(--brand-blue-400);
   --color-insight-glow-light: var(--brand-white);
+  /* The peach glow above, whole, kept as one gradient so it can come back (set aside 10 Dec for
+     navy). To use it again: .ehome--glow .ehome__lead { background: var(--gradient-insight-peach); }
+     and set the words on it back to near-black. */
+  --gradient-insight-peach:
+    radial-gradient(ellipse 55% 70% at 0% 0%, var(--color-insight-glow-warm), transparent 75%),
+    radial-gradient(ellipse 80% 90% at 10% 30%, var(--color-insight-glow-warm-soft), transparent 75%),
+    radial-gradient(ellipse 65% 80% at 100% 100%, var(--color-insight-glow-cool), transparent 75%),
+    radial-gradient(ellipse 50% 55% at 15% 100%, var(--color-insight-glow-light), transparent 85%),
+    var(--color-insight-glow);
+  /* The top of Home on navy (10 Dec): the insight is the yellow headline, every other word white. */
+  --color-insight-surface: var(--color-surface-inverse);
+  --color-insight-headline: var(--color-headline-on-inverse);
+  --color-insight-text: var(--brand-white);
+  --color-insight-divider: var(--color-divider-on-inverse);
 
   /* Insights & Opportunities' header glow (9 Dec), built like Home's: a pale lime ground, lime glowing
      from the top centre, yellow from the bottom left and a light on the right edge. Every step is 400
