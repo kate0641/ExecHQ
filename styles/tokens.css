@@ -112,6 +112,14 @@
   --color-image-read: var(--brand-green-200);
   --color-text-on-her-band: var(--brand-green-800);
   --color-border-her-band: var(--brand-green-400);
+  /* The Why it fits callout (10 Dec, was lime): blue and dark words on a light surface, yellow and
+     white on navy. Only the callout; lime stays for her own things (Core Strengths and the rest). */
+  --color-callout-surface: var(--brand-blue-100);
+  --color-callout-border: var(--brand-blue-400);
+  --color-callout-label: var(--color-eyebrow);
+  --color-callout-text: var(--color-text-primary);
+  --color-callout-label-on-inverse: var(--color-headline-on-inverse);
+  --color-callout-text-on-inverse: var(--brand-white);
   --color-question-line: var(--brand-green-500);
   --color-her-halo: color-mix(in srgb, var(--brand-green-200) 25%, transparent);
   --surface-her-day: radial-gradient(circle at 35% 30% in oklab, var(--brand-yellow-300) 0%, var(--brand-green-300) 55%, var(--brand-blue-300) 100%);
