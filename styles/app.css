@@ -36569,3 +36569,13 @@ ol.who-box__numbered {
   align-self: flex-start;
   transform: rotate(90deg);
 }
+
+/* Where she is now on the Body role, plain, as the lead-in; the serif and the yellow are kept for
+   where she's going, the line that matters most (9 Dec). */
+.mvp-presence .presence-head .north-star .ns-statement__line:not(.ns-statement__line--ahead) {
+  font-family: var(--type-body-font);
+  font-size: var(--type-body-size);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-leading);
+  letter-spacing: var(--type-body-tracking);
+}
