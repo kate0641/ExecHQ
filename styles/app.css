@@ -36669,3 +36669,9 @@ ol.who-box__numbered {
   align-self: flex-start;
   margin-block-start: var(--space-2xs);
 }
+
+/* A headline never sits at the body's own line spacing from the text under it, or it reads as the
+   paragraph's first line (10 Dec, typographic rule). Insights' title stands 12 clear of its line. */
+.efeed--mvp .ehome__head {
+  row-gap: var(--space-sm);
+}
