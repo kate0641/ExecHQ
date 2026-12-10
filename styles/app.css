@@ -36604,3 +36604,9 @@ ol.who-box__numbered {
 .eric-presence--mvp .who-box__source + .who-box__proofs {
   margin-block-start: var(--space-xs);
 }
+
+/* The win note sits inside Home's block of colour, at its top, in the green success note style.
+   The block's own gap spaces it from the greeting. */
+.ehome--glow .ehome__note {
+  margin-block-end: 0;
+}

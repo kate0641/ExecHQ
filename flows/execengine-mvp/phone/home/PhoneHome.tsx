@@ -83,9 +83,10 @@ export function HomeToday() {
 
   return (
     <div className={desk ? "ehome ehome--mvp ehome--desk" : "ehome ehome--mvp ehome--glow"} key={day}>
-      <WinNote moves={today.moves} onAdd={addWin} />
-      {/* The greeting, the insight of the day and its link: one block of colour on the phone and tablet. */}
+      {/* The win note, the greeting, the insight of the day and its link: one block of colour on the
+          phone and tablet, so the note sits on the glow rather than above it. */}
       <div className="ehome__lead">
+        <WinNote moves={today.moves} onAdd={addWin} />
         <header className="ehome__head">
           <h1 className="ehome__greeting">{today.greeting}</h1>
           <p className="ehome__on-tap">{today.note ?? C.onTap}</p>
@@ -244,7 +245,7 @@ function WinNote({ moves, onAdd }: { moves: readonly Move[]; onAdd: (win: WinMov
   return (
     <PageNote
       className="ehome__note"
-      tone="win"
+      tone="success"
       icon={MOVE_LOOK.win.icon}
       title={win.title}
       body={win.body}
