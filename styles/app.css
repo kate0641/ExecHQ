@@ -34043,11 +34043,15 @@ ul.ewr-tiles {
 /* ExecEngine MVP: under her Positioning Statement, her role today at the top left, the role she
    is aiming for at the bottom right, and a dotted road between them with one loop in the middle.
    No place on the road. It draws itself in as the page opens. */
+/* Her statement on the Editorial role (10 Dec), the same as the Insight of the day's quote: 22 on
+   the phone, 28 wider. */
 .ns-statement {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: var(--text-lg);
-  line-height: var(--leading-snug);
+  font-family: var(--type-editorial-font);
+  font-size: var(--type-editorial-size);
+  font-weight: var(--type-editorial-weight);
+  line-height: var(--type-editorial-leading);
+  letter-spacing: var(--type-editorial-tracking);
 }
 
 /* Each sentence of her statement on its own line, a paragraph's gap apart. */
