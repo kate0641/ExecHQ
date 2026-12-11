@@ -602,6 +602,7 @@
   --space-between-cards: var(--space-sm);
   --space-between-sections: var(--space-xl); /* 32px */
   --space-card-padding: var(--space-md);
+  --action-card-band: 9rem;                 /* 144px: the large action card's picture band */
   --space-feature-padding: var(--space-md-lg);  /* inside a feature card, which holds more */
   --space-eyebrow-title: var(--space-2xs); /* an eyebrow to the title under it */
   --space-title-copy: var(--space-xs);     /* a title to the copy under it */

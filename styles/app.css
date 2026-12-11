@@ -36719,3 +36719,228 @@ ol.who-box__numbered {
 .eprof--mvp > .ehome__head {
   row-gap: var(--space-sm);
 }
+
+/* Action card (10 Dec): one card for everything she can act on, at three sizes. The size sets the
+   padding, title size and which parts show; the order never changes. Large: picture band with a
+   folder tab, 18 title, 44 button, shadow. Medium and compact: the kind's 4px line down the left,
+   a dot and word for the label, 16 title, 36 button. One spacing at every size: 16 inside, 8
+   between parts, 16 above the foot. */
+.action-card {
+  --ac-kind: var(--color-border);
+  --ac-band: var(--color-image-event);
+  --ac-band-ink: var(--color-text-secondary);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--border-thin);
+  border-radius: var(--radius-card);
+  inline-size: 100%;
+  background-color: var(--color-surface-raised);
+  color: var(--color-text-primary);
+}
+
+.action-card--large {
+  box-shadow: var(--shadow-md);
+}
+
+/* The kind's colour: the band when there is one, otherwise the line. Drawn inside the corner. */
+.action-card--medium,
+.action-card--compact {
+  box-shadow: inset var(--space-2xs) 0 0 var(--ac-kind);
+}
+
+.action-card--kind-read { --ac-kind: var(--color-kind-read); --ac-band: var(--color-image-read); }
+.action-card--kind-pitch { --ac-kind: var(--color-kind-pitch); --ac-band: var(--color-image-event); }
+.action-card--kind-post { --ac-kind: var(--color-kind-post); --ac-band: var(--color-image-read); }
+.action-card--kind-attend { --ac-kind: var(--color-kind-attend); --ac-band: var(--color-image-event); }
+.action-card--kind-check-in {
+  --ac-kind: var(--color-surface-inverse);
+  --ac-band: var(--color-surface-inverse);
+  --ac-band-ink: var(--color-accent-on-inverse);
+}
+.action-card--kind-signals { --ac-kind: var(--color-image-read); --ac-band: var(--color-image-read); }
+.action-card--kind-deadline { --ac-kind: var(--color-image-article); --ac-band: var(--color-image-article); }
+.action-card--kind-follow-up { --ac-kind: var(--color-image-event); --ac-band: var(--color-image-event); }
+.action-card--kind-review { --ac-kind: var(--color-image-event); --ac-band: var(--color-image-event); }
+.action-card--kind-win { --ac-kind: var(--color-image-podcast); --ac-band: var(--color-image-podcast); }
+
+.action-card__band {
+  position: relative;
+  display: grid;
+  place-items: center;
+  block-size: var(--action-card-band);
+  background-color: var(--ac-band);
+  color: var(--ac-band-ink);
+}
+
+/* The folder tab: rising from the card's white into the band's foot, its words at the title's
+   16 inset, its right side sloping down into the card. */
+.action-card__tab {
+  position: absolute;
+  inset: auto auto calc(var(--border-width-thin) * -1) 0;
+  margin: 0;
+  padding: var(--space-xs) calc(var(--space-sm) + var(--space-md)) var(--border-width-thin) var(--space-md);
+  background-color: var(--color-surface-raised);
+  clip-path: polygon(0 0, calc(100% - var(--space-md)) 0, 100% 100%, 0 100%);
+}
+
+.action-card__in {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+}
+
+.action-card--medium > .action-card__in,
+.action-card--compact > .action-card__in {
+  padding-inline-start: calc(var(--space-md) + var(--space-2xs));
+}
+
+.action-card__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.action-card__dot {
+  flex: none;
+  inline-size: var(--space-xs);
+  block-size: var(--space-xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--ac-kind);
+}
+
+/* The label row: the type in ink, then notices (match, time left) after a dot in the one blue. */
+.action-card__label,
+.action-card__tab {
+  font-family: var(--type-eyebrow-font);
+  font-size: var(--type-eyebrow-size);
+  font-weight: var(--type-eyebrow-weight);
+  line-height: var(--type-eyebrow-leading);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+}
+
+.action-card__label {
+  flex: 1;
+  margin: 0;
+}
+
+.action-card__type {
+  color: var(--color-text-primary);
+}
+
+.action-card__notice {
+  color: var(--color-text-label);
+  white-space: nowrap;
+}
+
+.action-card__notice::before {
+  content: " · " / "";
+}
+
+/* Save: the bookmark alone, navy, with the full 44 tap area; at the band's top right on large. */
+.action-card__save {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--button-target);
+  block-size: var(--button-target);
+  margin: calc((var(--button-target) - var(--type-eyebrow-size) * var(--type-eyebrow-leading)) / -2) calc(var(--space-sm) * -1) calc((var(--button-target) - var(--type-eyebrow-size) * var(--type-eyebrow-leading)) / -2) 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-action-strong);
+  cursor: pointer;
+}
+
+.action-card__band > .action-card__save {
+  position: absolute;
+  inset-block-start: var(--space-xs);
+  inset-inline-end: var(--space-xs);
+  margin: 0;
+}
+
+.action-card--kind-check-in .action-card__band > .action-card__save {
+  color: var(--color-text-inverse);
+}
+
+.action-card__save[aria-pressed="true"] path {
+  fill: currentColor;
+}
+
+.action-card__save:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: calc(var(--focus-ring-offset) * -1);
+}
+
+.action-card__title {
+  margin: 0;
+  font-family: var(--type-card-title-font);
+  font-size: var(--type-card-title-size);
+  font-weight: var(--type-card-title-weight);
+  line-height: var(--type-card-title-leading);
+  letter-spacing: var(--type-card-title-tracking);
+}
+
+.action-card--large .action-card__title {
+  font-size: var(--text-lg);
+}
+
+.action-card__body {
+  margin: 0;
+  font-family: var(--type-body-sm-font);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-leading);
+}
+
+.action-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-text-secondary);
+}
+
+.action-card__details li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.action-card__details svg {
+  flex: none;
+}
+
+/* The foot: 16 above it, the link or "Why it fits" at the left, the one button at the right. */
+.action-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-xs) var(--space-sm);
+  margin-block-start: auto;
+  padding-block-start: var(--space-xs);
+}
+
+.action-card__foot > :first-child:not(.btn) {
+  margin-inline-end: auto;
+}
+
+.action-card__foot > .action-card__why--fold[open] {
+  flex-basis: 100%;
+}
+
+/* Folded in the foot, "Why it fits" is a disclosure label, not a box. */
+.action-card__why--fold:not([open]) {
+  padding: 0;
+  border: 0;
+  background: none;
+}
