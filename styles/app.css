@@ -22052,8 +22052,7 @@ ul.who-box__bullets {
   outline-offset: var(--focus-ring-offset);
 }
 
-.feed-card__why,
-.insight-card__why {
+.feed-card__why {
   margin: 0;
   padding: var(--space-xs) var(--space-sm);
   border-inline-start: var(--border-width-thick) solid var(--color-callout-border);
@@ -22065,8 +22064,7 @@ ul.who-box__bullets {
   line-height: var(--type-body-sm-leading);
 }
 
-.feed-card__why b,
-.insight-card__why b {
+.feed-card__why b {
   display: block;
   font-family: var(--type-eyebrow-font);
   font-size: var(--type-eyebrow-size);
@@ -30886,66 +30884,21 @@ ul.north__upload {
   justify-content: flex-end;
 }
 
-/* The insight of the day on Home: a light card in the family of Your Next Moves, not a dark band.
-   A tile for what it is, the quote cut to two lines, and Read it at the bottom right. */
+/* The insight of the day (InsightOfDay), on navy, final 10 Dec. Stacked (the phone and tablet):
+   centred from the lightbulb down to Read it, Why it fits under a hairline at the foot. Wide (the
+   desktop): the label, quote and Read it on the left, Why it fits in its own column. Inset: inside a
+   navy block that already carries the colour (Home's top on the phone), no surface of its own. */
 .insight-card {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: var(--space-md);
-  align-items: start;
-  padding: var(--space-card-padding);
-  border: var(--border-width-thin) solid var(--color-border);
+  padding: var(--space-xl) var(--space-card-padding);
   border-radius: var(--radius-card);
-  background-color: var(--color-surface-raised);
+  background: var(--color-insight-surface);
+  color: var(--color-insight-text);
 }
 
-.insight-card__tile {
-  display: grid;
-  place-items: center;
-  inline-size: calc(var(--space-2xl) + var(--space-lg));
-  block-size: calc(var(--space-2xl) + var(--space-lg));
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface-feature);
-  color: var(--color-action-strong);
-}
-
-/* On the phone the tile sits small beside the label, and the quote takes the card's full width. */
-[data-viewport="mobile"] .insight-card {
-  grid-template-areas: "tile eyebrow" "quote quote" "why why" "actions actions";
-  gap: var(--space-xs) var(--space-sm);
-  align-items: center;
-}
-
-[data-viewport="mobile"] .insight-card__body {
-  display: contents;
-}
-
-[data-viewport="mobile"] .insight-card__tile {
-  grid-area: tile;
-  inline-size: var(--space-xl);
-  block-size: var(--space-xl);
-  border-radius: var(--radius-sm);
-}
-
-[data-viewport="mobile"] .insight-card__tile svg {
-  inline-size: var(--space-md);
-  block-size: var(--space-md);
-}
-
-[data-viewport="mobile"] .insight-card__eyebrow {
-  grid-area: eyebrow;
-}
-
-[data-viewport="mobile"] .insight-card__quote {
-  grid-area: quote;
-}
-
-[data-viewport="mobile"] .insight-card__why {
-  grid-area: why;
-}
-
-[data-viewport="mobile"] .insight-card__actions {
-  grid-area: actions;
+.insight-card--inset {
+  padding: 0;
+  border-radius: 0;
+  background: none;
 }
 
 .insight-card__body {
@@ -30954,10 +30907,12 @@ ul.north__upload {
   gap: var(--space-xs);
 }
 
+/* The lightbulb above the label, centred, 8px over it. */
 .insight-card__eyebrow {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: var(--space-3xs);
+  gap: var(--space-xs);
   margin: 0;
   font-family: var(--type-eyebrow-font);
   font-size: var(--type-eyebrow-size);
@@ -30965,45 +30920,128 @@ ul.north__upload {
   line-height: var(--type-eyebrow-leading);
   letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--color-text-label);
+  color: var(--color-insight-text);
 }
 
+/* The lightbulb in the nav's dawn disc: the same 40px circle and gradient, its icon at 20px. */
+.insight-card__disc {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-tool-chip);
+  color: var(--color-text-primary);
+}
+
+/* 24px from the label down to the headline; 16px from it to the source line. The whole passage,
+   never cut short. */
 .insight-card__quote {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3xs);
-  margin: 0;
+  gap: var(--space-md);
+  margin: calc(var(--space-lg) - var(--space-xs)) 0 0;
+  text-align: center;
 }
 
-/* The whole passage, never cut short. */
 .insight-card__quote blockquote {
   margin: 0;
   font-family: var(--type-editorial-font);
-  font-size: var(--type-editorial-size-md);
+  font-size: var(--type-editorial-size);
   font-weight: var(--type-editorial-weight);
   line-height: var(--type-editorial-leading);
   letter-spacing: var(--type-editorial-tracking);
+  color: var(--color-insight-headline);
 }
 
 .insight-card__quote figcaption {
   font-family: var(--type-body-sm-font);
   font-size: var(--type-body-sm-size);
   line-height: var(--type-body-sm-leading);
-  color: var(--color-text-secondary);
+  color: var(--color-insight-text);
 }
 
 .insight-card__quote cite {
   font-style: normal;
 }
 
-/* Read it, Listen or Watch at the card's bottom right. */
+/* Read it, Listen or Watch: the one yellow action, its own group 24px under the source line. */
 .insight-card__actions {
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
+  margin-block-start: calc(var(--space-before-actions) - var(--space-xs));
 }
 
 .insight-card__take {
   flex: none;
+}
+
+/* Why it fits at the foot, after Read it: 20px either side of the hairline, 8px from its label. */
+.insight-card__why {
+  order: 1;
+  margin: calc(var(--space-divided-item) - var(--space-xs)) 0 0;
+  padding: var(--space-divided-item) 0 0;
+  border-block-start: var(--border-width-thin) solid var(--color-insight-divider);
+  font-family: var(--type-body-sm-font);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-leading);
+  color: var(--color-callout-text-on-inverse);
+}
+
+.insight-card__why b {
+  display: block;
+  margin-block-end: var(--space-xs);
+  font-family: var(--type-eyebrow-font);
+  font-size: var(--type-eyebrow-size);
+  font-weight: var(--type-eyebrow-weight);
+  line-height: var(--type-eyebrow-leading);
+  letter-spacing: var(--type-eyebrow-tracking);
+  text-transform: uppercase;
+  color: var(--color-callout-label-on-inverse);
+}
+
+/* Wide: everything reads from the left, Why it fits beside it behind a hairline. */
+.insight-card--wide {
+  padding: var(--space-xl);
+}
+
+.insight-card--wide .insight-card__body {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-areas: "eyebrow why" "quote why" "actions why";
+  grid-template-rows: auto auto 1fr;
+  gap: var(--space-md) var(--space-2xl);
+}
+
+.insight-card--wide .insight-card__eyebrow {
+  grid-area: eyebrow;
+  flex-direction: row;
+  gap: var(--space-sm);
+}
+
+.insight-card--wide .insight-card__quote {
+  grid-area: quote;
+  margin: 0;
+  text-align: start;
+}
+
+.insight-card--wide .insight-card__quote blockquote {
+  font-size: var(--text-2xl);
+}
+
+.insight-card--wide .insight-card__actions {
+  grid-area: actions;
+  align-self: end;
+  justify-content: flex-start;
+  margin: 0;
+}
+
+.insight-card--wide .insight-card__why {
+  grid-area: why;
+  margin: 0;
+  padding: 0 0 0 var(--space-2xl);
+  border-block-start: 0;
+  border-inline-start: var(--border-width-thin) solid var(--color-insight-divider);
 }
 
 .ehome__insight-more {
@@ -31059,135 +31097,8 @@ ul.north__upload {
   color: var(--color-insight-headline);
 }
 
-.ehome--glow .insight-card {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-}
-
-/* No book tile: the label alone heads the insight. */
-.ehome--glow .insight-card {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-[data-viewport="mobile"] .ehome--glow .insight-card {
-  grid-template-areas: "eyebrow" "quote" "actions" "why";
-}
-
-/* From the greeting down to Read it, everything is centred; Why it fits and View more insights
-   below stay left. */
-/* The lightbulb sits above the label, centred, 8px over it. */
-.ehome--glow .insight-card__eyebrow {
-  flex-direction: column;
-  justify-content: center;
-  gap: var(--space-xs);
-}
-
-/* The lightbulb's holder: nothing of its own on the card. */
-.insight-card__disc {
-  display: inline-flex;
-}
-
-/* On Home's navy block the lightbulb sits in the nav's dawn disc (10 Dec), the same 40px circle and
-   gradient as the section icons in the nav, with its icon at the nav's 20px. */
-.ehome--glow .insight-card__disc {
-  display: grid;
-  place-items: center;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
-  border-radius: var(--radius-pill);
-  background: var(--gradient-tool-chip);
-  color: var(--color-text-primary);
-}
-
-.ehome--glow .insight-card__disc svg {
-  inline-size: var(--space-md-lg);
-  block-size: var(--space-md-lg);
-}
-
-.ehome--glow .insight-card__quote {
-  text-align: center;
-}
-
-.ehome--glow .insight-card__actions {
-  justify-content: center;
-}
-
-/* Read it sits under the source line, before Why it fits, its own group: 24px above it. The
-   tablet's insight is a column, so the same order comes from order there. */
-.ehome--glow .insight-card__actions {
-  margin-block-start: calc(var(--space-before-actions) - var(--space-xs));
-}
-
-.ehome--glow .insight-card__why {
-  order: 1;
-}
-
-.ehome--glow .insight-card__tile {
-  display: none;
-}
-
-/* The label and the quote read as one; the source line stands a step apart below. */
-/* 24px from the label down to the headline (10 Dec, was 16), so the label stands apart; 16px below
-   it to the source line (the card's 8px row gap plus the rest). */
-.ehome--glow .insight-card__quote {
-  gap: var(--space-md);
-  margin-block-start: calc(var(--space-lg) - var(--space-xs));
-}
-
-.ehome--glow .insight-card__quote blockquote {
-  font-size: var(--type-editorial-size);
-  color: var(--color-insight-headline);
-}
-
-.ehome--glow .insight-card__eyebrow,
-.ehome--glow .insight-card__quote figcaption,
-.ehome--glow .insight-card__why,
-.ehome--glow .insight-card__why b,
 .ehome--glow .ehome__insight-more {
   color: var(--color-insight-text);
-}
-
-/* Read it on navy is the one yellow action, the primary button's colours. */
-.ehome--glow .insight-card__take {
-  border-color: var(--color-action);
-  background-color: var(--color-action);
-  color: var(--color-text-on-action);
-}
-
-.ehome--glow .insight-card__take:hover {
-  border-color: var(--color-action-hover);
-  background-color: var(--color-action-hover);
-}
-
-.ehome--glow .insight-card__take:active {
-  border-color: var(--color-action-active);
-  background-color: var(--color-action-active);
-}
-
-/* Why it fits on the navy: the callout's yellow label and white words. */
-.ehome--glow .insight-card__why {
-  color: var(--color-callout-text-on-inverse);
-}
-
-.ehome--glow .insight-card__why b {
-  color: var(--color-callout-label-on-inverse);
-}
-
-/* Why it fits on Home: 8px from its label to the reason, as on the moves below. */
-.ehome--glow .insight-card__why b {
-  margin-block-end: var(--space-xs);
-}
-
-.ehome--glow .insight-card__why {
-  /* 20px either side of the divider, the hairline-row spacing (with the 8px row gap above). */
-  margin-top: calc(var(--space-divided-item) - var(--space-xs));
-  padding: var(--space-divided-item) 0 0;
-  border: 0;
-  border-top: var(--border-width-thin) solid var(--color-insight-divider);
-  border-radius: 0;
-  background: none;
 }
 
 /* Read it, Listen or Watch: the same button as Read it on Insights, at the right. */
@@ -36860,53 +36771,6 @@ ol.who-box__numbered {
   font-size: var(--type-body-size);
   line-height: var(--type-body-leading);
   color: var(--color-text-secondary);
-}
-
-.ehome--desk.ehome--glow .insight-card {
-  padding: var(--space-xl);
-  border-radius: var(--radius-card);
-  background: var(--color-insight-surface);
-  color: var(--color-insight-text);
-}
-
-.ehome--desk.ehome--glow .insight-card__body {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  grid-template-areas: "eyebrow why" "quote why" "actions why";
-  grid-template-rows: auto auto 1fr;
-  gap: var(--space-md) var(--space-2xl);
-}
-
-.ehome--desk.ehome--glow .insight-card__eyebrow {
-  grid-area: eyebrow;
-  flex-direction: row;
-  justify-content: flex-start;
-  gap: var(--space-sm);
-}
-
-.ehome--desk.ehome--glow .insight-card__quote {
-  grid-area: quote;
-  margin: 0;
-  text-align: start;
-}
-
-.ehome--desk.ehome--glow .insight-card__quote blockquote {
-  font-size: var(--text-2xl);
-}
-
-.ehome--desk.ehome--glow .insight-card__actions {
-  grid-area: actions;
-  align-self: end;
-  justify-content: flex-start;
-  margin: 0;
-}
-
-.ehome--desk.ehome--glow .insight-card__why {
-  grid-area: why;
-  margin: 0;
-  padding: 0 0 0 var(--space-2xl);
-  border-block-start: 0;
-  border-inline-start: var(--border-width-thin) solid var(--color-insight-divider);
 }
 
 /* View more insights on the stone, 16 under the card (the page's 32 gap, less 16). */

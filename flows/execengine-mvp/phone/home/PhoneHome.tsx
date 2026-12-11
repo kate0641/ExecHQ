@@ -94,6 +94,8 @@ export function HomeToday() {
           {...today.insight}
           why={{ label: C.insightWhy, text: today.insight.fit }}
           headingId="ehome-insight"
+          layout={desk ? "wide" : "stacked"}
+          inset={!desk}
           labels={{
             eyebrow: C.insightLabel,
             take: C.take[today.insight.medium],
