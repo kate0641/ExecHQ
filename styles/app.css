@@ -36332,10 +36332,10 @@ ol.who-box__numbered {
   transform: none;
 }
 
-/* Measured to the letters: the footer line is the card's last text, 16 under the hairline and the
-   card's padding under it; trimmed both ways, the arrow centres on the capitals. */
-.mvp-presence .presence-head .ns-arrow .north-star__end {
-  text-box: trim-both cap alphabetic;
+/* The roles stacked, pin row, arrow, flag row (10 Dec): each row the height of its 16px icon, so the
+   three sit an even 8 apart, measured to the icons and the letters alike. */
+.mvp-presence .presence-head .ns-arrow .north-star__role {
+  line-height: var(--space-md);
 }
 
 /* --- PRESENCE STATEMENT CARD, LEFT-ALIGNED (9 Dec) ---
@@ -36369,7 +36369,7 @@ ol.who-box__numbered {
 }
 
 .mvp-presence .presence-head .ns-arrow > .north-star__end {
-  display: block;
+  display: flex;
   text-align: start;
 }
 
