@@ -83,13 +83,17 @@ interface StatementArrowProps {
   labels: { today: string; headed: string; noToday: string; noHeaded: string };
 }
 
-/** Her role today, an arrow, and the role she is aiming for. Today comes first, read aloud too. */
+/** Her role today with a pin (where she is), an arrow, and the role she is aiming for with a flag
+ *  (where she wants to go), both in white. Today comes first, read aloud too. */
 function StatementArrow({ today, headed, labels }: StatementArrowProps) {
   return (
     <div className="ns-arrow">
       <p className="north-star__end">
         <span className="who-box__label">{labels.today}</span>
-        <span className="north-star__role">{today || labels.noToday}</span>
+        <span className="north-star__role">
+          <Icon name="pin" size={16} />
+          {today || labels.noToday}
+        </span>
       </p>
       <span className="ns-arrow__icon" aria-hidden="true">
         <Icon name="arrow-right" size={24} />
@@ -97,7 +101,10 @@ function StatementArrow({ today, headed, labels }: StatementArrowProps) {
       <p className="north-star__end north-star__end--to">
         <span className="who-box__label">{labels.headed}</span>
         {headed ? (
-          <span className="north-star__role north-star__role--to">{headed}</span>
+          <span className="north-star__role north-star__role--to">
+            <Icon name="flag" size={16} />
+            {headed}
+          </span>
         ) : (
           <span className="who-box__detail">{labels.noHeaded}</span>
         )}

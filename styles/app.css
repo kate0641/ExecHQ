@@ -20716,7 +20716,19 @@ ul.li-shares {
 
 .north-star__role--to {
   font-size: var(--text-2xl);
-  color: var(--color-headline-on-inverse);
+}
+
+/* Her two roles in white (10 Dec), a pin by where she is and a flag by where she's going, the icon
+   centred on the first line. */
+.north-star__role {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-callout-text-on-inverse);
+}
+
+.north-star__role > svg {
+  flex: none;
 }
 
 .north-star__track {
@@ -35736,11 +35748,7 @@ body > .success-toast--fly {
   color: var(--color-eyebrow-on-inverse);
 }
 
-.mvp-presence .presence-head .north-star .north-star__role {
-  color: var(--color-text-inverse);
-}
-
-.mvp-presence .presence-head .north-star :is(.ns-statement, .north-star__role--to) {
+.mvp-presence .presence-head .north-star .ns-statement {
   color: var(--color-headline-on-inverse);
 }
 
@@ -36313,6 +36321,10 @@ ol.who-box__numbered {
   font-weight: var(--weight-regular);
   line-height: var(--leading-normal);
   color: var(--color-text-inverse-muted);
+}
+
+.mvp-presence .presence-head .north-star :is(.north-star__role, .north-star__role--to) {
+  color: var(--color-callout-text-on-inverse);
 }
 
 .mvp-presence .presence-head .ns-arrow__icon {
