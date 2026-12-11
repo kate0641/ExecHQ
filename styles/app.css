@@ -35711,8 +35711,8 @@ body > .success-toast--fly {
 }
 
 
-/* Presence & Signal Data's header (9 Dec): the title in the page's glow, as Insights' and the
-   Workshop's; the Positioning Statement under it in a light blue card, centred. */
+/* Presence & Signal Data's header: the title in yellow on a navy band (10 Dec, was a glow); the
+   Positioning Statement under it in its navy card. */
 .mvp-presence .presence-head {
   display: flex;
   flex-direction: column;
@@ -35724,11 +35724,8 @@ body > .success-toast--fly {
   align-self: stretch;
   margin: calc(var(--space-screen-top) * -2) calc(var(--space-screen-side) * -1) 0;
   padding: calc(var(--space-screen-top) * 1.5) var(--space-screen-side) var(--space-lg);
-  background:
-    radial-gradient(ellipse 60% 80% at 15% 0%, var(--color-presence-glow-sky), transparent 75%),
-    radial-gradient(ellipse 90% 110% at 100% 100%, var(--color-presence-glow-her), transparent 72%),
-    radial-gradient(ellipse 45% 55% at 60% 10%, var(--color-presence-glow-light), transparent 80%),
-    var(--color-presence-glow);
+  background-color: var(--color-surface-inverse);
+  color: var(--color-accent-on-inverse);
 }
 
 /* The statement in a navy card (9 Dec), the page's one Strong card: her sentence and where she's
