@@ -234,23 +234,6 @@
   --color-ring-complete-deep: var(--brand-blue-300);
   --color-ring-complete-light: var(--brand-white);
 
-  /* Insight of the day's glow, the colour behind the top of Home on the phone: peach, an orange
-     glow at the top left, blue at the bottom right and a pale light at the bottom left. Every step
-     is 400 or lighter, so its words stay near-black (7.5:1 at the darkest point). */
-  --color-insight-glow: var(--brand-orange-200);
-  --color-insight-glow-warm: var(--brand-orange-400);
-  --color-insight-glow-warm-soft: var(--brand-orange-300);
-  --color-insight-glow-cool: var(--brand-blue-400);
-  --color-insight-glow-light: var(--brand-white);
-  /* The peach glow above, whole, kept as one gradient so it can come back (set aside 10 Dec for
-     navy). To use it again: .ehome--glow .ehome__lead { background: var(--gradient-insight-peach); }
-     and set the words on it back to near-black. */
-  --gradient-insight-peach:
-    radial-gradient(ellipse 55% 70% at 0% 0%, var(--color-insight-glow-warm), transparent 75%),
-    radial-gradient(ellipse 80% 90% at 10% 30%, var(--color-insight-glow-warm-soft), transparent 75%),
-    radial-gradient(ellipse 65% 80% at 100% 100%, var(--color-insight-glow-cool), transparent 75%),
-    radial-gradient(ellipse 50% 55% at 15% 100%, var(--color-insight-glow-light), transparent 85%),
-    var(--color-insight-glow);
   /* The top of Home on navy (10 Dec): the insight is the yellow headline, every other word white. */
   --color-insight-surface: var(--color-surface-inverse);
   --color-insight-headline: var(--color-headline-on-inverse);

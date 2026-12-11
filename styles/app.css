@@ -31116,7 +31116,7 @@ ul.north__upload {
   gap: var(--space-between-sections);
   margin: calc(var(--space-screen-top) * -2) calc(var(--space-screen-side) * -1) 0;
   padding: var(--space-screen-top) var(--space-screen-side) var(--space-xl);
-  /* Navy since 10 Dec; the peach glow is kept whole as --gradient-insight-peach. */
+  /* Navy, final since 10 Dec. */
   background: var(--color-insight-surface);
   color: var(--color-insight-text);
 }
