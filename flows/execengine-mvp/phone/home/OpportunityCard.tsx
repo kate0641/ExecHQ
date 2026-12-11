@@ -97,9 +97,9 @@ function useSave(o: Opportunity): NonNullable<ActionCardProps["save"]> {
 }
 
 /**
- * An opportunity as an action card: large on Home's Next Moves (its picture, the tab with Top Move
- * or the kind and its match, why it fits open, More details and the button at the foot), medium in
- * the Insights feed (the kind line, why it fits folded with More details inside it).
+ * An opportunity as an action card: large on Home's Next Moves (its picture over the kind's
+ * divider, Top Move or the kind and its match), medium in the Insights feed (the kind line). Both
+ * show why it fits open, then More details and the button at the foot.
  */
 export function OpportunityCard({
   o,

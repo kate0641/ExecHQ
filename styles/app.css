@@ -36721,10 +36721,11 @@ ol.who-box__numbered {
 }
 
 /* Action card (10 Dec): one card for everything she can act on, at three sizes. The size sets the
-   padding, title size and which parts show; the order never changes. Large: picture band with a
-   folder tab, 18 title, 44 button, shadow. Medium and compact: the kind's 4px line down the left,
-   a dot and word for the label, 16 title, 36 button. One spacing at every size: 16 inside, 8
-   between parts, 16 above the foot. */
+   padding, title size and which parts show; the order never changes. Every size has the same body:
+   a dot and word for the label, the title, details, Why it fits in plain type, the foot. Large adds
+   the picture band with the kind's colour as a 4px divider under it, an 18 title, a 44 button and
+   a shadow; medium and compact draw the kind's colour as a 4px line down the left and use a 36
+   button. Spacing: 16 inside, 8 between parts, 16 before Why it fits, 24 before the foot. */
 .action-card {
   --ac-kind: var(--color-border);
   --ac-band: var(--color-image-event);
@@ -36770,19 +36771,9 @@ ol.who-box__numbered {
   display: grid;
   place-items: center;
   block-size: var(--action-card-band);
+  border-block-end: var(--space-2xs) solid var(--ac-kind);
   background-color: var(--ac-band);
   color: var(--ac-band-ink);
-}
-
-/* The folder tab: 32 tall, rising from the card's white into the band's foot, its words at the
-   title's 16 inset, its right side a 24 slope down into the card. */
-.action-card__tab {
-  position: absolute;
-  inset: auto auto calc(var(--border-width-thin) * -1) 0;
-  margin: 0;
-  padding: calc((var(--space-xl) - 1lh) / 2) calc(var(--space-md) + var(--space-lg)) calc((var(--space-xl) - 1lh) / 2) var(--space-md);
-  background-color: var(--color-surface-raised);
-  clip-path: polygon(0 0, calc(100% - var(--space-lg)) 0, 100% 100%, 0 100%);
 }
 
 .action-card__in {
@@ -36815,8 +36806,7 @@ ol.who-box__numbered {
 }
 
 /* The label row: the type in ink, then notices (match, time left) after a dot in the one blue. */
-.action-card__label,
-.action-card__tab {
+.action-card__label {
   font-family: var(--type-eyebrow-font);
   font-size: var(--type-eyebrow-size);
   font-weight: var(--type-eyebrow-weight);
@@ -36857,15 +36847,6 @@ ol.who-box__numbered {
   background: transparent;
   color: var(--color-action-strong);
   cursor: pointer;
-}
-
-/* On the band, the bookmark sits on a 44 white circle at the top right. */
-.action-card__band > .action-card__save {
-  position: absolute;
-  inset-block-start: var(--space-md);
-  inset-inline-end: var(--space-md);
-  margin: 0;
-  background-color: var(--color-surface-raised);
 }
 
 .action-card__save[aria-pressed="true"] path {
@@ -36921,13 +36902,22 @@ ol.who-box__numbered {
   margin-block-start: calc((1lh - var(--space-md)) / 2);
 }
 
-/* Why it fits, open on large: 12 inside, a 4 bar, small corners. */
-.action-card__why:not(.action-card__why--fold) {
-  padding: var(--space-sm);
-  border-inline-start-width: var(--space-2xs);
+/* Why it fits, open on large and medium: plain type, no box or bar (this week's style, as on
+   Home's moves); its blue label 8 above the reason, 16 below the details. */
+.action-card .action-card__why {
+  margin-block: var(--space-xs) 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
 }
 
-/* The foot: 16 above it, the link or "Why it fits" at the left, the one button at the right. */
+.action-card .action-card__why b {
+  margin-block-end: var(--space-xs);
+}
+
+/* The foot: 24 above it (--space-before-actions, the 8 gap plus 16), the link at the left, the
+   one button at the right. */
 .action-card__foot {
   display: flex;
   flex-wrap: wrap;
@@ -36935,7 +36925,15 @@ ol.who-box__numbered {
   justify-content: flex-start;
   gap: var(--space-xs) var(--space-sm);
   margin-block-start: auto;
-  padding-block-start: var(--space-xs);
+  padding-block-start: calc(var(--space-before-actions) - var(--space-xs));
+}
+
+/* The link keeps its look and place but takes a 44-tall tap area. */
+.action-card__secondary .link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--button-target);
+  margin-block: calc((var(--button-target) - 1lh) / -2);
 }
 
 .action-card__foot > .btn {
@@ -36950,26 +36948,11 @@ ol.who-box__numbered {
   font-weight: var(--weight-semibold);
 }
 
-.action-card__foot > .action-card__why--fold[open] {
-  flex-basis: 100%;
-}
-
-/* Folded in the foot, "Why it fits" is a disclosure label, not a box. */
-.action-card__why--fold:not([open]) {
-  padding: 0;
-  border: 0;
-  background: none;
-}
-
-/* A real picture fills the band; the tab and Save sit over it. */
+/* A real picture fills the band. */
 .action-card__band > .action-card__picture {
   position: absolute;
   inset: 0;
   aspect-ratio: auto;
-}
-
-.action-card__why-more {
-  margin: var(--space-xs) 0 0;
 }
 
 /* A list of action cards stacks them; the list's own gap role (list-gap--cards) spaces them. */
@@ -36979,9 +36962,4 @@ ol.who-box__numbered {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-/* Folded in the foot, "Why it fits" keeps the foot's own spacing, not the feed's 16 above a box. */
-.action-card__foot > .action-card__why {
-  margin: 0;
 }

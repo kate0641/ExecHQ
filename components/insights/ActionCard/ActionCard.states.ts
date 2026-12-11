@@ -25,7 +25,7 @@ export const actionCardStates = defineComponentStates({
   status: "draft",
   flows: ["execengine-mvp"],
   description:
-    "One card for everything she can act on, at three sizes: large (picture band and folder tab, Home's Next Moves), medium (kind line, Insights feed) and compact (kind line, one detail, lists). One spacing at every size: 16 inside, 8 between parts, 16 above the foot. The label row is the type in ink, then match and time left in the one blue for text. One yellow main button: 44 on large, 36 on the others. Replaces the content-card looks one screen at a time.",
+    "One card for everything she can act on, at three sizes: large (picture band over a 4px kind-colour divider, Home's Next Moves), medium (kind line, Insights feed) and compact (kind line, one detail, lists). Every size shares the body: dot and word, title, details, Why it fits open in plain type (off on compact), the foot. Spacing: 16 inside, 8 between parts, 16 before Why it fits, 24 before the foot. The label row is the type in ink, then match and time left in the one blue for text. One yellow main button: 44 on large, 36 on the others. Replaces the content-card looks one screen at a time.",
   component: ActionCard,
   notApplicable: {
     ...CONTROLS_INSIDE,
@@ -52,7 +52,7 @@ export const actionCardStates = defineComponentStates({
       },
     },
     {
-      label: "Large — a deadline, time left in the tab",
+      label: "Large — a deadline, time left in the label row",
       props: {
         as: "article" as const,
         size: "large" as const,
@@ -64,7 +64,7 @@ export const actionCardStates = defineComponentStates({
       },
     },
     {
-      label: "Medium — the Insights feed, why it fits folded in the foot",
+      label: "Medium — the Insights feed, why it fits open",
       props: { ...pitch, size: "medium" as const },
     },
     {

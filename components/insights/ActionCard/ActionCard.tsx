@@ -44,8 +44,9 @@ export interface ActionCardProps {
   /** `li` in a list of cards, `article` on its own. */
   as?: "article" | "li";
   className?: string;
-  /** Large: band and folder tab, 18 title, 44 button, shadow. Medium: dot and word, kind line,
-   *  why it fits folded, 36 button. Compact: as medium, one detail line, no match, save or why. */
+  /** Large: picture band over a 4px kind-colour divider, then medium's body; 18 title, 44 button,
+   *  shadow. Medium: dot and word, kind line down the left, 36 button. Compact: as medium, one
+   *  detail line, no match, save or why. */
   size: ActionCardSize;
   /** Sets the label's default word, the dot and kind-line colour, and the band's stand-in colour. */
   kind: ActionCardKind;
@@ -67,10 +68,9 @@ export interface ActionCardProps {
   body?: string;
   /** Up to three on large and medium; compact shows the first, the most urgent. */
   details?: readonly ActionCardDetail[];
-  /** The reason it fits. Open on large, folded in the foot on medium, off on compact. */
+  /** The reason it fits. Always open on large and medium (plain type, no box); off on compact. */
   why?: string;
-  /** The link at the foot's left: "More details", "Remove". On medium, "Why it fits" takes its
-   *  place and the link moves inside it, under the reason, so opening it shows the rest. */
+  /** The link at the foot's left: "More details", "Remove". Its tap area is 44 tall. */
   secondary?: ReactNode;
   /** The one main button, always yellow: 44 on large, 36 on medium and compact. */
   /** Left of the foot, before the link: a state such as "Done", with no button after it. */
@@ -155,8 +155,7 @@ export function ActionCard({
   const shownBody = large ? body : undefined;
   const keep = details?.find((d) => d.urgent) ?? details?.[0];
   const shownDetails = compact ? (keep ? [keep] : []) : details?.slice(0, 3);
-  const whyOpen = large && why ? why : undefined;
-  const whyFolded = size === "medium" && why ? why : undefined;
+  const whyOpen = !compact && why ? why : undefined;
 
   const notices = [shownMatch ? MATCH_LABEL[shownMatch] : null, timeLeft].filter(Boolean);
   const labelRow = (
@@ -239,18 +238,14 @@ export function ActionCard({
               <Icon name={icon ?? KIND_ICON[kind]} size={48} />
             </span>
           )}
-          <p className="action-card__tab">{labelRow}</p>
-          {saveButton}
         </div>
       ) : null}
       <div className="action-card__in">
-        {large ? null : (
-          <div className="action-card__top">
-            <span className="action-card__dot" aria-hidden="true" />
-            <p className="action-card__label">{labelRow}</p>
-            {saveButton}
-          </div>
-        )}
+        <div className="action-card__top">
+          <span className="action-card__dot" aria-hidden="true" />
+          <p className="action-card__label">{labelRow}</p>
+          {saveButton}
+        </div>
         <Heading className="action-card__title">{title}</Heading>
         {shownBody ? <p className="action-card__body">{shownBody}</p> : null}
         {shownDetails && shownDetails.length > 0 ? (
@@ -272,16 +267,7 @@ export function ActionCard({
         ) : null}
         <div className="action-card__foot">
           {status ? <span className="action-card__status">{status}</span> : null}
-          {whyFolded ? (
-            <details className="feed-card__why feed-card__why--fold action-card__why action-card__why--fold">
-              <summary>
-                <b>Why it fits</b>
-                <Icon name="chevron-down" size={16} className="feed-card__why-caret" />
-              </summary>
-              <p>{whyFolded}</p>
-              {secondary ? <p className="action-card__why-more">{secondary}</p> : null}
-            </details>
-          ) : secondary ? (
+          {secondary ? (
             <span className="action-card__secondary">{secondary}</span>
           ) : null}
           {mainButton}

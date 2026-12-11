@@ -125,8 +125,8 @@ export function InsightsFeed() {
 }
 
 /* Each pick is a medium action card (10 Dec): the kind's line and dot, the kind then its match on
- * the label row, Save at the top right, the title, up to three detail lines, then Why it fits folded
- * at the foot's left and the one button at its right. A pitch is the opportunity card at medium. */
+ * the label row, Save at the top right, the title, up to three detail lines, Why it fits open, then
+ * the foot: its link at the left and the one button at the right. A pitch is the opportunity card at medium. */
 
 function FeedRow({
   entry,
