@@ -36988,16 +36988,84 @@ ol.who-box__numbered {
   margin-block-start: var(--space-lg);
 }
 
-/* Home's navy block on the desktop (10 Dec): the phone's block, but held inside the page's content
-   column as a card at the card corners, not bled to the edges, so it clears the top bar and lines
-   up with the moves and Upcoming below. The quote keeps a reading width. */
+/* Home's top on the desktop (10 Dec, layout B): the phone's navy block would stretch, so on the
+   desktop it comes apart. The win note and the greeting sit on the stone page, the greeting as the
+   page title like the other desktop pages; only the Insight of the day is navy, a card with the
+   label, the quote and Read it on the left and Why it fits in its own column at the right, behind a
+   hairline. Everything reads from the left. View more insights follows on the stone. */
 .ehome--desk.ehome--glow .ehome__lead {
-  margin: 0;
+  display: contents;
+}
+
+.ehome--desk.ehome--glow .ehome__head {
+  align-items: flex-start;
+  gap: var(--space-xs);
+  text-align: start;
+}
+
+.ehome--desk.ehome--glow .ehome__greeting {
+  font-family: var(--type-title-font);
+  font-size: var(--type-title-size);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+  color: var(--color-text-primary);
+}
+
+.ehome--desk.ehome--glow .ehome__on-tap {
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-leading);
+  color: var(--color-text-secondary);
+}
+
+.ehome--desk.ehome--glow .insight-card {
   padding: var(--space-xl);
   border-radius: var(--radius-card);
+  background: var(--color-insight-surface);
+  color: var(--color-insight-text);
+}
+
+.ehome--desk.ehome--glow .insight-card__body {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-areas: "eyebrow why" "quote why" "actions why";
+  grid-template-rows: auto auto 1fr;
+  gap: var(--space-md) var(--space-2xl);
+}
+
+.ehome--desk.ehome--glow .insight-card__eyebrow {
+  grid-area: eyebrow;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: var(--space-sm);
+}
+
+.ehome--desk.ehome--glow .insight-card__quote {
+  grid-area: quote;
+  margin: 0;
+  text-align: start;
 }
 
 .ehome--desk.ehome--glow .insight-card__quote blockquote {
-  max-inline-size: var(--content-measure);
-  margin-inline: auto;
+  font-size: var(--text-2xl);
+}
+
+.ehome--desk.ehome--glow .insight-card__actions {
+  grid-area: actions;
+  align-self: end;
+  justify-content: flex-start;
+  margin: 0;
+}
+
+.ehome--desk.ehome--glow .insight-card__why {
+  grid-area: why;
+  margin: 0;
+  padding: 0 0 0 var(--space-2xl);
+  border-block-start: 0;
+  border-inline-start: var(--border-width-thin) solid var(--color-insight-divider);
+}
+
+/* View more insights on the stone, 16 under the card (the page's 32 gap, less 16). */
+.ehome--desk.ehome--glow .ehome__insight-more {
+  margin-block-start: calc(var(--space-md) - var(--space-xl));
+  color: var(--color-text-primary);
 }
