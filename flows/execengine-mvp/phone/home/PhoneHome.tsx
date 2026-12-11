@@ -79,9 +79,9 @@ export function HomeToday() {
   ));
 
   return (
-    <div className={desk ? "ehome ehome--mvp ehome--desk" : "ehome ehome--mvp ehome--glow"} key={day}>
-      {/* The win note, the greeting, the insight of the day and its link: one block of colour on the
-          phone and tablet, so the note sits on the glow rather than above it. */}
+    <div className={desk ? "ehome ehome--mvp ehome--desk ehome--glow" : "ehome ehome--mvp ehome--glow"} key={day}>
+      {/* The win note, the greeting, the insight of the day and its link: one navy block of colour on
+          every size (the desktop too, since 10 Dec), so the note sits on it rather than above it. */}
       <div className="ehome__lead">
         <WinNote moves={today.moves} onAdd={addWin} />
         <header className="ehome__head">

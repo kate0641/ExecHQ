@@ -36987,3 +36987,17 @@ ol.who-box__numbered {
 .insights-feed__day > .efeed__date + .insights-feed__list {
   margin-block-start: var(--space-lg);
 }
+
+/* Home's navy block on the desktop (10 Dec): the phone's block, but held inside the page's content
+   column as a card at the card corners, not bled to the edges, so it clears the top bar and lines
+   up with the moves and Upcoming below. The quote keeps a reading width. */
+.ehome--desk.ehome--glow .ehome__lead {
+  margin: 0;
+  padding: var(--space-xl);
+  border-radius: var(--radius-card);
+}
+
+.ehome--desk.ehome--glow .insight-card__quote blockquote {
+  max-inline-size: var(--content-measure);
+  margin-inline: auto;
+}
