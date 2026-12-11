@@ -217,7 +217,7 @@ samp {
   line-height: var(--type-eyebrow-leading);
   letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
 }
 
 .t-figure {
@@ -282,7 +282,7 @@ samp {
 }
 
 .card--action .profile-fact__label {
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
 }
 
 /* A card with the horizon line along its foot: the warmth of the tools row's chips without
@@ -786,7 +786,7 @@ button.link {
   line-height: var(--type-eyebrow-leading);
   letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
   white-space: nowrap;
 }
 
@@ -2545,7 +2545,7 @@ ul.chrome__nav-list {
   font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
 }
 
 .tour__title {
@@ -3281,7 +3281,7 @@ ol.concierge-list {
   letter-spacing: var(--type-eyebrow-tracking);
   margin: 0;
   text-transform: uppercase;
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
 }
 
 .home-card__readback {
@@ -3402,7 +3402,7 @@ ol.concierge-list {
   letter-spacing: var(--type-eyebrow-tracking);
   margin: 0;
   text-transform: uppercase;
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
 }
 
 .feature-card__head--inverse .feature-card__eyebrow {
@@ -4820,7 +4820,7 @@ ol.concierge-list {
 }
 
 .styleguide__icon--in-use .styleguide__icon-use {
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
 }
 
 .styleguide__icons--quiet .styleguide__icon {
@@ -7895,7 +7895,7 @@ ul.plan-option__signs {
   line-height: var(--type-eyebrow-leading);
   letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
 }
 
 .guide__title {
@@ -8041,7 +8041,7 @@ ul.plan-option__signs {
   --color-text-muted: var(--color-text-inverse-muted);
   --color-text-link: var(--color-text-inverse);
   --color-text-link-hover: var(--color-text-inverse);
-  --color-eyebrow: var(--color-eyebrow-on-inverse);
+  --color-text-label: var(--color-eyebrow-on-inverse);
   --color-border: var(--color-border-inverse);
   --color-border-subtle: var(--color-border-inverse);
   --color-focus: var(--color-focus-inverse);
@@ -8065,7 +8065,7 @@ ul.plan-option__signs {
   --color-text-muted: var(--light-text-muted);
   --color-text-link: var(--light-text-link);
   --color-text-link-hover: var(--light-text-link);
-  --color-eyebrow: var(--light-eyebrow);
+  --color-text-label: var(--light-eyebrow);
   --color-border: var(--light-border);
   --color-border-subtle: var(--light-border);
   --color-focus: var(--light-focus);
@@ -8152,7 +8152,7 @@ ul.plan-option__signs {
   --color-text-muted: var(--light-text-muted);
   --color-text-link: var(--light-text-link);
   --color-text-link-hover: var(--light-text-link);
-  --color-eyebrow: var(--light-eyebrow);
+  --color-text-label: var(--light-eyebrow);
   --color-border: var(--light-border);
   --color-border-subtle: var(--light-border);
   --color-focus: var(--light-focus);
@@ -9727,7 +9727,7 @@ button.device-keyboard__key {
   --color-text-muted: var(--color-text-on-progress-muted);
   --color-border: var(--color-border-progress);
   --color-border-subtle: var(--color-border-progress);
-  --color-eyebrow: var(--color-eyebrow-on-progress);
+  --color-text-label: var(--color-eyebrow-on-progress);
   background-color: var(--color-surface-progress);
 }
 
@@ -9892,7 +9892,7 @@ button.device-keyboard__key {
   line-height: var(--type-eyebrow-leading);
   letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
 }
 
 /* The date and the count are metadata, so they take the caption role. */
@@ -10648,7 +10648,7 @@ button.device-keyboard__key {
   --color-border: var(--color-border-progress);
   --color-border-subtle: var(--color-border-progress);
   --border-subtle: var(--border-width-thin) solid var(--color-border-progress);
-  --color-eyebrow: var(--color-eyebrow-on-progress);
+  --color-text-label: var(--color-eyebrow-on-progress);
   --color-focus: var(--color-focus-inverse);
   --focus-ring: var(--focus-ring-width) solid var(--color-focus-inverse);
   border-color: transparent;
@@ -10918,7 +10918,7 @@ button.device-keyboard__key {
   display: block;
   margin-bottom: var(--space-3xs);
   text-transform: uppercase;
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
 }
 
 .account-card__try {
@@ -10934,7 +10934,7 @@ button.device-keyboard__key {
   --color-text-muted: var(--color-text-inverse-muted);
   --color-border: var(--color-border-inverse);
   --color-border-subtle: var(--color-border-inverse);
-  --color-eyebrow: var(--color-accent-on-inverse);
+  --color-text-label: var(--color-accent-on-inverse);
   --color-focus: var(--color-focus-inverse);
   --focus-ring: var(--focus-ring-width) solid var(--color-focus-inverse);
   background-color: var(--color-surface-inverse);
@@ -11310,7 +11310,7 @@ ul.baseline-list__rows {
   letter-spacing: var(--type-eyebrow-tracking);
   margin: 0 0 0 var(--space-2xs);
   text-transform: uppercase;
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
 }
 
 .settings-group__rows {
@@ -11778,7 +11778,7 @@ ul.baseline-list__rows {
   --color-text-muted: var(--color-text-inverse-muted);
   --color-text-link: var(--color-text-inverse);
   --color-text-link-hover: var(--color-text-inverse);
-  --color-eyebrow: var(--color-eyebrow-on-inverse);
+  --color-text-label: var(--color-eyebrow-on-inverse);
   --color-border: var(--color-divider-on-inverse);
   --color-border-subtle: var(--color-divider-on-inverse);
   --color-focus: var(--color-focus-inverse);
@@ -11802,7 +11802,7 @@ ul.baseline-list__rows {
   --color-text-muted: var(--light-text-muted);
   --color-text-link: var(--light-text-link);
   --color-text-link-hover: var(--light-text-link);
-  --color-eyebrow: var(--light-eyebrow);
+  --color-text-label: var(--light-eyebrow);
   --color-border: var(--light-border);
   --color-border-subtle: var(--light-border);
   --color-focus: var(--light-focus);
@@ -14548,7 +14548,7 @@ ol.entry-drawer__rows {
   --color-text-muted: var(--color-text-inverse-muted);
   --color-text-link: var(--color-text-inverse);
   --color-text-link-hover: var(--color-text-inverse);
-  --color-eyebrow: var(--color-eyebrow-on-inverse);
+  --color-text-label: var(--color-eyebrow-on-inverse);
   --color-border: var(--color-border-inverse);
   --color-border-subtle: var(--color-border-inverse);
   --color-border-strong: var(--color-divider-on-inverse);
@@ -14704,7 +14704,7 @@ ol.entry-drawer__rows {
   font-weight: var(--type-eyebrow-weight);
   letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
 }
 
 .momentum__next-title {
@@ -14727,7 +14727,7 @@ ol.entry-drawer__rows {
 }
 
 .signals-page .momentum__card {
-  --color-eyebrow: var(--color-eyebrow-on-inverse);
+  --color-text-label: var(--color-eyebrow-on-inverse);
 }
 
 .signals-page .momentum__card .day-circles__dot.is-today:not(.is-on) {
@@ -14797,7 +14797,7 @@ ol.entry-drawer__rows {
   font-size: var(--type-eyebrow-size);
   font-weight: var(--type-eyebrow-weight);
   letter-spacing: var(--type-eyebrow-tracking);
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
 }
 
 /* The compact step card, for the swiping row (Concept 1). */
@@ -15313,7 +15313,7 @@ ul.agenda__ask-list {
   line-height: var(--type-eyebrow-leading);
   letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
 }
 
 .agenda--stack .agenda__line .agenda__title {
@@ -15556,12 +15556,12 @@ ul.agenda__ask-list {
   --color-border-subtle: var(--color-border-on-for-her);
   /* The edit field's edge takes the card's eyebrow step (4.9:1); the page's stone edge fell to 2.6. */
   --color-border-strong: var(--color-eyebrow-on-for-her);
-  --color-eyebrow: var(--color-eyebrow-on-for-her);
+  --color-text-label: var(--color-eyebrow-on-for-her);
   color: var(--color-text-primary);
 }
 
 .story-draft__card .story-draft__label {
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
 }
 
 .guide__head--sky {
@@ -22186,7 +22186,7 @@ ul.who-box__bullets {
   line-height: var(--type-eyebrow-leading);
   letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
 }
 
 .feed-card__stamp-tag::before {
@@ -22217,7 +22217,7 @@ ul.who-box__bullets {
 
 .feed-card__why--fold .feed-card__why-caret {
   flex: none;
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
   transition: transform var(--duration-fast) ease;
 }
 
@@ -25642,7 +25642,7 @@ ul.sponsor-profile__points li,
   font-weight: var(--type-eyebrow-weight);
   letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
 }
 
 ul.letter-archive__list {
@@ -28151,7 +28151,7 @@ output.spark-signals__said:empty {
 .north .guide__head {
   --color-text-primary: var(--color-text-inverse);
   --color-text-secondary: var(--color-text-inverse-muted);
-  --color-eyebrow: var(--color-eyebrow-on-inverse);
+  --color-text-label: var(--color-eyebrow-on-inverse);
   margin: calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg)) 0;
   padding: var(--space-lg);
   background-color: var(--color-surface-inverse);
@@ -28280,7 +28280,7 @@ output.spark-signals__said:empty {
 .north__deeper-note {
   font-size: var(--text-sm);
   line-height: var(--leading-snug);
-  color: var(--color-text-on-for-her-muted);
+  color: var(--color-text-label);
 }
 
 .north__deeper-chevron {
@@ -28956,7 +28956,7 @@ ul.north__upload {
   line-height: var(--type-eyebrow-leading);
   letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
 }
 
 .lite-insight__title {
@@ -29457,7 +29457,7 @@ ul.north__upload {
   font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
 }
 
 .lite-trail__title {
@@ -29499,7 +29499,7 @@ ul.north__upload {
   margin: 0;
   font-size: var(--text-sm);
   line-height: var(--leading-normal);
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
 }
 
 .lite-trail__came svg {
@@ -30699,7 +30699,7 @@ ul.north__upload {
 [data-viewport="web"] .guide.exec-split:not(:where([data-viewport="mobile"] *)) > .guide__head {
   --color-text-primary: var(--color-text-inverse);
   --color-text-secondary: var(--color-text-inverse-muted);
-  --color-eyebrow: var(--color-eyebrow-on-inverse);
+  --color-text-label: var(--color-eyebrow-on-inverse);
   position: static;
   grid-column: 1;
   grid-row: 1 / -1;
@@ -31057,7 +31057,7 @@ ul.north__upload {
   line-height: var(--type-eyebrow-leading);
   letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--color-eyebrow);
+  color: var(--color-text-label);
 }
 
 .insight-card__quote {

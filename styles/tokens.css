@@ -116,7 +116,7 @@
      white on navy. Only the callout; lime stays for her own things (Core Strengths and the rest). */
   --color-callout-surface: var(--brand-blue-100);
   --color-callout-border: var(--brand-blue-400);
-  --color-callout-label: var(--color-eyebrow);
+  --color-callout-label: var(--color-text-label);
   --color-callout-text: var(--color-text-primary);
   --color-callout-label-on-inverse: var(--color-headline-on-inverse);
   --color-callout-text-on-inverse: var(--brand-white);
@@ -155,7 +155,7 @@
   --light-text-secondary: var(--color-text-secondary);
   --light-text-muted: var(--color-text-muted);
   --light-text-link: var(--color-text-link);
-  --light-eyebrow: var(--color-eyebrow);
+  --light-eyebrow: var(--color-text-label);
   --light-border: var(--color-border);
   --light-focus: var(--color-focus);
   --light-number-circle-fill: var(--number-circle-fill);
@@ -343,7 +343,8 @@
   --color-secondary: var(--brand-blue-600);
   --color-secondary-soft: var(--brand-blue-200);
 
-  --color-eyebrow: var(--brand-blue-600);
+  /* The one blue for text: every label, notice, caption and eyebrow on a light surface. Text she can tap stays navy (--color-text-link). */
+  --color-text-label: var(--brand-blue-600);
   --color-icon-surface: var(--brand-green-200);
   --color-icon: var(--brand-green-800);
   --color-icon-default: var(--brand-blue-800);
