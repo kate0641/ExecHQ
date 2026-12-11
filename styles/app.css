@@ -36774,15 +36774,15 @@ ol.who-box__numbered {
   color: var(--ac-band-ink);
 }
 
-/* The folder tab: rising from the card's white into the band's foot, its words at the title's
-   16 inset, its right side sloping down into the card. */
+/* The folder tab: 32 tall, rising from the card's white into the band's foot, its words at the
+   title's 16 inset, its right side a 24 slope down into the card. */
 .action-card__tab {
   position: absolute;
   inset: auto auto calc(var(--border-width-thin) * -1) 0;
   margin: 0;
-  padding: var(--space-xs) calc(var(--space-sm) + var(--space-md)) var(--border-width-thin) var(--space-md);
+  padding: calc((var(--space-xl) - 1lh) / 2) calc(var(--space-md) + var(--space-lg)) calc((var(--space-xl) - 1lh) / 2) var(--space-md);
   background-color: var(--color-surface-raised);
-  clip-path: polygon(0 0, calc(100% - var(--space-md)) 0, 100% 100%, 0 100%);
+  clip-path: polygon(0 0, calc(100% - var(--space-lg)) 0, 100% 100%, 0 100%);
 }
 
 .action-card__in {
@@ -36802,6 +36802,8 @@ ol.who-box__numbered {
   display: flex;
   align-items: center;
   gap: var(--space-xs);
+  /* 20 tall with or without the bookmark, so titles start at the same height on medium and compact. */
+  min-block-size: var(--space-md-lg);
 }
 
 .action-card__dot {
@@ -36857,15 +36859,13 @@ ol.who-box__numbered {
   cursor: pointer;
 }
 
+/* On the band, the bookmark sits on a 44 white circle at the top right. */
 .action-card__band > .action-card__save {
   position: absolute;
-  inset-block-start: var(--space-xs);
-  inset-inline-end: var(--space-xs);
+  inset-block-start: var(--space-md);
+  inset-inline-end: var(--space-md);
   margin: 0;
-}
-
-.action-card--kind-check-in .action-card__band > .action-card__save {
-  color: var(--color-text-inverse);
+  background-color: var(--color-surface-raised);
 }
 
 .action-card__save[aria-pressed="true"] path {
@@ -36917,6 +36917,12 @@ ol.who-box__numbered {
 
 .action-card__details svg {
   flex: none;
+}
+
+/* Why it fits, open on large: 12 inside, a 4 bar, small corners. */
+.action-card__why:not(.action-card__why--fold) {
+  padding: var(--space-sm);
+  border-inline-start-width: var(--space-2xs);
 }
 
 /* The foot: 16 above it, the link or "Why it fits" at the left, the one button at the right. */
