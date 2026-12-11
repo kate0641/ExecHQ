@@ -73,7 +73,6 @@ export function BaselineForm({ onSave, onSkip, initial, intro, saveLabel, skipLa
           label={C.linkedin.label}
           hint={C.linkedin.hint}
           placeholder={C.linkedin.placeholder}
-          size="wide"
           value={followers}
           onChange={setFollowers}
         />

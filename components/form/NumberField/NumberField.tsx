@@ -11,8 +11,6 @@ export interface NumberFieldProps {
   value: string;
   onChange: (next: string) => void;
   placeholder?: string;
-  /** `wide` for numbers that run to thousands (LinkedIn followers). */
-  size?: "compact" | "wide";
   disabled?: boolean;
   /** Catalogue only: shows a state a static page can't reach. */
   demo?: "hover" | "focus";
@@ -21,13 +19,14 @@ export interface NumberFieldProps {
 
 /**
  * A number she types, with what it counts beside it: the label and hint on the
- * left, a short standard text field on the right. Only digits (and commas) are
+ * left, a standard text field on the right, one width everywhere so a list of
+ * them lines up. In a list the rows touch: 12 above and below each box, between hairlines. Only digits (and commas) are
  * kept, and a phone shows its number pad.
  */
-export function NumberField({ label, hint, value, onChange, placeholder = "0", size = "compact", disabled, demo, className }: NumberFieldProps) {
+export function NumberField({ label, hint, value, onChange, placeholder = "0", disabled, demo, className }: NumberFieldProps) {
   const id = useId();
   return (
-    <div className={["number-field", `number-field--${size}`, className].filter(Boolean).join(" ")}>
+    <div className={["number-field", className].filter(Boolean).join(" ")}>
       <span className="number-field__text">
         <label htmlFor={id} id={`${id}-label`}>
           {label}

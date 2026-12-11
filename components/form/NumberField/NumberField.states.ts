@@ -20,7 +20,7 @@ export const numberFieldStates = defineComponentStates({
   variants: [
     { label: "Empty — default", props: base },
     { label: "Filled in", props: { ...base, value: "3" } },
-    { label: "Wide — followers in the thousands", props: { ...base, label: "LinkedIn followers", hint: "Look at your profile and type the number", value: "1,240", size: "wide" as const } },
+    { label: "Followers in the thousands — the same box", props: { ...base, label: "LinkedIn followers", hint: "Look at your profile and type the number", value: "12,400" } },
     { label: "Long text — a long label and hint wrap", props: { ...base, label: "Somewhere you publish", hint: "A newsletter, blog or articles, and how many pieces" } },
     { label: "Disabled", props: { ...base, value: "2", disabled: true } },
     { label: "Hover", props: { ...base, demo: "hover" as const } },

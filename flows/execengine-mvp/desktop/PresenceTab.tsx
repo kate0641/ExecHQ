@@ -811,7 +811,6 @@ function PresenceTabInner({
                     label={s.label}
                     value={numDraft[s.id] ?? ""}
                     onChange={(value) => setNumDraft((d) => ({ ...d, [s.id]: value }))}
-                    size="wide"
                     placeholder=""
                   />
                 ))}

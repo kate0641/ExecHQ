@@ -65,7 +65,7 @@ const form = h(
   { className: "presence-signals__form", onSubmit: (e: { preventDefault: () => void }) => e.preventDefault() },
   h("p", { className: "eric-section__text" }, L.updateLead),
   ...SIGNAL_SOURCES.map((s) =>
-    h(NumberField, { key: s.id, label: s.label, value: "", onChange: noop, size: "wide", placeholder: "" }),
+    h(NumberField, { key: s.id, label: s.label, value: "", onChange: noop, placeholder: "" }),
   ),
   h(
     "div",

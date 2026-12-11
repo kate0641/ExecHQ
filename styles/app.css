@@ -13595,6 +13595,38 @@ ul.card-carousel__track {
   gap: var(--space-md);
 }
 
+/* A list of number rows (NumberField, Stepper), wherever it sits: the rows touch, each with 12
+   above and below its box between hairlines, and the list closes with a line. 12 from what
+   introduces it to its first line; what follows it (Save, Cancel) is a group of its own, 24 under
+   the last line. Every form of them, so the spacing is the same on every screen. */
+:is(.presence-signals__form, .epres__form, .baseline-form) {
+  row-gap: 0;
+}
+
+:is(.presence-signals__form, .epres__form, .baseline-form) :is(.number-field, .stepper):not(:has(+ :is(.number-field, .stepper))) {
+  border-bottom: var(--border-width-thin) solid var(--color-border-subtle);
+}
+
+:is(.presence-signals__form, .epres__form, .baseline-form) :not(.number-field, .stepper) + :is(.number-field, .stepper),
+.baseline-form__about + .baseline-form__counts > :is(.number-field, .stepper):first-child {
+  margin-top: var(--space-sm);
+}
+
+:is(.presence-signals__form, .epres__form, .baseline-form) :is(.number-field, .stepper) + :not(.number-field, .stepper) {
+  margin-top: var(--space-before-actions);
+}
+
+/* BaselineForm's other parts keep their 16 between them. */
+.baseline-form__about > :not(.number-field, .stepper) + :not(.number-field, .stepper) {
+  margin-top: var(--space-md);
+}
+
+/* After a list of rows the drawer link's own top line would double the closing one. */
+:is(.number-field, .stepper) + .linkedin-more {
+  padding-top: 0;
+  border-top: 0;
+}
+
 /* The two groups lay nothing out on their own: their parts are the form's. */
 .baseline-form__about,
 .baseline-form__counts {
@@ -13661,7 +13693,6 @@ ul.card-carousel__track {
   display: flex;
   flex-direction: column;
   gap: var(--space-2xs);
-  margin-top: calc(var(--space-before-actions) - var(--space-md));
 }
 
 .stepper {
@@ -13669,7 +13700,7 @@ ul.card-carousel__track {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-sm);
-  padding-top: var(--space-sm);
+  padding-block: var(--space-sm);
   border-top: var(--border-width-thin) solid var(--color-border-subtle);
 }
 
@@ -13681,28 +13712,17 @@ ul.card-carousel__track {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-sm);
-  /* The same as the form's gap under each row, so every field sits midway
-     between the lines above and below it. */
-  padding-top: var(--space-md);
+  padding-block: var(--space-sm);
   border-top: var(--border-width-thin) solid var(--color-border-subtle);
 }
 
-/* The followers come first, straight under the introduction. */
-.baseline-form__about .number-field {
-  padding-top: 0;
-  border-top: 0;
-}
-
+/* One width for every box, so a list of them lines up and a count in the thousands fits. */
 .number-field__field.field__control {
   flex: none;
-  width: 4.5rem;
+  width: 7.5rem;
   padding-inline: var(--space-sm);
   text-align: right;
   font-variant-numeric: tabular-nums;
-}
-
-.number-field--wide .number-field__field.field__control {
-  width: 7.5rem;
 }
 
 .number-field__field:disabled {
@@ -21139,30 +21159,10 @@ ul.who-box__bullets {
   margin: 0;
 }
 
-/* Update your numbers: all six as number fields, the boxes one width so their edges line up.
-   Each row has the same space above and below its box (12, which the 44 box needs to sit midway
-   between its lines), the list closes with a line as the numbers do, and Save and Cancel are a
-   group of their own 24 under it. */
+/* Update your numbers: all six as number fields (the list's spacing is the number rows' own). */
 .presence-signals__form {
   display: flex;
   flex-direction: column;
-  gap: 0;
-}
-
-.presence-signals__form > .eric-section__text {
-  margin-block-end: var(--space-sm);
-}
-
-.presence-signals__form .number-field {
-  padding-block: var(--space-sm);
-}
-
-.presence-signals__form .number-field:has(+ .who-box__actions) {
-  border-block-end: var(--border-width-thin) solid var(--color-border-subtle);
-}
-
-.presence-signals__form > .who-box__actions {
-  margin-block-start: var(--space-before-actions);
 }
 
 /* Growth Advisor: the Pitch Builder, a column of choices, then the draft
@@ -32445,7 +32445,6 @@ ul.north__upload {
 .epres__form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
   padding: var(--space-md);
 }
 
