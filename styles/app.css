@@ -36964,3 +36964,26 @@ ol.who-box__numbered {
   padding: 0;
   list-style: none;
 }
+
+/* Insights days, phone and desktop alike (10 Dec): 24 from a day's date (and its line, on the
+   desktop) down to its cards, and 48 between one day's cards and the next day's date, so each day
+   reads as its own group. */
+.efeed--mvp .efeed__date {
+  padding-block-end: var(--space-lg);
+}
+
+.efeed--mvp .efeed__days {
+  gap: var(--space-2xl);
+}
+
+.insights-feed__day {
+  gap: 0;
+}
+
+.insights-feed__day + .insights-feed__day {
+  margin-block-start: var(--space-2xl);
+}
+
+.insights-feed__day > .efeed__date + .insights-feed__list {
+  margin-block-start: var(--space-lg);
+}
