@@ -9,7 +9,6 @@ import { Logo } from "@/components/primitives/Logo";
 import { TITLE_ID } from "@/flows/playbook/usePlaybookPage";
 import { useLoop } from "@/lib/loop-store";
 import { ERIC_COPY } from "@/mock/eric";
-import { desktopDeadlines, replaceDeadlines, toggleSaved, useHome, type DesktopDeadline } from "@/flows/execengine-mvp/store";
 import { LISTED, isSection, sectionHref, workshopHref, type SectionId } from "@/flows/execengine-mvp/sections";
 import { HomeToday } from "@/flows/execengine-mvp/phone/home/PhoneHome";
 import { initials } from "@/components/navigation/MenuBar";
@@ -41,12 +40,6 @@ export function DesktopFrame() {
   const setEricTab = (id: SectionId) => router.push(sectionHref(id), { scroll: false });
   // The rail closes to its icons, so the tab's content gets the width.
   const [railOpen, setRailOpen] = useState(true);
-  // What she saved, added and put on her deadlines: the MVP's one store.
-  const home = useHome();
-  const saved = home.saved;
-  const deadlines = desktopDeadlines(home);
-  const setDeadlines = (next: DesktopDeadline[] | ((all: DesktopDeadline[]) => DesktopDeadline[])) =>
-    replaceDeadlines(typeof next === "function" ? next(deadlines) : next);
   const loop = useLoop();
   // A win she chose to add: Presence opens its form with it.
   const [addWin, setAddWin] = useState<string | null>(null);
@@ -127,7 +120,7 @@ export function DesktopFrame() {
             <Workshop key={`${params.get("target")}-${params.get("opp")}`} />
           </div>
         ) : section.id === "insights" ? (
-          <InsightsTab headingId="eric-panel-heading" onPitch={(o) => go({ tab: "advisor", target: o.pitch, from: o.id })} onWrite={(target) => go({ tab: "advisor", target })} welcome={null} saved={saved} onToggleSave={toggleSaved} deadlines={deadlines} onDeadlines={setDeadlines} />
+          <InsightsTab headingId="eric-panel-heading" welcome={null} />
         ) : section.id === "profile" ? (
           <ProfileTab headingId="eric-panel-heading" onPresence={() => go({ tab: "presence" })} />
         ) : section.id === "library" ? (

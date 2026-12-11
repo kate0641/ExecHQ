@@ -36955,8 +36955,9 @@ ol.who-box__numbered {
   aspect-ratio: auto;
 }
 
-/* A list of action cards stacks them; the list's own gap role (list-gap--cards) spaces them. */
-:is(ul, ol):has(> .action-card) {
+/* A list of action cards stacks them; the list's own gap role (list-gap--cards) spaces them. No
+   weight (:where), so a page's own layout, such as the desktop feed's three across, wins. */
+:where(ul, ol):where(:has(> .action-card)) {
   display: flex;
   flex-direction: column;
   margin: 0;

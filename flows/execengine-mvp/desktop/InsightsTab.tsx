@@ -1,22 +1,18 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { useState, type ReactNode } from "react";
 import { shortCapsDate } from "@/components/dates";
-import { type Dispatch, type ReactNode, type SetStateAction, useState } from "react";
-import { FeedCard as SystemFeedCard } from "@/components/insights/FeedCard";
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
-import { Button } from "@/components/primitives/Button";
-import { HOME_COPY, dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
-import { FEED_KINDS, feedOn, type FeedEntry, type FeedKind } from "@/flows/execengine-mvp/phone/insights/feed";
-import { notify, useHome } from "@/flows/execengine-mvp/store";
-import { photoOf } from "@/flows/execengine-mvp/photos";
-import { Icon, type IconName } from "@/components/primitives/Icon";
+import { dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
+import { OpportunityTakeover } from "@/flows/execengine-mvp/phone/home/OpportunityCard";
+import { FEED_KINDS, feedOn, type FeedKind } from "@/flows/execengine-mvp/phone/insights/feed";
+import { FeedRow } from "@/flows/execengine-mvp/phone/insights/InsightsFeed";
+import { useHome } from "@/flows/execengine-mvp/store";
 import { daysBetween } from "@/lib/loop";
-import { publisherName, type BriefingRead } from "@/mock/briefing";
-import { INSIGHTS_COPY as C, PUBLISHER_SITES, READ_FIT, type Opportunity, type OpportunityKind, type PitchTarget } from "@/mock/eric";
+import { INSIGHTS_COPY, type Opportunity } from "@/mock/eric";
 
-const F = C.feed;
-/** Erik Lite's feed words: its filters, its days and the picks the Main Hub's cards had no kind for. */
+const F = INSIGHTS_COPY.feed;
 const FEED = {
   how: "New picks every morning, matched to where you’re heading. Newest first.",
   filters: "Show",
@@ -26,119 +22,21 @@ const FEED = {
   end: "That’s the last seven days. Older picks have left the feed.",
   endNew: "That’s everything since you joined. New picks arrive every morning.",
   noneOfKind: (kind: string) => `No ${kind.toLowerCase()} picks this week yet. New ones arrive every morning.`,
-  startFrom: "Start from",
-  writeIt: "Write the post",
-  writeItName: (title: string) => `Write the post: ${title}`,
-  readIt: "Read it",
-  readItName: (title: string) => `Read ${title} (opens in a new tab)`,
-  visit: "Visit site",
-  visitName: (name: string) => `Visit the site for ${name} (opens in a new tab)`,
-  when: "When",
-  where: "Where",
-  length: "How long",
-  from: "Published in",
-  minutes: (n: number) => `${n} min read`,
 };
-// Day headings are small capitals, so they take the shared short form: "Sat, Dec 5, 2026".
-const shortDate = shortCapsDate;
-const KIND_ICON: Record<OpportunityKind, IconName> = { event: "calendar", podcast: "mic", article: "document" };
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-/** "2027-01-15" → "Fri, Jan 15": US order, no year, since a deadline in the feed is never more than months off. */
-const shortDay = (iso: string) => {
-  const d = new Date(`${iso}T00:00:00Z`);
-  return `${DAYS[d.getUTCDay()]}, ${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`;
-};
-/** Under two weeks to go, the deadline line turns bold. */
-const URGENT_DAYS = 14;
-
-/** About 230 words a minute, rounded up. A read with no article here (an earlier one) is put at
- *  four minutes. */
-export const minutes = (read: BriefingRead) => {
-  if (!read.body.length) return 4;
-  const words = read.body
-    .flat()
-    .map((part) => (typeof part === "string" ? part : part.text))
-    .join(" ")
-    .split(/\s+/).length;
-  return Math.max(1, Math.ceil(words / 230));
-};
-
-/** Save, a round icon button at the top right of a card's picture, with its words in a tooltip
- *  and for screen readers. Pressed shows filled. */
-function SaveButton({
-  label,
-  name,
-  pressed,
-  onClick,
-  icon = "bookmark",
-}: {
-  icon?: IconName;
-  /** What it says on hover. */
-  label: string;
-  /** What it says to a screen reader, naming the card. */
-  name: string;
-  pressed: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button type="button" className="feed-card__save" title={label} aria-label={name} aria-pressed={pressed} onClick={onClick}>
-      <Icon name={icon} size={18} />
-    </button>
-  );
-}
-
-/** An opportunity she put on her deadlines, saved or by starting a draft for it, for Upcoming on
- *  Home. `done` is kept for the box. */
-export type Deadline = { id: string; done: boolean; drafted?: boolean };
 
 /**
- * Insights & Opportunities as a feed, like the Briefing (option A). Six
- * cards at once in a grid two across, no filters (option A): the opportunities
- * matched to her goals and today's reads, taking turns, best match first. A note under the heading
- * says what to do here and how it works. Upcoming lives on Home only, beside Your Next Moves. Every
- * pick is there for the day it arrives, deadline or not: new ones arrive every
- * morning, and she can't dismiss one. Every card shows everything (see FeedCard), with one
- * link out, to the thing itself, and one button that stays in ExecEngine: an opportunity's says what
- * the Growth Advisor will draft (Draft my proposal), a read's is Read it, out to its source. Saving keeps the
- * card in the feed for the day, marked saved: a read, or an opportunity with no deadline, goes to the
- * Content Library; one with a deadline goes to Upcoming, and so does one she starts a draft
- * for. ExecEngine finds the sources itself, so there is no list of them.
+ * Insights & Opportunities on the desktop: the phone's feed, three across. Each pick is the same
+ * medium action card the phone shows (FeedRow), from the same store, so a change to the phone's
+ * cards shows here too (designer, 10 Dec: what changes on mobile changes on desktop). More details
+ * opens the same sheet; the button goes to the Workshop as on the phone.
  */
-export function InsightsTab({
-  headingId,
-  onPitch,
-  onWrite,
-  welcome,
-  saved,
-  onToggleSave,
-  deadlines,
-  onDeadlines,
-}: {
-  headingId: string;
-  /** Draft for an opportunity: the Pitch Builder opens filled in from it. */
-  onPitch: (o: Opportunity) => void;
-  /** A post idea's Write the post: the Workshop, set on a LinkedIn post. */
-  onWrite: (target: PitchTarget) => void;
-  /** The welcome card, on her first visits: on top, since she lands here. */
-  welcome?: ReactNode;
-  /** What she saved, kept by the page so the Content Library shows it too. */
-  saved: readonly string[];
-  onToggleSave: (id: string) => void;
-  /** Her deadlines, kept by the page so they last across tabs. */
-  deadlines: readonly Deadline[];
-  onDeadlines: Dispatch<SetStateAction<Deadline[]>>;
-}) {
-  // The day the reviewer's day bar picks, as on Home and the phone's feed.
+export function InsightsTab({ headingId, welcome }: { headingId: string; welcome?: ReactNode }) {
   const home = useHome();
   const today = dayDate(home.day);
-
-  // Erik Lite's feed, in these cards: a week of picks, newest first, each with the time it came
-  // in, and his filters with counts. A link can open it filtered, as Home's View more insights
-  // does: `&show=read`.
+  // A link can open it filtered, as Home's View more insights does: `&show=read`.
   const show = useSearchParams().get("show");
   const [kind, setKind] = useState<FeedKind | "all">(() => FEED_KINDS.find((f) => f.id === show)?.id ?? "all");
+  const [details, setDetails] = useState<Opportunity | null>(null);
   const week = feedOn(home.day);
   const everything = week.flatMap((d) => d.entries);
   const count = (k: FeedKind | "all") => (k === "all" ? everything.length : everything.filter((e) => e.item.kind === k).length);
@@ -147,149 +45,8 @@ export function InsightsTab({
     .filter((d) => d.entries.length);
   const dayLabel = (date: string) => {
     const ago = daysBetween(date, today);
-    return ago === 0 ? `${FEED.today} · ${shortDate(date)}` : ago === 1 ? `${FEED.yesterday} · ${shortDate(date)}` : shortDate(date);
+    return ago === 0 ? `${FEED.today} · ${shortCapsDate(date)}` : ago === 1 ? `${FEED.yesterday} · ${shortCapsDate(date)}` : shortCapsDate(date);
   };
-  const onList = (id: string) => deadlines.some((d) => d.id === id);
-  // Saving an opportunity: one with a deadline goes to Upcoming, one without to the Library.
-  const isSaved = (o: Opportunity) => (o.deadline ? onList(o.id) : saved.includes(o.id));
-  const toggleDeadline = (id: string) => {
-    if (!onList(id)) notify("upcoming");
-    onDeadlines((all) => (all.some((d) => d.id === id) ? all.filter((d) => d.id !== id) : [...all, { id, done: false }]));
-  };
-  // Drafting a pitch for one with a deadline puts it in Upcoming, marked as started.
-  const draft = (o: Opportunity) => {
-    if (o.deadline)
-      onDeadlines((all) =>
-        all.some((d) => d.id === o.id) ? all.map((d) => (d.id === o.id ? { ...d, drafted: true } : d)) : [...all, { id: o.id, done: false, drafted: true }]
-      );
-    onPitch(o);
-  };
-  const isDrafted = (id: string) => deadlines.some((d) => d.id === id && d.drafted);
-
-  /** An opportunity's card in the feed. */
-  function oppCard(o: Opportunity, entry?: FeedEntry) {
-    const on = isSaved(o);
-    const contact: Fact = ["person", F.facts.contact, o.contact.person ?? o.contact.route, o.contact.person ? o.contact.route : undefined];
-    const left = o.dueOn ? daysBetween(today, o.dueOn) : undefined;
-    // The deadline is the last fact, nearest the button, not a block in the foot.
-    const deadline: Fact[] =
-      o.dueOn && left !== undefined
-        ? [["clock", F.facts.deadline, left <= 0 ? F.dueToday : F.dueOn(shortDay(o.dueOn)), left <= 0 ? undefined : F.left(left), left < URGENT_DAYS]]
-        : [];
-    const facts: Fact[] = o.post
-      ? [
-          ["person", F.facts.by, o.post.by, o.post.posted],
-          ["message", F.facts.comments, o.post.comments, o.post.commenters],
-          ["clock", F.facts.live, o.post.live, o.post.replyBy],
-        ]
-      : o.show
-        ? [["mic", F.facts.show, o.show.cadence], ["people", F.facts.listeners, o.show.listeners], contact]
-        : ([["calendar", F.facts.when, o.date], ["pin", F.facts.where, o.where], contact] as [IconName, string, string | undefined, string?, boolean?][]).filter(
-            (f): f is Fact => Boolean(f[2])
-          );
-    facts.push(...deadline);
-    return (
-      <FeedCard
-        key={entry ? `${entry.on}-${o.id}` : o.id}
-        entry={entry}
-        icon={KIND_ICON[o.kind]}
-        photo={photoOf(o.id)}
-        kind={o.kind}
-        match={F.matchWord(o.relevance)}
-        name={o.name}
-        link={F.linkTo[o.pitch](o.from ?? "its site")}
-        site={o.site}
-        fit={o.fit}
-        facts={facts}
-        save={
-          <SaveButton
-            pressed={on}
-            icon="bookmark"
-            label={o.deadline ? (on ? HOME_COPY.saved : HOME_COPY.save) : on ? F.saved : F.save}
-            name={o.deadline ? HOME_COPY.saveName(o.name) : F.saveName(o.name)}
-            onClick={() => (o.deadline ? toggleDeadline(o.id) : onToggleSave(o.id))}
-          />
-        }
-      >
-        <Button aria-label={F.pitchName(F.pitch[o.pitch], o.name)} onClick={() => draft(o)}>
-          {isDrafted(o.id) ? F.continueDraft : F.pitch[o.pitch]}
-        </Button>
-      </FeedCard>
-    );
-  }
-
-  /** A pick from the feed, in its card. */
-  function card(entry: FeedEntry) {
-    const { item } = entry;
-    const key = `${entry.on}-${item.id}`;
-    const saveIt = (name: string) => {
-      const on = saved.includes(item.id);
-      return <SaveButton pressed={on} label={on ? F.saved : F.save} name={F.saveName(name)} onClick={() => onToggleSave(item.id)} />;
-    };
-    if (item.kind === "pitch") return oppCard(item.opp, entry);
-    if (item.kind === "read") {
-      const read = item.read;
-      const fit = READ_FIT[read.id];
-      return (
-        <FeedCard
-          key={key}
-          entry={entry}
-          read
-          icon="book"
-          photo={photoOf(read.id)}
-          name={read.title}
-          fit={fit?.fit ?? read.reason}
-          facts={[["book", FEED.from, publisherName(read.publisherId)], ["clock", FEED.length, FEED.minutes(minutes(read))], ...(fit ? ([["target", F.facts.useFor, F.helpsWith(fit.useFor)]] as Fact[]) : [])]}
-          save={saveIt(read.title)}
-        >
-          <a className="btn btn--primary btn--md" href={PUBLISHER_SITES[read.publisherId]} target="_blank" rel="noopener noreferrer" aria-label={FEED.readItName(read.title)}>
-            {FEED.readIt}
-            <Icon name="external-link" size={16} />
-          </a>
-        </FeedCard>
-      );
-    }
-    if (item.kind === "post") {
-      const post = item.post;
-      return (
-        <FeedCard
-          key={key}
-          entry={entry}
-          icon="linkedin"
-          kind="article"
-          name={post.title}
-          fit={post.why}
-          facts={[["pencil", FEED.startFrom, `${FEED.startFrom}: “${post.opener}”`]]}
-          save={saveIt(post.title)}
-        >
-          <Button aria-label={FEED.writeItName(post.title)} onClick={() => onWrite("LinkedIn post")}>
-            {FEED.writeIt}
-          </Button>
-        </FeedCard>
-      );
-    }
-    const ev = item.event;
-    return (
-      <FeedCard
-        key={key}
-        entry={entry}
-        icon="calendar"
-        kind="event"
-        name={ev.name}
-        fit={`${ev.value}. ${ev.why}`}
-        facts={[
-          ["calendar", FEED.when, ev.date],
-          ["pin", FEED.where, ev.where],
-        ]}
-        save={saveIt(ev.name)}
-      >
-        <a className="btn btn--primary btn--md" href={ev.site} target="_blank" rel="noopener noreferrer" aria-label={FEED.visitName(ev.name)}>
-          {FEED.visit}
-          <Icon name="external-link" size={16} />
-        </a>
-      </FeedCard>
-    );
-  }
 
   return (
     <div className="eric-insights insights-feed">
@@ -309,80 +66,28 @@ export function InsightsTab({
         idBase="insights-kinds" className="insights-feed__filters"
       />
       <div role="tabpanel" id="insights-kinds-panel" aria-labelledby={`insights-kinds-tab-${kind}`}>
-
-      {days.length ? (
-        <>
-          {days.map((d) => (
-            <section key={d.date} className="insights-feed__day" aria-labelledby={`feed-day-${d.date}`}>
-              <h3 className="efeed__date" id={`feed-day-${d.date}`}>
-                {dayLabel(d.date)}
-              </h3>
-              <ul className="insights-feed__list list-gap--cards" aria-label={F.feedLabel}>
-                {d.entries.map((e) => card(e))}
-              </ul>
-            </section>
-          ))}
-          <p className="efeed__end">{home.day < 7 ? FEED.endNew : FEED.end}</p>
-        </>
-      ) : (
-        <p className="eric-section__text">{FEED.noneOfKind(FEED_KINDS.find((f) => f.id === kind)?.label ?? "")}</p>
-      )}
+        {days.length ? (
+          <>
+            {days.map((d) => (
+              <section key={d.date} className="insights-feed__day" aria-labelledby={`feed-day-${d.date}`}>
+                <h3 className="efeed__date" id={`feed-day-${d.date}`}>
+                  {dayLabel(d.date)}
+                </h3>
+                <ul className="insights-feed__list list-gap--cards" aria-label={F.feedLabel}>
+                  {d.entries.map((e) => (
+                    <FeedRow key={`${d.date}-${e.item.id}`} entry={e} onDetails={setDetails} />
+                  ))}
+                </ul>
+              </section>
+            ))}
+            <p className="efeed__end">{home.day < 7 ? FEED.endNew : FEED.end}</p>
+          </>
+        ) : (
+          <p className="eric-section__text">{FEED.noneOfKind(FEED_KINDS.find((f) => f.id === kind)?.label ?? "")}</p>
+        )}
       </div>
+
+      <OpportunityTakeover o={details} onClose={() => setDetails(null)} />
     </div>
-  );
-}
-
-/** A fact on a card, on one line (option A): its icon, its label for screen readers,
- *  the fact, its less important half, in grey after it, and whether it's urgent (a close deadline). */
-type Fact = [IconName, string, string, string?, boolean?];
-
-/** One pick in the feed, as the system's FeedCard: its picture with Save, one tag (its kind) and
- *  the time it came in, its name, one link out, why it fits, its facts, the deadline last, its button. */
-function FeedCard({
-  entry,
-  read,
-  icon,
-  photo,
-  kind,
-  match,
-  name,
-  link,
-  site,
-  fit,
-  facts,
-  save,
-  children,
-}: {
-  /** In the feed: the kind it is and the time it came in. */
-  entry?: FeedEntry;
-  read?: boolean;
-  icon: IconName;
-  /** A real photo in place of the icon, when the card has one. */
-  photo?: string;
-  kind?: OpportunityKind;
-  match?: string;
-  name: string;
-  /** The link's words: what she'd do there, and where (Read it on Marlow Management Review). */
-  link?: string;
-  site?: string;
-  fit: string;
-  facts?: Fact[];
-  save: ReactNode;
-  children: ReactNode;
-}) {
-  const look = entry ? FEED_KINDS.find((k) => k.id === entry.item.kind) : undefined;
-  return (
-    <SystemFeedCard
-      as="li"
-      picture={{ icon, tone: read ? "read" : (kind ?? "read"), photo }}
-      corner={save}
-      stamp={entry && look ? { icon: look.icon, label: look.label } : undefined}
-      name={name}
-      headingLevel={4}
-      link={link && site ? { text: link, href: site, newTabLabel: F.newTab } : undefined}
-      why={{ label: match ? `${F.whyFits} · ${match}` : F.whyFits, text: fit }}
-      facts={facts?.map(([factIcon, label, text, more, urgent]) => ({ icon: factIcon, label, text, more, urgent }))}
-      actions={children}
-    />
   );
 }

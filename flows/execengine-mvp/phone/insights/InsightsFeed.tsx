@@ -128,7 +128,7 @@ export function InsightsFeed() {
  * the label row, Save at the top right, the title, up to three detail lines, Why it fits open, then
  * the foot: its link at the left and the one button at the right. A pitch is the opportunity card at medium. */
 
-function FeedRow({
+export function FeedRow({
   entry,
   onDetails,
 }: {
