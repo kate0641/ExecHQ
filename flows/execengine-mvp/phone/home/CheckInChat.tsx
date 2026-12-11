@@ -127,13 +127,15 @@ const TYPING_MS = 650;
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** The check-in's steps, from what she has said before: anything answered comes back to check. */
-function stepsFrom(known: Record<string, string>): Step[] {
+function stepsFrom(known: Record<string, string>, first: boolean): Step[] {
+  // Her first check-in is too soon to ask how ExecEngine is doing.
+  const ratings = first ? COPY.ratings.filter((r) => r.id !== "execengine") : COPY.ratings;
   return [
     ...AGENT_QUESTIONS.map((question): Step =>
       known[question.id] ? { kind: "confirm", question, said: known[question.id] } : { kind: "open", question }
     ),
     // How she feels about her career, the best thing she did this week, her numbers, then ExecEngine.
-    ...COPY.ratings.flatMap((r, i): Step[] => [...(i === 1 ? [{ kind: "win" } as Step, { kind: "signals" } as Step] : []), { kind: "rate", id: r.id, ask: r.ask }]),
+    ...ratings.flatMap((r): Step[] => [{ kind: "rate", id: r.id, ask: r.ask }, ...(r.id === "career" ? [{ kind: "win" } as Step, { kind: "signals" } as Step] : [])]),
     { kind: "feedback" },
   ];
 }
@@ -151,10 +153,10 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
   const record = useCheckIns();
   const statement = north?.statement || COPY.sampleStatement;
 
-  // Set when it opens, from what she has said before.
-  const [steps] = useState<Step[]>(() => stepsFrom(answersOn(day, record, north ? { goals: north.goals, impact: north.impact, obstacles: north.obstacles } : undefined)));
   // Her first is on Day 1; by Day 7 she has had one, whether or not this browser kept it.
   const [first] = useState(() => day === 1 && record.doneDays.length === 0);
+  // Set when it opens, from what she has said before.
+  const [steps] = useState<Step[]>(() => stepsFrom(answersOn(day, record, north ? { goals: north.goals, impact: north.impact, obstacles: north.obstacles } : undefined), first));
   const [messages, setMessages] = useState<Message[]>([]);
   const [typing, setTyping] = useState(false);
   // The step being asked; steps.length is the end; -1 is ExecEngine talking.

@@ -123,7 +123,7 @@ ExecEngine says "Now a few quick ones." and asks, in order:
 - Saved with nothing typed, or only the numbers she already had, it is the same as **No change**.
 - They are saved as Presence saves them (see [Presence](/specs/mvp-presence)): the number she types replaces the one shown, and where she started stays. A first number for a signal she hadn't added is where she started.
 
-**4. "And how are you feeling about ExecEngine so far?"** She taps **Good**, **Indifferent** or **Bad**.
+**4. "And how are you feeling about ExecEngine so far?"** She taps **Good**, **Indifferent** or **Bad**. Not asked on her first check-in, which is too soon to say; it starts from her second.
 
 - Good: "Glad it’s helping."
 - Indifferent: "Fair. Say below what would make it more useful."
@@ -192,7 +192,7 @@ Saved on **Done**. Closed part way, her answers to the four are saved at once, a
 | What | How |
 | --- | --- |
 | Her answers to the four | By question. A new or changed answer replaces the old one. A skipped one leaves the old one as it was. |
-| Her two ratings | Career and ExecEngine: Good, Indifferent or Bad. The latest replaces the last, and her first of each is kept beside it, never replaced, so her organization's totals can compare how the cohort felt at the start with how it feels now. |
+| Her two ratings | Career and ExecEngine: Good, Indifferent or Bad. The latest replaces the last, and her first of each is kept beside it (her first ExecEngine rating comes from her second check-in), never replaced, so her organization's totals can compare how the cohort felt at the start with how it feels now. |
 | The best thing this week | In her words. |
 | Her numbers | Saved on **Save my numbers**, not on Done, into her Signal Picture on Presence. |
 | Anything else | In her words. |
