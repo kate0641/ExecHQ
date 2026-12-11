@@ -22553,7 +22553,7 @@ ul.who-box__bullets {
   margin-bottom: calc(-1 * var(--border-width-thin));
   padding: 0 var(--space-sm);
   border: 0;
-  border-bottom: var(--border-width-medium) solid transparent;
+  border-bottom: var(--border-width-thick) solid transparent;
   background: none;
   font: inherit;
   font-size: var(--text-sm);
