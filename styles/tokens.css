@@ -726,6 +726,12 @@
   /* The dawn disc behind a nav icon: the desktop rail's tabs, the Playbook tool chip, and the Day 1
      welcome that walks through the same sections (9 Dec). */
   --gradient-tool-chip: radial-gradient(circle at 50% 100%, var(--tool-chip-heart), var(--tool-chip-ring) 45%, var(--tool-chip-sky) 90%);
+  /* The secondary disc (10 Dec): the day sky, blended like the nav's dawn disc, for an icon that
+     marks a kind of item rather than a section of the app (Awaiting Feedback). 32 with a 16 icon,
+     so it sits under the nav's 40. Yellow from the bottom, lime between, blue 300 at the edge. */
+  --gradient-icon-secondary: radial-gradient(circle at 50% 100%, var(--brand-yellow-300), var(--brand-green-200) 45%, var(--brand-blue-300) 90%);
+  --icon-secondary-size: var(--space-xl);
+  --color-icon-secondary-ink: var(--brand-blue-800);
 
   --briefing-picture-1: var(--brand-blue-300);
   --briefing-picture-1-ink: var(--brand-blue-700);

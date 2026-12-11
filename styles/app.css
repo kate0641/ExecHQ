@@ -31774,6 +31774,15 @@ ul.north__upload {
   background-color: var(--color-image-podcast);
 }
 
+/* On the MVP, the kind sits in the secondary disc: smaller than the nav's, the day blend, one for
+   every kind (the words under the title say which kind). */
+.ehome--mvp .ehome-done__icon {
+  inline-size: var(--icon-secondary-size);
+  block-size: var(--icon-secondary-size);
+  background: var(--gradient-icon-secondary);
+  color: var(--color-icon-secondary-ink);
+}
+
 /* Awaiting Feedback on the phone's Home in navy cards (8 Dec, the designer): the Strong level on
    stone, so what she has already done reads apart from what's coming up. Its links go light. */
 .ehome-done--navy .ehome-done__item {

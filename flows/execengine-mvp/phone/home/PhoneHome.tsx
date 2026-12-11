@@ -329,7 +329,7 @@ function DoneRow({ item, onLog }: { item: DoneItem; onLog: (item: DoneItem) => v
   return (
     <li className={`ehome-done__item${logged ? " is-logged" : ""}`}>
       <span className={`ehome-done__icon ehome-done__icon--${item.kind}`} aria-hidden="true">
-        <Icon name={DONE_ICON[item.kind]} size={20} />
+        <Icon name={DONE_ICON[item.kind]} size={16} />
       </span>
       <div className="ehome-done__text">
         <p className="ehome-done__title">{item.title}</p>
