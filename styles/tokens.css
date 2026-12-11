@@ -111,10 +111,12 @@
   --color-image-article: var(--brand-yellow-200);
   --color-image-read: var(--brand-green-200);
   /* Icons on a stand-in picture or a card band, tonal with the colour under them (10 Dec): light
-     blue on navy, dark green on lime, navy on light blue. */
+     blue on navy, dark green on lime, navy on light blue and blue 300, yellow 800 on yellow. */
   --color-image-event-ink: var(--brand-blue-800);
   --color-image-read-ink: var(--brand-green-800);
   --color-image-inverse-ink: var(--brand-blue-200);
+  --color-image-podcast-ink: var(--brand-blue-800);
+  --color-image-article-ink: var(--brand-yellow-800);
   --color-text-on-her-band: var(--brand-green-800);
   --color-border-her-band: var(--brand-green-400);
   /* The Why it fits callout (10 Dec, was lime): blue and dark words on a light surface, yellow and

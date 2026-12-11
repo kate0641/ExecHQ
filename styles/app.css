@@ -21839,10 +21839,12 @@ ul.who-box__bullets {
 
 .feed-card__image--podcast {
   background-color: var(--color-image-podcast);
+  color: var(--color-image-podcast-ink);
 }
 
 .feed-card__image--article {
   background-color: var(--color-image-article);
+  color: var(--color-image-article-ink);
 }
 
 /* A real photo in place of the icon: it fills the picture, and goes grey with the rest. */
@@ -36767,10 +36769,10 @@ ol.who-box__numbered {
   --ac-band-ink: var(--color-image-inverse-ink);
 }
 .action-card--kind-signals { --ac-kind: var(--color-image-read); --ac-band: var(--color-image-read); --ac-band-ink: var(--color-image-read-ink); }
-.action-card--kind-deadline { --ac-kind: var(--color-image-article); --ac-band: var(--color-image-article); }
+.action-card--kind-deadline { --ac-kind: var(--color-image-article); --ac-band: var(--color-image-article); --ac-band-ink: var(--color-image-article-ink); }
 .action-card--kind-follow-up { --ac-kind: var(--color-image-event); --ac-band: var(--color-image-event); --ac-band-ink: var(--color-image-event-ink); }
 .action-card--kind-review { --ac-kind: var(--color-image-event); --ac-band: var(--color-image-event); --ac-band-ink: var(--color-image-event-ink); }
-.action-card--kind-win { --ac-kind: var(--color-image-podcast); --ac-band: var(--color-image-podcast); }
+.action-card--kind-win { --ac-kind: var(--color-image-podcast); --ac-band: var(--color-image-podcast); --ac-band-ink: var(--color-image-podcast-ink); }
 
 .action-card__band {
   position: relative;
