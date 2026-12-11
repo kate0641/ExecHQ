@@ -21829,6 +21829,12 @@ ul.who-box__bullets {
 
 .feed-card__image--event {
   background-color: var(--color-image-event);
+  color: var(--color-image-event-ink);
+}
+
+/* Lime stand-ins (reads; the default) carry their icon in dark green. */
+.feed-card__image:not(.feed-card__image--event, .feed-card__image--podcast, .feed-card__image--article, .feed-card__image--logo, .feed-card__image--photo, .feed-card__image--cover) {
+  color: var(--color-image-read-ink);
 }
 
 .feed-card__image--podcast {
@@ -36751,19 +36757,19 @@ ol.who-box__numbered {
   box-shadow: inset var(--space-2xs) 0 0 var(--ac-kind);
 }
 
-.action-card--kind-read { --ac-kind: var(--color-kind-read); --ac-band: var(--color-image-read); }
-.action-card--kind-pitch { --ac-kind: var(--color-kind-pitch); --ac-band: var(--color-image-event); }
-.action-card--kind-post { --ac-kind: var(--color-kind-post); --ac-band: var(--color-image-read); }
-.action-card--kind-attend { --ac-kind: var(--color-kind-attend); --ac-band: var(--color-image-event); }
+.action-card--kind-read { --ac-kind: var(--color-kind-read); --ac-band: var(--color-image-read); --ac-band-ink: var(--color-image-read-ink); }
+.action-card--kind-pitch { --ac-kind: var(--color-kind-pitch); --ac-band: var(--color-image-event); --ac-band-ink: var(--color-image-event-ink); }
+.action-card--kind-post { --ac-kind: var(--color-kind-post); --ac-band: var(--color-image-read); --ac-band-ink: var(--color-image-read-ink); }
+.action-card--kind-attend { --ac-kind: var(--color-kind-attend); --ac-band: var(--color-image-event); --ac-band-ink: var(--color-image-event-ink); }
 .action-card--kind-check-in {
   --ac-kind: var(--color-surface-inverse);
   --ac-band: var(--color-surface-inverse);
-  --ac-band-ink: var(--color-accent-on-inverse);
+  --ac-band-ink: var(--color-image-inverse-ink);
 }
-.action-card--kind-signals { --ac-kind: var(--color-image-read); --ac-band: var(--color-image-read); }
+.action-card--kind-signals { --ac-kind: var(--color-image-read); --ac-band: var(--color-image-read); --ac-band-ink: var(--color-image-read-ink); }
 .action-card--kind-deadline { --ac-kind: var(--color-image-article); --ac-band: var(--color-image-article); }
-.action-card--kind-follow-up { --ac-kind: var(--color-image-event); --ac-band: var(--color-image-event); }
-.action-card--kind-review { --ac-kind: var(--color-image-event); --ac-band: var(--color-image-event); }
+.action-card--kind-follow-up { --ac-kind: var(--color-image-event); --ac-band: var(--color-image-event); --ac-band-ink: var(--color-image-event-ink); }
+.action-card--kind-review { --ac-kind: var(--color-image-event); --ac-band: var(--color-image-event); --ac-band-ink: var(--color-image-event-ink); }
 .action-card--kind-win { --ac-kind: var(--color-image-podcast); --ac-band: var(--color-image-podcast); }
 
 .action-card__band {
