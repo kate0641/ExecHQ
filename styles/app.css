@@ -13823,9 +13823,10 @@ ul.card-carousel__track {
   gap: var(--space-2xs) var(--space-md);
 }
 
-/* On Home the Signal Picture is a two-tone card: its title in a navy head,
-   everything else on a white body below, as the feature card does. */
-.signal-picture--card:is(.map-home *, .eric-presence *).account-card {
+/* The two-tone Signal Picture: its title in a navy head, everything else on a white body below,
+   as the feature card does. On archived Home and Presence it comes from the page; anywhere else
+   (the live Presence, the catalogue) signal-picture--two-tone asks for it. */
+.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone).account-card {
   gap: var(--space-md);
   padding: 0 0 var(--space-feature-padding);
   overflow: hidden;
@@ -13834,32 +13835,32 @@ ul.card-carousel__track {
   background-color: var(--color-surface-raised);
 }
 
-.signal-picture--card:is(.map-home *, .eric-presence *).account-card:has(form) {
+.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone).account-card:has(form) {
   padding-bottom: var(--space-xs);
 }
 
-.signal-picture--card:is(.map-home *, .eric-presence *) > .account-card__top {
+.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone) > .account-card__top {
   padding: var(--space-feature-padding);
   background-color: var(--color-surface-inverse);
 }
 
-.signal-picture--card:is(.map-home *, .eric-presence *) > .account-card__top .account-card__name {
+.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone) > .account-card__top .account-card__name {
   color: var(--color-accent-on-inverse);
 }
 
-.signal-picture--card:is(.map-home *, .eric-presence *).account-card {
+.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone).account-card {
   border-top-color: var(--color-surface-inverse);
 }
 
 /* The date is the eyebrow over the title (title first in the markup), so the title keeps one line. */
-.signal-picture--card:is(.map-home *, .eric-presence *) > .account-card__top {
+.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone) > .account-card__top {
   flex-direction: column-reverse;
   align-items: flex-start;
   justify-content: flex-end;
   gap: var(--space-eyebrow-title);
 }
 
-.signal-picture--card:is(.map-home *, .eric-presence *) > .account-card__top .account-card__asof {
+.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone) > .account-card__top .account-card__asof {
   font-family: var(--type-eyebrow-font);
   font-size: var(--type-eyebrow-size);
   font-weight: var(--type-eyebrow-weight);
@@ -13869,30 +13870,30 @@ ul.card-carousel__track {
   color: var(--color-text-inverse-muted);
 }
 
-.signal-picture--card:is(.map-home *, .eric-presence *) > ul.spark {
+.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone) > ul.spark {
   margin-inline: 0;
   margin-top: calc(-1 * var(--space-md));
 }
 
-.signal-picture--card:is(.map-home *, .eric-presence *) .spark__note {
+.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone) .spark__note {
   border-radius: 0;
   box-shadow: none;
   padding-inline: var(--space-feature-padding) var(--space-xs);
 }
 
 /* The × is small and quiet: a lighter grey. */
-.signal-picture--card:is(.map-home *, .eric-presence *) .spark__note .spark__close {
+.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone) .spark__note .spark__close {
   color: var(--color-text-muted);
 }
 
 /* Drawn smaller than the sparkle (16px to its 18px), so its line is
    thickened to match: both show about 1.35px. */
-.signal-picture--card:is(.map-home *, .eric-presence *) .spark__note .spark__close svg {
+.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone) .spark__note .spark__close svg {
   stroke-width: 1.7;
 }
 
 /* The sparkle lines up with the left edge of the rows below. */
-.signal-picture--card:is(.map-home *, .eric-presence *) .spark__mark {
+.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone) .spark__mark {
   width: auto;
   place-items: center start;
   /* The drawing sits a hair inside its box; pull it back to the edge. */
@@ -13904,16 +13905,16 @@ ul.card-carousel__track {
 }
 
 /* A clear pause between the introduction and the first number. */
-.signal-picture--card:is(.map-home *, .eric-presence *) .baseline-form__intro {
+.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone) .baseline-form__intro {
   margin-bottom: var(--space-sm);
 }
 
 /* A clear pause between the last number and the save. */
-.signal-picture--card:is(.map-home *, .eric-presence *) .baseline-form__actions {
+.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone) .baseline-form__actions {
   margin-top: var(--space-md);
 }
 
-.signal-picture--card:is(.map-home *, .eric-presence *) > :not(.account-card__top) {
+.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone) > :not(.account-card__top) {
   margin-inline: var(--space-feature-padding);
 }
 
@@ -21056,15 +21057,18 @@ ul.who-box__bullets {
 }
 
 /* ExecEngine MVP's Presence: a card's buttons sit at its bottom right; what it says stays at the left. */
-.eric-presence--mvp .presence-signals__foot {
+.eric-presence--mvp .presence-signals__foot,
+.signal-picture--two-tone .presence-signals__foot {
   align-items: flex-end;
 }
 
-.eric-presence--mvp .presence-signals__foot > p {
+.eric-presence--mvp .presence-signals__foot > p,
+.signal-picture--two-tone .presence-signals__foot > p {
   align-self: stretch;
 }
 
-.eric-presence--mvp .who-box__actions {
+.eric-presence--mvp .who-box__actions,
+.signal-picture--two-tone .who-box__actions {
   justify-content: flex-end;
 }
 
@@ -35678,11 +35682,13 @@ body > .success-toast--fly {
 
 /* Start me at zero and Add your numbers are peers of one size (Kate's spec: a skip is never a
    link). Where they don't fit side by side, each takes the card's width. */
-.eric-presence--mvp .presence-signals__foot .who-box__actions {
+.eric-presence--mvp .presence-signals__foot .who-box__actions,
+.signal-picture--two-tone .presence-signals__foot .who-box__actions {
   align-self: stretch;
 }
 
-.eric-presence--mvp .presence-signals__foot .who-box__actions > .btn {
+.eric-presence--mvp .presence-signals__foot .who-box__actions > .btn,
+.signal-picture--two-tone .presence-signals__foot .who-box__actions > .btn {
   flex: 1 1 auto;
 }
 
@@ -35826,7 +35832,8 @@ body > .success-toast--fly {
 }
 
 /* The Signal Picture's foot: the copy sits as far above the buttons as it sits under the line (9 Dec). */
-.eric-presence--mvp .presence-signals__foot {
+.eric-presence--mvp .presence-signals__foot,
+.signal-picture--two-tone .presence-signals__foot {
   gap: var(--space-md);
 }
 

@@ -743,7 +743,7 @@ function PresenceTabInner({
           name={SD.picture}
           asOf={L.since(since)}
           headingId="presence-signals"
-          className="signal-picture--card"
+          className="signal-picture--card signal-picture--two-tone"
           thenLabel={SD.start}
           nowLabel={SD.now}
           // Nothing added yet: every signal still shows, at zero, so she sees what ExecEngine tracks.
