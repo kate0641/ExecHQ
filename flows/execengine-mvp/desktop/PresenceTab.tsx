@@ -811,15 +811,15 @@ function PresenceTabInner({
                     label={s.label}
                     value={numDraft[s.id] ?? ""}
                     onChange={(value) => setNumDraft((d) => ({ ...d, [s.id]: value }))}
-                    size={s.id === "linkedin" ? "wide" : "compact"}
+                    size="wide"
                     placeholder=""
                   />
                 ))}
                 <div className="who-box__actions">
-                  <Button type="submit" variant="primary" size="sm">
+                  <Button type="submit" variant="primary" size={asPage ? undefined : "sm"}>
                     {L.save}
                   </Button>
-                  <Button type="button" variant="secondary" size="sm" onClick={() => stopUpdating(false)}>
+                  <Button type="button" variant="secondary" size={asPage ? undefined : "sm"} onClick={() => stopUpdating(false)}>
                     {L.cancel}
                   </Button>
                 </div>

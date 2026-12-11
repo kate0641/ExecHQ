@@ -65,13 +65,13 @@ const form = h(
   { className: "presence-signals__form", onSubmit: (e: { preventDefault: () => void }) => e.preventDefault() },
   h("p", { className: "eric-section__text" }, L.updateLead),
   ...SIGNAL_SOURCES.map((s) =>
-    h(NumberField, { key: s.id, label: s.label, value: "", onChange: noop, size: s.id === "linkedin" ? "wide" : "compact", placeholder: "" }),
+    h(NumberField, { key: s.id, label: s.label, value: "", onChange: noop, size: "wide", placeholder: "" }),
   ),
   h(
     "div",
     { className: "who-box__actions" },
-    h(Button, { type: "submit", variant: "primary", size: "sm", children: L.save }),
-    h(Button, { type: "button", variant: "secondary", size: "sm", onClick: noop, children: L.cancel }),
+    h(Button, { type: "submit", variant: "primary", children: L.save }),
+    h(Button, { type: "button", variant: "secondary", onClick: noop, children: L.cancel }),
   ),
 );
 

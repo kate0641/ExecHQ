@@ -13835,7 +13835,7 @@ ul.card-carousel__track {
   background-color: var(--color-surface-raised);
 }
 
-.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone).account-card:has(form) {
+.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone).account-card:has(.baseline-form) {
   padding-bottom: var(--space-xs);
 }
 
@@ -21139,11 +21139,30 @@ ul.who-box__bullets {
   margin: 0;
 }
 
-/* Update your numbers: all six as number fields. */
+/* Update your numbers: all six as number fields, the boxes one width so their edges line up.
+   Each row has the same space above and below its box (12, which the 44 box needs to sit midway
+   between its lines), the list closes with a line as the numbers do, and Save and Cancel are a
+   group of their own 24 under it. */
 .presence-signals__form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: 0;
+}
+
+.presence-signals__form > .eric-section__text {
+  margin-block-end: var(--space-sm);
+}
+
+.presence-signals__form .number-field {
+  padding-block: var(--space-sm);
+}
+
+.presence-signals__form .number-field:has(+ .who-box__actions) {
+  border-block-end: var(--border-width-thin) solid var(--color-border-subtle);
+}
+
+.presence-signals__form > .who-box__actions {
+  margin-block-start: var(--space-before-actions);
 }
 
 /* Growth Advisor: the Pitch Builder, a column of choices, then the draft
