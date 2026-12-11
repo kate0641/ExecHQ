@@ -128,11 +128,10 @@ a {
   text-underline-offset: 0.2em;
 }
 
-/* A link styled as a button keeps its button's own text colour on hover: without the :not, the
-   navy Strong button's light text turned navy on navy, and on a phone the hover sticks after a tap.
-   :where keeps this at a plain link's weight, so other links' own hover colours still win. */
+/* Hover thickens a link's underline; the colour stays. A link styled as a button keeps its own
+   look: :where keeps this at a plain link's weight, and on a phone the hover sticks after a tap. */
 a:where(:not(.btn)):hover {
-  color: var(--color-text-link-hover);
+  text-decoration-thickness: var(--border-width-medium);
 }
 
 code,
@@ -594,7 +593,6 @@ samp {
 .btn--ghost:hover,
 .btn--ghost.is-hover {
   background-color: transparent;
-  color: var(--color-text-link-hover);
   text-decoration-thickness: var(--border-width-medium);
 }
 
@@ -662,12 +660,11 @@ samp {
   text-decoration: underline;
   text-decoration-thickness: var(--border-width-thin);
   text-underline-offset: 0.2em;
-  transition: color var(--duration-fast) var(--easing-standard);
+  transition: text-decoration-thickness var(--duration-fast) var(--easing-standard);
 }
 
 .link:hover,
 .link.is-hover {
-  color: var(--color-text-link-hover);
   text-decoration-thickness: var(--border-width-medium);
 }
 
@@ -719,6 +716,10 @@ button.link {
   text-decoration-thickness: var(--border-width-thin);
   text-underline-offset: 0.2em;
   cursor: pointer;
+}
+
+.text-link:hover {
+  text-decoration-thickness: var(--border-width-medium);
 }
 
 .text-link:focus-visible {
@@ -3976,7 +3977,6 @@ ol.concierge-list {
 }
 
 .hub-pages__link:hover {
-  color: var(--color-text-link-hover);
   text-decoration-thickness: var(--border-width-medium);
 }
 
@@ -7159,7 +7159,7 @@ ul.plan-option__signs {
 }
 
 .linkedin-steps a:hover {
-  color: var(--color-text-link-hover);
+  text-decoration-thickness: var(--border-width-medium);
 }
 
 .linkedin-steps a:focus-visible,
@@ -8040,7 +8040,6 @@ ul.plan-option__signs {
   --color-text-secondary: var(--color-text-inverse-muted);
   --color-text-muted: var(--color-text-inverse-muted);
   --color-text-link: var(--color-text-inverse);
-  --color-text-link-hover: var(--color-text-inverse);
   --color-text-label: var(--color-eyebrow-on-inverse);
   --color-border: var(--color-border-inverse);
   --color-border-subtle: var(--color-border-inverse);
@@ -8064,7 +8063,6 @@ ul.plan-option__signs {
   --color-text-secondary: var(--light-text-secondary);
   --color-text-muted: var(--light-text-muted);
   --color-text-link: var(--light-text-link);
-  --color-text-link-hover: var(--light-text-link);
   --color-text-label: var(--light-eyebrow);
   --color-border: var(--light-border);
   --color-border-subtle: var(--light-border);
@@ -8151,7 +8149,6 @@ ul.plan-option__signs {
   --color-text-secondary: var(--light-text-secondary);
   --color-text-muted: var(--light-text-muted);
   --color-text-link: var(--light-text-link);
-  --color-text-link-hover: var(--light-text-link);
   --color-text-label: var(--light-eyebrow);
   --color-border: var(--light-border);
   --color-border-subtle: var(--light-border);
@@ -8257,7 +8254,6 @@ ul.plan-option__signs {
   background-color: var(--color-surface-inverse);
   color: var(--color-text-inverse);
   --color-text-link: var(--color-text-inverse);
-  --color-text-link-hover: var(--color-text-inverse);
   --color-focus: var(--color-focus-inverse);
   --focus-ring: var(--focus-ring-width) solid var(--color-focus-inverse);
 }
@@ -9689,7 +9685,6 @@ button.device-keyboard__key {
   --color-text-secondary: var(--color-text-inverse-muted);
   --color-text-muted: var(--color-text-inverse-muted);
   --color-text-link: var(--color-text-inverse);
-  --color-text-link-hover: var(--color-accent-on-inverse);
   --color-border: var(--color-border-inverse);
   --color-border-subtle: var(--color-border-inverse);
   --color-border-strong: var(--color-border-inverse);
@@ -11555,7 +11550,7 @@ ul.baseline-list__rows {
 }
 
 .detail-panel__link:hover {
-  color: var(--color-text-link-hover);
+  text-decoration-thickness: var(--border-width-medium);
 }
 
 .detail-panel__link:focus-visible {
@@ -11777,7 +11772,6 @@ ul.baseline-list__rows {
   --color-text-secondary: var(--color-text-inverse-muted);
   --color-text-muted: var(--color-text-inverse-muted);
   --color-text-link: var(--color-text-inverse);
-  --color-text-link-hover: var(--color-text-inverse);
   --color-text-label: var(--color-eyebrow-on-inverse);
   --color-border: var(--color-divider-on-inverse);
   --color-border-subtle: var(--color-divider-on-inverse);
@@ -11801,7 +11795,6 @@ ul.baseline-list__rows {
   --color-text-secondary: var(--light-text-secondary);
   --color-text-muted: var(--light-text-muted);
   --color-text-link: var(--light-text-link);
-  --color-text-link-hover: var(--light-text-link);
   --color-text-label: var(--light-eyebrow);
   --color-border: var(--light-border);
   --color-border-subtle: var(--light-border);
@@ -12449,7 +12442,7 @@ ul.login__never {
 }
 
 .login__link:hover {
-  color: var(--color-text-link-hover);
+  text-decoration-thickness: var(--border-width-medium);
 }
 
 .login__link:focus-visible {
@@ -14547,7 +14540,6 @@ ol.entry-drawer__rows {
   --color-text-secondary: var(--color-text-inverse-muted);
   --color-text-muted: var(--color-text-inverse-muted);
   --color-text-link: var(--color-text-inverse);
-  --color-text-link-hover: var(--color-text-inverse);
   --color-text-label: var(--color-eyebrow-on-inverse);
   --color-border: var(--color-border-inverse);
   --color-border-subtle: var(--color-border-inverse);
@@ -15455,7 +15447,6 @@ ul.agenda__ask-list {
   background-color: var(--color-surface-inverse);
   /* Links on the navy drawer take its light ink. */
   --color-text-link: var(--color-text-inverse);
-  --color-text-link-hover: var(--color-text-inverse);
   --color-focus: var(--color-focus-inverse);
   --focus-ring: var(--focus-ring-width) solid var(--color-focus-inverse);
 }
@@ -15473,7 +15464,7 @@ ul.agenda__ask-list {
 }
 
 :is([data-viewport="mobile"], [data-viewport="tablet"]) :is(.plan-guided, .guide--sky:not(.tool-flow-questions)) .answer-drawer .btn--ghost:hover {
-  color: var(--color-text-link-hover);
+  text-decoration-thickness: var(--border-width-medium);
   background-color: transparent;
 }
 
@@ -15551,7 +15542,6 @@ ul.agenda__ask-list {
   --color-text-secondary: var(--color-text-on-for-her-muted);
   --color-text-muted: var(--color-text-on-for-her-muted);
   --color-text-link: var(--color-text-on-for-her);
-  --color-text-link-hover: var(--color-text-on-for-her);
   --color-border: var(--color-surface-for-her);
   --color-border-subtle: var(--color-border-on-for-her);
   /* The edit field's edge takes the card's eyebrow step (4.9:1); the page's stone edge fell to 2.6. */
@@ -16255,7 +16245,6 @@ ul.li-shares {
   --color-text-secondary: var(--color-text-inverse-muted);
   --color-text-muted: var(--color-text-inverse-muted);
   --color-text-link: var(--color-text-inverse);
-  --color-text-link-hover: var(--color-accent-on-inverse);
   --color-border: var(--color-border-inverse);
   --color-border-subtle: var(--color-border-inverse);
   --color-border-strong: var(--color-border-inverse);
@@ -21466,7 +21455,7 @@ ul.who-box__bullets {
 }
 
 .studio-for__change:hover {
-  color: var(--color-text-link-hover);
+  text-decoration-thickness: var(--border-width-medium);
 }
 
 .studio-for__change:focus-visible {
@@ -26016,7 +26005,7 @@ ul.letter-archive__list {
 }
 
 .letter__link:hover {
-  color: var(--color-text-link-hover);
+  text-decoration-thickness: var(--border-width-medium);
 }
 
 .letter__link:focus-visible {

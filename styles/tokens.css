@@ -180,8 +180,7 @@
   --color-text-inverse: var(--brand-blue-100);
   --color-text-inverse-muted: var(--brand-blue-300);
   --color-text-on-accent: var(--brand-white);
-  --color-text-link: var(--brand-blue-800);
-  --color-text-link-hover: var(--brand-blue-800);
+  --color-text-link: var(--brand-blue-800);  /* links stay navy; hover thickens the underline (--border-width-medium) */
 
   --color-border-subtle: var(--brand-stone-250);
   --color-border: var(--brand-stone-250);
