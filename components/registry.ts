@@ -27,9 +27,6 @@ import { fillFromFileStates } from "./presence/FillFromFile/FillFromFile.states"
 import { statementCardStates } from "./presence/StatementCard/StatementCard.states";
 import { pastWeeksStates } from "./presence/PastWeeks/PastWeeks.states";
 import { actionCardStates } from "./insights/ActionCard/ActionCard.states";
-import { feedCardStates } from "./insights/FeedCard/FeedCard.states";
-import { deadlineStripStates } from "./insights/DeadlineStrip/DeadlineStrip.states";
-import { deadlineListStates } from "./insights/DeadlineList/DeadlineList.states";
 import { sidePanelStates } from "./homepage/SidePanel/SidePanel.states";
 import { gameplanWelcomeStates } from "./homepage/GameplanWelcome/GameplanWelcome.states";
 import { insightOfDayStates } from "./homepage/InsightOfDay/InsightOfDay.states";
@@ -246,9 +243,6 @@ export const registry: RegisteredComponent[] = [
   pastWeeksStates,
   fillFromFileStates,
   actionCardStates,
-  feedCardStates,
-  deadlineStripStates,
-  deadlineListStates,
   sidePanelStates,
   gameplanWelcomeStates,
   insightOfDayStates,

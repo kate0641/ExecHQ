@@ -22017,22 +22017,6 @@ ul.who-box__bullets {
   padding: var(--space-card-padding);
 }
 
-/* Who made it, under the name: a LinkedIn post's author beside the LinkedIn icon. */
-.feed-card__byline {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  margin: 0;
-  font-family: var(--type-body-sm-font);
-  font-size: var(--type-body-sm-size);
-  line-height: var(--type-body-sm-leading);
-  color: var(--color-text-secondary);
-}
-
-.feed-card__byline svg {
-  flex: none;
-}
-
 .feed-card__name {
   margin: 0;
   font-family: var(--type-heading-font);
@@ -22118,29 +22102,6 @@ ul.who-box__bullets {
   padding-block-start: var(--space-divided-item);
 }
 
-/* On Home's moves, a hairline under the byline sets the post's title and author apart from why it
-   fits: 20px either side of it, the hairline-row spacing. */
-/* The byline and the date that matters are one group, 4px apart, with the divider under both. */
-.feed-card__meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2xs);
-}
-
-/* The date that matters, under the byline: regular italic, so it reads as a note on the item
-   rather than a second title. */
-.feed-card__meta .ehome-move__date {
-  font-style: italic;
-  font-weight: var(--weight-regular);
-}
-
-.ehome-move .feed-card__meta {
-  padding-block-end: var(--space-divided-item);
-  border-block-end: var(--border-width-thin) solid var(--color-border-subtle);
-  margin-block-end: calc(var(--space-divided-item) - var(--space-title-copy));
-}
-
 /* On Home's moves, More details anchors to the left of the foot; the main button stays right.
    (Erik's 3 Dec design put it at the right, beside the button: .ehome-move__more below.) */
 .ehome-move .ehome-move__more {
@@ -22174,56 +22135,6 @@ ul.who-box__bullets {
 
 .feed-card--bare .feed-card__body > :first-child {
   padding-inline-end: var(--button-target);
-}
-
-.feed-card__stamp-tag {
-  font-family: var(--type-eyebrow-font);
-  font-size: var(--type-eyebrow-size);
-  font-weight: var(--type-eyebrow-weight);
-  line-height: var(--type-eyebrow-leading);
-  letter-spacing: var(--type-eyebrow-tracking);
-  text-transform: uppercase;
-  color: var(--color-text-label);
-}
-
-.feed-card__stamp-tag::before {
-  content: "· " / "";
-}
-
-/* Why it fits, folded (9 Dec): in the Insights feed every card has one, so it closes behind its
-   label and opens with a tap. The label is the button, with a chevron that turns over when open;
-   its tap target is 44px tall without moving anything, as the LinkedIn upload's help does. */
-.feed-card__why--fold summary {
-  display: flex;
-  inline-size: fit-content;
-  align-items: center;
-  gap: var(--space-2xs);
-  min-block-size: var(--button-target);
-  margin-block: calc((var(--button-target) - 1lh) / -2);
-  list-style: none;
-  cursor: pointer;
-}
-
-.feed-card__why--fold summary::-webkit-details-marker {
-  display: none;
-}
-
-.ehome-move .feed-card__why--fold summary b {
-  margin: 0;
-}
-
-.feed-card__why--fold .feed-card__why-caret {
-  flex: none;
-  color: var(--color-text-label);
-  transition: transform var(--duration-fast) ease;
-}
-
-.feed-card__why--fold[open] .feed-card__why-caret {
-  transform: rotate(180deg);
-}
-
-.feed-card__why--fold p {
-  margin: var(--space-xs) 0 0;
 }
 
 .feed-card__facts {
@@ -31592,25 +31503,6 @@ ul.north__upload {
 .ehome--mvp .ehome-deadline--dated .ehome-deadline__actions {
   justify-content: space-between;
 }
-/* Each date above its card, outside it, as the heading of its group (8 Dec, the designer): 16, in
-   the regular dark text, a step under the card's name (18) so the event leads. */
-.ehome-deadline-group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-}
-.ehome-deadlines__list:has(> .ehome-deadline-group) {
-  gap: var(--space-lg);
-}
-.ehome-deadline__day {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-md);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-snug);
-  color: var(--color-text-primary);
-}
-
 /* Home's Upcoming and Awaiting Feedback cards: the system's card padding at the sides (16) and the
    divided-item space top and bottom (20), as the moves' cards have. */
 .ehome--mvp :is(.ehome-deadline, .ehome-done__item) {
@@ -31704,7 +31596,6 @@ ul.north__upload {
 }
 
 .ehome-deadline__left,
-.ehome-deadline__status,
 .ehome-done__logged {
   display: inline-flex;
   align-items: center;
@@ -32277,19 +32168,6 @@ ul.north__upload {
   border-block-end: 0;
 }
 
-/* Shorter feed cards (9 Dec): no hairline under the details, and the foot (Why it fits and the
-   button) sits the same distance below them as it does below a Pitch card's More details; the kind
-   label gets room of its own above the title. */
-.efeed--mvp .efeed__list > .feed-card .feed-card__stamp {
-  margin-block-end: var(--space-2xs);
-}
-
-.efeed--mvp .efeed__list > .feed-card .feed-card__meta {
-  margin-block-end: 0;
-  padding-block-end: 0;
-  border-block-end: 0;
-}
-
 /* Every card in the feed (9 Dec): Why it fits at the foot's left, level with the button at the
    right, closer to the details (16px, was 24). A Pitch card's More details sits right under
    the details. Opened, Why it fits takes the whole row and the button drops under. */
@@ -32301,14 +32179,6 @@ ul.north__upload {
   align-self: flex-start;
   margin-block-start: var(--space-2xs);
   margin-inline: 0;
-}
-
-.efeed--mvp .efeed__list > .feed-card .feed-card__actions > .feed-card__why--fold {
-  margin-inline-end: auto;
-}
-
-.efeed--mvp .efeed__list > .feed-card .feed-card__actions > .feed-card__why--fold[open] {
-  flex-basis: 100%;
 }
 
 /* Each kind's colour (9 Dec): a 4px line down the card's left edge, drawn inside its rounded corner,
@@ -32337,7 +32207,7 @@ ul.north__upload {
 .kind--attend { --kind: var(--color-kind-attend); --kind-edge: var(--color-kind-attend-edge); }
 .kind--press { --kind: var(--color-kind-press); --kind-edge: var(--color-kind-press-edge); }
 
-:is(.efeed--mvp .efeed__list > .feed-card .feed-card__stamp .badge, .badge--kind) {
+.badge--kind {
   gap: var(--space-xs);
   padding: 0;
   border: 0;
@@ -32345,11 +32215,11 @@ ul.north__upload {
   color: var(--color-text-secondary);
 }
 
-:is(.efeed--mvp .efeed__list > .feed-card .feed-card__stamp .badge, .badge--kind) svg {
+.badge--kind svg {
   display: none;
 }
 
-:is(.efeed--mvp .efeed__list > .feed-card .feed-card__stamp .badge, .badge--kind)::before {
+.badge--kind::before {
   content: "";
   box-sizing: border-box;
   inline-size: calc(var(--space-xs) + var(--space-3xs));
@@ -32399,15 +32269,6 @@ ul.north__upload {
   display: flex;
   flex-direction: column;
   gap: var(--space-between-cards);
-}
-
-.efeed--mvp .feed-card__byline {
-  align-items: flex-start;
-}
-
-.efeed--mvp .feed-card__byline svg {
-  flex: none;
-  margin-block-start: calc((1lh - var(--space-md)) / 2);
 }
 
 .efeed--mvp .efeed__actions {
@@ -34226,32 +34087,9 @@ ul.ewr-tiles {
 
 /* DeadlineList in a panel: the name across the top with an X to remove it, then the date
    leaf beside what's due. */
-.ehome-deadline--panel .ehome-deadline__head {
-  display: flex;
-  grid-column: 1 / -1;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-xs);
-}
 
 .ehome-deadline--panel .ehome-deadline__name {
   padding-block-start: var(--space-2xs);
-}
-
-/* Quiet beside a row: no circle or shadow until it's pointed at. */
-.close-btn.ehome-deadline__x {
-  flex: none;
-  margin-block-start: calc(var(--space-xs) * -1);
-  margin-inline-end: calc(var(--space-xs) * -1);
-  background-color: transparent;
-  box-shadow: none;
-  color: var(--color-text-secondary);
-}
-
-.close-btn.ehome-deadline__x:hover,
-.close-btn.ehome-deadline__x.is-hover {
-  background-color: var(--color-surface-hover);
-  color: var(--color-text-primary);
 }
 
 .side-panel .ehome-deadline:first-child,
@@ -34351,10 +34189,6 @@ ul.ewr-tiles {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
-}
-
-.feed-card__stamp {
-  margin: 0;
 }
 
 /* The Workshop takes the panel's width: the builder on the left, the draft pane beside it. */
@@ -36719,12 +36553,6 @@ ol.who-box__numbered {
    doesn't read as one more line of them. */
 .efeed__list .feed-card__why {
   margin-block-start: var(--space-md);
-}
-
-/* Insights: a pitch's More details closes its details (10 Dec), 8 under the last of them. */
-.efeed__list .feed-card__meta .ehome-move__more {
-  align-self: flex-start;
-  margin-block-start: var(--space-2xs);
 }
 
 /* A headline never sits at the body's own line spacing from the text under it, or it reads as the
