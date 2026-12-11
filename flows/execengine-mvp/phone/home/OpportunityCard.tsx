@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { FeedCard, type FeedCardProps } from "@/components/insights/FeedCard";
+import { ActionCard, type ActionCardMatch, type ActionCardProps } from "@/components/insights/ActionCard";
 import { Badge } from "@/components/primitives/Badge";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
@@ -79,69 +79,73 @@ function bylineOf(o: Opportunity): { icon: IconName; text: string; srLabel: stri
   return undefined;
 }
 
+/** How well it matches, as the action card's notice. */
+export function matchOf(relevance: number): ActionCardMatch {
+  return relevance >= 85 ? "strong" : relevance >= 70 ? "good" : "worth-a-look";
+}
+
+/** Save, as the action card takes it. A dated pitch goes to Upcoming, an undated one to the Library. */
+function useSave(o: Opportunity): NonNullable<ActionCardProps["save"]> {
+  const home = useHome();
+  const saved = o.dueOn ? home.deadlines.some((d) => d.id === o.id) : home.saved.includes(o.id);
+  return {
+    saved,
+    title: o.dueOn ? (saved ? C.saved : C.save) : saved ? C.savedLibrary : C.saveLibrary,
+    label: o.dueOn ? C.saveName(o.name) : F.saveName(o.name),
+    onToggle: () => (o.dueOn ? toggleDeadline(o.id) : toggleSaved(o.id)),
+  };
+}
+
 /**
- * An opportunity on Home: its picture with one tag (Top Move, or how well it
- * matches), its name, its byline and the date that matters (its deadline, or when it is), why it fits, then
- * More details and Pitch this at the bottom right, with Save at the top right of its picture.
+ * An opportunity as an action card: large on Home's Next Moves (its picture, the tab with Top Move
+ * or the kind and its match, why it fits open, More details and the button at the foot), medium in
+ * the Insights feed (the kind line, why it fits folded with More details inside it).
  */
 export function OpportunityCard({
   o,
   top,
   onDetails,
   as,
-  stamp,
   why,
   from,
-  fold,
-  bare,
+  size = "large",
 }: {
   o: Opportunity;
   top?: boolean;
   onDetails: (o: Opportunity) => void;
-  /** In the Insights feed: a list item, stamped with its kind and the time it came in, with the
-   *  feed's own why-it-fits line, and Pitch this opening the Workshop from Insights. */
   as?: "article" | "li";
-  stamp?: FeedCardProps["stamp"];
   why?: string;
   from?: "home" | "insights";
-  /** In the feed, Why it fits is folded behind its label, and the card has no picture. */
-  fold?: boolean;
-  bare?: boolean;
+  size?: "large" | "medium";
 }) {
-  const key = o.deadline ?? o.date;
-  // In the feed (no picture), More details sits with the details, so she reads them and can open the
-  // rest before Why it fits (10 Dec); on Home it stays at the foot, left of the button.
-  const more = (
-    <button type="button" className="link ehome__more ehome-move__more" aria-haspopup="dialog" aria-label={C.detailsName(o.name)} onClick={() => onDetails(o)}>
-      {C.details}
-      <Icon name="chevron" size={16} />
-    </button>
-  );
+  const save = useSave(o);
+  const byline = bylineOf(o);
+  const key = o.deadline ?? (o.kind === "event" ? undefined : o.date);
+  const details = [
+    byline ? { icon: byline.icon, label: byline.srLabel, text: byline.text } : null,
+    key ? { icon: (o.deadline ? "clock" : "calendar") as IconName, label: o.deadline ? F.facts.deadline : F.facts.when, text: key } : null,
+  ].filter((d): d is { icon: IconName; label: string; text: string } => d !== null);
+  const photo = photoOf(o.id);
+  const cover = coverOf(o);
   return (
-    <FeedCard
+    <ActionCard
       as={as}
-      stamp={stamp}
-      className="ehome-move ehome-move--opportunity"
-      picture={bare ? undefined : { icon: KIND_ICON[o.kind], tone: o.kind, photo: photoOf(o.id), cover: coverOf(o), logo: hasLogo(o.id) ? (o.from ?? o.source) : undefined, className: "ehome-move__image" }}
-      tag={{ label: top ? C.topMove : F.matchWord(o.relevance), icon: top ? "star" : undefined }}
-      corner={<SaveIt o={o} className="feed-card__save" />}
-      name={o.name}
-      byline={bylineOf(o)}
-      size="large"
-      underByline={
-        <>
-          {key ? (
-            <p className="ehome-move__date">
-              <Icon name={o.deadline ? "clock" : "calendar"} size={16} />
-              {key}
-            </p>
-          ) : null}
-          {bare ? more : null}
-        </>
+      size={size}
+      kind="pitch"
+      label={top ? C.topMove : undefined}
+      icon={KIND_ICON[o.kind]}
+      picture={{ tone: o.kind, photo, cover, logo: hasLogo(o.id) ? (o.from ?? o.source) : undefined }}
+      match={matchOf(o.relevance)}
+      save={save}
+      title={o.name}
+      details={details}
+      why={why ?? o.why}
+      secondary={
+        <button type="button" className="link" aria-haspopup="dialog" aria-label={C.detailsName(o.name)} onClick={() => onDetails(o)}>
+          {C.details}
+        </button>
       }
-      why={{ label: F.whyFits, text: why ?? o.why, fold, inActions: fold }}
-      after={fold ? more : undefined}
-      actions={<ActionButtons o={o} from={from} more={fold || bare ? undefined : more} />}
+      action={{ label: F.pitch[o.pitch], name: F.pitchName(F.pitch[o.pitch], o.name), href: workshopHref({ opp: o.id, from: from ?? "home" }) }}
     />
   );
 }

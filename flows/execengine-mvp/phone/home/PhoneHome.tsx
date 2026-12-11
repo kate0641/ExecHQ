@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { DeadlineList } from "@/components/insights/DeadlineList";
-import { FeedCard } from "@/components/insights/FeedCard";
+import { ActionCard } from "@/components/insights/ActionCard";
 import { InsightOfDay } from "@/components/homepage/InsightOfDay";
 import { CardCarousel } from "@/components/layout/CardCarousel";
 import { SidePanel } from "@/components/homepage/SidePanel";
@@ -16,7 +15,6 @@ import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
-import { shortCapsDate } from "@/components/dates";
 import { useViewport } from "@/lib/viewport-context";
 import { GAMEPLAN_WELCOME, INSIGHTS_COPY, PAGE_NOTE_COPY, OPPORTUNITIES, type Opportunity } from "@/mock/eric";
 import { sectionHref } from "@/flows/execengine-mvp/sections";
@@ -50,7 +48,6 @@ import { OpportunityCard, OpportunityTakeover } from "./OpportunityCard";
 
 const F = INSIGHTS_COPY.feed;
 const DONE_ICON: Record<DoneKind, IconName> = { pitch: "send", post: "linkedin", event: "people" };
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const oppById = (id: string) => OPPORTUNITIES.find((o) => o.id === id);
 
 export function HomeToday() {
@@ -282,16 +279,29 @@ function Deadlines({ date, desk }: { date: string; desk: boolean }) {
   const mine = capped && !open ? all.slice(0, C.upcomingShown) : all;
   return (
     <div className="ehome-deadlines">
-      <DeadlineList
-        layout={desk ? "panel" : "dated"}
-        items={mine.map(({ id, o }) => {
-          const due = new Date(`${o.dueOn}T00:00:00Z`);
-          return { id, month: MONTHS[due.getUTCMonth()], day: due.getUTCDate(), name: o.name, what: o.deadline ?? "", left: C.daysLeft(daysBetween(date, o.dueOn!)), date: shortCapsDate(o.dueOn!) };
-        })}
-        onSubmitted={(id) => setSubmitted(id, true)}
-        onRemove={toggleDeadline}
-        labels={{ submitted: C.markSubmitted, submittedName: C.markSubmittedName, remove: C.remove, removeName: C.removeName, empty: C.deadlinesEmpty }}
-      />
+      {mine.length ? (
+        <ul className="ehome-upcoming list-gap--cards" aria-label={C.upcoming}>
+          {mine.map(({ id, o }) => (
+            <ActionCard
+              key={id}
+              as="li"
+              size="compact"
+              kind="pitch"
+              timeLeft={C.daysLeft(daysBetween(date, o.dueOn!))}
+              title={o.name}
+              details={o.deadline ? [{ icon: "clock", label: F.facts.deadline, text: o.deadline, urgent: true }] : undefined}
+              secondary={
+                <button type="button" className="link" aria-label={C.removeName(o.name)} onClick={() => toggleDeadline(id)}>
+                  {C.remove}
+                </button>
+              }
+              action={{ label: C.markSubmitted, name: C.markSubmittedName(o.name), onClick: () => setSubmitted(id, true) }}
+            />
+          ))}
+        </ul>
+      ) : (
+        <p className="ehome__empty">{C.deadlinesEmpty}</p>
+      )}
       {capped ? (
         <button
           type="button"
@@ -379,54 +389,46 @@ function MoveCard({
     return <OpportunityCard o={move.opportunity} top={top} onDetails={(o) => onDetails(o, top)} />;
   }
   const look = MOVE_LOOK[move.kind];
+  const timeLeft = move.kind === "deadline" && move.opportunity.dueOn ? C.daysLeft(daysBetween(date, move.opportunity.dueOn)) : undefined;
+  const doneNote = done ? (
+    <>
+      <span className="north__file-check" aria-hidden="true">
+        <Icon name="check" />
+      </span>
+      {move.kind === "win" ? C.winAdded : C.done}
+    </>
+  ) : undefined;
+  const doneLink = !done ? undefined : move.kind === "win" ? (
+    <Link className="link" href={sectionHref("presence")}>
+      {C.seeWin}
+    </Link>
+  ) : (
+    <button type="button" className="link" onClick={onCheckIn}>
+      {C.again}
+    </button>
+  );
   return (
-    <FeedCard
-      className={`ehome-move ehome-move--${move.kind}${done ? " is-done" : ""}`}
-      picture={{ icon: done ? "check" : look.icon, tone: move.kind, className: `ehome-move__image ehome-move__image--${move.kind}` }}
-      tag={{ label: look.tag }}
-      name={move.title}
+    <ActionCard
+      className={done ? "is-done" : undefined}
       size="large"
-      desc={move.body}
-      actions={
-        <>
-          {move.kind === "deadline" && move.opportunity.dueOn ? (
-            <span className="feed-card__left">
-              <b>{F.left(daysBetween(date, move.opportunity.dueOn))}</b>
-              {C.toPitch}
-            </span>
-          ) : null}
-          {done ? (
-            <>
-              <p className="ehome-card__done">
-                <span className="north__file-check" aria-hidden="true">
-                  <Icon name="check" />
-                </span>
-                {move.kind === "win" ? C.winAdded : C.done}
-              </p>
-              {move.kind === "win" ? (
-                <Link className="link" href={sectionHref("presence")}>
-                  {C.seeWin}
-                </Link>
-              ) : (
-                <button type="button" className="link" onClick={onCheckIn}>
-                  {C.again}
-                </button>
-              )}
-            </>
-          ) : move.kind === "check-in" || move.kind === "review" ? (
-            <Button variant="primary" onClick={move.kind === "review" ? onReview : onCheckIn} aria-haspopup="dialog">
-              {move.action}
-            </Button>
-          ) : (
-            <Link
-              href={sectionHref(move.kind === "deadline" ? "advisor" : "presence")}
-              className="btn btn--primary btn--md"
-              onClick={move.kind === "win" ? () => onAddWin(move) : undefined}
-            >
-              {move.action}
-            </Link>
-          )}
-        </>
+      kind={move.kind}
+      label={look.tag}
+      icon={done ? "check" : look.icon}
+      timeLeft={timeLeft}
+      title={move.title}
+      body={move.body}
+      status={doneNote}
+      secondary={doneLink}
+      action={
+        done
+          ? undefined
+          : move.kind === "check-in" || move.kind === "review"
+            ? { label: move.action, onClick: move.kind === "review" ? onReview : onCheckIn, hasPopup: true }
+            : {
+                label: move.action,
+                href: sectionHref(move.kind === "deadline" ? "advisor" : "presence"),
+                onClick: move.kind === "win" ? () => onAddWin(move) : undefined,
+              }
       }
     />
   );

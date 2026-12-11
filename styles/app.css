@@ -36911,12 +36911,14 @@ ol.who-box__numbered {
 
 .action-card__details li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-xs);
 }
 
+/* The icon sits on the first line when the text wraps. */
 .action-card__details svg {
   flex: none;
+  margin-block-start: calc((1lh - var(--space-md)) / 2);
 }
 
 /* Why it fits, open on large: 12 inside, a 4 bar, small corners. */
@@ -36930,14 +36932,22 @@ ol.who-box__numbered {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: var(--space-xs) var(--space-sm);
   margin-block-start: auto;
   padding-block-start: var(--space-xs);
 }
 
-.action-card__foot > :first-child:not(.btn) {
-  margin-inline-end: auto;
+.action-card__foot > .btn {
+  margin-inline-start: auto;
+}
+
+.action-card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
 }
 
 .action-card__foot > .action-card__why--fold[open] {
@@ -36949,4 +36959,29 @@ ol.who-box__numbered {
   padding: 0;
   border: 0;
   background: none;
+}
+
+/* A real picture fills the band; the tab and Save sit over it. */
+.action-card__band > .action-card__picture {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+
+.action-card__why-more {
+  margin: var(--space-xs) 0 0;
+}
+
+/* A list of action cards stacks them; the list's own gap role (list-gap--cards) spaces them. */
+:is(ul, ol):has(> .action-card) {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Folded in the foot, "Why it fits" keeps the foot's own spacing, not the feed's 16 above a box. */
+.action-card__foot > .action-card__why {
+  margin: 0;
 }

@@ -1,15 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { shortCapsDate } from "@/components/dates";
-import { FeedCard } from "@/components/insights/FeedCard";
+import { ActionCard, type ActionCardProps } from "@/components/insights/ActionCard";
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
-import { Icon } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
 import { publisherName, type BriefingRead } from "@/mock/briefing";
-import { INSIGHTS_COPY, PUBLISHER_SITES, READ_FIT, type Opportunity } from "@/mock/eric";
+import { PUBLISHER_SITES, READ_FIT, type Opportunity } from "@/mock/eric";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
 import { dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
 import { toggleSaved, useHome } from "@/flows/execengine-mvp/store";
@@ -24,7 +22,6 @@ import { FEED_KINDS, feedOn, type FeedEntry, type FeedKind } from "./feed";
  * from, why it fits, and its one action, with Save. A pitch opens in full in a sheet; a read goes straight out to its source.
  */
 
-const F = INSIGHTS_COPY.feed;
 
 const COPY = {
   heading: "Insights & Opportunities",
@@ -127,10 +124,9 @@ export function InsightsFeed() {
   );
 }
 
-/* Each pick is Home's card (8 Dec) without its picture (9 Dec): Save at its top right, the feed's
- * stamp (its kind and the time it came in, then how well it matches), name, byline, and why it fits
- * in full (10 Dec: no longer folded behind its label). A pitch is Home's opportunity card itself; a read, a post and an event
- * are the same FeedCard. */
+/* Each pick is a medium action card (10 Dec): the kind's line and dot, the kind then its match on
+ * the label row, Save at the top right, the title, up to three detail lines, then Why it fits folded
+ * at the foot's left and the one button at its right. A pitch is the opportunity card at medium. */
 
 function FeedRow({
   entry,
@@ -141,90 +137,56 @@ function FeedRow({
 }) {
   const home = useHome();
   const { item } = entry;
-  const look = FEED_KINDS.find((k) => k.id === item.kind)!;
   const saved = home.saved.includes(item.id);
-  // The kind alone (9 Dec): the day heading already says when a pick came in, and a second time
-  // beside an event's own date read as two times.
-  const stamp = { icon: look.icon, label: look.label };
 
   if (item.kind === "pitch") {
     const o = item.opp;
-    return <OpportunityCard as="li" o={o} stamp={stamp} why={o.fit} bare from="insights" onDetails={onDetails} />;
+    return <OpportunityCard as="li" size="medium" o={o} why={o.fit} from="insights" onDetails={onDetails} />;
   }
 
-  const save = (name: string) => (
-    <button
-      type="button"
-      className="feed-card__save"
-      title={saved ? COPY.saved : COPY.save}
-      aria-label={COPY.saveName(name)}
-      aria-pressed={saved}
-      onClick={() => toggleSaved(item.id)}
-    >
-      <Icon name="bookmark" size={24} />
-    </button>
-  );
-  const line = (icon: "clock" | "pin", text: string) => (
-    <p className="ehome-move__date">
-      <Icon name={icon} size={16} />
-      {text}
-    </p>
-  );
+  const save = (name: string) => ({
+    saved,
+    title: saved ? COPY.saved : COPY.save,
+    label: COPY.saveName(name),
+    onToggle: () => toggleSaved(item.id),
+  });
 
-  let name: string;
-  let why: string;
-  let byline: { icon: "book" | "calendar" | "pencil"; text: string; srLabel: string };
-  let under: React.ReactNode = null;
-  let action: React.ReactNode;
+  let props: Pick<ActionCardProps, "kind" | "title" | "details" | "why" | "action">;
 
   if (item.kind === "read") {
     const r = item.read;
-    name = r.title;
-    why = READ_FIT[r.id]?.fit ?? r.reason;
-    byline = { icon: "book", text: publisherName(r.publisherId), srLabel: COPY.publishedIn };
-    under = line("clock", COPY.minutes(minutesOf(r)));
-    action = (
-      <a className="btn btn--primary btn--sm" href={PUBLISHER_SITES[r.publisherId]} target="_blank" rel="noopener noreferrer" aria-label={COPY.readItName(r.title)}>
-        {COPY.readIt}
-        <Icon name="external-link" size={14} />
-      </a>
-    );
+    props = {
+      kind: "read",
+      title: r.title,
+      details: [
+        { icon: "book", label: COPY.publishedIn, text: publisherName(r.publisherId) },
+        { icon: "clock", text: COPY.minutes(minutesOf(r)) },
+      ],
+      why: READ_FIT[r.id]?.fit ?? r.reason,
+      action: { label: COPY.readIt, name: COPY.readItName(r.title), href: PUBLISHER_SITES[r.publisherId], external: true },
+    };
   } else if (item.kind === "post") {
     const p = item.post;
-    name = p.title;
-    why = p.why;
-    byline = { icon: "pencil", text: `${COPY.startFrom}: “${p.opener}”`, srLabel: "" };
-    action = (
-      <Link href={workshopHref({ target: "LinkedIn post", from: "insights" })} className="btn btn--primary btn--sm" aria-label={COPY.writeItName(p.title)}>
-        {COPY.writeIt}
-      </Link>
-    );
+    props = {
+      kind: "post",
+      title: p.title,
+      details: [{ icon: "pencil", text: `${COPY.startFrom}: “${p.opener}”` }],
+      why: p.why,
+      action: { label: COPY.writeIt, name: COPY.writeItName(p.title), href: workshopHref({ target: "LinkedIn post", from: "insights" }) },
+    };
   } else {
     const ev = item.event;
-    name = ev.name;
-    why = `${ev.value}. ${ev.why}`;
-    byline = { icon: "calendar", text: ev.date, srLabel: COPY.eventOn };
-    under = line("pin", ev.where);
-    action = (
-      <a className="btn btn--primary btn--sm" href={ev.site} target="_blank" rel="noopener noreferrer" aria-label={COPY.visitName(ev.name)}>
-        {COPY.visit}
-        <Icon name="external-link" size={14} />
-      </a>
-    );
+    props = {
+      kind: "attend",
+      title: ev.name,
+      details: [
+        { icon: "calendar", label: COPY.eventOn, text: ev.date },
+        { icon: "pin", text: ev.where },
+      ],
+      why: `${ev.value}. ${ev.why}`,
+      action: { label: COPY.visit, name: COPY.visitName(ev.name), href: ev.site, external: true },
+    };
   }
 
-  return (
-    <FeedCard
-      as="li"
-      className={`ehome-move efeed__card efeed__card--${item.kind}`}
-      corner={save(name)}
-      stamp={stamp}
-      name={name}
-      byline={byline}
-      underByline={under}
-      size="large"
-      why={{ label: F.whyFits, text: why }}
-      actions={action}
-    />
-  );
+  return <ActionCard as="li" size="medium" save={save(props.title)} {...props} />;
 }

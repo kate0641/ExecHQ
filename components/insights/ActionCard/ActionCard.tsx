@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { MouseEventHandler, ReactNode } from "react";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 
@@ -20,10 +21,23 @@ export type ActionCardMatch = "strong" | "good" | "worth-a-look";
 /** A detail line: its icon, what it is for screen readers, and the text. */
 export interface ActionCardDetail {
   icon: IconName;
-  label: string;
+  /** What it is, read before it by screen readers. Leave out when the text says it. */
+  label?: string;
   text: string;
   /** The most urgent line, such as a close deadline: the one compact keeps. */
   urgent?: boolean;
+}
+
+/** Large only: a real picture in the band, by the Card picture rules. `photo` names its
+ *  `photo--<name>` class; `cover` is a podcast's square art on its own blurred band; `logo` is a
+ *  site that gives only its logo, set as a wordmark on navy. Without one, the band is the kind's
+ *  colour and icon. */
+export interface ActionCardPicture {
+  /** The stand-in's colour by source (read, event, podcast, article), with the icon on it. */
+  tone?: string;
+  photo?: string;
+  cover?: { name: string; tone: string; art?: string };
+  logo?: string;
 }
 
 export interface ActionCardProps {
@@ -39,12 +53,14 @@ export interface ActionCardProps {
   label?: string;
   /** Large only: the band's icon. Defaults to the kind's own icon. */
   icon?: IconName;
+  /** Large only: a photo, cover or logo in place of the kind's stand-in. */
+  picture?: ActionCardPicture;
   /** How well it fits, after the label in the notice colour. Off on compact. */
   match?: ActionCardMatch;
   /** "3 weeks left", after the label (and match) in the notice colour. */
   timeLeft?: string;
   /** The bookmark, on things from outside ExecEngine. Off on compact. */
-  save?: { saved: boolean; label: string; onToggle?: () => void };
+  save?: { saved: boolean; label: string; title?: string; onToggle?: () => void };
   title: string;
   headingLevel?: 3 | 4;
   /** Large only: sentences about the move, for ExecEngine's own moves (check-in, week in review). */
@@ -53,10 +69,23 @@ export interface ActionCardProps {
   details?: readonly ActionCardDetail[];
   /** The reason it fits. Open on large, folded in the foot on medium, off on compact. */
   why?: string;
-  /** The link at the foot's left: "More details", "Remove". On medium, "Why it fits" takes its place. */
+  /** The link at the foot's left: "More details", "Remove". On medium, "Why it fits" takes its
+   *  place and the link moves inside it, under the reason, so opening it shows the rest. */
   secondary?: ReactNode;
   /** The one main button, always yellow: 44 on large, 36 on medium and compact. */
-  action: { label: string; href?: string; onClick?: MouseEventHandler; hasPopup?: boolean };
+  /** Left of the foot, before the link: a state such as "Done", with no button after it. */
+  status?: ReactNode;
+  /** Required, except on a card she has finished, whose foot is its status and a link. */
+  action?: {
+    label: string;
+    /** Its accessible name, when the label alone doesn't say what for. */
+    name?: string;
+    /** A page in the prototype, or with `external` a site, opened in a new tab with its mark. */
+    href?: string;
+    external?: boolean;
+    onClick?: MouseEventHandler;
+    hasPopup?: boolean;
+  };
 }
 
 const KIND_NAME: Record<ActionCardKind, string> = {
@@ -103,6 +132,7 @@ export function ActionCard({
   kind,
   label,
   icon,
+  picture,
   match,
   timeLeft,
   save,
@@ -112,6 +142,7 @@ export function ActionCard({
   details,
   why,
   secondary,
+  status,
   action,
 }: ActionCardProps) {
   const Heading = headingLevel === 4 ? "h4" : "h3";
@@ -143,6 +174,7 @@ export function ActionCard({
     <button
       type="button"
       className="action-card__save"
+      title={shownSave.title}
       aria-label={shownSave.label}
       aria-pressed={shownSave.saved}
       onClick={shownSave.onToggle}
@@ -152,15 +184,47 @@ export function ActionCard({
   ) : null;
 
   const buttonClass = `btn btn--primary ${large ? "btn--md" : "btn--sm"}`;
-  const mainButton = action.href ? (
-    <a className={buttonClass} href={action.href} onClick={action.onClick}>
+  const mainButton = !action ? null : action.href && action.external ? (
+    <a className={buttonClass} href={action.href} target="_blank" rel="noopener noreferrer" aria-label={action.name} onClick={action.onClick}>
       {action.label}
+      <Icon name="external-link" size={14} />
     </a>
+  ) : action.href ? (
+    <Link className={buttonClass} href={action.href} aria-label={action.name} onClick={action.onClick}>
+      {action.label}
+    </Link>
   ) : (
-    <button type="button" className={buttonClass} onClick={action.onClick} aria-haspopup={action.hasPopup ? "dialog" : undefined}>
+    <button type="button" className={buttonClass} aria-label={action.name} onClick={action.onClick} aria-haspopup={action.hasPopup ? "dialog" : undefined}>
       {action.label}
     </button>
   );
+
+  const shownPicture = large && picture && (picture.tone || picture.photo || picture.cover || picture.logo) ? picture : undefined;
+  const pictureNode = shownPicture ? (
+    <div
+      className={[
+        "feed-card__image action-card__picture",
+        shownPicture.cover
+          ? `feed-card__image--cover${shownPicture.cover.art ? ` feed-card__image--art cover--${shownPicture.cover.art}` : ""}`
+          : shownPicture.logo
+            ? "feed-card__image--logo"
+            : shownPicture.photo
+              ? `feed-card__image--photo photo--${shownPicture.photo}`
+              : `feed-card__image--${shownPicture.tone}`,
+      ].join(" ")}
+      aria-hidden="true"
+    >
+      {shownPicture.cover ? (
+        <span className={["feed-card__cover", shownPicture.cover.art ? null : `feed-card__cover--${shownPicture.cover.tone}`].filter(Boolean).join(" ")}>
+          {shownPicture.cover.art ? null : <span className="feed-card__cover-name">{shownPicture.cover.name}</span>}
+        </span>
+      ) : shownPicture.logo ? (
+        <span className="feed-card__logo">{shownPicture.logo}</span>
+      ) : shownPicture.photo ? null : (
+        <Icon name={icon ?? KIND_ICON[kind]} size={48} />
+      )}
+    </div>
+  ) : null;
 
   return (
     <Tag
@@ -169,10 +233,12 @@ export function ActionCard({
         .join(" ")}
     >
       {large ? (
-        <div className="action-card__band" aria-hidden={shownSave ? undefined : true}>
-          <span className="action-card__band-icon" aria-hidden="true">
-            <Icon name={icon ?? KIND_ICON[kind]} size={48} />
-          </span>
+        <div className="action-card__band">
+          {pictureNode ?? (
+            <span className="action-card__band-icon" aria-hidden="true">
+              <Icon name={icon ?? KIND_ICON[kind]} size={48} />
+            </span>
+          )}
           <p className="action-card__tab">{labelRow}</p>
           {saveButton}
         </div>
@@ -192,7 +258,7 @@ export function ActionCard({
             {shownDetails.map((d) => (
               <li key={d.text}>
                 <Icon name={d.icon} size={16} />
-                <span className="u-visually-hidden">{d.label}: </span>
+                {d.label ? <span className="u-visually-hidden">{d.label}: </span> : null}
                 {d.text}
               </li>
             ))}
@@ -205,6 +271,7 @@ export function ActionCard({
           </div>
         ) : null}
         <div className="action-card__foot">
+          {status ? <span className="action-card__status">{status}</span> : null}
           {whyFolded ? (
             <details className="feed-card__why feed-card__why--fold action-card__why action-card__why--fold">
               <summary>
@@ -212,6 +279,7 @@ export function ActionCard({
                 <Icon name="chevron-down" size={16} className="feed-card__why-caret" />
               </summary>
               <p>{whyFolded}</p>
+              {secondary ? <p className="action-card__why-more">{secondary}</p> : null}
             </details>
           ) : secondary ? (
             <span className="action-card__secondary">{secondary}</span>
