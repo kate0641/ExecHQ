@@ -89,7 +89,7 @@ export function InsightsFeed() {
       </header>
 
       <LibraryTabs
-        tabs={[{ id: "all", label: COPY.all }, ...FEED_KINDS].map((f) => ({ id: f.id, label: f.label, count: count(f.id as typeof kind) }))}
+        tabs={[{ id: "all", label: COPY.all }, ...FEED_KINDS].map((f) => ({ id: f.id, label: f.label, count: count(f.id as typeof kind), kind: f.id === "all" ? undefined : f.id }))}
         value={kind}
         onChange={(id) => setKind(id as typeof kind)}
         label={COPY.filters}

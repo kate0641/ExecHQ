@@ -11,6 +11,9 @@ export interface LibraryTab {
   /** An icon in the tool chip before the name, and a line under it (the Playbook's sections on web, Eric 12/2). */
   icon?: IconName;
   detail?: string;
+  /** A content kind (read, pitch, post, attend): chosen, its underline takes the kind's colour, as
+   *  on the cards' left line and label dot (Insights, 10 Dec). */
+  kind?: string;
 }
 
 export interface LibraryTabsProps {
@@ -75,7 +78,7 @@ export function LibraryTabs({ tabs, value, onChange, label, idBase, orientation 
             aria-selected={chosen}
             aria-controls={`${idBase}-panel`}
             tabIndex={chosen ? 0 : -1}
-            className={["library-tabs__tab", demo && i === demoAt ? `is-${demo}` : null].filter(Boolean).join(" ")}
+            className={["library-tabs__tab", tab.kind ? `library-tabs__tab--kind kind--${tab.kind}` : null, demo && i === demoAt ? `is-${demo}` : null].filter(Boolean).join(" ")}
             onClick={() => onChange(tab.id)}
             onKeyDown={(event) => move(event, i)}
           >

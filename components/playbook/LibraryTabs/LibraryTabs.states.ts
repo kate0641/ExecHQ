@@ -32,6 +32,11 @@ export const libraryTabsStates = defineComponentStates({
     { label: "All chosen — default", props: base },
     { label: "A folder chosen — selected", props: { ...base, value: "pitch" } },
     { label: "Just started: one draft, three empty folders — empty", props: { ...base, tabs: [{ id: "all", label: "All", count: 1 }, { id: "positioning", label: "Positioning", count: 1 }, { id: "pitch", label: "Pitches", count: 0 }, { id: "situation-brief", label: "Briefs", count: 0 }, { id: "thought-leadership", label: "Posts", count: 0 }] } },
+    {
+      label: "Kinds — the chosen tab's line in its kind's colour (Insights)",
+      description: "Each kind's tab, chosen, is underlined in the colour of its cards' left line and label dot: Read blue, Pitch lime, Post green, Attend orange. All keeps the navy line.",
+      props: { ...base, value: "attend", tabs: [{ id: "all", label: "All", count: 28 }, { id: "read", label: "Read", count: 7, kind: "read" }, { id: "pitch", label: "Pitch", count: 8, kind: "pitch" }, { id: "post", label: "Post", count: 6, kind: "post" }, { id: "attend", label: "Attend", count: 7, kind: "attend" }] },
+    },
     { label: "A column: the folders on web (2026-10-28) — selected", props: { ...base, value: "pitch", orientation: "vertical" as const } },
     { label: "Spread across the width: an open folder's status (2026-10-28)", props: { ...base, tabs: [{ id: "all", label: "All", count: 2 }, { id: "draft", label: "Draft", count: 1 }, { id: "waiting", label: "Waiting to hear", count: 1 }, { id: "closed", label: "Closed", count: 0 }], className: "library-tabs--spread" } },
     { label: "Without counts: the Playbook's sections on web (Eric, 2 Dec) — selected", props: { ...base, value: "presence", orientation: "vertical" as const, label: "ExecEngine", tabs: [{ id: "presence", label: "Presence & Signal Data" }, { id: "advisor", label: "Growth Advisor" }, { id: "insights", label: "Insights & Opportunities" }, { id: "library", label: "Content Library" }, { id: "profile", label: "Profile" }] } },
