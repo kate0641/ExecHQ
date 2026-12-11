@@ -32055,39 +32055,23 @@ ul.north__upload {
 /* ExecEngine MVP's feed: Save at the top right of each pick, on its stamp line; its button at the
    bottom right, with More details just before it. */
 /* A fact's less important half, in grey after it: · 5 weeks left. */
-/* Insights' header glow on the phone and tablet (9 Dec), full bleed under the menu bar like Home's:
-   lime from the top centre, yellow from the bottom left, a light on the right edge, so the three
-   hold a triangle rather than two colours against one. Its foot is a clean coloured edge above the
-   tabs. */
-.efeed--mvp:not(.ehome--desk) .ehome__head {
-  margin: calc(var(--space-screen-top) * -2) calc(var(--space-screen-side) * -1) 0;
-  padding: calc(var(--space-screen-top) * 1.5) var(--space-screen-side) var(--space-lg);
-  background:
-    radial-gradient(ellipse 55% 70% at 50% 0%, var(--color-feed-glow-strong), transparent 75%),
-    radial-gradient(ellipse 80% 90% at 50% 30%, var(--color-feed-glow-soft), transparent 75%),
-    radial-gradient(ellipse 65% 80% at 0% 100%, var(--color-feed-glow-warm), transparent 75%),
-    radial-gradient(ellipse 50% 60% at 100% 50%, var(--color-feed-glow-light), transparent 85%),
-    var(--color-feed-glow);
-}
-
-/* On the glow the intro reads near-black, as Home's line under the greeting does. */
-.efeed--mvp:not(.ehome--desk) .ehome__head :is(p) {
-  color: var(--color-text-primary);
-}
-
-/* The Workshop's header (9 Dec): the same frame as Insights', in its own glow. */
+/* The phone's section headers, Insights & Opportunities, the Workshop and Presence & Signal Data
+   (10 Dec, were glows): a navy band across the top, the title in yellow, any line under it in the
+   light words. Its foot is a clean edge above what follows. */
+.efeed--mvp:not(.ehome--desk) .ehome__head,
 .ework--mvp:not(.ehome--desk) > .ehome__head {
   margin: calc(var(--space-screen-top) * -2) calc(var(--space-screen-side) * -1) 0;
   padding: calc(var(--space-screen-top) * 1.5) var(--space-screen-side) var(--space-lg);
-  background:
-    radial-gradient(ellipse 60% 80% at 10% 0%, var(--color-workshop-glow-sun), transparent 75%),
-    radial-gradient(ellipse 110% 120% at 100% 100%, var(--color-workshop-glow-warm), transparent 70%),
-    radial-gradient(ellipse 60% 80% at 80% 90%, var(--color-workshop-glow-warm-soft), transparent 80%),
-    radial-gradient(ellipse 45% 55% at 60% 10%, var(--color-workshop-glow-light), transparent 80%),
-    var(--color-workshop-glow);
+  background-color: var(--color-surface-inverse);
 }
 
-.ework--mvp:not(.ehome--desk) > .ehome__head p { color: var(--color-text-primary); }
+:is(.efeed--mvp:not(.ehome--desk) .ehome__head, .ework--mvp:not(.ehome--desk) > .ehome__head) :is(h1, h2) {
+  color: var(--color-accent-on-inverse);
+}
+
+:is(.efeed--mvp:not(.ehome--desk) .ehome__head, .ework--mvp:not(.ehome--desk) > .ehome__head) p {
+  color: var(--color-text-inverse);
+}
 
 /* The tabs sit right under the glow (9 Dec): 8px below its edge rather than a section's gap, so they
    read as the header's filter and the feed starts sooner. */

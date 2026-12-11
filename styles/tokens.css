@@ -240,22 +240,6 @@
   --color-insight-text: var(--brand-white);
   --color-insight-divider: var(--color-divider-on-inverse);
 
-  /* Insights & Opportunities' header glow (9 Dec), built like Home's: a pale lime ground, lime glowing
-     from the top centre, yellow from the bottom left and a light on the right edge. Every step is 400
-     or lighter, so its words stay dark. */
-  --color-feed-glow: var(--brand-green-200);
-  --color-feed-glow-strong: var(--brand-green-400);
-  --color-feed-glow-soft: var(--brand-green-300);
-  --color-feed-glow-warm: var(--brand-yellow-300);
-  --color-feed-glow-light: var(--brand-white);
-
-  /* The Workshop's header glow (9 Dec): yellow at the top left, a sunset of peach climbing the right,
-     white light between. */
-  --color-workshop-glow: var(--brand-yellow-200);
-  --color-workshop-glow-sun: var(--brand-yellow-300);
-  --color-workshop-glow-warm: var(--brand-orange-300);
-  --color-workshop-glow-warm-soft: var(--brand-orange-200);
-  --color-workshop-glow-light: var(--brand-white);
 
 
   /* Insights' four kinds, one colour each: a line down the card's left edge and a dot before its
