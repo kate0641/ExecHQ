@@ -1,10 +1,10 @@
 /* =============================================================================
-   ExecEngine design tokens. The only file with literal colour values
+   ExecEngine design tokens. The only file with literal color values
    (`npm run check:tokens` enforces it).
 
    1. Palette   blue, green, yellow, orange, stone, 100–900 (stone adds 75, 250)
    2. Semantic  what components use, named by role
-   3. Greyscale the palette restated in grey for the colour switch (foot of file)
+   3. Greyscale the palette restated in grey for the color switch (foot of file)
 
    Contrast (WCAG 2.2 AA) — pairs to avoid:
      yellow 700 on navy (2.8:1): use yellow 400
@@ -80,7 +80,7 @@
 
   --shadow-rgb: 3 21 31;
 
-  /* --- 2. SEMANTIC COLOUR --- */
+  /* --- 2. SEMANTIC COLOR --- */
 
   /* Surfaces */
   --color-canvas: var(--brand-stone-75);          /* behind the device frame */
@@ -106,7 +106,7 @@
   --color-image-podcast: var(--brand-blue-300);
   --color-image-article: var(--brand-yellow-200);
   --color-image-read: var(--brand-green-200);
-  /* Icons on a stand-in picture or a card band, tonal with the colour under them: light
+  /* Icons on a stand-in picture or a card band, tonal with the color under them: light
      blue on navy, dark green on lime, navy on light blue and blue 300, yellow 800 on yellow. */
   --color-image-event-ink: var(--brand-blue-800);
   --color-image-read-ink: var(--brand-green-800);
@@ -159,7 +159,7 @@
   --light-number-circle-ink: var(--number-circle-ink);
   --color-image-veil: rgb(3 21 31 / 0.6);
   --color-image-veil-clear: rgb(3 21 31 / 0);
-  /* A podcast cover's blurred backdrop: a light navy veil ties each show's colours to the system. */
+  /* A podcast cover's blurred backdrop: a light navy veil ties each show's colors to the system. */
   --color-cover-veil: rgb(3 21 31 / 0.25);
   --image-filter: none;
 
@@ -215,10 +215,10 @@
   --color-insight-text: var(--brand-white);
   --color-insight-divider: var(--color-divider-on-inverse);
 
-  /* Insights' four kinds, one colour each: a line down the card's left edge and a dot before its
-     label. Each dot is outlined one step darker (-edge). Full strength since 10 Dec, so each reads as
-     a colour marker: Read blue 600 and Post green 600, the same darkness and lighter than navy and
-     dark green; Attend the palette orange; Pitch the palette lime. The label always names the kind. */
+  /* Insights' four kinds, one color each: a line down the card's left edge and a dot before its
+     label. Each dot is outlined one step darker (-edge). Read blue 600 and Post green 600 sit at the
+     same darkness, lighter than navy and dark green; Attend is the palette orange; Pitch the palette
+     lime. The label always names the kind. */
   --color-kind-read: var(--brand-blue-600);
   --color-kind-read-edge: var(--brand-blue-700);
   --color-kind-pitch: var(--brand-green-300);
@@ -227,7 +227,7 @@
   --color-kind-post-edge: var(--brand-green-700);
   --color-kind-attend: var(--brand-orange-400);
   --color-kind-attend-edge: var(--brand-orange-500);
-  /* Press is the Workshop's alone, never in the feed: stone, so it takes no other kind's colour. */
+  /* Press is the Workshop's alone, never in the feed: stone, so it takes no other kind's color. */
   --color-kind-press: var(--brand-stone-400);
   --color-kind-press-edge: var(--brand-stone-500);
 
@@ -316,14 +316,14 @@
 
   --color-listening-pulse: rgb(var(--shadow-rgb) / 0.28);
   --color-listening-pulse-end: rgb(var(--shadow-rgb) / 0);
-  /* Erik Lite: the ring that pulses out from Get started on the welcome. */
+  /* The ring that pulses out from Get started on the welcome. */
   --color-start-pulse: color-mix(in srgb, var(--color-action) 60%, transparent);
   --color-start-pulse-end: color-mix(in srgb, var(--color-action) 0%, transparent);
   /* On the dark cover the button can be as dark as the cover in greyscale, so
      the ring there is the cover's own light text. */
   --color-start-pulse-on-inverse: color-mix(in srgb, var(--color-text-inverse) 55%, transparent);
   --color-start-pulse-on-inverse-end: color-mix(in srgb, var(--color-text-inverse) 0%, transparent);
-  /* Erik Lite's north star map, on the dark header: two dots and the line between them. */
+  /* The north star map on the dark header: two dots and the line between them. */
   --color-map-dot: var(--color-accent-on-inverse);
   --color-map-line: var(--color-accent-on-inverse);
   --color-map-track: var(--color-text-inverse-muted);
@@ -598,7 +598,7 @@
   --focus-ring: var(--focus-ring-width) solid var(--color-focus);
 
   /* --- LAYOUT / DEVICE --- */
-  --logo-height-md: 1.3rem;    /* 20.8px: the old mark's letter height */
+  --logo-height-md: 1.3rem;    /* 20.8px */
   --logo-height-xl: 2.25rem;   /* 36px */
   --viewport-mobile-width: 393px;
   --viewport-mobile-height: 852px;
@@ -692,7 +692,7 @@
   --z-hub-panel: 60;
 }
 
-/* --- 3. GREYSCALE: the palette in grey while the colour switch is off --- */
+/* --- 3. GREYSCALE: the palette in grey while the color switch is off --- */
 :root:not([data-color="on"]) {
   --brand-blue-100: #f3f3f3;
   --brand-blue-200: #e0e0e0;
