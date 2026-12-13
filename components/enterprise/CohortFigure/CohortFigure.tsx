@@ -52,11 +52,10 @@ export interface CohortFigureProps {
 /**
  * One cohort-level figure: what it is, the number, and what it is out of.
  *
- * It has three states, each designed with the same care. Shown. Filling in,
- * while the program is younger than the window, with the program's age
- * stated. Hidden, while too few participants are active, which names the
- * rule rather than apologising for it. Nothing here reads as a score: no
- * target and no colour carrying meaning. The one comparison is a direction
+ * It has three states: shown; filling in, while the program is younger than
+ * the window, with the program's age stated; and hidden, while too few
+ * participants are active, which names the rule. Nothing here reads as a score: no
+ * target and no color carrying meaning. The one comparison is a direction
  * since last week, in words with an arrow, never a count.
  */
 export function CohortFigure({ figure, size = "md", direction, directionLabel, meter, onExplain, explaining, window = "30d", brief, children, layout = "stack", demo, className }: CohortFigureProps) {

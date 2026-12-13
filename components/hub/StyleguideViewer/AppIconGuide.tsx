@@ -16,8 +16,8 @@ import templateSquareLight from "@/components/primitives/Logo/assets/og/template
 
 /**
  * The app icons and share images, as dev needs them: every file by name, its
- * size and where it is used. The files live in components/primitives/Logo/assets;
- * wiring them into the page head and the web manifest is Kate's (see the
+ * size and where it is used. The files live in components/primitives/Logo/assets.
+ * They are not yet wired into the page head or the web manifest (see the
  * handoff note).
  */
 

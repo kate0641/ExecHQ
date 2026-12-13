@@ -398,8 +398,8 @@ function LetterForCohort({ id }: { id: CohortId }) {
 }
 
 /**
- * Admin Dashboard MVP, the weekly letter: the Admin Dashboard's Concept 3, brought in line
- * with the ExecEngine MVP (`mock/admin-mvp.ts`). The archived original stays as it was.
+ * Admin Dashboard MVP, the weekly letter, styled to match the ExecEngine MVP and fed from
+ * `mock/admin-mvp.ts`. The archived original is a separate copy.
  *
  * No dashboard. The weekly refresh is the product's rhythm: each Monday an
  * issue, written in the advisor's voice, says how the cohort stands, in

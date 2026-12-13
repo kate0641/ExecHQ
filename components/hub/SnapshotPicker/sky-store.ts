@@ -1,7 +1,7 @@
 /**
  * The sky the reviewer picked in the dock, for Home's header. `null` until
- * they pick one, so Home follows the clock (or `?sky=` in the address) as
- * before. A reviewer tool: kept for the visit only, never stored.
+ * they pick one, so Home follows the clock (or `?sky=` in the address).
+ * A reviewer tool: kept for the visit only, never stored.
  */
 export type Sky = "dawn" | "day" | "dusk" | "night";
 export const SKIES: Sky[] = ["dawn", "day", "dusk", "night"];

@@ -4,9 +4,7 @@ import { useId, type CSSProperties } from "react";
 import { Sheet } from "@/components/layout/Sheet";
 
 /**
- * Erik Lite: the moment between Continue and her Positioning Statement, in place of
- * the north star's constellation, since what it builds now is where she stands, not a star to
- * follow. A modal over the page, blurred behind it: a map, a dotted trail that draws itself from
+ * The moment between Continue and her Positioning Statement. A modal over the page, blurred behind it: a map, a dotted trail that draws itself from
  * where she is, a marker that walks it, and an X stamped gold where she's going. It closes itself
  * once the X has landed; Escape or a tap outside skips to her statement. With reduced motion it
  * never opens (NorthStar lands straight away).

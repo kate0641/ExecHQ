@@ -19,9 +19,8 @@ const TIP_OVERHANG = 24;
 /** Below this the scale would be too fine for so few people. */
 const MIN_PEAK = 10;
 const count = new Intl.NumberFormat("en-GB");
-/** "Sep 14": the chart's short dates, month first as Kate's full dates
- *  are ("Monday, September 14, 2026"), with three-letter months
- *. */
+/** The chart's short dates, month first with a three-letter month:
+ *  "Sep 14". Matches the order of the full dates elsewhere. */
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const dayOf = (iso: string) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}`;
 /** A day a number of days on, for a week's last day. */
@@ -36,7 +35,7 @@ export interface WeeklyTrendProps {
    *  `fill` grows it into whatever height its container leaves, never under
    *  that minimum. */
   height?: number | "fill";
-  /** `fade`: each bar fades from its colour at the top
+  /** `fade`: each bar fades from its color at the top
    *  to a pale one at its base, this week in a darker fade so it stands out,
    *  and no numbers over the bars: hovering a week shows its figure. */
   look?: "flat" | "fade";
@@ -50,9 +49,8 @@ export interface WeeklyTrendProps {
 
 /**
  * People active each week since the program started, Monday to Sunday, as
- * bars. There are no weekly updates: the chart shows from
- * the first week, and this week, still going, is hatched and labelled so far
- * so a short week never reads as a drop. It always shows every week; the
+ * bars, from the first week on. This week, still going, is hatched and
+ * labelled "so far" so a short week never reads as a drop. It always shows every week; the
  * dates chosen in the picker are shaded on it, so it follows the picker and
  * keeps the weeks around them. A week below the minimum is a gap, never a
  * small number; a cohort below the minimum hides it. Hovering a week shows
@@ -135,8 +133,8 @@ export function WeeklyTrend({ trend, highlight, height = DEFAULT_HEIGHT, look = 
     setHovered(Math.min(latestIndex, Math.max(0, at)));
   }
 
-  // In the fade look this week's pill shows until another week is picked
-  //, so the figure so far is always in view.
+  // In the fade look this week's pill shows until another week is picked, so
+  // the figure so far is always in view.
   const shownIndex = picked ?? (look === "fade" && latest.partial ? latestIndex : undefined);
   const pickedWeek = shownIndex === undefined ? undefined : weeks[shownIndex];
   const weekName = (i: number) => (weeks[i].partial ? C.thisWeek : `${C.week} ${dayOf(weeks[i].weekOf)}`);

@@ -69,7 +69,7 @@ function PrototypeShellInner({ hubIndex, children }: PrototypeShellProps) {
   const { viewport: chosen } = useViewport();
   const { frame, full } = useFrameMode();
   const viewport = frame ? "mobile" : chosen;
-  // Keeps data-color on <html> in step with the dock's colour switch.
+  // Keeps data-color on <html> in step with the dock's color switch.
   useColorMode();
   const [hubOpen, setHubOpen] = useState(false);
   const hubTriggerRef = useRef<HTMLButtonElement>(null);

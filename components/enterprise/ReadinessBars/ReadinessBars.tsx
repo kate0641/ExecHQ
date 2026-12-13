@@ -13,17 +13,16 @@ export interface ReadinessBarsProps {
   className?: string;
 }
 
-/** Each answer's colour, lowest first: the outcome colours of Home's "How
+/** Each answer's color, lowest first: the outcome colors of Home's "How
  *  did it go?" answers, so the scale reads as the one participants know. */
 const TONES = ["negative", "neutral", "positive"] as const;
 
 /**
- * The readiness pulse's spread, drawn as one
- * group per answer, Not yet to Ready, left to right:
- * each answer named in a pill like Home's "How did it go?" answers, with its
- * outcome dot (a label, not a button), then a stone bar for the start beside
- * one for now in the answer's colour, its count above it, so how each answer
- * grew or shrank reads at a glance. Every bar shares one baseline and one
+ * The readiness pulse's spread, drawn as one group per answer, Not yet to
+ * Ready, left to right. Each answer is named in a pill with its outcome dot
+ * (a label, not a button), then a stone bar for the start beside one for now
+ * in the answer's color, with its count above, so how each answer grew or
+ * shrank reads at a glance. Every bar shares one baseline and one
  * scale. Each group's counts are said in words to a screen reader, in place
  * of the drawing.
  */

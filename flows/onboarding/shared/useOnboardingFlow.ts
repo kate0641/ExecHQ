@@ -29,8 +29,8 @@ import type { OnboardingStep } from "./steps";
  * always opens on the first step, so every review walks the flow from the start.
  *
  * Still presentation-free: it returns state and callbacks, and draws nothing.
- * All three concepts use this hook, so a change to how the flow behaves lands
- * in every concept at once and a change to how it looks lands in one.
+ * Every concept uses this hook, so a change to how the flow behaves lands in
+ * every concept at once and a change to how it looks lands in one.
  */
 export type Generating = "interpreting" | "planning" | "drafting" | null;
 

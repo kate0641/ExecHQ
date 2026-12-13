@@ -11,7 +11,7 @@ export interface ProviderButtonsProps {
 const PROVIDERS: Provider[] = ["google", "apple"];
 
 /** The providers' marks as their guidelines require: Google's standard
- *  four-colour G, which may not be recoloured, and Apple's logo in the same
+ *  four-color G, which may not be recolored, and Apple's logo in the same
  *  white as the words. */
 function Mark({ provider }: { provider: Provider }) {
   if (provider === "google") {
@@ -37,7 +37,7 @@ function Mark({ provider }: { provider: Provider }) {
 /**
  * Signing in through Google or Apple, each in its maker's own dark style: a
  * full-width button with the mark and "Continue with …". Google's dark theme
- * in Google Sans with the four-colour G; Apple's black in the system font.
+ * in Google Sans with the four-color G; Apple's black in the system font.
  */
 export function ProviderButtons({ onChoose, buttonClassName, disabled }: ProviderButtonsProps) {
   const names = LOGIN_COPY.signIn.providers;

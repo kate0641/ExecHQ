@@ -67,11 +67,13 @@ const isImage = (name: string) => /\.(png|jpe?g|heic|gif|webp)$/i.test(name);
 /**
  * A callout over the cards of Who you are, about her resume and LinkedIn screenshots. With none
  * yet, it offers to take one and fill in her core strengths and leadership impact from it. With
- * some (from onboarding, which reads them, or added here) it says it filled those in from them,
- * lists them, each a link to it in her Content Library with an × to take it out, and offers Update.
- * An × starts an update without that file. Updating, each file keeps its ×, and an empty box with a plus after them brings in a new one; Save keeps the change, in her Library
- * too, and fills in again from what's left, and Cancel leaves them as they were. An upload, not a
- * connection: she picks the file.
+ * some (from onboarding or added here) it says it filled those in from them and lists them, each
+ * linking to her Content Library with an × to remove it, plus an Update button.
+ *
+ * An × starts an update without that file. While updating, each file keeps its ×, and an empty
+ * box with a plus adds a new one. Save keeps the change (in her Library too) and fills in again
+ * from what is left; Cancel leaves the files as they were. It is an upload, not a connection:
+ * she picks the file.
  *
  * In the prototype the picker is real, but the file is never read or sent: only its name is kept.
  */

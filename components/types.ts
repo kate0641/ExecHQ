@@ -8,8 +8,8 @@ import type { Status } from "@/lib/manifest";
  * sync with the components themselves.
  *
  * Component status is tracked HERE, not in prototype.config.ts, because one
- * component may appear across several flows at different stages. Only Kate
- * changes it.
+ * component may appear across several flows at different stages. Only the
+ * project lead changes a status.
  */
 
 export const COMPONENT_GROUPS = [
@@ -81,9 +81,9 @@ export interface ComponentStatesSpec<C extends ElementType> {
   group: ComponentGroup;
   /** Set when one feature alone uses this component. See `FEATURE_AREAS`. */
   feature?: FeatureArea;
-  /** Changed by Kate only, when she says the component has passed review. */
+  /** Only the project lead changes a status, once the component has passed review. */
   status: Status;
-  /** Flow slugs this component is used in. Empty means shell-only for now. */
+  /** Flow slugs this component is used in. Empty means it is used only in the shell. */
   flows: string[];
   description: string;
   /** The real component, imported from its own file. Never a copy. */

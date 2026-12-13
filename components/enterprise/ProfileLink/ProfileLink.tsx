@@ -18,9 +18,8 @@ export interface ProfileLinkProps {
 
 /**
  * The sponsor's initials at the right of the enterprise header, opening
- * their profile. It replaces the account menu: with Your profile and Sign out
- * its only choices, and Sign out at the foot of the profile, a menu was one
- * step too many. On the profile itself it says so.
+ * their profile. There is no account menu: Sign out lives at the foot of the
+ * profile. On the profile itself the link is marked as the current page.
  */
 export function ProfileLink({ person = SPONSOR_PERSON, demo, className }: ProfileLinkProps) {
   const pathname = usePathname();

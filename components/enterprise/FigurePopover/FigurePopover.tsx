@@ -26,12 +26,11 @@ function boundaryOf(el: HTMLElement): { right: number; bottom: number; top: numb
 }
 
 /**
- * How a figure is measured, beside the info icon that opened it: its name, one sentence of what it measures, where the number
- * comes from and the window it covers. Nothing else, so it reads at a
+ * How a figure is measured, beside the info icon that opened it: its name, one sentence of
+ * what it measures, where the number comes from and the window it covers. Nothing else, so it reads at a
  * glance; the privacy rule is said once for the page, not on every figure.
  *
- * A non-modal `<dialog open>`. It floats over the page so nothing moves, opens below
- * the icon and flips above or to the other side to stay on screen. Focus
+ * A non-modal `<dialog open>`. It floats over the page so nothing moves, opens below the icon and flips above or to the other side to stay on screen. Focus
  * moves into it; Escape or the close button shuts it and puts focus back on
  * the icon; a press outside, or Tab moving out, shuts it and leaves focus
  * where it went.

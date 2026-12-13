@@ -60,7 +60,7 @@ const SIZES: { size: number; use: string }[] = [
   { size: 24, use: "Standing alone: the tab bar and header controls." },
 ];
 
-/** Where an icon sits decides its colour; an icon never picks a colour of its own. */
+/** Where an icon sits decides its color; an icon never picks a color of its own. */
 const COLOURS: { label: string; token: string; className: string }[] = [
   {
     label: "On its own",
@@ -94,7 +94,7 @@ function IconTile({ name, marked = false }: { name: IconName; marked?: boolean }
 
 /**
  * The icon set as dev needs it: every product icon by name, the three sizes,
- * the line, and where colour comes from. Drawn from the real Icon component,
+ * the line, and where color comes from. Drawn from the real Icon component,
  * so it cannot differ from what ships.
  */
 export function IconGuide() {

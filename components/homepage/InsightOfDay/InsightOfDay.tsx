@@ -25,7 +25,7 @@ export interface InsightOfDayProps {
   /** stacked: centred, Read it under the quote, Why it fits at the foot (the phone and tablet).
    *  wide: the label, quote and Read it on the left, Why it fits in its own column (the desktop). */
   layout?: "stacked" | "wide";
-  /** Inside a navy block that already carries the colour (Home's top on the phone): the card
+  /** Inside a navy block that already carries the color (Home's top on the phone): the card
    *  draws no surface or padding of its own. */
   inset?: boolean;
   /** The catalogue's way to show a state it cannot hold on its own. */

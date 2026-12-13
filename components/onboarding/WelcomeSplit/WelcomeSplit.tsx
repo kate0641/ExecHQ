@@ -37,8 +37,8 @@ export interface WelcomeSplitProps {
   /** The sheet's content sits in the middle of the sheet, across and down, with
    *  the foot at the bottom, instead of at the start of it. */
   centred?: boolean;
-  /** Added to the root, for a page that styles its own welcome (Erik Lite's
-   *  pulsing Get started). */
+  /** Added to the root, for a page that styles its own welcome (for example
+   *  a pulsing Get started). */
   className?: string;
 }
 
@@ -47,7 +47,7 @@ export interface WelcomeSplitProps {
  * serif line, and a white sheet carrying the welcome and the ask.
  *
  * The dark panel is the only place the brand gets room before anything is
- * asked, and it is where navy will land when the palette arrives. The serif
+ * asked, and it carries the navy brand color. The serif
  * line is Libre Baskerville's editorial moment — one sentence, never a
  * paragraph.
  *

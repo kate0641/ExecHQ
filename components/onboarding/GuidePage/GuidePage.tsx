@@ -85,15 +85,13 @@ export interface GuidePageProps {
 }
 
 /**
- * One page of Concept 3, the guided onboarding. It reads like an advisor's
- * briefing rather than a form, by decision on 2026-09-24: progress is said in
- * words, what ExecEngine has learned travels with the user, and every page says
- * why it is there in a margin note, in the same place each time.
+ * One page of the guided onboarding. It reads like an advisor's briefing
+ * rather than a form: progress is said in words, what ExecEngine has learned
+ * travels with the user, and every page says why it is there in a margin
+ * note, in the same place each time.
  *
  * With a drawer, the question and its reason stay on the page together and
- * the drawer holds only the answer, by decision on 2026-09-30 (option B of
- * three tried: both in the drawer, both on the page, or the reason tucked
- * into the drawer).
+ * the drawer holds only the answer.
  */
 export function GuidePage({
   part,

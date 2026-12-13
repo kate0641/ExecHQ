@@ -22,7 +22,7 @@ export const photoOf = (id: string): string | undefined => PHOTOS[id];
 /**
  * A podcast's cover on Home's moves: the show's square art, whole, inside a navy band. The
  * real product loads it from the show's own feed; these shows are stand-ins, so each has a
- * stand-in square in a picture colour carrying its name.
+ * stand-in square in a picture color carrying its name.
  */
 const COVERS: Record<string, string> = {
   "marketing-leaders-podcast": "article",
@@ -30,7 +30,7 @@ const COVERS: Record<string, string> = {
   "scope-and-scale": "event",
 };
 
-/** The stand-in cover's colour for a podcast, or undefined when it has none. */
+/** The stand-in cover's color for a podcast, or undefined when it has none. */
 export const coverToneOf = (id: string): string | undefined => COVERS[id];
 
 /**
@@ -38,9 +38,9 @@ export const coverToneOf = (id: string): string | undefined => COVERS[id];
  * - mvp-podcast-cover: the real show "AI and Design" (Dan Saffer and Nik Martelaro), from its
  *   Spotify page, https://open.spotify.com/show/12uwSiaDHpzcFqHbLRNb6c. Someone else's artwork,
  *   not licensed: replace before launch.
- * - mvp-podcast-cover-scope: an abstract painting in yellow and orange, supplied by the designer.
+ * - mvp-podcast-cover-scope: an abstract painting in yellow and orange, supplied by the design team.
  * - mvp-podcast-cover-marketing: floating cream cubes and spheres on deep violet, supplied by the
- *   designer.
+ *   design team.
  */
 const COVER_ART: Record<string, string> = {
   "marketing-leaders-podcast": "mvp-podcast-cover-marketing",

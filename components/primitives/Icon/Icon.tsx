@@ -96,7 +96,7 @@ export interface IconProps {
 
 /**
  * The prototype's icon set. Hand-drawn on a 20×20 grid, stroked in
- * `currentColor` so every icon takes the colour of whatever it sits in.
+ * `currentColor` so every icon takes the color of whatever it sits in.
  *
  * Icons are always decorative here: every use pairs one with a visible or
  * visually-hidden text label, so they are hidden from assistive technology.
@@ -303,7 +303,7 @@ const PATHS: Record<IconName, React.ReactNode> = {
   ),
   // A small four-pointed star: something worth a note has moved.
   spark: <path d="M10 3c.7 4.2 2.8 6.3 7 7-4.2.7-6.3 2.8-7 7-.7-4.2-2.8-6.3-7-7 4.2-.7 6.3-2.8 7-7Z" />,
-  // Colour on or off: a disc, half of it filled.
+  // Color on or off: a disc, half of it filled.
   contrast: (
     <>
       <circle cx="10" cy="10" r="7.5" />

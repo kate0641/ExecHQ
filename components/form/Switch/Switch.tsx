@@ -14,7 +14,7 @@ export interface SwitchProps
  * Loop follow-ups off is one tap, as the Sprint 2 brief requires.
  *
  * A button with `role="switch"`, so it is announced as on or off. Position
- * and fill both change, so the state never rests on colour alone.
+ * and fill both change, so the state never rests on color alone.
  */
 export function Switch({ checked, onChange, label, className, onClick, ...rest }: SwitchProps) {
   return (

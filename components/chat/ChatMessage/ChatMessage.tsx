@@ -24,7 +24,7 @@ export interface ChatMessageProps {
 /**
  * One message in the conversation.
  *
- * ExecEngine's messages are uncontained, by decision on 2026-09-24: its words sit
+ * ExecEngine's messages are uncontained: its words sit
  * directly on the page at full width, like an advisor writing to you, and the
  * mark and name appear once at the start of each run. The user's messages
  * stay as dark bubbles on the right, so who said what is never in doubt.

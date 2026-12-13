@@ -89,8 +89,7 @@ export function usePlaybookPage(concept: PlaybookPage) {
   /** "Today", "3 days ago", "2 weeks ago", then the date. */
   const when = (item: LibraryItem) => touchedTag(item.lastOn, loop.today);
 
-  /** One artifact as a row, no card (Concept 1's list, brought over 14
-   *  Oct): the title, then where it stands (in a folder) or its tool, and
+  /** One artifact as a row, no card: the title, then where it stands (in a folder) or its tool, and
    *  when she last touched it as a tag. Tapping the row opens it; there is
    *  no menu. */
   /** Inside the Pitches and Posts folders the name's opening words say

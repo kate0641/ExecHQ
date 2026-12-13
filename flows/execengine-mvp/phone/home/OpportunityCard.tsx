@@ -27,11 +27,9 @@ function Tag({ o, top }: { o: Opportunity; top?: boolean }) {
   );
 }
 
-/** Save it. One with a deadline goes in Upcoming, so its button is a calendar; one without
- *  goes to the Library, a bookmark. On a card it sits at the top right of the picture. */
-/* Save is a bookmark on every card: one icon, one meaning. A dated
- * item still goes to Upcoming and an undated one to the Library, and the green bar says which. It was
- * a calendar on dated items; see "Save icon" in the designer's notes. */
+/** Save it. The icon is a bookmark on every card; a dated item goes to Upcoming and an undated
+ *  one to the Library, and the green bar says which. On a card it sits at the top right of the
+ *  picture. */
 function SaveIt({ o, className }: { o: Opportunity; className: string }) {
   const home = useHome();
   const isSaved = o.dueOn ? home.deadlines.some((d) => d.id === o.id) : home.saved.includes(o.id);

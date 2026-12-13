@@ -32,8 +32,8 @@ import { MVP_PRIVACY_COPY as P } from "@/mock/admin-mvp";
 import { SPONSOR_LOGIN_COPY as C, SPONSOR_PROVIDER_ACCOUNTS } from "@/mock/sponsor-login";
 
 /**
- * Admin Dashboard MVP, the login: a copy of the Admin login, Concept 1 — Work email, to bring
- * in line with the ExecEngine MVP. The original is archived and stays as it was.
+ * Admin Dashboard MVP, the login, styled to match the ExecEngine MVP. The archived Admin
+ * login is a separate copy.
  *
  * The participant Login's page for the enterprise side, on the desktop: the
  * dark panel with the wordmark, "Enterprise" and one serif line, beside a

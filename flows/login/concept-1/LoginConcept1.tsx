@@ -34,7 +34,7 @@ import {
 } from "@/mock/login";
 
 /**
- * Login Concept 1 — Open page.
+ * Login, open page.
  *
  * The same welcome as the start of onboarding: a dark panel with the wordmark,
  * one serif line and the promise, over (phone) or beside (tablet, web) a
@@ -49,7 +49,7 @@ import {
  * Google and Apple open a stand-in for their own pickers, which offer
  * the case that matters: a work account, or a hidden relay address.
  *
- * A successful sign-in goes to Home (Homepage Concept 1), in whatever Loop
+ * A successful sign-in goes to Home, in whatever Loop
  * state the dock has picked. Nothing is sent and nothing is stored.
  */
 

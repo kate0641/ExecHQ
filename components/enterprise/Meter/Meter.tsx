@@ -14,7 +14,7 @@ export interface MeterProps {
  * A share drawn as a ring or a bar, beside the number it repeats. It is
  * decoration for a screen reader, which hears the number and what it is
  * out of from the figure itself. Never drawn for a hidden figure: an empty
- * ring would read as nought. One ink and one track, no colour carrying
+ * ring would read as nought. One ink and one track, no color carrying
  * meaning.
  */
 export function Meter({ fraction, kind = "bar", muted, children, className }: MeterProps) {

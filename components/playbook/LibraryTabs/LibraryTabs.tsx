@@ -11,7 +11,7 @@ export interface LibraryTab {
   /** An icon in the tool chip before the name, and a line under it. */
   icon?: IconName;
   detail?: string;
-  /** A content kind (read, pitch, post, attend): chosen, its underline takes the kind's colour, as
+  /** A content kind (read, pitch, post, attend): chosen, its underline takes the kind's color, as
    *  on the cards' left line and label dot. */
   kind?: string;
 }

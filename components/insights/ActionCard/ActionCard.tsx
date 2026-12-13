@@ -31,9 +31,9 @@ export interface ActionCardDetail {
 /** Large only: a real picture in the band, by the Card picture rules. `photo` names its
  *  `photo--<name>` class; `cover` is a podcast's square art on its own blurred band; `logo` is a
  *  site that gives only its logo, set as a wordmark on navy. Without one, the band is the kind's
- *  colour and icon. */
+ *  color and icon. */
 export interface ActionCardPicture {
-  /** The stand-in's colour by source (read, event, podcast, article), with the icon on it. */
+  /** The stand-in's color by source (read, event, podcast, article), with the icon on it. */
   tone?: string;
   photo?: string;
   cover?: { name: string; tone: string; art?: string };
@@ -44,11 +44,11 @@ export interface ActionCardProps {
   /** `li` in a list of cards, `article` on its own. */
   as?: "article" | "li";
   className?: string;
-  /** Large: picture band over a 4px kind-colour divider, then medium's body; 18 title, 44 button,
+  /** Large: picture band over a 4px kind-color divider, then medium's body; 18 title, 44 button,
    *  shadow. Medium: dot and word, kind line down the left, 36 button. Compact: as medium, one
    *  detail line, no match, save or why. */
   size: ActionCardSize;
-  /** Sets the label's default word, the dot and kind-line colour, and the band's stand-in colour. */
+  /** Sets the label's default word, the dot and kind-line color, and the band's stand-in color. */
   kind: ActionCardKind;
   /** The type label. Defaults to the kind's name; "Top move" and the like override it. */
   label?: string;
@@ -56,9 +56,9 @@ export interface ActionCardProps {
   icon?: IconName;
   /** Large only: a photo, cover or logo in place of the kind's stand-in. */
   picture?: ActionCardPicture;
-  /** How well it fits, after the label in the notice colour. Off on compact. */
+  /** How well it fits, after the label in the notice color. Off on compact. */
   match?: ActionCardMatch;
-  /** "3 weeks left", after the label (and match) in the notice colour. */
+  /** "3 weeks left", after the label (and match) in the notice color. */
   timeLeft?: string;
   /** The bookmark, on things from outside ExecEngine. Off on compact. */
   save?: { saved: boolean; label: string; title?: string; onToggle?: () => void };
@@ -115,7 +115,7 @@ const KIND_ICON: Record<ActionCardKind, IconName> = {
 };
 
 /** The content types, as Insights sorts them. Only these carry the kind's dot on the label row;
- *  ExecEngine's own moves (check-in, Signal Picture, week in review…) keep their band colour but no
+ *  ExecEngine's own moves (check-in, Signal Picture, week in review…) keep their band color but no
  *  dot, so the dot only ever means a content type. */
 const CONTENT_KINDS: ReadonlySet<ActionCardKind> = new Set(["read", "pitch", "post", "attend"]);
 

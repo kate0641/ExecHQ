@@ -1,7 +1,6 @@
 /**
- * Onboarding progress, in place of the thin unlabelled line: three
- * named parts across the top of the page, each with a thick bar under its name. Done parts and
- * the current one are filled; the current one's name is bold, and the ones to come are muted.
+ * Onboarding progress: three named parts across the top of the page, each with a thick bar
+ * under its name. Done parts and the current one are filled; the current one's name is bold, and the ones to come are muted.
  *
  * The parts: Account (the account and its emailed code), Positioning Statement (the intro and
  * where she is now), and Your Future (where she wants to go, and the statement it builds).

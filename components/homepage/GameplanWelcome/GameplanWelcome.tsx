@@ -29,7 +29,7 @@ export interface GameplanWelcomeProps {
 }
 
 /**
- * What ExecEngine is, in Eric's words: the headline, what it helps with, the four parts of her
+ * What ExecEngine is: the headline, what it helps with, the four parts of her
  * gameplan one line each with an icon, the closing line in the serif, and one button to begin.
  * On the MVP's Home it opens in a modal the first time she arrives, on Day 1.
  */

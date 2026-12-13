@@ -31,7 +31,7 @@ export interface ChipGroupProps {
  *
  * Toggle buttons rather than radios or checkboxes, so one component covers
  * single and multiple choice with the same look and the same keyboard
- * behaviour, and nothing changes on an arrow key. Once `max` is reached the
+ * behavior, and nothing changes on an arrow key. Once `max` is reached the
  * unchosen chips are disabled, with the reason in the legend's note.
  */
 export function ChipGroup({

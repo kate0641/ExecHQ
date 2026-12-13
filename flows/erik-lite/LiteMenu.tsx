@@ -42,8 +42,8 @@ const BUTTON_ID = "lite-menu-button";
 const PANEL_ID = "lite-menu-panel";
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Erik Lite: the menu lists Home and the Main Hub's five sections, Eric 12/2's, in
- *  place of the manifest's pages. The section showing is read from the address. */
+/** The menu lists Home and the five sections, in place of the manifest's pages.
+ *  The section showing is read from the address. */
 export function LiteMenu(props: { destinations: NavDestination[]; currentFlow: string }) {
   return (
     <Suspense fallback={null}>

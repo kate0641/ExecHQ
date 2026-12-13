@@ -17,8 +17,8 @@ export interface QuickRepliesProps {
 }
 
 /**
- * Tap-to-answer chips above the composer, in one row that scrolls sideways,
- * by decision on 2026-09-24. Choosing one sends it as the user's message.
+ * Tap-to-answer chips above the composer, in one row that scrolls sideways.
+ * Choosing one sends it as the user's message.
  * They sit before the composer in the reading order, so a keyboard user
  * reaches them with Shift+Tab from the field they are typing in; a focused
  * chip scrolls itself into view.
