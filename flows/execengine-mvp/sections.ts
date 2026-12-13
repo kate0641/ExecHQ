@@ -7,12 +7,12 @@ import { conceptHref } from "@/lib/manifest";
  * on the phone or the desktop alike. Profile is reached from her initials at the top right, not
  * from the rail or the menu's list.
  */
-export type SectionId = "home" | "insights" | "presence" | "advisor" | "library" | "profile";
+export type SectionId = "home" | "insights" | "presence" | "workshop" | "library" | "profile";
 
 export const SECTIONS: readonly { id: SectionId; label: string; detail: string; icon: IconName }[] = [
   { id: "home", label: "Home", detail: "What’s on tap today", icon: "home" },
   { id: "insights", label: "Insights & Opportunities", detail: "Matched to your goals", icon: "lightbulb" },
-  { id: "advisor", label: "Workshop", detail: "Write pitches and posts", icon: "spark" },
+  { id: "workshop", label: "Workshop", detail: "Write pitches and posts", icon: "spark" },
   { id: "presence", label: "Presence & Signal Data", detail: "Where you stand", icon: "trend-up" },
   { id: "library", label: "Content Library", detail: "Everything you’ve made", icon: "folder" },
   { id: "profile", label: "Profile", detail: "You and your settings", icon: "person" },
@@ -28,14 +28,24 @@ export const MVP_HREF = conceptHref("execengine-mvp", "home");
 
 /**
  * The Workshop, set up for what she is making: an opportunity (`opp`) or where it's going
- * (`target`). `from` is the section that sent her, so the Workshop can offer the way back.
+ * (`target`), and a draft she kept (`draft`) to pick up again. `from` is the section that sent
+ * her, so the Workshop can offer the way back.
  */
-export function workshopHref({ opp, target, from }: { opp?: string; target?: string; from?: SectionId }): string {
-  const query = [opp ? `opp=${encodeURIComponent(opp)}` : target ? `target=${encodeURIComponent(target)}` : "", from && from !== "advisor" ? `from=${from}` : ""]
+export function workshopHref({ opp, target, draft, from }: { opp?: string; target?: string; draft?: string; from?: SectionId }): string {
+  const query = [
+    opp ? `opp=${encodeURIComponent(opp)}` : target ? `target=${encodeURIComponent(target)}` : "",
+    draft ? `draft=${encodeURIComponent(draft)}` : "",
+    from && from !== "workshop" ? `from=${from}` : "",
+  ]
     .filter(Boolean)
     .map((q) => `&${q}`)
     .join("");
-  return `${sectionHref("advisor")}${query}`;
+  return `${sectionHref("workshop")}${query}`;
+}
+
+/** Insights, on one of its filters: `read`, `pitch`, `post` or `attend`. */
+export function insightsHref(show?: "read" | "pitch" | "post" | "attend"): string {
+  return `${sectionHref("insights")}${show ? `&show=${show}` : ""}`;
 }
 
 /** Where a section lives: the MVP's page, with the section named. */

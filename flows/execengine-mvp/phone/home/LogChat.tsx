@@ -11,7 +11,8 @@ import { useViewport } from "@/lib/viewport-context";
 import { useDictation } from "@/flows/execengine-mvp/onboarding/shared/useDictation";
 import { VOICE } from "@/flows/execengine-mvp/voice-samples";
 import type { DoneItem, DoneKind } from "./home-days";
-import { saveLog } from "@/flows/execengine-mvp/store";
+import { saveLog, useHome, type LogEntry } from "@/flows/execengine-mvp/store";
+import { useAddToSignal } from "@/flows/execengine-mvp/add-to-signal";
 
 /**
  * Log what happened, from Completed on Home: a short chat about something she did.
@@ -35,12 +36,16 @@ const COPY = {
   skip: "Skip",
   done: "Done",
   opening: {
-    pitch: "Let’s log how your pitch went. It helps me see what lands, so your next one is stronger.",
-    post: "Let’s log how your post did. It shows me what your network responds to.",
+    pitch: "Let’s log how your pitch went. It shows what lands, so your next one is stronger.",
+    post: "Log how your post did. It keeps track of what works and guides how future posts can improve.",
     event: "Let’s log the event while it’s fresh. What you took from it shapes your next moves.",
   } as Record<DoneKind, string>,
+  /** A pitch she logged as still waiting, logged again when she hears back. */
+  again: "Any news on your pitch? Let’s log what happened.",
   skipped: "That’s fine.",
-  wrap: "Got it. I’ve logged all of this with it in your Library.",
+  wrap: "Got it. All of this is logged with it in your Library.",
+  /** An event she logs is one she went to: it counts in her Events attended. */
+  wrapEvent: "Got it. It’s counted in your Events attended, and all of this is logged with it in your Library.",
 };
 
 const NOTES: Question = {
@@ -49,23 +54,27 @@ const NOTES: Question = {
   react: () => "Noted.",
 };
 
+const WAITING = "Not yet, still waiting";
+const LANDED = "Yes, it landed";
+const OUTCOMES = [LANDED, WAITING, "No, not this time"];
+
 const QUESTIONS: Record<DoneKind, Question[]> = {
   pitch: [
     {
       ask: "Was the pitch successful?",
-      options: ["Yes, it landed", "Not yet, still waiting", "No, not this time"],
+      options: OUTCOMES,
       react: (said) =>
         said.startsWith("Yes")
-          ? "That’s a real win. I’ll add it to your Signal Picture."
+          ? "That’s a real win. It’s waiting on Home to add to your Signal Picture."
           : said.startsWith("Not yet")
-            ? "I’ll remind you to follow up in a week if you haven’t heard."
+            ? "If you haven’t heard in a week, a reminder to follow up will be in your Next Moves."
             : "It happens to everyone. Each no tells us something about the fit.",
     },
     {
-      ask: "Was there any feedback? Tell me what they said, or tap below.",
+      ask: "Was there any feedback? Type what they said, or tap below.",
       options: ["No feedback"],
       type: true,
-      react: (said) => (said === "No feedback" ? "Understood." : "That’s useful. I’ll use it to shape your next pitch."),
+      react: (said) => (said === "No feedback" ? "Understood." : "That’s useful. It’ll shape your next pitch."),
     },
     NOTES,
   ],
@@ -74,7 +83,7 @@ const QUESTIONS: Record<DoneKind, Question[]> = {
       ask: "How many replies or comments did it get?",
       options: ["None yet", "1 to 5", "6 to 20", "More than 20"],
       type: true,
-      react: (said) => (/none/i.test(said) ? "Early posts often go quiet. Consistency is what builds it." : "Good. I’ll track it against your next ones."),
+      react: (said) => (/none/i.test(said) ? "Early posts often go quiet. Consistency is what builds it." : "Good. Your next ones will be measured against it."),
     },
     {
       ask: "How was it received?",
@@ -84,7 +93,7 @@ const QUESTIONS: Record<DoneKind, Question[]> = {
         /\b(well|better|great|good|strong|love|loved|positive)/i.test(said)
           ? "Then that’s a theme to come back to."
           : /\b(quiet|flat|mixed|poor|bad|nothing)/i.test(said)
-            ? "Thanks. I’ll look at what to try differently next time."
+            ? "Thanks. Next time’s moves will try something different."
             : "Thanks, that’s noted with it.",
     },
     NOTES,
@@ -93,7 +102,7 @@ const QUESTIONS: Record<DoneKind, Question[]> = {
     {
       ask: "What was one thing you took away?",
       type: true,
-      react: () => "That’s worth keeping. I’ll look for moves that build on it.",
+      react: () => "That’s worth keeping. Your next moves will build on it.",
     },
     {
       ask: "And something that inspired you?",
@@ -110,9 +119,22 @@ const TYPING_MS = 650;
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Mounted afresh each time it opens. */
+/** A pitch whose latest outcome is still waiting: she can log it again when she hears back. */
+export function stillWaiting(log?: LogEntry): boolean {
+  return outcomeOf(log) === WAITING;
+}
+
+/** A pitch whose latest outcome is that it landed: a win to add. */
+export function landed(log?: LogEntry): boolean {
+  return outcomeOf(log) === LANDED;
+}
+
+const outcomeOf = (log?: LogEntry) => (log ? [...log.lines].reverse().find((l) => OUTCOMES.includes(l.said))?.said : undefined);
+
 export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void }) {
   const { viewport } = useViewport();
-  const mobile = viewport === "mobile";
+  // The phone and the tablet share one layout: the sheet from the foot. The desktop gets the card.
+  const mobile = viewport !== "web";
   const anchor = useRef<HTMLSpanElement>(null);
   const [screen, setScreen] = useState<HTMLElement | null>(null);
   const [shown, setShown] = useState(false);
@@ -123,6 +145,12 @@ export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void
   const [at, setAt] = useState(-1);
   const [draft, setDraft] = useState("");
   const dictation = useDictation(draft, setDraft, VOICE.log);
+  // Logged before as still waiting: what she said then is kept, and this adds to it.
+  const home = useHome();
+  const day = home.day;
+  const earlier = home.logs[item.id];
+  const addToSignal = useAddToSignal();
+  const again = stillWaiting(earlier);
   const lines = useRef<{ ask: string; said: string }[]>([]);
   const nextId = useRef(0);
   const body = useRef<HTMLDivElement>(null);
@@ -144,7 +172,7 @@ export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void
 
   function ask(i: number, before: string[] = []) {
     const lead = before.map((text) => ({ text }));
-    if (i >= questions.length) return advisor([...lead, { text: COPY.wrap }], () => setAt(questions.length));
+    if (i >= questions.length) return advisor([...lead, { text: item.kind === "event" && !earlier ? COPY.wrapEvent : COPY.wrap }], () => setAt(questions.length));
     advisor([...lead, { text: questions[i].ask, question: true }], () => setAt(i));
   }
 
@@ -152,7 +180,7 @@ export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void
   useEffect(() => {
     if (started.current) return;
     started.current = true;
-    ask(0, [COPY.opening[item.kind]]);
+    ask(0, [again ? COPY.again : COPY.opening[item.kind]]);
     // Started once, when it opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -215,7 +243,9 @@ export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void
   }
 
   function finish() {
-    saveLog(item.id, { title: item.title, kind: item.kind, lines: lines.current });
+    saveLog(item.id, { title: item.title, kind: item.kind, lines: [...(again && earlier ? earlier.lines : []), ...lines.current], on: day });
+    // The first log of an event counts it in her Events attended.
+    if (item.kind === "event" && !earlier) addToSignal("events");
     close();
   }
 

@@ -1,5 +1,7 @@
 # Navigation patterns — interaction spec
 
+**Superseded on 8 December 2026.** This spec describes a page that is now archived and is kept as history. Build from the ExecEngine MVP's spec instead: [Shared behaviour and navigation](/specs/mvp-shared).
+
 Approved concept: **Concept 1 — Concierge** (approved 2026-10-01).
 Concepts 2 (Tab bar) and 3 (Drawer) were retired to the `scratch` branch and are not part of this spec.
 

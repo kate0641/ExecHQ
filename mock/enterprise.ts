@@ -1177,6 +1177,7 @@ export const SPONSOR_PROFILE_COPY = {
     name: "Name",
     role: "Job title",
     email: "Work email",
+    emailHint: "To change it, write to support@execengine.com.",
     org: "Organization",
     edit: "Change your name and job title",
     editLabel: "Edit",
@@ -1216,6 +1217,9 @@ export const SPONSOR_PROFILE_COPY = {
   /** Lands on the Admin login (2026-10-23). */
   signOut: {
     label: "Sign out",
+    heading: "Sign out?",
+    body: "Next time, you’ll log in with your work email.",
+    stay: "Stay signed in",
   },
 } as const;
 
@@ -1853,7 +1857,7 @@ export const ASSISTANT_COPY = {
   pillHere: "Your cohort",
   pillAsk: "Ask about your cohort",
   startTitle: "What would you like to know?",
-  rule: `I answer from your cohort’s totals only, never about one person, and only once ${MIN_COHORT_SIZE} or more are active.`,
+  rule: `Answers come from your cohort’s totals only, never about one person, and only once ${MIN_COHORT_SIZE} or more are active.`,
   placeholder: "Ask about your cohort",
   close: "Close",
   newChat: "New chat",

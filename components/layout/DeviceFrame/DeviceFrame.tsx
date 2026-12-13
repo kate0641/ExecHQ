@@ -1,9 +1,8 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/primitives/Icon";
-import { StatusBarToneSetter, type StatusBarTone } from "@/lib/device-tone";
 import { useViewport, type Viewport } from "@/lib/viewport-context";
 
 /**
@@ -13,19 +12,20 @@ import { useViewport, type Viewport } from "@/lib/viewport-context";
  * corners, and a status bar area on mobile. No image assets. Web fills the
  * available width with no frame.
  *
- * ExecEngine runs in the phone's browser, not as an app, so
- * the phone and tablet draw Safari around the page: its address bar at the
- * top and, on the phone, its toolbar at the foot, both as they are when a
- * page first loads. `.device__screen` is only the space between them, the
- * page's real visible height, so every design is judged in the room it will
- * actually have. Sheets and menus open inside it, as they would in Safari.
+ * ExecEngine runs in the phone's browser, not as an app, so the phone and
+ * tablet draw Google Chrome for iOS around the page, as it is when a page
+ * first loads. On the phone: the address field on top, and at the foot the
+ * toolbar of back, forward, new tab, tabs and menu. On the iPad: one bar on
+ * top carrying all of it. `.device__screen` is only the space between them,
+ * the page's real visible height, so every design is judged in the room it
+ * will actually have. Sheets and menus open inside it, as they would in the
+ * browser.
  *
  * Content scrolls inside `.device__screen`, never the browser window, so the
  * frame stays fixed in view.
  *
- * The status bar and the address bar follow whatever tone the screen asks for
- * through `useStatusBarTone`, as Safari tints its bar to the page, so a screen
- * with a dark top edge can run it to the top.
+ * The top bar stays white on every screen, dark-topped ones included, as
+ * Chrome's does: it does not tint itself to the page.
  *
  * Because the frame lives in the root layout, `.device__content` survives
  * navigation, and so would its scroll position. Each page's position is kept
@@ -45,7 +45,6 @@ export function DeviceFrame({
 }) {
   const { viewport: chosen } = useViewport();
   const viewport = shown ?? chosen;
-  const [tone, setTone] = useState<StatusBarTone>("default");
   const pathname = usePathname();
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -63,7 +62,7 @@ export function DeviceFrame({
     <div className={`device device--${viewport}`}>
       <div className="device__display">
         {viewport === "web" ? null : (
-          <div className={`device__top device__top--${tone}`} aria-hidden="true">
+          <div className="device__top" aria-hidden="true">
             {viewport === "mobile" ? (
               <div className="device__statusbar">
                 <span className="device__statusbar-time">9:41</span>
@@ -75,33 +74,45 @@ export function DeviceFrame({
               </div>
             ) : null}
             <div className="browser-bar browser-bar--address">
+              {viewport === "tablet" ? (
+                <span className="browser-bar__tools">
+                  <Icon name="chevron-left" size={20} />
+                  <span className="browser-bar__off">
+                    <Icon name="chevron" size={20} />
+                  </span>
+                  <Icon name="refresh" size={18} />
+                </span>
+              ) : null}
               <span className="browser-bar__pill">
-                <Icon name="menu" size={18} />
+                <Icon name="sliders" size={16} />
                 <span className="browser-bar__address">execengine.com</span>
-                <Icon name="refresh" size={18} />
+                <Icon name="share" size={16} />
               </span>
+              {viewport === "tablet" ? (
+                <span className="browser-bar__tools">
+                  <Icon name="plus" size={20} />
+                  <span className="browser-bar__tabs">1</span>
+                  <Icon name="more-horizontal" size={20} />
+                </span>
+              ) : null}
             </div>
           </div>
         )}
         <div className="device__screen">
-          <StatusBarToneSetter.Provider value={setTone}>
-            <div className="device__content" ref={contentRef}>
-              {children}
-            </div>
-          </StatusBarToneSetter.Provider>
+          <div className="device__content" ref={contentRef}>
+            {children}
+          </div>
         </div>
         {viewport === "mobile" ? (
           <div className="device__bottom" aria-hidden="true">
             <div className="browser-bar browser-bar--toolbar">
-              <span className="browser-bar__pill">
-                <Icon name="chevron-left" size={18} />
-                <span className="browser-bar__off">
-                  <Icon name="chevron" size={18} />
-                </span>
-                <Icon name="share" size={18} />
-                <Icon name="book" size={18} />
-                <Icon name="copy" size={18} />
+              <Icon name="chevron-left" size={22} />
+              <span className="browser-bar__off">
+                <Icon name="chevron" size={22} />
               </span>
+              <Icon name="plus" size={22} />
+              <span className="browser-bar__tabs">1</span>
+              <Icon name="more-horizontal" size={22} />
             </div>
             <span className="device__home-indicator" />
           </div>

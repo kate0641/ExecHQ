@@ -8,9 +8,10 @@ import { SettingsGroup } from "@/components/profile/SettingsGroup";
 import { SettingsRow } from "@/components/profile/SettingsRow";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
+import { ConfirmDialog } from "@/components/layout/ConfirmDialog";
 import { conceptHref } from "@/lib/manifest";
 import { SPONSOR_PERSON, SPONSOR_PROFILE_COPY as C, abbrevDate, programDay } from "@/mock/enterprise";
-import { MVP_PRIVACY_COPY as P } from "@/mock/admin-mvp";
+import { MVP_ADMINS_COPY as A, MVP_PRIVACY_COPY as P } from "@/mock/admin-mvp";
 import { useCohort, useShownCohortId } from "../useCohort";
 
 /** The dashboard concept chosen. */
@@ -99,6 +100,7 @@ function CohortGroup() {
           <SettingsRow kind="static" label={started ? C.cohort.started : C.cohort.starts} value={abbrevDate(cohort.startsOn)} />
           <SettingsRow kind="static" label={C.cohort.expected} value={String(cohort.expectedSize)} />
           <SettingsRow kind="static" label={C.cohort.code} value={C.cohort.codeValue(cohort.code, cohort.open)} />
+          <SettingsRow kind="static" label={A.label} value={A.value(SPONSOR_PERSON.name, A.others)} description={A.hint} />
         </>
       ) : (
         <SettingsRow kind="static" label={C.cohort.none} description={C.cohort.noneHint} value="" />
@@ -129,6 +131,7 @@ export function AdminProfile() {
   const [section, setSection] = useState<SectionId>("you");
   const [editing, setEditing] = useState(false);
   const [status, setStatus] = useState("");
+  const [signingOut, setSigningOut] = useState(false);
   const router = useRouter();
   const paneRef = useRef<HTMLElement>(null);
   const wasEditing = useRef(false);
@@ -206,7 +209,7 @@ export function AdminProfile() {
               <SettingsGroup label={C.you.group} hideLabel>
                 <SettingsRow kind="static" label={C.you.name} value={person.name} />
                 <SettingsRow kind="static" label={C.you.role} value={person.role} />
-                <SettingsRow kind="static" label={C.you.email} value={SPONSOR_PERSON.email} />
+                <SettingsRow kind="static" label={C.you.email} value={SPONSOR_PERSON.email} description={C.you.emailHint} />
                 <SettingsRow kind="static" label={C.you.org} value={SPONSOR_PERSON.org} />
                 {/* One Edit for the section: the name and
                     job title, the only two that change here. What it changes sits at
@@ -235,11 +238,20 @@ export function AdminProfile() {
       </div>
 
       <footer className="admin-profile__foot">
-        <Button variant="secondary" onClick={() => router.push(LOGIN)}>
+        <Button variant="secondary" onClick={() => setSigningOut(true)}>
           <Icon name="sign-out" size={20} />
           {C.signOut.label}
         </Button>
       </footer>
+      <ConfirmDialog
+        open={signingOut}
+        heading={C.signOut.heading}
+        body={C.signOut.body}
+        confirm={C.signOut.label}
+        cancel={C.signOut.stay}
+        onConfirm={() => router.push(LOGIN)}
+        onCancel={() => setSigningOut(false)}
+      />
     </div>
   );
 }

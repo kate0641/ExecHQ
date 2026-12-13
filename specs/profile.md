@@ -1,5 +1,7 @@
 # Profile — interaction spec
 
+**Superseded on 8 December 2026.** This spec describes a page that is now archived and is kept as history. Build from the ExecEngine MVP's spec instead: [Profile](/specs/mvp-profile).
+
 Approved concept: **Concept 1 — Grouped**. This is the spec for the page as reviewed on 2026-10-01. It is written so a developer can build it without the prototype open. Where the prototype fakes something, production behavior is stated under "Prototype versus production".
 
 ---

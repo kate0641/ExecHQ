@@ -17,7 +17,12 @@ const PITCH_SIGNALS: [RegExp, SignalSourceId][] = [
   [/\bpodcast/i, "podcast"],
   [/\b(conference|summit|panel|talk|keynote|stage|speak\w*|webinar)\b/i, "speaking"],
   [/\b(press|journalist|editor|reporter|quoted|magazine|trade publication)\b/i, "press"],
+  // An op-ed, column or byline is her own writing, published.
+  [/\b(op.?ed|column|byline|guest article)/i, "writing"],
 ];
+
+/** The signal a pitch counts towards, read from what it was: a show, a stage or the press. */
+export const signalFor = (said: string): SignalSourceId | undefined => PITCH_SIGNALS.find(([words]) => words.test(said))?.[1];
 
 /**
  * Her wins since she started that her signals don't show yet: a pitch to a show, a stage or the

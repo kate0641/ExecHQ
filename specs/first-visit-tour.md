@@ -1,5 +1,7 @@
 # First-visit tour — interaction spec
 
+**Superseded on 8 December 2026.** This spec describes a page that is now archived and is kept as history. Build from the ExecEngine MVP's spec instead: [Home](/specs/mvp-home).
+
 Concept: **Concept 1 — Three stops**, as built on 2026-11-18 (designed 2026-11-12 with onboarding; Onboarding spec 3.12). It is written so a developer can build it without the prototype open. Where the prototype fakes something, production behavior is stated under "Prototype versus production". Nothing is left open: every question is settled under "Decisions".
 
 In the prototype it opens at `/first-visit-tour/concept-1`, which is Home with the tour running. Reload the page to see it again from the start.

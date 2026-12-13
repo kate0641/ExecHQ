@@ -36,11 +36,11 @@ import { FillFromFile, type FillFromFileStatus } from "@/components/presence/Fil
 import { StatementCard } from "@/components/presence/StatementCard";
 import { PastWeeks, type PastWeek } from "@/components/presence/PastWeeks";
 import { CheckInChat } from "@/flows/execengine-mvp/phone/home/CheckInChat";
-import { useCheckIns } from "@/flows/execengine-mvp/phone/home/check-in-store";
+import { boxAnswers, questionFor, saveAnswer, useCheckIns } from "@/flows/execengine-mvp/phone/home/check-in-store";
 import { WeekReview } from "@/flows/execengine-mvp/phone/home/WeekReview";
 import { CHECK_INS_TAKEN_AS_HAD, PAST_WEEKS, PAST_WEEKS_COPY as PW, type WeekReviewWeek } from "@/flows/execengine-mvp/phone/home/week-review";
 import { useOpenWin } from "./open-win";
-import { notify, useHome } from "@/flows/execengine-mvp/store";
+import { notify, setWinDone, useHome } from "@/flows/execengine-mvp/store";
 import { dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
 import { useSignalNumbers } from "./signal-numbers";
 import { type SignalWin } from "./signal-wins";
@@ -56,7 +56,9 @@ const lines = (text: string) =>
     .map((l) => l.trim())
     .filter(Boolean);
 
-type ListBoxId = Exclude<WhoBoxId, "direction">;
+/** Her boxes: Who you are's, and Success in 12 months, which only the check-in fills in besides. */
+type BoxId = WhoBoxId | "success";
+type ListBoxId = Exclude<BoxId, "direction">;
 
 const isImage = (file: string) => /\.(png|jpe?g|heic|gif|webp)$/i.test(file);
 /** Leadership impact starts from her resume: ExecEngine reads her results out of it, and the box
@@ -78,12 +80,14 @@ const STATEMENT = "Your Positioning Statement";
 export type PresenceGo = (typeof SIGNAL_SOURCES)[number]["goTo"];
 
 /** The mark before each Who you are card's title, from the icon library: Goals a target, Core
- *  Strengths a star, Leadership Impact a rising line, Biggest Obstacles a barricade. */
+ *  Strengths a star, Leadership Impact a rising line, Biggest Obstacles a barricade, Success in
+ *  12 Months a flag (as where she's headed, in her Positioning Statement). */
 const WHO_ICONS: Record<ListBoxId, IconName> = {
   goals: "target",
   strengths: "star",
   impact: "trend-up",
   obstacles: "barricade",
+  success: "flag",
 };
 
 /**
@@ -102,7 +106,7 @@ function WhoBox({
   onEdit,
   children,
 }: {
-  id: WhoBoxId;
+  id: BoxId;
   heading: string;
   sub?: string;
   /** Where what's in it came from, when she didn't type it: her resume, or what she shared. It
@@ -342,7 +346,7 @@ function PresenceTabInner({
   const hasResume = Boolean(resume);
   const [sampleImpactOwn, setSampleImpactOwn] = useState(false);
   const suggestion = saved && saved.aspiredRole === undefined ? nextRole(today) : null;
-  const who = saved
+  const whoKept = saved
     ? {
         direction: saved.statement,
         today,
@@ -356,7 +360,17 @@ function PresenceTabInner({
       }
     : // The sample's impact came from her resume: with her resume gone, so is it, until she adds her own.
       { ...sample, impact: sampleImpactOwn || hasResume ? sample.impact : [], today, suggested: false };
-  const impactFromResume = saved ? saved.impact.length === 0 && hasResume : !sampleImpactOwn;
+  // One set of answers: what she said in a check-in, or here, over what the boxes kept. Success in
+  // 12 months has no other home.
+  const said = boxAnswers(useCheckIns());
+  const who = {
+    ...whoKept,
+    goals: said.goals ?? whoKept.goals,
+    impact: said.impact ?? whoKept.impact,
+    obstacles: said.obstacles ?? whoKept.obstacles,
+    success: said.success ?? (saved || (firstVisit && !whoFilled) ? [] : [...P.success.items]),
+  };
+  const impactFromResume = !said.impact && (saved ? saved.impact.length === 0 && hasResume : !sampleImpactOwn);
 
   // Filling Core Strengths and Leadership Impact in from her resume and screenshots. In the
   // prototype nothing is read: after a moment both take the sample's. Onboarding reads what she
@@ -404,13 +418,13 @@ function PresenceTabInner({
           href: readHere.length === 1 ? libraryHref(readHere[0]) : readHere.length ? `${sectionHref("library")}&show=own` : undefined,
         }
       : undefined;
-  const [editing, setEditing] = useState<WhoBoxId | null>(null);
+  const [editing, setEditing] = useState<BoxId | null>(null);
   const [draft, setDraft] = useState<Record<string, string>>({});
   // Her statement can be said instead of typed.
   const statementDictation = useDictation(draft.direction ?? "", (text) => setDraft((d) => ({ ...d, direction: text })), VOICE.northStar);
 
-  const lastEdited = useRef<WhoBoxId | null>(null);
-  function edit(id: WhoBoxId) {
+  const lastEdited = useRef<BoxId | null>(null);
+  function edit(id: BoxId) {
     lastEdited.current = id;
     setEditing(id);
     setDraft(
@@ -419,7 +433,7 @@ function PresenceTabInner({
         : { list: who[id].join("\n") }
     );
   }
-  function save(id: WhoBoxId) {
+  function save(id: BoxId) {
     statementDictation.stop();
     if (id === "direction") {
       const role = draft.role.trim();
@@ -435,8 +449,15 @@ function PresenceTabInner({
           roleDetail,
         });
       else setSample((w) => ({ ...w, direction: draft.direction.trim(), role, roleDetail }));
-    } else if (saved) updateNorthStar({ [id]: lines(draft.list) });
-    else setSample((w) => ({ ...w, [id]: lines(draft.list) }));
+    } else {
+      // One set of answers: what a box holds is what the next check-in goes back over.
+      const question = questionFor(id);
+      if (question) saveAnswer(question, lines(draft.list).join("\n"));
+      if (id !== "success") {
+        if (saved) updateNorthStar({ [id]: lines(draft.list) });
+        else setSample((w) => ({ ...w, [id]: lines(draft.list) }));
+      }
+    }
     if (id === "impact" && !saved) setSampleImpactOwn(true);
     // Once she edits what it filled in, it's hers: the callout goes back to its offer.
     if (id === "strengths" || id === "impact") setFill({ reading: false, read: [] });
@@ -457,6 +478,13 @@ function PresenceTabInner({
   const mine = useSignalReports(reportsFor);
   const [updating, setUpdating] = useState(false);
   const [numDraft, setNumDraft] = useState<Partial<Record<SignalSourceId, string>>>({});
+  const [startDraft, setStartDraft] = useState<Partial<Record<SignalSourceId, string>>>({});
+  const [fixingStart, setFixingStart] = useState(false);
+  // The link gives way to the fields, so focus goes to the first of them.
+  const startsBox = useRef<HTMLFieldSetElement>(null);
+  useEffect(() => {
+    if (fixingStart) startsBox.current?.querySelector("input")?.focus();
+  }, [fixingStart]);
   const [news, setNews] = useState("");
   const updateButton = useRef<HTMLButtonElement>(null);
   const updateForm = useRef<HTMLFormElement>(null);
@@ -523,6 +551,8 @@ function PresenceTabInner({
         signals.map((s) => [s.id, from?.signal === s.id ? String((s.now ?? 0) + 1) : s.now === null ? "" : String(s.now)])
       )
     );
+    setStartDraft(Object.fromEntries(signals.map((s) => [s.id, s.start === null ? "" : String(s.start)])));
+    setFixingStart(false);
     setAdding(from?.id ?? null);
     setNews("");
     setUpdating(true);
@@ -537,6 +567,8 @@ function PresenceTabInner({
       setJustGrew(s.now === null ? [] : [{ label: s.label, by: fmt(1), now: fmt(now) }]);
     }
     noteWins(reportsFor, [from.id]);
+    // Done on Home too.
+    setWinDone(from.id);
     notify("win");
   }
   // Saving keeps where she started; a first number for a signal nothing else knew is where she
@@ -546,12 +578,15 @@ function PresenceTabInner({
       const gains: { label: string; by: string; now: string }[] = [];
       for (const s of signals) {
         const typed = numDraft[s.id] ?? "";
-        if (typed === "") continue;
-        const now = num(typed);
-        if (now === s.now) continue;
+        // A corrected Start, only for a signal that has one.
+        const typedStart = fixingStart ? (startDraft[s.id] ?? "") : "";
+        const fixed = typedStart !== "" && s.start !== null && num(typedStart) !== s.start ? num(typedStart) : undefined;
+        if (typed === "" && fixed === undefined) continue;
+        const now = typed === "" ? s.now : num(typed);
+        if (now === null || (now === s.now && fixed === undefined)) continue;
         if (s.now !== null && now > s.now) gains.push({ label: s.label, by: fmt(now - s.now), now: fmt(now) });
-        if (firstVisit) setFirstNumbers((n) => ({ ...n, [s.id]: { start: n[s.id]?.start ?? now, now } }));
-        else saveSignalReport(reportsFor, s.id, { now, start: mine[s.id]?.start ?? (s.now === null ? now : undefined) });
+        if (firstVisit) setFirstNumbers((n) => ({ ...n, [s.id]: { start: fixed ?? n[s.id]?.start ?? now, now } }));
+        else saveSignalReport(reportsFor, s.id, { now, start: fixed ?? mine[s.id]?.start ?? (s.now === null ? now : undefined) });
       }
       setJustGrew(gains);
       if (adding) noteWins(reportsFor, [adding]);
@@ -814,6 +849,28 @@ function PresenceTabInner({
                     placeholder=""
                   />
                 ))}
+                {signals.some((s) => s.start !== null) ? (
+                  fixingStart ? (
+                    <fieldset className="presence-signals__starts" ref={startsBox}>
+                      <legend className="eric-section__text">{L.startLead}</legend>
+                      {signals
+                        .filter((s) => s.start !== null)
+                        .map((s) => (
+                          <NumberField
+                            key={s.id}
+                            label={L.startLabel(s.label)}
+                            value={startDraft[s.id] ?? ""}
+                            onChange={(value) => setStartDraft((d) => ({ ...d, [s.id]: value }))}
+                            placeholder=""
+                          />
+                        ))}
+                    </fieldset>
+                  ) : (
+                    <button type="button" className="link link--standalone presence-signals__fix" onClick={() => setFixingStart(true)}>
+                      {L.fixStart}
+                    </button>
+                  )
+                ) : null}
                 <div className="who-box__actions">
                   <Button type="submit" variant="primary" size={asPage ? undefined : "sm"}>
                     {L.save}
@@ -892,6 +949,7 @@ function PresenceTabInner({
           labels={FILL_FROM_FILE}
         />
         {listBox("goals", P.goals.heading)}
+        {listBox("success", P.success.heading)}
         {listBox("strengths", P.strengths.heading)}
         {listBox("impact", P.impact.heading)}
         {listBox("obstacles", P.obstacles.heading)}

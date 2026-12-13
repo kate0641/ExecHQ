@@ -478,6 +478,14 @@ export const prototypeConfig: PrototypeConfig = {
           summary:
             "Home and the five sections on one page. The desktop has the Main Hub's rail with Home first; the tablet and phone have Erik's menu. Her initials at the top right open Profile at every size. Home is Erik's at every size. Presence puts her Positioning Statement on top, with a dotted road from today to where she's headed, over the Signal Picture and Who you are. Insights is Erik's feed on the phone and the Main Hub's cards on the desktop, with his filters and times. The Workshop is Erik's. The Content Library has his Drafts, Awaiting Feedback and Logged as tabs, with a reading pane on the desktop. What she saves is kept in one place for both.",
         },
+        {
+          // Login, brought back for the MVP: takes Login's chrome, the minimal frame with no header.
+          slug: "login",
+          title: "Login",
+          from: { flowSlug: "login", conceptSlug: "concept-1" },
+          summary:
+            "How a member with an account gets back in: a login code emailed to her personal address, or Google or Apple, with help when the inbox is out of reach. Erik Lite's Login, one centred screen on web. A sign-in goes to Home; New to ExecEngine? starts onboarding.",
+        },
       ],
     },
     {

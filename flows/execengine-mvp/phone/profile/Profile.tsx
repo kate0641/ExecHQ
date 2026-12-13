@@ -1,23 +1,27 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Input } from "@/components/form/Input";
-import { Switch } from "@/components/form/Switch";
 import { Sheet } from "@/components/layout/Sheet";
-import { NOTIFY_TOPICS } from "@/components/profile/NotificationsDetail";
+import { ConfirmDialog } from "@/components/layout/ConfirmDialog";
 import { DeletionDetail } from "@/components/profile/DeletionDetail";
 import { Button } from "@/components/primitives/Button";
+import { EmailCode } from "@/flows/execengine-mvp/phone/profile/EmailCode";
+import { BackupEmail } from "@/flows/execengine-mvp/backup-email";
 import { Icon } from "@/components/primitives/Icon";
 import { fullDate } from "@/lib/loop";
 import { loopActions, useLoop } from "@/lib/loop-store";
-import { MVP_DELETE_BODY, MVP_FOLLOW_UPS, MVP_ORG_NEVER, fullName } from "@/mock/account";
+import { MVP_DELETE_BODY, MVP_ORG_NEVER, fullName } from "@/mock/account";
 import { ACCESS_CODE, ERIC_TABS, PROFILE_TAB_COPY as C } from "@/mock/eric";
 import { PROFILE_COPY as P } from "@/mock/profile";
+import { conceptHref } from "@/lib/manifest";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
 import { useHome } from "@/flows/execengine-mvp/store";
+import { JoinOrg, leaveOrg, ORG_COPY } from "@/flows/execengine-mvp/org-membership";
 import { saveRoleToday, useRoleToday } from "@/flows/execengine-mvp/north-star";
-import { JOINED } from "@/flows/execengine-mvp/phone/home/home-days";
+import { dayDate, JOINED } from "@/flows/execengine-mvp/phone/home/home-days";
 import { sectionHref } from "@/flows/execengine-mvp/sections";
 
 /**
@@ -61,10 +65,12 @@ function Group({ id, heading, children, after, end }: { id: string; heading: str
 }
 
 /** Her name, email and title, edited where they sit. */
-function AccountForm({ roleToday, onDone }: { roleToday: string; onDone: (saved: boolean) => void }) {
+function AccountForm({ roleToday, onDone }: { roleToday: string; onDone: (said: string) => void }) {
   const account = useLoop().account;
   const [v, setV] = useState({ name: account.name ?? "", lastName: account.lastName ?? "", email: account.email, jobTitle: roleToday });
   const [errors, setErrors] = useState<{ name?: string; lastName?: string; email?: string }>({});
+  // A changed email waits here until she enters the code sent to it.
+  const [confirming, setConfirming] = useState("");
   const form = useRef<HTMLFormElement>(null);
   // Edit opens the fields in place, with focus on the first.
   useEffect(() => form.current?.querySelector("input")?.focus(), []);
@@ -72,6 +78,7 @@ function AccountForm({ roleToday, onDone }: { roleToday: string; onDone: (saved:
     setV((all) => ({ ...all, [key]: event.target.value }));
     setErrors((e) => ({ ...e, [key]: undefined }));
   };
+  if (confirming) return <EmailCode className="eprof__form" email={confirming} current={account.email} onDone={onDone} />;
   return (
     <form
       ref={form}
@@ -86,10 +93,15 @@ function AccountForm({ roleToday, onDone }: { roleToday: string; onDone: (saved:
         };
         setErrors(next);
         if (next.name || next.lastName || next.email) return;
-        loopActions.updateAccount({ name: v.name.trim(), lastName: v.lastName.trim(), email: v.email.trim() });
+        const email = v.email.trim();
+        loopActions.updateAccount({ name: v.name.trim(), lastName: v.lastName.trim() });
         // The same role Presence shows as hers today.
         saveRoleToday(v.jobTitle.trim());
-        onDone(true);
+        if (email !== account.email) {
+          setConfirming(email);
+          return;
+        }
+        onDone(P.account.saved);
       }}
     >
       <Input label={P.account.firstNameLabel} value={v.name} error={errors.name} autoComplete="given-name" onChange={set("name")} />
@@ -98,7 +110,7 @@ function AccountForm({ roleToday, onDone }: { roleToday: string; onDone: (saved:
       <Input label={P.account.titleLabel} hint={P.account.titleHint} value={v.jobTitle} autoComplete="organization-title" onChange={set("jobTitle")} />
       <div className="eprof__actions">
         <Button type="submit">{P.account.save}</Button>
-        <Button variant="secondary" onClick={() => onDone(false)}>
+        <Button variant="secondary" onClick={() => onDone("")}>
           {P.account.cancel}
         </Button>
       </div>
@@ -106,7 +118,11 @@ function AccountForm({ roleToday, onDone }: { roleToday: string; onDone: (saved:
   );
 }
 
+/** Sign back in, after signing out: the MVP's Login. */
+const LOGIN_HREF = conceptHref("execengine-mvp", "login");
+
 export function Profile() {
+  const router = useRouter();
   useDayBar();
   const loop = useLoop();
   const home = useHome();
@@ -114,10 +130,13 @@ export function Profile() {
   const roleToday = useRoleToday();
   const [editing, setEditing] = useState(false);
   const [saved, setSaved] = useState("");
-  const [emailSaved, setEmailSaved] = useState("");
   const [dataSaid, setDataSaid] = useState("");
   const [downloading, setDownloading] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  // Her organization: joining with a code, or leaving after she says so.
+  const [leaving, setLeaving] = useState(false);
+  const [orgSaid, setOrgSaid] = useState("");
   const [ended, setEnded] = useState<"deleted" | "signed-out" | null>(null);
   const editButton = useRef<HTMLButtonElement>(null);
   // When the fields close, focus goes back to Edit, once it is on the page again.
@@ -126,12 +145,10 @@ export function Profile() {
     if (closed) editButton.current?.focus();
   }, [closed]);
   const endHeading = useRef<HTMLHeadingElement>(null);
-  const plan = MVP_FOLLOW_UPS;
-  const on = NOTIFY_TOPICS.plan.every((topic) => account.notify[topic]);
 
   function download() {
     setDownloading(true);
-    setDataSaid(P.rows.exportStarted);
+    setDataSaid(C.data.downloadStarted(account.email));
     setTimeout(() => setDownloading(false), 2000);
   }
 
@@ -149,7 +166,7 @@ export function Profile() {
           {copy.doneHeading}
         </h1>
         <p className="ehome__on-tap">{copy.doneBody}</p>
-        <Button variant={ended === "deleted" ? "secondary" : "primary"} onClick={() => setEnded(null)}>
+        <Button variant={ended === "deleted" ? "secondary" : "primary"} onClick={() => (ended === "deleted" ? setEnded(null) : router.push(LOGIN_HREF))}>
           {ended === "deleted" ? P.delete.reset : P.signOut.back}
         </Button>
       </div>
@@ -200,9 +217,9 @@ export function Profile() {
         {editing ? (
           <AccountForm
             roleToday={roleToday}
-            onDone={(didSave) => {
+            onDone={(said) => {
               setEditing(false);
-              setSaved(didSave ? P.account.saved : "");
+              setSaved(said);
               setClosed((n) => n + 1);
             }}
           />
@@ -210,44 +227,26 @@ export function Profile() {
           <>
             <Row label={C.account.name}>{fullName(account) || P.noName}</Row>
             <Row label={C.account.email}>{account.email}</Row>
+            <BackupEmail main={account.email} Row={Row} formClassName="eprof__form" mutedClassName="eprof__muted" lineClassName="eprof__line" saidClassName="eprof__said" onSaid={setSaved} />
             <Row label={C.account.title}>{roleToday || <span className="eprof__muted">{C.account.noTitle}</span>}</Row>
           </>
         )}
       </Group>
 
-      <Group id="eprof-email" heading={C.email.heading} after={<output className="eprof__said">{emailSaved || P.notifications.lead}</output>}>
-        <Row
-          label={plan.label}
-          end={
-            <Switch
-              checked={on}
-              label={plan.label}
-              onChange={(next) => {
-                const notify = { ...account.notify };
-                for (const topic of NOTIFY_TOPICS.plan) notify[topic] = next;
-                loopActions.updateAccount({ notify });
-                setEmailSaved(next ? P.notifications.savedOn(plan.label) : P.notifications.savedOff(plan.label));
-              }}
-            />
-          }
-        >
-          <span className="eprof__muted">{plan.hint}</span>
-        </Row>
-      </Group>
 
-      <Group id="eprof-org" heading={C.org.heading}>
+      <Group id="eprof-org" heading={C.org.heading} after={<output className="eprof__said">{orgSaid}</output>}>
         {account.org ? (
           <>
             <Row label={C.org.membership}>
               {account.org.name}
-              <span className="eprof__muted eprof__line">{C.org.joined(fullDate(JOINED))}</span>
+              <span className="eprof__muted eprof__line">{C.org.joined(fullDate(account.org.code ? account.org.joinedOn : JOINED))}</span>
             </Row>
             <Row label={C.accessCode.label}>
               <span className="eprof__code" aria-hidden="true">
-                {C.accessCode.masked(ACCESS_CODE.last4)}
+                {C.accessCode.masked(account.org.code ?? ACCESS_CODE.last4)}
               </span>
-              <span className="u-visually-hidden">{C.accessCode.last4Name(ACCESS_CODE.last4)}</span>
-              <span className="eprof__muted eprof__line">{C.accessCode.from}</span>
+              <span className="u-visually-hidden">{C.accessCode.last4Name(account.org.code ?? ACCESS_CODE.last4)}</span>
+              <span className="eprof__muted eprof__line">{account.org.code ? C.accessCode.fromJoined : C.accessCode.from}</span>
             </Row>
             <Row label={C.org.sees}>
               <span className="eprof__muted">{sentence(account.org.sees)}</span>
@@ -255,11 +254,26 @@ export function Profile() {
             <Row label={C.org.private}>
               <span className="eprof__muted">{sentence(MVP_ORG_NEVER)}</span>
             </Row>
+            <Row
+              label={ORG_COPY.leaveLabel}
+              end={
+                <Button variant="secondary" size="sm" aria-label={ORG_COPY.leaveName(account.org.name)} onClick={() => setLeaving(true)}>
+                  {ORG_COPY.leave}
+                </Button>
+              }
+            >
+              <span className="eprof__muted">{ORG_COPY.leaveBody}</span>
+            </Row>
           </>
         ) : (
           <Row label={C.org.membership}>
             {P.rows.noOrganization}
             <span className="eprof__muted eprof__line">{P.organization.noneLead}</span>
+            <JoinOrg className="eprof__join" today={dayDate(home.day)} onJoined={(name) => {
+                setOrgSaid(ORG_COPY.joined(name));
+                // The form is gone: focus goes to Leave, the group's one button now.
+                window.setTimeout(() => document.querySelector<HTMLElement>(`[aria-label="${ORG_COPY.leaveName(name)}"]`)?.focus(), 50);
+              }} />
           </Row>
         )}
       </Group>
@@ -270,7 +284,7 @@ export function Profile() {
           end={
             <Button variant="secondary" size="sm" onClick={download} disabled={downloading}>
               <Icon name="download" size={16} />
-              {downloading ? P.rows.exportWorking : C.data.downloadButton}
+              {downloading ? C.data.downloadWorking : C.data.downloadButton}
             </Button>
           }
         >
@@ -279,7 +293,7 @@ export function Profile() {
         <Row
           label={P.rows.signOut}
           end={
-            <Button variant="secondary" size="sm" onClick={() => end("signed-out")}>
+            <Button variant="secondary" size="sm" onClick={() => setSigningOut(true)}>
               {P.rows.signOut}
             </Button>
           }
@@ -300,6 +314,35 @@ export function Profile() {
         </Row>
       </Group>
 
+      <ConfirmDialog
+        open={signingOut}
+        heading={P.signOut.heading}
+        body={P.signOut.body(account.email)}
+        confirm={P.signOut.confirm}
+        cancel={P.signOut.stay}
+        onConfirm={() => {
+          setSigningOut(false);
+          end("signed-out");
+        }}
+        onCancel={() => setSigningOut(false)}
+      />
+      <ConfirmDialog
+        open={leaving && Boolean(account.org)}
+        tone="danger"
+        heading={ORG_COPY.leaveHeading(account.org?.name ?? "")}
+        body={ORG_COPY.leaveAsk(account.org?.name ?? "")}
+        confirm={ORG_COPY.leaveConfirm}
+        cancel={ORG_COPY.stay}
+        onConfirm={() => {
+          const name = account.org?.name ?? "";
+          setLeaving(false);
+          leaveOrg();
+          setOrgSaid(ORG_COPY.left(name));
+          // Leave is gone: focus goes to Join an organization, which takes its place.
+          window.setTimeout(() => document.querySelector<HTMLElement>(".eprof__join button")?.focus(), 50);
+        }}
+        onCancel={() => setLeaving(false)}
+      />
       <Sheet open={deleting} onClose={() => setDeleting(false)} label={P.delete.heading}>
         <DeletionDetail
           email={account.email}

@@ -31,7 +31,7 @@ export const WEEK_REVIEW_COPY = {
   affirmation:
     "You showed up three different ways in your first week: a post people read, a pitch to a show your peers listen to, and a room of measurement leaders. Most people take a month to do one of those. You’ve started being known outside your company.",
   ideaLabel: "One idea for the week ahead",
-  idea: "Turn your talk draft into a short LinkedIn article. You’ve already done the thinking, and an article gives the Forum’s reviewers something of yours to read before they decide.",
+  idea: "Turn your talk draft into a short LinkedIn post. You’ve already done the thinking, and a post gives the Forum’s reviewers something of yours to read before they decide.",
   ideaAction: "Write it in the Workshop",
   tableLabel: (what: string) => `${what}, as a table`,
   dayCol: "Day",
@@ -51,7 +51,7 @@ export const WEEK_REVIEW_COPY = {
  *  podcast, so it wears the podcast's. Drafts and reads are no signal, so theirs are their own. */
 export const WEEK_MADE: { label: string; value: number; icon: IconName }[] = [
   { label: "LinkedIn posts", value: 1, icon: "linkedin" },
-  { label: "Pitches sent", value: 1, icon: "mic" },
+  { label: "Pitches submitted", value: 1, icon: "mic" },
   { label: "Events attended", value: 1, icon: "calendar" },
   { label: "Drafts written", value: 1, icon: "edit" },
   { label: "Articles published", value: 0, icon: "pencil" },
@@ -125,7 +125,7 @@ export const WEEK_2: WeekReviewWeek = {
   hero: { value: "6", label: "moves this week", sub: "Across 5 of your 7 days" },
   made: [
     { label: "LinkedIn posts", value: 0, icon: "linkedin" },
-    { label: "Pitches sent", value: 0, icon: "mic" },
+    { label: "Pitches submitted", value: 0, icon: "mic" },
     { label: "Events attended", value: 1, icon: "calendar" },
     { label: "Drafts written", value: 1, icon: "edit" },
     { label: "Articles published", value: 0, icon: "pencil" },
@@ -179,13 +179,21 @@ export const PAST_WEEKS_COPY = {
   later: (week: string) => (week ? `Later week, ${week}` : "Later week, this is the newest"),
 };
 
+/** A tile's label mid-sentence: "1 LinkedIn post", "2 pitches sent". Names keep their capitals,
+ *  and one of something is singular. */
+function madeInLine(label: string, value: number): string {
+  const words = label.split(" ");
+  const said = words.map((w, i) => (i === 0 && /^[A-Z][a-z]*$/.test(w) ? w.toLowerCase() : w)).join(" ");
+  return value === 1 ? said.replace(/\b(\w+?)(?:(?<=ch)es|s)\b/, "$1") : said;
+}
+
 /** A week in review as text, to copy, share or download: its headline, what she made, her
  *  progress and the idea for the week ahead. */
 export function reviewText(week: WeekReviewWeek): string {
   return [
     `${week.heading}, ${week.dates}`,
     `${week.hero.value} ${week.hero.label}. ${week.hero.sub}.`,
-    `${WEEK_REVIEW_COPY.madeHeading}: ${week.made.map((m) => `${m.value} ${m.label.toLowerCase()}`).join(", ")}.`,
+    `${WEEK_REVIEW_COPY.madeHeading}: ${week.made.map((m) => `${m.value} ${madeInLine(m.label, m.value)}`).join(", ")}.`,
     `${WEEK_REVIEW_COPY.affirmationLabel}: ${week.affirmation}`,
     `${WEEK_REVIEW_COPY.ideaLabel}: ${week.idea}`,
   ].join("\n\n");
@@ -204,6 +212,18 @@ export const PAST_WEEKS: readonly PastWeekPlan[] = [
   { n: 1, dates: "Dec 3 – 8", checkInDay: 1, review: { day: 7, week: WEEK_1, summary: "Nine moves in six days." } },
   { n: 2, dates: "Dec 9 – 15", checkInDay: 7, review: { day: 14, week: WEEK_2, summary: "Six moves, and a room of planning leaders." } },
 ];
+
+/** The week whose review is out on a day: from the day it comes out until the next one. Home
+ *  gives it a card in Your Next Moves. */
+export function reviewOn(day: number): PastWeekPlan | undefined {
+  return [...PAST_WEEKS].reverse().find((w) => w.review && w.review.day <= day && day - w.review.day < 7);
+}
+
+/** Its card on Home: the first week's as written, the others from what the week says in a line. */
+export const reviewCard = (w: PastWeekPlan) =>
+  w.n === 1
+    ? WEEK_REVIEW_COPY.card
+    : { ...WEEK_REVIEW_COPY.card, title: w.review!.week.heading, body: `${w.review!.summary} See what you put out there, how it landed, and one idea for the week ahead.` };
 
 /** The days whose check-in the prototype takes as had, whatever this browser kept. */
 export const CHECK_INS_TAKEN_AS_HAD: readonly number[] = [14];

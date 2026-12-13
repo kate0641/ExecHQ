@@ -115,11 +115,28 @@ interface ViewportContextValue {
   setViewport: (next: Viewport) => void;
   /** True on flows the manifest marks `webOnly`. */
   locked: boolean;
+  /** Set when Web is picked but the window is too narrow for the desktop layout, so the tablet
+   *  layout shows: why, for the toggle's Web option. */
+  narrowReason: string | null;
   /** Why the toggle is locked, for the accessible explanation. */
   lockReason: string | null;
 }
 
 const ViewportContext = createContext<ViewportContextValue | null>(null);
+
+/* -----------------------------------------------------------------------------
+   Narrow windows. ExecEngine MVP's desktop layout needs 1024px; below that, a
+   browser gets the tablet layout (the phone's, wider). Web picked in a window
+   that narrow shows the tablet, in its frame, as a lock does: the pick is kept.
+   -------------------------------------------------------------------------- */
+export const NARROW_WEB = 1024;
+/** The flows that follow this rule. */
+const NARROW_FLOWS = new Set(["execengine-mvp"]);
+const isNarrow = () => window.innerWidth < NARROW_WEB;
+function subscribeWidth(listener: () => void) {
+  window.addEventListener("resize", listener);
+  return () => window.removeEventListener("resize", listener);
+}
 
 /**
  * Holds the viewport selection for the whole prototype.
@@ -141,16 +158,19 @@ export function ViewportProvider({ children }: { children: ReactNode }) {
   const hubPage = getHubPageByPath(pathname);
   const webOnlyPage = flow?.webOnly ? flow : hubPage?.webOnly ? hubPage : undefined;
   const locked = Boolean(webOnlyPage);
+  const narrow = useSyncExternalStore(subscribeWidth, isNarrow, () => false);
+  const narrowed = !locked && selected === "web" && narrow && Boolean(flowSlug && NARROW_FLOWS.has(flowSlug));
 
   const value = useMemo<ViewportContextValue>(
     () => ({
       selected,
-      viewport: locked ? "web" : selected,
+      viewport: locked ? "web" : narrowed ? "tablet" : selected,
       setViewport: writeViewport,
       locked,
       lockReason: webOnlyPage ? `The ${webOnlyPage.title} is web only.` : null,
+      narrowReason: narrowed ? `Under ${NARROW_WEB}px wide, so it shows the tablet layout` : null,
     }),
-    [selected, locked, webOnlyPage]
+    [selected, locked, webOnlyPage, narrowed]
   );
 
   return <ViewportContext.Provider value={value}>{children}</ViewportContext.Provider>;

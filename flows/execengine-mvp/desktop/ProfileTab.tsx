@@ -1,20 +1,25 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Input } from "@/components/form/Input";
-import { Switch } from "@/components/form/Switch";
 import { Sheet } from "@/components/layout/Sheet";
-import { NOTIFY_TOPICS } from "@/components/profile/NotificationsDetail";
+import { ConfirmDialog } from "@/components/layout/ConfirmDialog";
 import { DeletionDetail } from "@/components/profile/DeletionDetail";
 import { Button } from "@/components/primitives/Button";
+import { EmailCode } from "@/flows/execengine-mvp/phone/profile/EmailCode";
+import { BackupEmail } from "@/flows/execengine-mvp/backup-email";
 import { Icon } from "@/components/primitives/Icon";
 import { saveRoleToday, useRoleToday } from "@/flows/execengine-mvp/north-star";
-import { JOINED } from "@/flows/execengine-mvp/phone/home/home-days";
+import { dayDate, JOINED } from "@/flows/execengine-mvp/phone/home/home-days";
+import { useHome } from "@/flows/execengine-mvp/store";
+import { JoinOrg, leaveOrg, ORG_COPY } from "@/flows/execengine-mvp/org-membership";
 import { fullDate } from "@/lib/loop";
 import { loopActions, useLoop } from "@/lib/loop-store";
-import { MVP_DELETE_BODY, MVP_FOLLOW_UPS, MVP_ORG_NEVER, fullName } from "@/mock/account";
+import { MVP_DELETE_BODY, MVP_ORG_NEVER, fullName } from "@/mock/account";
 import { ACCESS_CODE, ERIC_TABS, PROFILE_TAB_COPY as C } from "@/mock/eric";
 import { PROFILE_COPY as P } from "@/mock/profile";
+import { conceptHref } from "@/lib/manifest";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -47,11 +52,13 @@ function Group({ id, heading, children, after, end }: { id: string; heading: str
 }
 
 /** Her name, email and title, edited where they sit. */
-function AccountForm({ onDone }: { onDone: (saved: boolean) => void }) {
+function AccountForm({ onDone }: { onDone: (said: string) => void }) {
   const account = useLoop().account;
   const roleToday = useRoleToday();
   const [v, setV] = useState({ name: account.name ?? "", lastName: account.lastName ?? "", email: account.email, jobTitle: roleToday });
   const [errors, setErrors] = useState<{ name?: string; lastName?: string; email?: string }>({});
+  // A changed email waits here until she enters the code sent to it.
+  const [confirming, setConfirming] = useState("");
   const form = useRef<HTMLFormElement>(null);
   // Edit opens the fields in place, with focus on the first.
   useEffect(() => form.current?.querySelector("input")?.focus(), []);
@@ -59,6 +66,7 @@ function AccountForm({ onDone }: { onDone: (saved: boolean) => void }) {
     setV((all) => ({ ...all, [key]: event.target.value }));
     setErrors((e) => ({ ...e, [key]: undefined }));
   };
+  if (confirming) return <EmailCode className="eprof__form" email={confirming} current={account.email} onDone={onDone} />;
   return (
     <form
       ref={form}
@@ -73,10 +81,15 @@ function AccountForm({ onDone }: { onDone: (saved: boolean) => void }) {
         };
         setErrors(next);
         if (next.name || next.lastName || next.email) return;
-        loopActions.updateAccount({ name: v.name.trim(), lastName: v.lastName.trim(), email: v.email.trim() });
+        const email = v.email.trim();
+        loopActions.updateAccount({ name: v.name.trim(), lastName: v.lastName.trim() });
         // The same title Presence shows as her role today.
         saveRoleToday(v.jobTitle.trim());
-        onDone(true);
+        if (email !== account.email) {
+          setConfirming(email);
+          return;
+        }
+        onDone(P.account.saved);
       }}
     >
       <Input label={P.account.firstNameLabel} value={v.name} error={errors.name} autoComplete="given-name" onChange={set("name")} />
@@ -89,7 +102,7 @@ function AccountForm({ onDone }: { onDone: (saved: boolean) => void }) {
       </div>
       <div className="settings-list__wide settings-list__actions">
         <Button type="submit">{P.account.save}</Button>
-        <Button variant="secondary" onClick={() => onDone(false)}>
+        <Button variant="secondary" onClick={() => onDone("")}>
           {P.account.cancel}
         </Button>
       </div>
@@ -103,16 +116,24 @@ function AccountForm({ onDone }: { onDone: (saved: boolean) => void }) {
  * value and action: her account (edited in place), email, her organization with its access code,
  * and her data (download, sign out, delete, which asks first).
  */
+/** Sign back in, after signing out: the MVP's Login. */
+const LOGIN_HREF = conceptHref("execengine-mvp", "login");
+
 export function ProfileTab({ headingId, onPresence }: { headingId: string; onPresence: () => void }) {
+  const router = useRouter();
   const loop = useLoop();
+  const home = useHome();
   const account = loop.account;
   const roleToday = useRoleToday();
   const [editing, setEditing] = useState(false);
   const [saved, setSaved] = useState("");
-  const [emailSaved, setEmailSaved] = useState("");
   const [dataSaid, setDataSaid] = useState("");
   const [downloading, setDownloading] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  // Her organization: joining with a code, or leaving after she says so.
+  const [leaving, setLeaving] = useState(false);
+  const [orgSaid, setOrgSaid] = useState("");
   const [ended, setEnded] = useState<"deleted" | "signed-out" | null>(null);
   const editButton = useRef<HTMLButtonElement>(null);
   // When the fields close, focus goes back to Edit, once it is on the page again.
@@ -121,12 +142,10 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
     if (closed) editButton.current?.focus();
   }, [closed]);
   const endHeading = useRef<HTMLHeadingElement>(null);
-  const plan = MVP_FOLLOW_UPS;
-  const on = NOTIFY_TOPICS.plan.every((topic) => account.notify[topic]);
 
   function download() {
     setDownloading(true);
-    setDataSaid(P.rows.exportStarted);
+    setDataSaid(C.data.downloadStarted(account.email));
     setTimeout(() => setDownloading(false), 2000);
   }
 
@@ -144,7 +163,7 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
           {copy.doneHeading}
         </h2>
         <p className="eric-section__text">{copy.doneBody}</p>
-        <Button variant={ended === "deleted" ? "secondary" : "primary"} onClick={() => setEnded(null)}>
+        <Button variant={ended === "deleted" ? "secondary" : "primary"} onClick={() => (ended === "deleted" ? setEnded(null) : router.push(LOGIN_HREF))}>
           {ended === "deleted" ? P.delete.reset : P.signOut.back}
         </Button>
       </div>
@@ -201,9 +220,9 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
         >
           {editing ? (
             <AccountForm
-              onDone={(didSave) => {
+              onDone={(said) => {
                 setEditing(false);
-                setSaved(didSave ? P.account.saved : "");
+                setSaved(said);
                 setClosed((n) => n + 1);
               }}
             />
@@ -211,52 +230,26 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
             <>
               <Row label={C.account.name}>{fullName(account) || P.noName}</Row>
               <Row label={C.account.email}>{account.email}</Row>
+            <BackupEmail main={account.email} Row={Row} formClassName="eprof__form" mutedClassName="settings-list__muted" lineClassName="settings-list__line" saidClassName="settings-list__said" onSaid={setSaved} />
               <Row label={C.account.title}>{roleToday || <span className="settings-list__muted">{C.account.noTitle}</span>}</Row>
             </>
           )}
         </Group>
 
-        <Group
-          id="settings-email"
-          heading={C.email.heading}
-          after={
-            <output className="settings-list__said">
-              {emailSaved || P.notifications.lead}
-            </output>
-          }
-        >
-          <Row
-            label={plan.label}
-            end={
-              <Switch
-                checked={on}
-                label={plan.label}
-                onChange={(next) => {
-                  const notify = { ...account.notify };
-                  for (const topic of NOTIFY_TOPICS.plan) notify[topic] = next;
-                  loopActions.updateAccount({ notify });
-                  setEmailSaved(next ? P.notifications.savedOn(plan.label) : P.notifications.savedOff(plan.label));
-                }}
-              />
-            }
-          >
-            <span className="settings-list__muted">{plan.hint}</span>
-          </Row>
-        </Group>
 
-        <Group id="settings-org" heading={C.org.heading}>
+        <Group id="settings-org" heading={C.org.heading} after={<output className="settings-list__said">{orgSaid}</output>}>
           {account.org ? (
             <>
               <Row label={C.org.membership}>
                 {account.org.name}
-                <span className="settings-list__muted settings-list__line">{C.org.joined(fullDate(JOINED))}</span>
+                <span className="settings-list__muted settings-list__line">{C.org.joined(fullDate(account.org.code ? account.org.joinedOn : JOINED))}</span>
               </Row>
               <Row label={C.accessCode.label}>
                 <span className="settings-list__code" aria-hidden="true">
-                  {C.accessCode.masked(ACCESS_CODE.last4)}
+                  {C.accessCode.masked(account.org.code ?? ACCESS_CODE.last4)}
                 </span>
-                <span className="u-visually-hidden">{C.accessCode.last4Name(ACCESS_CODE.last4)}</span>
-                <span className="settings-list__muted settings-list__line">{C.accessCode.from}</span>
+                <span className="u-visually-hidden">{C.accessCode.last4Name(account.org.code ?? ACCESS_CODE.last4)}</span>
+                <span className="settings-list__muted settings-list__line">{account.org.code ? C.accessCode.fromJoined : C.accessCode.from}</span>
               </Row>
               <Row label={C.org.sees}>
                 <span className="settings-list__muted">{sentence(account.org.sees)}</span>
@@ -264,11 +257,26 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
               <Row label={C.org.private}>
                 <span className="settings-list__muted">{sentence(MVP_ORG_NEVER)}</span>
               </Row>
+              <Row
+                label={ORG_COPY.leaveLabel}
+                end={
+                  <Button variant="secondary" size="sm" aria-label={ORG_COPY.leaveName(account.org.name)} onClick={() => setLeaving(true)}>
+                    {ORG_COPY.leave}
+                  </Button>
+                }
+              >
+                <span className="settings-list__muted">{ORG_COPY.leaveBody}</span>
+              </Row>
             </>
           ) : (
             <Row label={C.org.membership}>
               {P.rows.noOrganization}
               <span className="settings-list__muted settings-list__line">{P.organization.noneLead}</span>
+              <JoinOrg className="settings-list__join" today={dayDate(home.day)} onJoined={(name) => {
+                setOrgSaid(ORG_COPY.joined(name));
+                // The form is gone: focus goes to Leave, the group's one button now.
+                window.setTimeout(() => document.querySelector<HTMLElement>(`[aria-label="${ORG_COPY.leaveName(name)}"]`)?.focus(), 50);
+              }} />
             </Row>
           )}
         </Group>
@@ -287,7 +295,7 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
             end={
               <Button variant="secondary" size="sm" onClick={download} disabled={downloading}>
                 <Icon name="download" size={16} />
-                {downloading ? P.rows.exportWorking : C.data.downloadButton}
+                {downloading ? C.data.downloadWorking : C.data.downloadButton}
               </Button>
             }
           >
@@ -296,7 +304,7 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
           <Row
             label={P.rows.signOut}
             end={
-              <Button variant="secondary" size="sm" onClick={() => end("signed-out")}>
+              <Button variant="secondary" size="sm" onClick={() => setSigningOut(true)}>
                 {P.rows.signOut}
               </Button>
             }
@@ -318,10 +326,39 @@ export function ProfileTab({ headingId, onPresence }: { headingId: string; onPre
         </Group>
       </div>
 
+      <ConfirmDialog
+        open={signingOut}
+        heading={P.signOut.heading}
+        body={P.signOut.body(account.email)}
+        confirm={P.signOut.confirm}
+        cancel={P.signOut.stay}
+        onConfirm={() => {
+          setSigningOut(false);
+          end("signed-out");
+        }}
+        onCancel={() => setSigningOut(false)}
+      />
+      <ConfirmDialog
+        open={leaving && Boolean(account.org)}
+        tone="danger"
+        heading={ORG_COPY.leaveHeading(account.org?.name ?? "")}
+        body={ORG_COPY.leaveAsk(account.org?.name ?? "")}
+        confirm={ORG_COPY.leaveConfirm}
+        cancel={ORG_COPY.stay}
+        onConfirm={() => {
+          const name = account.org?.name ?? "";
+          setLeaving(false);
+          leaveOrg();
+          setOrgSaid(ORG_COPY.left(name));
+          // Leave is gone: focus goes to Join an organization, which takes its place.
+          window.setTimeout(() => document.querySelector<HTMLElement>(".settings-list__join button")?.focus(), 50);
+        }}
+        onCancel={() => setLeaving(false)}
+      />
       <Sheet open={deleting} onClose={() => setDeleting(false)} label={P.delete.heading}>
         <DeletionDetail
           email={account.email}
-          drafts={loop.records.length}
+          drafts={loop.records.length + home.drafts.length}
           headingId="settings-delete-heading"
           onClose={() => setDeleting(false)}
           onKeep={() => setDeleting(false)}

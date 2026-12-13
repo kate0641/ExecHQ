@@ -2,6 +2,7 @@ import type { ReactElement } from "react";
 import { LoginConcept1 } from "./login/concept-1";
 import { ExecEngineMvp } from "./execengine-mvp";
 import { MvpOnboarding } from "./execengine-mvp/onboarding";
+import { MvpLogin } from "./execengine-mvp/login";
 import { AdminDashboard } from "./admin-mvp/dashboard";
 import { AdminWeeklyLetter } from "./admin-mvp/weekly-letter";
 import { AdminProfile } from "./admin-mvp/profile";
@@ -26,6 +27,7 @@ const BUILT_CONCEPTS: Record<string, ReactElement> = {
   "execengine-mvp/onboarding": <MvpOnboarding />,
   "execengine-mvp/home": <ExecEngineMvp />,
   "login/concept-1": <LoginConcept1 />,
+  "execengine-mvp/login": <MvpLogin />,
   "admin-mvp/dashboard": <AdminDashboard />,
   "admin-mvp/weekly-letter": <AdminWeeklyLetter />,
   "admin-mvp/profile": <AdminProfile />,

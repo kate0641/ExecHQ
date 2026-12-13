@@ -10,7 +10,7 @@ import { LIBRARY_PANE_COPY } from "@/mock/eric";
 import { AddOwn } from "@/flows/execengine-mvp/desktop/AddOwn";
 import { LogChat } from "@/flows/execengine-mvp/phone/home/LogChat";
 import { dayDate, type DoneItem } from "@/flows/execengine-mvp/phone/home/home-days";
-import { FILTERS, LIB_COPY, isFilter, shownFilter, removeRow, rowParts, useLibraryRows, type Filter, type Row } from "@/flows/execengine-mvp/phone/library/Library";
+import { FILTERS, LIB_COPY, RemoveAsk, isFilter, rowMatches, shownFilter, removeRow, rowParts, useLibraryRows, type Filter, type Row } from "@/flows/execengine-mvp/phone/library/Library";
 import { addOwn, useHome } from "@/flows/execengine-mvp/store";
 
 const A = LIBRARY_PANE_COPY.add;
@@ -56,7 +56,7 @@ export function MvpLibrary({
 
   const count = (f: Filter) => (f === "all" ? rows.length : rows.filter((r) => r.filter === f).length);
   const q = query.trim().toLowerCase();
-  const shown = rows.filter((r) => (filter === "all" || r.filter === filter) && (!q || `${r.title} ${r.lead} ${r.eyebrow}`.toLowerCase().includes(q)));
+  const shown = rows.filter((r) => (filter === "all" || r.filter === filter) && rowMatches(r, q));
   const chosen = shown.find((r) => r.id === chosenId) ?? shown[0];
 
   const choose = (id: string) => {
@@ -73,13 +73,15 @@ export function MvpLibrary({
     }
     setCopied(LIB_COPY.copied);
   }
+  const [asking, setAsking] = useState<Row | null>(null);
   function remove(row: Row) {
     removeRow(row);
+    setAsking(null);
     setChosenId(null);
     setSaid(LIB_COPY.removed(row.title));
   }
 
-  const parts = chosen ? rowParts(chosen, { onCopy: copy, onRemove: remove, onLog: setLogging }) : null;
+  const parts = chosen ? rowParts(chosen, { onCopy: copy, onRemove: setAsking, onLog: setLogging }) : null;
 
   return (
     <div className="eric-library reading mvp-library">
@@ -197,6 +199,8 @@ export function MvpLibrary({
           />
         ) : null}
       </Sheet>
+
+      <RemoveAsk row={asking} onRemove={remove} onKeep={() => setAsking(null)} />
 
       {logging ? (
         <LogChat

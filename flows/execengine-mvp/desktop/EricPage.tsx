@@ -9,7 +9,7 @@ import { Logo } from "@/components/primitives/Logo";
 import { TITLE_ID } from "@/flows/playbook/usePlaybookPage";
 import { useLoop } from "@/lib/loop-store";
 import { ERIC_COPY } from "@/mock/eric";
-import { LISTED, isSection, sectionHref, workshopHref, type SectionId } from "@/flows/execengine-mvp/sections";
+import { LISTED, insightsHref, isSection, sectionHref, workshopHref, type SectionId } from "@/flows/execengine-mvp/sections";
 import { HomeToday } from "@/flows/execengine-mvp/phone/home/PhoneHome";
 import { initials } from "@/components/navigation/MenuBar";
 import { Workshop } from "@/flows/execengine-mvp/phone/workshop/Workshop";
@@ -52,6 +52,9 @@ export function DesktopFrame() {
     if (to.tab === "advisor") {
       const here = params.get("tab");
       router.push(workshopHref({ opp: to.from, target: to.target, from: here && isSection(here) ? here : "home" }), { scroll: false });
+    } else if (to.tab === "insights" && to.kind === "event") {
+      // An events move opens Insights on its Attend filter.
+      router.push(insightsHref("attend"), { scroll: false });
     } else setEricTab(to.tab);
     const workshop = to.tab === "advisor" && focusId === "eric-panel-heading";
     setArrived((n) => ({ n: n.n + 1, id: workshop ? "ework-heading" : focusId }));
@@ -114,10 +117,10 @@ export function DesktopFrame() {
           </div>
         ) : section.id === "presence" ? (
           <PresenceTab headingId="eric-panel-heading" onGo={go} openWin={addWin} onOpenedWin={() => setAddWin(null)} />
-        ) : section.id === "advisor" ? (
+        ) : section.id === "workshop" ? (
           // Erik Lite's Workshop, at every size.
           <div className="mvp-desk__workshop">
-            <Workshop key={`${params.get("target")}-${params.get("opp")}`} />
+            <Workshop key={`${params.get("target")}-${params.get("opp")}-${params.get("draft")}`} />
           </div>
         ) : section.id === "insights" ? (
           <InsightsTab headingId="eric-panel-heading" welcome={null} />

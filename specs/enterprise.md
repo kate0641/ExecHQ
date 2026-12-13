@@ -1,5 +1,7 @@
 # Admin Dashboard — interaction spec
 
+**Superseded on 8 December 2026.** This spec describes a page that is now archived and is kept as history. Build from the ExecEngine MVP's spec instead: [Admin Dashboard](/specs/admin-mvp-dashboard).
+
 Approved concept: **Concept 1b — With readiness**, approved 2026-10-26. It is the cohort's story in four measures, with a readiness pulse. It is written so a developer can build it without the prototype open. Where the prototype fakes something, production behavior is stated under "Prototype versus production". Concept 3 (the weekly letter) is saved for V2 and is not part of this spec. Concepts 1 and 2 are on the `scratch` branch.
 
 ---

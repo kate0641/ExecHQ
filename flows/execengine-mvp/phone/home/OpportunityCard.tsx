@@ -47,15 +47,23 @@ function SaveIt({ o, className }: { o: Opportunity; className: string }) {
   );
 }
 
+/** Once she has drafted a pitch for it, its button reopens that draft. */
+function usePitchLabel(o: Opportunity): string {
+  const home = useHome();
+  const drafted = home.deadlines.some((d) => d.id === o.id && d.drafted) || home.drafts.some((d) => d.opp === o.id);
+  return drafted ? F.continueDraft : F.pitch[o.pitch];
+}
+
 /** Pitch it, at the bottom right; on a card, More details just before it. Save is never down
  *  here: it sits at the top right of the picture. */
 function ActionButtons({ o, more, from = "home" }: { o: Opportunity; more?: ReactNode; from?: "home" | "insights" }) {
   // In the Insights feed the button is the small size: a list she scans, one action a card.
+  const label = usePitchLabel(o);
   return (
     <>
       {more}
-      <Link href={workshopHref({ opp: o.id, from })} className={`btn btn--primary ${from === "insights" ? "btn--sm" : "btn--md"}`} aria-label={F.pitchName(F.pitch[o.pitch], o.name)}>
-        {F.pitch[o.pitch]}
+      <Link href={workshopHref({ opp: o.id, from })} className={`btn btn--primary ${from === "insights" ? "btn--sm" : "btn--md"}`} aria-label={F.pitchName(label, o.name)}>
+        {label}
       </Link>
     </>
   );
@@ -117,6 +125,7 @@ export function OpportunityCard({
   size?: "large" | "medium";
 }) {
   const save = useSave(o);
+  const pitchLabel = usePitchLabel(o);
   const byline = bylineOf(o);
   const key = o.deadline ?? (o.kind === "event" ? undefined : o.date);
   const details = [
@@ -143,7 +152,7 @@ export function OpportunityCard({
           {C.details}
         </button>
       }
-      action={{ label: F.pitch[o.pitch], name: F.pitchName(F.pitch[o.pitch], o.name), href: workshopHref({ opp: o.id, from: from ?? "home" }) }}
+      action={{ label: pitchLabel, name: F.pitchName(pitchLabel, o.name), href: workshopHref({ opp: o.id, from: from ?? "home" }) }}
     />
   );
 }

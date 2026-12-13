@@ -1194,7 +1194,7 @@ button.link {
   border-radius: var(--radius-device-tablet);
 }
 
-/* The whole glass: Safari's bars and, between them, the page. */
+/* The whole glass: the browser's bars and, between them, the page. */
 .device__display {
   display: flex;
   flex-direction: column;
@@ -1213,7 +1213,7 @@ button.link {
   border-radius: calc(var(--radius-device-tablet) - var(--device-bezel-tablet));
 }
 
-/* The page: only the room Safari leaves it. */
+/* The page: only the room the browser leaves it. */
 .device__screen {
   display: flex;
   flex: 1;
@@ -1267,34 +1267,19 @@ button.link {
    puts it — and with a 3px bezel there is nowhere else for it to go. Dimensions
    are literal pixels because this is a drawing of a physical object, not
    layout: it does not scale with the spacing scale. */
-/* Safari's top: the status bar and the address bar, tinted to the page as
-   Safari tints them. A tinted screen asks for the bar to match it. */
+/* Chrome's top: the status bar and the address bar, white with a hairline
+   under it. A tinted screen asks for the bar to match it. */
 .device__top {
   flex-shrink: 0;
   position: relative;
   z-index: 1;
-  background-color: var(--color-device-screen);
-  color: var(--color-text-primary);
+  background-color: var(--color-browser-chrome);
+  color: var(--color-browser-bar-text);
+  box-shadow: 0 var(--border-width-thin) 0 var(--color-browser-divider);
 }
 
-.device__top--sunken {
-  background-color: var(--color-surface-sunken);
-}
-
-/* A screen with a dark top edge asks for this through useStatusBarTone. */
-.device__top--inverse {
-  background-color: var(--color-surface-inverse);
-  color: var(--color-text-inverse);
-  /* Closes the sub-pixel seam where the white screen shows between the bar
-     and a dark screen top. */
-  box-shadow: 0 var(--border-width-thin) 0 var(--color-surface-inverse);
-}
-
-.device__top--inverse .device__statusbar-indicators {
-  color: inherit;
-}
-
-/* Safari's toolbar and the home indicator, under the page. */
+/* Chrome's toolbar and the home indicator, under the page: back, forward,
+   new tab, tabs and menu, spread evenly across a white bar. */
 .device__bottom {
   display: flex;
   flex-direction: column;
@@ -1302,6 +1287,8 @@ button.link {
   flex-shrink: 0;
   height: var(--browser-toolbar-height);
   background-color: var(--color-browser-chrome);
+  color: var(--color-browser-bar-text);
+  border-top: var(--border-width-thin) solid var(--color-browser-divider);
 }
 
 .browser-bar {
@@ -1314,43 +1301,70 @@ button.link {
   height: var(--browser-address-height);
 }
 
-/* On the iPad the address field sits centred in a wider bar. */
+/* On the iPad, one bar: back, forward and reload, the address field, then
+   share, new tab, tabs and menu. */
 .device--tablet .browser-bar--address {
-  justify-content: center;
+  gap: var(--space-lg);
   padding: 0 var(--space-lg);
 }
 
-.device--tablet .browser-bar__pill {
-  max-width: 480px;
+.browser-bar__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  flex-shrink: 0;
 }
 
 .browser-bar--toolbar {
+  justify-content: space-around;
   width: 100%;
-  padding-top: var(--space-xs);
+  height: 50px;
+  padding: 0 var(--space-xs);
 }
 
-/* Literal pixels: a drawing of Safari, not layout. */
+/* Literal pixels: a drawing of Chrome, not layout. The domain sits in the
+   middle of the field, the site-settings mark left of it and share at the
+   right edge. */
 .browser-bar__pill {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: var(--space-xs);
   width: 100%;
-  height: 44px;
+  height: 40px;
   padding: 0 var(--space-md);
   border-radius: var(--radius-pill);
   background-color: var(--color-browser-bar);
   color: var(--color-browser-bar-text);
-  box-shadow: var(--shadow-sm);
+}
+
+.browser-bar__pill > .icon:last-child {
+  margin-left: auto;
 }
 
 .browser-bar__address {
+  margin-left: auto;
   font-family: var(--font-body);
   font-size: var(--text-sm);
 }
 
 .browser-bar__off {
   display: flex;
-  opacity: 0.5;
+  color: var(--color-browser-icon-off);
+}
+
+/* The tab count: a rounded square with the number of open tabs in it. */
+.browser-bar__tabs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: var(--border-width-medium) solid currentColor;
+  border-radius: 5px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  line-height: 1;
 }
 
 .device__home-indicator {
@@ -3223,6 +3237,14 @@ ul.concierge-suggest {
   color: var(--color-text-secondary);
 }
 
+.hub-pages__specs {
+  display: grid;
+  gap: var(--space-2xs);
+  margin: 0 0 var(--space-2xs);
+  padding: 0;
+  list-style: none;
+}
+
 .hub__section-intro {
   color: var(--color-text-secondary);
 }
@@ -4502,12 +4524,6 @@ ul.concierge-suggest {
 .welcome__hero::before,
 .welcome__hero::after {
   content: none;
-}
-
-/* With the photograph off, the status bar area is plain navy too. */
-.device__display:has(.welcome) > .device__top--inverse {
-  background-color: var(--color-surface-inverse);
-  box-shadow: 0 var(--border-width-thin) 0 var(--color-surface-inverse);
 }
 
 /* On the phone the picture takes the screen and the sheet sits at the foot,
@@ -7925,10 +7941,8 @@ ul.login__never {
 
 /* The header is a soft wash: the soft jewel as a glow rising from the middle
    of the band's bottom edge, a bright warm heart where it is cut off, pale
-   blue deepening around it. On the phone the status bar and the greeting
-   share one wash, each showing its own slice of it, so it runs unbroken from
-   the top of the screen to the bottom of the greeting. Tablet and web have no
-   status bar, so the band alone is as tall as the phone's two together. */
+   blue deepening around it. The browser's bar stays white above it, as Chrome's
+   does, so the wash starts at the top of the page. */
 .device__display:has(.map-home) {
   --home-header-band: calc(var(--device-statusbar-height) + 2.5rem);
   --home-header-height: var(--home-header-band);
@@ -8083,7 +8097,6 @@ ul.login__never {
   );
 }
 
-.device__display:has(.map-home) > .device__top,
 .device__display:has(.map-home) .map-home__greeting {
   background-image: var(--home-sky-full);
   background-size: 100% var(--home-sky-total);
@@ -8091,35 +8104,11 @@ ul.login__never {
 }
 
 /* At night the status bar and the greeting turn light. */
-.device__display:has(.map-home__greeting[data-sky="night"]) > .device__top,
-.device__display:has(.map-home__greeting[data-sky="night"]) > .device__top .device__statusbar-indicators,
 .map-home__greeting[data-sky="night"],
 .map-home__greeting[data-sky="night"] span {
   color: var(--color-text-inverse);
 }
 
-.device--mobile > .device__display:has(.map-home) {
-  --home-header-band: 2.5rem;
-  --home-header-height: calc(var(--device-statusbar-height) + var(--browser-address-height) + var(--home-header-band));
-}
-
-/* The tablet's wash runs on up behind Safari's address bar too. */
-.device--tablet > .device__display:has(.map-home) {
-  --home-header-height: calc(var(--browser-address-height) + var(--home-header-band));
-}
-
-/* As she scrolls, the status bar's slice of sky scrolls with the page, so
-   the status bar and the sky under it stay one sky with no edge, and holds
-   once the sky's middle color reaches it (--sky-scrolled, in px). */
-.device__display:has(.map-home) > .device__top {
-  background-image: var(--home-sky-full);
-  background-size: 100% var(--home-sky-total);
-  background-repeat: no-repeat;
-  background-position: 0 calc(-1 * var(--sky-scrolled, 0px));
-}
-
-/* Home's greeting band is the top of the screen (no signed-in page has a
-   logo bar), and on the phone its wash runs on up behind the status bar. */
 
 /* Home's section headings (the map, Stay on track and the Signal Picture)
    share the heading role, so each section has a real title and the small
@@ -10923,6 +10912,20 @@ ul.who-box__bullets {
 .presence-signals__form {
   display: flex;
   flex-direction: column;
+}
+
+/* Correcting a Start: the same fields, under a line saying when to. */
+.presence-signals__starts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.presence-signals__fix {
+  align-self: flex-start;
 }
 
 .studio__head {
@@ -13772,8 +13775,11 @@ ul.sponsor-profile__points {
   overflow-wrap: break-word;
 }
 
+/* The words on the left take what the value leaves, and a long line under the label wraps
+   instead of pushing the value out of the card. */
 .sponsor-profile .settings-row__text {
-  flex: 1 0 auto;
+  flex: 1 1 0;
+  min-width: 40%;
 }
 
 .sponsor-profile .settings-row__value,
@@ -15112,24 +15118,14 @@ ul.north__upload {
   height: var(--lite-bar-height);
 }
 
-/* On Home the sky runs from the top of the screen down through the bar to the greeting, with no
-   edge: the bar shows its own slice of the same wash, between the status bar's and the greeting's,
-   and moves it as she scrolls, as the status bar does. The greeting's slice starts a bar lower.
+/* On Home the sky runs from the top of the page down through the bar to the greeting, with no
+   edge: the bar shows its own slice of the same wash, above the greeting's, and moves it as she
+   scrolls. The greeting's slice starts a bar lower.
    The day's date takes the logo's place there. */
 .device__display:has(.lite-home) {
   --lite-bar-height: calc(var(--space-2xl) + 2 * var(--space-2xs));
   --lite-above-bar: 0px;
   --home-header-height: calc(var(--lite-bar-height) + var(--home-header-band));
-}
-
-.device--mobile > .device__display:has(.lite-home) {
-  --lite-above-bar: calc(var(--device-statusbar-height) + var(--browser-address-height));
-  --home-header-height: calc(var(--lite-above-bar) + var(--lite-bar-height) + var(--home-header-band));
-}
-
-.device--tablet > .device__display:has(.lite-home) {
-  --lite-above-bar: var(--browser-address-height);
-  --home-header-height: calc(var(--lite-above-bar) + var(--lite-bar-height) + var(--home-header-band));
 }
 
 .device__screen:has(.lite-home) > .lite-bar {
@@ -20611,4 +20607,75 @@ ol.who-box__numbered {
 .ehome--desk.ehome--glow .ehome__insight-more {
   margin-block-start: calc(var(--space-md) - var(--space-xl));
   color: var(--color-text-primary);
+}
+
+/* ConfirmDialog: one short question. On a wide screen the card keeps to a
+   readable width in the middle, rather than stretching across the page. */
+.confirm-dialog .sheet__panel {
+  align-items: stretch;
+  text-align: start;
+}
+
+[data-viewport="web"] .confirm-dialog .sheet__panel:not(:where([data-viewport="mobile"] *)),
+[data-viewport="tablet"] .confirm-dialog .sheet__panel:not(:where([data-viewport="mobile"] *)) {
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+}
+
+/* The Library's draft: Mark as submitted under it, then its earlier versions.
+   Her own item: Rename, opening the name in a field. */
+.elib-view__sent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+  margin-top: var(--space-md);
+  color: var(--color-text-secondary);
+}
+
+.elib-view__versions {
+  margin-top: var(--space-lg);
+}
+
+.elib-view__rename {
+  margin-top: var(--space-sm);
+}
+
+.elib-view__rename .link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.elib-view__rename-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+/* Profile: Join an organization, under None, opening the access code's field. */
+.eprof__join,
+.settings-list__join {
+  margin-top: var(--space-sm);
+}
+
+.org-join {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* The weekly check-in: her numbers, under ExecEngine's line, when she says some have moved. */
+.check-in-chat__numbers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.check-in-chat__numbers > .btn {
+  grid-column: 1 / -1;
+  justify-self: start;
 }

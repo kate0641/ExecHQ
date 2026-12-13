@@ -1,5 +1,7 @@
 # Onboarding — interaction spec
 
+**Superseded on 8 December 2026.** This spec describes a page that is now archived and is kept as history. Build from the ExecEngine MVP's spec instead: [Onboarding](/specs/mvp-onboarding).
+
 Approved concept: **Concept 3 — Guided**, as refined on 2026-11-18. It is written so a developer can build it without the prototype open. Where the prototype fakes something, production behavior is stated under "Prototype versus production". Nothing is left open: every question raised along the way is settled under "Decisions". Concepts 1 and 2 were not chosen and are archived on the `scratch` branch.
 
 ---

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState, type ComponentProps, type CSSProperties } from "react";
+import { keep, readKept, useClient } from "./resume";
 import { Input } from "@/components/form/Input";
 import { MicButton } from "@/components/form/MicButton";
 import { GuidePage } from "@/components/onboarding/GuidePage";
@@ -70,6 +71,22 @@ type Step = "gathered" | "done" | "editing";
  *  then where she is now (the left dot pulsing); then where she wants to go (the line joins
  *  the dots, the right one pulsing). */
 type Stage = "intro" | "now" | "go";
+
+/** What she has said on this page, kept if she leaves part way. */
+type NorthKept = {
+  stage: Stage;
+  talking: boolean;
+  roleText: string;
+  dirText: string;
+  picks: string[];
+  own: string[];
+  suggested: string;
+  deeper: Record<string, string[]>;
+  step: Step;
+  files: string[];
+  upload: "adding" | "read";
+  shaped: string | null;
+};
 
 /** Erik Lite: on the three screens before Continue, the way on is a smaller button on the right
  *  with Previous, a text link, on the left. They sit under the content, not pinned to the foot
@@ -162,7 +179,7 @@ interface DeeperQuestion {
 const COPY = {
   kicker: "Your Positioning Statement",
   title: "Where you are, and where you’re going",
-  lede: "Your Positioning Statement steers the guidance and insights I give you to help you get from where you are to where you want to go.",
+  lede: "Your Positioning Statement steers the guidance and insights to help you get from where you are to where you want to go.",
   /** What her Positioning Statement gives her, as tags under the lede. */
   planGives: PLAN_GIVES,
   optional: "Optional",
@@ -172,11 +189,11 @@ const COPY = {
   previous: "Previous",
   now: {
     title: "Where you are now",
-    lede: "Just giving your current title is enough, but if you have a resume or a LinkedIn screenshot you can upload, we can get to know you more quickly.",
+    lede: "Your title is enough to start. Your resume or LinkedIn bio adds detail about your experience and strengths, so your plan begins with a comprehensive picture.",
   },
   go: {
     title: "Where do you want to go?",
-    lede: "Tell me where you want to be next, or what kind of change you’d like to see in your career. I can also help you along if you are unsure.",
+    lede: "Where do you want to grow next? Describe the role, impact, or change you’re working toward. Not sure yet? ExecEngine can help you explore your options.",
     /** The field's label. */
     label: "Where you want to go, in your words",
   },
@@ -281,7 +298,7 @@ const COPY = {
           "Commercial and financial sense": "Speaking in revenue and cost is how ideas get funded. Well worth building now.",
           "Speaking to the board and C-suite": "Few people get practice at this before they need it, so practising early sets you apart.",
         },
-        heard: "Good one to grow. I’ll keep it in mind for your daily moves.",
+        heard: "Good one to grow. It’ll shape your daily moves.",
       },
       {
         id: "impact",
@@ -364,12 +381,12 @@ const COPY = {
           })[a] ?? (a === "No set date" ? "" : `By when: ${lowerFirst(a)}.`),
         options: ["Within a year", "In one to two years", "In three years or more", "No set date"],
         reacts: {
-          "Within a year": "A year is focused. I’ll keep your moves tight.",
+          "Within a year": "A year is focused. Your moves will stay tight.",
           "In one to two years": "That leaves room to build your case properly.",
           "In three years or more": "A long view: room to build your name as well as your record.",
           "No set date": "That’s fine. Your moves work on momentum, not deadlines.",
         },
-        heard: "Got it. I’ll pace your moves to match.",
+        heard: "Got it. Your moves will be paced to match.",
       },
       {
         id: "known",
@@ -546,6 +563,34 @@ export function NorthStar({
   // Her statement once she has edited it.
   const [shaped, setShaped] = useState<string | null>(null);
   const card = useRef<HTMLElement>(null);
+
+  // In onboarding (not when she changes it later), what she has said here is kept as she goes, and
+  // put back when she returns part way.
+  const client = useClient();
+  const [resumed, setResumed] = useState(!steps);
+  if (client && !resumed) {
+    setResumed(true);
+    const k = readKept()?.north as Partial<NorthKept> | undefined;
+    if (k) {
+      if (k.stage) setStage(k.stage);
+      if (k.talking) setTalking(k.talking);
+      setRoleText(k.roleText ?? "");
+      setDirText(k.dirText ?? "");
+      setPicks(k.picks ?? []);
+      setOwn(k.own ?? []);
+      setSuggested(k.suggested ?? "");
+      setDeeper(k.deeper ?? {});
+      if (k.step) setStep(k.step);
+      setFiles(k.files ?? []);
+      if (k.upload) setUpload(k.upload);
+      setShaped(k.shaped ?? null);
+    }
+  }
+  useEffect(() => {
+    if (!resumed || !steps) return;
+    const now: NorthKept = { stage, talking, roleText, dirText, picks, own, suggested, deeper, step, files, upload, shaped };
+    keep({ north: now });
+  }, [resumed, steps, stage, talking, roleText, dirText, picks, own, suggested, deeper, step, files, upload, shaped]);
 
   const role = roleText.trim();
   const deeperCard = useRef<HTMLButtonElement>(null);

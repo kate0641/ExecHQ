@@ -14,10 +14,10 @@ import { Select } from "@/components/form/Select";
 import { Sheet } from "@/components/layout/Sheet";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
-import { OPPORTUNITIES, PITCH_BUILDER as B, PITCH_TARGETS, pitchDraft, revise, type Opportunity, type PitchTarget } from "@/mock/eric";
+import { OPPORTUNITIES, PITCH_BUILDER as B, PITCH_TARGETS, leadWith, pitchDraft, readNote, revise, type Opportunity, type PitchTarget } from "@/mock/eric";
 import { FORMATS, KIND_DETAILS, KINDS, kindOf, targetOf, type Kind } from "./kinds";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
-import { notify, saveDraft } from "@/flows/execengine-mvp/store";
+import { markDrafted, notify, saveDraft, saveSteps, useHome, useHomeReady, type WorkshopSteps } from "@/flows/execengine-mvp/store";
 import { SECTIONS, sectionHref } from "@/flows/execengine-mvp/sections";
 import { useDictation } from "@/flows/execengine-mvp/onboarding/shared/useDictation";
 import { VOICE } from "@/flows/execengine-mvp/voice-samples";
@@ -43,7 +43,7 @@ import { useViewport } from "@/lib/viewport-context";
 const COPY = {
   /** The page's name is its headline, as on Presence; the question it asks is the line under it. */
   heading: "Workshop",
-  byline: "What will you put out there? Choose what you want to make, and I’ll help you write it.",
+  byline: "What do you want to build today? ExecEngine will help you shape it in your own voice.",
   builder: "Make something",
   stepOf: (n: number) => `Step ${n}`,
   steps: ["What’s it for?", "What’s it about?", "What do you want to say?", "Shape it"],
@@ -56,7 +56,7 @@ const COPY = {
   sourcePlaceholder: "Paste a link or some text",
   sourceFrom: "From the listing",
   say: "What do you want to say?",
-  sayMissing: "Tell me what you want to say, in as many words as you like.",
+  sayMissing: "Say what you want to say, in as many words as you like.",
   themeMissing: "Say what it’s about, in a few words.",
   forMissing: "Choose where it’s going.",
   shapeMissing: "Choose a tone and an audience.",
@@ -94,6 +94,9 @@ const COPY = {
   paneWait: "It fills as you answer. Your draft appears here.",
   paneReady: "Ready to write.",
   answered: (n: number) => `${n} of 4 steps answered`,
+  /** What made a version, for the Library's list of versions. */
+  firstWhat: "First draft",
+  noteWhat: "Rewritten from your note",
 };
 
 /** Step 3, said for what it's for: a post is her take, a pitch an idea and the story behind it. */
@@ -142,7 +145,7 @@ const one = (v: string) => (v ? [v] : []);
 const isTarget = (v: string | null): v is PitchTarget => PITCH_TARGETS.some((t) => t === v);
 const clip = (text: string, n = 90) => (text.length > n ? `${text.slice(0, n).trimEnd()}…` : text);
 
-type Draft = { id: string; target: PitchTarget; title: string; paragraphs: string[]; version: number; for?: string; source: boolean; changed?: string; note?: string };
+type Draft = { id: string; target: PitchTarget; title: string; paragraphs: string[]; version: number; for?: string; source: boolean; changed?: string; note?: string; noteRead?: boolean };
 type StepN = 1 | 2 | 3 | 4;
 
 export function Workshop() {
@@ -153,7 +156,7 @@ export function Workshop() {
   const asked = params.get("target");
   // The page that sent her here, when another one did: the way back.
   const fromId = params.get("from");
-  const from = fromId && fromId !== "advisor" ? SECTIONS.find((sec) => sec.id === fromId) : undefined;
+  const from = fromId && fromId !== "workshop" ? SECTIONS.find((sec) => sec.id === fromId) : undefined;
   // On the desktop the draft sits in a pane beside the builder; on the phone it opens over the page.
   const desk = useViewport().viewport === "web";
 
@@ -186,6 +189,43 @@ export function Workshop() {
   const [open, setOpen] = useState(false);
   const [changes, setChanges] = useState<string[]>([]);
   const [note, setNote] = useState("");
+  // A draft she kept, picked up again: from the Library's Continue in Workshop or Home's Finish
+  // your pitch (`&draft=`), or an opportunity she has already drafted for (Continue my draft). It
+  // opens as her draft, ready to revise. The store arrives after the first paint, so it is shown
+  // once it has.
+  const home = useHome();
+  const ready = useHomeReady();
+  const draftId = params.get("draft");
+  const kept = draftId ? home.drafts.find((d) => d.id === draftId) : opp ? home.drafts.find((d) => d.opp === opp.id) : undefined;
+  const [picked, setPicked] = useState<string | null>(null);
+  if (kept && picked !== kept.id) {
+    setPicked(kept.id);
+    const keptFor = OPPORTUNITIES.find((o) => o.id === kept.opp)?.name ?? opp?.name;
+    setDraft({ id: kept.id, target: kept.target as PitchTarget, title: kept.title, paragraphs: kept.paragraphs, version: (kept.versions?.length ?? 0) + 1, for: keptFor, source: false });
+    if (!desk) setOpen(true);
+  }
+
+  // The steps she filled in are kept if she leaves before writing, and are there when she comes
+  // back the same way: from the same opportunity, or to a new piece. Not when picking up a draft.
+  const stepsKey = draftId ? null : (opp?.id ?? "new");
+  const [restored, setRestored] = useState(false);
+  const keptSteps = stepsKey ? home.steps[stepsKey] : undefined;
+  if (ready && !restored) {
+    setRestored(true);
+    if (keptSteps) {
+      setTarget(keptSteps.target as Kind | "");
+      setFormat(keptSteps.format);
+      setTheme(keptSteps.theme);
+      setSource(keptSteps.source);
+      setSay(keptSteps.say);
+      setTone(keptSteps.tone);
+      setOwnTone(keptSteps.ownTone);
+      setAudience(keptSteps.audience);
+      setOwnAudience(keptSteps.ownAudience);
+      setActive(keptSteps.active as StepN | 0);
+      setReached(keptSteps.reached as StepN);
+    }
+  }
   const noteDictation = useDictation(note, setNote, VOICE.note);
   const builder = useRef<HTMLElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
@@ -199,6 +239,15 @@ export function Workshop() {
     box.style.height = "";
     if (note) box.style.height = `${box.scrollHeight}px`;
   }, [note]);
+
+  // Kept as she goes, once what was kept before has been put back.
+  useEffect(() => {
+    if (!restored || !stepsKey || draft) return;
+    const now: WorkshopSteps = { target, format, theme, source, say, tone, ownTone, audience, ownAudience, active, reached };
+    const was = home.steps[stepsKey];
+    if (was && JSON.stringify(was) === JSON.stringify(now)) return;
+    saveSteps(stepsKey, now);
+  }, [restored, stepsKey, draft, target, format, theme, source, say, tone, ownTone, audience, ownAudience, active, reached, home.steps]);
 
   const done: Record<StepN, boolean> = {
     1: Boolean(target && format),
@@ -248,7 +297,12 @@ export function Workshop() {
     setFormat("");
     setTheme("");
     setSource("");
+    // Everything goes: what she wants to say and the tone too.
+    setSay("");
+    setTone("");
+    setOwnTone("");
     setAudience("");
+    setOwnAudience("");
     setActive(1);
     setReached(1);
     setTried({});
@@ -267,7 +321,11 @@ export function Workshop() {
       setActive(0);
       const made: Draft = { id: `draft-${Date.now()}`, target: to, ...written, version: 1, for: opp?.name, source: Boolean(source.trim()) };
       setDraft(made);
-      saveDraft({ id: made.id, target: made.target, title: made.title, paragraphs: made.paragraphs, opp: opp?.id });
+      saveDraft({ id: made.id, target: made.target, title: made.title, paragraphs: made.paragraphs, opp: opp?.id, what: COPY.firstWhat });
+      // Written: the steps aren't kept any more. Drafting a pitch with a deadline puts it in
+      // Upcoming, marked as started, on the phone and the desktop alike.
+      if (stepsKey) saveSteps(stepsKey, null);
+      if (opp?.deadline) markDrafted(opp.id);
       // Saved to her drafts: the green bar at the top of the screen says so.
       notify("drafts");
       if (!desk) setOpen(true);
@@ -277,16 +335,22 @@ export function Workshop() {
   function reviseDraft() {
     noteDictation.stop();
     if (!draft || (!changes.length && !note.trim())) return;
+    // A typed note shapes the rewrite too: the changes it asks for, and what to lead with.
+    const asked = readNote(note);
+    const all = [...new Set([...changes, ...asked.changes])];
+    const led = asked.lead ? leadWith(all.reduce(revise, draft.paragraphs), asked.lead) : undefined;
     const next: Draft = {
       ...draft,
-      paragraphs: changes.reduce(revise, draft.paragraphs),
+      paragraphs: led ? led.paragraphs : all.reduce(revise, draft.paragraphs),
       version: draft.version + 1,
-      changed: changes.length ? changes.join(", ").toLowerCase() : undefined,
+      changed: all.length ? all.join(", ").toLowerCase() : undefined,
       note: note.trim() || undefined,
+      noteRead: Boolean(asked.changes.length || led?.moved),
     };
     setDraft(next);
-    // The Library keeps the latest version.
-    saveDraft({ id: next.id, target: next.target, title: next.title, paragraphs: next.paragraphs, opp: opp?.id });
+    // The Library keeps the latest version, with the earlier ones under it.
+    const keptOpp = home.drafts.find((d) => d.id === next.id)?.opp ?? opp?.id;
+    saveDraft({ id: next.id, target: next.target, title: next.title, paragraphs: next.paragraphs, opp: keptOpp, what: next.changed ? B.changed(next.changed) : COPY.noteWhat });
     setChanges([]);
     setNote("");
   }
@@ -356,7 +420,7 @@ export function Workshop() {
         <Title className="ehome-takeover__title">{draft.title}</Title>
         {draft.for ? <p className="ework-draft__for">{COPY.draftFor(draft.for)}</p> : null}
         {draft.changed ? <p className="ework-draft__changed">{B.changed(draft.changed)}</p> : null}
-        {draft.note ? <p className="ework-draft__changed">{B.feedback.typedNote(draft.note)}</p> : null}
+        {draft.note ? <p className="ework-draft__changed">{draft.noteRead ? B.feedback.noteUsed(draft.note) : B.feedback.noteNotRead(draft.note)}</p> : null}
         <div className="ework-draft__doc">
           {draft.paragraphs.map((p) => (
             <p key={p}>{p}</p>

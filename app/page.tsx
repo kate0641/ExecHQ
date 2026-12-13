@@ -5,7 +5,7 @@ import { HubChrome } from "@/components/layout/HubChrome";
 import { ArchivedBadge, Badge, StatusBadge } from "@/components/primitives/Badge";
 import { TextLink } from "@/components/primitives/TextLink";
 import { registry } from "@/components/registry";
-import { CURRENT_PAGES, SHOWROOM_ROOMS } from "@/lib/hub-pages";
+import { CURRENT_PAGES, PAGE_SPECS, SHOWROOM_ROOMS } from "@/lib/hub-pages";
 import { archivedOn, conceptHref, conceptStatus, flows, getFlow } from "@/lib/manifest";
 import { getBuiltConceptKeys } from "@/flows/registry";
 import { getSpec, type Spec } from "@/lib/specs";
@@ -79,6 +79,11 @@ const builderLabel = (slug: string) =>
   `${BUILDER_BRIEFS.find((e) => e.slug === slug)?.makes ? "Builder brief" : "Read the rules"}${getBuilderBrief(slug)?.content ? "" : " (not yet written)"}`;
 
 /** The table of pages to review. A row whose concept has left the manifest is left out. */
+/** A spec counts as written once its file exists and is more than the "Not yet written." stub. */
+function isWritten(spec: Spec | undefined): boolean {
+  return Boolean(spec?.content && !/Not yet written\.\s*$/.test(spec.content));
+}
+
 function PageTable({ specs }: { specs: Record<string, Spec> }) {
   return (
     <table className="hub-pages">
@@ -100,8 +105,9 @@ function PageTable({ specs }: { specs: Record<string, Spec> }) {
           {group.rows.map((row) => {
             const concept = getFlow(row.flow)?.concepts.find((c) => c.slug === row.concept);
             if (!concept) return null;
-            const spec = row.spec ? specs[row.spec] : undefined;
-            const written = Boolean(spec?.content && !/Not yet written\.\s*$/.test(spec.content));
+            const rowSpecs = row.specs ?? [];
+            const written = rowSpecs.filter((item) => isWritten(specs[item.slug]));
+            const waiting = rowSpecs.length - written.length;
             return (
               <tr key={`${row.flow}/${row.concept}`}>
                 <th scope="row">
@@ -118,18 +124,31 @@ function PageTable({ specs }: { specs: Record<string, Spec> }) {
                   )}
                 </td>
                 <td className="hub-pages__spec">
-                  {!row.spec ? (
+                  {rowSpecs.length === 0 ? (
                     <>
                       <span aria-hidden="true">{"\u2014"}</span>
                       <span className="u-visually-hidden">No spec</span>
                     </>
-                  ) : written ? (
-                    <TextLink href={`/specs/${row.spec}`} tone="standalone">
-                      Interaction spec
-                      <span className="u-visually-hidden"> for {row.name}</span>
-                    </TextLink>
                   ) : (
-                    "Not yet written"
+                    <>
+                      {written.length > 0 ? (
+                        <ul className="hub-pages__specs">
+                          {written.map((item) => (
+                            <li key={item.slug}>
+                              <TextLink href={`/specs/${item.slug}`} tone="standalone">
+                                {rowSpecs.length === 1 ? "Interaction spec" : item.name}
+                                {rowSpecs.length === 1 ? <span className="u-visually-hidden"> for {row.name}</span> : null}
+                              </TextLink>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+                      {waiting > 0
+                        ? rowSpecs.length === 1
+                          ? "Not yet written"
+                          : `${waiting} of ${rowSpecs.length} not yet written`
+                        : null}
+                    </>
                   )}
                 </td>
               </tr>
@@ -143,7 +162,7 @@ function PageTable({ specs }: { specs: Record<string, Spec> }) {
 
 export default function HubPage() {
   const specs: Record<string, Spec> = Object.fromEntries(
-    flows.map((flow) => [flow.slug, getSpec(flow.slug)])
+    [...flows.map((flow) => flow.slug), ...PAGE_SPECS.map((item) => item.slug)].map((slug) => [slug, getSpec(slug)])
   );
 
   const counts: Record<string, string> = {

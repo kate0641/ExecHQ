@@ -37,6 +37,7 @@ import {
 } from "@/mock/admin-mvp";
 import {
   C1_COPY,
+  SPONSOR_PERSON,
   isAboveMinimum,
   periodWords,
   resolveRange,
@@ -46,7 +47,6 @@ import {
   type DateRange,
 } from "@/mock/enterprise";
 import { downloadCsv } from "../downloadCsv";
-import { CohortConcierge } from "./CohortConcierge";
 import { useCohort, useShownCohortId, type CohortControls } from "../useCohort";
 
 const C = C1_COPY;
@@ -554,11 +554,9 @@ function Dashboard({ controls, headingRef }: { controls: CohortControls; heading
         <footer className="ent-page__foot">
           <p className="ent-page__privacy">
             <Icon name="shield" size={16} />
-            {M.footer(mvpComparesWeeks(cohort, window))}
+            {M.footer(mvpComparesWeeks(cohort, window), SPONSOR_PERSON.org)}
           </p>
         </footer>
-
-        <CohortConcierge cohort={cohort} window={window} />
       </div>
     </>
   );

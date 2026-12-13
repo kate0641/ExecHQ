@@ -1,4 +1,3 @@
-import { WEEK_REVIEW_COPY } from "./week-review";
 import { LISTEN_WATCH, OPPORTUNITIES, PUBLISHER_SITES, READ_FIT, SAMPLE_WIN, type Opportunity } from "@/mock/eric";
 import { publisherName, TODAYS_READS } from "@/mock/briefing";
 import { monthDay } from "@/components/dates";
@@ -29,6 +28,7 @@ export const HOME_COPY = {
   movesHeading: "Your Next Moves",
   movesLabel: "Your next moves, one card at a time",
   done: "Done",
+  continueCheckIn: "Continue my check-in",
   winAdded: "Added to your Signal Picture",
   seeWin: "See it",
   doneFor: (what: string) => `${what}: done`,
@@ -109,6 +109,8 @@ export interface DoneItem {
   title: string;
   /** What it was, and when, in a line. */
   detail: string;
+  /** The day she sent, posted or went: what the Library sorts by. */
+  on: number;
   /** The draft she wrote for it in the Workshop, by id, when there is one. */
   draft?: string;
   /** What she saved from Insights for it, by id, when she did: once she has gone, the two are one. */
@@ -134,12 +136,14 @@ const POST_ATTRIBUTION: DoneItem = {
   kind: "post",
   title: "“We stopped counting clicks. Here’s what we count now.”",
   detail: `LinkedIn post · published ${onDay(2)}`,
+  on: 2,
 };
 const PITCH_PODCAST: DoneItem = {
   id: "pitch-marketing-leaders",
   kind: "pitch",
   title: "Guest pitch to The Marketing Leaders podcast",
   detail: `Pitch · sent ${onDay(5)}`,
+  on: 5,
   draft: "seed-guest-podcast",
 };
 const EVENT_BREAKFAST: DoneItem = {
@@ -147,7 +151,35 @@ const EVENT_BREAKFAST: DoneItem = {
   kind: "event",
   title: "Measurement Leaders breakfast, New York",
   detail: `Event · went ${onDay(6)}`,
+  on: 6,
   saved: "attend-measurement-breakfast",
+};
+
+const PITCH_QUARTERLY: DoneItem = {
+  id: "pitch-commercial-quarterly",
+  kind: "pitch",
+  title: "Op‑ed pitch to The Commercial Leader Quarterly",
+  detail: `Pitch · sent ${onDay(9)}`,
+  on: 9,
+};
+
+/** What she has logged by each day. On Day 20, a pitch she logged as still waiting on Day 11:
+ *  more than a week on, Your Next Moves asks if there's news. */
+export const LOG_SEED: Record<Day, Record<string, { title: string; kind: string; lines: { ask: string; said: string }[]; on: number }>> = {
+  1: {},
+  3: {},
+  7: {},
+  20: {
+    [PITCH_QUARTERLY.id]: {
+      title: PITCH_QUARTERLY.title,
+      kind: "pitch",
+      on: 11,
+      lines: [
+        { ask: "Was the pitch successful?", said: "Not yet, still waiting" },
+        { ask: "Was there any feedback? Type what they said, or tap below.", said: "No feedback" },
+      ],
+    },
+  },
 };
 
 /** Everything she has done so far that's waiting to be logged, newest first. Home shows the
@@ -157,9 +189,10 @@ export const AWAITING: Record<Day, DoneItem[]> = {
   3: [POST_ATTRIBUTION],
   7: [EVENT_BREAKFAST, PITCH_PODCAST, POST_ATTRIBUTION],
   20: [
-    { id: "pitch-cmo-letter", kind: "pitch", title: "Answer for The Oakmont CMO Letter roundup", detail: `Pitch · sent ${onDay(18)}` },
-    { id: "post-team", kind: "post", title: "“The analyst who changed how I run my team”", detail: `LinkedIn post · published ${onDay(15)}` },
-    { id: "event-planning-meetup", kind: "event", title: "Planning Leaders meetup, online", detail: `Event · went ${onDay(12)}` },
+    { id: "pitch-cmo-letter", kind: "pitch", title: "Answer for The Oakmont CMO Letter roundup", detail: `Pitch · sent ${onDay(18)}`, on: 18 },
+    PITCH_QUARTERLY,
+    { id: "post-team", kind: "post", title: "“The analyst who changed how I run my team”", detail: `LinkedIn post · published ${onDay(15)}`, on: 15 },
+    { id: "event-planning-meetup", kind: "event", title: "Planning Leaders meetup, online", detail: `Event · went ${onDay(12)}`, on: 12 },
     EVENT_BREAKFAST,
     PITCH_PODCAST,
     POST_ATTRIBUTION,
@@ -172,6 +205,7 @@ export const submittedItem = (id: string, name: string, day: number): DoneItem =
   kind: "pitch",
   title: `Pitch to ${name}`,
   detail: `Pitch · submitted ${onDay(day)}`,
+  on: day,
 });
 
 /** A next move: what it is, why, and its one button. */
@@ -179,6 +213,8 @@ export type Move =
   | { kind: "check-in"; title: string; body: string; action: string }
   | { kind: "signals"; title: string; body: string; action: string }
   | { kind: "review"; title: string; body: string; action: string }
+  /** A pitch she logged as still waiting, a week or more on: is there news? */
+  | { kind: "follow-up"; id: string; title: string; body: string; action: string; item: DoneItem }
   | { kind: "opportunity"; eyebrow: string; opportunity: Opportunity }
   | { kind: "deadline"; title: string; body: string; action: string; opportunity: Opportunity }
   /** A win pops up over Home the first time she sees it, then waits as a card. Add the win adds
@@ -225,7 +261,7 @@ const CHECK_IN_FIRST: Move = {
 const SIGNALS_FIRST: Move = {
   kind: "signals",
   title: "Add your Signal Picture",
-  body: "Getting some baseline metrics, and keeping them updated, helps me understand your current strengths, where there are opportunities for growth, and how your momentum is tracking.",
+  body: "Getting some baseline metrics, and keeping them updated, shows where your strengths are, where there are opportunities for growth, and how your momentum is tracking.",
   action: "Add my numbers",
 };
 
@@ -261,8 +297,6 @@ export const HOME_DAYS: Record<Day, HomeDay> = {
         body: "A quick look at the goals you set last week, what’s changed, and how the next few days are looking.",
         action: "Start my check-in",
       },
-      // Her first week in review, in place of updating her Signal Picture.
-      { kind: "review", ...WEEK_REVIEW_COPY.card },
       { kind: "opportunity", eyebrow: "Today’s top move", opportunity: opp("commercial-strategy-summit") },
       { kind: "opportunity", eyebrow: "Also a strong match", opportunity: opp("commercial-leader-quarterly") },
     ],
