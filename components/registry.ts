@@ -95,7 +95,6 @@ import { inviteCodeStates } from "./enterprise/InviteCode/InviteCode.states";
 import { cohortFormStates } from "./enterprise/CohortForm/CohortForm.states";
 import { weeklyTrendStates } from "./enterprise/WeeklyTrend/WeeklyTrend.states";
 import { meterStates } from "./enterprise/Meter/Meter.states";
-import { figurePopoverStates } from "./enterprise/FigurePopover/FigurePopover.states";
 // Scratch work: Onboarding Concepts 1 and 2, set aside 2 Oct, brought back to play with.
 
 export const registry: RegisteredComponent[] = [
@@ -177,7 +176,6 @@ export const registry: RegisteredComponent[] = [
   cohortFormStates,
   weeklyTrendStates,
   meterStates,
-  figurePopoverStates,
   // Scratch work: Onboarding Concepts 1 and 2.
 ];
 
