@@ -403,7 +403,6 @@
 
   --weight-regular: 400;
   --weight-semibold: 600;
-  --weight-serif-medium: 500;
   --weight-google: 500;
   --weight-bold: 700;
 
@@ -498,7 +497,7 @@
   --type-editorial-size-md: var(--text-lg);
   --type-editorial-size-sm: var(--text-md);
   --type-editorial-size-xs: var(--text-sm);
-  --type-editorial-weight-xs: var(--weight-serif-medium);
+  --type-editorial-weight-xs: var(--weight-semibold);
   --type-editorial-size-phone: var(--text-xl);
   --type-editorial-weight: var(--weight-regular);
   --type-editorial-leading: var(--leading-snug);
@@ -746,6 +745,11 @@
   --brand-google-green: #939393;
   --brand-google-yellow: #c6c6c6;
   --brand-google-red: #808080;
+  --brand-google-dark: #131313;
+  --brand-google-dark-hover: #242424;
+  --brand-google-dark-edge: #909090;
+  --brand-google-dark-text: #e3e3e3;
+  --brand-apple-black: #000000;
 
   --shadow-rgb: 0 0 0;
   --color-image-veil: rgb(0 0 0 / 0.6);
