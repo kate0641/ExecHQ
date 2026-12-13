@@ -148,7 +148,7 @@ export function HomeToday() {
                 children: awaiting.length ? (
                   <ul className="ehome-done list-gap--cards">
                     {awaiting.slice(0, 3).map((item) => (
-                      <DoneRow key={item.id} item={item} onLog={setLogging} />
+                      <DoneRow key={item.id} item={item} onLog={setLogging} tagged />
                     ))}
                   </ul>
                 ) : (
@@ -333,19 +333,43 @@ function Deadlines({ date, desk }: { date: string; desk: boolean }) {
 /** Awaiting Feedback: pitches she just marked submitted, newest first, then what came before. */
 /** Something awaiting feedback: what it was, when, and Log what happened, or that it's logged.
  *  A pitch she just marked submitted can go back to Upcoming if it wasn't sent after all. */
-function DoneRow({ item, onLog }: { item: DoneItem; onLog: (item: DoneItem) => void }) {
+/** The card's own kind and word, for the label row: Upcoming's "• Pitch". */
+/** "Pitch · sent Dec 20" → "Sent Dec 20": the label row already says Pitch. */
+const when = (detail: string) => {
+  const rest = detail.split(" · ").slice(1).join(" · ") || detail;
+  return rest.charAt(0).toUpperCase() + rest.slice(1);
+};
+const DONE_TAG: Record<DoneKind, { kind: "pitch" | "post" | "attend"; word: string }> = {
+  pitch: { kind: "pitch", word: "Pitch" },
+  post: { kind: "post", word: "Post" },
+  event: { kind: "attend", word: "Event" },
+};
+
+/** Tagged (the desktop's side panel): no disc; the action card's label row (the kind's dot and
+ *  word) over the title, and only the when under it, as the heading's disc names the section. */
+function DoneRow({ item, onLog, tagged = false }: { item: DoneItem; onLog: (item: DoneItem) => void; tagged?: boolean }) {
   const home = useHome();
   // A pitch still waiting to hear back can be logged again.
   const logged = Boolean(home.logs[item.id]) && !stillWaiting(home.logs[item.id]);
   const deadlineId = item.id.startsWith("submitted-") ? item.id.slice("submitted-".length) : null;
   return (
-    <li className={`ehome-done__item${logged ? " is-logged" : ""}`}>
-      <span className={`ehome-done__icon ehome-done__icon--${item.kind}`} aria-hidden="true">
-        <Icon name={DONE_ICON[item.kind]} size={16} />
-      </span>
+    <li className={`ehome-done__item${logged ? " is-logged" : ""}${tagged ? ` action-card--kind-${DONE_TAG[item.kind].kind}` : ""}`}>
+      {tagged ? null : (
+        <span className={`ehome-done__icon ehome-done__icon--${item.kind}`} aria-hidden="true">
+          <Icon name={DONE_ICON[item.kind]} size={16} />
+        </span>
+      )}
       <div className="ehome-done__text">
+        {tagged ? (
+          <div className="action-card__top">
+            <span className="action-card__dot" aria-hidden="true" />
+            <p className="action-card__label">
+              <span className="action-card__type">{DONE_TAG[item.kind].word}</span>
+            </p>
+          </div>
+        ) : null}
         <p className="ehome-done__title">{item.title}</p>
-        <p className="ehome-done__detail">{item.detail}</p>
+        <p className="ehome-done__detail">{tagged ? when(item.detail) : item.detail}</p>
         {logged ? (
           <p className="ehome-done__logged">
             <span className="north__file-check" aria-hidden="true">
