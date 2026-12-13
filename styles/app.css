@@ -15978,7 +15978,7 @@ ul.north__upload {
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   grid-template-areas: "eyebrow why" "quote why" "actions why";
   grid-template-rows: auto auto 1fr;
-  gap: var(--space-md) var(--space-2xl);
+  gap: var(--space-md) var(--space-xl);
 }
 
 .insight-card--wide .insight-card__eyebrow {
@@ -16004,12 +16004,22 @@ ul.north__upload {
   margin: 0;
 }
 
+/* Why it fits sits as far in from the hairline as the left column is from the card's edge (32),
+   and the hairline as far from the left column. Its label shares the eyebrow's row (the 40 disc),
+   centred as the eyebrow's label is, so its text starts level with the quote. */
 .insight-card--wide .insight-card__why {
   grid-area: why;
   margin: 0;
-  padding: 0 0 0 var(--space-2xl);
+  padding: 0 0 0 var(--space-xl);
   border-block-start: 0;
   border-inline-start: var(--border-width-thin) solid var(--color-insight-divider);
+}
+
+.insight-card--wide .insight-card__why b {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.5rem;
+  margin-block-end: var(--space-md);
 }
 
 .ehome__insight-more {
