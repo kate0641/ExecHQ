@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Disc } from "@/components/primitives/Disc";
 
 export interface SidePanelSection {
   /** Its heading's id, so the page can point at it. */
@@ -30,7 +31,7 @@ export function SidePanel({ sections, className }: SidePanelProps) {
         <section key={s.id} className="side-panel__section" aria-labelledby={s.id}>
           <h2 className="side-panel__heading" id={s.id}>
             {s.heading}
-            {s.count !== undefined ? <span className="side-panel__count">{s.count}</span> : null}
+            {s.count !== undefined ? <Disc count={s.count} /> : null}
           </h2>
           <div className="side-panel__body">{s.children}</div>
           {s.footer ? <div className="side-panel__footer">{s.footer}</div> : null}

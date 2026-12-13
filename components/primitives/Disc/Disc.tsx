@@ -1,0 +1,33 @@
+import { Icon, type IconName } from "@/components/primitives/Icon";
+
+export type DiscTone = "primary" | "secondary";
+
+export interface DiscProps {
+  /** Primary: the dawn gradient, for a section of the app (the nav's tabs). Secondary: the day sky,
+   *  for a kind of item, and for a count. */
+  tone?: DiscTone;
+  /** The icon inside: 40 on primary, 32 on secondary, each with a 16 icon. */
+  icon?: IconName;
+  /** A number in place of the icon: a 24 disc with a 12 number, set after a heading as a note. */
+  count?: number;
+  className?: string;
+}
+
+/**
+ * The gradient circle. Primary (dawn, 40) marks a section of the app; secondary (day sky, 32) a kind
+ * of item; the count (day sky, 24) how many, beside a heading. The circle is decoration: an icon is
+ * hidden from screen readers (the words beside it name the thing), a count is read.
+ */
+export function Disc({ tone = "secondary", icon, count, className }: DiscProps) {
+  const isCount = count !== undefined;
+  const classes = ["disc", `disc--${tone}`, isCount ? "disc--count" : null, className].filter(Boolean).join(" ");
+  return isCount ? (
+    <span className={classes}>{count}</span>
+  ) : (
+    <span className={classes} aria-hidden="true">
+      {icon ? <Icon name={icon} size={16} /> : null}
+    </span>
+  );
+}
+
+export default Disc;

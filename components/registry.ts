@@ -35,6 +35,7 @@ import { draftRingStates } from "./playbook/DraftRing/DraftRing.states";
 import { menuBarStates } from "./navigation/MenuBar/MenuBar.states";
 import { menuDrawerStates } from "./navigation/MenuDrawer/MenuDrawer.states";
 import { badgeStates } from "./primitives/Badge/Badge.states";
+import { discStates } from "./primitives/Disc/Disc.states";
 import { buttonStates } from "./primitives/Button/Button.states";
 import { closeButtonStates } from "./primitives/CloseButton/CloseButton.states";
 import { iconStates } from "./primitives/Icon/Icon.states";
@@ -100,6 +101,7 @@ import { meterStates } from "./enterprise/Meter/Meter.states";
 
 export const registry: RegisteredComponent[] = [
   badgeStates,
+  discStates,
   buttonStates,
   closeButtonStates,
   iconStates,
