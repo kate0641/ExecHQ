@@ -28,7 +28,7 @@ export interface FillFromFileProps {
   onChoose: (fileName: string) => void;
   /** Update: change the files. */
   onUpdate: () => void;
-  /** While updating: take a file out. */
+  /** Take a file out: from the list as kept, this starts an update without it (Save or Cancel). */
   onRemove: (fileName: string) => void;
   /** While updating: keep the change and fill in again from what's left. */
   onSave: () => void;
@@ -68,8 +68,8 @@ const isImage = (name: string) => /\.(png|jpe?g|heic|gif|webp)$/i.test(name);
  * A callout over the cards of Who you are, about her resume and LinkedIn screenshots. With none
  * yet, it offers to take one and fill in her core strengths and leadership impact from it. With
  * some (from onboarding, which reads them, or added here) it says it filled those in from them,
- * lists them, each a link to it in her Content Library, and offers Update. Updating, each file has
- * an × to take it out and an empty box with a plus after them brings in a new one; Save keeps the change, in her Library
+ * lists them, each a link to it in her Content Library with an × to take it out, and offers Update.
+ * An × starts an update without that file. Updating, each file keeps its ×, and an empty box with a plus after them brings in a new one; Save keeps the change, in her Library
  * too, and fills in again from what's left, and Cancel leaves them as they were. An upload, not a
  * connection: she picks the file.
  *
@@ -157,7 +157,7 @@ export function FillFromFile({ status, files = [], readFrom = "", onChoose, onUp
                     {file.name}
                   </TextLink>
                 )}
-                {status === "updating" ? (
+                {status === "updating" || status === "filled" ? (
                   <button
                     type="button"
                     className={["fill-file__remove", i === 0 && demo?.startsWith("remove-") ? `is-${demo.slice(7)}` : null].filter(Boolean).join(" ")}

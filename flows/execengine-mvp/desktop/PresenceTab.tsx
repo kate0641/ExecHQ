@@ -886,7 +886,7 @@ function PresenceTabInner({
           readFrom={filesPhrase(fill.reading ? fill.read : files)}
           onChoose={(name) => (draftFiles ? setDraftFiles((d) => (d && !d.includes(name) ? [...d, name] : d)) : addFirst(name))}
           onUpdate={() => setDraftFiles([...files])}
-          onRemove={(name) => setDraftFiles((d) => d && d.filter((f) => f !== name))}
+          onRemove={(name) => setDraftFiles((d) => (d ?? files).filter((f) => f !== name))}
           onSave={saveFiles}
           onCancel={() => setDraftFiles(null)}
           labels={FILL_FROM_FILE}
