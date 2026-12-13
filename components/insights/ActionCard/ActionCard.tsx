@@ -189,7 +189,8 @@ export function ActionCard({
   ) : null;
 
   // Yellow is the screen's main action, so it belongs to the large and medium cards. A compact card
-  // sits in a supporting panel beside them, so its action is the secondary (light blue) button.
+  // sits in a supporting panel beside them, so its action is secondary (light blue), as Upcoming's
+  // Mark submitted was in the prototype's own list before the action card.
   const buttonClass = `btn ${compact ? "btn--secondary" : "btn--primary"} ${large ? "btn--md" : "btn--sm"}`;
   const mainButton = !action ? null : action.href && action.external ? (
     <a className={buttonClass} href={action.href} target="_blank" rel="noopener noreferrer" aria-label={action.name} onClick={action.onClick}>
