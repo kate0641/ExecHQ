@@ -89,12 +89,8 @@
   --color-surface-sunken: var(--brand-blue-100);  /* wells and inset areas */
   --color-surface-inverse: var(--brand-blue-800);
   --color-surface-inverse-hover: var(--brand-blue-700);
-  --color-surface-inverse-active: var(--brand-blue-900);
   --color-surface-inverse-deep: var(--brand-blue-900);
   --color-surface-progress: var(--brand-green-800);
-  --color-border-progress: var(--brand-green-700);
-  --color-text-on-progress-muted: var(--brand-green-200);
-  --color-eyebrow-on-progress: var(--brand-green-300);
   --color-surface-note: var(--brand-green-200);
   --color-halo: var(--brand-white);
   --color-surface-hover: var(--brand-blue-100);
@@ -128,16 +124,10 @@
   --color-callout-label-on-inverse: var(--color-headline-on-inverse);
   --color-callout-text-on-inverse: var(--brand-white);
   --color-question-line: var(--brand-green-500);
-  --color-her-halo: color-mix(in srgb, var(--brand-green-200) 25%, transparent);
-  --surface-her-day: radial-gradient(circle at 35% 30% in oklab, var(--brand-yellow-300) 0%, var(--brand-green-300) 55%, var(--brand-blue-300) 100%);
-  --ring-today: conic-gradient(from 200deg in oklab, var(--brand-blue-300), var(--brand-green-300), var(--brand-yellow-300), var(--brand-blue-300));
-  --ring-today-width: calc(var(--border-width-thin) * 2);
   --gradient-horizon: linear-gradient(90deg, var(--brand-blue-200), var(--brand-orange-300) 55%, var(--brand-yellow-200));
   --horizon-line-height: calc(var(--border-width-thin) * 4);
   --color-surface-for-her: var(--brand-blue-200);
   --color-text-on-for-her: var(--brand-blue-800);
-  --color-text-on-for-her-muted: var(--brand-blue-700);
-  --color-eyebrow-on-for-her: var(--brand-blue-600);
   --color-border-on-for-her: var(--brand-blue-300);
   --color-chart-line: var(--brand-blue-800);
   --color-chart-grid: var(--brand-stone-250);
@@ -167,13 +157,6 @@
   --light-focus: var(--color-focus);
   --light-number-circle-fill: var(--number-circle-fill);
   --light-number-circle-ink: var(--number-circle-ink);
-  --color-stage-1: var(--brand-blue-900);
-  --color-stage-2: var(--brand-blue-800);
-  --color-stage-3: var(--brand-blue-700);
-  --color-stage-4: var(--brand-blue-600);
-  --color-surface-briefing-cover: var(--brand-green-800);
-  --color-text-on-cover: var(--brand-stone-900);
-  --color-cover-light: var(--brand-white);
   --color-image-veil: rgb(3 21 31 / 0.6);
   --color-image-veil-clear: rgb(3 21 31 / 0);
   /* A podcast cover's blurred backdrop: a light navy veil ties each show's colours to the system. */
@@ -199,7 +182,6 @@
   --color-action-hover: var(--brand-yellow-500);
   --color-action-active: var(--brand-yellow-600);
   --color-text-on-action: var(--brand-stone-900);
-  --color-action-edge: var(--brand-yellow-500);
 
   --color-action-secondary: var(--brand-blue-200);
   --color-action-secondary-hover: var(--brand-blue-300);
@@ -218,16 +200,9 @@
   --color-wash-mid: var(--brand-blue-100);
   --color-wash-end: var(--brand-green-100);
   --color-text-on-wash: var(--brand-blue-800);
-  --color-surface-reference: var(--brand-stone-200);
 
   --color-ring-done: var(--brand-blue-800);
-  --color-ring-progress-start: var(--brand-blue-800);
-  --color-ring-progress-end: var(--brand-blue-200);
   --color-ring-track: var(--brand-stone-200);
-  --color-ring-track-on-sky: var(--brand-white);
-  --color-ring-lift: var(--brand-blue-300);
-  --color-ring-selected: var(--brand-white);
-  --color-ring-selected-edge: var(--brand-stone-250);
   --color-ring-complete-core: var(--brand-yellow-300);
   --color-ring-complete-mid: var(--brand-orange-300);
   --color-ring-complete-edge: var(--brand-blue-200);
@@ -239,8 +214,6 @@
   --color-insight-headline: var(--color-headline-on-inverse);
   --color-insight-text: var(--brand-white);
   --color-insight-divider: var(--color-divider-on-inverse);
-
-
 
   /* Insights' four kinds, one colour each: a line down the card's left edge and a dot before its
      label. Each dot is outlined one step darker (-edge). Full strength since 10 Dec, so each reads as
@@ -318,19 +291,12 @@
   --color-here-surface: var(--color-nav-current);
   --color-here-text: var(--color-nav-current-icon);
   --color-surface-check-in-band: var(--brand-blue-200);
-  --color-text-on-check-in-band: var(--brand-blue-800);
-  --color-surface-logged: var(--brand-stone-200);
-  --color-text-on-logged: var(--brand-stone-700);
 
   --color-logo-exec: var(--brand-yellow-700);
   --color-logo-engine: var(--brand-blue-800);
   --color-code-digit: var(--brand-blue-800);
   --color-headline-on-navy-quiet: var(--brand-green-200);
   --color-surface-quiet-on-inverse: var(--brand-blue-900);
-  --color-card-on-inverse: var(--brand-stone-100);
-  --color-drawer-on-inverse: var(--brand-stone-100);
-  --color-drawer-on-inverse-hover: var(--brand-stone-200);
-  --color-edge-on-inverse: var(--brand-blue-600);
   --color-logo-exec-on-inverse: var(--brand-yellow-400);
   --color-logo-engine-on-inverse: var(--brand-blue-200);
 
@@ -362,7 +328,6 @@
   --color-map-line: var(--color-accent-on-inverse);
   --color-map-track: var(--color-text-inverse-muted);
   --color-map-pulse: color-mix(in srgb, var(--color-accent-on-inverse) 60%, transparent);
-  --color-map-pulse-end: color-mix(in srgb, var(--color-accent-on-inverse) 0%, transparent);
 
   --color-status-draft-surface: var(--brand-blue-100);
   --color-status-draft-text: var(--brand-stone-600);
@@ -439,7 +404,6 @@
   --weight-regular: 400;
   --weight-semibold: 600;
   --weight-serif-medium: 500;
-  --weight-body-medium: 500;
   --weight-google: 500;
   --weight-bold: 700;
 
@@ -450,8 +414,6 @@
   --tracking-wider: 0.03em;
   --tracking-widest: 0.04em;
   --tracking-label: 0.08em;
-
-
 
   /* --- TYPE ROLES --- */
 
@@ -537,7 +499,6 @@
   --type-editorial-size-sm: var(--text-md);
   --type-editorial-size-xs: var(--text-sm);
   --type-editorial-weight-xs: var(--weight-serif-medium);
-  --type-editorial-leading-quote: var(--leading-normal);
   --type-editorial-size-phone: var(--text-xl);
   --type-editorial-weight: var(--weight-regular);
   --type-editorial-leading: var(--leading-snug);
@@ -595,11 +556,8 @@
   --color-pill-edge-on-inverse: var(--brand-blue-300);
   --color-selected-on-inverse: var(--brand-white);
   --color-text-on-selected-inverse: var(--brand-blue-800);
-  --answer-height: var(--button-height);         /* 44px */
   --icon-button-size: var(--button-target);      /* 44px, round */
   --icon-button-size-in-field: var(--space-xl);  /* 32px, inside a field */
-  --answer-padding-inline: var(--button-padding-inline); /* 20px */
-  --space-between-answers: var(--space-sm);      /* 12px */
 
   /* --- RADII --- */
   --radius-xs: 0.1875rem; /* 3px  */
@@ -611,7 +569,6 @@
   --radius-button: var(--radius-pill);
   --radius-card: var(--radius-xl);      /* 20px */
   --radius-field: var(--radius-md);
-  --radius-tag: var(--radius-sm);
   --radius-device-mobile: 2.75rem; /* 44px */
   --radius-device-tablet: 1.375rem; /* 22px */
 
@@ -665,8 +622,6 @@
   --feedback-dot-halo: 3px;
   --content-measure: 68ch;
   --page-max-width: 72rem; /* a section that fills the desktop, such as Home */
-  --column-max-width: 44rem; /* one readable column, such as the Workshop */
-  --card-min-width: 16rem; /* the narrowest a card in a grid gets before the row wraps */
 
   /* --- MENUS --- */
   --menu-surface: var(--color-surface-raised);
@@ -687,17 +642,6 @@
   --menu-edge: var(--space-xs);
 
   /* --- ILLUSTRATIONS --- */
-  --illustration-ink: var(--brand-blue-800);
-  --illustration-shade: var(--brand-blue-300);
-  --illustration-paper: var(--color-surface-raised);
-  --illustration-card: var(--color-surface-feature);
-  --illustration-card-border: var(--color-border-light-blue);
-  --folder-card: var(--color-surface-inverse);
-  --folder-card-active: var(--color-surface-inverse-active);
-  --folder-card-name: var(--brand-white);
-  --folder-card-text: var(--color-text-inverse-muted);
-  --folder-card-foot: var(--color-text-inverse);
-  --folder-mark-ink: var(--brand-white);
   --tool-chip-heart: var(--color-sky-heart-light);
   --tool-chip-ring: var(--color-sky-heart-warm);
   --tool-chip-sky: var(--color-sky-dawn);
@@ -710,14 +654,6 @@
   --gradient-icon-secondary: radial-gradient(circle at 50% 100%, var(--brand-yellow-300), var(--brand-green-200) 45%, var(--brand-blue-300) 90%);
   --icon-secondary-size: var(--space-xl);
   --color-icon-secondary-ink: var(--brand-blue-800);
-
-  --briefing-picture-1: var(--brand-blue-300);
-  --briefing-picture-1-ink: var(--brand-blue-700);
-  --briefing-picture-2: var(--brand-yellow-300);
-  --briefing-picture-2-ink: var(--brand-yellow-800);
-  --briefing-picture-3: var(--brand-stone-300);
-  --briefing-picture-3-ink: var(--brand-stone-700);
-  --briefing-picture-stripe: var(--color-surface-raised);
 
   /* --- LISTS --- */
   --list-surface: var(--color-surface-raised);
@@ -745,8 +681,6 @@
   --duration-fast: 120ms;
   --duration-base: 200ms;
   --duration-slow: 320ms;
-  /* A line drawing itself in, once, as a page opens. */
-  --duration-draw: 1800ms;
   --easing-standard: cubic-bezier(0.2, 0, 0, 1);
   --easing-exit: cubic-bezier(0.4, 0, 1, 1);
 
@@ -757,7 +691,6 @@
   --z-scrim: 50;
   --z-hub-panel: 60;
 }
-
 
 /* --- 3. GREYSCALE: the palette in grey while the colour switch is off --- */
 :root:not([data-color="on"]) {
