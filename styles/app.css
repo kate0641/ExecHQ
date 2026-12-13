@@ -16155,11 +16155,6 @@ ul.north__upload {
 .ehome--mvp :is(.ehome-deadline, .ehome-done__item) {
   padding: var(--space-divided-item) var(--space-card-padding);
 }
-/* The event's name leads its card: 18, a step above the date over the card
-   (16) and the lines inside it (14). Upcoming and Awaiting Feedback alike, so their titles match. */
-.ehome--mvp :is(.ehome-deadline__name, .ehome-done__title) {
-  font-size: var(--text-lg);
-}
 /* Opened up: the lines sit a title's distance apart (8), and the buttons are
    their own group, 24 below the copy, as on the moves' cards. */
 .ehome--mvp :is(.ehome-deadline__text, .ehome-done__text) {
@@ -16170,12 +16165,16 @@ ul.north__upload {
   padding-block-start: calc(var(--space-before-actions) - var(--space-title-copy));
 }
 
+/* Each item's title in the side panel: the card title role (16), as Upcoming's cards, a step under
+   the panel's headings (22). */
 .ehome-deadline__name,
 .ehome-done__title {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-snug);
+  font-family: var(--type-card-title-font);
+  font-size: var(--type-card-title-size);
+  font-weight: var(--type-card-title-weight);
+  line-height: var(--type-card-title-leading);
+  letter-spacing: var(--type-card-title-tracking);
   color: var(--color-text-primary);
 }
 
@@ -17997,7 +17996,7 @@ ul.ewr-tiles {
   gap: var(--space-xs);
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--text-lg);
+  font-size: var(--text-xl);
   font-weight: var(--weight-semibold);
   color: var(--color-text-primary);
 }
