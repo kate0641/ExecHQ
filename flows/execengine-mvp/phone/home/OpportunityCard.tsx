@@ -29,9 +29,9 @@ function Tag({ o, top }: { o: Opportunity; top?: boolean }) {
 
 /** Save it. One with a deadline goes in Upcoming, so its button is a calendar; one without
  *  goes to the Library, a bookmark. On a card it sits at the top right of the picture. */
-/* Save is a bookmark on every card (8 Dec, until the team decides): one icon, one meaning. A dated
+/* Save is a bookmark on every card: one icon, one meaning. A dated
  * item still goes to Upcoming and an undated one to the Library, and the green bar says which. It was
- * a calendar on dated items (Kate, 4 Dec); see "Save icon" in the designer's notes. */
+ * a calendar on dated items; see "Save icon" in the designer's notes. */
 function SaveIt({ o, className }: { o: Opportunity; className: string }) {
   const home = useHome();
   const isSaved = o.dueOn ? home.deadlines.some((d) => d.id === o.id) : home.saved.includes(o.id);
@@ -52,7 +52,7 @@ function SaveIt({ o, className }: { o: Opportunity; className: string }) {
 /** Pitch it, at the bottom right; on a card, More details just before it. Save is never down
  *  here: it sits at the top right of the picture. */
 function ActionButtons({ o, more, from = "home" }: { o: Opportunity; more?: ReactNode; from?: "home" | "insights" }) {
-  // In the Insights feed the button is the small size (9 Dec): a list she scans, one action a card.
+  // In the Insights feed the button is the small size: a list she scans, one action a card.
   return (
     <>
       {more}

@@ -7,7 +7,7 @@ import { LIBRARY_SEED, type ArtifactMeta } from "@/mock/playbook";
 import { liteStep } from "./moves";
 
 /**
- * ExecEngine Lite's names for what she has made (Kate, 2 Dec). Lite's ExecEngine knows only what she
+ * ExecEngine Lite's names for what she has made. Lite's ExecEngine knows only what she
  * told it, not her calendar, so a piece made for a move is named for what the move does, as the move
  * is (./moves), not for a meeting. The real product's records are unchanged; Lite reads them through
  * `useLiteLoop` and `liteLibraryItems`.

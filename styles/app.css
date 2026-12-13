@@ -2323,7 +2323,7 @@ ul.chrome__nav-list {
   pointer-events: none;
 }
 
-/* First-visit tour (Kate, 2026-11-12): the screen dims, one thing is lit, and a card beside it says
+/* First-visit tour: the screen dims, one thing is lit, and a card beside it says
    what it is. Drawn over the device screen, above the pill and its panel. */
 .tour {
   position: absolute;
@@ -3225,7 +3225,7 @@ ul.concierge-suggest {
   border-bottom: var(--border-width-medium) solid var(--color-text-primary);
 }
 
-/* The pages to review, one table (option C, Kate 3 Dec): the name is the link, then one line,
+/* The pages to review, one table: the name is the link, then one line,
    the status and the spec, grouped under a tinted row. */
 .hub-pages {
   width: 100%;
@@ -6059,7 +6059,7 @@ ul.concierge-suggest {
   gap: var(--space-xl);
 }
 
-/* Onboarding's progress line (Kate, 2026-11-12): one thin line at the top of every page after the
+/* Onboarding's progress line: one thin line at the top of every page after the
    Welcome, no words. The track is the border colour and the fill the text colour, so a navy page
    remaps both to its inverse set. */
 .guide__progress {
@@ -6413,7 +6413,7 @@ ul.concierge-suggest {
 }
 
 /* Explained points. */
-/* What ExecEngine is (Kate, 2026-11-12): three statements with a drawing each, the Playbook's
+/* What ExecEngine is: three statements with a drawing each, the Playbook's
    tools by name, privacy in a line. It sits on the navy page, so it takes the inverse set. */
 
 /* The recommendation, stated as one. */
@@ -6526,7 +6526,7 @@ ul.concierge-suggest {
 
 /* With the drawn keyboard up, the drawer keeps its full height and the question above gives way.
    It sits at the foot of the space while it fits; when it doesn't, its top (the label and the
-   question) stays in view and the rest scrolls, so the question is never cut off (2026-11-18). */
+   question) stays in view and the rest scrolls, so the question is never cut off. */
 [data-viewport] .guide.guide--drawer:has(.device-keyboard) > .guide__page {
   min-height: 0;
   overflow-y: auto;
@@ -8028,7 +8028,7 @@ ul.baseline-list__rows {
   text-align: center;
 }
 
-/* Welcome's way in for someone with an account (Kate, 2026-11-13): the mirror of Login's "New to
+/* Welcome's way in for someone with an account: the mirror of Login's "New to
    ExecEngine? Start here", under Get started. */
 .guide__login {
   margin: 0;
@@ -8714,9 +8714,9 @@ ul.card-carousel__track {
   color: var(--color-text-secondary);
 }
 
-/* Home's Your Next Moves (8 Dec, the designer): Previous and Next are the chevron alone, larger
+/* Home's Your Next Moves: Previous and Next are the chevron alone, larger
    (24), with no circle. Each keeps its 44px tap area; at the first or last card it greys out.
-   Presence's past weeks take the same arrows (9 Dec). */
+   Presence's past weeks take the same arrows. */
 .ehome--mvp .card-carousel__controls > .btn,
 .eric-presence--mvp .past-weeks__arrow.btn {
   width: var(--button-target);
@@ -8729,7 +8729,7 @@ ul.card-carousel__track {
 .eric-presence--mvp .past-weeks__arrow.btn:hover:not(:disabled) {
   background-color: transparent;
 }
-/* An arrow that can't go further isn't shown (9 Dec); it keeps its place so the rest stays put. */
+/* An arrow that can't go further isn't shown; it keeps its place so the rest stays put. */
 .ehome--mvp .card-carousel__controls > .btn:disabled,
 .eric-presence--mvp .past-weeks__arrow.btn:disabled {
   visibility: hidden;
@@ -8740,7 +8740,7 @@ ul.card-carousel__track {
   height: var(--space-lg);
 }
 
-/* Home's Your Next Moves (8 Dec, the designer): the dots alone. "1 of 4" is still read out. */
+/* Home's Your Next Moves: the dots alone. "1 of 4" is still read out. */
 .ehome--mvp .card-carousel__count {
   position: absolute;
   width: 1px;
@@ -11001,7 +11001,7 @@ ul.card-carousel__track {
 
 /* --- Eric 12/2: the Playbook on web as ExecEngine's home --- */
 
-/* No chat in V1 (Kate 3 Dec): the Concierge's pill and the nav beside it
+/* No chat in V1: the Concierge's pill and the nav beside it
    stay off this page. */
 .chrome:has(.playbook-page--eric) .app-nav,
 .prototype:has(.playbook-page--eric) .concierge-host {
@@ -11271,7 +11271,7 @@ ul.card-carousel__track {
   font-size: var(--text-2xl);
 }
 
-/* Her two roles in white (10 Dec), a pin by where she is and a flag by where she's going, the icon
+/* Her two roles in white, a pin by where she is and a flag by where she's going, the icon
    centred on the first line. */
 .north-star__role {
   display: inline-flex;
@@ -11791,7 +11791,7 @@ ul.who-box__bullets {
   color: var(--color-text-secondary);
 }
 
-/* Two across, three rows (Kate 3 Dec): an opportunity and a read take turns, so opportunities run
+/* Two across, three rows: an opportunity and a read take turns, so opportunities run
    down the left and reads down the right. */
 .insights-feed__list {
   display: grid;
@@ -12102,8 +12102,8 @@ ul.who-box__bullets {
   outline-offset: var(--focus-ring-offset);
 }
 
-/* On the MVP's cards (8 Dec, the designer): Save is the bookmark alone, no white button behind it,
-   and larger. The tap area stays the full 44px target. It is navy (9 Dec) on a light band (the colour
+/* On the MVP's cards: Save is the bookmark alone, no white button behind it,
+   and larger. The tap area stays the full 44px target. It is navy on a light band (the colour
    stand-ins) and light on a dark one (navy, a logo, a podcast's cover, a photo). On a photo or cover art it
    gets a soft dark halo, so it holds on the picture's light patches. Saved fills it. */
 .ehome--mvp .feed-card__save {
@@ -15398,7 +15398,7 @@ ul.letter-archive__list {
   box-shadow: var(--shadow-xs);
 }
 
-/* --- Spark Signals: opportunities to be seen, after today's reads (2026-11-18) ---------------- */
+/* --- Spark Signals: opportunities to be seen, after today's reads ---------------- */
 
 /* ==========================================================================
    SCRATCH WORK: Onboarding Concepts 1 and 2
@@ -15722,7 +15722,7 @@ ul.letter-archive__list {
   
   }
 
-/* ---- Lite north star, layout C (Kate, 2 Dec): a navy head with what the plan gives, then
+/* ---- Lite north star, layout C: a navy head with what the plan gives, then
    ExecEngine asking; each answer is her words in a field, with options under it that fill
    the field in; Go deeper is a card that opens Eric's questions under it. */
 .north .guide__progress {
@@ -15947,7 +15947,7 @@ ul.letter-archive__list {
   font-size: var(--text-sm);
 }
 
-/* Erik Lite (Erik, 3 Dec): the files she has added, one row each, above Add
+/* Erik Lite: the files she has added, one row each, above Add
    another and Done. */
 .north__files {
   display: flex;
@@ -16397,7 +16397,7 @@ ul.north__upload {
   .north-agent__pick-actions { animation-delay: 250ms; }
 }
 
-/* Erik Lite (Erik, 7 Dec): each question reads as the advisor talking, like an LLM's reply: no
+/* Erik Lite: each question reads as the advisor talking, like an LLM's reply: no
    box, the question a touch heavier than the lines around it, its example under it, quieter. */
 .north-agent__question {
   display: flex;
@@ -16463,7 +16463,7 @@ ul.north__upload {
 }
 
 /* -----------------------------------------------------------------------------
-   Content Library as a reading pane (Eric 2 Dec, option C): the list at the
+   Content Library as a reading pane: the list at the
    left, the one she chose in full at the right, like mail.
    -------------------------------------------------------------------------- */
 .reading {
@@ -16699,7 +16699,7 @@ ul.north__upload {
 }
 
 /* -----------------------------------------------------------------------------
-   Profile as a settings list (Eric 2 Dec, option A): who she is lives on
+   Profile as a settings list: who she is lives on
    Presence; here, five groups of rows, label, value and action.
    -------------------------------------------------------------------------- */
 .eric-profile {
@@ -16852,7 +16852,7 @@ ul.north__upload {
 }
 
 /* ---------------------------------------------------------------------------
-   Erik Lite's Home (Erik, 3 Dec): mobile first. A greeting, the insight of the
+   Erik Lite's Home: mobile first. A greeting, the insight of the
    day, then Your Next Moves, cards in a carousel she swipes through, with dots
    under them. The other sections wait on their phone versions.
    --------------------------------------------------------------------------- */
@@ -17112,7 +17112,7 @@ ul.north__upload {
    greeting above the insight rather than part of it. */
 .ehome--glow .ehome__head {
   align-items: center;
-  /* 32 to the insight (10 Dec, was 48): the sections' own gap, nothing added. */
+  /* 32 to the insight: the sections' own gap, nothing added. */
   margin-block-end: 0;
   text-align: center;
 }
@@ -17165,7 +17165,7 @@ ul.north__upload {
 
   }
 
-/* ---- Erik Lite Home, second pass (Erik, 3 Dec) ------------------------------------------ */
+/* ---- Erik Lite Home, second pass ------------------------------------------ */
 
 /* The navigation's floating Ask or go pill is not on Erik Lite's Home: its menu is the way round. */
 .device__screen:has(.ehome) .concierge-host:has(> .concierge-host__pill) {
@@ -17218,12 +17218,12 @@ ul.north__upload {
 .ehome--mvp :is(.ehome-deadline, .ehome-done__item) {
   padding: var(--space-divided-item) var(--space-card-padding);
 }
-/* The event's name leads its card (8 Dec, the designer): 18, a step above the date over the card
+/* The event's name leads its card: 18, a step above the date over the card
    (16) and the lines inside it (14). Upcoming and Awaiting Feedback alike, so their titles match. */
 .ehome--mvp :is(.ehome-deadline__name, .ehome-done__title) {
   font-size: var(--text-lg);
 }
-/* Opened up (8 Dec, the designer): the lines sit a title's distance apart (8), and the buttons are
+/* Opened up: the lines sit a title's distance apart (8), and the buttons are
    their own group, 24 below the copy, as on the moves' cards. */
 .ehome--mvp :is(.ehome-deadline__text, .ehome-done__text) {
   gap: var(--space-title-copy);
@@ -17329,7 +17329,7 @@ ul.north__upload {
   color: var(--color-icon-secondary-ink);
 }
 
-/* Awaiting Feedback on the phone's Home in navy cards (8 Dec, the designer): the Strong level on
+/* Awaiting Feedback on the phone's Home in navy cards: the Strong level on
    stone, so what she has already done reads apart from what's coming up. Its links go light. */
 .ehome-done--navy .ehome-done__item {
   border-color: var(--color-surface-inverse);
@@ -17374,7 +17374,7 @@ ul.north__upload {
   color: var(--color-text-secondary);
 }
 
-/* ---- Erik Lite: Insights & Opportunities as a feed (Erik, 3 Dec) ------------------------- */
+/* ---- Erik Lite: Insights & Opportunities as a feed ------------------------- */
 
 .efeed__days {
   display: flex;
@@ -17516,7 +17516,7 @@ ul.north__upload {
   padding: 0;
 }
 
-/* Erik Lite's bar steps aside as she scrolls down, and drops back in as she scrolls up (Erik, 3 Dec). */
+/* Erik Lite's bar steps aside as she scrolls down, and drops back in as she scrolls up. */
 .lite-bar--erik {
   position: relative;
   z-index: 1;
@@ -17547,8 +17547,7 @@ ul.north__upload {
 /* ExecEngine MVP's feed: Save at the top right of each pick, on its stamp line; its button at the
    bottom right, with More details just before it. */
 /* A fact's less important half, in grey after it: · 5 weeks left. */
-/* The phone's section headers, Insights & Opportunities, the Workshop and Presence & Signal Data
-   (10 Dec, were glows): a navy band across the top, the title in yellow, any line under it in the
+/* The phone's section headers, Insights & Opportunities, the Workshop and Presence & Signal Data: a navy band across the top, the title in yellow, any line under it in the
    light words. Its foot is a clean edge above what follows. */
 .efeed--mvp:not(.ehome--desk) .ehome__head,
 .ework--mvp:not(.ehome--desk) > .ehome__head {
@@ -17565,22 +17564,22 @@ ul.north__upload {
   color: var(--color-text-inverse);
 }
 
-/* The tabs sit right under the glow (9 Dec): 8px below its edge rather than a section's gap, so they
+/* The tabs sit right under the glow: 8px below its edge rather than a section's gap, so they
    read as the header's filter and the feed starts sooner. */
 .efeed--mvp:not(.ehome--desk) .efeed__tabs {
   margin-block-start: calc(var(--space-xs) - var(--space-between-sections));
 }
 
-/* No hairline under each day's date (9 Dec): the date heads its cards on its own, 16px above them,
+/* No hairline under each day's date: the date heads its cards on its own, 16px above them,
    a step more than the 12px between cards so it reads as the day's label, not one more row. */
 .efeed--mvp .efeed__date {
   padding-block-end: var(--space-md);
   border-block-end: 0;
 }
 
-/* The kind's label is a colour dot and the word, with no box (9 Dec): a pill read as a button, since
+/* The kind's label is a colour dot and the word, with no box: a pill read as a button, since
    every button is a pill. The dot matches the card's left line; the word names the kind. The same
-   label marks a draft's kind in the Workshop (.badge--kind, with a .kind--<name> class). */
+   label marks a draft's kind in the Workshop (.badge--kind, with a.kind--<name> class). */
 .kind--read { --kind: var(--color-kind-read); --kind-edge: var(--color-kind-read-edge); }
 .kind--pitch { --kind: var(--color-kind-pitch); --kind-edge: var(--color-kind-pitch-edge); }
 .kind--post { --kind: var(--color-kind-post); --kind-edge: var(--color-kind-post-edge); }
@@ -17609,7 +17608,7 @@ ul.north__upload {
   background-color: var(--kind, var(--color-border));
 }
 
-/* Insights on Home's cards (8 Dec): the cards stand apart by the system's gap between cards, and a
+/* Insights on Home's cards: the cards stand apart by the system's gap between cards, and a
    byline that wraps (a post's Start from) keeps its icon on the first line. */
 .efeed--mvp .efeed__list:has(> .feed-card) {
   display: flex;
@@ -17625,7 +17624,7 @@ ul.north__upload {
 }
 
 /* As in Safari: while Erik Lite's bar is tucked away, the address bar shrinks to a line of small
-   text and the toolbar drops off the foot, giving the page the room (Erik, 3 Dec). Only on Erik
+   text and the toolbar drops off the foot, giving the page the room. Only on Erik
    Lite, whose bar sets it. */
 .device__display:has(.lite-bar--erik.is-tucked) .browser-bar--address {
   height: var(--space-lg);
@@ -17767,7 +17766,7 @@ ul.north__upload {
   color: var(--color-text-inverse-muted);
 }
 
-/* ---- Erik Lite: the Workshop, Eric 12/2's Growth Advisor on the phone (Erik, 3 Dec) ---- */
+/* ---- Erik Lite: the Workshop, Eric 12/2's Growth Advisor on the phone ---- */
 .ework__builder {
   display: flex;
   flex-direction: column;
@@ -17921,7 +17920,7 @@ ul.north__upload {
   text-align: end;
 }
 
-/* The Workshop's steps (Erik, 3 Dec): one open, the done ones folded to a line, the rest ahead. */
+/* The Workshop's steps: one open, the done ones folded to a line, the rest ahead. */
 .ework__builder {
   gap: 0;
 }
@@ -18117,7 +18116,7 @@ ul.north__upload {
   resize: none;
 }
 
-/* ---- Erik Lite: the Content Library on the phone (Erik, 3 Dec) ---- */
+/* ---- Erik Lite: the Content Library on the phone ---- */
 .elib__head-actions {
   display: flex;
   flex-wrap: wrap;
@@ -18381,7 +18380,7 @@ ul.epres__file-links {
 }
 
 /* -----------------------------------------------------------------------------
-   Erik Lite's Profile on the phone (Erik, 3 Dec): Eric 12/2's settings list in
+   Erik Lite's Profile on the phone: Eric 12/2's settings list in
    one column. A card to Presence, then groups of rows, each label over its
    value with the action at the right.
    -------------------------------------------------------------------------- */
@@ -19118,7 +19117,7 @@ ul.ewr-tiles {
 /* ExecEngine MVP: under her Positioning Statement, her role today at the top left, the role she
    is aiming for at the bottom right, and a dotted road between them with one loop in the middle.
    No place on the road. It draws itself in as the page opens. */
-/* Her statement on the Editorial role (10 Dec), the same as the Insight of the day's quote: 22 on
+/* Her statement on the Editorial role, the same as the Insight of the day's quote: 22 on
    the phone, 28 wider. */
 .ns-statement {
   margin: 0;
@@ -19201,9 +19200,9 @@ ul.ewr-tiles {
 /* --- CloseButton: the one close button for every sheet, takeover and modal. A raised white
    circle with a soft shadow, so it reads over a picture as well as on a plain surface. It comes
    last, so a placement class passed with it keeps only its placement. --- */
-/* The close button is a flat X (9 Dec, the designer's "One Close" of 9 Nov): no white circle and no
+/* The close button is a flat X: no white circle and no
    shadow, the 44px round tap area kept, a tint only while pressed or hovered. It was a raised white
-   circle in the MVP (4 Dec). */
+   circle in the MVP. */
 .close-btn {
   display: grid;
   place-items: center;
@@ -19500,7 +19499,7 @@ body > .success-toast--fly {
 }
 
 .gameplan-welcome__body,
-/* "Everything comes together…" opens its own section, the list it leads (9 Dec): 24px above it,
+/* "Everything comes together…" opens its own section, the list it leads: 24px above it,
    twice the 12px between paragraphs, so it reads as a new group rather than a paragraph break. */
 .gameplan-welcome__lead {
   margin: calc(var(--space-lg) - var(--space-sm)) 0 0;
@@ -19511,7 +19510,7 @@ body > .success-toast--fly {
   color: var(--color-text-secondary);
 }
 
-/* The list stands off its lead line by as much as the closing line stands off the list (9 Dec): the
+/* The list stands off its lead line by as much as the closing line stands off the list: the
    page's 12px gap plus 8px above and below it, so it reads as one group in the middle. */
 .gameplan-welcome__parts {
   display: flex;
@@ -19529,7 +19528,7 @@ body > .success-toast--fly {
   line-height: var(--leading-normal);
 }
 
-/* Each section's icon in the nav's dawn disc (9 Dec): the welcome walks through the same sections
+/* Each section's icon in the nav's dawn disc: the welcome walks through the same sections
    the nav lists, so they look the same. Smaller than the nav's 40px, as the pop-up is short of
    room: 32px, its first line's middle level with the text's. */
 .gameplan-welcome__icon {
@@ -19548,7 +19547,7 @@ body > .success-toast--fly {
   font-weight: var(--weight-semibold);
 }
 
-/* The closing line as a headline (9 Dec): the display face, semibold, a step under the welcome's own
+/* The closing line as a headline: the display face, semibold, a step under the welcome's own
    headline, gold on the navy welcome. 24px above, a new section like the list's. */
 .gameplan-welcome__closing {
   margin: calc(var(--space-lg) - var(--space-sm)) 0 0;
@@ -19565,7 +19564,7 @@ body > .success-toast--fly {
 }
 
 /* -----------------------------------------------------------------------------
-   Erik Lite onboarding (Erik, 4 Dec): building her Positioning Statement. A map in
+   Erik Lite onboarding: building her Positioning Statement. A map in
    a modal: a dotted trail draws itself from where she is, a marker walks it, and an
    X stamps gold where she's going.
    -------------------------------------------------------------------------- */
@@ -19785,7 +19784,7 @@ body > .success-toast--fly {
   font-size: var(--text-sm);
 }
 
-/* Erik Lite's welcome on web (Erik, 4 Dec): not split across two panels, which broke the message
+/* Erik Lite's welcome on web: not split across two panels, which broke the message
    apart, but the phone's dark cover, larger and centred, with Get started right under its words. */
 [data-viewport="web"] .erik-welcome.guide--cover > * {
   max-width: 44rem;
@@ -19827,7 +19826,7 @@ body > .success-toast--fly {
   justify-content: center;
 }
 
-/* Erik Lite's Positioning Statement pages on web (Erik, 4 Dec): not a phone-width column in the
+/* Erik Lite's Positioning Statement pages on web: not a phone-width column in the
    middle of the monitor but the whole window. The dark header bleeds edge to edge, the type is
    set larger, and the content under it holds a wide column inside the full-width page. Each
    child's inline padding does the centring, so its background still runs to the edges. */
@@ -19932,7 +19931,7 @@ body > .success-toast--fly {
   border-radius: 0;
 }
 
-/* Erik Lite's onboarding progress (Erik, 4 Dec): three named parts across the top of the page, on
+/* Erik Lite's onboarding progress: three named parts across the top of the page, on
    the dark of the header under it, each with a thick bar. Done and current are filled; the current
    name is bold, the ones to come muted. */
 .lite-steps {
@@ -20001,7 +20000,7 @@ body > .success-toast--fly {
   block-size: var(--space-xs);
 }
 
-/* Erik Lite's account on web (Erik, 4 Dec): the header runs the page's full column, but Google,
+/* Erik Lite's account on web: the header runs the page's full column, but Google,
    Apple and the two fields keep to a form's width, centred under it, with Continue centred too. */
 [data-viewport="web"] .erik-account .lite-account:not(:where([data-viewport="mobile"] *)) {
   width: 100%;
@@ -20013,7 +20012,7 @@ body > .success-toast--fly {
   justify-content: center;
 }
 
-/* Erik Lite's header map (Erik, 4 Dec): the trail to an X, as in Building your Positioning
+/* Erik Lite's header map: the trail to an X, as in Building your Positioning
    Statement. Intro: still. Where you are now: the start pulses. Where you want to go: the trail
    draws from the start, then the X pulses. Reduced motion: all of it drawn, nothing pulsing. */
 .trail-map {
@@ -20099,7 +20098,7 @@ body > .success-toast--fly {
   70%, 100% { opacity: 0; transform: scale(3); }
 }
 
-/* Erik Lite on web (Erik, 4 Dec): the questions and the way on under the Positioning Statement
+/* Erik Lite on web: the questions and the way on under the Positioning Statement
    headers keep to the Account page's form width, centred, so every page reads the same. */
 [data-viewport="web"] .erik-north.north--now .north__stage:not(:where([data-viewport="mobile"] *)),
 [data-viewport="web"] .erik-north.north--go .north__stage:not(:where([data-viewport="mobile"] *)),
@@ -20110,7 +20109,7 @@ body > .success-toast--fly {
   margin-inline: auto;
 }
 
-/* Erik Lite, page to page (Erik, 4 Dec): smoother than each screen flying in from the right. The
+/* Erik Lite, page to page: smoother than each screen flying in from the right. The
    dark header stays put, so only what changes moves: its words rise softly into place, then the
    questions and the way on under them. The intro's bullets and Next follow quickly, not after a
    pause, now its map no longer draws. The steps bar's fill grows into the next part. */
@@ -20194,7 +20193,7 @@ body > .success-toast--fly {
   }
 }
 
-/* Erik Lite's Get started on tablet and web (Erik, 7 Dec): never smaller than on the phone, where it
+/* Erik Lite's Get started on tablet and web: never smaller than on the phone, where it
    runs the width of the screen (about 22rem). The shared rule sizes it to its words beyond the
    phone; here it keeps a phone's width, centred, with its words a step larger. */
 [data-viewport="tablet"] .erik-welcome .step-actions__row:not(:where([data-viewport="mobile"] *)),
@@ -20210,7 +20209,7 @@ body > .success-toast--fly {
   font-size: var(--text-md);
 }
 
-/* Erik Lite on web (Erik, 7 Dec): where she is now and where she's going in two columns. The dark
+/* Erik Lite on web: where she is now and where she's going in two columns. The dark
    header holds the left half, full height, and the questions and the way on sit on the right,
    centred in it, so she answers beside what she's being asked rather than below it. */
 [data-viewport="web"] .guide.erik-north.north--now:not(:where([data-viewport="mobile"] *)),
@@ -20306,7 +20305,7 @@ body > .success-toast--fly {
   inset-inline-end: var(--space-sm);
 }
 
-/* The welcome in navy (9 Dec, the designer's pick over a white card and a navy top): a first-visit
+/* The welcome in navy: a first-visit
    moment, the headline in gold, the reading in light blue, the section icons in the nav's dawn
    discs and Get started yellow. The focus ring turns light to keep 3:1 on navy. No horizon line
    along its top: the navy card stands out from the dimmed page on its own, and the line has not
@@ -20324,7 +20323,7 @@ body > .success-toast--fly {
   color: var(--color-text-inverse-muted);
 }
 
-/* Gold for the headlines and each section's name (9 Dec). */
+/* Gold for the headlines and each section's name. */
 .welcome-pop :is(.gameplan-welcome__heading, .gameplan-welcome__closing, .gameplan-welcome__name) {
   color: var(--color-headline-on-inverse);
 }
@@ -20337,7 +20336,7 @@ body > .success-toast--fly {
   background-color: var(--color-surface-inverse-hover);
 }
 
-/* On the MVP's welcome (9 Dec), the flat X sits in the card's corner, 12px from the top and the
+/* On the MVP's welcome, the flat X sits in the card's corner, 12px from the top and the
    right as on Home's other sheets: it belongs to the card, not to the heading, so it stays put
    whatever the heading does. The heading starts at the top of the card and keeps clear of it. */
 .welcome-pop .win-pop__close {
@@ -20517,7 +20516,7 @@ body > .success-toast--fly {
   color: var(--color-text-secondary);
 }
 
-/* The Workshop, in step with Home and Insights (9 Dec). */
+/* The Workshop, in step with Home and Insights. */
 /* The draft waiting on the page reads as a feed card: the kind's line down its left edge, the
    padding counted from the line, the kind label with room of its own, and the title at the feed's
    size. */
@@ -20571,7 +20570,7 @@ body > .success-toast--fly {
   color: var(--color-text-secondary);
 }
 
-/* The Workshop on the design system's roles (9 Dec). Values that were set by hand now come from
+/* The Workshop on the design system's roles. Values that were set by hand now come from
    the spacing and type roles, so the page spaces and sets type the way Home and Insights do. */
 /* Steps are hairline rows: 20px above and below each line, as every divided list. */
 .ework--mvp .ework__step {
@@ -20632,7 +20631,7 @@ body > .success-toast--fly {
   letter-spacing: var(--type-caption-tracking);
 }
 
-/* Presence & Signal Data, in step with Home, Insights and the Workshop (9 Dec). */
+/* Presence & Signal Data, in step with Home, Insights and the Workshop. */
 /* Where you stand and Who you are: section titles as on Home, without the heavy rule under them. */
 .eric-presence--mvp .presence-col__head {
   padding-bottom: 0;
@@ -20721,19 +20720,19 @@ body > .success-toast--fly {
   flex: 1 1 auto;
 }
 
-/* Every card has an edge (9 Dec): neutral cards already carry the stone outline, so the blue cards
+/* Every card has an edge: neutral cards already carry the stone outline, so the blue cards
    take the same thin line one step darker than their fill. */
 :is(.home-card, .ework__pane, .fill-file:not(.eric-presence--mvp .fill-file), .eprof--mvp .eprof__pointer) {
   border: var(--border-width-thin) solid var(--color-border-light-blue);
 }
 
-/* The Signal Picture's foot: the copy sits as far above the buttons as it sits under the line (9 Dec). */
+/* The Signal Picture's foot: the copy sits as far above the buttons as it sits under the line. */
 .eric-presence--mvp .presence-signals__foot,
 .signal-picture--two-tone .presence-signals__foot {
   gap: var(--space-md);
 }
 
-/* Your past weeks on the phone (9 Dec): no icon circle; the icon sits on the bold line's left, and
+/* Your past weeks on the phone: no icon circle; the icon sits on the bold line's left, and
    the line under it, then the button, run the row's full width. */
 @container (max-width: 28rem) {
   .eric-presence--mvp .past-weeks__item {
@@ -20786,7 +20785,7 @@ body > .success-toast--fly {
   outline-color: var(--color-focus-inverse);
 }
 
-/* Under the band, one space throughout (9 Dec): 20 from the band to the first row, between the
+/* Under the band, one space throughout: 20 from the band to the first row, between the
    rows' parts, and from the last button to the card's foot, the divided-item space. */
 .eric-presence--mvp .past-weeks__pager {
   margin-inline: calc(var(--space-feature-padding) * -1);
@@ -20804,7 +20803,7 @@ body > .success-toast--fly {
   padding-block-end: 0;
 }
 
-/* Filled in for you on the MVP (9 Dec): a neutral card, white with the stone edge like the cards
+/* Filled in for you on the MVP: a neutral card, white with the stone edge like the cards
    under it, and each of her files in a small box of its own, full width, icon then name. */
 .eric-presence--mvp .fill-file {
   padding: var(--space-card-padding);
@@ -20836,7 +20835,7 @@ body > .success-toast--fly {
   margin-inline-start: auto;
 }
 
-/* Who you are (9 Dec): each card's title in a slim navy strip, the set strip. Cards that repeat as
+/* Who you are: each card's title in a slim navy strip, the set strip. Cards that repeat as
    a set take it; one card that leads its section (Your Signal Picture) keeps the feature strip.
    Title plus Edit only, on the Subheading role, in yellow; 16 all round so the strip stays slim. */
 .eric-presence--mvp .presence-col--who :is(.who-box.card, .fill-file) {
@@ -20903,7 +20902,7 @@ body > .success-toast--fly {
   outline-offset: var(--focus-ring-offset);
 }
 
-/* Set strip cards breathe (9 Dec): the body starts the card's padding under the strip, as at its
+/* Set strip cards breathe: the body starts the card's padding under the strip, as at its
    sides and foot. In Filled in for you the words, the files and the buttons are 16 apart, double
    the 8 between one file and the next. */
 .eric-presence--mvp .presence-col--who .who-box__top {
@@ -20928,7 +20927,7 @@ body > .success-toast--fly {
   padding-block-start: calc(var(--space-card-padding) - var(--space-xs));
 }
 
-/* The Presence edit pop-up's foot (9 Dec): Cancel as a link, then Save at the standard size, both at
+/* The Presence edit pop-up's foot: Cancel as a link, then Save at the standard size, both at
    the right, a heading's space (24) under the last field. */
 .north-star-edit .who-box__actions--editor {
   flex-direction: row;
@@ -20943,7 +20942,7 @@ body > .success-toast--fly {
   resize: none;
 }
 
-/* Signal Picture on MVP Presence (9 Dec, pressure-tested): each figure column holds five characters
+/* Signal Picture on MVP Presence: each figure column holds five characters
    (1,240 · 12.5K · 125K, about 47) with 8 clear either side of the arrow; the names take the rest, and
    only the longest, Speaking opportunities, takes two lines. Counts of 10,000 and up need the short
    form (12.5K) to fit; that's a formatting rule for dev. */
@@ -20956,7 +20955,7 @@ body > .success-toast--fly {
   column-gap: var(--space-xs);
 }
 
-/* Goals (9 Dec): a mark before the title on its strip, as Filled in for you has, with Edit kept at
+/* Goals: a mark before the title on its strip, as Filled in for you has, with Edit kept at
    the right; and her goals numbered, each number in a small circle hung in the margin, so each
    line reads as one goal. */
 .who-box__mark + .who-box__heading {
@@ -21005,7 +21004,7 @@ ol.who-box__numbered {
   color: var(--color-text-primary);
 }
 
-/* The goal and obstacle numbers in sky blue (9 Dec): her own words, so the blue written for her,
+/* The goal and obstacle numbers in sky blue: her own words, so the blue written for her,
    its edge a step deeper; the number in ink. Yellow stays for the one main action. Her goals sit
    at the list-item spacing role. */
 .who-box__num {
@@ -21014,7 +21013,7 @@ ol.who-box__numbered {
   color: var(--color-text-primary);
 }
 
-/* --- LIST SPACING ROLES (9 Dec) ---
+/* --- LIST SPACING ROLES ---
    Every list takes one of four gaps, named on the list itself, so a list of the same kind is spaced
    the same on every screen:
    tight    8   small things to tap, grouped: chips, file boxes, tiles, file links
@@ -21067,7 +21066,7 @@ ol.who-box__numbered {
   color: var(--color-text-inverse);
 }
 
-/* Core Strengths in blue (9 Dec), the same blue as the goal and obstacle numbers: the fill, an edge a
+/* Core Strengths in blue, the same blue as the goal and obstacle numbers: the fill, an edge a
    step deeper (which also keeps them apart from the borderless blue buttons), ink words. */
 .eric-presence--mvp .eric-section__chip {
   border-color: var(--color-border-on-for-her);
@@ -21075,7 +21074,7 @@ ol.who-box__numbered {
   color: var(--color-text-primary);
 }
 
-/* Who you are, measured to the letters (9 Dec): a line of text carries its leading above and below
+/* Who you are, measured to the letters: a line of text carries its leading above and below
    the letters, so 16 to a text box looked bigger than 16 to a chip or a file box. Trimming each text
    block to its capitals and baseline makes 16 read as 16 whether a card starts or ends on words or
    on boxes. Browsers without text-box keep the old spacing. */
@@ -21093,7 +21092,7 @@ ol.who-box__numbered {
   text-box: trim-start cap alphabetic;
 }
 
-/* --- MEASURED TO THE LETTERS, ACROSS THE MVP (9 Dec) ---
+/* --- MEASURED TO THE LETTERS, ACROSS THE MVP ---
    The page-recipe rule, carried to the cards built before it: the words that open or close a card
    are trimmed to their capitals and baseline, so the card's padding reads the same whether it meets
    words or a box. (These classes are shared with the retired erik-lite flows, which follow too.) */
@@ -21287,7 +21286,7 @@ ol.who-box__numbered {
   height: var(--space-md);
 }
 
-/* --- LEADERSHIP IMPACT (9 Dec) ---
+/* --- LEADERSHIP IMPACT ---
    Where the words came from is a plain link with its file's icon, as the file links on Filled in for
    you: the badge it replaces looked like a label but opened her resume. */
 .who-box__source {
@@ -21387,14 +21386,14 @@ ol.who-box__numbered {
   margin-inline-end: calc((var(--space-xl) + var(--space-sm) - var(--space-xs)) * -1);
 }
 
-/* Insights: Why it fits shows in full (10 Dec), as its own group: 24 under the card's details, so it
+/* Insights: Why it fits shows in full, as its own group: 24 under the card's details, so it
    doesn't read as one more line of them. */
 .efeed__list .feed-card__why {
   margin-block-start: var(--space-md);
 }
 
 /* A headline never sits at the body's own line spacing from the text under it, or it reads as the
-   paragraph's first line (10 Dec, typographic rule). Every section's title (Insights, Workshop,
+   paragraph's first line. Every section's title (Insights, Workshop,
    Library, Profile) stands 12 clear of its line. Home's greeting is built otherwise. */
 .efeed--mvp > .ehome__head,
 .ework--mvp > .ehome__head,
@@ -21403,7 +21402,7 @@ ol.who-box__numbered {
   row-gap: var(--space-sm);
 }
 
-/* Action card (10 Dec): one card for everything she can act on, at three sizes. The size sets the
+/* Action card: one card for everything she can act on, at three sizes. The size sets the
    padding, title size and which parts show; the order never changes. Every size has the same body:
    a dot and word for the label, the title, details, Why it fits in plain type, the foot. Large adds
    the picture band with the kind's colour as a 4px divider under it, an 18 title, a 44 button and
@@ -21644,7 +21643,7 @@ ol.who-box__numbered {
   list-style: none;
 }
 
-/* Insights days, phone and desktop alike (10 Dec): 24 from a day's date (and its line, on the
+/* Insights days, phone and desktop alike: 24 from a day's date (and its line, on the
    desktop) down to its cards, and 48 between one day's cards and the next day's date, so each day
    reads as its own group. */
 .efeed--mvp .efeed__date {
@@ -21667,7 +21666,7 @@ ol.who-box__numbered {
   margin-block-start: var(--space-lg);
 }
 
-/* Home's top on the desktop (10 Dec, layout B): the phone's navy block would stretch, so on the
+/* Home's top on the desktop: the phone's navy block would stretch, so on the
    desktop it comes apart. The win note and the greeting sit on the stone page, the greeting as the
    page title like the other desktop pages; only the Insight of the day is navy, a card with the
    label, the quote and Read it on the left and Why it fits in its own column at the right, behind a

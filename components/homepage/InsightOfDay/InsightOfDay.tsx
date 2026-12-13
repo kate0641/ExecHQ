@@ -34,7 +34,7 @@ export interface InsightOfDayProps {
 }
 
 /**
- * The insight of the day on Home, on navy (final 10 Dec): the lightbulb in the nav's dawn disc over
+ * The insight of the day on Home, on navy: the lightbulb in the nav's dawn disc over
  * the label, the quote as the yellow headline, where it is from in white, Read it, Listen or Watch as
  * the one yellow button (opening it in a new tab), and why it fits her under a hairline. Stacked on
  * the phone and tablet, centred; wide on the desktop, with Why it fits in its own column.

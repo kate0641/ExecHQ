@@ -26,8 +26,7 @@ function boundaryOf(el: HTMLElement): { right: number; bottom: number; top: numb
 }
 
 /**
- * How a figure is measured, beside the info icon that opened it (Kate,
- * 2026-10-20): its name, one sentence of what it measures, where the number
+ * How a figure is measured, beside the info icon that opened it: its name, one sentence of what it measures, where the number
  * comes from and the window it covers. Nothing else, so it reads at a
  * glance; the privacy rule is said once for the page, not on every figure.
  *

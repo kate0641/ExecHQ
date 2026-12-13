@@ -79,7 +79,7 @@ export interface GuidePageProps {
   navyPanel?: boolean;
   /** Flooded navy: headlines and section labels yellow, white cards on it. Onboarding's steps with no drawer,
    *  so the flow alternates quiet screens with ExecEngine moments, and every Plan page,
-   *  where the top section sits in a darkest-navy card and the drawer turns stone (2026-10-16). */
+   *  where the top section sits in a darkest-navy card and the drawer turns stone. */
   navy?: boolean;
   className?: string;
 }

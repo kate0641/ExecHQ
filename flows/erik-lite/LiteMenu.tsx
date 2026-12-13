@@ -12,8 +12,8 @@ import type { NavDestination } from "@/lib/manifest";
 import { SECTIONS, sectionHref } from "./sections";
 
 /**
- * ExecEngine Lite's navigation: a menu (Kate, 2 Dec). A slim bar at the top of every signed-in
- * page, the menu button on the left, the logo in the middle (on Home too, Erik 3 Dec) and her
+ * ExecEngine Lite's navigation: a menu. A slim bar at the top of every signed-in
+ * page, the menu button on the left, the logo in the middle and her
  * initials on the right, for Profile; the button opens a drawer from the
  * left with Lite's pages. The Playbook is not one of them: its tools and library live on Home.
  * The advisor's pill stays at the foot of the page for asking.
@@ -42,7 +42,7 @@ const BUTTON_ID = "lite-menu-button";
 const PANEL_ID = "lite-menu-panel";
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Erik Lite (Erik, 3 Dec): the menu lists Home and the Main Hub's five sections, Eric 12/2's, in
+/** Erik Lite: the menu lists Home and the Main Hub's five sections, Eric 12/2's, in
  *  place of the manifest's pages. The section showing is read from the address. */
 export function LiteMenu(props: { destinations: NavDestination[]; currentFlow: string }) {
   return (
@@ -60,7 +60,7 @@ function LiteMenuInner({ destinations, currentFlow }: { destinations: NavDestina
   const [open, setOpen] = useState(false);
   // Drawn a frame after it opens, so it slides in; slid away before it is taken off.
   const [shown, setShown] = useState(false);
-  // Scrolling down tucks the bar away; scrolling up brings it back (Erik, 3 Dec).
+  // Scrolling down tucks the bar away; scrolling up brings it back.
   const [tucked, setTucked] = useState(false);
   // A new page starts with the bar showing.
   const page = `${currentFlow}/${tab}`;
@@ -174,7 +174,7 @@ function LiteMenuInner({ destinations, currentFlow }: { destinations: NavDestina
                 <Link href={home} className="lite-bar__logo" aria-label={COPY.home}>
                   <Logo />
                 </Link>
-                {/* Profile lives here, as her initials, not in the menu (Erik, 3 Dec). */}
+                {/* Profile lives here, as her initials, not in the menu. */}
                 <Link
                   href={sectionHref("profile")}
                   className="lite-bar__me"

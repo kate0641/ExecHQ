@@ -31,7 +31,7 @@ export interface SparkProps {
 /**
  * A small note on the homepage when something she can see has moved: a
  * podcast she added, her LinkedIn numbers arriving. It names the thing
- * and says so warmly (the no-praise rule was dropped on 2026-10-02), but
+ * and says so warmly, but
  * never says her work caused it, and there are no streaks.
  *
  * It sits inline at the top of the signals section, never blocks anything,

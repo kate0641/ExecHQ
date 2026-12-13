@@ -16,8 +16,7 @@ import { ACTIONS, NEW_ACTIONS, type Horizon, type LandscapeAction } from "@/mock
    brief proposes three to four stages; `ADDED_STAGES` supplies the fourth,
    marked `added` so a reviewer can see what onboarding does not yet show.
    Each stage has a suggested period (`weeks`), a pace that moves as she does and
-   is never a deadline: this replaces 2026-09-29's "no end date" (decided
-   2026-10-04), and the plan still carries on after the last stage. Stages
+   is never a deadline: this replaces 2026-09-29's "no end date", and the plan still carries on after the last stage. Stages
    describe work, not achievement: nothing unlocks and nothing is levelled.
    -------------------------------------------------------------------------- */
 
@@ -30,7 +29,7 @@ export interface RoadmapStep {
   /** The stage the brief adds to onboarding's plan. Counted everywhere, onboarding included. */
   added?: boolean;
   /** The suggested pace, in weeks. A suggestion that moves as she does, never
-   *  a deadline (decided 2026-10-04, replacing 2026-09-29's "no end date"). */
+   *  a deadline. */
   weeks: number;
 }
 
@@ -637,7 +636,7 @@ export const ENTRY_COPY = {
 } as const;
 
 /* -----------------------------------------------------------------------------
-   MOMENTUM (Signal Picture Concept 2, 2026-10-08)
+   MOMENTUM
    Her week in motion: this week as seven day circles, the counts in words, and
    her next move. Nothing is a score, and nothing is compared with anyone.
    -------------------------------------------------------------------------- */
@@ -718,8 +717,7 @@ export const timingWords = (step: { id: string; horizon: Horizon }): string => T
    -------------------------------------------------------------------------- */
 
 
-/** Plan Concept 3: her direction above the road, why she has this plan, and the way to change her direction (9 Nov,
- *  in place of the plan sheet). What changing it means is said in the edit flow, not here. */
+/** Plan Concept 3: her direction above the road, why she has this plan, and the way to change her direction. What changing it means is said in the edit flow, not here. */
 export const PLAN_DIRECTION_COPY = {
   label: "Your direction",
   edited: "Edited by you.",
@@ -822,7 +820,7 @@ export const STAGE_CHECKIN_COPY = {
 export const EDIT_FLOW_HREF = "/onboarding/concept-3?edit=1";
 
 /* -----------------------------------------------------------------------------
-   THE ROADMAP TIMELINE AND ITS SPARKS (Concept 1 rework, 2026-10-06)
+   THE ROADMAP TIMELINE AND ITS SPARKS
    The roadmap is the draft she started with, and the sparks on it say what
    happened and how her plan moved. They say what happened, never that one
    thing caused another, and they carry no days: a time is said in words.
@@ -890,14 +888,14 @@ export const TIMELINE_COPY = {
 } as const;
 
 /* -----------------------------------------------------------------------------
-   A STEP'S QUESTIONS (Concept 2 rework, 2026-10-06)
+   A STEP'S QUESTIONS
    On Concept 2 a step is its title and a way to start. Everything else the card
    used to carry is a question she can ask, and the advisor answers it in the
    chat from the same fields. Asking never changes the step.
    -------------------------------------------------------------------------- */
 export type StepQuestion = "why" | "take" | "else" | "stuck" | "big" | "begin" | CardQuestion;
 
-/** Concept 1's step card (2026-10-07): one question per tile, in her voice, each answered on its own. */
+/** Concept 1's step card: one question per tile, in her voice, each answered on its own. */
 export type CardQuestion = "this" | "now" | "moves" | "long" | "done";
 export const CARD_QUESTIONS: { id: CardQuestion; label: string }[] = [
   { id: "this", label: "Why this?" },
@@ -942,9 +940,9 @@ export const STEP_ANSWERS = {
 } as const;
 
 /* -----------------------------------------------------------------------------
-   THE AGENDA (Concept 2 rework, 2026-10-06)
+   THE AGENDA
    The roadmap as an agenda: a drawer for each stage, only the one she is on open, and
-   in it her moves, each with a time in words. (Add to your plan was cut from V1, 2026-11-18.)
+   in it her moves, each with a time in words.
    -------------------------------------------------------------------------- */
 export const PLAN_AGENDA_COPY = {
   heading: "Your roadmap",
@@ -961,7 +959,7 @@ export const PLAN_AGENDA_COPY = {
 } as const;
 
 /* -----------------------------------------------------------------------------
-   THE GUIDED CHECK-IN (Concept 3 rework, 2026-10-06)
+   THE GUIDED CHECK-IN
    The Plan as a short run of pages, one move each, as onboarding asks one question at a time:
    the page says the move and why it matters, and the drawer holds where she is with it. Her
    answer changes her plan for real, and comes back as a short reply in the serif voice.

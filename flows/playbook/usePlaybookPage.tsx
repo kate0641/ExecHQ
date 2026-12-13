@@ -132,8 +132,7 @@ export function usePlaybookPage(concept: PlaybookPage) {
       primary: options.folder ? folderTitle(record) : record.title,
       secondary: (
         <>
-          {/* In a folder, a line of what it says tells same-named ones apart
-              (option A, 14 Oct). */}
+          {/* In a folder, a line of what it says tells same-named ones apart. */}
           {(options.folder || options.mixed) && item.preview ? <span className="library__preview">{item.preview}</span> : null}
           {/* As cards (a folder, web's All tab and search), where it stands
               and when sit over the title as plain words, no tag; across

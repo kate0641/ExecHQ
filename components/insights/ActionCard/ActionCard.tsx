@@ -116,7 +116,7 @@ const KIND_ICON: Record<ActionCardKind, IconName> = {
 
 /** The content types, as Insights sorts them. Only these carry the kind's dot on the label row;
  *  ExecEngine's own moves (check-in, Signal Picture, week in review…) keep their band colour but no
- *  dot, so the dot only ever means a content type (designer, 10 Dec). */
+ *  dot, so the dot only ever means a content type. */
 const CONTENT_KINDS: ReadonlySet<ActionCardKind> = new Set(["read", "pitch", "post", "attend"]);
 
 const MATCH_LABEL: Record<ActionCardMatch, string> = {

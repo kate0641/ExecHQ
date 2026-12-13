@@ -8,11 +8,11 @@ export interface LibraryTab {
   label: string;
   /** How many it holds, after the name. Left out where a count means nothing (the Playbook's sections on web). */
   count?: number;
-  /** An icon in the tool chip before the name, and a line under it (the Playbook's sections on web, Eric 12/2). */
+  /** An icon in the tool chip before the name, and a line under it. */
   icon?: IconName;
   detail?: string;
   /** A content kind (read, pitch, post, attend): chosen, its underline takes the kind's colour, as
-   *  on the cards' left line and label dot (Insights, 10 Dec). */
+   *  on the cards' left line and label dot. */
   kind?: string;
 }
 
@@ -35,7 +35,7 @@ export interface LibraryTabsProps {
 }
 
 /**
- * The library's folders as tabs on web (Playbook Concept 2, option A, 15 Oct):
+ * The library's folders as tabs on web:
  * All, then one per tool, each with how many it holds. A real tab list: one
  * tab in the Tab order, arrow keys move between them and choose, Home and
  * End go to the ends. The panel is the page's, named by the chosen tab.

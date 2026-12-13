@@ -11,7 +11,7 @@ import { useLiteLoop } from "@/flows/lite/records";
 import type { NavDestination } from "@/lib/manifest";
 
 /**
- * ExecEngine Lite's navigation: a menu (Kate, 2 Dec). A slim bar at the top of every signed-in
+ * ExecEngine Lite's navigation: a menu. A slim bar at the top of every signed-in
  * page, the menu button on the left and the logo in the middle (on Home, the day's date); the button opens a drawer from the
  * left with Lite's pages. The Playbook is not one of them: its tools and library live on Home.
  * The advisor's pill stays at the foot of the page for asking.
@@ -43,7 +43,7 @@ export function LiteMenu({ destinations, currentFlow }: { destinations: NavDesti
   // Drawn a frame after it opens, so it slides in; slid away before it is taken off.
   const [shown, setShown] = useState(false);
   const loop = useLiteLoop();
-  // On Home the bar carries the day's date in place of the logo (Kate, 2 Dec).
+  // On Home the bar carries the day's date in place of the logo.
   const onHome = currentFlow === "homepage";
   const home = destinations.find((d) => d.flowSlug === "homepage")?.href ?? destinations[0]?.href ?? "/";
 

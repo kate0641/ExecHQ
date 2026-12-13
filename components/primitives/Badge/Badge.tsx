@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { STATUS_LABELS, archivedLabel, type Status } from "@/lib/manifest";
 
-/** `when` is a date or time in sentence case ("Oct 6", "This week"). */
+/** `when` is a date or time in sentence case. */
 export type BadgeTone = "neutral" | "when" | Status;
 
 export interface BadgeProps {

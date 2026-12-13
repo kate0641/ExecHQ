@@ -183,7 +183,7 @@ export const SPARK_COPY = {
 } as const;
 
 /* -----------------------------------------------------------------------------
-   WHERE SHE STARTS (Homepage Concept 4, decided 2026-10-02: "Quick counts").
+   WHERE SHE STARTS.
    On the first return the Signal Picture asks for a starting point in one
    card: a stepper for each thing she can count, and a number for her LinkedIn
    followers. All of it is typed by hand. Nothing is looked up or connected,

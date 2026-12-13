@@ -26,8 +26,7 @@ export interface ChatComposerProps {
   disabled?: boolean;
   /** Holds back sending only: the field stays as it is and can be typed in,
    *  and the send button rests. The advisor's sheet uses it while he
-   *  replies, as chat apps do, so the box does not flash (designer,
-   *  2026-10-11). */
+   *  replies, as chat apps do, so the box does not flash. */
   holdSend?: boolean;
   /** Speak instead of type. */
   voice?: { listening: boolean; onToggle: () => void };

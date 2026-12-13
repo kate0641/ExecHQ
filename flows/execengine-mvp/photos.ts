@@ -20,7 +20,7 @@ const PHOTOS: Record<string, string> = {
 export const photoOf = (id: string): string | undefined => PHOTOS[id];
 
 /**
- * A podcast's cover on Home's moves (8 Dec): the show's square art, whole, inside a navy band. The
+ * A podcast's cover on Home's moves: the show's square art, whole, inside a navy band. The
  * real product loads it from the show's own feed; these shows are stand-ins, so each has a
  * stand-in square in a picture colour carrying its name.
  */
@@ -34,7 +34,7 @@ const COVERS: Record<string, string> = {
 export const coverToneOf = (id: string): string | undefined => COVERS[id];
 
 /**
- * Each podcast's stand-in cover art (8 Dec), drawn from styles/app.css as `cover--<name>`:
+ * Each podcast's stand-in cover art, drawn from styles/app.css as `cover--<name>`:
  * - mvp-podcast-cover: the real show "AI and Design" (Dan Saffer and Nik Martelaro), from its
  *   Spotify page, https://open.spotify.com/show/12uwSiaDHpzcFqHbLRNb6c. Someone else's artwork,
  *   not licensed: replace before launch.
@@ -51,7 +51,7 @@ const COVER_ART: Record<string, string> = {
 export const coverArtOf = (id: string): string => COVER_ART[id] ?? "mvp-podcast-cover";
 
 /**
- * Sites that give only their logo, no photo (8 Dec): the card shows the logo whole on a navy band.
+ * Sites that give only their logo, no photo: the card shows the logo whole on a navy band.
  * The prototype sets the publication's name as a wordmark in its place.
  */
 const LOGOS = new Set(["cmo-letter-roundup"]);

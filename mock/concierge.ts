@@ -63,7 +63,7 @@ export const CONCIERGE_COPY = {
   notAVerdict: "That’s useful to know, not a verdict. Do you want to talk it through?",
   nextStepCard: (title: string) => `Next on your plan: ${title}`,
   takeIt: "Take it on",
-  /** After she answers how it went (13 Oct): the next step, whatever she said. */
+  /** After she answers how it went: the next step, whatever she said. */
   yourNextStep: "Here’s your next move.",
   /** The second offer, named under the card so its button reads clearly. */
   alsoOffer: (title: string) => `Or: ${title.charAt(0).toLowerCase()}${title.slice(1)}.`,

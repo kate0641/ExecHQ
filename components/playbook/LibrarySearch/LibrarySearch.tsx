@@ -67,7 +67,7 @@ function marked(title: string, q: string) {
 
 /**
  * Finding something in the library, inside the sheet the magnifying glass
- * opens (Playbook Concept 2, 14 Oct). Each is the library's card: where it
+ * opens. Each is the library's card: where it
  * stands over the title, what it says under it, the horizon line along its
  * foot and a chevron. Before she types, her latest work; as
  * she types, the matches update with each letter, the best first, with what

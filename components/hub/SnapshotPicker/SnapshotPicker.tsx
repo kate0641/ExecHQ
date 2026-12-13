@@ -23,7 +23,7 @@ const SNAPSHOT_GLYPHS: Record<SnapshotId, string> = {
 };
 
 /** On the Main Hub the numbers pick the state of the box at the top of Insights & Opportunities
- *  instead (Kate 3 Dec). */
+ *  instead. */
 const MAIN_HUB = "/execengine/eric-12-2";
 const BOX_STATES: Record<EricBoxState, { label: string; description: string }> = {
   welcome: { label: "First visit", description: "What ExecEngine is, with a card for each part." },

@@ -42,7 +42,7 @@ export const ARTIFACT_KINDS: Record<ArtifactKind, ArtifactKindCopy> = {
     usedLabel: "Sent",
     usedVerb: "sent",
     // A week, to match the follow-up's "if you hear nothing in a week"
-    // (CEO, 19 Oct).
+    //.
     checkBackDays: 7,
   },
   "situation-brief": {
@@ -93,14 +93,14 @@ export const OUTCOME_OPTIONS = [
 
 /** A kind's own answers, where the general ones don't fit. The Situation
  *  Brief asks how it went, like the rest, and ExecEngine gives the next step
- *  whatever she answers (Kate, 13 Oct): it never asks her for one. Only
+ *  whatever she answers: it never asks her for one. Only
  *  "Nothing yet" is its own, because a meeting can move. The outcome each
  *  records is the same. */
 export const OUTCOME_LABELS_BY_KIND: Partial<Record<ArtifactKind, Partial<Record<(typeof OUTCOME_OPTIONS)[number]["type"], string>>>> = {
   "situation-brief": {
     "no-response-yet": "It hasn’t happened yet",
   },
-  // A pitch: did she hear back (Kate, 19 Oct)? "They want changes" is the
+  // A pitch: did she hear back? "They want changes" is the
   // mixed answer every check-in has.
   pitch: {
     positive: "Yes, it’s on",

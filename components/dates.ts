@@ -13,7 +13,7 @@ export function shortCapsDate(date: string): string {
 
 /**
  * The short form, for dates whose time frame is plain from the page: this week, recent days, the
- * near future. No weekday and no year (9 Dec). "2026-12-03" → "Dec 3"; with an end date, a range:
+ * near future. No weekday and no year. "2026-12-03" → "Dec 3"; with an end date, a range:
  * "Dec 3 – 8", or "Dec 30 – Jan 5" across a month.
  */
 export function monthDay(date: string, end?: string): string {

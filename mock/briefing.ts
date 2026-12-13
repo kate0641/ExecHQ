@@ -204,7 +204,7 @@ export const TODAYS_READS: BriefingRead[] = [
 
 /* -----------------------------------------------------------------------------
    READS SHE SAVED ON EARLIER DAYS
-   Saved reads outlast the day (14 Oct), so the Saved page has some from the
+   Saved reads outlast the day, so the Saved page has some from the
    weeks before to show what it is for. Saved until she removes one. Invented,
    like today's three; no whole article (Concept 2 reads only today's in full).
    -------------------------------------------------------------------------- */
@@ -367,11 +367,11 @@ export const BRIEFING_COPY = {
   /* --- Saved reads -------------------------------------------------------- */
   savedReads: {
     heading: "Saved reads",
-    /** At the top right of the Briefing, every day (14 Oct). */
+    /** At the top right of the Briefing, every day. */
     button: "Saved",
     /** Read after Saved by screen readers. */
     count: (n: number) => (n === 0 ? ", nothing saved yet" : n === 1 ? ", 1 read" : `, ${n} reads`),
-    /** The Saved page (option B, 14 Oct). */
+    /** The Saved page. */
     title: "Saved",
     back: "Today’s Briefing",
     lead: (n: number) => `${n === 1 ? "1 read" : `${n} reads`}, newest first. They stay until you remove them.`,
@@ -392,14 +392,14 @@ export const BRIEFING_COPY = {
     publishersSaved: "Saved. Tomorrow’s reads come from these.",
     inProfile: "Change publishers in Profile",
     emailLabel: "Email me the Briefing",
-    /** On by default (Kate, 28 Oct; the brief had it off). The 8 am send is
+    /** On by default. The 8 am send is
      *  from the 8 Oct notifications sheet. */
     emailHint: "Each morning at 8 am, your time. The same three reads, with links back here.",
   },
 } as const;
 
 /* -----------------------------------------------------------------------------
-   SPARK SIGNALS (UX review, 2026-11-18)
+   SPARK SIGNALS
    Opportunities to be seen, picked for where she is going, after today's reads:
    a show to pitch, an event to speak at, a publication to write for. Drawn from
    Pitch Builder's outlets, so the two always agree. All inside her field; none

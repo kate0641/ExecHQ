@@ -10,7 +10,7 @@ export interface CloseButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonEl
 
 /**
  * The one close button for every sheet, takeover and modal: a flat X in a 44px round tap area,
- * tinted only while pressed (9 Dec; it was a raised white circle). It never sits over a picture,
+ * tinted only while pressed. It never sits over a picture,
  * so it needs no backing. Where it sits is the caller's: pass a class for placement only.
  *
  * `className` is merged so the catalogue can pass `is-hover` / `is-focus` / `is-active`, which

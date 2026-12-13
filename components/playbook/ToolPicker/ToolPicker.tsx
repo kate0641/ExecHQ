@@ -28,8 +28,7 @@ export interface ToolPickerProps {
   hrefFor: (kind: ArtifactKind) => string;
   /**
    * - `rail`: a column of four rows, each the icon, the name and what it
-   *   makes, for the column down the left of the page on web (Concept 2,
-   *   option A, 15 Oct). With a `lead`, the next step's tool is under them.
+   *   makes, for the column down the left of the page on web. With a `lead`, the next step's tool is under them.
    * - `card`: the rail's rows in one card, a hairline between them and
    *   each icon in its dawn, for the phone, so what each tool makes is
    *   said there too. With a `lead`, under them.

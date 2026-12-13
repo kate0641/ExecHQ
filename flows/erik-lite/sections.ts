@@ -2,7 +2,7 @@ import type { IconName } from "@/components/primitives/Icon";
 import { liteHref } from "./href";
 
 /**
- * Erik Lite's sections (Erik, 3 Dec): Home, then the Main Hub's five, Eric 12/2's, reworked for
+ * Erik Lite's sections: Home, then the Main Hub's five, Eric 12/2's, reworked for
  * the phone one at a time. They live on one page, Home's, picked by `?tab=`, so the menu reaches
  * them all without a new route. Home is where she lands.
  */
