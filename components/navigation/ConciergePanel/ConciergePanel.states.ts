@@ -2,7 +2,6 @@ import { createElement as h } from "react";
 import { defineComponentStates } from "@/components/types";
 import { NOT_AN_INPUT } from "@/components/not-applicable";
 import { ChatMessage } from "@/components/chat/ChatMessage";
-import { IconRow } from "@/components/navigation/IconRow";
 import { ConciergePanel } from "./ConciergePanel";
 
 const noop = () => {};
@@ -45,26 +44,6 @@ export const conciergePanelStates = defineComponentStates({
     {
       label: "Sheet, on the phone",
       props: { mode: "sheet", children: conversation, onNew: noop, onClose: noop },
-    },
-    {
-      label: "Sheet, with the places above the head",
-      description: "Once she is talking, the concept puts the way to the product's places above the advisor's head, held while the chat scrolls.",
-      props: {
-        mode: "sheet",
-        top: h(IconRow, {
-          label: "Go to",
-          items: ([["Home", "home"], ["Plan", "flag"], ["Signals", "trend-up"], ["Playbook", "pencil"], ["Briefing", "calendar"], ["Profile", "person"]] as const).map(([label, icon]) => ({
-            id: label,
-            href: "#",
-            label,
-            icon,
-            current: label === "Plan",
-          })),
-        }),
-        children: conversation,
-        onNew: noop,
-        onClose: noop,
-      },
     },
     {
       label: "Empty, a new conversation",

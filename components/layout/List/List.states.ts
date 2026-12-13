@@ -3,13 +3,9 @@ import { defineComponentStates } from "@/components/types";
 import { NOT_AN_INPUT } from "@/components/not-applicable";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
-import { LoopStatus } from "@/components/loop/LoopStatus";
-import { createRecord, markReady } from "@/lib/loop";
 import { List, type ListItemData } from "./List";
 
 const noop = () => {};
-const draft = createRecord({ id: "a", kind: "situation-brief", title: "Brief", name: "your brief", on: "2026-10-05" });
-const ready = markReady(draft, "2026-10-06");
 const more = (name: string) =>
   createElement(
     Button,
@@ -23,7 +19,7 @@ const artifacts: ListItemData[] = [
     primary: "Brief for your manager check-in",
     secondary: "Situation Brief · Last changed today · 3 versions · For: Brief your manager before Thursday’s check-in",
     icon: "document",
-    trailing: { badge: createElement(LoopStatus, { record: ready, detail: false }), actions: more("Brief for your manager check-in") },
+    trailing: { meta: "Tue, Oct 6, 2026", actions: more("Brief for your manager check-in") },
     href: "/playbook-flow/concept-3?artifact=check-in-brief",
   },
   {
@@ -31,7 +27,7 @@ const artifacts: ListItemData[] = [
     primary: "Post: How planning season decides who gets new work",
     secondary: "Thought Leadership Builder · Last changed today · 1 version · Started from today’s Briefing",
     icon: "pencil",
-    trailing: { badge: createElement(LoopStatus, { record: draft, detail: false }), actions: more("Post") },
+    trailing: { meta: "Mon, Oct 5, 2026", actions: more("Post") },
     href: "/playbook-flow/concept-3?artifact=post",
   },
   {

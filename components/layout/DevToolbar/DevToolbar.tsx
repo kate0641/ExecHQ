@@ -12,7 +12,6 @@ import {
   type RefObject,
 } from "react";
 import { ColorSwitch } from "@/components/hub/ColorSwitch";
-import { NavPicker } from "@/components/hub/NavPicker";
 import { SkyPicker, SnapshotPicker } from "@/components/hub/SnapshotPicker";
 import { CohortPicker } from "@/components/hub/CohortPicker";
 import { ViewportToggle } from "@/components/hub/ViewportToggle";
@@ -274,8 +273,7 @@ export function DevToolbar({ hubOpen, onToggleHub, hubTriggerRef }: DevToolbarPr
           <span className="u-visually-hidden">Replay the page&rsquo;s animations</span>
         </button>
 
-        {/* Signed-in pages only; both render nothing elsewhere. */}
-        <NavPicker />
+        {/* Signed-in pages only; renders nothing elsewhere. */}
         <SnapshotPicker />
         {/* Pages that draw a sky only: Home, onboarding and the Plan. */}
         <SkyPicker />

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ProfileLink } from "@/components/enterprise/ProfileLink";
-import { AppNav, AppNavSlot } from "@/components/layout/AppNav";
+import { AppNav } from "@/components/layout/AppNav";
 import { Wordmark } from "@/components/primitives/Wordmark";
 import { navForChrome, type Flow, type NavDestination } from "@/lib/manifest";
 
@@ -25,8 +25,7 @@ export interface AppChromeProps {
  *   enterprise — the separate enterprise surface (web only), with the
  *                sponsor's account menu at the right of the header
  *
- * In the `app` chrome the nav is whichever navigation concept the reviewer is
- * judging (`AppNav`). The enterprise chrome keeps its own list.
+ * The `app` chrome draws `AppNav`; the enterprise chrome keeps its own list.
  *
  * The nav sits before `main` in the DOM in every chrome. On mobile it is moved
  * to the bottom of the screen visually with flex `order`, so reading order stays
@@ -40,21 +39,17 @@ export function AppChrome({ flow, children, navConcept, nav: navOverride }: AppC
     destinations: nav,
     currentFlow: navConcept?.currentFlow ?? flow.navAs ?? flow.slug,
     label: navLabel,
-    concept: navConcept?.slug,
   };
 
   return (
     <div className={`chrome chrome--${flow.chrome}`}>
       {flow.header === false ? null : (
         <header className="chrome__header">
-          {flow.chrome === "app" ? <AppNavSlot part="headerStart" {...navProps} /> : null}
           <Wordmark
             size="md"
             suffix={flow.chrome === "enterprise" ? "Enterprise" : undefined}
           />
           {flow.chrome === "enterprise" ? <ProfileLink /> : null}
-          {flow.chrome === "app" ? <AppNavSlot part="headerCentre" {...navProps} /> : null}
-          {flow.chrome === "app" ? <AppNavSlot part="headerEnd" {...navProps} /> : null}
         </header>
       )}
 
