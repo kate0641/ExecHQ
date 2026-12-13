@@ -18001,18 +18001,19 @@ ul.ewr-tiles {
   color: var(--color-text-primary);
 }
 
-/* The count sits in the secondary disc (the rows' and the nav's gradient circle), not a pill. */
+/* The count sits in the secondary disc's gradient, not a pill. After the heading it is a note, so
+   it is smaller than the 32 disc that leads a row: 24, the pill's old height. */
 .side-panel__count {
   display: inline-grid;
   flex: none;
   place-items: center;
-  inline-size: var(--icon-secondary-size);
-  block-size: var(--icon-secondary-size);
+  inline-size: var(--space-lg);
+  block-size: var(--space-lg);
   border-radius: var(--radius-pill);
   background: var(--gradient-icon-secondary);
   color: var(--color-icon-secondary-ink);
   font-family: var(--font-body);
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
 }
