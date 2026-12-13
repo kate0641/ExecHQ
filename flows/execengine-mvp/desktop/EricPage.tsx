@@ -82,7 +82,7 @@ export function DesktopFrame() {
           and closes the menu sits at the foot of the menu, so nothing crowds the logo. */}
       <header className="mvp-desk__bar">
         <h1 className="mvp-desk__logo" id={TITLE_ID} tabIndex={-1}>
-          <Logo />
+          <Logo size="xl" />
         </h1>
         {/* Profile is her initials at the top right, as on the phone. */}
         <Link href={sectionHref("profile")} className="lite-bar__me mvp-desk__me" aria-label={ME} aria-current={section.id === "profile" ? "page" : undefined}>
