@@ -7,8 +7,6 @@ export interface StepBarProps {
   /** The screen showing now. Marked, and still pressable to reload it. */
   currentId: string;
   onSelect: (id: string) => void;
-  /** Names the landmark. Defaults to naming it as a prototype tool. */
-  label?: string;
 }
 
 /**
@@ -28,12 +26,11 @@ export function StepBar({
   items,
   currentId,
   onSelect,
-  label = "Prototype: jump to a screen",
 }: StepBarProps) {
   if (items.length === 0) return null;
 
   return (
-    <nav className="step-bar" aria-label={label}>
+    <nav className="step-bar" aria-label="Prototype: jump to a screen">
       <ol className="step-bar__list">
         {items.map((item, index) => {
           const current = item.id === currentId;

@@ -3,7 +3,6 @@
 import type { ReactNode } from "react";
 import { useSky } from "@/components/hub/SnapshotPicker/use-sky";
 import { StepActions } from "@/components/onboarding/StepActions";
-import type { ButtonVariant } from "@/components/primitives/Button";
 import { Wordmark } from "@/components/primitives/Wordmark";
 import { keepAfterComma } from "@/components/primitives/keep-after-comma";
 
@@ -15,11 +14,6 @@ export type SkyGlow = "bottom-right" | "top-right" | "bottom-left" | "top-left";
 export interface GuidePageProps {
   /** Where the user is, in words: the part of onboarding, e.g. "About you". */
   part?: string;
-  /** Their place within it, e.g. "2 of 4". */
-  position?: string;
-  /** Which part is current, 0-based, and how many there are: the segments. */
-  partIndex?: number;
-  partCount?: number;
   /** How far through onboarding she is, 0 to 1: a thin line at the top of
    *  the page, with no words. Left off the cover. */
   progress?: number;
@@ -34,21 +28,12 @@ export interface GuidePageProps {
   lede?: string;
   headingId?: string;
   children?: ReactNode;
-  /** Why this page exists, said plainly. */
-  why?: string;
-  whyLabel?: string;
   primaryLabel?: string;
   onPrimary?: () => void;
   primaryDisabled?: boolean;
-  /** `secondary` where the page's real action is in its body and the foot only
-   *  offers a way past it. */
-  primaryVariant?: ButtonVariant;
-  /** Something else at the foot, in place of the primary and secondary
-   *  actions: a set of equal choices, say. */
+  /** Something else at the foot, in place of the primary action: Back and
+   *  Next, say. */
   foot?: ReactNode;
-  /** A peer to the primary action, e.g. "Skip for now". */
-  secondaryLabel?: string;
-  onSecondary?: () => void;
   /** The opening page: no progress, the title set large. */
   cover?: boolean;
   /** An AnswerDrawer, pinned under the page. The page scrolls above it. The
@@ -59,45 +44,27 @@ export interface GuidePageProps {
   /** Something read after the page's own work is done, under its actions: the
    *  Plan's roadmap under the move, say. It scrolls with the page. */
   after?: ReactNode;
-  /** The page's main action straight under its top card, in place of a pinned
-   *  one at the foot: the stage check-in's read-back.
-   *  Any foot actions then stay in the page, unpinned. */
-  headAction?: ReactNode;
-  /** Inside the top card, under the lede: the Plan's "Where are you with
-   *  this?" while its drawer is folded. */
+  /** Inside the top card, under the lede: the Positioning Statement's map. */
   headFoot?: ReactNode;
-  /** Drawn over the top of the page: an email's notification arriving. */
-  overlay?: ReactNode;
   /** With a drawer: the question sits in its own panel of the sky Home shows at this hour (dawn, day, dusk,
    *  night), its glow in the panel's bottom-right corner. Onboarding and the Plan. */
   sky?: boolean;
   /** Which corner of the sky panel holds the glow; bottom right unless said. Onboarding moves it from question
    *  to question so the yellow heart isn't in the same place every time. */
   glow?: SkyGlow;
-  /** With the sky panel: the panel is plain navy instead of the sky, its headline lime. The Plan's moves, so
-   *  they read apart from onboarding; lime is there when yellow isn't justified. */
-  navyPanel?: boolean;
-  /** Flooded navy: headlines and section labels yellow, white cards on it. Onboarding's steps with no drawer,
-   *  so the flow alternates quiet screens with ExecEngine moments, and every Plan page,
-   *  where the top section sits in a darkest-navy card and the drawer turns stone. */
-  navy?: boolean;
   className?: string;
 }
 
 /**
  * One page of the guided onboarding. It reads like an advisor's briefing
- * rather than a form: progress is said in words, what ExecEngine has learned
- * travels with the user, and every page says why it is there in a margin
- * note, in the same place each time.
+ * rather than a form: a thin line says how far through she is, and what
+ * ExecEngine has learned travels with the user.
  *
- * With a drawer, the question and its reason stay on the page together and
- * the drawer holds only the answer.
+ * With a drawer, the question stays on the page and the drawer holds only
+ * the answer.
  */
 export function GuidePage({
   part,
-  position,
-  partIndex,
-  partCount,
   progress,
   file,
   kicker,
@@ -106,24 +73,15 @@ export function GuidePage({
   lede,
   headingId,
   children,
-  why,
-  whyLabel = "Why this matters",
   primaryLabel,
   onPrimary,
   primaryDisabled,
-  primaryVariant,
   foot,
-  secondaryLabel,
-  onSecondary,
   cover = false,
   drawer,
   after,
-  overlay,
   sky: skyPanel = false,
   glow,
-  navyPanel = false,
-  navy = false,
-  headAction,
   headFoot,
   className,
 }: GuidePageProps) {
@@ -139,29 +97,12 @@ export function GuidePage({
         <div className="guide__top">
           <p className="guide__where">
             <span className="guide__part">{part}</span>
-            {position ? <span className="guide__position"> · {position}</span> : null}
           </p>
-          {partCount ? (
-            <ol className="guide__parts" aria-hidden="true">
-              {Array.from({ length: partCount }, (_, index) => (
-                <li
-                  key={index}
-                  className={
-                    index < (partIndex ?? 0) ? "is-done" : index === partIndex ? "is-now" : undefined
-                  }
-                />
-              ))}
-            </ol>
-          ) : null}
           {file}
         </div>
       ) : null}
 
-      <header
-        className={["guide__head", inSky ? "guide__head--sky" : null, inSky && navyPanel ? "guide__head--navy-panel" : null].filter(Boolean).join(" ")}
-        data-sky={inSky && !navyPanel ? sky : undefined}
-        data-glow={inSky && !navyPanel ? glow : undefined}
-      >
+      <header className={["guide__head", inSky ? "guide__head--sky" : null].filter(Boolean).join(" ")} data-sky={inSky ? sky : undefined} data-glow={inSky ? glow : undefined}>
         {wordmark ? <Wordmark size="xl" tone={cover ? "light" : "dark"} className="guide__wordmark" /> : null}
         {kicker ? <p className="guide__kicker">{kicker}</p> : null}
         <h1 className="guide__title" id={headingId} tabIndex={-1}>
@@ -171,16 +112,7 @@ export function GuidePage({
         {headFoot ? <div className="guide__head-foot">{headFoot}</div> : null}
       </header>
 
-      {headAction ? <div className="guide__head-action">{headAction}</div> : null}
-
       {children ? <div className="guide__body">{children}</div> : null}
-
-      {why ? (
-        <aside className="guide__why" aria-label={whyLabel}>
-          <p className="guide__why-label">{whyLabel}</p>
-          <p className="guide__why-text">{keepAfterComma(why)}</p>
-        </aside>
-      ) : null}
 
       {foot ? (
         <div className="guide__actions">{foot}</div>
@@ -190,9 +122,6 @@ export function GuidePage({
           primaryLabel={primaryLabel}
           onPrimary={onPrimary}
           primaryDisabled={primaryDisabled}
-          primaryVariant={primaryVariant}
-          skipLabel={secondaryLabel}
-          onSkip={onSecondary}
         />
       ) : null}
 
@@ -200,20 +129,10 @@ export function GuidePage({
     </>
   );
 
-  const classes = ["guide", cover ? "guide--cover" : null, drawer ? "guide--drawer" : null, inSky ? "guide--sky" : null, navy ? "guide--navy" : null, headAction ? "guide--head-action" : null, className]
-    .filter(Boolean)
-    .join(" ");
-  const over = overlay ? <div className="guide__overlay">{overlay}</div> : null;
-  if (!drawer)
-    return (
-      <div className={classes}>
-        {over}
-        {page}
-      </div>
-    );
+  const classes = ["guide", cover ? "guide--cover" : null, drawer ? "guide--drawer" : null, inSky ? "guide--sky" : null, className].filter(Boolean).join(" ");
+  if (!drawer) return <div className={classes}>{page}</div>;
   return (
     <div className={classes}>
-      {over}
       <div className="guide__page">{page}</div>
       {drawer}
     </div>

@@ -27,16 +27,6 @@ export const panelStates = defineComponentStates({
       },
     },
     {
-      label: "With eyebrow and description",
-      props: {
-        eyebrow: "Sprint 3",
-        title: "Plan",
-        headingLevel: 3,
-        description: "Roadmap, action steps and plan progress in one place.",
-        children: "Panel body content sits here.",
-      },
-    },
-    {
       label: "Sunken",
       props: {
         tone: "sunken",

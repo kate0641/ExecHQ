@@ -1,25 +1,15 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { Button, type ButtonVariant } from "@/components/primitives/Button";
+import { Button } from "@/components/primitives/Button";
 
 export interface StepActionsProps {
   primaryLabel: string;
   onPrimary?: () => void;
   primaryDisabled?: boolean;
-  /** `primary` by default. `secondary` where the only action is a way past the
-   *  question — the answer itself is what moves the screen on. */
-  primaryVariant?: ButtonVariant;
   /** The skip path. Rendered at the same size and weight as the primary action,
    *  never as a link or a quiet ghost. Omit it where a step has no skip. */
   skipLabel?: string;
   onSkip?: () => void;
-  /** A quiet tertiary action, e.g. "Back". Never the skip path. */
-  backLabel?: string;
-  onBack?: () => void;
-  /** Pinned with the actions, above them: things that must stay reachable
-   *  without scrolling, like export links. */
-  lead?: ReactNode;
   className?: string;
 }
 
@@ -39,19 +29,14 @@ export function StepActions({
   primaryLabel,
   onPrimary,
   primaryDisabled = false,
-  primaryVariant = "primary",
   skipLabel,
   onSkip,
-  backLabel,
-  onBack,
-  lead,
   className,
 }: StepActionsProps) {
   return (
     <div className={["step-actions", className].filter(Boolean).join(" ")}>
-      {lead ? <div className="step-actions__lead">{lead}</div> : null}
       <div className="step-actions__row">
-        <Button variant={primaryVariant} onClick={onPrimary} disabled={primaryDisabled}>
+        <Button variant="primary" onClick={onPrimary} disabled={primaryDisabled}>
           {primaryLabel}
         </Button>
         {skipLabel ? (
@@ -60,13 +45,6 @@ export function StepActions({
           </Button>
         ) : null}
       </div>
-      {backLabel ? (
-        <div className="step-actions__back">
-          <Button variant="ghost" size="sm" onClick={onBack}>
-            {backLabel}
-          </Button>
-        </div>
-      ) : null}
     </div>
   );
 }

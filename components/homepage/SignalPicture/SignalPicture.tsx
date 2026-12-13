@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import {
   BaselineList,
@@ -21,19 +20,10 @@ export interface SignalPictureProps {
     label: string;
     title: string;
     why: string;
-    /** Where the button goes; or, without one, what it does (Presence, which opens a tab). */
-    href?: string;
+    /** What the button does: Presence opens a tab. */
     onClick?: () => void;
     actionLabel: string;
-    /** A control at the top right, beside the label (ExecEngine Lite's Dig deeper). */
-    aside?: ReactNode;
   };
-  /** The next step sits under the card, on its own, instead of inside it
-   *  (Home, where the Signal Picture is a card). */
-  nextOutside?: boolean;
-  /** The way to the full Signal Picture page, as a text link under the rows. */
-  detailHref?: string;
-  detailLabel?: string;
   /** Under the rows, before the next move: a control of the page's own (Presence's Update your
    *  numbers). */
   footer?: ReactNode;
@@ -60,88 +50,55 @@ export function SignalPicture({
   nowLabel,
   spark,
   next,
-  detailHref,
-  detailLabel,
   empty,
   footer,
   headingId,
   className,
-  nextOutside,
 }: SignalPictureProps) {
-  const nextStep = next ? (
-    <div className="account-card__try">
-      {next.aside ? (
-        <div className="account-card__try-top">
-          <span className="account-card__try-label">{next.label}</span>
-          {next.aside}
-        </div>
-      ) : (
-        <span className="account-card__try-label">{next.label}</span>
-      )}
-      <b>{next.title}</b>
-      <p>{next.why}</p>
-      {next.href ? (
-        <Link
-          href={next.href}
-          className="btn btn--secondary btn--md account-card__cta"
-        >
-          {next.actionLabel}
-          <Icon name="chevron" size={16} />
-        </Link>
-      ) : (
-        <button
-          type="button"
-          className="btn btn--secondary btn--md account-card__cta"
-          onClick={next.onClick}
-        >
-          {next.actionLabel}
-          <Icon name="chevron" size={16} />
-        </button>
-      )}
-    </div>
-  ) : null;
-
   return (
-    <>
-      <section
-        className={["card", "account-card", "signal-picture", className]
-          .filter(Boolean)
-          .join(" ")}
-        aria-labelledby={headingId}
-      >
-        <div className="account-card__top">
-          <h2 className="account-card__name" id={headingId}>
-            {name}
-          </h2>
-          {asOf && !empty ? (
-            <span className="account-card__asof">{asOf}</span>
-          ) : null}
-        </div>
-        {empty ? (
-          empty
-        ) : (
-          <>
-            {spark ? <Spark {...spark} /> : null}
-            <BaselineList
-              rows={rows}
-              thenLabel={thenLabel}
-              nowLabel={nowLabel}
-            />
-            {detailHref ? (
-              <Link
-                href={detailHref}
-                className="link link--standalone signal-picture__links"
+    <section
+      className={["card", "account-card", "signal-picture", className]
+        .filter(Boolean)
+        .join(" ")}
+      aria-labelledby={headingId}
+    >
+      <div className="account-card__top">
+        <h2 className="account-card__name" id={headingId}>
+          {name}
+        </h2>
+        {asOf && !empty ? (
+          <span className="account-card__asof">{asOf}</span>
+        ) : null}
+      </div>
+      {empty ? (
+        empty
+      ) : (
+        <>
+          {spark ? <Spark {...spark} /> : null}
+          <BaselineList
+            rows={rows}
+            thenLabel={thenLabel}
+            nowLabel={nowLabel}
+          />
+          {footer}
+          {next ? (
+            <div className="account-card__try">
+              <span className="account-card__try-label">{next.label}</span>
+              <b>{next.title}</b>
+              <p>{next.why}</p>
+              <button
+                type="button"
+                className="btn btn--secondary btn--md account-card__cta"
+                onClick={next.onClick}
               >
-                {detailLabel}
-              </Link>
-            ) : null}
-            {footer}
-            {next && !nextOutside ? nextStep : null}
-          </>
-        )}
-      </section>
-      {next && nextOutside && !empty ? nextStep : null}
-    </>
+                {next.actionLabel}
+                <Icon name="chevron" size={16} />
+              </button>
+            </div>
+          ) : null}
+        </>
+      )}
+    </section>
   );
 }
 

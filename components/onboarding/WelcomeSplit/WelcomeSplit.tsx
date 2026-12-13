@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import { Wordmark } from "@/components/primitives/Wordmark";
-import { StepActions } from "@/components/onboarding/StepActions";
 import { StepHeader } from "@/components/onboarding/StepHeader";
 
 export interface WelcomeSplitProps {
@@ -18,10 +17,6 @@ export interface WelcomeSplitProps {
   headingId?: string;
   /** The form: the email field and anything that goes with it. */
   children?: ReactNode;
-  /** The action at the foot of the sheet. Left out where the form carries its
-   *  own actions, as the sign-in does. */
-  primaryLabel?: string;
-  onPrimary?: () => void;
   /** Whatever sits at the very foot of the sheet, below the form. */
   footer?: ReactNode;
   /** On the phone, a short dark band with the wordmark alone, for the steps
@@ -53,9 +48,7 @@ export interface WelcomeSplitProps {
  *
  * On mobile the panel sits above the sheet, and the sheet's top corners round
  * over it. On tablet and web the two sit side by side, panel on the left.
- * The action stays at the foot of the sheet, in reach, with nothing below it.
- * Login uses the same welcome with no single action: its form carries its own,
- * and a privacy line sits at the foot instead.
+ * The form carries its own actions, and a privacy line sits at the foot.
  */
 export function WelcomeSplit({
   quote,
@@ -65,8 +58,6 @@ export function WelcomeSplit({
   description,
   headingId,
   children,
-  primaryLabel,
-  onPrimary,
   footer,
   compact = false,
   overlay,
@@ -97,7 +88,6 @@ export function WelcomeSplit({
           <StepHeader eyebrow={eyebrow} title={title} description={description} id={headingId} />
           {children ? <div className="welcome__form">{children}</div> : null}
         </div>
-        {primaryLabel ? <StepActions primaryLabel={primaryLabel} onPrimary={onPrimary} /> : null}
         {footer ? <div className="welcome__foot">{footer}</div> : null}
       </div>
     </div>

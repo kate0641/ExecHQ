@@ -40,14 +40,5 @@ export const stepActionsStates = defineComponentStates({
         skipLabel: "Skip and show my first move",
       },
     },
-    {
-      label: "With back",
-      description: "Back is tertiary. It is never where the skip path lives.",
-      props: {
-        primaryLabel: "Answer this",
-        skipLabel: "Skip and show my first move",
-        backLabel: "Back",
-      },
-    },
   ],
 });

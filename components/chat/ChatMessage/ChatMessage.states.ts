@@ -1,4 +1,3 @@
-import { createElement } from "react";
 import { defineComponentStates } from "@/components/types";
 import { NOT_AN_INPUT } from "@/components/not-applicable";
 import { CHAT_C2 } from "@/mock/onboarding";
@@ -19,16 +18,7 @@ export const chatMessageStates = defineComponentStates({
   variants: [
     { label: "From ExecEngine — starts a run", props: { from: "advisor", lead: true, children: CHAT_C2.direction } },
     { label: "From ExecEngine — later in a run", props: { from: "advisor", children: CHAT_C2.directionHint } },
-    { label: "From you", props: { from: "you", children: "Reach the C-suite within three years", onEdit: () => {} } },
+    { label: "From you", props: { from: "you", children: "Reach the C-suite within three years" } },
     { label: "Typing", states: ["loading"], props: { from: "advisor", lead: true, typing: true } },
-    {
-      label: "Card",
-      description: "A wider message for a read-back, a plan or a story.",
-      props: {
-        from: "advisor",
-        card: true,
-        children: createElement("p", null, "You want to reach the C-suite within three years."),
-      },
-    },
   ],
 });

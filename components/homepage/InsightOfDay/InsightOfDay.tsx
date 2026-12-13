@@ -28,7 +28,7 @@ export interface InsightOfDayProps {
   /** Inside a navy block that already carries the color (Home's top on the phone): the card
    *  draws no surface or padding of its own. */
   inset?: boolean;
-  /** The catalogue's way to show a state it cannot hold on its own. */
+  /** Catalogue only: shows a state a static page can't reach. */
   demo?: "hover" | "focus" | "active";
   className?: string;
 }

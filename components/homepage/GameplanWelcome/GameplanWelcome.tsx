@@ -23,7 +23,7 @@ export interface GameplanWelcomeProps {
   };
   /** The button at the foot: she has read it and wants to begin. */
   onStart: () => void;
-  /** The catalogue's way to show a state it cannot hold on its own. */
+  /** Catalogue only: shows a state a static page can't reach. */
   demo?: "hover" | "focus" | "active";
   className?: string;
 }

@@ -16,8 +16,6 @@ export interface StatementCardProps {
   roadLabels: { today: string; headed: string; noToday: string; noHeaded: string };
   /** Said when the role she is aiming for was suggested, not typed. */
   suggested?: string;
-  /** Edit under her sentence instead of beside the heading: the centred header on the phone. */
-  editBelow?: boolean;
   /** Catalogue only: shows Edit in a state a static page can't reach. */
   demo?: "hover" | "focus" | "active";
 }
@@ -26,7 +24,7 @@ export interface StatementCardProps {
  * Her Positioning Statement, on a navy card at the top of Presence: her sentence, then her role
  * today, an arrow, and the role she is aiming for. Edit opens the statement to change.
  */
-export function StatementCard({ heading, headingId, editLabel, onEdit, statement, today, headed, roadLabels, suggested, editBelow, demo }: StatementCardProps) {
+export function StatementCard({ heading, headingId, editLabel, onEdit, statement, today, headed, roadLabels, suggested, demo }: StatementCardProps) {
   const edit = (
     <button type="button" className={["link link--standalone north-star__edit", demo ? `is-${demo}` : null].filter(Boolean).join(" ")} onClick={onEdit}>
       {editLabel}
@@ -34,12 +32,12 @@ export function StatementCard({ heading, headingId, editLabel, onEdit, statement
     </button>
   );
   return (
-    <section className={`who-box who-box--navy north-star${editBelow ? " north-star--edit-below" : ""}`} aria-labelledby={headingId}>
+    <section className="who-box who-box--navy north-star" aria-labelledby={headingId}>
       <div className="north-star__top">
         <h3 className="who-box__heading" id={headingId}>
           {heading}
         </h3>
-        {editBelow ? null : edit}
+        {edit}
       </div>
       {statement ? (
         // Each sentence on its own line, with a paragraph's gap between: where she is, then where she's going.
@@ -51,7 +49,6 @@ export function StatementCard({ heading, headingId, editLabel, onEdit, statement
           ))}
         </p>
       ) : null}
-      {editBelow ? edit : null}
       <StatementArrow today={today} headed={headed} labels={roadLabels} />
       {suggested ? (
         <p className="who-box__detail who-box__suggested">

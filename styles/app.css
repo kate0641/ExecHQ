@@ -1020,44 +1020,8 @@ button.link {
   color: var(--color-text-inverse);
 }
 
-.panel--inverse .panel__description {
-  color: var(--color-text-inverse-muted);
-}
-
-.panel--flush {
-  padding: 0;
-}
-
-.panel__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-md);
-  flex-wrap: wrap;
-}
-
-.panel__heading {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2xs);
-  min-width: 0;
-}
-
 .panel__title {
   font-size: var(--text-lg);
-}
-
-.panel__description {
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
-  max-width: var(--content-measure);
-}
-
-.panel__actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-  flex-wrap: wrap;
 }
 
 .panel__body {
@@ -2279,17 +2243,6 @@ ul.chrome__nav-list {
   overflow-wrap: anywhere;
 }
 
-.concierge-pill__dot {
-  position: absolute;
-  top: var(--space-3xs);
-  right: var(--space-3xs);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--color-nav-dot);
-  box-shadow: 0 0 0 2px var(--color-surface);
-}
-
 .concierge-pill__mark {
   flex: none;
   color: var(--color-text-primary);
@@ -2790,13 +2743,6 @@ ul.concierge-suggest {
 
 .concierge-panel .quick-replies__chip {
   min-height: var(--button-target);
-}
-
-/* Above the advisor's head: the way to the product's places, held while the chat scrolls. */
-.concierge-panel__top {
-  flex: none;
-  padding: var(--space-xs) var(--space-lg) var(--space-sm);
-  border-bottom: var(--border-width-thin) solid var(--color-border);
 }
 
 /* One even gap between every message, his and hers: 28px, so the chat
@@ -4460,10 +4406,6 @@ ul.concierge-suggest {
   flex-direction: row;
 }
 
-.step-actions__back {
-  display: flex;
-}
-
 /* --- Welcome --- */
 /* The first screen of onboarding. A dark panel with the wordmark and one serif
    line, and a white sheet with the welcome and the ask. Full-bleed, so the
@@ -4680,30 +4622,6 @@ ul.concierge-suggest {
   margin-inline: auto;
 }
 
-/* Onboarding's code page: the email's notification over the top of the
-   page, as on Login. */
-.guide:has(> .guide__overlay) {
-  position: relative;
-}
-
-.guide__overlay {
-  position: absolute;
-  z-index: 3;
-  top: var(--space-md);
-  right: var(--space-md);
-  left: var(--space-md);
-}
-
-[data-viewport="web"] .guide__overlay:not(:where([data-viewport="mobile"] *)) {
-  left: auto;
-  width: 24rem;
-}
-
-[data-viewport="tablet"] .guide__overlay:not(:where([data-viewport="mobile"] *)) {
-  max-width: 24rem;
-  margin-inline: auto;
-}
-
 /* A class selector outranks the user agent's [hidden] rule. */
 .welcome__form [hidden] {
   display: none;
@@ -4735,9 +4653,7 @@ ul.concierge-suggest {
 }
 
 [data-viewport="tablet"] .welcome__body:not(:where([data-viewport="mobile"] *)),
-[data-viewport="tablet"] .welcome__sheet > .step-actions:not(:where([data-viewport="mobile"] *)),
-[data-viewport="web"] .welcome__body:not(:where([data-viewport="mobile"] *)),
-[data-viewport="web"] .welcome__sheet > .step-actions:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .welcome__body:not(:where([data-viewport="mobile"] *)) {
   width: 100%;
   max-width: 28rem;
 }
@@ -4799,16 +4715,6 @@ ul.concierge-suggest {
   margin-block: auto;
 }
 
-[data-viewport="tablet"] .welcome--centred.welcome--stacked .welcome__body:has(+ .step-actions):not(:where([data-viewport="mobile"] *)),
-[data-viewport="web"] .welcome--centred .welcome__body:has(+ .step-actions):not(:where([data-viewport="mobile"] *)) {
-  margin-bottom: 0;
-}
-
-[data-viewport="tablet"] .welcome--centred.welcome--stacked .welcome__sheet > .step-actions:not(:where([data-viewport="mobile"] *)),
-[data-viewport="web"] .welcome--centred .welcome__sheet > .step-actions:not(:where([data-viewport="mobile"] *)) {
-  margin-bottom: auto;
-}
-
 [data-viewport="web"] .welcome--centred .welcome__hero:not(:where([data-viewport="mobile"] *)) {
   align-items: flex-start;
   justify-content: flex-start;
@@ -4827,8 +4733,7 @@ ul.concierge-suggest {
 
 /* --- Mic button --- */
 
-.mic-button,
-.chat-composer__attach {
+.mic-button {
   flex: none;
   display: grid;
   place-items: center;
@@ -4843,8 +4748,7 @@ ul.concierge-suggest {
   transition: background-color var(--duration-fast) var(--easing-standard);
 }
 
-.mic-button:hover,
-.chat-composer__attach:hover {
+.mic-button:hover {
   background-color: var(--color-surface-hover);
 }
 
@@ -4854,8 +4758,7 @@ ul.concierge-suggest {
   color: var(--color-text-inverse);
 }
 
-.mic-button:disabled,
-.chat-composer__attach:disabled {
+.mic-button:disabled {
   color: var(--color-text-disabled);
   background-color: var(--color-surface-disabled);
   cursor: not-allowed;
@@ -5214,13 +5117,6 @@ ul.concierge-suggest {
   color: var(--color-text-secondary);
 }
 
-.notice__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-  margin-top: var(--space-2xs);
-}
-
 /* --- Assumption --- */
 
 .assumption {
@@ -5420,17 +5316,6 @@ ul.concierge-suggest {
   border-bottom-right-radius: var(--radius-xs);
 }
 
-.chat-message__edit {
-  font-family: var(--type-label-font);
-  letter-spacing: var(--type-label-tracking);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  color: var(--color-text-secondary);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-
 .chat-message__typing {
   display: inline-flex;
   align-self: flex-start;
@@ -5612,19 +5497,12 @@ ul.concierge-suggest {
   color: var(--color-text-muted);
 }
 
-.chat-composer .mic-button,
-.chat-composer .chat-composer__attach {
+.chat-composer .mic-button {
   border-color: transparent;
   background-color: transparent;
 }
 
-/* With attach at the start, the pill's inset matches at both ends. */
-.chat-composer:has(.chat-composer__attach) {
-  padding-left: var(--space-2xs);
-}
-
-.chat-composer .mic-button:hover:not(:disabled),
-.chat-composer .chat-composer__attach:hover:not(:disabled) {
+.chat-composer .mic-button:hover:not(:disabled) {
   background-color: var(--color-surface-hover);
 }
 
@@ -5681,57 +5559,6 @@ ul.concierge-suggest {
   gap: var(--space-xs);
   padding: var(--space-md) 0;
   border-bottom: var(--border-subtle);
-}
-
-/* Chips: the options break out of the segmented track into separate pills that
-   wrap. Same radios underneath, so arrow-key navigation and the group semantics
-   are unchanged — only the shape differs. */
-.toggle-group--chips .toggle-group__options {
-  display: flex;
-  flex-wrap: wrap;
-  padding: 0;
-  background-color: transparent;
-  border: 0;
-  border-radius: 0;
-  gap: var(--space-between-pills);
-}
-
-.toggle-group--chips .toggle-group__option {
-}
-
-.toggle-group--chips .toggle-group__input:checked + .toggle-group__option {
-  color: var(--color-text-on-selected);
-  background-color: var(--color-selected);
-  border-color: var(--color-selected);
-}
-
-.toggle-group--chips .toggle-group__option:hover {
-  background-color: var(--color-surface-active);
-}
-
-.toggle-group--chips .toggle-group__input:checked + .toggle-group__option:hover {
-  background-color: var(--color-selected-hover);
-}
-
-/* Pill tabs: a rounded track, the chosen view raised in white. */
-.toggle-group--pill .toggle-group__options {
-  align-self: flex-start;
-  flex-wrap: wrap;
-  padding: var(--space-3xs);
-  background-color: var(--color-surface-active);
-  border: 0;
-  border-radius: var(--radius-pill);
-}
-
-.toggle-group--pill .toggle-group__option {
-  padding: var(--space-2xs) var(--space-sm);
-  border-radius: var(--radius-pill);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-}
-
-.toggle-group--pill .toggle-group__option:hover {
-  background-color: transparent;
 }
 
 /* Chip group: a legend over pressable chips. */
@@ -5814,13 +5641,6 @@ ul.concierge-suggest {
   background-color: var(--color-surface-disabled);
   border-color: var(--color-border);
   cursor: not-allowed;
-}
-
-/* Export, pinned with the action so it is always in reach. */
-.step-actions__lead {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2xs);
 }
 
 /* --- Ending and signals --- */
@@ -6089,30 +5909,6 @@ ul.concierge-suggest {
   color: var(--color-text-primary);
 }
 
-.guide__parts {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: var(--space-xs);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.guide__parts > li {
-  height: var(--border-width-thick);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-border);
-}
-
-.guide__parts > li.is-done {
-  background-color: var(--color-text-secondary);
-}
-
-.guide__parts > li.is-now {
-  background-color: var(--color-text-primary);
-}
-
 .guide__head {
   display: flex;
   flex-direction: column;
@@ -6159,52 +5955,7 @@ ul.concierge-suggest {
   gap: var(--space-lg);
 }
 
-/* The margin note: why this page exists. It sits just above the action on
-   every page, pushed down by the free space, so it is always found in the
-   same place. */
-/* Why this matters sits on the page, not in a card, so its label is a group
-   title, then the words, with no rule beside it. */
-.guide__head-action {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.guide__why {
-  margin-top: auto;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-title-copy);
-}
-
-.guide__why-label {
-  font-family: var(--type-group-title-font);
-  font-size: var(--type-group-title-size);
-  font-weight: var(--type-group-title-weight);
-  line-height: var(--type-group-title-leading);
-  letter-spacing: var(--type-group-title-tracking);
-  text-transform: uppercase;
-  /* As dark as the copy: a title matters as much as what it names. */
-  color: var(--color-text-primary);
-}
-
-.guide__why-text {
-  font-family: var(--type-body-sm-font);
-  font-size: var(--type-body-sm-size);
-  font-weight: var(--type-body-sm-weight);
-  line-height: var(--type-body-sm-leading);
-  letter-spacing: var(--type-body-sm-tracking);
-  color: var(--color-text-primary);
-  text-wrap: pretty;
-}
-
-/* With a drawer the reason follows the question directly, instead of sinking
-   to the foot of the page and leaving a gap between them. It sits 16px under
-   the question, not the page's 24, so it clears the open drawer. */
-.guide--drawer .guide__why {
-  margin-top: calc(var(--space-md) - var(--space-lg));
-}
-
-/* A body with nothing in it takes no room, so it adds no gap above the reason. */
+/* A body with nothing in it takes no room. */
 .guide__body:empty {
   display: none;
 }
@@ -6215,20 +5966,16 @@ ul.concierge-suggest {
   margin-top: auto;
 }
 
-.guide__why + .guide__actions {
-  margin-top: 0;
-}
-
 /* In the phone's browser a guided page can be taller than the room Safari
    leaves it, so on a page with no drawer the main action
    sticks to the foot of the screen and the content scrolls behind it, as the
    wizard's does. The button is always where the thumb expects it. The
    actions carry the bottom inset, so it holds while content scrolls. */
-[data-viewport="mobile"] .guide:not(.guide--drawer, .guide--cover, .guide--head-action) {
+[data-viewport="mobile"] .guide:not(.guide--drawer, .guide--cover) {
   padding-bottom: 0;
 }
 
-[data-viewport="mobile"] .guide:not(.guide--drawer, .guide--cover, .guide--head-action) > .guide__actions {
+[data-viewport="mobile"] .guide:not(.guide--drawer, .guide--cover) > .guide__actions {
   position: sticky;
   bottom: 0;
   z-index: var(--z-sticky);
@@ -6238,41 +5985,11 @@ ul.concierge-suggest {
 }
 
 /* A card pinned at the foot (First draft's What next?) sits as far from the bottom as from the sides. */
-[data-viewport="mobile"] .guide:not(.guide--drawer, .guide--cover, .guide--head-action) > .guide__actions:has(> .card) {
+[data-viewport="mobile"] .guide:not(.guide--drawer, .guide--cover) > .guide__actions:has(> .card) {
   padding-bottom: var(--space-lg);
 }
 
-/* A navy page: onboarding's steps with no drawer (Signals, the recommendation,
-   the first draft, Done) are flooded navy, so the flow alternates quiet screens with ExecEngine moments.
-   A screen with a navy drawer stays light: the drawer is already its color. The page's tokens remap
-   to the inverse set so its words, links and focus follow; headlines and section labels are yellow,
-   the one warm thing above the action. White cards on it take the light set back. The page itself
-   carries it too, so it reads the same in the catalogue, outside the app's chrome. */
-.chrome:has(.guide--navy),
-.guide--navy {
-  --color-surface: var(--color-surface-inverse);
-  --color-text-primary: var(--color-text-inverse);
-  --color-text-secondary: var(--color-text-inverse-muted);
-  --color-text-muted: var(--color-text-inverse-muted);
-  --color-text-link: var(--color-text-inverse);
-  --color-text-label: var(--color-eyebrow-on-inverse);
-  --color-border: var(--color-border-inverse);
-  --color-border-subtle: var(--color-border-inverse);
-  --color-focus: var(--color-focus-inverse);
-  --focus-ring: var(--focus-ring-width) solid var(--color-focus-inverse);
-  --number-circle-fill: var(--number-circle-fill-on-inverse);
-  --number-circle-ink: var(--number-circle-ink-on-inverse);
-  background-color: var(--color-surface-inverse);
-  color: var(--color-text-primary);
-}
-
-.guide--navy .guide__title,
-.guide--navy .guide__why-label,
-.guide--navy .builder-next__label {
-  color: var(--color-headline-on-inverse);
-}
-
-.guide--navy :is(.recommendation, .next-steps, .point-box, .signal-list, .card, .feature-card__body, .plan-direction, .stage-checkin__thing, .agenda__body, .agenda__stage-note, .reflection-reply__fact),
+/* White cards on a navy page take the light set back. */
 .signals-page :is(.presence-clean__card, .li-picture) {
   --color-text-primary: var(--light-text-primary);
   --color-text-secondary: var(--light-text-secondary);
@@ -6288,26 +6005,14 @@ ul.concierge-suggest {
   color: var(--color-text-primary);
 }
 
-/* Folded on a phone or a tablet, the stone drawer runs to the foot of the screen and the Ask or go bar sits
-   in it, so the two read as one surface instead of stone, navy, white. Only the stage check-in still
-   folds to a peek; the move pages' drawer leaves the screen. */
-.device__screen:has(.concierge-host) .chrome__main:has(> .guide--navy.plan-guided):has(.answer-drawer.is-peek) {
-  padding-bottom: 0;
-}
-
-.device__screen:has(.guide--navy.plan-guided .answer-drawer.is-peek) .concierge-pill {
-  border-color: var(--light-border);
-}
-
-/* The Plan's move card asks the question itself, with a secondary button; its drawer folds off the screen. */
+/* Inside the top card, under the lede. */
 .guide__head-foot {
   margin-top: var(--space-md);
 }
 
 /* A choice pill on navy: the mirror of the formula. Not chosen, it is outlined in a
-   light edge with light words; chosen, it turns white with navy words. The Plan's reasons on its navy
-   page, and onboarding's answers in its navy drawer. */
-.guide--navy .guide__body .chip-group__chip,
+   light edge with light words; chosen, it turns white with navy words. Onboarding's answers in its
+   navy drawer. */
 :is([data-viewport="mobile"], [data-viewport="tablet"]) .guide.guide--sky:not(.tool-flow-questions) .answer-drawer .chip-group__chip {
   color: var(--color-text-inverse);
   background-color: transparent;
@@ -6315,12 +6020,10 @@ ul.concierge-suggest {
   --focus-ring: var(--focus-ring-width) solid var(--color-focus-inverse);
 }
 
-.guide--navy .guide__body .chip-group__chip:hover,
 :is([data-viewport="mobile"], [data-viewport="tablet"]) .guide.guide--sky:not(.tool-flow-questions) .answer-drawer .chip-group__chip:hover {
   background-color: var(--color-surface-inverse-hover);
 }
 
-.guide--navy .guide__body .chip-group__chip[aria-pressed="true"],
 :is([data-viewport="mobile"], [data-viewport="tablet"]) .guide.guide--sky:not(.tool-flow-questions) .answer-drawer .chip-group__chip[aria-pressed="true"] {
   color: var(--color-text-on-selected-inverse);
   background-color: var(--color-selected-on-inverse);
@@ -6702,10 +6405,6 @@ ul.concierge-suggest {
   color: var(--color-text-secondary);
 }
 
-.signal-picture__links {
-  align-self: flex-start;
-}
-
 .account-card__try > .account-card__try-label {
   margin-bottom: var(--space-eyebrow-title);
 }
@@ -6716,24 +6415,6 @@ ul.concierge-suggest {
 
 .account-card__try > .account-card__cta {
   margin-top: var(--space-copy-action);
-}
-
-/* The label with a control beside it at the top right. */
-.account-card__try-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  margin-bottom: calc(var(--space-eyebrow-title) - var(--space-2xs));
-  margin-top: calc(-1 * var(--space-2xs));
-}
-
-.account-card__try-top > .account-card__try-label {
-  margin-bottom: 0;
-}
-
-.account-card__try > .account-card__try-top + * {
-  margin-top: 0;
 }
 
 /* A card's own button sits right, in reach of the thumb (page recipe). */
@@ -7127,34 +6808,6 @@ ul.baseline-list__rows {
   color: var(--color-icon-default);
 }
 
-.settings-row__later {
-  font-family: var(--type-caption-font);
-  font-size: var(--type-caption-size);
-  font-weight: var(--type-caption-weight);
-  line-height: var(--type-caption-leading);
-  letter-spacing: var(--type-caption-tracking);
-  flex: none;
-  padding: var(--space-3xs) var(--space-xs);
-  border: var(--border-width-thin) dashed var(--color-border-strong);
-  border-radius: var(--radius-pill);
-  color: var(--color-text-muted);
-  white-space: nowrap;
-}
-
-.settings-row--later .settings-row__icon,
-.settings-row--later .settings-row__label {
-  color: var(--color-text-muted);
-}
-
-.settings-row--later .settings-row__label {
-  font-weight: var(--weight-regular);
-}
-
-.settings-row--danger .settings-row__icon,
-.settings-row--danger .settings-row__label {
-  color: var(--color-feedback-danger-text);
-}
-
 /* Rows and the header that open something. */
 .settings-row--open {
   cursor: pointer;
@@ -7189,17 +6842,6 @@ ul.baseline-list__rows {
 /* On the light blue fill the muted grey falls short of 4.5:1, so the line under the name darkens one step. */
 .settings-row[aria-current="true"] .settings-row__description {
   color: var(--color-text-secondary);
-}
-
-.settings-row--open:disabled {
-  cursor: not-allowed;
-}
-
-.settings-row--open:disabled .settings-row__label,
-.settings-row--open:disabled .settings-row__value,
-.settings-row--open:disabled .settings-row__icon,
-.settings-row--open:disabled .settings-row__chevron {
-  color: var(--color-text-disabled);
 }
 
 /* --- Detail panel --- */
@@ -7632,13 +7274,6 @@ ul.baseline-list__rows {
   outline-offset: var(--focus-ring-offset);
 }
 
-.provider-button:disabled {
-  border-color: var(--color-border);
-  background-color: var(--color-surface-disabled);
-  color: var(--color-text-disabled);
-  cursor: not-allowed;
-}
-
 .provider-mark {
   flex: none;
 }
@@ -7715,8 +7350,7 @@ ul.baseline-list__rows {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .login__notification .mail-notification,
-  .guide__overlay .mail-notification {
+  .login__notification .mail-notification {
     animation: notification-drop 0.35s var(--easing-standard);
   }
 }
@@ -8711,33 +8345,6 @@ ul.card-carousel__track {
   background-color: var(--color-surface-inverse);
 }
 
-/* No arrows: the dots sit centred and are the controls. Each is a 24px
-   target around its small dot (WCAG 2.5.8). */
-.card-carousel__controls--dots {
-  justify-content: center;
-}
-
-.card-carousel__dots--buttons {
-  gap: 0;
-}
-
-.card-carousel__dots--buttons button {
-  display: grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.card-carousel__dots--buttons button:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: calc(-1 * var(--space-3xs));
-  border-radius: var(--radius-pill);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .card-carousel__track {
     scroll-behavior: auto;
@@ -8797,11 +8404,6 @@ ul.card-carousel__track {
   font-variant-numeric: tabular-nums;
 }
 
-.number-field__field:disabled {
-  background-color: var(--color-surface-disabled);
-  color: var(--color-text-muted);
-}
-
 .number-field__text {
   display: flex;
   flex-direction: column;
@@ -8815,15 +8417,6 @@ ul.card-carousel__track {
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-leading);
   letter-spacing: var(--type-label-tracking);
-}
-
-.number-field__text span {
-  font-family: var(--type-caption-font);
-  font-size: var(--type-caption-size);
-  font-weight: var(--type-caption-weight);
-  line-height: var(--type-caption-leading);
-  letter-spacing: var(--type-caption-tracking);
-  color: var(--color-text-secondary);
 }
 
 /* --- ACTION STEPS (Plan, Sprint 3) --- */
@@ -9045,31 +8638,6 @@ ul.card-carousel__track {
 
 /* The compact step card, for the swiping row. */
 
-/* The swiping row: a fixed card width where there is room, and the horizon marks between the dots. */
-.card-carousel--fixed {
-  container-type: inline-size;
-  /* A size container has no width of its own, so in a parent that shrinks
-     to fit (the catalogue's stage) it would collapse. It takes the row. */
-  width: 100%;
-}
-
-@container (min-width: 36rem) {
-  .card-carousel--fixed .card-carousel__slide {
-    flex-basis: var(--card-carousel-width, 21rem);
-  }
-
-  .card-carousel--fixed .card-carousel__slide:only-child {
-    flex-basis: var(--card-carousel-width, 21rem);
-  }
-}
-
-.card-carousel__dots b {
-  width: var(--border-width-thin);
-  height: 0.75rem;
-  margin-inline: var(--space-3xs);
-  background-color: var(--color-border-strong);
-}
-
 /* --- THE AGENDA (Plan) --- */
 .agenda {
   display: flex;
@@ -9132,16 +8700,6 @@ ul.card-carousel__track {
   border-radius: var(--radius-xl);
   --sky-panel-ink: var(--color-text-primary);
   --sky-panel-soft: var(--color-text-secondary);
-}
-
-.guide__head--navy-panel {
-  --sky-panel-ink: var(--color-text-inverse);
-  --sky-panel-soft: var(--color-text-inverse);
-  background-color: var(--color-surface-inverse);
-}
-
-.guide__head--sky.guide__head--navy-panel .guide__title {
-  color: var(--color-headline-on-navy-quiet);
 }
 
 .guide__head--sky[data-glow="top-right"] {
@@ -10210,27 +9768,6 @@ ul.card-carousel__track {
   outline-offset: var(--focus-ring-offset);
 }
 
-.dropdown__trigger:disabled {
-  border-color: var(--color-border-subtle);
-  background-color: var(--color-surface-disabled);
-  color: var(--color-text-disabled);
-  cursor: not-allowed;
-}
-
-.dropdown__badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 1.25rem;
-  height: 1.25rem;
-  padding: 0 var(--space-3xs);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-text-primary);
-  font-size: var(--text-xs);
-  font-variant-numeric: tabular-nums;
-  color: var(--color-surface-raised);
-}
-
 .dropdown__chevron {
   transform: rotate(90deg);
   transition: transform var(--duration-fast) var(--easing-standard);
@@ -10240,39 +9777,7 @@ ul.card-carousel__track {
   transform: rotate(-90deg);
 }
 
-/* An account menu: the person's initials in a round button. */
-.dropdown__trigger--icon {
-  justify-content: center;
-  min-width: var(--space-lg);
-  min-height: var(--space-lg);
-  padding: 0;
-  border-color: transparent;
-  background-color: transparent;
-  color: var(--color-text-link);
-}
-
-.dropdown__trigger--icon:hover,
-.dropdown__trigger--icon.is-hover,
-.dropdown__trigger--icon.is-open {
-  background-color: var(--color-surface-hover);
-}
-
-.dropdown__trigger--avatar {
-  justify-content: center;
-  width: var(--button-target);
-  padding: 0;
-  background-color: var(--color-surface-quiet);
-  font-family: var(--font-display);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wide);
-}
-
-.dropdown__trigger--avatar:hover,
-.dropdown__trigger--avatar.is-hover {
-  background-color: var(--color-surface-quiet-hover);
-}
-
-/* The sponsor's initials, opening their profile, drawn like the account menu's button. */
+/* The sponsor's initials, opening their profile, in a round button. */
 .profile-link {
   display: inline-grid;
   place-items: center;
@@ -10344,56 +9849,25 @@ ul.card-carousel__track {
   box-shadow: var(--menu-shadow);
 }
 
-.menu--root.menu--below {
+.menu--below {
   top: calc(100% + var(--space-3xs));
 }
 
-.menu--root.menu--above {
+.menu--above {
   bottom: calc(100% + var(--space-3xs));
 }
 
-.menu--root.menu--start {
+.menu--start {
   left: 0;
 }
 
-.menu--root.menu--end {
+.menu--end {
   right: 0;
 }
 
-.dropdown--inline > .menu--root {
+.dropdown--inline > .menu {
   position: relative;
   inset: auto;
-}
-
-/* A submenu sits beside its item, its first row level with it. A submenu
-   lets its own panel overflow, so it is not clipped by the menu's scroll. */
-.menu__sub-wrap {
-  position: relative;
-}
-
-.menu--sub {
-  top: calc(-1 * var(--menu-padding));
-}
-
-.menu--sub.menu--right {
-  left: calc(100% + var(--menu-padding));
-}
-
-.menu--sub.menu--left {
-  right: calc(100% + var(--menu-padding));
-}
-
-/* No room either side (a phone): over the parent menu, just below its item,
-   indented so the parent still shows which item opened it. */
-.menu--sub.menu--over {
-  top: calc(100% - var(--menu-padding));
-  left: var(--space-lg);
-  right: calc(-1 * var(--menu-padding));
-  min-width: 0;
-}
-
-.menu:has(.menu--sub) {
-  overflow: visible;
 }
 
 /* --- Items --- */
@@ -10411,8 +9885,7 @@ ul.card-carousel__track {
   user-select: none;
 }
 
-.menu__item:hover,
-.menu__item.is-open {
+.menu__item:hover {
   background-color: var(--menu-item-hover);
 }
 
@@ -10427,16 +9900,7 @@ ul.card-carousel__track {
   background-color: var(--menu-item-active);
 }
 
-.menu__item[aria-disabled="true"] {
-  color: var(--menu-item-disabled);
-  cursor: not-allowed;
-}
-
-.menu__item[aria-disabled="true"]:hover {
-  background-color: transparent;
-}
-
-/* Every row keeps the same start: a mark (tick, dot or icon) or its room. */
+/* Every row keeps the same start: an icon or its room. */
 .menu__mark {
   display: inline-flex;
   flex: none;
@@ -10446,106 +9910,9 @@ ul.card-carousel__track {
   height: 1rem;
 }
 
-.menu__mark--radio {
-  border: var(--border-width-thin) solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
-}
-
-.menu__item[aria-checked="true"] .menu__mark--radio {
-  border-color: var(--color-text-primary);
-}
-
-.menu__dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-text-primary);
-}
-
-.menu__mark--check {
-  border: var(--border-width-thin) solid var(--color-border-strong);
-  border-radius: var(--radius-xs);
-}
-
-.menu__item[aria-checked="true"] .menu__mark--check {
-  border-color: var(--color-text-primary);
-  background-color: var(--color-text-primary);
-  color: var(--color-surface-raised);
-}
-
 .menu__label {
   flex: 1;
   min-width: 0;
-}
-
-.menu__hint {
-  flex: none;
-  font-size: var(--text-xs);
-  font-variant-numeric: tabular-nums;
-  color: var(--color-text-secondary);
-}
-
-.menu__item[aria-disabled="true"] .menu__hint {
-  color: var(--menu-item-disabled);
-}
-
-.menu__chevron {
-  flex: none;
-  color: var(--color-text-secondary);
-}
-
-.menu--left .menu__chevron {
-  transform: scaleX(-1);
-}
-
-.menu__group {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
-
-.menu__group-label {
-  display: block;
-  padding: var(--space-2xs) var(--menu-item-padding-inline) var(--space-3xs);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  color: var(--color-text-secondary);
-}
-
-/* Who is signed in, above the choices. Not a choice itself. */
-.menu__heading {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3xs);
-  padding: var(--space-xs) var(--menu-item-padding-inline) var(--space-sm);
-  margin-bottom: var(--menu-padding);
-  border-bottom: var(--border-width-thin) solid var(--menu-separator);
-}
-
-.menu__heading-title {
-  font-family: var(--font-display);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  color: var(--menu-item-text);
-}
-
-.menu__heading-detail {
-  font-size: var(--text-xs);
-  color: var(--color-text-secondary);
-}
-
-.menu__separator-wrap {
-  padding: var(--menu-padding) 0;
-}
-
-.menu__separator {
-  height: 0;
-  margin: 0;
-  border: 0;
-  border-top: var(--border-width-thin) solid var(--menu-separator);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -12543,53 +11910,6 @@ ul.who-box__bullets {
   stroke-dasharray: none;
 }
 
-/* The dates chosen, behind their weeks. */
-.weekly-trend__band {
-  fill: var(--color-surface-sunken);
-}
-
-/* In the dates: the chart's ink. Outside them: quieter, still 3:1. */
-.weekly-trend__bar--on {
-  fill: var(--color-chart-line);
-}
-
-.weekly-trend__bar--off {
-  fill: var(--color-border-strong);
-}
-
-/* This week, still going: hatched and outlined, so it reads as so far. */
-.weekly-trend__bar.is-partial {
-  stroke-width: 1.5;
-}
-
-.weekly-trend__bar--on.is-partial {
-  stroke: var(--color-chart-line);
-}
-
-.weekly-trend__bar--off.is-partial {
-  stroke: var(--color-border-strong);
-}
-
-.weekly-trend__hatch-ground {
-  fill: var(--color-surface-raised);
-}
-
-.weekly-trend__hatch {
-  stroke-width: 3;
-}
-
-.weekly-trend__hatch--on {
-  stroke: var(--color-chart-line);
-}
-
-.weekly-trend__hatch--off {
-  stroke: var(--color-border-strong);
-}
-
-.weekly-trend__bar.is-picked {
-  opacity: 0.8;
-}
-
 /* A hidden week: a short dashed stub on the base, never a small number. */
 .weekly-trend__gap {
   fill: none;
@@ -12602,16 +11922,7 @@ ul.who-box__bullets {
   font-variant-numeric: tabular-nums;
 }
 
-.weekly-trend__value--on {
-  fill: var(--color-text-primary);
-}
-
-.weekly-trend__value--off {
-  fill: var(--color-text-secondary);
-}
-
-/* Beside the crosshair, inside the plot; it flips to the left of the line
-   in the last third so it never runs off the edge. */
+/* The week picked: its dates and figure in a pill, placed over its bar below. */
 .weekly-trend__tip {
   position: absolute;
   top: var(--space-md);
@@ -12628,10 +11939,6 @@ ul.who-box__bullets {
   white-space: nowrap;
   transform: translateX(var(--space-xs));
   pointer-events: none;
-}
-
-.weekly-trend__tip[data-side="left"] {
-  transform: translateX(calc(-100% - var(--space-xs)));
 }
 
 .weekly-trend__tip strong {
@@ -12661,40 +11968,6 @@ ul.who-box__bullets {
    The tag and the note carry the meaning, not the ink. */
 .cohort-figure--filling .cohort-figure__value {
   color: var(--color-text-secondary);
-}
-
-.cohort-figure__explain {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  /* 24px: the WCAG 2.2 minimum target, so it never props the label open. */
-  width: var(--space-lg);
-  height: var(--space-lg);
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: none;
-  color: var(--color-text-secondary);
-  cursor: pointer;
-}
-
-.cohort-figure__explain:hover,
-.cohort-figure__explain.is-hover {
-  background-color: var(--color-surface-active);
-  color: var(--color-text-primary);
-}
-
-.cohort-figure__explain:active,
-.cohort-figure__explain.is-active,
-.cohort-figure__explain[aria-expanded="true"] {
-  background-color: var(--color-surface-inverse);
-  color: var(--color-text-inverse);
-}
-
-.cohort-figure__explain:focus-visible,
-.cohort-figure__explain.is-focus {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
 }
 
 .figure-popover {
@@ -13737,10 +13010,6 @@ ul.readiness-bars {
 .weekly-trend__stop--picked-top { stop-color: var(--color-trend-picked-top); }
 .weekly-trend__stop--picked-base { stop-color: var(--color-trend-picked-base); }
 
-.weekly-trend--fade .weekly-trend__bar.is-partial {
-  stroke: none;
-}
-
 .weekly-trend--fade .weekly-trend__grid {
   stroke: var(--color-border-strong);
   stroke-dasharray: 3 3;
@@ -13765,10 +13034,6 @@ ul.readiness-bars {
 
 .weekly-trend--fade .weekly-trend__bar {
   transition: filter 120ms ease;
-}
-
-.weekly-trend--fade .weekly-trend__bar.is-picked {
-  opacity: 1;
 }
 
 /* This week, already the darkest, only deepens a touch when picked. */
@@ -14707,10 +13972,6 @@ ul.sponsor-profile__points li,
   .ent-header__tools {
     display: none;
   }
-
-  .cohort-figure__explain {
-    display: none;
-  }
 }
 
 /* --- The weekly letter --- */
@@ -15191,26 +14452,6 @@ ul.letter-archive__list {
 
 /* Outline: an action on a surface yellow can't go on (light blue), or a second action that should read as
    a button but stay quiet. A navy edge and navy words. */
-/* Strong: navy with light words, where light blue would disappear (a lime
-   card); never the page's one main action, which stays yellow. */
-.btn--strong {
-  border-color: var(--color-action-strong);
-  background-color: var(--color-action-strong);
-  color: var(--color-text-on-action-strong);
-}
-
-.btn--strong:hover,
-.btn--strong.is-hover {
-  border-color: var(--color-action-strong-hover);
-  background-color: var(--color-action-strong-hover);
-}
-
-.btn--strong:active,
-.btn--strong.is-active {
-  border-color: var(--color-action-strong-active);
-  background-color: var(--color-action-strong-active);
-}
-
 /* One icon button: round, 44px; 32px inside a field (the chat composer), where the field gives the tap
    room. Carousel arrows, the stepper, Saved's remove and every close share it. */
 .card-carousel__controls > .btn,
@@ -15219,8 +14460,7 @@ ul.letter-archive__list {
 .concierge-panel__close,
 .readiness-check__close,
 .figure-popover__close,
-.mic-button,
-.chat-composer__attach {
+.mic-button {
   width: var(--icon-button-size);
   height: var(--icon-button-size);
   padding: 0;
@@ -15228,44 +14468,10 @@ ul.letter-archive__list {
 }
 
 .chat-composer .mic-button,
-.chat-composer .chat-composer__attach,
 .chat-composer__send {
   width: var(--icon-button-size-in-field);
   height: var(--icon-button-size-in-field);
   border-radius: 50%;
-}
-
-/* One segmented control: a sunken track, 36px segments, the chosen one raised. Enterprise's reporting
-   window. */
-.toggle-group--pill .toggle-group__options {
-  gap: var(--space-3xs);
-  padding: var(--space-3xs);
-  border: 0;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-segmented-track);
-}
-
-.toggle-group--pill .toggle-group__option {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--pill-height);
-  padding: 0 var(--pill-padding-inline);
-  border: 0;
-  border-radius: var(--radius-pill);
-  background-color: transparent;
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  color: var(--color-text-secondary);
-}
-
-.toggle-group--pill .toggle-group__input:checked + .toggle-group__option {
-  padding: 0 var(--pill-padding-inline);
-  border: 0;
-  background-color: var(--color-surface-raised);
-  color: var(--color-text-primary);
-  box-shadow: var(--shadow-xs);
 }
 
 /* ==========================================================================

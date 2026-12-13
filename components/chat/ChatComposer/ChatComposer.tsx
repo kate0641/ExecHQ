@@ -32,9 +32,6 @@ export interface ChatComposerProps {
   voice?: { listening: boolean; onToggle: () => void };
   /** Rests the mic while ExecEngine is writing, without hiding it. */
   micDisabled?: boolean;
-  /** Attach a file. Only offered while a file is what is being asked for, so
-   *  it appears and goes with that question rather than resting disabled. */
-  attach?: { label: string; onAttach: () => void };
   inputRef?: RefObject<HTMLTextAreaElement | null>;
   className?: string;
 }
@@ -62,7 +59,6 @@ export function ChatComposer({
   holdSend = false,
   voice,
   micDisabled = false,
-  attach,
   inputRef,
   className,
 }: ChatComposerProps) {
@@ -101,17 +97,6 @@ export function ChatComposer({
 
   return (
     <form className={["chat-composer", className].filter(Boolean).join(" ")} onSubmit={submit}>
-      {attach ? (
-        <button
-          type="button"
-          className="chat-composer__attach"
-          aria-label={attach.label}
-          onClick={attach.onAttach}
-          disabled={disabled}
-        >
-          <Icon name="attach" size={20} />
-        </button>
-      ) : null}
       <textarea
         id={id}
         aria-label={fieldLabel}

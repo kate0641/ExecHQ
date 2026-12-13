@@ -31,7 +31,7 @@ export interface LibrarySearchProps {
   /** Opens the one she picked. */
   onPick: (item: LibrarySearchItem) => void;
   copy: LibrarySearchCopy;
-  /** Opens with this typed (catalogue). */
+  /** Catalogue only: opens with this typed. */
   initial?: string;
   /** How many show at once. */
   limit?: number;

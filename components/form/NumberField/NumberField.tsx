@@ -5,25 +5,21 @@ import { useId } from "react";
 export interface NumberFieldProps {
   /** What is being counted. Always required: every control is labelled. */
   label: string;
-  /** A line under the label: what counts. */
-  hint?: string;
   /** What she has typed, kept as text so an empty tile stays empty. */
   value: string;
   onChange: (next: string) => void;
   placeholder?: string;
-  disabled?: boolean;
   /** Catalogue only: shows a state a static page can't reach. */
   demo?: "hover" | "focus";
   className?: string;
 }
 
 /**
- * A number she types, with what it counts beside it: the label and hint on the
- * left, a standard text field on the right, one width everywhere so a list of
+ * A number she types, with what it counts beside it: the label on the left, a standard text field on the right, one width everywhere so a list of
  * them lines up. In a list the rows touch: 12 above and below each box, between hairlines. Only digits (and commas) are
  * kept, and a phone shows its number pad.
  */
-export function NumberField({ label, hint, value, onChange, placeholder = "0", disabled, demo, className }: NumberFieldProps) {
+export function NumberField({ label, value, onChange, placeholder = "0", demo, className }: NumberFieldProps) {
   const id = useId();
   return (
     <div className={["number-field", className].filter(Boolean).join(" ")}>
@@ -31,7 +27,6 @@ export function NumberField({ label, hint, value, onChange, placeholder = "0", d
         <label htmlFor={id} id={`${id}-label`}>
           {label}
         </label>
-        {hint ? <span id={`${id}-hint`}>{hint}</span> : null}
       </span>
       <input
         id={id}
@@ -41,9 +36,7 @@ export function NumberField({ label, hint, value, onChange, placeholder = "0", d
         autoComplete="off"
         placeholder={placeholder}
         value={value}
-        disabled={disabled}
         aria-labelledby={`${id}-label`}
-        aria-describedby={hint ? `${id}-hint` : undefined}
         onChange={(event) => onChange(event.target.value.replace(/[^0-9,]/g, ""))}
       />
     </div>

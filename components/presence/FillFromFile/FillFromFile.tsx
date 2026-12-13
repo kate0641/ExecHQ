@@ -57,7 +57,7 @@ export interface FillFromFileProps {
     /** Updating, with every file taken out. */
     noneLeft: string;
   };
-  /** The catalogue's way to show a state it cannot hold on its own. */
+  /** Catalogue only: shows a state a static page can't reach. */
   demo?: "hover" | "focus" | "remove-hover" | "remove-focus";
   className?: string;
 }

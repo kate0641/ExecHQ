@@ -1,11 +1,9 @@
 "use client";
 
-import { useRef } from "react";
-import { FigurePopover } from "@/components/enterprise/FigurePopover";
 import { Meter } from "@/components/enterprise/Meter";
 import { Badge } from "@/components/primitives/Badge";
 import { Icon } from "@/components/primitives/Icon";
-import { ENTERPRISE_COPY, directionText, type DataPointId, type Direction, type FigureView, type Period } from "@/mock/enterprise";
+import { ENTERPRISE_COPY, directionText, type DataPointId, type Direction, type FigureView } from "@/mock/enterprise";
 
 const C = ENTERPRISE_COPY;
 
@@ -27,25 +25,11 @@ export interface CohortFigureProps {
    *  left, and the label, what it is out of and its definition read to its
    *  right, as the hero's three on the right. */
   layout?: "stack" | "row";
-  /** Opens how the figure is measured, from the info icon beside its name.
-   *  Every figure has one, so a page always passes it; the catalogue may
-   *  leave it off. */
-  onExplain?: () => void;
-  /** Whether its popover is open now. Pressing the icon again, Escape, the
-   *  popover's close button or a press outside all call `onExplain` to shut
-   *  it. */
-  explaining?: boolean;
-  /** The dates the page shows, for the popover's "Covers" line. */
-  window?: Period;
-  /** One sentence of what it counts, shown under it, so no one has to open
-   *  the icon to read the number. The icon still opens the
-   *  full definition and its source. */
+  /** One sentence of what it counts, shown under it. */
   brief?: string;
   /** Anything said about the number before its definition: the hero's key
    *  to its ring. */
   children?: React.ReactNode;
-  /** Catalogue only: shows a state a static page can't reach. */
-  demo?: "hover" | "focus" | "active";
   className?: string;
 }
 
@@ -58,8 +42,7 @@ export interface CohortFigureProps {
  * target and no color carrying meaning. The one comparison is a direction
  * since last week, in words with an arrow, never a count.
  */
-export function CohortFigure({ figure, size = "md", direction, directionLabel, meter, onExplain, explaining, window = "30d", brief, children, layout = "stack", demo, className }: CohortFigureProps) {
-  const icon = useRef<HTMLButtonElement>(null);
+export function CohortFigure({ figure, size = "md", direction, directionLabel, meter, brief, children, layout = "stack", className }: CohortFigureProps) {
   const drawn = meter && figure.state !== "suppressed" && figure.fraction !== undefined ? meter : undefined;
   const muted = figure.state === "filling";
   const classes = ["cohort-figure", `cohort-figure--${size}`, `cohort-figure--${figure.state}`, drawn ? `cohort-figure--${drawn}` : null, layout === "row" ? "cohort-figure--row" : null, className]
@@ -68,23 +51,7 @@ export function CohortFigure({ figure, size = "md", direction, directionLabel, m
 
   return (
     <div className={classes}>
-      <div className="cohort-figure__label">
-        {figure.label}
-        {onExplain || demo ? (
-          <button
-            ref={icon}
-            type="button"
-            className={["cohort-figure__explain", demo ? `is-${demo}` : null].filter(Boolean).join(" ")}
-            aria-expanded={explaining ?? false}
-            aria-label={C.definition.measured(figure.label)}
-            title={C.definition.open}
-            onClick={onExplain}
-          >
-            <Icon name="info" size={16} />
-          </button>
-        ) : null}
-        {explaining && onExplain ? <FigurePopover id={figure.id as DataPointId} window={window} onClose={onExplain} anchor={icon} /> : null}
-      </div>
+      <div className="cohort-figure__label">{figure.label}</div>
 
       {figure.state === "suppressed" ? (
         <p className="cohort-figure__hidden">

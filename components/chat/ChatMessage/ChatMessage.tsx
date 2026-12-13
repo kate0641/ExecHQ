@@ -8,14 +8,8 @@ export interface ChatMessageProps {
   /** Starts a run of ExecEngine's messages: shows the mark and the name above.
    *  The rest of the run follows without them. */
   lead?: boolean;
-  /** A wider message for a read-back, a plan or a story. */
-  card?: boolean;
   /** Shows ExecEngine is writing: three dots in place of the words. */
   typing?: boolean;
-  /** Lets the user change what they said. The conversation carries on from
-   *  there. Only on the user's own messages. */
-  onEdit?: () => void;
-  editLabel?: string;
   /** The name shown beside the mark. */
   advisorName?: string;
   className?: string;
@@ -36,10 +30,7 @@ export function ChatMessage({
   from,
   children,
   lead = false,
-  card = false,
   typing = false,
-  onEdit,
-  editLabel = "Change this answer",
   advisorName = "ExecEngine",
   className,
 }: ChatMessageProps) {
@@ -47,7 +38,6 @@ export function ChatMessage({
     "chat-message",
     `chat-message--${from}`,
     lead ? "chat-message--lead" : null,
-    card ? "chat-message--card" : null,
     className,
   ]
     .filter(Boolean)
@@ -81,11 +71,6 @@ export function ChatMessage({
         <span className="u-visually-hidden">{from === "advisor" ? `${advisorName}: ` : "You: "}</span>
         {children}
       </div>
-      {onEdit ? (
-        <button type="button" className="chat-message__edit" onClick={onEdit}>
-          {editLabel}
-        </button>
-      ) : null}
     </div>
   );
 }

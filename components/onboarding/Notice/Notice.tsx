@@ -17,8 +17,6 @@ export interface NoticeProps {
   title?: string;
   children: ReactNode;
   tone?: NoticeTone;
-  /** Actions offered by the notice, e.g. retry and carry on. */
-  actions?: ReactNode;
   /** Announces the notice politely when it appears as a result of an action.
    *  Leave off for notices that are present from the first paint. */
   live?: boolean;
@@ -43,7 +41,6 @@ export function Notice({
   title,
   children,
   tone = "info",
-  actions,
   live = false,
   className,
 }: NoticeProps) {
@@ -63,7 +60,6 @@ export function Notice({
       </p>
       {title ? <p className="notice__title">{title}</p> : null}
       <div className="notice__body">{children}</div>
-      {actions ? <div className="notice__actions">{actions}</div> : null}
     </Wrapper>
   );
 }

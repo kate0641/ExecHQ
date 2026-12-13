@@ -33,16 +33,5 @@ export const chatComposerStates = defineComponentStates({
       description: "The advisor's sheet while he replies: the box looks as usual and takes typing; only send rests.",
       props: { value: "What about next week?", onChange: noop, onSend: noop, holdSend: true },
     },
-    {
-      label: "With attach",
-      description: "Only while a file is being asked for: the LinkedIn spreadsheet.",
-      props: {
-        value: "",
-        onChange: noop,
-        onSend: noop,
-        voice: { listening: false, onToggle: noop },
-        attach: { label: CHAT_C2.signals.attach, onAttach: noop },
-      },
-    },
   ],
 });

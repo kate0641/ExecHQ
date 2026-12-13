@@ -16,6 +16,7 @@ export const providerButtonsStates = defineComponentStates({
     loading: "The provider's own window takes over; this page has nothing to wait for.",
     error: "A provider that fails reports it in its own window.",
     empty: "Always offers both.",
+    disabled: "Both ways in are always open.",
     filled: NOT_AN_INPUT,
     "long text": "Provider names are fixed and short.",
   },
@@ -24,6 +25,5 @@ export const providerButtonsStates = defineComponentStates({
     { label: "Hover", props: { onChoose, buttonClassName: "is-hover" } },
     { label: "Focus", props: { onChoose, buttonClassName: "is-focus" } },
     { label: "Active", props: { onChoose, buttonClassName: "is-active" } },
-    { label: "Disabled", props: { onChoose, disabled: true } },
   ],
 });

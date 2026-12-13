@@ -43,7 +43,6 @@ export const statementCardStates = defineComponentStates({
         headed: "Chief Marketing Officer, Global",
       },
     },
-    { label: "Edit under the statement", description: "The phone's Presence header: everything centred, Edit under her sentence.", props: { ...base, editBelow: true } },
     { label: "Edit — hover", props: { ...base, demo: "hover" } },
     { label: "Edit — focus", props: { ...base, demo: "focus" } },
   ],

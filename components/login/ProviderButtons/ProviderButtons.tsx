@@ -5,7 +5,6 @@ export interface ProviderButtonsProps {
   onChoose: (provider: Provider) => void;
   /** Catalogue only: `is-hover`, `is-focus`, `is-active` on each button. */
   buttonClassName?: string;
-  disabled?: boolean;
 }
 
 const PROVIDERS: Provider[] = ["google", "apple"];
@@ -39,7 +38,7 @@ function Mark({ provider }: { provider: Provider }) {
  * full-width button with the mark and "Continue with …". Google's dark theme
  * in Google Sans with the four-color G; Apple's black in the system font.
  */
-export function ProviderButtons({ onChoose, buttonClassName, disabled }: ProviderButtonsProps) {
+export function ProviderButtons({ onChoose, buttonClassName }: ProviderButtonsProps) {
   const names = LOGIN_COPY.signIn.providers;
   return (
     <div className="provider-buttons">
@@ -56,7 +55,6 @@ export function ProviderButtons({ onChoose, buttonClassName, disabled }: Provide
             .filter(Boolean)
             .join(" ")}
           onClick={() => onChoose(p)}
-          disabled={disabled}
         >
           <Mark provider={p} />
           <span>{LOGIN_COPY.signIn.providerLabel(names[p])}</span>
