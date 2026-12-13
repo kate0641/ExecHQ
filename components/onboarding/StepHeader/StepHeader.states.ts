@@ -6,7 +6,7 @@ export const stepHeaderStates = defineComponentStates({
   name: "StepHeader",
   group: "layout",
   status: "draft",
-  flows: ["onboarding"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "The top of an onboarding step. The heading carries tabIndex -1 so a concept can move focus to it on a step change, which is how focus is never left on a control that has just been replaced.",
   component: StepHeader,

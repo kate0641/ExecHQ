@@ -15,7 +15,7 @@ export const sparkStates = defineComponentStates({
   name: "Spark",
   group: "cards",
   status: "draft",
-  flows: ["homepage"],
+  flows: ["execengine-mvp"],
   description:
     "A small note at the top of the signals section when something she can see has moved, such as a podcast or a talk she added. It names the thing and says so warmly, but never that her work caused it, and there are no streaks. Home shows only the newest, dismissed for good in one press; the word before the source takes turns (Great job!, Nice one!, Well done!). Data stubbed until the Signal Picture in Sprint 3.",
   component: Spark,

@@ -15,7 +15,7 @@ export const guidePageStates = defineComponentStates({
   name: "GuidePage",
   group: "layout",
   status: "draft",
-  flows: ["onboarding"],
+  flows: ["execengine-mvp"],
   description:
     "One page of Concept 3, the guided onboarding: a thin progress line with no words, what ExecEngine knows so far, the page, and a margin note saying why it is there. With an answer drawer, the question and its reason stay on the page and the drawer holds only the answer.",
   component: GuidePage,

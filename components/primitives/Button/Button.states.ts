@@ -6,7 +6,7 @@ export const buttonStates = defineComponentStates({
   name: "Button",
   group: "primitives",
   status: "draft",
-  flows: [],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "Primary action control. Primary carries the single most important action on a surface; secondary and ghost step back from it. Danger is kept for confirming something that cannot be undone.",
   component: Button,

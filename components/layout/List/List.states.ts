@@ -44,7 +44,7 @@ export const listStates = defineComponentStates({
   name: "List",
   group: "layout",
   status: "draft",
-  flows: ["playbook"],
+  flows: ["execengine-mvp"],
   description:
     "Rows with the name and a second line under it where there is one, a leading icon, and trailing badges, metadata or actions, with full dividers or none. A row with a link opens from it, the whole row the target. Spacing, dividers and type from the LISTS tokens.",
   component: List,

@@ -12,7 +12,7 @@ export const settingsGroupStates = defineComponentStates({
   name: "SettingsGroup",
   group: "cards",
   status: "draft",
-  flows: ["profile"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "A labelled card of SettingsRows. The label is a real heading, so the profile's outline reads as its groups.",
   component: SettingsGroup,

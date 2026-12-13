@@ -11,7 +11,7 @@ export const toggleGroupStates = defineComponentStates({
   name: "ToggleGroup",
   group: "form controls",
   status: "draft",
-  flows: [],
+  flows: ["execengine-mvp"],
   description:
     "Single-select segmented control built on native radio inputs, so arrow-key navigation and screen-reader semantics come from the platform. Used by the viewport toggle.",
   component: ToggleGroup,

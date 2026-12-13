@@ -11,7 +11,7 @@ export const deletionDetailStates = defineComponentStates({
   group: "cards",
   feature: "Profile",
   status: "draft",
-  flows: ["profile"],
+  flows: ["execengine-mvp"],
   description:
     "Deleting the account: exactly what goes, read from the account as it is, with a way to take a copy first and no guilt language. Assumes deletion is immediate.",
   component: DeletionDetail,

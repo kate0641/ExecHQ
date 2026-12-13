@@ -8,7 +8,7 @@ export const conciergePillStates = defineComponentStates({
   name: "ConciergePill",
   group: "navigation",
   status: "draft",
-  flows: ["navigation"],
+  flows: ["admin-mvp"],
   description:
     "Navigation Concept 1's way in: where you are, and “Ask or go”. It opens the advisor. Floating above the foot of the screen on phone, tablet and web.",
   component: ConciergePill,

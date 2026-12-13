@@ -7,7 +7,7 @@ export const libraryEmptyStates = defineComponentStates({
   group: "feedback",
   feature: "Playbook",
   status: "draft",
-  flows: ["playbook"],
+  flows: ["execengine-mvp"],
   description:
     "The library with nothing in it, which only someone who left onboarding before saving sees: anyone who finished has their statement there. It points to her first action step, never to a blank page.",
   component: LibraryEmpty,

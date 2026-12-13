@@ -9,7 +9,7 @@ export const settingsRowStates = defineComponentStates({
   name: "SettingsRow",
   group: "cards",
   status: "draft",
-  flows: ["profile"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "One row of a SettingsGroup. Opens a detail (a sheet on mobile and tablet, the detail pane on web), goes to a page, shows a value, holds a Switch, or marks a setting that comes later.",
   component: SettingsRow,

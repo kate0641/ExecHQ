@@ -10,7 +10,7 @@ export const figurePopoverStates = defineComponentStates({
   group: "cards",
   feature: "Admin",
   status: "draft",
-  flows: ["enterprise"],
+  flows: ["admin-mvp"],
   description:
     "How a dashboard figure is measured, opened from the info icon beside its name: the figure's name, one sentence of what it measures, its source and the window it covers. Floats beside the icon, flips to stay on screen, and closes on Escape, a press outside or its close button.",
   component: FigurePopover,

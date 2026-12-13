@@ -7,7 +7,7 @@ export const selectStates = defineComponentStates({
   name: "Select",
   group: "form controls",
   status: "draft",
-  flows: ["playbook"],
+  flows: ["execengine-mvp"],
   description:
     "A drop-down of choices on the platform's own select, dressed as the text field. First used for the Pitch Builder's theme, tone, format and audience in Growth Advisor (Eric 12/2).",
   component: Select,

@@ -8,7 +8,7 @@ export const chatMessageStates = defineComponentStates({
   name: "ChatMessage",
   group: "cards",
   status: "draft",
-  flows: ["onboarding"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "One message in Concept 2's conversation. ExecEngine's words are uncontained, on the page at full width, with the mark and name at the start of each run. The user's sit right as dark bubbles and can carry a “Change this answer” link. Typing shows three dots, hidden from screen readers because the message itself is announced when it lands.",
   component: ChatMessage,

@@ -11,7 +11,7 @@ export const notificationsDetailStates = defineComponentStates({
   group: "cards",
   feature: "Profile",
   status: "draft",
-  flows: ["profile"],
+  flows: ["execengine-mvp"],
   description:
     "The only notifications there are: email, one switch for the plan and one for the Daily Briefing. ExecEngine is a website, so nothing else can reach her. Each takes effect at once.",
   component: NotificationsDetail,

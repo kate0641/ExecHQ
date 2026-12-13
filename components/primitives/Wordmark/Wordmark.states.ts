@@ -6,7 +6,7 @@ export const wordmarkStates = defineComponentStates({
   name: "Wordmark",
   group: "primitives",
   status: "draft",
-  flows: ["onboarding"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "The ExecEngine logo as the product shows it, with an optional product line after it. Every appearance of the mark goes through this component. Dark on stone and blue 100, light on any dark surface.",
   component: Wordmark,

@@ -69,15 +69,9 @@ const SETTINGS = [
  *  most roles at once. */
 const PREVIEW: { id: string; variant?: string }[] = [
   { id: "welcomesplit", variant: "Default" },
-  { id: "privacysplash", variant: "Default" },
   { id: "stepheader", variant: "With supporting sentence" },
-  { id: "nextstepcard" },
   { id: "entrylink", variant: "Today’s Briefing" },
   { id: "entrylink", variant: "A draft to pick up" },
-  { id: "briefingcard" },
-  { id: "accountcard" },
-  { id: "stagetrack" },
-  { id: "profileheader" },
   { id: "settingsgroup" },
   { id: "notice" },
   { id: "input" },

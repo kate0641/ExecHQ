@@ -65,8 +65,8 @@ export default function PlaygroundPage() {
       {/* Every screen of a flow at once: the page and each sheet and end
           state, so nothing is missed in a review. */}
       {FLOW_SCREENS.map((entry) => (
-        <section key={entry.flow} className="hub__section" aria-labelledby={`screens-${entry.flow}`}>
-          <h2 className="hub__section-title" id={`screens-${entry.flow}`}>
+        <section key={`${entry.flow}-${entry.concept}`} className="hub__section" aria-labelledby={`screens-${entry.flow}-${entry.concept}`}>
+          <h2 className="hub__section-title" id={`screens-${entry.flow}-${entry.concept}`}>
             Every screen: {entry.title}
           </h2>
           <ScreenFrames {...entry} />

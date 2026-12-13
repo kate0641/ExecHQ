@@ -9,7 +9,7 @@ export const accountPickerStates = defineComponentStates({
   name: "AccountPicker",
   group: "cards",
   status: "draft",
-  flows: ["login"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "Stands in for Google's or Apple's own account picker, offering the matching account beside a work account or a hidden relay address.",
   component: AccountPicker,

@@ -8,7 +8,7 @@ export const quickRepliesStates = defineComponentStates({
   name: "QuickReplies",
   group: "form controls",
   status: "draft",
-  flows: ["onboarding"],
+  flows: ["execengine-mvp"],
   description:
     "Tap-to-answer chips above the chat composer. Choosing one sends it as the user's message. A way past the question is styled quieter than the answers; in a pick-several question the chips are toggles.",
   component: QuickReplies,

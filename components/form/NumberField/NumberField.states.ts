@@ -8,7 +8,7 @@ export const numberFieldStates = defineComponentStates({
   name: "NumberField",
   group: "form controls",
   status: "draft",
-  flows: ["homepage"],
+  flows: ["execengine-mvp"],
   description:
     "A number she types, with what it counts beside it: label and hint on the left, a short standard text field on the right. Used for the Signal Picture's starting numbers on Home.",
   component: NumberField,

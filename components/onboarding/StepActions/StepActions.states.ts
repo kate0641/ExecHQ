@@ -6,7 +6,7 @@ export const stepActionsStates = defineComponentStates({
   name: "StepActions",
   group: "layout",
   status: "draft",
-  flows: ["onboarding"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "Primary action and skip path as peers — same size, same row, equal width. Skip is secondary rather than ghost on purpose: a ghost button would visually demote the exact path the brief says must read as legitimate. Skip is second in the DOM so the primary is reached first by keyboard.",
   component: StepActions,

@@ -8,7 +8,7 @@ export const providerButtonsStates = defineComponentStates({
   name: "ProviderButtons",
   group: "form controls",
   status: "draft",
-  flows: ["login"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "Google and Apple as full-width buttons in the traditional form: the mark and “Continue with …”. Each follows its maker's guidelines exactly: Google's dark theme in Google Sans with the standard four-colour G, and Apple's black style with the logo and words in white.",
   component: ProviderButtons,

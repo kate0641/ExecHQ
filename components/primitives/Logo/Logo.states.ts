@@ -6,7 +6,7 @@ export const logoStates = defineComponentStates({
   name: "Logo",
   group: "primitives",
   status: "draft",
-  flows: [],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "The ExecEngine logo, in two versions. Dark (gold and navy) sits on stone and blue 100; light (bright yellow and light blue) sits on any dark color. The Wordmark places it in the product.",
   component: Logo,

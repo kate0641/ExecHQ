@@ -12,7 +12,7 @@ export const versionHistoryStates = defineComponentStates({
   group: "navigation",
   feature: "Playbook",
   status: "draft",
-  flows: ["playbook-flow"],
+  flows: ["execengine-mvp"],
   description:
     "Every version of a draft, saved as she goes, newest first: what made it and when. She can view any, and bring one back, which saves it as a new version so nothing is lost.",
   component: VersionHistory,

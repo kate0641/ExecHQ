@@ -12,7 +12,7 @@ export const signInEmailStates = defineComponentStates({
   name: "SignInEmail",
   group: "cards",
   status: "draft",
-  flows: ["login", "onboarding"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "The sign-in email drawn as a message in a mail app: neutral subject and the one-time code. No button: she types the code into ExecEngine.",
   component: SignInEmail,

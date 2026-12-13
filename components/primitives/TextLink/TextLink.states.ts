@@ -6,7 +6,7 @@ export const textLinkStates = defineComponentStates({
   name: "TextLink",
   group: "primitives",
   status: "draft",
-  flows: [],
+  flows: ["execengine-mvp"],
   description:
     "Link. Underlined by default so it is identifiable without color; `quiet` drops the underline for dense lists where the surrounding structure already reads as navigation.",
   component: TextLink,

@@ -13,7 +13,7 @@ export const welcomeSplitStates = defineComponentStates({
   name: "WelcomeSplit",
   group: "layout",
   status: "draft",
-  flows: ["onboarding", "login", "sponsor-login"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "The onboarding and login welcome: a dark panel with the wordmark and one serif line, over (mobile) or beside (tablet, web) a white sheet with the welcome, the email field and the action. The screen that uses it switches the device status bar to the inverse tone so the dark panel runs to the top edge.",
   component: WelcomeSplit,

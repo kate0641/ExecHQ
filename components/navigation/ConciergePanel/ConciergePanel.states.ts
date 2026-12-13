@@ -27,7 +27,7 @@ export const conciergePanelStates = defineComponentStates({
   name: "ConciergePanel",
   group: "navigation",
   status: "draft",
-  flows: ["navigation"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "The frame of Navigation Concept 1's advisor: an optional row above (the way to the product's places, once she is talking), his name, the conversation, and the composer. A sheet over the phone; a centred card on tablet and web, which the pill grows into.",
   component: ConciergePanel,
