@@ -17900,12 +17900,25 @@ ul.ewr-tiles {
 }
 
 /* Your Next Moves on the left, four cards two by two, and Upcoming and Awaiting Feedback in a
-   panel at the right. */
+   panel at the right. The heading takes the first row; the panel starts in the second, so its
+   top lines up with the top of the cards. */
 .ehome-desk-body {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr);
+  grid-template-rows: auto auto;
   align-items: start;
-  gap: var(--space-xl);
+  column-gap: var(--space-xl);
+}
+
+.ehome-desk-body > .ehome__moves {
+  grid-row: 1 / span 2;
+  display: grid;
+  grid-template-rows: subgrid;
+}
+
+.ehome-desk-body > .ehome-desk-side {
+  grid-column: 2;
+  grid-row: 2;
 }
 
 .ehome-desk-moves {
