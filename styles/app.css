@@ -17916,9 +17916,16 @@ ul.ewr-tiles {
   grid-template-rows: subgrid;
 }
 
+/* The panel runs to the bottom of the last card, however many moves there are; its content stays
+   at the top. If the panel holds more than the cards, it runs longer and the cards keep their size. */
 .ehome-desk-body > .ehome-desk-side {
   grid-column: 2;
   grid-row: 2;
+  align-self: stretch;
+}
+
+.ehome-desk-body > .ehome__moves > .ehome-desk-moves {
+  align-self: start;
 }
 
 .ehome-desk-moves {
