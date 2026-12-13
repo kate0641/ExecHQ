@@ -20721,118 +20721,6 @@ body > .success-toast--fly {
   flex: 1 1 auto;
 }
 
-.mvp-presence .presence-head > h1 {
-  align-self: stretch;
-  margin: calc(var(--space-screen-top) * -2) calc(var(--space-screen-side) * -1) 0;
-  padding: calc(var(--space-screen-top) * 1.5) var(--space-screen-side) var(--space-lg);
-  background-color: var(--color-surface-inverse);
-  color: var(--color-accent-on-inverse);
-}
-
-/* The statement in a navy card (9 Dec), the page's one Strong card: her sentence and where she's
-   headed in yellow, her role today and Edit in the light words, the eyebrows in the sky step. */
-.mvp-presence .presence-head > .who-box--navy.north-star {
-  padding: var(--space-lg) var(--space-card-padding);
-  border-radius: var(--radius-card);
-  background: var(--color-surface-inverse);
-  color: var(--color-text-inverse);
-}
-
-.mvp-presence .presence-head .north-star :is(.who-box__heading, .who-box__label),
-.mvp-presence .presence-head .north-star__end > .who-box__label {
-  color: var(--color-eyebrow-on-inverse);
-}
-
-.mvp-presence .presence-head .north-star .ns-statement {
-  color: var(--color-headline-on-inverse);
-}
-
-.mvp-presence .presence-head .north-star .ns-arrow__icon {
-  color: var(--color-text-inverse-muted);
-}
-
-.mvp-presence .presence-head .north-star .link,
-.mvp-presence .presence-head .north-star .link:visited {
-  color: var(--color-text-inverse);
-}
-
-.mvp-presence .presence-head .north-star .link:focus-visible {
-  outline-color: var(--color-focus-inverse);
-}
-
-/* The Presence header centred (9 Dec): the title, the statement's eyebrow, her sentence, Edit under
-   it, and the road from her role today to where she's headed, all on the page's centre line. */
-.mvp-presence .presence-head {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-  grid-column: 1 / -1;
-  align-items: center;
-  text-align: center;
-}
-
-.mvp-presence .presence-head > .north-star {
-  align-items: center;
-  align-self: stretch;
-}
-
-/* Edit sits the card's own gap under her sentence, the same as the eyebrow above it. */
-.mvp-presence .presence-head .north-star__edit {
-  margin-block-start: 0;
-}
-
-.mvp-presence .presence-head .ns-arrow {
-  align-self: stretch;
-}
-
-.mvp-presence .presence-head .north-star__end {
-  align-items: center;
-  text-align: center;
-}
-
-/* The title stays at the left, as on Insights and the Workshop; only the statement is centred. */
-.mvp-presence .presence-head > h1 {
-  text-align: start;
-}
-
-/* Her role today over where she's headed, the arrow pointing down between them (9 Dec). */
-.mvp-presence .presence-head .ns-arrow {
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-xs);
-}
-
-.mvp-presence .presence-head .ns-arrow__icon {
-  margin: 0;
-  transform: rotate(90deg);
-}
-
-/* Edit belongs to the statement: a group's gap below it before the road starts. */
-.mvp-presence .presence-head .north-star__edit {
-  margin-block-end: var(--space-xs);
-}
-
-/* A hairline between her sentence and the road from today to where she's headed; the arrow at
-   the small icon size so the two roles lead (9 Dec). */
-.mvp-presence .presence-head .ns-arrow {
-  padding-block-start: var(--space-lg);
-  border-block-start: var(--border-width-thin) solid var(--color-border-inverse);
-}
-
-.mvp-presence .presence-head .north-star__edit {
-  margin-block-end: 0;
-}
-
-.mvp-presence .presence-head .ns-arrow__icon svg {
-  width: var(--space-md);
-  height: var(--space-md);
-}
-
-/* Where she's headed at the same size as her role today (9 Dec). */
-.mvp-presence .presence-head .north-star__role--to {
-  font-size: inherit;
-}
-
 /* Every card has an edge (9 Dec): neutral cards already carry the stone outline, so the blue cards
    take the same thin line one step darker than their fill. */
 :is(.home-card, .ework__pane, .fill-file:not(.eric-presence--mvp .fill-file), .eprof--mvp .eprof__pointer) {
@@ -21266,23 +21154,101 @@ ol.who-box__numbered {
   align-self: center;
 }
 
-/* --- PRESENCE: THE ROLES AS A QUIET FOOTER (9 Dec) ---
-   Her statement leads; her role today and where she's headed sit under Edit as one quiet line,
-   "Senior Director, Campaigns → VP of Marketing": the data behind the sentence, not a second
-   headline. The two labels stay for screen readers only. */
+/* --- PRESENCE HEADER (phone) ---
+   The page title in a navy band, then the Positioning Statement card: eyebrow and Edit, her
+   statement, a hairline, and her roles stacked (pin, arrow, flag). */
+.mvp-presence .presence-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  grid-column: 1 / -1;
+  align-items: center;
+  text-align: center;
+}
+
+.mvp-presence .presence-head > h1 {
+  align-self: stretch;
+  margin: calc(var(--space-screen-top) * -2) calc(var(--space-screen-side) * -1) 0;
+  padding: calc(var(--space-screen-top) * 1.5) var(--space-screen-side) var(--space-lg);
+  background-color: var(--color-surface-inverse);
+  color: var(--color-accent-on-inverse);
+  text-align: start;
+}
+
+.mvp-presence .presence-head > .who-box--navy.north-star {
+  padding: var(--space-lg) var(--space-card-padding);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+}
+
+.mvp-presence .presence-head > .north-star {
+  align-items: stretch;
+  align-self: stretch;
+  text-align: start;
+}
+
+.mvp-presence .presence-head .north-star__top {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mvp-presence .presence-head .north-star .who-box__heading {
+  color: var(--color-eyebrow-on-inverse);
+}
+
+.mvp-presence .presence-head .north-star__edit {
+  margin-block: 0;
+}
+
+.mvp-presence .presence-head .north-star .link,
+.mvp-presence .presence-head .north-star .link:visited {
+  color: var(--color-text-inverse);
+}
+
+.mvp-presence .presence-head .north-star .link:focus-visible {
+  outline-color: var(--color-focus-inverse);
+}
+
+/* Her statement: where she is now on the Body role in white, where she's going in the serif in yellow. */
+.mvp-presence .presence-head .north-star .ns-statement {
+  color: var(--color-headline-on-inverse);
+}
+
+.mvp-presence .presence-head .north-star .ns-statement__line {
+  color: var(--color-text-inverse);
+}
+
+.mvp-presence .presence-head .north-star .ns-statement__line--ahead {
+  color: var(--color-headline-on-inverse);
+}
+
+.mvp-presence .presence-head .north-star .ns-statement__line:not(.ns-statement__line--ahead) {
+  font-family: var(--type-body-font);
+  font-size: var(--type-body-size);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-leading);
+  letter-spacing: var(--type-body-tracking);
+}
+
+/* Her roles under a hairline: each row as tall as its 16px icon, so the three sit 8 apart. The two
+   labels are for screen readers only. */
 .mvp-presence .presence-head .ns-arrow {
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  gap: 0 var(--space-xs);
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  align-self: stretch;
+  gap: var(--space-xs);
   padding-block-start: var(--space-md);
+  border-block-start: var(--border-width-thin) solid var(--color-border-inverse);
 }
 
 .mvp-presence .presence-head .ns-arrow > .north-star__end {
-  display: inline;
+  display: flex;
   flex: none;
+  align-items: center;
   max-inline-size: 100%;
+  text-align: start;
 }
 
 .mvp-presence .presence-head .north-star__end > .who-box__label {
@@ -21296,7 +21262,6 @@ ol.who-box__numbered {
 }
 
 .mvp-presence .presence-head .north-star .north-star__role,
-.mvp-presence .presence-head .north-star .north-star__role--to,
 .mvp-presence .presence-head .north-star__end > .who-box__detail {
   font-family: var(--font-body);
   font-size: var(--text-sm);
@@ -21305,69 +21270,21 @@ ol.who-box__numbered {
   color: var(--color-text-inverse-muted);
 }
 
-.mvp-presence .presence-head .north-star :is(.north-star__role, .north-star__role--to) {
+.mvp-presence .presence-head .north-star .north-star__role {
+  line-height: var(--space-md);
   color: var(--color-callout-text-on-inverse);
 }
 
 .mvp-presence .presence-head .ns-arrow__icon {
-  align-self: center;
-  transform: none;
-}
-
-/* The roles stacked, pin row, arrow, flag row (10 Dec): each row the height of its 16px icon, so the
-   three sit an even 8 apart, measured to the icons and the letters alike. */
-.mvp-presence .presence-head .ns-arrow .north-star__role {
-  line-height: var(--space-md);
-}
-
-/* --- PRESENCE STATEMENT CARD, LEFT-ALIGNED (9 Dec) ---
-   The card reads as writing, left-aligned: Edit at the top right on the eyebrow's line (the page
-   recipe's place for a card's action), her statement, then her roles stacked under the hairline,
-   role today, a down arrow, where she's headed, so long titles wrap without losing the arrow.
-   Where she is now in white; from "Now I'm ready…" on, the yellow highlight: where she's going. */
-.mvp-presence .presence-head > .north-star {
-  align-items: stretch;
-  text-align: start;
-}
-
-.mvp-presence .presence-head .north-star__top {
-  justify-content: space-between;
-  align-items: center;
-}
-
-.mvp-presence .presence-head .north-star .ns-statement__line {
-  color: var(--color-text-inverse);
-}
-
-.mvp-presence .presence-head .north-star .ns-statement__line--ahead {
-  color: var(--color-headline-on-inverse);
-}
-
-.mvp-presence .presence-head .ns-arrow {
-  flex-direction: column;
-  flex-wrap: nowrap;
-  align-items: flex-start;
-  gap: var(--space-xs);
-}
-
-.mvp-presence .presence-head .ns-arrow > .north-star__end {
-  display: flex;
-  text-align: start;
-}
-
-.mvp-presence .presence-head .ns-arrow__icon {
   align-self: flex-start;
+  margin: 0;
+  color: var(--color-text-inverse-muted);
   transform: rotate(90deg);
 }
 
-/* Where she is now on the Body role, plain, as the lead-in; the serif and the yellow are kept for
-   where she's going, the line that matters most (9 Dec). */
-.mvp-presence .presence-head .north-star .ns-statement__line:not(.ns-statement__line--ahead) {
-  font-family: var(--type-body-font);
-  font-size: var(--type-body-size);
-  font-weight: var(--type-body-weight);
-  line-height: var(--type-body-leading);
-  letter-spacing: var(--type-body-tracking);
+.mvp-presence .presence-head .ns-arrow__icon svg {
+  width: var(--space-md);
+  height: var(--space-md);
 }
 
 /* --- LEADERSHIP IMPACT (9 Dec) ---
