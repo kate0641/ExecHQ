@@ -20308,8 +20308,9 @@ ol.who-box__numbered {
   align-items: stretch;
 }
 
+/* The title at the large card title's size (18), a step above the line under it (14). */
 .page-note--win .page-note__title {
-  font-size: var(--type-body-size);
+  font-size: var(--text-lg);
   line-height: var(--leading-snug);
 }
 
