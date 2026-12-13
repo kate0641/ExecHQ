@@ -17887,8 +17887,13 @@ ul.ewr-tiles {
   margin-inline-start: calc(var(--border-width-thin) + var(--space-xs) - (var(--button-target) - 2.5rem) / 2);
 }
 
+/* Her initials, one step up on the desktop: 40, the size of the menu's section discs (32 on the
+   phone), with the type one step up to match. */
 .mvp-desk__me {
   margin: 0 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: var(--text-sm);
 }
 
 /* The rail still runs down the window, its edge with it, less the top bar above it. */
