@@ -17880,6 +17880,18 @@ ul.ewr-tiles {
   margin: 0;
 }
 
+/* Trial: the logo at twice the header size (md), at the far left. */
+.mvp-desk__logo .logo {
+  block-size: calc(var(--logo-height-md) * 2);
+}
+
+/* The menu's open and close button, at the foot of the menu, centred under the section icons
+   (the tab's border and padding, less half the difference between the button and the icon disc). */
+.mvp-desk .eric-rail > .mvp-desk__rail-toggle {
+  margin-block-start: auto;
+  margin-inline-start: calc(var(--border-width-thin) + var(--space-xs) - (var(--button-target) - 2.5rem) / 2);
+}
+
 .mvp-desk__me {
   margin: 0 0 0 auto;
 }

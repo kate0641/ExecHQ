@@ -78,19 +78,9 @@ export function DesktopFrame() {
 
   return (
     <div className={["playbook-page playbook-page--c2 playbook-page--rail playbook-page--eric mvp-desk", railOpen ? null : "is-rail-closed"].filter(Boolean).join(" ")}>
-      {/* The top bar, as on the phone: the menu's button and the logo at the left, her initials
-          at the right. The logo sits at the left so the menu can stay open under it. */}
+      {/* The top bar: the logo at the far left, her initials at the right. The button that opens
+          and closes the menu sits at the foot of the menu, so nothing crowds the logo. */}
       <header className="mvp-desk__bar">
-        <button
-          type="button"
-          className="eric-rail__toggle"
-          aria-expanded={railOpen}
-          aria-controls="eric-rail"
-          onClick={() => setRailOpen((open) => !open)}
-        >
-          <Icon name="sidebar" size={20} />
-          <span className="u-visually-hidden">{railOpen ? ERIC_COPY.closeRail : ERIC_COPY.openRail}</span>
-        </button>
         <h1 className="mvp-desk__logo" id={TITLE_ID} tabIndex={-1}>
           <Logo />
         </h1>
@@ -109,6 +99,16 @@ export function DesktopFrame() {
           orientation="vertical"
           className="eric-tabs"
         />
+        <button
+          type="button"
+          className="eric-rail__toggle mvp-desk__rail-toggle"
+          aria-expanded={railOpen}
+          aria-controls="eric-rail"
+          onClick={() => setRailOpen((open) => !open)}
+        >
+          <Icon name="sidebar" size={20} />
+          <span className="u-visually-hidden">{railOpen ? ERIC_COPY.closeRail : ERIC_COPY.openRail}</span>
+        </button>
       </div>
       <div role="tabpanel" id={`${ERIC_TABS_ID}-panel`} aria-labelledby={section.id === "profile" ? undefined : `${ERIC_TABS_ID}-tab-${section.id}`} aria-label={section.id === "profile" ? section.label : undefined} className="eric-panel">
         {section.id === "home" ? (
