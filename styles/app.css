@@ -19840,3 +19840,45 @@ ol.who-box__numbered {
     overflow-wrap: anywhere;
   }
 }
+
+/* The login on web: one screen, not two panels. The dark page runs edge to edge; the wordmark
+   and its serif line sit centred over the form, which is on a white sheet in the middle. */
+[data-viewport="web"] .erik-login.welcome:not(:where([data-viewport="mobile"] *)) {
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-2xl) var(--space-xl);
+}
+
+[data-viewport="web"] .erik-login .welcome__hero:not(:where([data-viewport="mobile"] *)) {
+  flex: none;
+  /* Stretched: the hero measures its own width (container-type), so it can't shrink to fit. */
+  align-self: stretch;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-block-start: auto;
+  padding: 0 0 var(--space-lg);
+  text-align: center;
+}
+
+[data-viewport="web"] .erik-login .welcome__hero:not(:where([data-viewport="mobile"] *))::before,
+[data-viewport="web"] .erik-login .welcome__hero:not(:where([data-viewport="mobile"] *))::after {
+  display: none;
+}
+
+[data-viewport="web"] .erik-login .welcome__quote:not(:where([data-viewport="mobile"] *)) {
+  max-width: none;
+  font-size: var(--type-editorial-size-md);
+}
+
+[data-viewport="web"] .erik-login .welcome__sheet:not(:where([data-viewport="mobile"] *)) {
+  flex: none;
+  width: 100%;
+  max-width: 36rem;
+  margin-block-end: auto;
+  padding: var(--space-xl);
+  border-radius: var(--radius-xl);
+}
+
+[data-viewport="web"] .erik-login .welcome__body:not(:where([data-viewport="mobile"] *)) {
+  margin-block: 0;
+}
