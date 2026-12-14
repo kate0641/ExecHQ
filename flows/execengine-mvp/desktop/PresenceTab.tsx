@@ -874,9 +874,10 @@ function PresenceTabInner({
               // Nothing added yet: what adding her numbers will do for her, and the way to.
               <div className="presence-signals__foot">
                 <p className="eric-section__text">{SD.pictureEmpty}</p>
-                <div className="who-box__actions">
-                  {/* The card's main choice, so the standard 44 on the phone; small beside the desktop's. */}
-                  <Button variant="secondary" size={asPage ? undefined : "sm"} onClick={startAtZero}>
+                {/* Start me at zero is the way past (a text link, left); Add your numbers the main choice
+                    (the button, right, under the thumb): 13 Dec. */}
+                <div className="who-box__actions presence-signals__zero">
+                  <Button variant="ghost" size={asPage ? undefined : "sm"} onClick={startAtZero}>
                     {SD_ZERO.button}
                   </Button>
                   <Button variant="secondary" size={asPage ? undefined : "sm"} ref={updateButton} onClick={() => startUpdating()}>
