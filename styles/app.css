@@ -16983,7 +16983,11 @@ ul.ewr-tiles {
   display: none;
 }
 
+/* The number underlined, the line a link's weight and offset (14 Dec). */
 [data-viewport="web"] .ewr-tiles__value:not(:where([data-viewport="mobile"] *)) {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--border-width-thin);
+  text-underline-offset: 0.2em;
   font-family: var(--type-figure-font);
   font-size: var(--type-figure-size);
   font-weight: var(--type-figure-weight);
