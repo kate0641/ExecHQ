@@ -16855,7 +16855,12 @@ ul.ewr-tiles {
    right, the two rows divided by hairlines. */
 :is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts:not(:where([data-viewport="mobile"] *)) {
   gap: 0;
-  border-block-end: var(--border-width-thin) solid var(--list-divider);
+}
+
+/* The last chart ends the pop-up: no closing hairline, no padding under it; the pop-up's own
+   bottom inset is the space (14 Dec). */
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts > .ewr__chart:last-child:not(:where([data-viewport="mobile"] *)) {
+  padding-block-end: 0;
 }
 
 :is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts > .ewr__chart:not(:where([data-viewport="mobile"] *)) {
@@ -16887,7 +16892,7 @@ ul.ewr-tiles {
 /* More room between the sections (14 Dec): above and below each divider, and under What you put
    out there, whose figures read as a row of their own. */
 :is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts:not(:where([data-viewport="mobile"] *)) {
-  margin-block: var(--space-lg);
+  margin-block: var(--space-lg) 0;
 }
 
 :is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts > .ewr__chart:not(:where([data-viewport="mobile"] *)) {
@@ -17370,7 +17375,9 @@ ul.ewr-tiles {
   max-height: 100%;
   gap: 0;
   padding: 0;
-  overflow: hidden;
+  /* clip, not hidden: a hidden box can still be scrolled by focus or a jump to a link, which slid
+     the close bar up out of view and left a gap at the foot (14 Dec). Only the body scrolls. */
+  overflow: clip;
   border-radius: 0;
 }
 
