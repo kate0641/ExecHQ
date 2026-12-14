@@ -19276,9 +19276,27 @@ body > .success-toast--fly {
   text-align: start;
 }
 
-/* Tablet: the phone's one column, kept to a reading width (about 60 characters a line). */
+/* Tablet: the phone's one column, kept to a reading width (about 60 characters a line), with the
+   desktop's room: 48 inside, and each gap a step up from the phone's. */
 .welcome-pop--narrow .sheet__panel {
-  max-inline-size: 34rem;
+  max-inline-size: 37rem;
+  padding: var(--space-2xl);
+}
+
+.welcome-pop--narrow .gameplan-welcome {
+  gap: var(--space-md);
+}
+
+.welcome-pop--narrow :is(.gameplan-welcome__lead, .gameplan-welcome__closing) {
+  margin-block-start: calc(var(--space-xl) - var(--space-md));
+}
+
+.welcome-pop--narrow .gameplan-welcome__parts {
+  gap: var(--space-md);
+}
+
+.welcome-pop--narrow .gameplan-welcome__start {
+  margin-block-start: var(--space-sm);
 }
 
 /* Desktop: wide enough for two columns of about 50 characters, 48 inside. */
