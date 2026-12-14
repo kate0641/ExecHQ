@@ -16675,6 +16675,17 @@ ul.ewr-tiles {
   stroke-dasharray: 3 3;
 }
 
+/* Under the line, the bars' blue fading down to the foot, to give the climb some weight (14 Dec). */
+.ewr-line__fill-top {
+  stop-color: var(--color-trend-week-top);
+  stop-opacity: 0.4;
+}
+
+.ewr-line__fill-base {
+  stop-color: var(--color-trend-week-base);
+  stop-opacity: 0.15;
+}
+
 .ewr-line__path {
   fill: none;
   stroke: var(--color-chart-line);

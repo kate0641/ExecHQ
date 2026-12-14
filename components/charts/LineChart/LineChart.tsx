@@ -1,7 +1,7 @@
 "use client";
 
 import { TextLink } from "@/components/primitives/TextLink";
-import { useState, type CSSProperties } from "react";
+import { useId, useState, type CSSProperties } from "react";
 import { Readout, type ChartPoint } from "@/components/charts/ColumnChart";
 
 export interface LineChartProps {
@@ -58,6 +58,9 @@ export function LineChart({ heading, headingId, subject, subjectMeta, subjectHre
   const x = (i: number) => PAD.left + (last ? i / last : 0.5) * (W - PAD.left - PAD.right);
   const y = (v: number) => PAD.top + (1 - (v - min) / (max - min)) * (H - PAD.top - PAD.bottom);
   const line = points.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join(" ");
+  // The area under the line, down to the plot's foot, in the bars' blue (14 Dec).
+  const area = `${line} L${x(last).toFixed(1)},${H - PAD.bottom} L${x(0).toFixed(1)},${H - PAD.bottom} Z`;
+  const fillId = useId();
   const grid = [min, (min + max) / 2, max];
   const chosen = points[at];
   return (
@@ -97,6 +100,13 @@ export function LineChart({ heading, headingId, subject, subjectMeta, subjectHre
       <div className="ewr-line">
         <div className="ewr-line__plot">
           <svg className="ewr-line__svg" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id={fillId} x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" className="ewr-line__fill-top" />
+                <stop offset="100%" className="ewr-line__fill-base" />
+              </linearGradient>
+            </defs>
+            <path className="ewr-line__area" d={area} fill={`url(#${fillId})`} />
             {grid.map((g) => (
               <line key={g} className="ewr-line__grid" x1={0} x2={W} y1={y(g)} y2={y(g)} vectorEffect="non-scaling-stroke" />
             ))}
