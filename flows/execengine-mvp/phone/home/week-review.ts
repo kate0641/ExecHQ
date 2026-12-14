@@ -24,6 +24,9 @@ export const WEEK_REVIEW_COPY = {
   dayRead: (day: string, n: number, what: string) => `${day}: ${n} ${n === 1 ? "move" : "moves"}${what ? `. ${what}` : ""}`,
   postHeading: "How your post landed",
   postTitle: "“We stopped counting clicks. Here’s what we count now.”",
+  /** Over the post's card, and its link to the post in her Library (14 Dec). */
+  postMeta: "LinkedIn post · published Dec 4",
+  postOpen: "See it in your Library",
   postLead: "Views on LinkedIn since you posted it on Dec 4.",
   postRead: (day: string, n: string) => `${day}: ${n} views in all`,
   postFacts: "21 reactions · 4 comments · 3 new followers",

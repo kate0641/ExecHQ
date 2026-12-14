@@ -8,7 +8,7 @@ import { LineChart } from "@/components/charts/LineChart";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
 import { Icon } from "@/components/primitives/Icon";
-import { workshopHref } from "@/flows/execengine-mvp/sections";
+import { sectionHref, workshopHref } from "@/flows/execengine-mvp/sections";
 import { reviewText, WEEK_1, WEEK_REVIEW_COPY as C, type WeekReviewWeek } from "./week-review";
 
 /**
@@ -47,6 +47,9 @@ function PostLine({ week }: { week: WeekReviewWeek }) {
       heading={week.postHeading}
       headingId="ewr-post"
       subject={week.postTitle}
+      subjectMeta={C.postMeta}
+      subjectHref={`${sectionHref("library")}&open=post-attribution`}
+      subjectLink={C.postOpen}
       lead={week.postLead}
       points={week.postViews.map((p) => ({ label: p.day, short: p.short, value: p.views }))}
       readout={(p) => C.postRead(p.label, fmt(p.value))}

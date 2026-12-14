@@ -1,5 +1,6 @@
 "use client";
 
+import { TextLink } from "@/components/primitives/TextLink";
 import { useState, type CSSProperties } from "react";
 import type { ChartPoint } from "@/components/charts/ColumnChart";
 
@@ -8,6 +9,12 @@ export interface LineChartProps {
   headingId: string;
   /** What it follows, in her words, under the heading: the post's first line. */
   subject?: string;
+  /** What the subject is and when, over it, for example "LinkedIn post · published Dec 4". With it,
+   *  the subject is drawn as a card, as her things are in Awaiting Feedback. */
+  subjectMeta?: string;
+  /** Where she can see the subject itself, and the link's words. */
+  subjectHref?: string;
+  subjectLink?: string;
   lead?: string;
   points: readonly ChartPoint[];
   /** The readout above the chart for the chosen point. */
@@ -31,31 +38,62 @@ const plain = (n: number) => n.toLocaleString("en-US");
 
 /**
  * One series as a line, in the chart ink, so it needs no legend: the heading names it. Light
- * gridlines at the top, the middle and zero, labelled at the left. Each point is a button, wider
+ * gridlines at the top, the middle and zero; each point's number sits over it, in place of a scale. Each point is a button, wider
  * than its marker, that sets the readout above the chart and moves the crosshair to it; the
  * latest point is chosen at first. Its numbers are also a table for screen readers.
  */
-export function LineChart({ heading, headingId, subject, lead, points, readout, facts, table, format = plain, start, demo }: LineChartProps) {
+export function LineChart({ heading, headingId, subject, subjectMeta, subjectHref, subjectLink, lead, points, readout, facts, table, format = plain, start, demo }: LineChartProps) {
   /** The top of the scale rounds up to a multiple of this. */
   const step = 250;
   const last = points.length - 1;
   const [at, setAt] = useState(start ?? last);
-  const max = Math.max(step, Math.ceil(Math.max(0, ...points.map((p) => p.value)) / step) * step);
+  // The range hugs the numbers (14 Dec), so a climb from 860 to 1,030 shows as one rather than a
+  // flat line at the top of a scale from zero. Each point's number says the value exactly.
+  const values = points.map((p) => p.value);
+  const high = Math.max(0, ...values);
+  const low = Math.min(high, ...values);
+  const spread = Math.max(high - low, step / 5);
+  const min = Math.max(0, low - spread * 0.35);
+  const max = Math.max(min + step / 5, high + spread * 0.35);
   const x = (i: number) => PAD.left + (last ? i / last : 0.5) * (W - PAD.left - PAD.right);
-  const y = (v: number) => PAD.top + (1 - v / max) * (H - PAD.top - PAD.bottom);
+  const y = (v: number) => PAD.top + (1 - (v - min) / (max - min)) * (H - PAD.top - PAD.bottom);
   const line = points.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join(" ");
-  const grid = [0, max / 2, max];
+  const grid = [min, (min + max) / 2, max];
   const chosen = points[at];
   return (
     <section className="ewr__chart" aria-labelledby={headingId}>
       <h3 className="ewr__chart-title" id={headingId}>
         {heading}
       </h3>
-      {subject ? <p className="ewr__post">{subject}</p> : null}
-      {lead ? <p className="ewr__lead">{lead}</p> : null}
+      {/* The day picked, over her post (14 Dec). */}
       <output className="ewr__readout" aria-live="polite">
         {chosen ? readout(chosen) : null}
       </output>
+      {/* With her post as a card, its caption keeps with the day's views, over the card (14 Dec). */}
+      {lead && subject && subjectMeta ? <p className="ewr__lead">{lead}</p> : null}
+      {subject && subjectMeta ? (
+        <div className="ehome-done__item action-card--kind-post ewr__post-card">
+          <div className="ehome-done__text">
+            <div className="action-card__top">
+              <span className="action-card__dot" aria-hidden="true" />
+              <p className="action-card__label">
+                <span className="action-card__type">{subjectMeta}</span>
+              </p>
+            </div>
+            <p className="ehome-done__title">{subject}</p>
+            {/* What it has drawn so far sits with the post (14 Dec). */}
+            {facts ? <p className="ehome-done__detail ewr__post-facts">{facts}</p> : null}
+            {subjectHref && subjectLink ? (
+              <TextLink href={subjectHref} tone="standalone" className="ewr__post-link">
+                {subjectLink}
+              </TextLink>
+            ) : null}
+          </div>
+        </div>
+      ) : subject ? (
+        <p className="ewr__post">{subject}</p>
+      ) : null}
+      {lead && !(subject && subjectMeta) ? <p className="ewr__lead">{lead}</p> : null}
       <div className="ewr-line">
         <div className="ewr-line__plot">
           <svg className="ewr-line__svg" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
@@ -74,10 +112,18 @@ export function LineChart({ heading, headingId, subject, lead, points, readout, 
               aria-hidden="true"
             />
           ))}
-          <span className="ewr-line__axis" aria-hidden="true">
-            <span>{format(max)}</span>
-            <span>{format(max / 2)}</span>
-          </span>
+          {/* Each point's number over it (14 Dec): a scale only said "somewhere between 625 and
+              1,250"; the day picked is set in full ink. */}
+          {points.map((p, i) => (
+            <span
+              key={`${p.label}-value`}
+              className={`ewr-line__value${i === at ? " is-on" : ""}`}
+              style={{ insetInlineStart: `${(x(i) / W) * 100}%`, insetBlockStart: `${(y(p.value) / H) * 100}%` }}
+              aria-hidden="true"
+            >
+              {format(p.value)}
+            </span>
+          ))}
           <div className="ewr-line__hits" style={{ "--cols": points.length } as CSSProperties}>
             {points.map((p, i) => (
               <button key={p.label} type="button" className={demo && i === 0 ? `is-${demo}` : undefined} aria-pressed={i === at} aria-label={readout(p)} onClick={() => setAt(i)} />
@@ -90,7 +136,7 @@ export function LineChart({ heading, headingId, subject, lead, points, readout, 
           ))}
         </div>
       </div>
-      {facts ? <p className="ewr__facts">{facts}</p> : null}
+      {facts && !(subject && subjectMeta) ? <p className="ewr__facts">{facts}</p> : null}
       <table className="u-visually-hidden">
         <caption>{table.caption}</caption>
         <thead>
