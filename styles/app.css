@@ -16537,6 +16537,11 @@ ul.epres__file-links {
   color: var(--color-text-primary);
 }
 
+/* The section takes the pop-up's full width; the two-line names no longer push it out. */
+.ewr__made {
+  align-self: stretch;
+}
+
 ul.ewr-tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -16550,14 +16555,19 @@ ul.ewr-tiles {
 .ewr-tiles__tile {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-2xs);
-  color: var(--color-text-secondary);
+  text-align: center;
 }
 
+/* The name in the web's style on the phone too: small, semibold, the primary text; a word to a
+   line, so every name is two lines and the six read alike (14 Dec). */
 .ewr-tiles__label {
-  font-size: var(--text-xs);
-  line-height: var(--leading-normal);
+  max-inline-size: min-content;
+  font-size: var(--type-body-sm-size);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  color: var(--color-text-primary);
 }
 
 /* Bars: each day is a button, taller and wider than its bar. */
@@ -16960,10 +16970,6 @@ ul.ewr-tiles {
   gap: 0;
 }
 
-/* The section takes the pop-up's full width; the two-line names no longer push it out. */
-[data-viewport="web"] .ewr__made:not(:where([data-viewport="mobile"] *)) {
-  align-self: stretch;
-}
 
 /* On the web the disc sits beside its two-line name, centred on it, as the week's total card. */
 [data-viewport="web"] .ewr-tiles__tile:not(:where([data-viewport="mobile"] *)) {
@@ -16980,13 +16986,9 @@ ul.ewr-tiles {
   border-inline-start: 0;
 }
 
-/* Every name on two lines, a word to a line, so the six read alike at any width (14 Dec). */
+/* Beside the disc on the web, the name reads from its left edge. */
 [data-viewport="web"] .ewr-tiles__label:not(:where([data-viewport="mobile"] *)) {
-  max-inline-size: min-content;
-  font-size: var(--type-body-sm-size);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-snug);
-  color: var(--color-text-primary);
+  text-align: start;
 }
 
 /* The pop-up on the web is wide enough for the rows. */
