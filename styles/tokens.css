@@ -271,9 +271,11 @@
   --color-outcome-positive: var(--brand-green-500);
   --color-outcome-neutral: var(--brand-yellow-500);
   --color-outcome-negative: var(--brand-orange-500);
-  --gradient-outcome-positive: linear-gradient(0deg, var(--brand-green-600), var(--brand-green-400));
-  --gradient-outcome-neutral: linear-gradient(0deg, var(--brand-yellow-500), var(--brand-yellow-300));
-  --gradient-outcome-negative: linear-gradient(0deg, var(--brand-orange-500), var(--brand-orange-300));
+  /* How she feels (the weekly check-in's Good, Indifferent, Bad): the only sentiment colours in the
+     product. Each is its palette colour at the top, fading lighter to the foot. */
+  --gradient-feeling-good: linear-gradient(0deg, var(--brand-green-400), var(--brand-green-600) 50%, var(--brand-green-700));
+  --gradient-feeling-indifferent: linear-gradient(0deg, var(--brand-yellow-200), var(--brand-yellow-400));  /* palette: bright yellow */
+  --gradient-feeling-bad: linear-gradient(0deg, var(--brand-orange-200), var(--brand-orange-500));  /* one step past the palette orange, so Bad holds its own beside the deep green */
 
   --color-accent: var(--brand-yellow-700);
   --color-accent-soft: var(--brand-yellow-100);
