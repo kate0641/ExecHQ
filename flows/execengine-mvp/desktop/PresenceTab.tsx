@@ -179,9 +179,9 @@ function Editor({ children, onSave, onCancel, canSave }: { children: ReactNode; 
       {children}
       {/* The way out is a link beside the one main action, both at the right, as in Filled in for you. */}
       <div className="who-box__actions who-box__actions--editor">
-        <button type="button" className="link link--standalone" onClick={onCancel}>
+        <Button variant="ghost" onClick={onCancel}>
           {L.cancel}
-        </button>
+        </Button>
         <Button type="submit" variant="primary" disabled={!canSave}>
           {L.save}
         </Button>
@@ -619,9 +619,10 @@ function PresenceTabInner({
       onEdit={() => edit(id)}
     >
       {id === "strengths" ? (
-        <ul className="eric-section__chips list-gap--tight">
+        // Words, not chips: nothing here is tapped (Edit changes them), so they read as a list.
+        <ul className="who-box__bullets list-gap--text">
           {who.strengths.map((s) => (
-            <li key={s} className="eric-section__chip">
+            <li key={s}>
               {s}
             </li>
           ))}
@@ -855,7 +856,7 @@ function PresenceTabInner({
                   <Button type="submit" variant="primary" size={asPage ? undefined : "sm"}>
                     {L.save}
                   </Button>
-                  <Button type="button" variant="secondary" size={asPage ? undefined : "sm"} onClick={() => stopUpdating(false)}>
+                  <Button type="button" variant="ghost" size={asPage ? undefined : "sm"} onClick={() => stopUpdating(false)}>
                     {L.cancel}
                   </Button>
                 </div>

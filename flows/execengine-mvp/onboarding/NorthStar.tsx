@@ -910,9 +910,9 @@ export function NorthStar({
             />
             {/* As Presence's edit modals: the way out is a link beside the one main action, at the right. */}
             <div className="who-box__actions who-box__actions--editor">
-              <button type="button" className="link link--standalone" onClick={() => setStep("done")}>
+              <Button variant="ghost" onClick={() => setStep("done")}>
                 {COPY.build.cancel}
-              </button>
+              </Button>
               <Button variant="primary" onClick={saveEdit} disabled={!draft.trim()}>
                 {COPY.build.save}
               </Button>

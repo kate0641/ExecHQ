@@ -136,7 +136,7 @@ export function AddOwn({ today, onAdd, onCancel }: { today: string; onAdd: (item
 
       <div className="add-own__actions">
         <Button type="submit">{C.save}</Button>
-        <Button variant="secondary" onClick={onCancel}>
+        <Button variant="ghost" onClick={onCancel}>
           {C.cancel}
         </Button>
       </div>

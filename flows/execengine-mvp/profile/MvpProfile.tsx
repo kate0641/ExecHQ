@@ -19,7 +19,7 @@ import { useHome } from "@/flows/execengine-mvp/store";
 import { fullDate } from "@/lib/loop";
 import { loopActions, useLoop } from "@/lib/loop-store";
 import { conceptHref } from "@/lib/manifest";
-import { MVP_DELETE_BODY, MVP_ORG_NEVER, fullName } from "@/mock/account";
+import { MVP_ORG_NEVER, fullName } from "@/mock/account";
 import { ACCESS_CODE, PROFILE_TAB_COPY as C } from "@/mock/eric";
 import { PROFILE_COPY as P } from "@/mock/profile";
 
@@ -77,9 +77,9 @@ function AccountForm({ onDone }: { onDone: (said: string) => void }) {
       <Input label={P.account.emailLabel} type="email" value={v.email} error={errors.email} autoComplete="email" onChange={set("email")} />
       <Input label={P.account.titleLabel} hint={P.account.titleHint} value={v.jobTitle} autoComplete="organization-title" onChange={set("jobTitle")} />
       <div className="lite-modal__actions">
-        <button type="button" className="link link--standalone" onClick={() => onDone("")}>
+        <Button variant="ghost" onClick={() => onDone("")}>
           {P.account.cancel}
-        </button>
+        </Button>
         <Button type="submit">{P.account.save}</Button>
       </div>
     </form>
@@ -191,8 +191,11 @@ export function MvpProfile({ headingId, onPresence, layout }: { headingId?: stri
       <SettingsGroup label={C.data.heading}>
         <SettingsRow kind="action" label={C.data.download} description={C.data.downloadBody} value={downloading ? C.data.downloadWorking : C.data.downloadButton} onAction={download} />
         <SettingsRow label={P.rows.signOut} description={C.data.signOutBody} onOpen={() => setSigningOut(true)} />
-        <SettingsRow label={P.rows.delete} description={MVP_DELETE_BODY} onOpen={() => show("delete")} />
       </SettingsGroup>
+      {/* The one thing here that can't be undone: the library's red button, under her data. */}
+      <Button variant="danger" size="sm" className="mvp-profile__delete" onClick={() => show("delete")}>
+        {P.rows.delete}
+      </Button>
 
       <output className="u-visually-hidden" aria-live="polite">
         {said}

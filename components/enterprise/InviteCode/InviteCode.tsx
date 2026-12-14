@@ -114,7 +114,7 @@ export function InviteCode({
             >
               {asking === "regenerate" ? C.regenerateConfirm : C.closeConfirm}
             </Button>
-            <Button variant="secondary" size="sm" onClick={() => setAsking(null)}>
+            <Button variant="ghost" size="sm" onClick={() => setAsking(null)}>
               {C.cancel}
             </Button>
           </div>

@@ -82,7 +82,7 @@ export function JoinOrg({ today, onJoined, onCancel, className }: { today: strin
             </Button>
             <Button
               type="button"
-              variant="secondary"
+              variant="ghost"
               size="sm"
               onClick={() => {
                 setCode("");

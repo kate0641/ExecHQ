@@ -188,9 +188,9 @@ export function FillFromFile({ status, files = [], readFrom = "", onChoose, onUp
         {status === "updating" ? (
           <div className="fill-file__actions">
             <span className="fill-file__end">
-              <button type="button" className="link link--standalone fill-file__cancel" onClick={onCancel}>
+              <Button variant="ghost" className="fill-file__cancel" onClick={onCancel}>
                 {labels.cancel}
-              </button>
+              </Button>
               <Button variant="primary" size="sm" className={["fill-file__save", demoClass].filter(Boolean).join(" ")} onClick={onSave}>
                 {labels.save}
               </Button>

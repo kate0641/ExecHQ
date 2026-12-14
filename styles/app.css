@@ -10318,23 +10318,6 @@ ul.card-carousel__track {
   color: var(--color-text-secondary);
 }
 
-.eric-section__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2xs);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.eric-section__chip {
-  padding: var(--space-3xs) var(--space-sm);
-  border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-surface-sunken);
-  font-size: var(--text-sm);
-}
-
 .eric-signal__label {
   display: inline-flex;
   align-items: center;
@@ -15138,16 +15121,6 @@ ul.letter-archive__list {
   gap: var(--space-sm);
 }
 
-.reading-pane__disc {
-  display: grid;
-  flex: none;
-  place-items: center;
-  inline-size: var(--space-2xl);
-  block-size: var(--space-2xl);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-surface-sunken);
-}
-
 .reading-pane__title {
   margin: 0;
   font-family: var(--font-display);
@@ -16523,11 +16496,6 @@ ul.elib__list {
   border-radius: var(--radius-pill);
   background-color: var(--color-surface-sunken);
   color: var(--color-text-primary);
-}
-
-.elib__icon--big {
-  inline-size: calc(var(--button-target) * 1.25);
-  block-size: calc(var(--button-target) * 1.25);
 }
 
 .elib__text {
@@ -18982,14 +18950,6 @@ body > .success-toast--fly {
 }
 
 /* Core Strengths are hers: tags filled in her color, no edge. */
-.eric-presence--mvp .eric-section__chip {
-  border-color: transparent;
-  background-color: var(--color-surface-her-band);
-  color: var(--color-text-on-her-band);
-  font-family: var(--type-label-font);
-  font-size: var(--type-label-size);
-  font-weight: var(--type-label-weight);
-}
 
 /* Lists and notes in the cards on the type roles. */
 .eric-presence--mvp :is(ul.who-box__bullets, .who-box__proof) {
@@ -19200,9 +19160,6 @@ body > .success-toast--fly {
 }
 
 /* Core Strengths: her strengths 16 under the line that introduces them, 8 apart each way. */
-.eric-presence--mvp .presence-col--who .who-box__sub + .eric-section__chips {
-  margin-block-start: calc(var(--space-card-padding) - var(--space-xs) - var(--space-2xs));
-}
 
 /* Leadership Impact: the first result 16 under where it came from. */
 .eric-presence--mvp .presence-col--who .who-box__proof:first-child {
@@ -19341,11 +19298,6 @@ ol.who-box__numbered {
 
 /* Core Strengths in blue, the same blue as the goal and obstacle numbers: the fill, an edge a
    step deeper (which also keeps them apart from the borderless blue buttons), ink words. */
-.eric-presence--mvp .eric-section__chip {
-  border-color: var(--color-border-on-for-her);
-  background-color: var(--color-surface-for-her);
-  color: var(--color-text-primary);
-}
 
 /* Who you are, measured to the letters: a line of text carries its leading above and below the
    letters, so 16 to a text box looks bigger than 16 to a chip or a file box. Trimming each text
@@ -20042,6 +19994,10 @@ ol.who-box__numbered {
 
 .mvp-profile--web {
   max-inline-size: 48rem;
+}
+
+.mvp-profile__delete {
+  align-self: flex-start;
 }
 
 .mvp-profile--end {

@@ -40,7 +40,7 @@ export function ConfirmDialog({ open, heading, body, confirm, cancel, tone = "de
         <Button fullWidth variant={tone === "danger" ? "danger" : "primary"} onClick={onConfirm}>
           {confirm}
         </Button>
-        <Button fullWidth variant="secondary" onClick={onCancel}>
+        <Button fullWidth variant="ghost" onClick={onCancel}>
           {cancel}
         </Button>
       </div>

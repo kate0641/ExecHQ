@@ -172,7 +172,7 @@ export function BackupEmail({
           >
             {C.resend}
           </Button>
-          <Button variant="secondary" size="sm" onClick={() => close(C.notAdded)}>
+          <Button variant="ghost" size="sm" onClick={() => close(C.notAdded)}>
             {C.dontAdd}
           </Button>
         </div>
@@ -221,7 +221,7 @@ export function BackupEmail({
             <Button type="submit" size="sm">
               {C.save}
             </Button>
-            <Button variant="secondary" size="sm" onClick={() => close("")}>
+            <Button variant="ghost" size="sm" onClick={() => close("")}>
               {C.cancel}
             </Button>
           </div>

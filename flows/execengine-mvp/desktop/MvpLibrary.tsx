@@ -162,9 +162,6 @@ export function MvpLibrary({
             {chosen && parts ? (
               <>
                 <div className="reading-pane__top">
-                  <span className="reading-pane__disc" aria-hidden="true">
-                    <Icon name={chosen.icon} size={20} />
-                  </span>
                   <div>
                     <p className="eric-signal__label">{chosen.eyebrow}</p>
                     <h3 className="reading-pane__title" id="reading-pane-heading" ref={paneHeading} tabIndex={-1}>
