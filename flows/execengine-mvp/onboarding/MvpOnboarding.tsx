@@ -375,8 +375,10 @@ function AccountPage({
       <OnboardingSteps at={0} />
       <GuidePage
         {...frame}
-        // Erik Lite: the dark header the Positioning Statement pages open with.
-        className="north erik-north erik-account"
+        // The dark header the Positioning Statement pages open with; the account is one form.
+        layout="wide"
+        form
+        className="north"
         kicker={c.kicker}
         title={c.title}
         primaryLabel={c.cta}

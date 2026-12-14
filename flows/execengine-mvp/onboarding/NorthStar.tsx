@@ -880,9 +880,10 @@ export function NorthStar({
       title={talking || stage === "intro" ? COPY.title : COPY[stage].title}
       // Before Continue the body copy is drawn under the map, below the headline (headFoot).
       lede={talking ? COPY.lede : undefined}
-      // Erik Lite: after Continue, no dark header; the north star's box is the screen.
-      // erik-north: full-bleed and larger on web.
-      className={talking ? "north erik-north north--stated" : `north erik-north north--${stage}`}
+      // After Continue, no dark header; the north star's box is the screen. On web the intro is
+      // wide; Where You Are, Where You Want to Go and the statement are split.
+      layout={talking || stage !== "intro" ? "split" : "wide"}
+      className={talking ? "north north--stated" : `north north--${stage}`}
       headFoot={
         <>
           {talking ? null : (

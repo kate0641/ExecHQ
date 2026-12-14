@@ -39,6 +39,13 @@ export interface GuidePageProps {
   after?: ReactNode;
   /** Inside the top card, under the lede: the Positioning Statement's map. */
   headFoot?: ReactNode;
+  /** On web: `wide` runs the dark header edge to edge with the words in a wide centred column,
+   *  the title at display size. `split` is wide as two halves: the header down the left, the
+   *  page's work and its action on the right. Phone and tablet keep the one column. */
+  layout?: "wide" | "split";
+  /** The page's work is one form: on web it keeps to the short content measure, centred, with
+   *  its action the same width. */
+  form?: boolean;
   className?: string;
 }
 
@@ -67,6 +74,8 @@ export function GuidePage({
   drawer,
   after,
   headFoot,
+  layout,
+  form = false,
   className,
 }: GuidePageProps) {
   const page = (
@@ -103,7 +112,15 @@ export function GuidePage({
     </>
   );
 
-  const classes = ["guide", cover ? "guide--cover" : null, drawer ? "guide--drawer" : null, className].filter(Boolean).join(" ");
+  const classes = [
+    "guide",
+    cover ? "guide--cover" : null,
+    drawer ? "guide--drawer" : null,
+    layout ? "guide--wide" : null,
+    layout === "split" ? "guide--split" : null,
+    form ? "guide--form" : null,
+    className,
+  ].filter(Boolean).join(" ");
   if (!drawer) return <div className={classes}>{page}</div>;
   return (
     <div className={classes}>

@@ -17601,7 +17601,7 @@ body > .success-toast--fly {
 /* The Positioning Statement pages on web fill the window. The dark header bleeds edge to
    edge, the type is set larger, and the content holds a wide column inside the full-width page.
    Each child's inline padding does the centering, so its background still runs to the edges. */
-[data-viewport="web"] .guide.erik-north:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide.guide--wide:not(:where([data-viewport="mobile"] *)) {
   --north-column: 30rem;
   --north-gutter: max(var(--space-2xl), calc(50% - var(--north-column)));
   position: relative;
@@ -17610,48 +17610,48 @@ body > .success-toast--fly {
   gap: var(--space-2xl);
 }
 
-[data-viewport="web"] .guide.erik-north:not(:where([data-viewport="mobile"] *)) > * {
+[data-viewport="web"] .guide.guide--wide:not(:where([data-viewport="mobile"] *)) > * {
   padding-inline: var(--north-gutter);
 }
 
-[data-viewport="web"] .erik-north .guide__head:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .guide__head:not(:where([data-viewport="mobile"] *)) {
   margin: 0;
   padding-block: var(--space-3xl);
   border-radius: 0;
 }
 
-[data-viewport="web"] .erik-north .guide__title:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .guide__title:not(:where([data-viewport="mobile"] *)) {
   font-size: var(--type-display-size);
   line-height: var(--type-display-leading);
 }
 
-[data-viewport="web"] .erik-north .guide__head .guide__lede:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .guide__head .guide__lede:not(:where([data-viewport="mobile"] *)) {
   max-width: 40rem;
   font-size: var(--text-xl);
   line-height: var(--leading-normal);
 }
 
-[data-viewport="web"] .erik-north .north__gives:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .north__gives:not(:where([data-viewport="mobile"] *)) {
   gap: var(--space-xs);
   margin-block-start: var(--space-md);
 }
 
-[data-viewport="web"] .erik-north .north__gives > li:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .north__gives > li:not(:where([data-viewport="mobile"] *)) {
   font-size: var(--text-lg);
 }
 
 /* The way on keeps to the same column; stronger than the rule that unpins it on these screens. */
-[data-viewport="web"] .guide.north.erik-north.erik-north:not(:where([data-viewport="mobile"] *)) > .guide__actions {
+[data-viewport="web"] .guide.north.guide--wide.guide--wide:not(:where([data-viewport="mobile"] *)) > .guide__actions {
   padding-inline: var(--north-gutter);
 }
 
 /* The intro is all header, the whole window dark: its copy and Next sit in the middle, together. */
-[data-viewport="web"] .guide.erik-north.north--intro:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide.guide--wide.north--intro:not(:where([data-viewport="mobile"] *)) {
   justify-content: center;
   gap: 0;
 }
 
-[data-viewport="web"] .guide.erik-north.north--intro:not(:where([data-viewport="mobile"] *)) > .guide__head {
+[data-viewport="web"] .guide.guide--wide.north--intro:not(:where([data-viewport="mobile"] *)) > .guide__head {
   margin: 0;
   padding-block: 0;
 }
@@ -17659,22 +17659,22 @@ body > .success-toast--fly {
 /* After Continue her statement is the screen: the dark card becomes the band at the top, edge to
    edge like the header on the screens before, its words in the same column; what it does and the
    way on follow under it. Percentages resolve against the full-width page here, as they do above. */
-[data-viewport="web"] .guide.erik-north.north--stated:not(:where([data-viewport="mobile"] *)) > .guide__body {
+[data-viewport="web"] .guide.guide--wide.north--stated:not(:where([data-viewport="mobile"] *)) > .guide__body {
   padding-inline: 0;
 }
 
-[data-viewport="web"] .erik-north .north-pos:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .north-pos:not(:where([data-viewport="mobile"] *)) {
   gap: var(--space-xl);
 }
 
-[data-viewport="web"] .erik-north .north-pos .feed-card__why:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .north-pos .feed-card__why:not(:where([data-viewport="mobile"] *)) {
   margin-inline: var(--north-gutter);
   padding: var(--space-sm) var(--space-md);
   font-size: var(--text-md);
 }
 
 /* The card's focus ring sits inside the band, which runs to the window's edges. */
-[data-viewport="web"] .erik-north .north-pos:focus-visible:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .north-pos:focus-visible:not(:where([data-viewport="mobile"] *)) {
   outline-offset: calc(-1 * var(--border-width-thick));
   border-radius: 0;
 }
@@ -17748,7 +17748,7 @@ body > .success-toast--fly {
 
 /* Beside the Positioning Statement's split screen (Where you are now, Where you want to go, and her
    statement), the steps keep to the navy half, lined up with its words; the white half runs to the top. */
-[data-viewport="web"] .lite-steps:is(:has(+ .guide.erik-north.north--now), :has(+ .guide.erik-north.north--go), :has(+ .guide.erik-north.north--stated)):not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .lite-steps:has(+ .guide.guide--split.guide--split):not(:where([data-viewport="mobile"] *)) {
   inline-size: 50%;
   padding-inline: calc(var(--space-2xl) + var(--space-md));
 }
@@ -17763,23 +17763,23 @@ body > .success-toast--fly {
 
 /* The account step on web: the header runs the page's full column, but Google, Apple and the
    two fields keep to a form's width, centered under it, and Continue spans it. */
-[data-viewport="web"] .erik-account .lite-account:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--form .lite-account:not(:where([data-viewport="mobile"] *)) {
   width: 100%;
-  max-width: 28rem;
+  max-width: var(--content-measure-short);
   margin-inline: auto;
 }
 
 /* Continue the full width of the form, as Google and Apple above it and as on the phone (14 Dec). */
-[data-viewport="web"] .guide.north.erik-north.erik-north.erik-account:not(:where([data-viewport="mobile"] *)) > .guide__actions {
+[data-viewport="web"] .guide.north.guide--wide.guide--wide.guide--form:not(:where([data-viewport="mobile"] *)) > .guide__actions {
   width: 100%;
-  max-width: 28rem;
+  max-width: var(--content-measure-short);
   margin-inline: auto;
   /* The form's own width, so none of the page gutter (stronger than the north rule). */
   padding-inline: 0;
 }
 
-[data-viewport="web"] .erik-account > .guide__actions :is(.step-actions, .step-actions__row, .step-actions__row > .btn):not(:where([data-viewport="mobile"] *)),
-[data-viewport="tablet"] .erik-account > .guide__actions :is(.step-actions, .step-actions__row, .step-actions__row > .btn):not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--form > .guide__actions :is(.step-actions, .step-actions__row, .step-actions__row > .btn):not(:where([data-viewport="mobile"] *)),
+[data-viewport="tablet"] .guide--form > .guide__actions :is(.step-actions, .step-actions__row, .step-actions__row > .btn):not(:where([data-viewport="mobile"] *)) {
   flex: 1 1 auto;
   width: 100%;
 }
@@ -17832,31 +17832,31 @@ body > .success-toast--fly {
 }
 
 /* On web the words come first, under the headline, and the map follows them. */
-[data-viewport="web"] .erik-north .guide__head-foot:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .guide__head-foot:not(:where([data-viewport="mobile"] *)) {
   display: flex;
   flex-direction: column;
 }
 
-[data-viewport="web"] .erik-north .guide__head-foot > .guide__lede:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .guide__head-foot > .guide__lede:not(:where([data-viewport="mobile"] *)) {
   order: -1;
 }
 
 /* On the phone and tablet the map belongs to the intro only: on the two question screens she has
    already seen it, so the navy keeps just the headline and its line, and the questions sit higher. */
-:is([data-viewport="mobile"], [data-viewport="tablet"]) .erik-north:is(.north--now, .north--go) .trail-map {
+:is([data-viewport="mobile"], [data-viewport="tablet"]) .guide--wide:is(.north--now, .north--go) .trail-map {
   display: none;
 }
 
 /* The intro on tablet fills the screen in navy, as on the phone and the web; its words keep the
    reading measure in the middle. */
-[data-viewport="tablet"] .guide.erik-north.north--intro {
+[data-viewport="tablet"] .guide.guide--wide.north--intro {
   max-inline-size: none;
   margin-inline: 0;
   padding-inline: max(var(--space-lg), calc((100% - var(--content-measure)) / 2 + var(--space-lg)));
 }
 
 /* The intro on web: the words and what it gives her on the left, the map beside them on the right. */
-[data-viewport="web"] .erik-north.north--intro .guide__head-foot:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--intro .guide__head-foot:not(:where([data-viewport="mobile"] *)) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   column-gap: var(--space-3xl);
@@ -17864,34 +17864,34 @@ body > .success-toast--fly {
   align-items: center;
 }
 
-[data-viewport="web"] .erik-north.north--intro .guide__head-foot > .guide__lede:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--intro .guide__head-foot > .guide__lede:not(:where([data-viewport="mobile"] *)) {
   grid-column: 1;
   grid-row: 1;
 }
 
-[data-viewport="web"] .erik-north.north--intro .guide__head-foot > .north__gives:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--intro .guide__head-foot > .north__gives:not(:where([data-viewport="mobile"] *)) {
   grid-column: 1;
   grid-row: 2;
   margin: 0;
 }
 
 /* The headline keeps to the copy's column, and the way on sits under what it gives her. */
-[data-viewport="web"] .erik-north.north--intro .guide__head > :is(.guide__kicker, .guide__title):not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--intro .guide__head > :is(.guide__kicker, .guide__title):not(:where([data-viewport="mobile"] *)) {
   max-inline-size: calc((100% - var(--space-3xl)) / 2);
 }
 
 /* The intro has no Previous: Next sits under the words, not at the right edge. */
 /* The way on sits 48 below what comes before it, as on every onboarding screen (13 Dec): twice the
    list's own spacing, so it reads as its own group. */
-[data-viewport="web"] .erik-north.north--intro .north-nav:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--intro .north-nav:not(:where([data-viewport="mobile"] *)) {
   margin-top: var(--space-before-page-actions);
 }
 
-[data-viewport="web"] .erik-north.north--intro .north-nav .step-actions__row:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--intro .north-nav .step-actions__row:not(:where([data-viewport="mobile"] *)) {
   justify-content: flex-start;
 }
 
-[data-viewport="web"] .erik-north.north--intro .guide__head-foot > .trail-map:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--intro .guide__head-foot > .trail-map:not(:where([data-viewport="mobile"] *)) {
   grid-column: 2;
   grid-row: 1 / span 2;
   margin: 0;
@@ -18010,10 +18010,10 @@ body > .success-toast--fly {
 
 /* On web the questions and the way on under the Positioning Statement headers keep to the
    Account page's form width, centered, so every page reads the same. */
-[data-viewport="web"] .erik-north.north--now .north__stage:not(:where([data-viewport="mobile"] *)),
-[data-viewport="web"] .erik-north.north--go .north__stage:not(:where([data-viewport="mobile"] *)),
-[data-viewport="web"] .erik-north.north--now .north-nav:not(:where([data-viewport="mobile"] *)),
-[data-viewport="web"] .erik-north.north--go .north-nav:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--now .north__stage:not(:where([data-viewport="mobile"] *)),
+[data-viewport="web"] .guide--wide.north--go .north__stage:not(:where([data-viewport="mobile"] *)),
+[data-viewport="web"] .guide--wide.north--now .north-nav:not(:where([data-viewport="mobile"] *)),
+[data-viewport="web"] .guide--wide.north--go .north-nav:not(:where([data-viewport="mobile"] *)) {
   width: 100%;
   max-width: 28rem;
   margin-inline: auto;
@@ -18054,39 +18054,39 @@ body > .success-toast--fly {
     animation: lite-steps-fill 700ms var(--easing-standard) 150ms both;
   }
 
-  .guide.erik-north .guide__head,
-  .guide.erik-north.north--now .guide__head,
-  .guide.erik-north.north--go .guide__head {
+  .guide.guide--wide .guide__head,
+  .guide.guide--wide.north--now .guide__head,
+  .guide.guide--wide.north--go .guide__head {
     animation: none;
   }
 
-  .guide.erik-north .guide__head > * {
+  .guide.guide--wide .guide__head > * {
     animation: lite-build-in 520ms var(--easing-standard) both;
   }
 
-  .guide.erik-north .guide__head > :nth-child(2) {
+  .guide.guide--wide .guide__head > :nth-child(2) {
     animation-delay: 70ms;
   }
 
-  .guide.erik-north .guide__head > :nth-child(n + 3) {
+  .guide.guide--wide .guide__head > :nth-child(n + 3) {
     animation-delay: 140ms;
   }
 
-  .guide.erik-north.north--now .north__stage,
-  .guide.erik-north.north--go .north__stage,
-  .guide.erik-north.north--now .guide__actions,
-  .guide.erik-north.north--go .guide__actions,
-  .guide.erik-account > .guide__body,
-  .guide.erik-account > .guide__actions {
+  .guide.guide--wide.north--now .north__stage,
+  .guide.guide--wide.north--go .north__stage,
+  .guide.guide--wide.north--now .guide__actions,
+  .guide.guide--wide.north--go .guide__actions,
+  .guide.guide--form > .guide__body,
+  .guide.guide--form > .guide__actions {
     animation: lite-build-in 560ms var(--easing-standard) 200ms both;
   }
 
-  .guide.erik-north.north--intro .north__gives > li {
+  .guide.guide--wide.north--intro .north__gives > li {
     animation: lite-build-in 480ms var(--easing-standard) both;
     animation-delay: calc(260ms + var(--i, 0) * 90ms);
   }
 
-  .guide.erik-north.north--intro .north-nav .btn {
+  .guide.guide--wide.north--intro .north-nav .btn {
     animation: lite-build-in 480ms var(--easing-standard) 560ms both;
   }
 }
@@ -18111,10 +18111,10 @@ body > .success-toast--fly {
   font-size: var(--text-md);
 }
 
-/* On web, where she is now and where she's going sit in two columns. The dark header holds the
-   left half, full height; its words and the questions on the right start on one line at the top. */
-[data-viewport="web"] .guide.erik-north.north--now:not(:where([data-viewport="mobile"] *)),
-[data-viewport="web"] .guide.erik-north.north--go:not(:where([data-viewport="mobile"] *)) {
+/* GuidePage `split` on web: two columns. The dark header holds the left half, full height; its
+   words and the page's work on the right start on one line at the top, the action under the work.
+   Where You Are, Where You Want to Go and the statement use it. */
+[data-viewport="web"] .guide.guide--split.guide--split:not(:where([data-viewport="mobile"] *)) {
   display: grid;
   flex: 1;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -18124,8 +18124,8 @@ body > .success-toast--fly {
   padding: 0;
 }
 
-[data-viewport="web"] .guide.erik-north.north--now:not(:where([data-viewport="mobile"] *)) > .guide__head,
-[data-viewport="web"] .guide.erik-north.north--go:not(:where([data-viewport="mobile"] *)) > .guide__head {
+[data-viewport="web"] .guide.guide--split.guide--split:not(:where([data-viewport="mobile"] *)) > .guide__head,
+[data-viewport="web"] .guide.guide--split.guide--split:not(:where([data-viewport="mobile"] *)) > .guide__head {
   grid-column: 1;
   grid-row: 1 / -1;
   display: flex;
@@ -18134,37 +18134,30 @@ body > .success-toast--fly {
   padding: var(--space-3xl);
 }
 
-[data-viewport="web"] .guide.erik-north.north--now:not(:where([data-viewport="mobile"] *)) > .guide__body,
-[data-viewport="web"] .guide.erik-north.north--go:not(:where([data-viewport="mobile"] *)) > .guide__body {
+[data-viewport="web"] .guide.guide--split.guide--split:not(:where([data-viewport="mobile"] *)) > .guide__body,
+[data-viewport="web"] .guide.guide--split.guide--split:not(:where([data-viewport="mobile"] *)) > .guide__body {
   grid-column: 2;
   grid-row: 1;
   padding: var(--space-3xl) var(--space-3xl) 0;
 }
 
-[data-viewport="web"] .guide.north.erik-north.erik-north.north--now:not(:where([data-viewport="mobile"] *)) > .guide__actions,
-[data-viewport="web"] .guide.north.erik-north.erik-north.north--go:not(:where([data-viewport="mobile"] *)) > .guide__actions {
+[data-viewport="web"] .guide.guide--split.guide--split.guide--split.guide--split:not(:where([data-viewport="mobile"] *)) > .guide__actions {
   grid-column: 2;
   grid-row: 2;
   margin: 0;
   padding: 0 var(--space-3xl) var(--space-3xl);
 }
 
-/* Her Positioning Statement on web, in the same two columns: the dark card holds the left half,
-   full height, and what it does and the way on sit on the right, centred in it. The body and the
-   statement take the page's grid (subgrid), so the card and the band can each find their place. */
-[data-viewport="web"] .guide.erik-north.north--stated:not(:where([data-viewport="mobile"] *)) {
-  display: grid;
-  flex: 1;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  /* Top-aligned like the other split screens (14 Dec): both halves start 64 under the steps. */
-  grid-template-rows: auto auto 1fr;
-  column-gap: 0;
-  row-gap: var(--space-xl);
+/* Her Positioning Statement on web, in the split's two columns: the dark card holds the left half,
+   full height, and what it does and the way on sit on the right. The body and the statement take
+   the page's grid (subgrid), so the card and the band can each find their place. */
+/* The statement's body fills the split edge to edge: none of the split's padding on the right. */
+[data-viewport="web"] .guide.guide--split.guide--split.north--stated:not(:where([data-viewport="mobile"] *)) > .guide__body {
   padding: 0;
 }
 
-[data-viewport="web"] .guide.erik-north.north--stated:not(:where([data-viewport="mobile"] *)) > .guide__body,
-[data-viewport="web"] .erik-north.north--stated .north-pos:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide.guide--wide.north--stated:not(:where([data-viewport="mobile"] *)) > .guide__body,
+[data-viewport="web"] .guide--wide.north--stated .north-pos:not(:where([data-viewport="mobile"] *)) {
   display: grid;
   grid-column: 1 / -1;
   grid-row: 1 / -1;
@@ -18175,11 +18168,11 @@ body > .success-toast--fly {
 
 /* On the desktop the card is half the screen, so her statement is set larger to fill it: her record
    on the Large body size, where she's going in the serif at 3XL (14 Dec). */
-[data-viewport="web"] .erik-north.north--stated .north-pos .north-star .ns-statement__line:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--stated .north-pos .north-star .ns-statement__line:not(:where([data-viewport="mobile"] *)) {
   font-size: var(--text-lg);
 }
 
-[data-viewport="web"] .erik-north.north--stated .north-pos .north-star .ns-statement__line--ahead:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--stated .north-pos .north-star .ns-statement__line--ahead:not(:where([data-viewport="mobile"] *)) {
   font-size: var(--text-3xl);
   line-height: var(--leading-tight);
   /* Room under her aim, so Today and Where you're headed sit lower rather than crowding it (14 Dec). */
@@ -18187,7 +18180,7 @@ body > .success-toast--fly {
 }
 
 /* The library's Statement Card is the left half, edge to edge (it replaced the hand-built card, 13 Dec). */
-[data-viewport="web"] .erik-north.north--stated .north-pos > .north-star:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--stated .north-pos > .north-star:not(:where([data-viewport="mobile"] *)) {
   grid-column: 1;
   grid-row: 1 / -1;
   justify-content: flex-start;
@@ -18196,18 +18189,11 @@ body > .success-toast--fly {
   border-radius: 0;
 }
 
-[data-viewport="web"] .erik-north.north--stated .north-pos .feed-card__why:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--stated .north-pos .feed-card__why:not(:where([data-viewport="mobile"] *)) {
   grid-column: 2;
   grid-row: 1;
   margin-block-start: var(--space-3xl);
   margin-inline: var(--space-3xl);
-}
-
-[data-viewport="web"] .guide.north.erik-north.erik-north.north--stated:not(:where([data-viewport="mobile"] *)) > .guide__actions {
-  grid-column: 2;
-  grid-row: 2;
-  margin: 0;
-  padding: 0 var(--space-3xl) var(--space-3xl);
 }
 
 /* ExecEngine MVP: the welcome over Home on Day 1, as a card in the middle of the screen. */
@@ -18978,7 +18964,7 @@ ol.who-box__numbered {
 }
 
 /* On web an onboarding rule spaces this list tighter; the text role holds there too. */
-[data-viewport="web"] .erik-north .north__gives.list-gap--text:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .north__gives.list-gap--text:not(:where([data-viewport="mobile"] *)) {
   gap: var(--space-list-item);
 }
 
