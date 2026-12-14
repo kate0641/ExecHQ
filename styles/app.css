@@ -16970,7 +16970,8 @@ ul.ewr-tiles {
   flex-direction: row;
   align-items: center;
   gap: var(--space-sm);
-  padding: 0 var(--space-lg);
+  /* md each side, not lg, so the 40 disc and its longest name clear the divider (14 Dec). */
+  padding: 0 var(--space-md);
   border-inline-start: var(--border-width-thin) solid var(--color-border);
 }
 

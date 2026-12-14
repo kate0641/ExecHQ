@@ -151,7 +151,7 @@ export function WeekReview({ open, onClose, week = WEEK_1 }: { open: boolean; on
               <ul className="ewr-tiles">
                 {week.made.map((m) => (
                   <li key={m.label} className="ewr-tiles__tile">
-                    <Disc tone="secondary" size="sm" count={m.value} className="ewr-tiles__value" />
+                    <Disc tone="secondary" size="md" count={m.value} className="ewr-tiles__value" />
                     <span className="ewr-tiles__label">{m.label}</span>
                   </li>
                 ))}
