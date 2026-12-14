@@ -10,6 +10,7 @@ import { ConciergePanel } from "@/components/navigation/ConciergePanel";
 import { useViewport } from "@/lib/viewport-context";
 import { FIRST_DIRECTIONS, MORE_DIRECTIONS } from "./directions";
 import { useDictation } from "./shared/useDictation";
+import { Button } from "@/components/primitives/Button";
 
 /** Show me the options: every direction the page offers, Show more's included. */
 const ALL_DIRECTIONS = [...FIRST_DIRECTIONS, ...MORE_DIRECTIONS];
@@ -372,9 +373,9 @@ export function NorthStarAgent({
                     {/* An open question: she answers in the box below, or skips. */}
                     {asking ? (
                       <div className="north-agent__pick-actions" key={`open-${at}`}>
-                        <button type="button" className="link north-agent__skip" onClick={() => answerPicks([], COPY.skip)}>
+                        <Button variant="ghost" size="sm" className="north-agent__skip" onClick={() => answerPicks([], COPY.skip)}>
                           {COPY.skip}
-                        </button>
+                        </Button>
                       </div>
                     ) : null}
                     {replies.length ? (

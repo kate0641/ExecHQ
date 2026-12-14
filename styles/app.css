@@ -5732,10 +5732,11 @@ ul.concierge-suggest {
   }
 }
 
-/* Every sheet and drawer: the horizon line along its top edge, so it reads as in front of the page
-   whatever the colors (navy on navy included). It is drawn in the top border, which scrolled content
-   never covers: content is clipped inside the border. Under it, one handle row: 24 tall, the bar
-   centred, so the bar sits 10 below the line everywhere. */
+/* Drawers and sheets that rise from the foot: the horizon line along the top edge, so it reads as in
+   front of the page whatever the colors (navy on navy included). It is drawn in the top border, which
+   scrolled content never covers: content is clipped inside the border. Under it, one handle row: 24
+   tall, the bar centred, so the bar sits 10 below the line everywhere. Pop-ups (a modal in the middle
+   of the screen) have no horizon line (13 Dec). */
 .sheet__panel,
 .drawer__panel,
 .answer-drawer,
@@ -10585,7 +10586,9 @@ ul.card-carousel__track {
   gap: var(--space-sm);
 }
 
+/* A button on its own sits at the right, under the thumb (13 Dec). */
 .fill-file__choose {
+  margin-inline-start: auto;
   max-inline-size: 100%;
   white-space: normal;
 }
@@ -10683,12 +10686,13 @@ ul.card-carousel__track {
   color: var(--color-text-primary);
 }
 
-/* Cancel and Save at the end of the line, Save last. */
+/* Cancel at the left edge, Save at the right (13 Dec). */
 .fill-file__end {
-  display: inline-flex;
+  display: flex;
+  flex: 1;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-md);
-  margin-inline-start: auto;
 }
 
 .fill-file__heading:focus {
@@ -14370,6 +14374,12 @@ ul.letter-archive__list {
   padding: var(--space-lg) var(--space-md);
 }
 
+/* A pop-up has no horizon line along its top (13 Dec): only sheets and drawers from the foot do. */
+.sheet--modal .sheet__panel {
+  border-top: 0;
+  background-image: none;
+}
+
 .sheet--modal .sheet__panel {
   gap: var(--space-sm);
   max-height: 100%;
@@ -14607,10 +14617,10 @@ ul.letter-archive__list {
   align-self: flex-start;
 }
 
-/* I can't decide: the secondary button, sized to its words, at the start of the column. */
+/* I can't decide: the secondary button, sized to its words, at the right, under the thumb (13 Dec). */
 .north__decide {
-  align-self: flex-start;
-  justify-self: start;
+  align-self: flex-end;
+  justify-self: end;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -14908,7 +14918,8 @@ ul.letter-archive__list {
 .north-agent__pick-actions {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  /* Skip at the right, under the thumb (13 Dec). */
+  justify-content: flex-end;
   gap: var(--space-sm);
   margin-top: var(--space-2xs);
 }
@@ -17851,7 +17862,7 @@ body > .success-toast--fly {
   outline-offset: var(--focus-ring-offset);
 }
 
-/* The star in the large day-sky Disc grows in, then turns, over and over, while it builds: the same
+/* The star in the medium day-sky Disc (40, 13 Dec) grows in, then turns, over and over, while it builds: the same
    turn as the goal's on the trail map. */
 .pos-moment__star {
   margin-block: var(--space-md) var(--space-xs);

@@ -19,7 +19,7 @@ const COPY = {
 export function PositioningMoment({ open, onSkip, returnFocusTo }: { open: boolean; onSkip: () => void; returnFocusTo: () => HTMLElement | null }) {
   return (
     <Sheet open={open} onClose={onSkip} label={COPY.label} size="modal" className="pos-moment" returnFocusTo={returnFocusTo}>
-      <Disc tone="secondary" size="lg" icon="star" className="pos-moment__star" />
+      <Disc tone="secondary" size="md" icon="star" className="pos-moment__star" />
       <h2 className="pos-moment__title" tabIndex={-1}>
         {COPY.title}
       </h2>

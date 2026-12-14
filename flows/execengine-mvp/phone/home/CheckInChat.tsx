@@ -523,9 +523,9 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
                     ) : null}
                     {skippable ? (
                       <div className="north-agent__pick-actions" key={`skip-${at}-${updating}-${numbersOpen}`}>
-                        <button type="button" className="link north-agent__skip" onClick={() => choose(COPY.skip)}>
+                        <Button variant="ghost" size="sm" className="north-agent__skip" onClick={() => choose(COPY.skip)}>
                           {COPY.skip}
-                        </button>
+                        </Button>
                       </div>
                     ) : null}
                   </div>
