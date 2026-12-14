@@ -1,4 +1,4 @@
-import { LISTEN_WATCH, OPPORTUNITIES, PUBLISHER_SITES, READ_FIT, SAMPLE_WIN, type Opportunity } from "@/mock/eric";
+import { LISTEN_WATCH, OPPORTUNITIES, PUBLISHER_SITES, READ_FIT, SAMPLE_WIN, type Opportunity } from "@/mock/desktop";
 import { publisherName, TODAYS_READS } from "@/mock/briefing";
 import { monthDay } from "@/components/dates";
 

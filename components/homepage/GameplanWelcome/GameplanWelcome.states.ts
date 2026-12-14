@@ -1,6 +1,6 @@
 import { defineComponentStates } from "@/components/types";
 import { NOT_AN_INPUT } from "@/components/not-applicable";
-import { GAMEPLAN_WELCOME } from "@/mock/eric";
+import { GAMEPLAN_WELCOME } from "@/mock/desktop";
 import { GameplanWelcome } from "./GameplanWelcome";
 
 const base = { headingId: "demo-gameplan-welcome", copy: GAMEPLAN_WELCOME, onStart: () => {} };

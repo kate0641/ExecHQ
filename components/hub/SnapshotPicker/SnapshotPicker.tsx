@@ -5,10 +5,10 @@ import { usePathname } from "next/navigation";
 import { ToggleGroup } from "@/components/form/ToggleGroup";
 import { Icon } from "@/components/primitives/Icon";
 import { getFlow, realPathFor } from "@/lib/manifest";
-import { ERIC_BOX_STATES, pickBoxState, useBoxState, type EricBoxState } from "@/lib/eric-visit";
+import { INSIGHTS_BOX_STATES, pickBoxState, useBoxState, type InsightsBoxState } from "@/lib/insights-box";
 import { resetLoop, selectSnapshot, useLoop } from "@/lib/loop-store";
 import { unnoteWins } from "@/lib/signal-reports";
-import { SAMPLE_WIN } from "@/mock/eric";
+import { SAMPLE_WIN } from "@/mock/desktop";
 import { SNAPSHOT_IDS, SNAPSHOTS, type SnapshotId } from "@/mock/snapshots";
 
 /** What each option shows in the dock, where a word will not fit: the five
@@ -25,7 +25,7 @@ const SNAPSHOT_GLYPHS: Record<SnapshotId, string> = {
 /** On the MVP's desktop layout the numbers pick the state of the box at the top of
  *  Insights & Opportunities instead. */
 const MAIN_HUB = "/execengine/eric-12-2";
-const BOX_STATES: Record<EricBoxState, { label: string; description: string }> = {
+const BOX_STATES: Record<InsightsBoxState, { label: string; description: string }> = {
   welcome: { label: "First visit", description: "What ExecEngine is, with a card for each part." },
   deadline: { label: "Deadline coming up", description: "The box leads with an opportunity whose deadline is close." },
   win: { label: "A win to add", description: "The box leads with a pitch that landed, to add to her signals." },
@@ -70,7 +70,7 @@ export function SnapshotPicker() {
   if (flow.slug === "execengine-mvp") return null;
   const mainHub = pathname.startsWith(MAIN_HUB);
 
-  const boxOptions = ERIC_BOX_STATES.map((id, i) => ({
+  const boxOptions = INSIGHTS_BOX_STATES.map((id, i) => ({
     value: id,
     label: BOX_STATES[id].label,
     icon: (
@@ -111,7 +111,7 @@ export function SnapshotPicker() {
             setAnnouncement("");
             // The win state brings the sample win back, however it was dealt with before.
             if (next === "win") unnoteWins([SAMPLE_WIN.id]);
-            pickBoxState(next as EricBoxState);
+            pickBoxState(next as InsightsBoxState);
           }}
         />
       ) : (

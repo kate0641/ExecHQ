@@ -9,7 +9,7 @@ const open = {
   label: "Step 1 of 4",
   title: "What’s it for?",
   state: "open" as const,
-  children: createElement("p", { className: "eric-section__text" }, "A LinkedIn post, a talk or panel, a podcast or show, or a journalist or outlet."),
+  children: createElement("p", { className: "desk-section__text" }, "A LinkedIn post, a talk or panel, a podcast or show, or a journalist or outlet."),
   action: createElement(Button, null, "Continue"),
 };
 const done = {

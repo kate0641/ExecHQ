@@ -8,7 +8,7 @@ import { Icon } from "@/components/primitives/Icon";
 import { Logo } from "@/components/primitives/Logo";
 import { TITLE_ID } from "@/flows/playbook/usePlaybookPage";
 import { useLoop } from "@/lib/loop-store";
-import { ERIC_COPY } from "@/mock/eric";
+import { DESKTOP_COPY } from "@/mock/desktop";
 import { LISTED, insightsHref, isSection, sectionHref, workshopHref, type SectionId } from "@/flows/execengine-mvp/sections";
 import { HomeToday } from "@/flows/execengine-mvp/phone/home/PhoneHome";
 import { initials } from "@/components/navigation/MenuBar";
@@ -18,7 +18,7 @@ import { MvpLibrary } from "./MvpLibrary";
 import { PresenceTab, type PresenceGo } from "./PresenceTab";
 import { MvpProfile } from "@/flows/execengine-mvp/profile/MvpProfile";
 
-const ERIC_TABS_ID = "eric-sections";
+const DESKTOP_TABS_ID = "desk-sections";
 
 const ME = "Profile and settings";
 
@@ -36,8 +36,8 @@ export function DesktopFrame() {
   const params = useSearchParams();
   const router = useRouter();
   const tabParam = params.get("tab");
-  const ericTab: SectionId = isSection(tabParam) ? tabParam : "home";
-  const setEricTab = (id: SectionId) => router.push(sectionHref(id), { scroll: false });
+  const tab: SectionId = isSection(tabParam) ? tabParam : "home";
+  const setTab = (id: SectionId) => router.push(sectionHref(id), { scroll: false });
   // The rail closes to its icons, so the tab's content gets the width.
   const [railOpen, setRailOpen] = useState(true);
   const loop = useLoop();
@@ -46,7 +46,7 @@ export function DesktopFrame() {
 
   /** A button opens another tab, set up for it, and focus moves to its heading, or to the part of
    *  it the button named. */
-  function go(to: Sent, focusId = "eric-panel-heading") {
+  function go(to: Sent, focusId = "desk-panel-heading") {
     // The Workshop reads what it's for from the address, as on the phone: an opportunity
     // (`&opp=`) or where it's going (`&target=`).
     if (to.tab === "advisor") {
@@ -55,13 +55,13 @@ export function DesktopFrame() {
     } else if (to.tab === "insights" && to.kind === "event") {
       // An events move opens Insights on its Attend filter.
       router.push(insightsHref("attend"), { scroll: false });
-    } else setEricTab(to.tab);
-    const workshop = to.tab === "advisor" && focusId === "eric-panel-heading";
+    } else setTab(to.tab);
+    const workshop = to.tab === "advisor" && focusId === "desk-panel-heading";
     setArrived((n) => ({ n: n.n + 1, id: workshop ? "ework-heading" : focusId }));
   }
   // Once the tab it opened has rendered, focus moves to where it was sent.
   // The address changes a moment after the button is pressed, so it waits for the tab to show.
-  const [arrived, setArrived] = useState({ n: 0, id: "eric-panel-heading" });
+  const [arrived, setArrived] = useState({ n: 0, id: "desk-panel-heading" });
   const handled = useRef(0);
   const where = params.toString();
   useEffect(() => {
@@ -74,10 +74,10 @@ export function DesktopFrame() {
     target.scrollIntoView({ block: "center", behavior: "smooth" });
   }, [arrived, where]);
 
-  const section = LISTED.find((t) => t.id === ericTab) ?? { id: "profile" as const, label: "Profile" };
+  const section = LISTED.find((t) => t.id === tab) ?? { id: "profile" as const, label: "Profile" };
 
   return (
-    <div className={["playbook-page playbook-page--c2 playbook-page--rail playbook-page--eric mvp-desk", railOpen ? null : "is-rail-closed"].filter(Boolean).join(" ")}>
+    <div className={["playbook-page playbook-page--c2 playbook-page--rail playbook-page--desk mvp-desk", railOpen ? null : "is-rail-closed"].filter(Boolean).join(" ")}>
       {/* The top bar: the logo at the far left, her initials at the right. The button that opens
           and closes the menu sits at the foot of the menu, so nothing crowds the logo. */}
       <header className="mvp-desk__bar">
@@ -89,49 +89,49 @@ export function DesktopFrame() {
           <span aria-hidden="true">{initials(loop.account.name, loop.account.lastName)}</span>
         </Link>
       </header>
-      <div className="playbook-rail eric-rail" id="eric-rail">
+      <div className="playbook-rail desk-rail" id="desk-rail">
         <LibraryTabs
           tabs={LISTED}
           value={section.id}
-          onChange={(id) => setEricTab(id as SectionId)}
-          label={ERIC_COPY.tabsLabel}
-          idBase={ERIC_TABS_ID}
+          onChange={(id) => setTab(id as SectionId)}
+          label={DESKTOP_COPY.tabsLabel}
+          idBase={DESKTOP_TABS_ID}
           orientation="vertical"
-          className="eric-tabs"
+          className="desk-tabs"
         />
         <button
           type="button"
-          className="eric-rail__toggle mvp-desk__rail-toggle"
+          className="desk-rail__toggle mvp-desk__rail-toggle"
           aria-expanded={railOpen}
-          aria-controls="eric-rail"
+          aria-controls="desk-rail"
           onClick={() => setRailOpen((open) => !open)}
         >
           <Icon name="sidebar" size={20} />
-          <span className="u-visually-hidden">{railOpen ? ERIC_COPY.closeRail : ERIC_COPY.openRail}</span>
+          <span className="u-visually-hidden">{railOpen ? DESKTOP_COPY.closeRail : DESKTOP_COPY.openRail}</span>
         </button>
       </div>
-      <div role="tabpanel" id={`${ERIC_TABS_ID}-panel`} aria-labelledby={section.id === "profile" ? undefined : `${ERIC_TABS_ID}-tab-${section.id}`} aria-label={section.id === "profile" ? section.label : undefined} className="eric-panel">
+      <div role="tabpanel" id={`${DESKTOP_TABS_ID}-panel`} aria-labelledby={section.id === "profile" ? undefined : `${DESKTOP_TABS_ID}-tab-${section.id}`} aria-label={section.id === "profile" ? section.label : undefined} className="desk-panel">
         {section.id === "home" ? (
           <div className="mvp-desk__home">
             <HomeToday />
           </div>
         ) : section.id === "presence" ? (
-          <PresenceTab headingId="eric-panel-heading" onGo={go} openWin={addWin} onOpenedWin={() => setAddWin(null)} />
+          <PresenceTab headingId="desk-panel-heading" onGo={go} openWin={addWin} onOpenedWin={() => setAddWin(null)} />
         ) : section.id === "workshop" ? (
           // Erik Lite's Workshop, at every size.
           <div className="mvp-desk__workshop">
             <Workshop key={`${params.get("target")}-${params.get("opp")}-${params.get("draft")}`} />
           </div>
         ) : section.id === "insights" ? (
-          <InsightsTab headingId="eric-panel-heading" welcome={null} />
+          <InsightsTab headingId="desk-panel-heading" welcome={null} />
         ) : section.id === "profile" ? (
-          <MvpProfile layout="web" headingId="eric-panel-heading" onPresence={() => go({ tab: "presence" })} />
+          <MvpProfile layout="web" headingId="desk-panel-heading" onPresence={() => go({ tab: "presence" })} />
         ) : section.id === "library" ? (
-          <MvpLibrary key={`${params.get("show") ?? "all"}-${params.get("open")}`} headingId="eric-panel-heading" show={params.get("show")} open={params.get("open")} onMake={() => go({ tab: "advisor" })} />
+          <MvpLibrary key={`${params.get("show") ?? "all"}-${params.get("open")}`} headingId="desk-panel-heading" show={params.get("show")} open={params.get("open")} onMake={() => go({ tab: "advisor" })} />
         ) : (
-          <div className="eric-coming">
-            <h2 className="eric-panel__heading">{section.label}</h2>
-            <p className="eric-section__text">{ERIC_COPY.comingNext(section.label)}</p>
+          <div className="desk-coming">
+            <h2 className="desk-panel__heading">{section.label}</h2>
+            <p className="desk-section__text">{DESKTOP_COPY.comingNext(section.label)}</p>
           </div>
         )}
       </div>

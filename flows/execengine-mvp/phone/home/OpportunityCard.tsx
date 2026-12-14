@@ -7,7 +7,7 @@ import { Badge } from "@/components/primitives/Badge";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
 import { Icon, type IconName } from "@/components/primitives/Icon";
-import { INSIGHTS_COPY, type Opportunity } from "@/mock/eric";
+import { INSIGHTS_COPY, type Opportunity } from "@/mock/desktop";
 import { workshopHref } from "@/flows/execengine-mvp/sections";
 import { coverArtOf, coverToneOf, hasLogo, photoOf } from "@/flows/execengine-mvp/photos";
 import { HOME_COPY as C } from "./home-days";

@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { PRESENCE_PROFILE as P } from "@/mock/eric";
+import { PRESENCE_PROFILE as P } from "@/mock/desktop";
 
 /**
  * Erik Lite's weekly check-in, as the system keeps it: her answers to the four

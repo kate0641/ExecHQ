@@ -10,7 +10,7 @@ import { AccountPicker } from "@/components/login/AccountPicker";
 import { MailNotification } from "@/components/login/MailNotification";
 import { ProviderButtons } from "@/components/login/ProviderButtons";
 import { SignInEmail } from "@/components/login/SignInEmail";
-import { WelcomeSplit } from "@/components/onboarding/WelcomeSplit";
+import { Welcome } from "@/components/onboarding/Welcome";
 import { DetailPanel } from "@/components/profile/DetailPanel";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
@@ -339,7 +339,7 @@ export function AdminLogin() {
 
   return (
     <>
-      <WelcomeSplit
+      <Welcome
         quote={P.loginQuote}
         suffix={C.suffix}
         eyebrow={view.eyebrow}
@@ -348,7 +348,6 @@ export function AdminLogin() {
         headingId={HEADING}
         footer={view.footer}
         centred
-        single
         overlay={
           screen === "inbox" && arrived && sheet === null ? (
             <div className="login__notification">
@@ -358,7 +357,7 @@ export function AdminLogin() {
         }
       >
         <div className="login">{view.children}</div>
-      </WelcomeSplit>
+      </Welcome>
       <Sheet open={sheet !== null} onClose={() => setSheet(null)} label={sheetLabel} className={sheet === "email" ? "sheet--admin sheet--tall" : "sheet--admin"}>
         {sheetContent()}
       </Sheet>

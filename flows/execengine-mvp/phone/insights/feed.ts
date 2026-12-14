@@ -1,5 +1,5 @@
 import { EARLIER_SAVED, TODAYS_READS, type BriefingRead } from "@/mock/briefing";
-import { OPPORTUNITIES, SPARK_IDEAS, type Opportunity } from "@/mock/eric";
+import { OPPORTUNITIES, SPARK_IDEAS, type Opportunity } from "@/mock/desktop";
 import { dayDate, type Day } from "@/flows/execengine-mvp/phone/home/home-days";
 
 /**

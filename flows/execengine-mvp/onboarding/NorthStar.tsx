@@ -17,7 +17,7 @@ import { OnboardingSteps } from "@/components/onboarding/OnboardingSteps";
 import { POSITIONING_MOMENT_MS, PositioningMoment } from "./PositioningMoment";
 import { readFor, sharpenedFor } from "./north-read";
 import { saveProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
-import { ONBOARDING_VOICE, filesPhrase } from "@/mock/eric";
+import { ONBOARDING_VOICE, filesPhrase } from "@/mock/desktop";
 import { FillFromFile, type FillFromFileStatus } from "@/components/presence/FillFromFile";
 import { Disc } from "@/components/primitives/Disc";
 import { CloseButton } from "@/components/primitives/CloseButton";

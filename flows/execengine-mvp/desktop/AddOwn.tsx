@@ -5,7 +5,7 @@ import { Input } from "@/components/form/Input";
 import { ToggleGroup } from "@/components/form/ToggleGroup";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
-import { LIBRARY_PANE_COPY } from "@/mock/eric";
+import { LIBRARY_PANE_COPY } from "@/mock/desktop";
 import { StepActions } from "@/components/onboarding/StepActions";
 
 const C = LIBRARY_PANE_COPY.add;
@@ -80,7 +80,7 @@ export function AddOwn({ today, onAdd, onCancel }: { today: string; onAdd: (item
         <h2 className="add-own__heading" id="add-own-heading">
           {C.heading}
         </h2>
-        <p className="eric-section__text">{C.lead}</p>
+        <p className="desk-section__text">{C.lead}</p>
       </div>
 
       <ToggleGroup

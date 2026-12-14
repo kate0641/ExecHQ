@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Wordmark } from "@/components/primitives/Wordmark";
 import { StepHeader } from "@/components/onboarding/StepHeader";
 
-export interface WelcomeSplitProps {
+export interface WelcomeProps {
   /** The one editorial line under the wordmark. Set in the serif. */
   quote: string;
   /** A word after the wordmark, e.g. "Enterprise" on the sponsor login. */
@@ -26,15 +26,12 @@ export interface WelcomeSplitProps {
   /** Drawn over the top of the whole welcome: the sign-in email's
    *  notification. */
   overlay?: ReactNode;
-  /** Tablet looks like the phone: the dark panel above the sheet, not beside
-   *  it. Web still splits. */
-  stackOnTablet?: boolean;
+  /** Archived Login Concept 1 only, kept so the archive still opens; not part of the handoff.
+   *  Two panels on web, the dark one beside the sheet, and on tablet the dark panel above it. */
+  split?: boolean;
   /** The sheet's content sits in the middle of the sheet, across and down, with
    *  the foot at the bottom, instead of at the start of it. */
   centred?: boolean;
-  /** On tablet and web, one screen instead of two panels: the dark page runs edge to edge,
-   *  with the wordmark and its line centred over the sheet. The logins use it. */
-  single?: boolean;
   /** Added to the root, for a page that styles its own welcome (for example
    *  a pulsing Get started). */
   className?: string;
@@ -50,10 +47,11 @@ export interface WelcomeSplitProps {
  * paragraph.
  *
  * On mobile the panel sits above the sheet, and the sheet's top corners round
- * over it. On tablet and web the two sit side by side, panel on the left.
- * The form carries its own actions, and a privacy line sits at the foot.
+ * over it. On tablet and web it is one screen: the dark page runs edge to edge, with the
+ * wordmark and its line centred over the sheet. The form carries its own actions, and a
+ * privacy line sits at the foot.
  */
-export function WelcomeSplit({
+export function Welcome({
   quote,
   suffix,
   eyebrow,
@@ -64,19 +62,17 @@ export function WelcomeSplit({
   footer,
   compact = false,
   overlay,
-  stackOnTablet = false,
+  split = false,
   centred = false,
-  single = false,
   className,
-}: WelcomeSplitProps) {
+}: WelcomeProps) {
   return (
     <div
       className={[
         "welcome",
         compact ? "welcome--compact" : null,
-        stackOnTablet ? "welcome--stacked" : null,
+        split ? "welcome--stacked" : "welcome--single",
         centred ? "welcome--centred" : null,
-        single ? "welcome--single" : null,
         className,
       ]
         .filter(Boolean)
@@ -99,4 +95,4 @@ export function WelcomeSplit({
   );
 }
 
-export default WelcomeSplit;
+export default Welcome;

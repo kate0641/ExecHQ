@@ -14,7 +14,7 @@ import { VERSION_COPY } from "@/mock/playbook";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { AddOwn, type OwnItem } from "@/flows/execengine-mvp/desktop/AddOwn";
 import { publisherName } from "@/mock/briefing";
-import { INSIGHTS_COPY, LIBRARY_PANE_COPY, OPPORTUNITIES } from "@/mock/eric";
+import { INSIGHTS_COPY, LIBRARY_PANE_COPY, OPPORTUNITIES } from "@/mock/desktop";
 import { useAwaiting } from "@/flows/execengine-mvp/phone/home/awaiting";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
 import { dayDate, onDay, type DoneItem } from "@/flows/execengine-mvp/phone/home/home-days";

@@ -57,7 +57,7 @@ import { stepHeaderStates } from "./onboarding/StepHeader/StepHeader.states";
 import { stepActionsStates } from "./onboarding/StepActions/StepActions.states";
 import { onboardingStepsStates } from "./onboarding/OnboardingSteps/OnboardingSteps.states";
 import { noticeStates } from "./onboarding/Notice/Notice.states";
-import { welcomeSplitStates } from "./onboarding/WelcomeSplit/WelcomeSplit.states";
+import { welcomeStates } from "./onboarding/Welcome/Welcome.states";
 import { guidePageStates } from "./onboarding/GuidePage/GuidePage.states";
 import { chatMessageStates } from "./chat/ChatMessage/ChatMessage.states";
 import { advisorMarkStates } from "./chat/AdvisorMark/AdvisorMark.states";
@@ -126,7 +126,7 @@ export const registry: RegisteredComponent[] = [
   stepActionsStates,
   onboardingStepsStates,
   noticeStates,
-  welcomeSplitStates,
+  welcomeStates,
   guidePageStates,
   chatMessageStates,
   advisorMarkStates,

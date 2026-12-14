@@ -31,7 +31,7 @@ import { NorthStar } from "./NorthStar";
 import { clearKept, keep, readKept, useClient } from "./resume";
 import type { OnboardingState } from "./shared/state";
 import { OnboardingSteps } from "@/components/onboarding/OnboardingSteps";
-import { VERIFY_WHY } from "@/mock/eric";
+import { VERIFY_WHY } from "@/mock/desktop";
 import { useStatusBarTone } from "@/lib/device-tone";
 import { useStepNav } from "@/lib/step-nav";
 import { useViewport } from "@/lib/viewport-context";

@@ -6,9 +6,9 @@ import type { IconName } from "@/components/primitives/Icon";
  * `mock/account.ts`) until Eric's own content arrives.
  */
 
-export type EricTabId = "presence" | "advisor" | "insights" | "library" | "profile";
+export type DesktopTabId = "presence" | "advisor" | "insights" | "library" | "profile";
 
-export const ERIC_TABS: readonly { id: EricTabId; label: string; icon: IconName; detail: string }[] = [
+export const DESKTOP_TABS: readonly { id: DesktopTabId; label: string; icon: IconName; detail: string }[] = [
   { id: "insights", label: "Insights & Opportunities", icon: "lightbulb", detail: "Matched to your goals" },
   { id: "presence", label: "Presence & Signal Data", icon: "trend-up", detail: "Where you stand" },
   { id: "advisor", label: "Growth Advisor", icon: "spark", detail: "Pitches and Sparks" },
@@ -16,7 +16,7 @@ export const ERIC_TABS: readonly { id: EricTabId; label: string; icon: IconName;
   { id: "profile", label: "Profile", icon: "person", detail: "You and your settings" },
 ];
 
-export const ERIC_COPY = {
+export const DESKTOP_COPY = {
   tabsLabel: "ExecEngine",
   closeRail: "Close the menu",
   openRail: "Open the menu",
@@ -1442,7 +1442,7 @@ export const WELCOME_COPY = {
     presence: { text: "Your Positioning Statement, what you bring, and the numbers that show you’re being seen.", go: "See where you stand" },
     advisor: { text: "Turns an opportunity or an idea into a pitch or a post in your own words.", go: "Write your first pitch" },
     library: { text: "Everything you’ve made and saved, and anything of your own you add.", go: "Keep what you make" },
-  } as Record<Exclude<EricTabId, "profile">, { text: string; go: string }>,
+  } as Record<Exclude<DesktopTabId, "profile">, { text: string; go: string }>,
 };
 
 /**
@@ -1493,17 +1493,17 @@ export const STORY_COPY = {
 
 /* --- The alert the box leads with, one a visit --- */
 
-export type EricAlertKind = "deadline" | "win" | "checkin" | "news";
+export type DesktopAlertKind = "deadline" | "win" | "checkin" | "news";
 
 /** Most urgent first: the box leads with the first of these open on a visit (Kate 3 Dec). */
-export const ALERT_ORDER: readonly EricAlertKind[] = ["deadline", "win", "checkin", "news"];
+export const ALERT_ORDER: readonly DesktopAlertKind[] = ["deadline", "win", "checkin", "news"];
 
 /**
  * Which alerts are open on each sample visit after her first, playing in turn and then again, so a
  * reviewer sees each kind lead by reloading. A win shows only when she has one her signals don't
  * show yet; otherwise the next one leads.
  */
-export const VISIT_ALERTS: readonly (readonly EricAlertKind[])[] = [
+export const VISIT_ALERTS: readonly (readonly DesktopAlertKind[])[] = [
   ["deadline", "news"],
   ["win", "checkin", "news"],
   ["checkin", "news"],
@@ -1511,13 +1511,13 @@ export const VISIT_ALERTS: readonly (readonly EricAlertKind[])[] = [
 ];
 
 export const ALERT_COPY = {
-  icon: { deadline: "clock", win: "trend-up", checkin: "check", news: "bell" } as Record<EricAlertKind, IconName>,
+  icon: { deadline: "clock", win: "trend-up", checkin: "check", news: "bell" } as Record<DesktopAlertKind, IconName>,
   label: {
     deadline: "Deadline coming up",
     win: "To add to your signals",
     checkin: "Your weekly check-in",
     news: "New in ExecEngine",
-  } as Record<EricAlertKind, string>,
+  } as Record<DesktopAlertKind, string>,
   /** The opportunity on her deadlines that is due soonest, in the sample. */
   deadline: {
     opportunity: "adtech-measurement-forum",

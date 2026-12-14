@@ -17,7 +17,7 @@ import { Input } from "@/components/form/Input";
 import { Button } from "@/components/primitives/Button";
 import { saveSignalReport, useSignalReports } from "@/flows/execengine-mvp/signal-reports";
 import { useSignalNumbers } from "@/flows/execengine-mvp/desktop/signal-numbers";
-import { SIGNAL_DATA_COPY } from "@/mock/eric";
+import { SIGNAL_DATA_COPY } from "@/mock/desktop";
 
 /**
  * Erik Lite's weekly check-in, from Your Next Moves on Home. A chat, in the drawer

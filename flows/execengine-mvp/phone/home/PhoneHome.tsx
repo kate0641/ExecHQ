@@ -16,7 +16,7 @@ import { Sheet } from "@/components/layout/Sheet";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { daysBetween } from "@/lib/loop";
 import { useViewport } from "@/lib/viewport-context";
-import { GAMEPLAN_WELCOME, INSIGHTS_COPY, PAGE_NOTE_COPY, OPPORTUNITIES, type Opportunity } from "@/mock/eric";
+import { GAMEPLAN_WELCOME, INSIGHTS_COPY, PAGE_NOTE_COPY, OPPORTUNITIES, type Opportunity } from "@/mock/desktop";
 import { sectionHref, workshopHref } from "@/flows/execengine-mvp/sections";
 import { CheckInChat } from "./CheckInChat";
 import { useCheckIns } from "./check-in-store";

@@ -1,5 +1,5 @@
 import { defineComponentStates } from "@/components/types";
-import { FILL_FROM_FILE, filesPhrase } from "@/mock/eric";
+import { FILL_FROM_FILE, filesPhrase } from "@/mock/desktop";
 import { FillFromFile } from "./FillFromFile";
 
 const noop = () => {};

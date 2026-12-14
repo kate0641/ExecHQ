@@ -1,6 +1,6 @@
 import { defineComponentStates } from "@/components/types";
 import { NOT_AN_INPUT } from "@/components/not-applicable";
-import { SUCCESS_TOAST_COPY } from "@/mock/eric";
+import { SUCCESS_TOAST_COPY } from "@/mock/desktop";
 import { SuccessToast } from "./SuccessToast";
 
 const noop = () => {};
