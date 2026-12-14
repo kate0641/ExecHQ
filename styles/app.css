@@ -16957,7 +16957,7 @@ ul.ewr-tiles {
 
 /* What you put out there, on the web: six cards across, in the band card's light blue (14 Dec; part
    of the band sweep, and an exception to light blue being retired for cards); the number in the
-   figure type over its name. */
+   figure type beside its name. */
 [data-viewport="web"] ul.ewr-tiles:not(:where([data-viewport="mobile"] *)) {
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--space-sm);
@@ -16968,8 +16968,11 @@ ul.ewr-tiles {
   align-self: stretch;
 }
 
+/* The number beside its two-line name, centred on it, as the week's total card (14 Dec). */
 [data-viewport="web"] .ewr-tiles__tile:not(:where([data-viewport="mobile"] *)) {
-  gap: var(--space-3xs);
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-sm);
   padding: var(--space-feature-padding);
   border: 0;
   border-radius: var(--radius-card);
@@ -16981,7 +16984,6 @@ ul.ewr-tiles {
 }
 
 [data-viewport="web"] .ewr-tiles__value:not(:where([data-viewport="mobile"] *)) {
-  margin-block-end: var(--space-2xs);
   font-family: var(--type-figure-font);
   font-size: var(--type-figure-size);
   font-weight: var(--type-figure-weight);
