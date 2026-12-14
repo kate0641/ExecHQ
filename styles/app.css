@@ -19840,3 +19840,45 @@ ol.who-box__numbered {
     overflow-wrap: anywhere;
   }
 }
+
+/* WelcomeSplit `single` (both logins) on tablet and web: one screen, not two panels. The dark page runs edge to edge; the wordmark
+   and its serif line sit centred over the form, which is on a white sheet in the middle. */
+:is([data-viewport="web"], [data-viewport="tablet"]) .welcome--single:not(:where([data-viewport="mobile"] *)) {
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-2xl) var(--space-xl);
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) .welcome--single .welcome__hero:not(:where([data-viewport="mobile"] *)) {
+  flex: none;
+  /* Stretched: the hero measures its own width (container-type), so it can't shrink to fit. */
+  align-self: stretch;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-block-start: auto;
+  padding: 0 0 var(--space-lg);
+  text-align: center;
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) .welcome--single .welcome__hero:not(:where([data-viewport="mobile"] *))::before,
+:is([data-viewport="web"], [data-viewport="tablet"]) .welcome--single .welcome__hero:not(:where([data-viewport="mobile"] *))::after {
+  display: none;
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) .welcome--single .welcome__quote:not(:where([data-viewport="mobile"] *)) {
+  max-width: none;
+  font-size: var(--type-editorial-size-md);
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) .welcome--single .welcome__sheet:not(:where([data-viewport="mobile"] *)) {
+  flex: none;
+  width: 100%;
+  max-width: 36rem;
+  margin-block-end: auto;
+  padding: var(--space-xl);
+  border-radius: var(--radius-xl);
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) .welcome--single .welcome__body:not(:where([data-viewport="mobile"] *)) {
+  margin-block: 0;
+}

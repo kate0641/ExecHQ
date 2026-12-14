@@ -48,6 +48,17 @@ export const welcomeSplitStates = defineComponentStates({
       },
     },
     {
+      label: "Single screen, the logins",
+      description: "On tablet and web, one screen: the dark page edge to edge, the wordmark and its line centred over the sheet. The phone keeps the band over the sheet.",
+      props: {
+        quote: LOGIN_COPY.welcome.quote,
+        title: "Log in to ExecEngine",
+        children: email,
+        centred: true,
+        single: true,
+      },
+    },
+    {
       label: "With a suffix, the sponsor login",
       description: "The wordmark with “Enterprise” after it, and the sponsor’s own line.",
       props: {
