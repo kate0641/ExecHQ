@@ -16690,7 +16690,7 @@ ul.ewr-tiles {
   fill: none;
   /* Lighter than the points (14 Dec): the bars' blue, so the navy dots lead. */
   stroke: var(--color-trend-week-top);
-  stroke-width: 2;
+  stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
