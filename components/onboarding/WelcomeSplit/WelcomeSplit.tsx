@@ -32,7 +32,7 @@ export interface WelcomeSplitProps {
   /** The sheet's content sits in the middle of the sheet, across and down, with
    *  the foot at the bottom, instead of at the start of it. */
   centred?: boolean;
-  /** On web, one screen instead of two panels: the dark page runs edge to edge,
+  /** On tablet and web, one screen instead of two panels: the dark page runs edge to edge,
    *  with the wordmark and its line centred over the sheet. The logins use it. */
   single?: boolean;
   /** Added to the root, for a page that styles its own welcome (for example

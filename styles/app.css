@@ -19841,15 +19841,15 @@ ol.who-box__numbered {
   }
 }
 
-/* WelcomeSplit `single` (both logins) on web: one screen, not two panels. The dark page runs edge to edge; the wordmark
+/* WelcomeSplit `single` (both logins) on tablet and web: one screen, not two panels. The dark page runs edge to edge; the wordmark
    and its serif line sit centred over the form, which is on a white sheet in the middle. */
-[data-viewport="web"] .welcome--single:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .welcome--single:not(:where([data-viewport="mobile"] *)) {
   flex-direction: column;
   align-items: center;
   padding: var(--space-2xl) var(--space-xl);
 }
 
-[data-viewport="web"] .welcome--single .welcome__hero:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .welcome--single .welcome__hero:not(:where([data-viewport="mobile"] *)) {
   flex: none;
   /* Stretched: the hero measures its own width (container-type), so it can't shrink to fit. */
   align-self: stretch;
@@ -19860,17 +19860,17 @@ ol.who-box__numbered {
   text-align: center;
 }
 
-[data-viewport="web"] .welcome--single .welcome__hero:not(:where([data-viewport="mobile"] *))::before,
-[data-viewport="web"] .welcome--single .welcome__hero:not(:where([data-viewport="mobile"] *))::after {
+:is([data-viewport="web"], [data-viewport="tablet"]) .welcome--single .welcome__hero:not(:where([data-viewport="mobile"] *))::before,
+:is([data-viewport="web"], [data-viewport="tablet"]) .welcome--single .welcome__hero:not(:where([data-viewport="mobile"] *))::after {
   display: none;
 }
 
-[data-viewport="web"] .welcome--single .welcome__quote:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .welcome--single .welcome__quote:not(:where([data-viewport="mobile"] *)) {
   max-width: none;
   font-size: var(--type-editorial-size-md);
 }
 
-[data-viewport="web"] .welcome--single .welcome__sheet:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .welcome--single .welcome__sheet:not(:where([data-viewport="mobile"] *)) {
   flex: none;
   width: 100%;
   max-width: 36rem;
@@ -19879,6 +19879,6 @@ ol.who-box__numbered {
   border-radius: var(--radius-xl);
 }
 
-[data-viewport="web"] .welcome--single .welcome__body:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .welcome--single .welcome__body:not(:where([data-viewport="mobile"] *)) {
   margin-block: 0;
 }

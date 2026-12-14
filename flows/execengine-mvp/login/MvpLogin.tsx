@@ -545,7 +545,6 @@ export function MvpLogin() {
         headingId={HEADING}
         footer={view.footer}
         compact={screen !== "sign-in"}
-        stackOnTablet
         centred
         single
         overlay={

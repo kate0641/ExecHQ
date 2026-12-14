@@ -49,7 +49,7 @@ export const welcomeSplitStates = defineComponentStates({
     },
     {
       label: "Single screen, the logins",
-      description: "On web, one screen: the dark page edge to edge, the wordmark and its line centred over the sheet. Phone and tablet are unchanged.",
+      description: "On tablet and web, one screen: the dark page edge to edge, the wordmark and its line centred over the sheet. The phone keeps the band over the sheet.",
       props: {
         quote: LOGIN_COPY.welcome.quote,
         title: "Log in to ExecEngine",
