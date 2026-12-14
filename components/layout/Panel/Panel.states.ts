@@ -35,6 +35,17 @@ export const panelStates = defineComponentStates({
       },
     },
     {
+      label: "Band, a note from ExecEngine",
+      description: "The title small and centred with its icon, in a light-blue band across the top of a white card. Week in review's Your progress and One idea for the week ahead.",
+      props: {
+        tone: "band",
+        icon: "star",
+        title: "Your progress",
+        headingLevel: 3,
+        children: "A quieter week out loud, and a useful one underneath.",
+      },
+    },
+    {
       label: "Strip, with Edit",
       description: "The title in a slim navy strip, Edit at its right as a text link: Presence's Who you are cards.",
       props: {

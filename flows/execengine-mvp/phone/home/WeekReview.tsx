@@ -6,6 +6,7 @@ import { Button } from "@/components/primitives/Button";
 import { ColumnChart } from "@/components/charts/ColumnChart";
 import { LineChart } from "@/components/charts/LineChart";
 import { CloseButton } from "@/components/primitives/CloseButton";
+import { Panel } from "@/components/layout/Panel";
 import { Sheet } from "@/components/layout/Sheet";
 import { Icon } from "@/components/primitives/Icon";
 import { sectionHref, workshopHref } from "@/flows/execengine-mvp/sections";
@@ -138,24 +139,16 @@ export function WeekReview({ open, onClose, week = WEEK_1 }: { open: boolean; on
             {/* Her progress and the idea for next week, side by side on the web, under
                 the headline as the week's overview, before the numbers that back it up (14 Dec). */}
             <div className="ewr__notes">
-            <section className="ewr__note ewr__note--progress" aria-labelledby="ewr-progress">
-              <h3 className="ehome__eyebrow" id="ewr-progress">
-                <Icon name="star" size={16} />
-                {C.affirmationLabel}
-              </h3>
+            <Panel tone="band" icon="star" title={C.affirmationLabel} headingLevel={3} headingId="ewr-progress" className="ewr__note ewr__note--progress">
               <p>{week.affirmation}</p>
-            </section>
+            </Panel>
 
-            <section className="ewr__note" aria-labelledby="ewr-idea">
-              <h3 className="ehome__eyebrow" id="ewr-idea">
-                <Icon name="lightbulb" size={16} />
-                {C.ideaLabel}
-              </h3>
+            <Panel tone="band" icon="lightbulb" title={C.ideaLabel} headingLevel={3} headingId="ewr-idea" className="ewr__note">
               <p>{week.idea}</p>
               <Link className="btn btn--primary btn--sm ewr__note-go" href={workshopHref({ target: "LinkedIn post", from: "home" })}>
                 {week.ideaAction}
               </Link>
-            </section>
+            </Panel>
             </div>
 
             <section className="ewr__made" aria-labelledby="ewr-made">

@@ -251,7 +251,8 @@
   --color-icon-default: var(--brand-blue-800);
   --color-here-surface: var(--color-nav-current);
   --color-here-text: var(--color-nav-current-icon);
-  --color-surface-check-in-band: var(--brand-blue-200);
+  /* The light-blue band across the top of a white card (Panel band). Never a whole card. */
+  --color-surface-band: var(--brand-blue-200);
 
   --color-logo-exec: var(--brand-yellow-700);
   --color-logo-engine: var(--brand-blue-800);

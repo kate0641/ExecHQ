@@ -1140,6 +1140,41 @@ button.link {
   padding: var(--space-card-padding);
 }
 
+/* Band: the title, small and centred with its icon, in a light-blue band across the top of a
+   white card (14 Dec): a note from ExecEngine. The only light blue a card may carry; the card
+   itself stays white. */
+.panel--band {
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.panel--band > .panel__head {
+  justify-content: center;
+  padding: var(--space-sm) var(--space-card-padding);
+  background-color: var(--color-surface-band);
+}
+
+.panel--band .panel__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-family: var(--type-caption-font);
+  font-size: var(--type-caption-size);
+  font-weight: var(--weight-semibold);
+  line-height: var(--type-caption-leading);
+  color: var(--color-text-primary);
+}
+
+.panel--band > .panel__body {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-feature-padding);
+}
+
 /* A text link on navy reads in the light text. */
 .u-on-inverse .btn--ghost {
   color: var(--color-text-inverse);
@@ -11247,7 +11282,7 @@ ul.card-carousel__track {
   justify-content: center;
   margin: calc(var(--space-md) * -1) calc(var(--space-md) * -1) 0;
   padding: var(--space-sm) var(--space-md);
-  background-color: var(--color-surface-check-in-band);
+  background-color: var(--color-surface-band);
   font-size: var(--type-caption-size);
   color: var(--color-text-primary);
 }
@@ -12137,7 +12172,7 @@ ul.card-carousel__track {
 /* Still filling: a light blue band under the header, full width, one line. */
 .ent-notices {
   margin-inline: calc(var(--space-lg) * -1);
-  background-color: var(--color-surface-check-in-band);
+  background-color: var(--color-surface-band);
   color: var(--color-text-primary);
 }
 
@@ -16751,23 +16786,9 @@ ul.ewr-tiles {
   color: var(--color-text-secondary);
 }
 
-.ewr__note {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  padding: var(--space-feature-padding);
-  border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-card);
-  background-color: var(--color-surface-raised);
-}
-
 .ewr__note p {
   margin: 0;
   line-height: var(--leading-normal);
-}
-
-.ewr__note h3 {
-  margin: 0;
 }
 
 /* Your progress and One idea are both notes from ExecEngine about her week, so they are one card
@@ -16794,13 +16815,13 @@ ul.ewr-tiles {
   margin-block-start: calc(var(--space-copy-action) - var(--space-xs));
 }
 
-.ewr__note > p {
+.ewr__note .panel__body > p {
   flex: 1 0 auto;
 }
 
 /* A card that ends in words: trim the last line's leading, so the space under the words looks
    the same as the space over the eyebrow (14 Dec). */
-.ewr__note > p:last-child {
+.ewr__note .panel__body > p:last-child {
   margin-block-end: calc((1em - 1lh) / 2);
 }
 
