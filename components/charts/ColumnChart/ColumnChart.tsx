@@ -31,9 +31,21 @@ export interface ColumnChartProps {
   demo?: "hover" | "focus";
 }
 
+/** The day's line, its date in bold: "**Dec 9**: 2 moves…" (14 Dec). */
+function Readout({ text }: { text: string }) {
+  const cut = text.indexOf(": ");
+  if (cut < 0) return <>{text}</>;
+  return (
+    <>
+      <strong>{text.slice(0, cut)}</strong>
+      {text.slice(cut)}
+    </>
+  );
+}
+
 /**
  * One series as columns, in the chart ink, so it needs no legend: the heading names it. Each
- * column is a button, bigger than its mark, that sets the readout above the chart, the phone's
+ * column is a button, bigger than its mark, that sets the readout under the total, by the chart, the phone's
  * version of a hover tooltip. Its numbers are also a table for screen readers.
  */
 export function ColumnChart({ heading, headingId, lead, points, readout, table, total, start, demo }: ColumnChartProps) {
@@ -49,9 +61,6 @@ export function ColumnChart({ heading, headingId, lead, points, readout, table, 
         {heading}
       </h3>
       {lead ? <p className="ewr__lead">{lead}</p> : null}
-      <output className="ewr__readout" aria-live="polite">
-        {chosen ? readout(chosen) : null}
-      </output>
       {total ? (
         <div className="ehome-done__item ewr__post-card ewr__total-card">
           <p className="ewr__hero">
@@ -63,6 +72,9 @@ export function ColumnChart({ heading, headingId, lead, points, readout, table, 
           </p>
         </div>
       ) : null}
+      <output className="ewr__readout" aria-live="polite">
+        {chosen ? <Readout text={readout(chosen)} /> : null}
+      </output>
       <div className="ewr-bars" style={{ "--cols": points.length } as CSSProperties}>
         {points.map((p, i) => (
           <button key={p.label} type="button" className={i === demoAt ? `ewr-bars__col is-${demo}` : "ewr-bars__col"} aria-pressed={i === at} aria-label={readout({ ...p, note: undefined })} onClick={() => setAt(i)}>
