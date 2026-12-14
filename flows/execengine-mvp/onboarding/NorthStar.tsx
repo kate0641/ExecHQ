@@ -139,25 +139,71 @@ const TRAIL_START = { x: 7.5, y: 70 };
 // The goal's circle (32) ends flush with the map's right edge.
 const TRAIL_END = { x: 272, y: 16 };
 
+/** The most the map is drawn up: the phone's column (345 across 288). On a wider column the trail
+ *  stretches sideways instead, so the pin, the star and the dots keep the phone's size beside the
+ *  words rather than growing with the width. */
+const TRAIL_MAX_SCALE = 1.2;
+
+/** How much of the sideways stretch the waves also take in height: on a wide column (desktop) the
+ *  map grows taller too, more than it widens, so the curves read more dramatic there than on the
+ *  phone without the icons growing. */
+const TRAIL_LIFT = 1.2;
+
+/** The trail spread to a wider map: x so the goal's disc still ends at the right edge, y so the
+ *  swings deepen with it. */
+function stretchTrail(width: number) {
+  const across = (width - 16 - TRAIL_START.x) / (TRAIL_END.x - TRAIL_START.x);
+  const up = 1 + (across - 1) * TRAIL_LIFT;
+  const spanX = (x: number) => TRAIL_START.x + (x - TRAIL_START.x) * across;
+  const spanY = (y: number) => y * up;
+  const round = (v: number) => Math.round(v * 100) / 100;
+  let n = 0;
+  const d = TRAIL_PATH.replace(/-?\d+(\.\d+)?/g, (num) => {
+    const v = Number(num);
+    return String(round(n++ % 2 === 0 ? spanX(v) : spanY(v)));
+  });
+  return {
+    d,
+    height: round(TRAIL_H * up),
+    start: { x: TRAIL_START.x, y: spanY(TRAIL_START.y) },
+    end: { x: spanX(TRAIL_END.x), y: spanY(TRAIL_END.y) },
+  };
+}
+
 function TrailMap({ stage }: { stage: Stage }) {
   const mask = `trail-map-${useId().replace(/:/g, "")}`;
+  const ref = useRef<SVGSVGElement>(null);
+  const [drawn, setDrawn] = useState(TRAIL_W);
+  useEffect(() => {
+    const svg = ref.current;
+    if (!svg) return;
+    const fit = () => {
+      const across = svg.getBoundingClientRect().width;
+      if (across > 0) setDrawn(Math.max(TRAIL_W, across / TRAIL_MAX_SCALE));
+    };
+    fit();
+    const watch = new ResizeObserver(fit);
+    watch.observe(svg);
+    return () => watch.disconnect();
+  }, []);
+  const { d, height, start, end } = stretchTrail(drawn);
   return (
-    <svg className={`trail-map trail-map--${stage}`} viewBox={`0 0 ${TRAIL_W} ${TRAIL_H}`} aria-hidden="true">
+    <svg ref={ref} className={`trail-map trail-map--${stage}`} viewBox={`0 0 ${drawn} ${height}`} aria-hidden="true">
       <defs>
-        <mask id={mask} maskUnits="userSpaceOnUse" x={0} y={0} width={TRAIL_W} height={TRAIL_H}>
-          <path className="trail-map__reveal" d={TRAIL_PATH} pathLength={1} />
+        <mask id={mask} maskUnits="userSpaceOnUse" x={0} y={0} width={drawn} height={height}>
+          <path className="trail-map__reveal" d={d} pathLength={1} />
         </mask>
       </defs>
-      <path className="trail-map__trail" d={TRAIL_PATH} mask={`url(#${mask})`} />
-      <circle className="trail-map__pulse trail-map__pulse--start" cx={TRAIL_START.x} cy={TRAIL_START.y} r={5} />
+      <path className="trail-map__trail" d={d} mask={`url(#${mask})`} />
+      <circle className="trail-map__pulse trail-map__pulse--start" cx={start.x} cy={start.y} r={5} />
       {/* Where she is: the library's pin at 24, dropped with its point on the trail's start (the
           icon's point sits at 12, 21 in its 24 box). */}
-      <g className="trail-map__pin" transform={`translate(${TRAIL_START.x - 12} ${TRAIL_START.y - 21})`}>
+      <g className="trail-map__pin" transform={`translate(${start.x - 12} ${start.y - 21})`}>
         <Icon name="pin" size={24} />
       </g>
-      <circle className="trail-map__pulse trail-map__pulse--end" cx={TRAIL_END.x} cy={TRAIL_END.y} r={8} />
+      <circle className="trail-map__pulse trail-map__pulse--end" cx={end.x} cy={end.y} r={8} />
       {/* Where she is going: the star in the secondary Disc, centred on the trail's end. */}
-      <foreignObject className="trail-map__goal" x={TRAIL_END.x - 16} y={TRAIL_END.y - 16} width={32} height={32}>
+      <foreignObject className="trail-map__goal" x={end.x - 16} y={end.y - 16} width={32} height={32}>
         <Disc tone="secondary" icon="star" />
       </foreignObject>
     </svg>
@@ -1011,21 +1057,16 @@ export function NorthStar({
           </div>
 
           {/* I can't decide: go deeper opens the advisor in a drawer, as Ask or go does. */}
-          <button
-            type="button"
+          <Button
             ref={deeperCard}
-            className="north__deeper-card"
-            style={{ "--i": 1 } as CSSProperties}
+            variant="secondary"
+            className="north__decide"
             aria-haspopup="dialog"
             aria-expanded={agentOpen}
             onClick={() => setAgentOpen(true)}
           >
-            <span className="north__deeper-text">
-              <span className="north__deeper-title">{COPY.deeper.open}</span>
-              <span className="north__deeper-note">{COPY.deeper.note}</span>
-            </span>
-            <Icon name="chevron" className="north__deeper-chevron" />
-          </button>
+            {COPY.deeper.open}
+          </Button>
           <NorthStarAgent
             open={agentOpen}
             questions={AGENT_QUESTIONS}

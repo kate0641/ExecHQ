@@ -14768,55 +14768,14 @@ ul.letter-archive__list {
   align-self: flex-start;
 }
 
-.north__deeper-card {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  min-height: calc(var(--space-2xl) + var(--space-lg));
-  padding: var(--space-sm) var(--space-md);
-  font: inherit;
-  text-align: start;
-  color: var(--color-text-on-for-her);
-  background-color: var(--color-surface-feature);
-  border: var(--border-width-thin) solid var(--color-surface-selected);
-  border-radius: var(--radius-card);
-  cursor: pointer;
-}
-
-.north__deeper-card:hover {
-  background-color: var(--color-surface-hover);
-}
-
-.north__deeper-card:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-focus);
-  outline-offset: var(--border-width-medium);
-}
-
-.north__deeper-text {
-  flex: 1;
-  display: grid;
-  gap: var(--space-3xs);
-}
-
-.north__deeper-title {
-  font-family: var(--type-card-title-font);
-  font-size: var(--type-card-title-size);
-  font-weight: var(--type-card-title-weight);
-  line-height: var(--type-card-title-leading);
-}
-
-.north__deeper-note {
-  font-size: var(--text-sm);
-  line-height: var(--leading-snug);
-  color: var(--color-text-label);
-}
-
-.north__deeper-chevron {
-  flex: none;
+/* I can't decide: the secondary button, sized to its words, at the start of the column. */
+.north__decide {
+  align-self: flex-start;
+  justify-self: start;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .north__questions > .north__deeper-card {
+  .north__questions > .north__decide {
     animation: lite-build-in var(--duration-slow) var(--easing-standard) both;
     animation-delay: calc(120ms + var(--i, 0) * 120ms);
   }
@@ -18932,6 +18891,13 @@ body > .success-toast--fly {
   gap: var(--space-md);
 }
 
+/* Beside the Positioning Statement's split screen, the steps keep to the navy half, lined up with
+   its words; the white half runs to the top. */
+[data-viewport="web"] .lite-steps:has(+ .guide.erik-north):not(:where([data-viewport="mobile"] *)) {
+  inline-size: 50%;
+  padding-inline: calc(var(--space-2xl) + var(--space-md));
+}
+
 [data-viewport="web"] .lite-steps__name:not(:where([data-viewport="mobile"] *)) {
   font-size: var(--text-sm);
 }
@@ -18999,9 +18965,19 @@ body > .success-toast--fly {
   transform-origin: center;
 }
 
+/* On web the words come first, under the headline, and the map follows them. */
+[data-viewport="web"] .erik-north .guide__head-foot:not(:where([data-viewport="mobile"] *)) {
+  display: flex;
+  flex-direction: column;
+}
+
+[data-viewport="web"] .erik-north .guide__head-foot > .guide__lede:not(:where([data-viewport="mobile"] *)) {
+  order: -1;
+}
+
+/* The map runs the column's full width, so the goal sits at the text's right edge. */
 [data-viewport="web"] .trail-map:not(:where([data-viewport="mobile"] *)) {
-  max-inline-size: 26rem;
-  margin-block: var(--space-md) var(--space-lg);
+  margin-block: var(--space-2xl) var(--space-xl);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -19162,13 +19138,13 @@ body > .success-toast--fly {
 }
 
 /* On web, where she is now and where she's going sit in two columns. The dark header holds the
-   left half, full height, and the questions and the way on sit on the right, centered in it. */
+   left half, full height; its words and the questions on the right start on one line at the top. */
 [data-viewport="web"] .guide.erik-north.north--now:not(:where([data-viewport="mobile"] *)),
 [data-viewport="web"] .guide.erik-north.north--go:not(:where([data-viewport="mobile"] *)) {
   display: grid;
   flex: 1;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-rows: auto auto 1fr;
   column-gap: 0;
   row-gap: var(--space-xl);
   padding: 0;
@@ -19180,21 +19156,21 @@ body > .success-toast--fly {
   grid-row: 1 / -1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   padding: var(--space-3xl);
 }
 
 [data-viewport="web"] .guide.erik-north.north--now:not(:where([data-viewport="mobile"] *)) > .guide__body,
 [data-viewport="web"] .guide.erik-north.north--go:not(:where([data-viewport="mobile"] *)) > .guide__body {
   grid-column: 2;
-  grid-row: 2;
-  padding-inline: var(--space-3xl);
+  grid-row: 1;
+  padding: var(--space-3xl) var(--space-3xl) 0;
 }
 
 [data-viewport="web"] .guide.north.erik-north.erik-north.north--now:not(:where([data-viewport="mobile"] *)) > .guide__actions,
 [data-viewport="web"] .guide.north.erik-north.erik-north.north--go:not(:where([data-viewport="mobile"] *)) > .guide__actions {
   grid-column: 2;
-  grid-row: 3;
+  grid-row: 2;
   margin: 0;
   padding: 0 var(--space-3xl) var(--space-3xl);
 }
