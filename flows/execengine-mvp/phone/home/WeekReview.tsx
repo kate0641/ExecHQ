@@ -135,7 +135,7 @@ export function WeekReview({ open, onClose, week = WEEK_1 }: { open: boolean; on
               </h3>
               <ul className="ewr-tiles list-gap--tight">
                 {week.made.map((m) => (
-                  <li key={m.label} className={`ewr-tiles__tile${m.value ? "" : " is-zero"}`}>
+                  <li key={m.label} className="ewr-tiles__tile">
                     <Icon name={m.icon} size={16} />
                     <span className="ewr-tiles__value">{m.value}</span>
                     <span className="ewr-tiles__label">{m.label}</span>

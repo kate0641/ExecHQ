@@ -7551,7 +7551,6 @@ ul.baseline-list__rows {
   gap: var(--space-md);
 }
 
-
 /* "or" between the email and the providers, a rule either side out to the column's edges: a one-off kept by design (13 Dec). */
 .login__or {
   display: flex;
@@ -8744,19 +8743,6 @@ ul.card-carousel__track {
 .map-rings__ring[aria-pressed="true"] .u-bold-hold,
 .settings-row[aria-current="true"] .u-bold-hold {
   font-weight: var(--weight-bold);
-}
-
-/* --- PLAYBOOK: THE SHARED WORKFLOW --- */
-
-/* --- Enricher --- */
-
-.enricher {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2xs);
-  padding: var(--space-sm) var(--space-md);
-  border: var(--border-width-thin) dashed var(--color-border-strong);
-  border-radius: var(--radius-card);
 }
 
 /* --- The draft --- */
@@ -13845,7 +13831,7 @@ ul.letter-archive__list {
 
 .letter-archive__upcoming {
   color: var(--color-text-secondary);
-  border: var(--border-width-thin) dashed var(--color-border);
+  border: var(--border-width-thin) solid var(--color-border);
 }
 
 /* The issue that has not come: where it would be, marked late in words. */
@@ -14325,15 +14311,6 @@ ul.letter-archive__list {
   font-weight: var(--weight-semibold);
   line-height: var(--leading-snug);
   color: var(--color-text-primary);
-}
-
-.draft-sharpen {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  padding: var(--space-md);
-  border: var(--border-width-thin) dashed var(--color-border-strong);
-  border-radius: var(--radius-md);
 }
 
 .draft-sharpen__lead {
@@ -15561,9 +15538,10 @@ ul.letter-archive__list {
   color: var(--color-text-secondary);
 }
 
+/* Nothing here yet: a plain card edge, not dashed (14 Dec). */
 .ehome__empty {
   padding: var(--space-md);
-  border: var(--border-width-thin) dashed var(--color-border-strong);
+  border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-card);
 }
 
@@ -16842,13 +16820,6 @@ ul.ewr-tiles {
 .ewr-tiles__label {
   font-size: var(--text-xs);
   line-height: var(--leading-normal);
-}
-
-/* Nothing yet: a dashed edge, so zero reads as room to grow, not a gap. */
-.ewr-tiles__tile.is-zero {
-  border-style: dashed;
-  border-color: var(--color-border-strong);
-  background-color: transparent;
 }
 
 /* Bars: each day is a button, taller and wider than its bar. */
