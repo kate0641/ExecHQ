@@ -263,7 +263,7 @@ export function sharpenedFor(
   } else if (strength) {
     lines.push(sentence(strength.asset.replace(/^you /, "I ").replace(/\byou\b/g, "me")));
   }
-  if (base.record || strength) lines.push("My record speaks for itself.");
+  // Only what she said: ExecEngine adds no sentence of its own ("My record speaks for itself" removed, 13 Dec).
   const saidImpact = ownWords(answers.impact, STRENGTHS)[0];
   if (saidImpact) lines.push(asSentence(saidImpact));
   const core = answers.strengths ?? [];
