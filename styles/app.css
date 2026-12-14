@@ -19436,60 +19436,26 @@ ol.who-box__numbered {
   letter-spacing: var(--type-body-tracking);
 }
 
-/* Her roles under a hairline: each row as tall as its 16px icon, so the three sit 8 apart. The two
-   labels are for screen readers only. */
-:is(.mvp-presence .presence-head, .north-pos) .ns-arrow {
+/* The phone's card is the desktop's, stacked (13 Dec): the same labels (Today, Where you're headed),
+   the same pin and flag, the roles in the same display type, the arrow turned to point down. Under a
+   hairline, all at the start edge. */
+[data-viewport="mobile"] .ns-arrow {
   flex-direction: column;
-  flex-wrap: nowrap;
   align-items: flex-start;
-  align-self: stretch;
   gap: var(--space-xs);
   padding-block-start: var(--space-md);
   border-block-start: var(--border-width-thin) solid var(--color-border-inverse);
 }
 
-:is(.mvp-presence .presence-head, .north-pos) .ns-arrow > .north-star__end {
-  display: flex;
-  flex: none;
-  align-items: center;
+[data-viewport="mobile"] .ns-arrow > .north-star__end {
+  align-items: flex-start;
   max-inline-size: 100%;
   text-align: start;
 }
 
-:is(.mvp-presence .presence-head, .north-pos) .north-star__end > .who-box__label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-:is(.mvp-presence .presence-head, .north-pos) .north-star .north-star__role,
-:is(.mvp-presence .presence-head, .north-pos) .north-star__end > .who-box__detail {
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-regular);
-  line-height: var(--leading-normal);
-  color: var(--color-text-inverse-muted);
-}
-
-:is(.mvp-presence .presence-head, .north-pos) .north-star .north-star__role {
-  line-height: var(--space-md);
-  color: var(--color-callout-text-on-inverse);
-}
-
-:is(.mvp-presence .presence-head, .north-pos) .ns-arrow__icon {
-  align-self: flex-start;
+[data-viewport="mobile"] .ns-arrow__icon {
   margin: 0;
-  color: var(--color-text-inverse-muted);
   transform: rotate(90deg);
-}
-
-:is(.mvp-presence .presence-head, .north-pos) .ns-arrow__icon svg {
-  width: var(--space-md);
-  height: var(--space-md);
 }
 
 /* --- LEADERSHIP IMPACT ---
