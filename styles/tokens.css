@@ -534,6 +534,7 @@
   --space-divided-item: var(--space-md-lg); /* 20px */
   --space-copy-action: var(--space-md-lg);
   --space-before-actions: var(--space-lg);  /* 24px */
+  --space-before-page-actions: var(--space-2xl);  /* 48px: a page's own buttons; 24 is for pop-ups and cards (13 Dec) */
   --space-drawer-groups: var(--space-lg);  /* 24px */
   --space-drawer-inner: var(--space-sm);   /* 12px */
   --pill-height: 2.25rem;                        /* 36px */
