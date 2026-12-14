@@ -16745,9 +16745,10 @@ ul.ewr-tiles {
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
-  padding: var(--space-md);
+  padding: var(--space-feature-padding);
   border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-card);
+  background-color: var(--color-surface-raised);
 }
 
 .ewr__note p {
@@ -16759,19 +16760,44 @@ ul.ewr-tiles {
   margin: 0;
 }
 
-.ewr__note--progress {
-  border: 0;
-  background-color: var(--color-surface-inverse);
-  color: var(--color-text-inverse);
+/* Your progress and One idea are both notes from ExecEngine about her week, so they are one card
+   (14 Dec): the navy fill on Your progress is retired. */
+
+.ewr__notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-between-cards);
 }
 
-.ewr__note--progress .ehome__eyebrow {
-  color: var(--color-accent-on-inverse);
+/* On the web the two notes sit side by side, the same height. */
+[data-viewport="web"] .ewr__notes:not(:where([data-viewport="mobile"] *)) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
 }
 
-/* The idea's button, at the bottom right of its card. */
+/* The idea's button, at the bottom right of its card, the system's copy-to-action space above
+   it (14 Dec; it sat 8 under the words). The words take any extra height, so the button keeps
+   the card's padding under it when the two cards are drawn the same height. */
 .ewr__note-go {
   align-self: flex-end;
+  margin-block-start: calc(var(--space-copy-action) - var(--space-xs));
+}
+
+.ewr__note > p {
+  flex: 1 0 auto;
+}
+
+/* A card that ends in words: trim the last line's leading, so the space under the words looks
+   the same as the space over the eyebrow (14 Dec). */
+.ewr__note > p:last-child {
+  margin-block-end: calc((1em - 1lh) / 2);
+}
+
+/* Under the two notes, a hairline before the numbers, as between the chart rows. */
+[data-viewport="web"] .ewr__notes:not(:where([data-viewport="mobile"] *)) {
+  padding-block-end: var(--space-xl);
+  border-block-end: var(--border-width-thin) solid var(--list-divider);
 }
 
 /* Both charts in one column on the phone; side by side where there is room. */
@@ -18663,6 +18689,73 @@ body > .success-toast--fly {
   align-items: center;
   gap: var(--space-2xs);
   margin-block-start: var(--space-sm);
+}
+
+.ewr__top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* On the web the top is a navy band, as the Insight of the Day: her number in the yellow headline
+   colour, the title in white, the dates muted (14 Dec). */
+[data-viewport="web"] .ewr__top:not(:where([data-viewport="mobile"] *)) {
+  align-self: stretch;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+}
+
+[data-viewport="web"] .ewr__top:not(:where([data-viewport="mobile"] *)) .ewr__hero-value {
+  color: var(--color-headline-on-inverse);
+}
+
+[data-viewport="web"] .ewr__top:not(:where([data-viewport="mobile"] *)) .ewr__hero-label,
+[data-viewport="web"] .ewr__top:not(:where([data-viewport="mobile"] *)) .ehome-takeover__title {
+  color: var(--color-callout-text-on-inverse);
+}
+
+[data-viewport="web"] .ewr__top:not(:where([data-viewport="mobile"] *)) .ewr__hero-sub,
+[data-viewport="web"] .ewr__top:not(:where([data-viewport="mobile"] *)) .ehome-takeover__desc,
+[data-viewport="web"] .ewr__top:not(:where([data-viewport="mobile"] *)) .ewr__tools-said {
+  color: var(--color-text-inverse-muted);
+}
+
+/* Desktop top (14 Dec): the week's number leads, above the title, in the figure type the row of
+   numbers below uses (the large size, as the plan track's stage number). */
+[data-viewport="web"] .ewr__hero:not(:where([data-viewport="mobile"] *)) {
+  column-gap: var(--space-xs);
+}
+
+[data-viewport="web"] .ewr__hero-value:not(:where([data-viewport="mobile"] *)) {
+  font-family: var(--type-figure-font);
+  font-size: var(--type-figure-size-lg);
+  font-weight: var(--type-figure-weight);
+}
+
+/* Desktop top (14 Dec): the title and dates on the left, Download, Copy and Share at the right
+   on the title's line, so the week's number follows straight on, then the two notes. */
+[data-viewport="web"] .ewr__head:not(:where([data-viewport="mobile"] *)) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-lg);
+  row-gap: var(--space-3xs);
+  align-self: stretch;
+  inline-size: 100%;
+}
+
+[data-viewport="web"] .ewr__head:not(:where([data-viewport="mobile"] *)) > .ewr__tools {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  justify-content: flex-end;
+  margin-block-start: 0;
+}
+
+[data-viewport="web"] .ewr__head:not(:where([data-viewport="mobile"] *)) > :not(.ewr__tools) {
+  grid-column: 1;
 }
 
 .ewr__tools-said {

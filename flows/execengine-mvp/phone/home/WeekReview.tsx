@@ -126,11 +126,37 @@ export function WeekReview({ open, onClose, week = WEEK_1 }: { open: boolean; on
               <Tools week={week} />
             </header>
 
+            {/* Her number for the week in a navy band on the web, under the title (14 Dec). */}
+            <div className="ewr__top">
             <p className="ewr__hero">
               <span className="ewr__hero-value">{week.hero.value}</span>
               <span className="ewr__hero-label">{week.hero.label}</span>
               <span className="ewr__hero-sub">{week.hero.sub}</span>
             </p>
+            </div>
+
+            {/* Her progress and the idea for next week, side by side on the web, under
+                the headline as the week's overview, before the numbers that back it up (14 Dec). */}
+            <div className="ewr__notes">
+            <section className="ewr__note ewr__note--progress" aria-labelledby="ewr-progress">
+              <h3 className="ehome__eyebrow" id="ewr-progress">
+                <Icon name="star" size={16} />
+                {C.affirmationLabel}
+              </h3>
+              <p>{week.affirmation}</p>
+            </section>
+
+            <section className="ewr__note" aria-labelledby="ewr-idea">
+              <h3 className="ehome__eyebrow" id="ewr-idea">
+                <Icon name="lightbulb" size={16} />
+                {C.ideaLabel}
+              </h3>
+              <p>{week.idea}</p>
+              <Link className="btn btn--primary btn--sm ewr__note-go" href={workshopHref({ target: "LinkedIn post", from: "home" })}>
+                {week.ideaAction}
+              </Link>
+            </section>
+            </div>
 
             <section className="ewr__made" aria-labelledby="ewr-made">
               <h3 className="ewr__chart-title" id="ewr-made">
@@ -152,24 +178,6 @@ export function WeekReview({ open, onClose, week = WEEK_1 }: { open: boolean; on
               <PostLine week={week} />
             </div>
 
-            <section className="ewr__note ewr__note--progress" aria-labelledby="ewr-progress">
-              <h3 className="ehome__eyebrow" id="ewr-progress">
-                <Icon name="star" size={16} />
-                {C.affirmationLabel}
-              </h3>
-              <p>{week.affirmation}</p>
-            </section>
-
-            <section className="ewr__note" aria-labelledby="ewr-idea">
-              <h3 className="ehome__eyebrow" id="ewr-idea">
-                <Icon name="lightbulb" size={16} />
-                {C.ideaLabel}
-              </h3>
-              <p>{week.idea}</p>
-              <Link className="btn btn--primary btn--sm ewr__note-go" href={workshopHref({ target: "LinkedIn post", from: "home" })}>
-                {week.ideaAction}
-              </Link>
-            </section>
           </div>
         </>
       ) : null}
