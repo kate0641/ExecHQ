@@ -7559,7 +7559,7 @@ ul.baseline-list__rows {
 
 
 
-/* "or" between the email and the providers, a short rule either side: a one-off kept by design (13 Dec). */
+/* "or" between the email and the providers, a rule either side out to the column's edges: a one-off kept by design (13 Dec). */
 .login__or {
   display: flex;
   align-items: center;
@@ -7573,7 +7573,8 @@ ul.baseline-list__rows {
 .login__or::before,
 .login__or::after {
   content: "";
-  width: var(--space-3xl);
+  /* Each rule runs to the edge of the column (13 Dec). */
+  flex: 1;
   height: var(--border-width-thin);
   background-color: var(--color-border);
 }
