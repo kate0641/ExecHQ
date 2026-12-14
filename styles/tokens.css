@@ -609,6 +609,8 @@
   --feedback-dot: 8px;
   --feedback-dot-halo: 3px;
   --content-measure: 68ch;
+  /* A short measure for a lead sentence beside a wider column: about eight words to a line (14 Dec). */
+  --content-measure-short: 42ch;
   --page-max-width: 72rem; /* a section that fills the desktop, such as Home */
 
   /* --- MENUS --- */

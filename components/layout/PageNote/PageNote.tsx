@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Disc } from "@/components/primitives/Disc";
 import { Icon, type IconName } from "@/components/primitives/Icon";
+import { keepAfterStop } from "@/components/primitives/keep-after-stop";
 
 export type PageNoteTone = "success" | "win";
 
@@ -42,17 +42,13 @@ export function PageNote({ tone, icon, title, body, action, dismissLabel, onDism
   return (
     <div className={["page-note", `page-note--${tone}`, body ? null : "page-note--one-line", className].filter(Boolean).join(" ")}>
       <output className="u-visually-hidden">{said ? [title, body].filter(Boolean).join(". ") : ""}</output>
-      {/* The win's star sits in the secondary disc; the other tones keep a bare icon. */}
-      {tone === "win" ? (
-        <Disc tone="secondary" icon={icon} className="page-note__disc" />
-      ) : (
-        <span className="page-note__icon" aria-hidden="true">
-          <Icon name={icon} size={20} />
-        </span>
-      )}
+      {/* A bare icon in every tone: the win's star stands on the green without a disc (14 Dec). */}
+      <span className="page-note__icon" aria-hidden="true">
+        <Icon name={icon} size={20} />
+      </span>
       <div className="page-note__text">
         <p className="page-note__title">{title}</p>
-        {body ? <p className="page-note__body">{body}</p> : null}
+        {body ? <p className="page-note__body">{keepAfterStop(body)}</p> : null}
         {action ? (
           action.href ? (
             <Link className={linkClass} href={action.href} onClick={action.onClick}>

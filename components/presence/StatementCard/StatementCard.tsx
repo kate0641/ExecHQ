@@ -49,13 +49,7 @@ export function StatementCard({ heading, headingId, editLabel, onEdit, statement
           ))}
         </p>
       ) : null}
-      <StatementArrow today={today} headed={headed} labels={roadLabels} />
-      {suggested ? (
-        <p className="who-box__detail who-box__suggested">
-          <Icon name="spark" size={16} />
-          {suggested}
-        </p>
-      ) : null}
+      <StatementArrow today={today} headed={headed} labels={roadLabels} suggested={suggested} />
     </section>
   );
 }
@@ -78,33 +72,38 @@ interface StatementArrowProps {
   /** The role she is aiming for; empty until she has said it. */
   headed: string;
   labels: { today: string; headed: string; noToday: string; noHeaded: string };
+  /** Said under the role she is aiming for when ExecEngine suggested it: a plain caption, as a field's
+   *  hint, beside what it is about (14 Dec; it was a spark note at the card's foot). */
+  suggested?: string;
 }
 
-/** Her role today with a pin (where she is), an arrow, and the role she is aiming for with a flag
- *  (where she wants to go), both in white. Today comes first, read aloud too. */
-function StatementArrow({ today, headed, labels }: StatementArrowProps) {
+/** Her role today, an arrow, and the role she is aiming for, both in white. The pin (where she is)
+ *  and the flag (where she wants to go) sit in their labels, as an EntryLink's icon sits in its
+ *  eyebrow (14 Dec). Today comes first, read aloud too. */
+function StatementArrow({ today, headed, labels, suggested }: StatementArrowProps) {
   return (
     <div className="ns-arrow">
       <p className="north-star__end">
-        <span className="who-box__label">{labels.today}</span>
-        <span className="north-star__role">
+        <span className="who-box__label north-star__label">
           <Icon name="pin" size={16} />
-          {today || labels.noToday}
+          {labels.today}
         </span>
+        <span className="north-star__role">{today || labels.noToday}</span>
       </p>
       <span className="ns-arrow__icon" aria-hidden="true">
         <Icon name="arrow-right" size={24} />
       </span>
       <p className="north-star__end north-star__end--to">
-        <span className="who-box__label">{labels.headed}</span>
+        <span className="who-box__label north-star__label">
+          <Icon name="flag" size={16} />
+          {labels.headed}
+        </span>
         {headed ? (
-          <span className="north-star__role north-star__role--to">
-            <Icon name="flag" size={16} />
-            {headed}
-          </span>
+          <span className="north-star__role north-star__role--to">{headed}</span>
         ) : (
           <span className="who-box__detail">{labels.noHeaded}</span>
         )}
+        {headed && suggested ? <span className="who-box__detail north-star__suggested">{suggested}</span> : null}
       </p>
     </div>
   );

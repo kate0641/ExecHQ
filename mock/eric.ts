@@ -1357,7 +1357,7 @@ export const LIBRARY_PANE_COPY = {
   add: {
     button: "Add your own",
     heading: "Add to your library",
-    lead: "Keep anything you want to come back to: a deck, a talk you gave, an article, a bio.",
+    lead: "Keep anything you want to come back to: a deck, a talk you gave, an article, a bio. ExecEngine reads what you add, and uses it to shape your moves and drafts.",
     kind: "What are you adding?",
     file: "A file",
     link: "A link",

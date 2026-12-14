@@ -130,11 +130,6 @@ export function AddOwn({ today, onAdd, onCancel }: { today: string; onAdd: (item
       <Input label={C.tags} hint={C.tagsHint} value={tags} onChange={(e) => setTags(e.target.value)} />
       <Input label={C.note} hint={C.noteHint} multiline rows={3} value={note} onChange={(e) => setNote(e.target.value)} />
 
-      <p className="add-own__later">
-        <Icon name="spark" size={16} />
-        {C.later}
-      </p>
-
       <StepActions className="add-own__actions" secondaryLabel={C.cancel} onSecondary={onCancel} primaryLabel={C.save} primaryType="submit" />
     </form>
   );

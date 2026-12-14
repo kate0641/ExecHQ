@@ -9,6 +9,7 @@ import { useDictation } from "@/flows/execengine-mvp/onboarding/shared/useDictat
 import { VOICE } from "@/flows/execengine-mvp/voice-samples";
 import { NumberField } from "@/components/form/NumberField";
 import { SignalPicture } from "@/components/homepage/SignalPicture";
+import { PageNote } from "@/components/layout/PageNote";
 import { Sheet } from "@/components/layout/Sheet";
 import { TextLink } from "@/components/primitives/TextLink";
 import { Button } from "@/components/primitives/Button";
@@ -755,8 +756,50 @@ function PresenceTabInner({
           </h3>
         </div>
 
-        {/* Her Signal Picture, as on Home: where she started beside where she is now, a win to add
-            (or what just went up) on the strip under the title, and one next move at the foot. */}
+        {/* A win to add: the same green note, star in its disc, as Home's (14 Dec; it was a strip
+            in the Signal Picture with the spark, which is Workshop's mark). */}
+        {win && winSignal ? (
+          <PageNote
+            className="presence-col__note"
+            tone="win"
+            icon="star"
+            title={SD.winKicker}
+            body={
+              win.kind === "post"
+                ? SD.winPost(win.name, whenPhrase(win.on, loop.today))
+                : SD.winPitch(win.name, whenPhrase(win.on, loop.today), winSignal.label)
+            }
+            action={{
+              label: SD.addIt,
+              onClick: () => {
+                addWin(win);
+                updateButton.current?.focus();
+              },
+            }}
+            dismissLabel={SD.notNowName(winSignal.label)}
+            onDismiss={() => {
+              noteWins(reportsFor, [win.id]);
+              updateButton.current?.focus();
+            }}
+          />
+        ) : null}
+
+        {/* What just went up, once she has added it: the same green note, so good news always looks
+            the same (14 Dec; it was a strip in the Signal Picture with the spark). */}
+        {!(win && winSignal) && goodJob && justGrew.length ? (
+          <PageNote
+            className="presence-col__note"
+            tone="win"
+            icon="star"
+            title={SD.goodKicker}
+            body={goodJob}
+            dismissLabel={SD.dismissGood(goodJob)}
+            onDismiss={() => setJustGrew([])}
+          />
+        ) : null}
+
+        {/* Her Signal Picture, as on Home: where she started beside where she is now, and one next
+            move at the foot. */}
         <SignalPicture
           name={SD.picture}
           asOf={L.since(since)}
@@ -772,46 +815,6 @@ function PresenceTabInner({
             then: known.length === 0 ? "0" : s.start === null ? "–" : fmt(s.start),
             now: known.length === 0 ? "0" : s.now === null ? SD.noNumber : fmt(s.now),
           }))}
-          spark={
-            win && winSignal
-              ? {
-                  items: [
-                    {
-                      id: win.id,
-                      source: winSignal.label,
-                      text:
-                        win.kind === "post"
-                          ? SD.winPost(win.name, whenPhrase(win.on, loop.today))
-                          : SD.winPitch(win.name, whenPhrase(win.on, loop.today), winSignal.label),
-                      actionLabel: SD.addIt,
-                    },
-                  ],
-                  kicker: SD.winKicker,
-                  label: SD.winLabel,
-                  dismissLabel: SD.notNow,
-                  dismissName: () => SD.notNowName(winSignal.label),
-                  closeIcon: true,
-                  onAction: () => {
-                    addWin(win);
-                    updateButton.current?.focus();
-                  },
-                  onDismiss: (id) => {
-                    noteWins(reportsFor, [id]);
-                    updateButton.current?.focus();
-                  },
-                }
-              : goodJob && justGrew.length
-                ? {
-                    items: [{ id: "just-grew", source: SD.grewSource, text: goodJob }],
-                    kicker: SD.goodKicker,
-                    label: SD.goodJob,
-                    dismissLabel: L.cancel,
-                    dismissName: SD.dismissGood,
-                    closeIcon: true,
-                    onDismiss: () => setJustGrew([]),
-                  }
-                : undefined
-          }
           empty={
             updating ? (
               <form

@@ -2517,6 +2517,17 @@ ul.chrome__nav-list {
   padding-bottom: var(--space-4xl);
 }
 
+/* Go deeper's conversation is a pop-up, not the floating pill: the page keeps its full height
+   behind it (14 Dec; the onboarding page shrank and its navy half stopped short). */
+.device__screen:has(.concierge-host.north-agent) .chrome__main {
+  padding-bottom: 0;
+}
+
+/* On desktop the pop-up's words sit 24 from its sides, as in every pop-up (14 Dec). */
+[data-viewport="web"] .concierge-host.north-agent :is(.concierge-panel__body, .concierge-panel__foot):not(:where([data-viewport="mobile"] *)) {
+  padding-inline: var(--space-lg);
+}
+
 /* The panel. */
 
 .concierge-panel {
@@ -10407,6 +10418,17 @@ ul.card-carousel__track {
   color: var(--color-callout-text-on-inverse);
 }
 
+/* The pin and the flag in the labels: a 16 icon beside the eyebrow, 8 apart, as EntryLink's eyebrow. */
+.north-star__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.north-star__label > svg {
+  flex: none;
+}
+
 .north-star__role > svg {
   flex: none;
 }
@@ -10770,16 +10792,11 @@ ul.card-carousel__track {
   line-height: var(--leading-normal);
 }
 
-/* An aspired role ExecEngine suggested: its spark, then the line saying so. */
-.who-box__suggested {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-2xs);
-}
-
-.who-box__suggested > svg {
-  flex: none;
-  margin-top: var(--space-3xs);
+/* An aspired role ExecEngine suggested: a plain caption under the role, in the card's muted text. */
+.north-star__suggested {
+  display: block;
+  margin-block-start: var(--space-2xs);
+  color: var(--color-text-inverse-muted);
 }
 
 .who-box--navy .link,
@@ -15175,15 +15192,6 @@ ul.letter-archive__list {
   font-weight: var(--weight-semibold);
 }
 
-.add-own__later {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  margin: 0;
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
-}
-
 .add-own__actions {
   display: flex;
   flex-wrap: wrap;
@@ -17404,12 +17412,12 @@ ul.ewr-tiles {
   color: var(--color-note-success-icon);
 }
 
-/* The win's star in the secondary disc, its middle level with the title's line (18 at snug), which
-   starts below the text's top padding. */
-.page-note__disc {
+/* The win's star, bare, its middle level with the title's line (18 at snug). */
+.page-note--win .page-note__icon {
+  padding: 0;
   font-size: var(--text-lg);
   line-height: var(--leading-snug);
-  margin-block-start: calc(var(--space-3xs) + (1lh - var(--icon-secondary-size)) / 2);
+  margin-block-start: calc(var(--space-3xs) + (1lh - 1.25rem) / 2);
 }
 
 .page-note__text {
@@ -18003,9 +18011,9 @@ body > .success-toast--fly {
   gap: var(--space-md);
 }
 
-/* Beside the Positioning Statement's split screen, the steps keep to the navy half, lined up with
-   its words; the white half runs to the top. */
-[data-viewport="web"] .lite-steps:is(:has(+ .guide.erik-north.north--now), :has(+ .guide.erik-north.north--go)):not(:where([data-viewport="mobile"] *)) {
+/* Beside the Positioning Statement's split screen (Where you are now, Where you want to go, and her
+   statement), the steps keep to the navy half, lined up with its words; the white half runs to the top. */
+[data-viewport="web"] .lite-steps:is(:has(+ .guide.erik-north.north--now), :has(+ .guide.erik-north.north--go), :has(+ .guide.erik-north.north--stated)):not(:where([data-viewport="mobile"] *)) {
   inline-size: 50%;
   padding-inline: calc(var(--space-2xl) + var(--space-md));
 }
@@ -18019,15 +18027,25 @@ body > .success-toast--fly {
 }
 
 /* The account step on web: the header runs the page's full column, but Google, Apple and the
-   two fields keep to a form's width, centered under it, with Continue centered too. */
+   two fields keep to a form's width, centered under it, and Continue spans it. */
 [data-viewport="web"] .erik-account .lite-account:not(:where([data-viewport="mobile"] *)) {
   width: 100%;
   max-width: 28rem;
   margin-inline: auto;
 }
 
-[data-viewport="web"] .erik-account > .guide__actions .step-actions__row:not(:where([data-viewport="mobile"] *)) {
-  justify-content: center;
+/* Continue the full width of the form, as Google and Apple above it and as on the phone (14 Dec). */
+[data-viewport="web"] .guide.north.erik-north.erik-north.erik-account:not(:where([data-viewport="mobile"] *)) > .guide__actions {
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
+  /* The form's own width, so none of the page gutter (stronger than the north rule). */
+  padding-inline: 0;
+}
+
+[data-viewport="web"] .erik-account > .guide__actions :is(.step-actions, .step-actions__row, .step-actions__row > .btn):not(:where([data-viewport="mobile"] *)) {
+  flex: 1 1 auto;
+  width: 100%;
 }
 
 /* The header map: the trail to an X, as in Building your Positioning Statement. Intro: still.
@@ -18348,7 +18366,8 @@ body > .success-toast--fly {
   display: grid;
   flex: 1;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: 1fr auto auto 1fr;
+  /* Top-aligned like the other split screens (14 Dec): both halves start 64 under the steps. */
+  grid-template-rows: auto auto 1fr;
   column-gap: 0;
   row-gap: var(--space-xl);
   padding: 0;
@@ -18364,11 +18383,22 @@ body > .success-toast--fly {
   gap: inherit;
 }
 
+/* On the desktop the card is half the screen, so her statement is set larger to fill it: her record
+   on the Large body size, where she's going in the serif at 3XL (14 Dec). */
+[data-viewport="web"] .erik-north.north--stated .north-pos .north-star .ns-statement__line:not(:where([data-viewport="mobile"] *)) {
+  font-size: var(--text-lg);
+}
+
+[data-viewport="web"] .erik-north.north--stated .north-pos .north-star .ns-statement__line--ahead:not(:where([data-viewport="mobile"] *)) {
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
+}
+
 /* The library's Statement Card is the left half, edge to edge (it replaced the hand-built card, 13 Dec). */
 [data-viewport="web"] .erik-north.north--stated .north-pos > .north-star:not(:where([data-viewport="mobile"] *)) {
   grid-column: 1;
   grid-row: 1 / -1;
-  justify-content: center;
+  justify-content: flex-start;
   padding: var(--space-3xl);
   border: 0;
   border-radius: 0;
@@ -18376,13 +18406,14 @@ body > .success-toast--fly {
 
 [data-viewport="web"] .erik-north.north--stated .north-pos .feed-card__why:not(:where([data-viewport="mobile"] *)) {
   grid-column: 2;
-  grid-row: 2;
+  grid-row: 1;
+  margin-block-start: var(--space-3xl);
   margin-inline: var(--space-3xl);
 }
 
 [data-viewport="web"] .guide.north.erik-north.erik-north.north--stated:not(:where([data-viewport="mobile"] *)) > .guide__actions {
   grid-column: 2;
-  grid-row: 3;
+  grid-row: 2;
   margin: 0;
   padding: 0 var(--space-3xl) var(--space-3xl);
 }
@@ -19325,6 +19356,97 @@ ol.who-box__numbered {
   transform: rotate(90deg);
 }
 
+/* On desktop Presence the card takes the Insight of the Day's shape (14 Dec): her statement all in
+   the serif on the left, as the insight's quote, and on the right, behind the same hairline, Today
+   above Where you're headed, stacked as on the phone. */
+[data-viewport="web"] .eric-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-areas: "top road" "statement road";
+  grid-template-rows: auto 1fr;
+  gap: var(--space-md) var(--space-xl);
+  padding: var(--space-xl);
+}
+
+[data-viewport="web"] .eric-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .north-star__top {
+  grid-area: top;
+}
+
+[data-viewport="web"] .eric-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-statement {
+  grid-area: statement;
+  margin: 0;
+}
+
+/* Where she is now in the sans, at Large, kept to a short measure (a few words a line); where she's
+   aiming in the serif, in yellow, the line that matters most (14 Dec). */
+[data-viewport="web"] .eric-presence--mvp > .north-star .ns-statement__line:not(.ns-statement__line--ahead):not(:where([data-viewport="mobile"] *)) {
+  max-inline-size: var(--content-measure-short);
+  text-wrap: pretty;
+}
+
+[data-viewport="web"] .eric-presence--mvp > .north-star .ns-statement__line:not(:where([data-viewport="mobile"] *)) {
+  font-family: var(--type-body-font);
+  font-size: var(--text-lg);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-leading);
+  letter-spacing: var(--type-body-tracking);
+  color: var(--color-text-inverse);
+}
+
+[data-viewport="web"] .eric-presence--mvp > .north-star .ns-statement__line--ahead:not(:where([data-viewport="mobile"] *)) {
+  font-family: var(--type-editorial-font);
+  font-size: var(--text-2xl);
+  font-weight: var(--type-editorial-weight);
+  line-height: var(--type-editorial-leading);
+  letter-spacing: var(--type-editorial-tracking);
+  color: var(--color-headline-on-inverse);
+}
+
+[data-viewport="web"] .eric-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow {
+  grid-area: road;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0 0 0 var(--space-xl);
+  border: 0;
+  border-inline-start: var(--border-width-thin) solid var(--color-insight-divider);
+}
+
+[data-viewport="web"] .eric-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow > .north-star__end {
+  align-items: flex-start;
+  max-inline-size: 100%;
+  text-align: start;
+}
+
+/* The two roles the same size, and the arrow runs the card's full height between them: the line
+   down, into the arrow's own head (14 Dec). */
+[data-viewport="web"] .eric-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) .north-star__role--to {
+  font-size: var(--text-xl);
+}
+
+[data-viewport="web"] .eric-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow > .ns-arrow__icon {
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  margin: var(--space-xs) 0;
+  /* Centred under the 16 pin, with the 24 arrow head. */
+  margin-inline-start: calc(var(--space-2xs) * -1);
+}
+
+[data-viewport="web"] .eric-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow > .ns-arrow__icon::before {
+  flex: 1;
+  width: var(--border-width-medium);
+  height: auto;
+  margin: 0 0 calc(var(--space-2xs) * -1);
+}
+
+[data-viewport="web"] .eric-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow > .ns-arrow__icon > svg {
+  flex: none;
+  transform: rotate(90deg);
+}
+
 /* --- LEADERSHIP IMPACT ---
    Where the words came from is a plain link with its file's icon, as the file links on Filled in
    for you, so it reads as a link to her resume rather than a label. */
@@ -19419,11 +19541,39 @@ ol.who-box__numbered {
   line-height: var(--leading-snug);
 }
 
-/* Out past the text column to line up with the X: 16 from the right edge, as the icon is from the left. */
+/* The link sits apart at the right, on a row of its own, out past the text column to line up with
+   the X: 16 from the right edge, as the icon is from the left. */
 .page-note--win .page-note__action {
   align-self: flex-end;
   margin-block-start: var(--space-sm);
   margin-inline-end: calc((var(--space-xl) + var(--space-sm) - var(--space-xs)) * -1);
+}
+
+/* Desktop and tablet only (14 Dec): the note runs as wide as the page, so its words keep to the
+   reading measure and end a line sooner, and the link moves up beside their last line instead of a
+   row of its own. The phone's width already keeps the lines short. */
+:is([data-viewport="web"], [data-viewport="tablet"]) .page-note--win:not(.page-note--one-line) .page-note__text:not(:where([data-viewport="mobile"] *)) {
+  display: grid;
+  grid-template-columns: minmax(0, var(--content-measure)) 1fr;
+  grid-template-areas: "title title" "body action";
+  column-gap: var(--space-lg);
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) .page-note--win .page-note__title:not(:where([data-viewport="mobile"] *)) {
+  grid-area: title;
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) .page-note--win .page-note__body:not(:where([data-viewport="mobile"] *)) {
+  grid-area: body;
+  text-wrap: pretty;
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) .page-note--win .page-note__action:not(:where([data-viewport="mobile"] *)) {
+  grid-area: action;
+  align-self: end;
+  justify-self: end;
+  margin-block-start: 0;
+  white-space: nowrap;
 }
 
 /* Insights: Why it fits shows in full, as its own group: 24 under the card's details, so it
