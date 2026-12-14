@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Icon, type IconName } from "@/components/primitives/Icon";
+import { Disc } from "@/components/primitives/Disc";
+import { type IconName } from "@/components/primitives/Icon";
 
 export interface ListTrailing {
   /** A status or count, such as `LoopStatus`. */
@@ -73,9 +74,9 @@ export function List({ items, label, dividers = "full", framed = true, demo, cla
         return (
           <li key={item.id} className={rowClasses}>
             {item.icon ? (
-              <span className="list__leading list__leading--icon" aria-hidden="true">
-                <Icon name={item.icon} size={20} />
-              </span>
+              // The library's gradient disc, as everywhere else an item shows its kind (13 Dec): the
+              // square sunken icon tile is archived.
+              <Disc tone="secondary" size="sm" icon={item.icon} className="list__leading" />
             ) : null}
             <span className="list__text">
               {item.href ? (

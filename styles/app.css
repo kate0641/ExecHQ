@@ -9916,12 +9916,6 @@ ul.card-carousel__track {
   height: var(--list-leading-size);
 }
 
-.list__leading--icon {
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface-sunken);
-  color: var(--color-text-secondary);
-}
-
 /* --- Text --- */
 
 .list__text {
@@ -14553,11 +14547,6 @@ ul.letter-archive__list {
   font-size: var(--text-sm);
   line-height: var(--leading-snug);
   color: var(--color-text-inverse);
-}
-
-.north__gives-icon {
-  flex: none;
-  color: var(--color-accent-on-inverse);
 }
 
 /* The question is the field's label, set as ExecEngine's line rather than a form label. */

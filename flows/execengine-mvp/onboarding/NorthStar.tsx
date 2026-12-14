@@ -844,7 +844,7 @@ export function NorthStar({
             <ul className="north__gives list-gap--text" aria-label="What your Positioning Statement gives you">
               {COPY.planGives.map((give, index) => (
                 <li key={give} style={{ "--i": index } as CSSProperties}>
-                  <Icon name={GIVES_ICONS[index]} size={16} className="north__gives-icon" />
+                  <Disc tone="secondary" size="sm" icon={GIVES_ICONS[index]} />
                   {give}
                 </li>
               ))}
