@@ -10155,7 +10155,7 @@ ul.card-carousel__track {
    and a hairline between rows that starts after the icon. 20px above and
    below each row, as every divided row. */
 .tool-picker--card {
-  --tool-picker-chip: 2.75rem;
+  --tool-picker-chip: 2.5rem; /* Disc md: the divider starts past it */
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
@@ -10192,11 +10192,6 @@ ul.card-carousel__track {
 .tool-picker--card .tool-picker__tool:active,
 .tool-picker--card .tool-picker__tool.is-active {
   background-color: var(--color-surface-active);
-}
-
-.tool-picker--card .disc {
-  width: var(--tool-picker-chip);
-  height: var(--tool-picker-chip);
 }
 
 .tool-picker--card .tool-picker__text {
