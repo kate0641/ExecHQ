@@ -12,6 +12,8 @@ interface RowBase {
   description?: string;
   /** Catalogue only: `is-hover`, `is-focus`, `is-active`. */
   className?: string;
+  /** For moving focus to the row, e.g. after it replaces another. */
+  id?: string;
 }
 
 /** Opens a detail: the detail pane beside the list. */
@@ -19,6 +21,9 @@ export interface OpenRowProps extends RowBase {
   kind?: "open";
   /** The current value, at the end of the row. */
   value?: string;
+  /** The button's accessible name when it should say what it acts on
+   *  ("Add a backup email") rather than read out its label and value. */
+  name?: string;
   onOpen?: () => void;
   /** Its detail is the one showing in the web pane. */
   current?: boolean;
@@ -30,12 +35,17 @@ export interface ActionRowProps extends RowBase {
   kind: "action";
   value?: string;
   onAction: () => void;
+  /** Working: the value says so, and the row is held until it finishes. It keeps
+   *  focus (aria-disabled, not disabled), so the keyboard isn't thrown back to the page. */
+  busy?: boolean;
 }
 
 /** A value that can be read here but is changed nowhere, e.g. the email. */
 export interface StaticRowProps extends RowBase {
   kind: "static";
   value: string;
+  /** How the value is read aloud, when what shows would read badly (masked dots, say). */
+  valueLabel?: string;
 }
 
 /** A setting that takes effect at once. */
@@ -55,7 +65,7 @@ export type SettingsRowProps = OpenRowProps | ActionRowProps | StaticRowProps | 
 export function SettingsRow(props: SettingsRowProps) {
   const labelId = useId();
   const descriptionId = useId();
-  const { icon, label, description, className } = props;
+  const { icon, label, description, className, id } = props;
   const kind = props.kind ?? "open";
   const classes = ["settings-row", `settings-row--${kind}`, className].filter(Boolean).join(" ");
 
@@ -79,7 +89,7 @@ export function SettingsRow(props: SettingsRowProps) {
 
   if (props.kind === "switch") {
     return (
-      <div className={classes}>
+      <div className={classes} id={id}>
         {mark}
         {text}
         <Switch
@@ -94,10 +104,17 @@ export function SettingsRow(props: SettingsRowProps) {
 
   if (props.kind === "static") {
     return (
-      <div className={classes}>
+      <div className={classes} id={id}>
         {mark}
         {text}
-        <span className="settings-row__value">{props.value}</span>
+        {props.valueLabel ? (
+          <span className="settings-row__value">
+            <span aria-hidden="true">{props.value}</span>
+            <span className="u-visually-hidden">{props.valueLabel}</span>
+          </span>
+        ) : (
+          <span className="settings-row__value">{props.value}</span>
+        )}
       </div>
     );
   }
@@ -106,8 +123,10 @@ export function SettingsRow(props: SettingsRowProps) {
     return (
       <button
         type="button"
+        id={id}
         className={classes.replace("settings-row--action", "settings-row--open settings-row--action")}
-        onClick={props.onAction}
+        aria-disabled={props.busy ? "true" : undefined}
+        onClick={props.busy ? undefined : props.onAction}
       >
         {mark}
         {text}
@@ -116,9 +135,18 @@ export function SettingsRow(props: SettingsRowProps) {
     );
   }
 
-  const { value, onOpen, current } = props;
+  const { value, onOpen, current, name } = props;
   return (
-    <button type="button" className={classes} onClick={onOpen} aria-current={current ? "true" : undefined} data-detail-row>
+    <button
+      type="button"
+      id={id}
+      className={classes}
+      onClick={onOpen}
+      aria-current={current ? "true" : undefined}
+      aria-label={name}
+      aria-describedby={name && description ? descriptionId : undefined}
+      data-detail-row
+    >
       {mark}
       {text}
       {value ? <span className="settings-row__value">{value}</span> : null}

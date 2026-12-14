@@ -14,7 +14,6 @@ export const settingsRowStates = defineComponentStates({
     "One row of a SettingsGroup. Opens a detail (the detail pane beside the list), does something at once, shows a value, or holds a Switch.",
   component: SettingsRow,
   notApplicable: {
-    loading: "Read from the local account: there is nothing to wait for.",
     error: "A row reports no error itself; the detail it opens shows its own.",
     disabled: "Every row the product shows can be used.",
   },
@@ -35,7 +34,17 @@ export const settingsRowStates = defineComponentStates({
     },
     { label: "Without a value — none", props: { icon: "download", label: R.export, onOpen: noop } },
     { label: "Action — default", description: "Does something at once, such as a download, so it has no chevron.", props: { kind: "action", icon: "download", label: R.export, value: R.exportValue, onAction: noop } },
+    {
+      label: "Action — loading",
+      description: "Working: the value says so and the row is held, keeping focus, until it finishes.",
+      props: { kind: "action", icon: "download", label: R.export, value: "Requesting…", onAction: noop, busy: true },
+    },
     { label: "Read only", props: { kind: "static", icon: "mail", label: "Email", value: "maya.chen@example.com" } },
+    {
+      label: "Read only, read aloud differently",
+      description: "What shows would read badly (masked dots), so a screen reader hears its own wording.",
+      props: { kind: "static", label: "Access code", value: "•••• •••• 7Q2K", valueLabel: "ending 7Q2K" },
+    },
     {
       label: "Switch — on",
       props: { kind: "switch", icon: "bell", label: "Quiet hours", description: "No emails from 9pm to 7am. They are sent when quiet hours end.", checked: true, onChange: noop },
