@@ -16817,6 +16817,20 @@ ul.ewr-tiles {
   border-block-end: var(--border-width-thin) solid var(--list-divider);
 }
 
+/* On the phone too, a hairline between the sections, the section dividers' weight (14 Dec): over
+   the numbers and over each chart, the heading a step under it. */
+.ewr__made,
+.ewr__charts > .ewr__chart {
+  padding-block-start: var(--space-lg);
+  border-block-start: var(--border-width-thin) solid var(--list-divider);
+}
+
+/* On the web the line under the notes does this job for the numbers. */
+[data-viewport="web"] .ewr__made:not(:where([data-viewport="mobile"] *)) {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
 /* Both charts in one column on the phone; side by side where there is room. */
 .ewr__charts {
   display: flex;
