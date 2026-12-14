@@ -12,7 +12,7 @@ import { MailNotification } from "@/components/login/MailNotification";
 import { ProviderButtons } from "@/components/login/ProviderButtons";
 import { SignInEmail } from "@/components/login/SignInEmail";
 import { Notice } from "@/components/onboarding/Notice";
-import { WelcomeSplit } from "@/components/onboarding/WelcomeSplit";
+import { Welcome } from "@/components/onboarding/Welcome";
 import { DetailPanel } from "@/components/profile/DetailPanel";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
@@ -38,7 +38,7 @@ import {
 
 /**
  * ExecEngine MVP, the login: how a member who already has an account gets back in. A copy of
- * Erik Lite's Login (itself Login Concept 1 — Open page, one centred screen on web), brought back
+ * the Lite experiment's Login (itself Login Concept 1 — Open page, one centred screen on web), brought back
  * for the MVP; the original stays archived as it was.
  *
  * The same welcome as the start of onboarding: a dark panel with the wordmark,
@@ -537,7 +537,7 @@ export function MvpLogin() {
 
   return (
     <>
-      <WelcomeSplit
+      <Welcome
         quote={C.welcome.quote}
         eyebrow={view.eyebrow}
         title={view.title}
@@ -546,7 +546,6 @@ export function MvpLogin() {
         footer={view.footer}
         compact={screen !== "sign-in"}
         centred
-        single
         overlay={
           screen === "inbox" && arrived && sheet === null ? (
             <div className="login__notification">
@@ -561,7 +560,7 @@ export function MvpLogin() {
         }
       >
         <div className="login">{view.children}</div>
-      </WelcomeSplit>
+      </Welcome>
       <Sheet open={sheet !== null} onClose={() => setSheet(null)} label={sheetLabel} className={sheet === "email" ? "sheet--tall" : undefined}>
         {sheetContent()}
       </Sheet>

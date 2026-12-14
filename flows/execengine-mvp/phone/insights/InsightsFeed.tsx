@@ -7,7 +7,7 @@ import { ActionCard, type ActionCardProps } from "@/components/insights/ActionCa
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { daysBetween } from "@/lib/loop";
 import { publisherName, type BriefingRead } from "@/mock/briefing";
-import { PUBLISHER_SITES, READ_FIT, type Opportunity } from "@/mock/eric";
+import { PUBLISHER_SITES, READ_FIT, type Opportunity } from "@/mock/desktop";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
 import { dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
 import { toggleSaved, useHome } from "@/flows/execengine-mvp/store";

@@ -20,7 +20,7 @@ import { fullDate } from "@/lib/loop";
 import { loopActions, useLoop } from "@/lib/loop-store";
 import { conceptHref } from "@/lib/manifest";
 import { MVP_ORG_NEVER, fullName } from "@/mock/account";
-import { ACCESS_CODE, PROFILE_TAB_COPY as C } from "@/mock/eric";
+import { ACCESS_CODE, PROFILE_TAB_COPY as C } from "@/mock/desktop";
 import { PROFILE_COPY as P } from "@/mock/profile";
 import { StepActions } from "@/components/onboarding/StepActions";
 
@@ -126,8 +126,8 @@ export function MvpProfile({ headingId, onPresence, layout }: { headingId?: stri
   }
 
   const Heading = layout === "web" ? "h2" : "h1";
-  const headingClass = layout === "web" ? "eric-panel__heading" : "ehome__greeting";
-  const leadClass = layout === "web" ? "eric-section__text" : "ehome__on-tap";
+  const headingClass = layout === "web" ? "desk-panel__heading" : "ehome__greeting";
+  const leadClass = layout === "web" ? "desk-section__text" : "ehome__on-tap";
   // Each group is a heading under the page's: one level down on the desktop, where the page's is h2.
   const groupLevel = layout === "web" ? 3 : 2;
   const line = (group: Group) => (

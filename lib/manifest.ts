@@ -177,8 +177,8 @@ export function flowsBySprint(): { sprint: number; flows: Flow[] }[] {
 }
 
 /** Concepts kept for a later version (`savedFor`), grouped by that version
- *  in order: the hub lists them in a section of their own after the sprints
- *  (Kate, 2026-10-26), not under their flow. Their routes are unchanged. */
+ *  in order: the hub lists them in a section of their own after the sprints,
+ *  not under their flow. Their routes are unchanged. */
 export function savedForLater(): { version: string; items: { flow: Flow; concept: Concept }[] }[] {
   const grouped = new Map<string, { flow: Flow; concept: Concept }[]>();
   for (const flow of flows) {

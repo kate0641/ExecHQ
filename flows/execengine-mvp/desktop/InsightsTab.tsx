@@ -10,7 +10,7 @@ import { FEED_KINDS, feedOn, type FeedKind } from "@/flows/execengine-mvp/phone/
 import { FeedRow } from "@/flows/execengine-mvp/phone/insights/InsightsFeed";
 import { useHome } from "@/flows/execengine-mvp/store";
 import { daysBetween } from "@/lib/loop";
-import { INSIGHTS_COPY, type Opportunity } from "@/mock/eric";
+import { INSIGHTS_COPY, type Opportunity } from "@/mock/desktop";
 
 const F = INSIGHTS_COPY.feed;
 const FEED = {
@@ -49,10 +49,10 @@ export function InsightsTab({ headingId, welcome }: { headingId: string; welcome
   };
 
   return (
-    <div className="eric-insights insights-feed">
+    <div className="desk-insights insights-feed">
       {welcome}
       <div className="studio__head">
-        <h2 className="eric-panel__heading" id={headingId}>
+        <h2 className="desk-panel__heading" id={headingId}>
           Insights & Opportunities
         </h2>
       </div>
@@ -83,7 +83,7 @@ export function InsightsTab({ headingId, welcome }: { headingId: string; welcome
             <p className="efeed__end">{home.day < 7 ? FEED.endNew : FEED.end}</p>
           </>
         ) : (
-          <p className="eric-section__text">{FEED.noneOfKind(FEED_KINDS.find((f) => f.id === kind)?.label ?? "")}</p>
+          <p className="desk-section__text">{FEED.noneOfKind(FEED_KINDS.find((f) => f.id === kind)?.label ?? "")}</p>
         )}
       </div>
 

@@ -469,7 +469,7 @@ export function wordCount(section: DraftSection): number {
     .filter(Boolean).length;
 }
 
-/** The draft fits their ask (Kate, 14 Oct): where the part the outlet limits
+/** The draft fits their ask: where the part the outlet limits
  *  runs over, it says so as a question at its end, never by cutting her words. */
 function fitOutlet(target: string | undefined, sections: DraftSection[]): DraftSection[] {
   const limit = outletFor(target)?.ask?.limit;

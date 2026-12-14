@@ -1,9 +1,9 @@
-import { LISTEN_WATCH, OPPORTUNITIES, PUBLISHER_SITES, READ_FIT, SAMPLE_WIN, type Opportunity } from "@/mock/eric";
+import { LISTEN_WATCH, OPPORTUNITIES, PUBLISHER_SITES, READ_FIT, SAMPLE_WIN, type Opportunity } from "@/mock/desktop";
 import { publisherName, TODAYS_READS } from "@/mock/briefing";
 import { monthDay } from "@/components/dates";
 
 /**
- * Erik Lite's Home on four days: Day 1, the day after onboarding; Day 3; Day 7,
+ * Home on four days: Day 1, the day after onboarding; Day 3; Day 7,
  * when the weekly check-in comes round again, with her first week in review; and Day 20. The reviewer
  * picks the day from the bar at the top of the window. Each day: a greeting, the insight of the
  * day (a passage from one of the day's reads), and Your Next Moves, four cards in a carousel.

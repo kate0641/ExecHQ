@@ -1,4 +1,4 @@
-import { OPPORTUNITIES } from "@/mock/eric";
+import { OPPORTUNITIES } from "@/mock/desktop";
 import { AWAITING, submittedItem, type DoneItem } from "./home-days";
 import { useHome } from "@/flows/execengine-mvp/store";
 

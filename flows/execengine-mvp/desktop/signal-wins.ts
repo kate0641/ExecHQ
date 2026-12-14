@@ -1,5 +1,5 @@
 import type { LoopDate, LoopRecord } from "@/lib/loop";
-import type { SignalSourceId } from "@/mock/eric";
+import type { SignalSourceId } from "@/mock/desktop";
 
 /** Something she logged elsewhere that belongs in one of her signals. */
 export interface SignalWin {

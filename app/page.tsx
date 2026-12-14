@@ -249,7 +249,7 @@ export default function HubPage() {
           count={archiveCount}
           lead={
             <p>
-              Superseded on 3 Dec by ExecEngine (Eric 12/2) and Erik Lite&rsquo;s onboarding, and
+              Superseded on 3 Dec by ExecEngine (the 12/2 direction) and the Lite experiment&rsquo;s onboarding, and
               ExecEngine December 2026 (the Main Hub and its Pitch Builder brief) on 6 Dec by the
               ExecEngine MVP. Each keeps the status it had, so an approved page still says so, and
               every link still opens. <code>main</code> as it was is kept on the <code>pre-rework</code> branch.

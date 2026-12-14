@@ -1,14 +1,14 @@
 import type { IconName } from "@/components/primitives/Icon";
 
 /**
- * Eric's 12/2 direction for the desktop Playbook: the page becomes ExecEngine's home on web, with
+ * The 12/2 direction for the desktop Playbook: the page becomes ExecEngine's home on web, with
  * five sections as tabs down the left. The words here are stand-ins written for Maya Chen (see
- * `mock/account.ts`) until Eric's own content arrives.
+ * `mock/account.ts`) until the real content arrives.
  */
 
-export type EricTabId = "presence" | "advisor" | "insights" | "library" | "profile";
+export type DesktopTabId = "presence" | "advisor" | "insights" | "library" | "profile";
 
-export const ERIC_TABS: readonly { id: EricTabId; label: string; icon: IconName; detail: string }[] = [
+export const DESKTOP_TABS: readonly { id: DesktopTabId; label: string; icon: IconName; detail: string }[] = [
   { id: "insights", label: "Insights & Opportunities", icon: "lightbulb", detail: "Matched to your goals" },
   { id: "presence", label: "Presence & Signal Data", icon: "trend-up", detail: "Where you stand" },
   { id: "advisor", label: "Growth Advisor", icon: "spark", detail: "Pitches and Sparks" },
@@ -16,13 +16,13 @@ export const ERIC_TABS: readonly { id: EricTabId; label: string; icon: IconName;
   { id: "profile", label: "Profile", icon: "person", detail: "You and your settings" },
 ];
 
-export const ERIC_COPY = {
+export const DESKTOP_COPY = {
   tabsLabel: "ExecEngine",
   closeRail: "Close the menu",
   openRail: "Open the menu",
   /** A tab whose content has not been given yet. */
   comingNext: (tab: string) => `${tab} comes next. Its content is on its way.`,
-  /** On the phone and tablet, until those versions are designed (Kate 3 Dec). */
+  /** On the phone and tablet, until those versions are designed. */
   notYet: {
     heading: "Main Hub",
     body: (size: string) => `The ${size} version of the Main Hub is still to design. For now it’s on the web layout.`,
@@ -97,7 +97,7 @@ export const PROOF_POINTS: Record<string, { figure: string; what: string; proves
 export type SignalSourceId = "linkedin" | "podcast" | "speaking" | "writing" | "events" | "press";
 
 /**
- * Her six signals, in Eric's order: what she has put out there, as counts she keeps up to date
+ * Her six signals, in the agreed order: what she has put out there, as counts she keeps up to date
  * herself. No targets and no score; ExecEngine's read says what to do next. Where her Signal
  * Picture already holds a number the sample uses it; Events attended is new and lives here.
  */
@@ -200,7 +200,7 @@ export const SIGNAL_DATA_COPY = {
 };
 
 /**
- * Presence & Signal Data, laid out side by side (option B, Kate 2 Dec): Who you are at the left, a box
+ * Presence & Signal Data, laid out side by side (option B): Who you are at the left, a box
  * each, every one with Edit and Go deeper; Where you stand at the right.
  */
 /** The callout over Core Strengths and Leadership Impact on Presence: ExecEngine fills them in from
@@ -667,7 +667,7 @@ export const themeTitle = (theme: string) => THEMES[theme]?.title ?? theme;
 /**
  * What ExecEngine knows about her that a draft can draw on, by theme: a story from her own work, the
  * lesson in it, and a title. In the product the advisor writes the piece from her profile, her
- * perspective and her choices, as a writer would, never by filling a template (Kate 3 Dec); these
+ * perspective and her choices, as a writer would, never by filling a template; these
  * stand in for what it would write, so the prototype reads like a finished piece.
  */
 const THEMES: Record<string, { topic: string; story: string; lesson: string; lessons: readonly [string, string]; title: string; takeaways: readonly string[]; question: string }> = {
@@ -914,7 +914,7 @@ export const SPARKS_COPY = {
 };
 
 /**
- * One Spark at a time (option 2, Kate 3 Dec): each is built on one of her results and says which goal it
+ * One Spark at a time (option 2): each is built on one of her results and says which goal it
  * moves, or which obstacle it answers, with the first line already written. No targets, and no
  * builder words on the card. Pitches for a real event, show or outlet start from the opportunity on
  * Insights instead. The first is the one shown; the others open from elsewhere by id.
@@ -995,14 +995,14 @@ export const INSIGHTS_COPY = {
     contact: "Key contact",
     source: "Source",
   },
-  /** The tab as a feed, like the Briefing (option A, Kate 2 Dec). */
+  /** The tab as a feed, like the Briefing (option A). */
   feed: {
-    /** What she is meant to do here and how the feed works, under the heading (Kate 3 Dec). */
+    /** What she is meant to do here and how the feed works, under the heading. */
     how: "Matched to where you’re heading. Pitch an opportunity or read an insight. Everything here is today’s, and new picks arrive every morning, so save what you want to come back to: reads go to your Content Library, anything with a deadline to Your deadlines. Start a draft for one with a deadline and it goes there too.",
     feedLabel: "Today’s reads and opportunities",
     readKind: (minutes: number) => `Read · ${minutes} min`,
     /** The line under the name is one link, to the thing itself, saying what she'd do there and
-     *  where (Kate 3 Dec): Read it on Marlow Management Review, Listen on marketingleaders.example. */
+     *  where: Read it on Marlow Management Review, Listen on marketingleaders.example. */
     linkTo: {
       Stages: (where: string) => `See the event on ${where}`,
       Shows: (where: string) => `Listen on ${where}`,
@@ -1012,28 +1012,28 @@ export const INSIGHTS_COPY = {
     readOn: (publisher: string) => `Read it on ${publisher}`,
     newTab: " (opens in a new tab)",
     whyFits: "Why it fits",
-    /** What she'd do with it, on its picture (Kate 3 Dec): the action, not the format. */
+    /** What she'd do with it, on its picture: the action, not the format. */
     doTag: { Stages: "Speak", Shows: "Be a guest", "LinkedIn post": "Write a reply", Press: "Get in the press" } as Record<PitchTarget, string>,
     facts: { when: "When", where: "Where", contact: "Key contact", deadline: "Deadline", show: "The show", listeners: "Who listens", by: "Posted by", comments: "Comments", live: "How live it is", useFor: "Useful for" },
-    /** A read's one fact, as one line (option A, Kate 3 Dec). */
+    /** A read's one fact, as one line (option A). */
     helpsWith: (what: string) => `Useful for ${what.charAt(0).toLowerCase()}${what.slice(1)}`,
-    /** A read's one button: the Growth Advisor on what it means for her (K2, Kate 3 Dec). */
+    /** A read's one button: the Growth Advisor on what it means for her (K2). */
     talk: "Talk it through",
     talkName: (title: string) => `Talk it through with the Growth Advisor: ${title}`,
     save: "Save to Library",
     saved: "In your Library",
     saveName: (title: string) => `Save to Library: ${title}`,
-    /** The one button says what ExecEngine does: a draft is waiting in the Growth Advisor (W2, Kate 3 Dec). */
+    /** The one button says what ExecEngine does: a draft is waiting in the Growth Advisor (W2). */
     pitch: { Stages: "Draft my proposal", Shows: "Draft my pitch", "LinkedIn post": "Draft my reply", Press: "Draft my pitch" } as Record<PitchTarget, string>,
     pitchName: (action: string, title: string) => `${action}: ${title}`,
-    /** How well it fits her, in words not a number (option C, Kate 3 Dec). */
+    /** How well it fits her, in words not a number (option C). */
     matchWord: (n: number) => (n >= 85 ? "Strong match" : n >= 70 ? "Good match" : "Worth a look"),
     /** Time left to pitch, from the dock's today to its deadline. */
     left: (days: number) => (days < 14 ? `${days} day${days === 1 ? "" : "s"} left` : `${Math.floor(days / 7)} weeks left`),
-    /** The deadline as a fact line: Due Fri, Jan 15 · 14 weeks left (Kate 3 Dec). */
+    /** The deadline as a fact line: Due Fri, Jan 15 · 14 weeks left. */
     dueOn: (day: string) => `Due ${day}`,
     dueToday: "Due today",
-    /** Saving an opportunity with a deadline puts it on her deadlines, not in the Library (Kate 3 Dec). */
+    /** Saving an opportunity with a deadline puts it on her deadlines, not in the Library. */
     saveDeadline: "Save to Your deadlines",
     onDeadlines: "On your deadlines",
     saveDeadlineName: (title: string) => `Save to Your deadlines: ${title}`,
@@ -1041,7 +1041,7 @@ export const INSIGHTS_COPY = {
     deadlinesEmpty: "Save an opportunity with a deadline and it shows here.",
     done: "Done",
     remove: (title: string) => `Remove ${title} from your deadlines`,
-    /** In the strip, one she started a draft for opens the draft (Kate 3 Dec). */
+    /** In the strip, one she started a draft for opens the draft. */
     draftStarted: "Draft started",
     continueDraft: "Continue my draft",
     deadlineCard: (title: string) => `${title}, from your deadlines`,
@@ -1050,7 +1050,7 @@ export const INSIGHTS_COPY = {
 
 export type OpportunityKind = "event" | "podcast" | "article";
 
-/** A read's card (M3 and D2, Kate 3 Dec): what it gets her and why it fits as one sentence, and
+/** A read's card (M3 and D2): what it gets her and why it fits as one sentence, and
  *  where it helps her. A read without one shows its reason, and no Useful for. */
 export const READ_FIT: Record<string, { fit: string; useFor: string }> = {
   "planning-season": { fit: "You lead planning, and this shows how the Q1 review hands out new scope before a role is posted.", useFor: "Your Q1 planning review" },
@@ -1107,13 +1107,13 @@ export interface Opportunity {
   /** What it is worth to her, in a phrase. */
   value: string;
   why: string;
-  /** What it gets her and why it fits, as one sentence: the card's green box (M3, Kate 3 Dec). */
+  /** What it gets her and why it fits, as one sentence: the card's green box (M3). */
   fit: string;
   /** Where the link goes, when not the site's own address: a publication, or LinkedIn. */
   from?: string;
-  /** A podcast: how often and how long, and who listens (P1, Kate 3 Dec). */
+  /** A podcast: how often and how long, and who listens (P1). */
   show?: { cadence: string; listeners: string };
-  /** A post to reply to: who posted and when, the comments, and how long it stays live (R1, Kate 3 Dec). */
+  /** A post to reply to: who posted and when, the comments, and how long it stays live (R1). */
   post?: { by: string; posted: string; comments: string; commenters: string; live: string; replyBy: string };
   date?: string;
   where?: string;
@@ -1291,7 +1291,7 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
 
 /* --- Profile: her stated profile, then the Profile page without the Daily Briefing --- */
 
-/** Profile as a settings list (option A, Kate 2 Dec). Who she is lives on Presence; this is her
+/** Profile as a settings list (option A). Who she is lives on Presence; this is her
  *  account and settings, four groups of rows. Words shared with the Profile page come from PROFILE_COPY. */
 export const PROFILE_TAB_COPY = {
   lead: "Your account and your settings.",
@@ -1353,7 +1353,7 @@ export const LIBRARY_PANE_COPY = {
   openInsights: "Open in Insights",
   /** A post or a pitch opens back where she wrote it. */
   openWritten: "Open in Growth Advisor",
-  /** Her own things: a file or a link, with tags and a note (Kate 3 Dec). */
+  /** Her own things: a file or a link, with tags and a note. */
   add: {
     button: "Add your own",
     heading: "Add to your library",
@@ -1412,7 +1412,7 @@ export const SUCCESS_TOAST_COPY = {
   submitted: { message: "Marked submitted", link: "See Awaiting Feedback" },
 };
 
-/** What ExecEngine is, in Eric's words (2 Dec), back as a modal over the MVP's Home on her first
+/** What ExecEngine is, in the product's own words, back as a modal over the MVP's Home on her first
  *  visit, on Day 1. */
 export const GAMEPLAN_WELCOME = {
   heading: "Navigate your career path with intention.",
@@ -1430,24 +1430,23 @@ export const GAMEPLAN_WELCOME = {
 };
 
 /** The box at the top of Insights & Opportunities, on every visit. On her first, what ExecEngine
- *  is, in Eric's words (2 Dec), with one row of links, one per part, in the rail's order. */
+ *  is, in the product's own words, with one row of links, one per part, in the rail's order. */
 export const WELCOME_COPY = {
   heading: "Navigate your career path with intention.",
   body: "ExecEngine helps you build personalized momentum toward your goals, whether that’s a broader role, fresh insight, or a new way to share your expertise and perspective. Here’s what each part does.",
   partsLabel: "The parts of ExecEngine",
-  /** On her first visit, a card for each part: what it is, and the first thing she would do there
-   *  (Kate 3 Dec). */
+  /** On her first visit, a card for each part: what it is, and the first thing she would do there. */
   parts: {
     insights: { text: "Reads, events, podcasts and posts picked for where you want to go, new each day.", go: "Read and find stages to pitch" },
     presence: { text: "Your Positioning Statement, what you bring, and the numbers that show you’re being seen.", go: "See where you stand" },
     advisor: { text: "Turns an opportunity or an idea into a pitch or a post in your own words.", go: "Write your first pitch" },
     library: { text: "Everything you’ve made and saved, and anything of your own you add.", go: "Keep what you make" },
-  } as Record<Exclude<EricTabId, "profile">, { text: string; go: string }>,
+  } as Record<Exclude<DesktopTabId, "profile">, { text: string; go: string }>,
 };
 
 /**
- * After her first visit the box tells a short story, in the states the dock picks (option A, Kate
- * 3 Dec): it greets her by name with where she's heading, what has happened, then the one thing to
+ * After her first visit the box tells a short story, in the states the dock picks (option A):
+ * it greets her by name with where she's heading, what has happened, then the one thing to
  * do today and what it gets her. Caught up is when she has done or
  * put off everything. Each ends with a way down to the feed.
  */
@@ -1458,7 +1457,7 @@ export const STORY_COPY = {
    *  isn't offered again. */
   last: "On Monday you pitched the Marketing Leaders podcast.",
   lastOpportunity: "marketing-leaders-podcast",
-  /** What has happened leads each state's story, so no two open alike (Kate 3 Dec). Her aim comes
+  /** What has happened leads each state's story, so no two open alike. Her aim comes
    *  in only where it says why the thing matters. */
   deadline: (name: string, day: string) => `Proposals for ${name} close ${day}.`,
   /** The pitch with its name already said: after the deadline's news. */
@@ -1493,17 +1492,17 @@ export const STORY_COPY = {
 
 /* --- The alert the box leads with, one a visit --- */
 
-export type EricAlertKind = "deadline" | "win" | "checkin" | "news";
+export type DesktopAlertKind = "deadline" | "win" | "checkin" | "news";
 
-/** Most urgent first: the box leads with the first of these open on a visit (Kate 3 Dec). */
-export const ALERT_ORDER: readonly EricAlertKind[] = ["deadline", "win", "checkin", "news"];
+/** Most urgent first: the box leads with the first of these open on a visit. */
+export const ALERT_ORDER: readonly DesktopAlertKind[] = ["deadline", "win", "checkin", "news"];
 
 /**
  * Which alerts are open on each sample visit after her first, playing in turn and then again, so a
  * reviewer sees each kind lead by reloading. A win shows only when she has one her signals don't
  * show yet; otherwise the next one leads.
  */
-export const VISIT_ALERTS: readonly (readonly EricAlertKind[])[] = [
+export const VISIT_ALERTS: readonly (readonly DesktopAlertKind[])[] = [
   ["deadline", "news"],
   ["win", "checkin", "news"],
   ["checkin", "news"],
@@ -1511,13 +1510,13 @@ export const VISIT_ALERTS: readonly (readonly EricAlertKind[])[] = [
 ];
 
 export const ALERT_COPY = {
-  icon: { deadline: "clock", win: "trend-up", checkin: "check", news: "bell" } as Record<EricAlertKind, IconName>,
+  icon: { deadline: "clock", win: "trend-up", checkin: "check", news: "bell" } as Record<DesktopAlertKind, IconName>,
   label: {
     deadline: "Deadline coming up",
     win: "To add to your signals",
     checkin: "Your weekly check-in",
     news: "New in ExecEngine",
-  } as Record<EricAlertKind, string>,
+  } as Record<DesktopAlertKind, string>,
   /** The opportunity on her deadlines that is due soonest, in the sample. */
   deadline: {
     opportunity: "adtech-measurement-forum",

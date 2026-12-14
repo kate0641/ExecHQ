@@ -5,7 +5,7 @@ import { signalRows, withAdded } from "@/lib/presence";
 import { useAddedPresence, useBaseline, useCurrent } from "@/lib/presence-store";
 import { useLoop } from "@/lib/loop-store";
 import { useSignalReports } from "@/flows/execengine-mvp/signal-reports";
-import { SIGNAL_SOURCES, STORY_SIGNALS } from "@/mock/eric";
+import { SIGNAL_SOURCES, STORY_SIGNALS } from "@/mock/desktop";
 
 const num = (s: string | number) => (typeof s === "number" ? s : Number(String(s).replace(/[^\d.-]/g, "")) || 0);
 

@@ -29,7 +29,7 @@ export const HANDOFF_NOTES: readonly HandoffNoteEntry[] = [
   {
     slug: "home-eric-review-2026-11-25",
     archivedOn: "2026-12-03",
-    title: "Home: Eric's review edits",
+    title: "Home: review edits",
     description:
       "Stage 1 of Step Up is Your leadership story everywhere, and Home's next-step card says Build momentum in your next 1:1. Share your leadership story; the step keeps its one name elsewhere (25 Nov).",
   },

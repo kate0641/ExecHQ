@@ -602,7 +602,7 @@ export function StyleguideViewer() {
           id: "app-icons",
           label: "App icons and share images",
           group: "Brand",
-          description: "The favicon, home-screen and install icons, and the images a shared link shows. Every file is drawn from the logo; the page head and web manifest wiring is Kate's.",
+          description: "The favicon, home-screen and install icons, and the images a shared link shows. Every file is drawn from the logo; the page head and web manifest wiring is done.",
           source: "components/primitives/Logo/assets",
           content: (
           <div className="styleguide-layout__card">

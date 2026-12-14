@@ -214,10 +214,10 @@ export const prototypeConfig: PrototypeConfig = {
         {
           slug: "concept-4b",
           title: "Concept 4b — With the weekly check-in",
-          // Kate, 2026-10-26: approved; Concept 4 is on the scratch branch.
+          // Approved; Concept 4 is on the scratch branch.
           status: "approved",
           summary:
-            "A map of three rings with the next step under it, Stay on track, today’s Briefing, and Your Signal Picture, with a weekly check-in in Stay on track (Kate, 2026-10-23): “How ready do you feel to lead a team?”, her own direction, once a week, on a slider with three answers. She sees her answers week by week; her organisation sees only the group’s totals, on the Admin Dashboard’s Concept 1b.",
+            "A map of three rings with the next step under it, Stay on track, today’s Briefing, and Your Signal Picture, with a weekly check-in in Stay on track: “How ready do you feel to lead a team?”, her own direction, once a week, on a slider with three answers. She sees her answers week by week; her organisation sees only the group’s totals, on the Admin Dashboard’s Concept 1b.",
         },
       ],
     },
@@ -348,7 +348,7 @@ export const prototypeConfig: PrototypeConfig = {
     {
       slug: "enterprise",
       archivedOn: "2026-12-06",
-      // Renamed from Enterprise Dashboard (Kate, 2026-10-26); the route stays.
+      // Renamed from Enterprise Dashboard; the route stays.
       title: "Admin Dashboard",
       sprint: 5,
       chrome: "enterprise",
@@ -359,15 +359,14 @@ export const prototypeConfig: PrototypeConfig = {
         {
           slug: "concept-1b",
           title: "Concept 1b — With readiness",
-          // Kate, 2026-10-26.
           status: "approved",
           summary:
-            "The cohort’s story in four measures, with readiness: an opening in the order it happened, a Ready for what’s next card (participants’ weekly “How ready do you feel to …?”, then and now, once 10 or more have answered twice), Putting it into practice as the hero, then Staying with it, Showing up in the world and Getting started, ending on who is still to join, with the code. Chosen to go forward (Kate, 2026-10-26); Concepts 1 and 2 are on the scratch branch.",
+            "The cohort’s story in four measures, with readiness: an opening in the order it happened, a Ready for what’s next card (participants’ weekly “How ready do you feel to …?”, then and now, once 10 or more have answered twice), Putting it into practice as the hero, then Staying with it, Showing up in the world and Getting started, ending on who is still to join, with the code. Chosen to go forward; Concepts 1 and 2 are on the scratch branch.",
         },
         {
           slug: "concept-3",
           title: "Concept 3 — The weekly letter (wildcard)",
-          // Kate, 2026-10-21: to go with the dashboard concept chosen, in V2.
+          // To go with the dashboard concept chosen, in V2.
           savedFor: "V2",
           summary:
             "Saved for V2, to go alongside Concept 1b. No dashboard: each Monday an issue in the advisor's voice, leading with follow-through, and past issues stack into an archive. Setting up the cohort is Issue 0.",
@@ -377,18 +376,17 @@ export const prototypeConfig: PrototypeConfig = {
     {
       slug: "sponsor-profile",
       archivedOn: "2026-12-06",
-      // Renamed from Sponsor profile (Kate, 2026-10-26); the route stays.
+      // Renamed from Sponsor profile; the route stays.
       title: "Admin profile",
       sprint: 5,
       chrome: "enterprise",
       webOnly: true,
       description:
-        "The admin's own account, opened from the initials in the dashboard's header. No brief: plain and practical (Kate, 2026-10-22).",
+        "The admin's own account, opened from the initials in the dashboard's header. No brief: plain and practical.",
       concepts: [
         {
           slug: "concept-1",
           title: "Concept 1 — Sections",
-          // Kate, 2026-10-26.
           status: "approved",
           summary:
             "A list of sections on the left, as the participant Profile on web: Your details, Your cohort and What you can see, with Sign out closing the list; it goes to the Admin login. The chosen section shows on the right. One Edit changes the name and job title; the cohort's details are shown, not edited.",
@@ -398,19 +396,18 @@ export const prototypeConfig: PrototypeConfig = {
     {
       slug: "sponsor-login",
       archivedOn: "2026-12-06",
-      // Renamed from Sponsor login (Kate, 2026-10-26); the route stays.
+      // Renamed from Sponsor login; the route stays.
       title: "Admin login",
       sprint: 5,
       chrome: "minimal",
       header: false,
       webOnly: true,
       description:
-        "How an admin gets back into the dashboard. Desktop only. The same three ways in as participants: an emailed code, Google or Apple (Kate, 2026-10-23).",
+        "How an admin gets back into the dashboard. Desktop only. The same three ways in as participants: an emailed code, Google or Apple.",
       concepts: [
         {
           slug: "concept-1",
           title: "Concept 1 — Work email",
-          // Kate, 2026-10-26.
           status: "approved",
           summary:
             "The participant Login's split page, for the enterprise side: the work email ExecEngine set up, a code by email, Google or Apple. No sign-up: the ExecEngine contact sends the invitation. The privacy line says admins see totals, never a participant.",
@@ -418,7 +415,7 @@ export const prototypeConfig: PrototypeConfig = {
       ],
     },
     {
-      // ExecEngine as approved to go forward on 3 Dec: the Main Hub, Eric 12/2, the product on
+      // ExecEngine as approved to go forward on 3 Dec: the Main Hub, the 12/2 direction, the product on
       // the desktop.
       // It began as the Playbook's web layout and has its own flow since 3 Dec.
       slug: "execengine",
@@ -431,52 +428,52 @@ export const prototypeConfig: PrototypeConfig = {
       concepts: [
         {
           slug: "eric-12-2",
-          title: "Eric 12/2",
+          title: "The 12/2 direction",
           status: "approved",
           summary:
-            "Eric's direction of 2 Dec, with Kate's edits of 3 Dec: a box at the top of Insights that tells her a short story by name, in six states the dock's numbers pick (her first visit, explaining ExecEngine; a deadline coming up; a win to add; her weekly check-in; an everyday day; caught up), each with the one thing to do today and what it gets her, a note on how the feed works, Your deadlines as a strip, then six cards in a grid two across, opportunities on the left and reads on the right, each with a picture, its name, its source as a link to it, what it gets her and why it fits in one sentence, what she needs to act, and one button (Draft my proposal, or Talk it through for a read), with Save in the picture's corner that sends a read to the Content Library and anything with a deadline to Your deadlines, a Pitch Builder that writes once she has chosen, and Add your own in the Content Library. Presence shows her north star and what she told onboarding, kept as she edits it, and her six signals as numbers she updates herself, with ExecEngine's read on what to do next and a reminder when a pitch lands elsewhere.",
+            "The direction of 2 Dec, with the edits of 3 Dec: a box at the top of Insights that tells her a short story by name, in six states the dock's numbers pick (her first visit, explaining ExecEngine; a deadline coming up; a win to add; her weekly check-in; an everyday day; caught up), each with the one thing to do today and what it gets her, a note on how the feed works, Your deadlines as a strip, then six cards in a grid two across, opportunities on the left and reads on the right, each with a picture, its name, its source as a link to it, what it gets her and why it fits in one sentence, what she needs to act, and one button (Draft my proposal, or Talk it through for a read), with Save in the picture's corner that sends a read to the Content Library and anything with a deadline to Your deadlines, a Pitch Builder that writes once she has chosen, and Add your own in the Content Library. Presence shows her north star and what she told onboarding, kept as she edits it, and her six signals as numbers she updates herself, with ExecEngine's read on what to do next and a reminder when a pitch lands elsewhere.",
         },
         {
-          // Her onboarding (Kate, 3 Dec): Erik Lite's, copied here so his experiment stays as it
+          // Her onboarding: the Lite experiment's, copied here so the experiment stays as it
           // was. It takes Onboarding's chrome, with no header, from the page it began as.
           slug: "onboarding",
           title: "Onboarding",
           from: { flowSlug: "onboarding", conceptSlug: "concept-3" },
           summary:
-            "Erik Lite's onboarding, now the Main Hub's: Welcome, Account, then her north star in three screens, where she is and where she wants to go, with Refine It. Get started goes into the Main Hub.",
+            "The Lite experiment's onboarding, now the Main Hub's: Welcome, Account, then her north star in three screens, where she is and where she wants to go, with Refine It. Get started goes into the Main Hub.",
         },
         {
-          // A spot for it so it isn't forgotten (Kate, 3 Dec). Not designed yet.
+          // A spot for it so it isn't forgotten. Not designed yet.
           slug: "weekly-check-in",
           title: "Weekly check-in",
           summary:
-            "Not designed yet. Once a week her four Presence answers come back: has anything changed, and how did the week go? Proposed by Erik on 3 Dec; Eric agreed.",
+            "Not designed yet. Once a week her four Presence answers come back: has anything changed, and how did the week go? Proposed and agreed on 3 Dec.",
         },
       ],
     },
     {
-      // ExecEngine MVP (Kate, 4 Dec): the Main Hub and Erik Lite joined into one product, on the
+      // ExecEngine MVP (4 Dec): the Main Hub and the Lite experiment joined into one product, on the
       // desktop, tablet and phone. Both stay as they were; this is built from copies of each.
       slug: "execengine-mvp",
       title: "ExecEngine MVP",
       sprint: 6,
       chrome: "app",
       description:
-        "The Main Hub and Erik Lite as one product, chosen section by section: Erik's onboarding, Home, deadlines, Workshop and phone screens, with the Main Hub's rail, Insights cards, Presence and reading pane on the desktop. Built from the design system's components, shown in the showroom.",
+        "The Main Hub and the Lite experiment as one product, chosen section by section: the Lite experiment's onboarding, Home, deadlines, Workshop and phone screens, with the Main Hub's rail, Insights cards, Presence and reading pane on the desktop. Built from the design system's components, shown in the showroom.",
       concepts: [
         {
-          // Erik Lite's onboarding, copied so his stays as it is. Onboarding's chrome, no header.
+          // The Lite experiment's onboarding, copied so the original stays as it was. Onboarding's chrome, no header.
           slug: "onboarding",
           title: "Onboarding",
           from: { flowSlug: "onboarding", conceptSlug: "concept-3" },
           summary:
-            "Erik Lite's onboarding: Welcome, Account, then her north star as a conversation, with Refine It. Looks Good saves her Positioning Statement, her role today and her answers, which Presence shows on both sizes, and goes to Home.",
+            "The Lite experiment's onboarding: Welcome, Account, then her north star as a conversation, with Refine It. Looks Good saves her Positioning Statement, her role today and her answers, which Presence shows on both sizes, and goes to Home.",
         },
         {
           slug: "home",
           title: "ExecEngine MVP",
           summary:
-            "Home and the five sections on one page. The desktop has the Main Hub's rail with Home first; the tablet and phone have Erik's menu. Her initials at the top right open Profile at every size. Home is Erik's at every size. Presence puts her Positioning Statement on top, with a dotted road from today to where she's headed, over the Signal Picture and Who you are. Insights is Erik's feed on the phone and the Main Hub's cards on the desktop, with his filters and times. The Workshop is Erik's. The Content Library has his Drafts, Awaiting Feedback and Logged as tabs, with a reading pane on the desktop. What she saves is kept in one place for both.",
+            "Home and the five sections on one page. The desktop has the Main Hub's rail with Home first; the tablet and phone have the Lite experiment's menu. Her initials at the top right open Profile at every size. Home is the Lite experiment's at every size. Presence puts her Positioning Statement on top, with a dotted road from today to where she's headed, over the Signal Picture and Who you are. Insights is the Lite experiment's feed on the phone and the Main Hub's cards on the desktop, with its filters and times. The Workshop is the Lite experiment's. The Content Library has its Drafts, Awaiting Feedback and Logged as tabs, with a reading pane on the desktop. What she saves is kept in one place for both.",
         },
         {
           // Login, brought back for the MVP: takes Login's chrome, the minimal frame with no header.
@@ -484,7 +481,7 @@ export const prototypeConfig: PrototypeConfig = {
           title: "Login",
           from: { flowSlug: "login", conceptSlug: "concept-1" },
           summary:
-            "How a member with an account gets back in: a login code emailed to her personal address, or Google or Apple, with help when the inbox is out of reach. Erik Lite's Login, one centred screen on web. A sign-in goes to Home; New to ExecEngine? starts onboarding.",
+            "How a member with an account gets back in: a login code emailed to her personal address, or Google or Apple, with help when the inbox is out of reach. The Lite experiment's Login, one centred screen on web. A sign-in goes to Home; New to ExecEngine? starts onboarding.",
         },
       ],
     },
@@ -529,7 +526,7 @@ export const prototypeConfig: PrototypeConfig = {
       ],
     },
     {
-      // Kate, 2026-12-02: a whole copy of the product to cut down by hand.
+      // 2026-12-02: a whole copy of the product to cut down by hand.
       slug: "lite",
       archivedOn: "2026-12-03",
       title: "ExecEngine Lite",
@@ -542,7 +539,7 @@ export const prototypeConfig: PrototypeConfig = {
         { conceptSlug: "home", label: "Home" },
         { conceptSlug: "plan", label: "Plan" },
         { conceptSlug: "signals", label: "Signals" },
-        // Kate, 2026-12-02: the Playbook's tools and library live on Lite's Home.
+        // The Playbook's tools and library live on Lite's Home.
         { conceptSlug: "briefing", label: "Briefing" },
         { conceptSlug: "profile", label: "Profile" },
       ],
@@ -560,19 +557,19 @@ export const prototypeConfig: PrototypeConfig = {
       ],
     },
     {
-      // Erik, 2026-12-02: his own copy of ExecEngine Lite to try ideas on (flows/erik-lite).
+      // 2026-12-02: a copy of ExecEngine Lite to try ideas on (flows/erik-lite).
       slug: "erik-lite",
-      title: "Erik Lite",
+      title: "Lite experiment",
       sprint: 0,
       chrome: "app",
       experimental: true,
       description:
-        "Experimental. Erik's copy of ExecEngine Lite, to try ideas on without touching Lite or the real pages.",
+        "Experimental. A copy of ExecEngine Lite, to try ideas on without touching Lite or the real pages.",
       nav: [
         { conceptSlug: "home", label: "Home" },
         { conceptSlug: "plan", label: "Plan" },
         { conceptSlug: "signals", label: "Signals" },
-        // Kate, 2026-12-02: the Playbook's tools and library live on Lite's Home.
+        // The Playbook's tools and library live on Lite's Home.
         { conceptSlug: "briefing", label: "Briefing" },
         { conceptSlug: "profile", label: "Profile" },
       ],

@@ -36,8 +36,8 @@ function noteFor(item: PresenceItem, items: readonly PresenceItem[]): SparkNote 
 /**
  * What has moved in the last week that she can see for herself: something she
  * added, or her LinkedIn numbers arriving. It says what changed and never
- * that her work caused it. Only ever the newest, by Kate's decision on
- * 2026-10-28: once she dismisses it, nothing shows until she adds something
+ * that her work caused it. Only ever the newest:
+ * once she dismisses it, nothing shows until she adds something
  * new, and older notes never come back.
  */
 export function sparksFor(

@@ -1,6 +1,6 @@
 import { defineComponentStates } from "@/components/types";
 import { NOT_AN_INPUT } from "@/components/not-applicable";
-import { PAGE_NOTE_COPY } from "@/mock/eric";
+import { PAGE_NOTE_COPY } from "@/mock/desktop";
 import { PageNote } from "./PageNote";
 
 const noop = () => {};

@@ -4983,25 +4983,15 @@ ul.concierge-suggest {
   }
 }
 
-/* The welcome: Get started pulses, a ring breathing out from the button, to draw the
-   eye to the one way in. Still for reduced motion. */
-.erik-welcome {
-  --start-pulse: var(--color-start-pulse);
-  --start-pulse-end: var(--color-start-pulse-end);
-}
-
-/* The welcome's headline is yellow, as every headline on navy. */
-.erik-welcome.guide--cover .guide__title {
-  color: var(--color-headline-on-inverse);
-}
-
-.erik-welcome.guide--cover {
+/* The cover (GuidePage `cover`): Get started pulses, a ring breathing out from the button, to
+   draw the eye to the one way in. Still for reduced motion. */
+.guide--cover {
   --start-pulse: var(--color-start-pulse-on-inverse);
   --start-pulse-end: var(--color-start-pulse-on-inverse-end);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .erik-welcome .step-actions__row > .btn:first-child {
+  .guide--cover .step-actions__row > .btn:first-child {
     animation: start-pulse 1.8s ease-out infinite;
   }
 }
@@ -6031,9 +6021,13 @@ ul.concierge-suggest {
   margin-inline: auto;
 }
 
-.guide--cover .guide__title,
 .guide--cover .guide__lede {
   color: var(--color-text-inverse);
+}
+
+/* The headline is yellow, as every headline on navy. */
+.guide--cover .guide__title {
+  color: var(--color-headline-on-inverse);
 }
 
 .guide--cover .guide__quote {
@@ -7927,7 +7921,7 @@ ul.login__never {
    blue eyebrow is left to name the cards inside them. */
 .map-home__heading,
 .map-home .signals-home__heading,
-:is(.map-home, .eric-presence) .signal-picture .account-card__name {
+:is(.map-home, .desk-presence) .signal-picture .account-card__name {
   margin: 0;
   font-family: var(--type-heading-font);
   font-size: var(--type-heading-size);
@@ -8082,7 +8076,7 @@ ul.card-carousel__track {
    (24), with no circle. Each keeps its 44px tap area; at the first or last card it greys out.
    Presence's past weeks take the same arrows. */
 .ehome--mvp .card-carousel__controls > .btn,
-.eric-presence--mvp .past-weeks__arrow.btn {
+.desk-presence--mvp .past-weeks__arrow.btn {
   width: var(--button-target);
   height: var(--button-target);
   border: 0;
@@ -8090,16 +8084,16 @@ ul.card-carousel__track {
   color: var(--color-text-primary);
 }
 .ehome--mvp .card-carousel__controls > .btn:hover:not(:disabled),
-.eric-presence--mvp .past-weeks__arrow.btn:hover:not(:disabled) {
+.desk-presence--mvp .past-weeks__arrow.btn:hover:not(:disabled) {
   background-color: transparent;
 }
 /* An arrow that can't go further isn't shown; it keeps its place so the rest stays put. */
 .ehome--mvp .card-carousel__controls > .btn:disabled,
-.eric-presence--mvp .past-weeks__arrow.btn:disabled {
+.desk-presence--mvp .past-weeks__arrow.btn:disabled {
   visibility: hidden;
 }
 .ehome--mvp .card-carousel__controls > .btn svg,
-.eric-presence--mvp .past-weeks__arrow.btn svg {
+.desk-presence--mvp .past-weeks__arrow.btn svg {
   width: var(--space-lg);
   height: var(--space-lg);
 }
@@ -8211,7 +8205,7 @@ ul.card-carousel__track {
 /* The two-tone Signal Picture: its title in a navy head, everything else on a white body below,
    as the feature card does. On archived Home and Presence it comes from the page; anywhere else
    (the live Presence, the catalogue) signal-picture--two-tone asks for it. */
-.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone).account-card {
+.signal-picture--card:is(.map-home *, .desk-presence *, .signal-picture--two-tone).account-card {
   gap: var(--space-md);
   padding: 0 0 var(--space-feature-padding);
   overflow: hidden;
@@ -8220,20 +8214,20 @@ ul.card-carousel__track {
   background-color: var(--color-surface-raised);
 }
 
-.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone).account-card:has(.baseline-form) {
+.signal-picture--card:is(.map-home *, .desk-presence *, .signal-picture--two-tone).account-card:has(.baseline-form) {
   padding-bottom: var(--space-xs);
 }
 
-.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone) > .account-card__top .account-card__name {
+.signal-picture--card:is(.map-home *, .desk-presence *, .signal-picture--two-tone) > .account-card__top .account-card__name {
   color: var(--color-accent-on-inverse);
 }
 
-.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone).account-card {
+.signal-picture--card:is(.map-home *, .desk-presence *, .signal-picture--two-tone).account-card {
   border-top-color: var(--color-surface-inverse);
 }
 
 /* The date is the eyebrow over the title (title first in the markup), so the title keeps one line. */
-.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone) > .account-card__top {
+.signal-picture--card:is(.map-home *, .desk-presence *, .signal-picture--two-tone) > .account-card__top {
   padding: var(--space-feature-padding);
   background-color: var(--color-surface-inverse);
   flex-direction: column-reverse;
@@ -8242,7 +8236,7 @@ ul.card-carousel__track {
   gap: var(--space-eyebrow-title);
 }
 
-.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone) > .account-card__top .account-card__asof {
+.signal-picture--card:is(.map-home *, .desk-presence *, .signal-picture--two-tone) > .account-card__top .account-card__asof {
   font-family: var(--type-eyebrow-font);
   font-size: var(--type-eyebrow-size);
   font-weight: var(--type-eyebrow-weight);
@@ -8252,30 +8246,30 @@ ul.card-carousel__track {
   color: var(--color-text-inverse-muted);
 }
 
-.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone) > ul.spark {
+.signal-picture--card:is(.map-home *, .desk-presence *, .signal-picture--two-tone) > ul.spark {
   margin-inline: 0;
   margin-top: calc(-1 * var(--space-md));
 }
 
-.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone) .spark__note {
+.signal-picture--card:is(.map-home *, .desk-presence *, .signal-picture--two-tone) .spark__note {
   border-radius: 0;
   box-shadow: none;
   padding-inline: var(--space-feature-padding) var(--space-xs);
 }
 
 /* The × is small and quiet: a lighter grey. */
-.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone) .spark__note .spark__close {
+.signal-picture--card:is(.map-home *, .desk-presence *, .signal-picture--two-tone) .spark__note .spark__close {
   color: var(--color-text-muted);
 }
 
 /* Drawn smaller than the sparkle (16px to its 18px), so its line is
    thickened to match: both show about 1.35px. */
-.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone) .spark__note .spark__close svg {
+.signal-picture--card:is(.map-home *, .desk-presence *, .signal-picture--two-tone) .spark__note .spark__close svg {
   stroke-width: 1.7;
 }
 
 /* The sparkle lines up with the left edge of the rows below. */
-.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone) .spark__mark {
+.signal-picture--card:is(.map-home *, .desk-presence *, .signal-picture--two-tone) .spark__mark {
   width: auto;
   place-items: center start;
   /* The drawing sits a hair inside its box; pull it back to the edge. */
@@ -8286,7 +8280,7 @@ ul.card-carousel__track {
   margin-top: calc(var(--space-3xs) / 2);
 }
 
-.signal-picture--card:is(.map-home *, .eric-presence *, .signal-picture--two-tone) > :not(.account-card__top) {
+.signal-picture--card:is(.map-home *, .desk-presence *, .signal-picture--two-tone) > :not(.account-card__top) {
   margin-inline: var(--space-feature-padding);
 }
 
@@ -9905,14 +9899,14 @@ ul.card-carousel__track {
 /* --- ExecEngine MVP on the desktop: the page with the rail --- */
 
 /* No chat: the Concierge's pill and the nav beside it stay off this page. */
-.chrome:has(.playbook-page--eric) .app-nav,
-.prototype:has(.playbook-page--eric) .concierge-host {
+.chrome:has(.playbook-page--desk) .app-nav,
+.prototype:has(.playbook-page--desk) .concierge-host {
   display: none;
 }
 
 /* The logo in place of the title, then five sections as tabs. The page takes
    more of the width, since the Presence tab carries a column of its own. */
-[data-viewport="web"] .playbook-page--eric {
+[data-viewport="web"] .playbook-page--desk {
   grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
   max-width: 92rem;
 }
@@ -9920,20 +9914,20 @@ ul.card-carousel__track {
 /* The rail runs the height of the window, so Profile sits at its foot. The
    button at its top right closes it to the icons alone; the names stay as
    each tab's name for a screen reader. */
-.eric-rail {
+.desk-rail {
   height: calc(100dvh - var(--space-lg) - var(--space-3xl));
   gap: var(--space-lg);
 }
 
 /* Open, the rail shows its edge: a hairline down its right with a soft
    shadow falling onto the page beside it. */
-.playbook-page--eric:not(.is-rail-closed) .eric-rail {
+.playbook-page--desk:not(.is-rail-closed) .desk-rail {
   padding-inline-end: var(--space-md);
   border-inline-end: var(--border-width-thin) solid var(--color-border);
   box-shadow: var(--shadow-rail-edge);
 }
 
-.eric-rail__toggle {
+.desk-rail__toggle {
   display: grid;
   flex: none;
   place-items: center;
@@ -9946,34 +9940,34 @@ ul.card-carousel__track {
   cursor: pointer;
 }
 
-.eric-rail__toggle:hover {
+.desk-rail__toggle:hover {
   color: var(--color-text-primary);
   background-color: var(--color-surface-hover);
 }
 
-.eric-rail__toggle:active {
+.desk-rail__toggle:active {
   background-color: var(--color-surface-active);
 }
 
-.eric-rail__toggle:focus-visible {
+.desk-rail__toggle:focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
 }
 
-.eric-tabs.library-tabs--column {
+.desk-tabs.library-tabs--column {
   flex: 1;
   position: static;
 }
 
-.eric-tabs .library-tabs__tab:last-child {
+.desk-tabs .library-tabs__tab:last-child {
   margin-top: auto;
 }
 
-[data-viewport="web"] .playbook-page--eric.is-rail-closed {
+[data-viewport="web"] .playbook-page--desk.is-rail-closed {
   grid-template-columns: auto minmax(0, 1fr);
 }
 
-.is-rail-closed :is(.eric-logo, .library-tabs__detail) {
+.is-rail-closed :is(.desk-logo, .library-tabs__detail) {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -9982,7 +9976,7 @@ ul.card-carousel__track {
   white-space: nowrap;
 }
 
-.is-rail-closed .eric-tabs.library-tabs--column .library-tabs__tab {
+.is-rail-closed .desk-tabs.library-tabs--column .library-tabs__tab {
   justify-content: center;
   padding: var(--space-xs);
 }
@@ -10015,11 +10009,11 @@ ul.card-carousel__track {
 /* The rail's tabs: each its icon in the tool chip's dawn, its name and a
    line on what's inside. The chosen one is a raised card with a border, set
    heavier, so the fill is never the only cue. */
-.eric-tabs {
+.desk-tabs {
   gap: var(--space-2xs);
 }
 
-.eric-tabs.library-tabs--column .library-tabs__tab {
+.desk-tabs.library-tabs--column .library-tabs__tab {
   justify-content: flex-start;
   gap: var(--space-sm);
   min-height: calc(var(--button-target) + var(--space-md));
@@ -10029,7 +10023,7 @@ ul.card-carousel__track {
   font-size: var(--text-sm-plus);
 }
 
-.eric-tabs.library-tabs--column .library-tabs__tab[aria-selected="true"] {
+.desk-tabs.library-tabs--column .library-tabs__tab[aria-selected="true"] {
   border-color: var(--color-border);
   background-color: var(--color-surface-raised);
   box-shadow: var(--shadow-sm);
@@ -10054,19 +10048,20 @@ ul.card-carousel__track {
   color: var(--color-text-secondary);
 }
 
-.eric-panel {
+.desk-panel {
   min-width: 0;
 }
 
-.eric-panel__heading {
+.desk-panel__heading {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-2xl);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-tight);
+  font-family: var(--type-heading-font);
+  font-size: var(--type-heading-size);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-leading);
+  letter-spacing: var(--type-heading-tracking);
 }
 
-.eric-coming {
+.desk-coming {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
@@ -10074,25 +10069,19 @@ ul.card-carousel__track {
 
 /* Presence / Signal Data: her sections and Signal Data at the left, her
    direction and Signal Picture in a column at the top right. */
-.eric-presence {
+.desk-presence {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
   gap: var(--space-lg) var(--space-xl);
   align-items: start;
 }
 
-.eric-presence > .eric-panel__heading {
+.desk-presence > .desk-panel__heading {
   grid-column: 1 / -1;
 }
 
-.eric-section__text {
-  margin: 0;
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
-  color: var(--color-text-secondary);
-}
 
-.eric-signal__label {
+.desk-signal__label {
   display: inline-flex;
   align-items: center;
   gap: var(--space-3xs);
@@ -10104,11 +10093,11 @@ ul.card-carousel__track {
 /* Presence side by side: Who you are and Where you stand as two equal columns, each under
    a heading ruled off in ink. */
 /* Banner: her north star across the top, then Where you stand wide and Who you are narrow. */
-.eric-presence--banner {
+.desk-presence--banner {
   grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
 }
 
-.eric-presence--banner > .who-box--navy {
+.desk-presence--banner > .who-box--navy {
   grid-column: 1 / -1;
 }
 
@@ -10491,23 +10480,23 @@ ul.card-carousel__track {
 }
 
 /* ExecEngine MVP's Presence: a card's buttons sit at its bottom right; what it says stays at the left. */
-.eric-presence--mvp .presence-signals__foot,
+.desk-presence--mvp .presence-signals__foot,
 .signal-picture--two-tone .presence-signals__foot {
   align-items: flex-end;
 }
 
-.eric-presence--mvp .presence-signals__foot > p,
+.desk-presence--mvp .presence-signals__foot > p,
 .signal-picture--two-tone .presence-signals__foot > p {
   align-self: stretch;
 }
 
-.eric-presence--mvp .who-box__actions,
+.desk-presence--mvp .who-box__actions,
 .signal-picture--two-tone .who-box__actions {
   justify-content: flex-end;
 }
 
-.eric-presence--mvp .who-box__add,
-.eric-presence--mvp .fill-file__actions {
+.desk-presence--mvp .who-box__add,
+.desk-presence--mvp .fill-file__actions {
   align-self: flex-end;
 }
 
@@ -10668,7 +10657,7 @@ ul.card-carousel__track {
 }
 
 /* Insights as a feed: the note, Your deadlines as a strip, then six cards in a grid. */
-.eric-insights.insights-feed {
+.desk-insights.insights-feed {
   gap: var(--space-lg);
   max-width: none;
 }
@@ -11043,7 +11032,7 @@ ul.card-carousel__track {
 
 /* Insights / Opportunities: the Briefing's articles in a card, then the
    opportunities as cards two to a row under their kinds as tabs. */
-.eric-insights {
+.desk-insights {
   display: flex;
   flex-direction: column;
   gap: var(--space-xl);
@@ -16054,7 +16043,8 @@ ul.letter-archive__list {
   font-size: var(--text-sm);
 }
 
-.ework__summary {
+.ework__summary,
+.desk-section__text {
   margin: 0;
   font-size: var(--text-sm);
   line-height: var(--leading-normal);
@@ -16770,7 +16760,7 @@ ul.ewr-tiles {
   position: relative;
 }
 
-.mvp-desk .eric-tabs .library-tabs__tab:last-child {
+.mvp-desk .desk-tabs .library-tabs__tab:last-child {
   margin-top: 0;
 }
 
@@ -16796,7 +16786,7 @@ ul.ewr-tiles {
 
 /* The menu's open and close button, at the foot of the menu, centred under the section icons
    (the tab's border and padding, less half the difference between the button and the icon disc). */
-.mvp-desk .eric-rail > .mvp-desk__rail-toggle {
+.mvp-desk .desk-rail > .mvp-desk__rail-toggle {
   margin-block-start: auto;
   margin-inline-start: calc(var(--border-width-thin) + var(--space-xs) - (var(--button-target) - 2.5rem) / 2);
 }
@@ -16811,7 +16801,7 @@ ul.ewr-tiles {
 }
 
 /* The rail still runs down the window, its edge with it, less the top bar above it. */
-.mvp-desk .eric-rail {
+.mvp-desk .desk-rail {
   height: calc(100dvh - var(--space-lg) - var(--space-3xl) - var(--button-target) - var(--space-sm) - var(--space-lg));
 }
 
@@ -17025,7 +17015,7 @@ ul.ewr-tiles {
 }
 
 /* ExecEngine MVP: Presence on the phone is the desktop's in one column. */
-[data-viewport="mobile"] .mvp-presence .eric-presence--banner {
+[data-viewport="mobile"] .mvp-presence .desk-presence--banner {
   grid-template-columns: minmax(0, 1fr);
 }
 
@@ -17562,52 +17552,52 @@ body > .success-toast--fly {
   }
 }
 
-/* The welcome on web: the phone's dark cover, larger and centered, with Get started right
+/* The cover on web: the phone's dark cover, larger and centered, with Get started right
    under its words, so the message stays in one piece. */
-[data-viewport="web"] .erik-welcome.guide--cover > * {
+[data-viewport="web"] .guide--cover > * {
   max-width: 44rem;
   text-align: center;
 }
 
-[data-viewport="web"] .erik-welcome .guide__head {
+[data-viewport="web"] .guide--cover .guide__head {
   align-items: center;
   gap: var(--space-lg);
 }
 
-[data-viewport="web"] .erik-welcome .guide__wordmark {
+[data-viewport="web"] .guide--cover .guide__wordmark {
   justify-content: center;
   margin-bottom: var(--space-sm);
 }
 
-[data-viewport="web"] .erik-welcome .guide__title {
+[data-viewport="web"] .guide--cover .guide__title {
   font-size: var(--type-display-size);
   line-height: var(--type-display-leading);
 }
 
-[data-viewport="web"] .erik-welcome .guide__lede {
+[data-viewport="web"] .guide--cover .guide__lede {
   font-size: var(--text-xl);
 }
 
-[data-viewport="web"] .erik-welcome .guide__body {
+[data-viewport="web"] .guide--cover .guide__body {
   margin-block: var(--space-lg) 0;
 }
 
-[data-viewport="web"] .erik-welcome .guide__quote {
+[data-viewport="web"] .guide--cover .guide__quote {
   font-size: var(--type-editorial-size-md);
 }
 
-[data-viewport="web"] .erik-welcome .guide__actions {
+[data-viewport="web"] .guide--cover .guide__actions {
   margin-block: var(--space-xl) auto;
 }
 
-[data-viewport="web"] .erik-welcome .step-actions__row {
+[data-viewport="web"] .guide--cover .step-actions__row {
   justify-content: center;
 }
 
 /* The Positioning Statement pages on web fill the window. The dark header bleeds edge to
    edge, the type is set larger, and the content holds a wide column inside the full-width page.
    Each child's inline padding does the centering, so its background still runs to the edges. */
-[data-viewport="web"] .guide.erik-north:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide.guide--wide:not(:where([data-viewport="mobile"] *)) {
   --north-column: 30rem;
   --north-gutter: max(var(--space-2xl), calc(50% - var(--north-column)));
   position: relative;
@@ -17616,48 +17606,48 @@ body > .success-toast--fly {
   gap: var(--space-2xl);
 }
 
-[data-viewport="web"] .guide.erik-north:not(:where([data-viewport="mobile"] *)) > * {
+[data-viewport="web"] .guide.guide--wide:not(:where([data-viewport="mobile"] *)) > * {
   padding-inline: var(--north-gutter);
 }
 
-[data-viewport="web"] .erik-north .guide__head:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .guide__head:not(:where([data-viewport="mobile"] *)) {
   margin: 0;
   padding-block: var(--space-3xl);
   border-radius: 0;
 }
 
-[data-viewport="web"] .erik-north .guide__title:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .guide__title:not(:where([data-viewport="mobile"] *)) {
   font-size: var(--type-display-size);
   line-height: var(--type-display-leading);
 }
 
-[data-viewport="web"] .erik-north .guide__head .guide__lede:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .guide__head .guide__lede:not(:where([data-viewport="mobile"] *)) {
   max-width: 40rem;
   font-size: var(--text-xl);
   line-height: var(--leading-normal);
 }
 
-[data-viewport="web"] .erik-north .north__gives:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .north__gives:not(:where([data-viewport="mobile"] *)) {
   gap: var(--space-xs);
   margin-block-start: var(--space-md);
 }
 
-[data-viewport="web"] .erik-north .north__gives > li:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .north__gives > li:not(:where([data-viewport="mobile"] *)) {
   font-size: var(--text-lg);
 }
 
 /* The way on keeps to the same column; stronger than the rule that unpins it on these screens. */
-[data-viewport="web"] .guide.north.erik-north.erik-north:not(:where([data-viewport="mobile"] *)) > .guide__actions {
+[data-viewport="web"] .guide.north.guide--wide.guide--wide:not(:where([data-viewport="mobile"] *)) > .guide__actions {
   padding-inline: var(--north-gutter);
 }
 
 /* The intro is all header, the whole window dark: its copy and Next sit in the middle, together. */
-[data-viewport="web"] .guide.erik-north.north--intro:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide.guide--wide.north--intro:not(:where([data-viewport="mobile"] *)) {
   justify-content: center;
   gap: 0;
 }
 
-[data-viewport="web"] .guide.erik-north.north--intro:not(:where([data-viewport="mobile"] *)) > .guide__head {
+[data-viewport="web"] .guide.guide--wide.north--intro:not(:where([data-viewport="mobile"] *)) > .guide__head {
   margin: 0;
   padding-block: 0;
 }
@@ -17665,22 +17655,22 @@ body > .success-toast--fly {
 /* After Continue her statement is the screen: the dark card becomes the band at the top, edge to
    edge like the header on the screens before, its words in the same column; what it does and the
    way on follow under it. Percentages resolve against the full-width page here, as they do above. */
-[data-viewport="web"] .guide.erik-north.north--stated:not(:where([data-viewport="mobile"] *)) > .guide__body {
+[data-viewport="web"] .guide.guide--wide.north--stated:not(:where([data-viewport="mobile"] *)) > .guide__body {
   padding-inline: 0;
 }
 
-[data-viewport="web"] .erik-north .north-pos:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .north-pos:not(:where([data-viewport="mobile"] *)) {
   gap: var(--space-xl);
 }
 
-[data-viewport="web"] .erik-north .north-pos .feed-card__why:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .north-pos .feed-card__why:not(:where([data-viewport="mobile"] *)) {
   margin-inline: var(--north-gutter);
   padding: var(--space-sm) var(--space-md);
   font-size: var(--text-md);
 }
 
 /* The card's focus ring sits inside the band, which runs to the window's edges. */
-[data-viewport="web"] .erik-north .north-pos:focus-visible:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .north-pos:focus-visible:not(:where([data-viewport="mobile"] *)) {
   outline-offset: calc(-1 * var(--border-width-thick));
   border-radius: 0;
 }
@@ -17754,7 +17744,7 @@ body > .success-toast--fly {
 
 /* Beside the Positioning Statement's split screen (Where you are now, Where you want to go, and her
    statement), the steps keep to the navy half, lined up with its words; the white half runs to the top. */
-[data-viewport="web"] .lite-steps:is(:has(+ .guide.erik-north.north--now), :has(+ .guide.erik-north.north--go), :has(+ .guide.erik-north.north--stated)):not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .lite-steps:has(+ .guide.guide--split.guide--split):not(:where([data-viewport="mobile"] *)) {
   inline-size: 50%;
   padding-inline: calc(var(--space-2xl) + var(--space-md));
 }
@@ -17769,23 +17759,23 @@ body > .success-toast--fly {
 
 /* The account step on web: the header runs the page's full column, but Google, Apple and the
    two fields keep to a form's width, centered under it, and Continue spans it. */
-[data-viewport="web"] .erik-account .lite-account:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--form .lite-account:not(:where([data-viewport="mobile"] *)) {
   width: 100%;
-  max-width: 28rem;
+  max-width: var(--content-measure-short);
   margin-inline: auto;
 }
 
 /* Continue the full width of the form, as Google and Apple above it and as on the phone (14 Dec). */
-[data-viewport="web"] .guide.north.erik-north.erik-north.erik-account:not(:where([data-viewport="mobile"] *)) > .guide__actions {
+[data-viewport="web"] .guide.north.guide--wide.guide--wide.guide--form:not(:where([data-viewport="mobile"] *)) > .guide__actions {
   width: 100%;
-  max-width: 28rem;
+  max-width: var(--content-measure-short);
   margin-inline: auto;
   /* The form's own width, so none of the page gutter (stronger than the north rule). */
   padding-inline: 0;
 }
 
-[data-viewport="web"] .erik-account > .guide__actions :is(.step-actions, .step-actions__row, .step-actions__row > .btn):not(:where([data-viewport="mobile"] *)),
-[data-viewport="tablet"] .erik-account > .guide__actions :is(.step-actions, .step-actions__row, .step-actions__row > .btn):not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--form > .guide__actions :is(.step-actions, .step-actions__row, .step-actions__row > .btn):not(:where([data-viewport="mobile"] *)),
+[data-viewport="tablet"] .guide--form > .guide__actions :is(.step-actions, .step-actions__row, .step-actions__row > .btn):not(:where([data-viewport="mobile"] *)) {
   flex: 1 1 auto;
   width: 100%;
 }
@@ -17838,31 +17828,31 @@ body > .success-toast--fly {
 }
 
 /* On web the words come first, under the headline, and the map follows them. */
-[data-viewport="web"] .erik-north .guide__head-foot:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .guide__head-foot:not(:where([data-viewport="mobile"] *)) {
   display: flex;
   flex-direction: column;
 }
 
-[data-viewport="web"] .erik-north .guide__head-foot > .guide__lede:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .guide__head-foot > .guide__lede:not(:where([data-viewport="mobile"] *)) {
   order: -1;
 }
 
 /* On the phone and tablet the map belongs to the intro only: on the two question screens she has
    already seen it, so the navy keeps just the headline and its line, and the questions sit higher. */
-:is([data-viewport="mobile"], [data-viewport="tablet"]) .erik-north:is(.north--now, .north--go) .trail-map {
+:is([data-viewport="mobile"], [data-viewport="tablet"]) .guide--wide:is(.north--now, .north--go) .trail-map {
   display: none;
 }
 
 /* The intro on tablet fills the screen in navy, as on the phone and the web; its words keep the
    reading measure in the middle. */
-[data-viewport="tablet"] .guide.erik-north.north--intro {
+[data-viewport="tablet"] .guide.guide--wide.north--intro {
   max-inline-size: none;
   margin-inline: 0;
   padding-inline: max(var(--space-lg), calc((100% - var(--content-measure)) / 2 + var(--space-lg)));
 }
 
 /* The intro on web: the words and what it gives her on the left, the map beside them on the right. */
-[data-viewport="web"] .erik-north.north--intro .guide__head-foot:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--intro .guide__head-foot:not(:where([data-viewport="mobile"] *)) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   column-gap: var(--space-3xl);
@@ -17870,34 +17860,34 @@ body > .success-toast--fly {
   align-items: center;
 }
 
-[data-viewport="web"] .erik-north.north--intro .guide__head-foot > .guide__lede:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--intro .guide__head-foot > .guide__lede:not(:where([data-viewport="mobile"] *)) {
   grid-column: 1;
   grid-row: 1;
 }
 
-[data-viewport="web"] .erik-north.north--intro .guide__head-foot > .north__gives:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--intro .guide__head-foot > .north__gives:not(:where([data-viewport="mobile"] *)) {
   grid-column: 1;
   grid-row: 2;
   margin: 0;
 }
 
 /* The headline keeps to the copy's column, and the way on sits under what it gives her. */
-[data-viewport="web"] .erik-north.north--intro .guide__head > :is(.guide__kicker, .guide__title):not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--intro .guide__head > :is(.guide__kicker, .guide__title):not(:where([data-viewport="mobile"] *)) {
   max-inline-size: calc((100% - var(--space-3xl)) / 2);
 }
 
 /* The intro has no Previous: Next sits under the words, not at the right edge. */
 /* The way on sits 48 below what comes before it, as on every onboarding screen (13 Dec): twice the
    list's own spacing, so it reads as its own group. */
-[data-viewport="web"] .erik-north.north--intro .north-nav:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--intro .north-nav:not(:where([data-viewport="mobile"] *)) {
   margin-top: var(--space-before-page-actions);
 }
 
-[data-viewport="web"] .erik-north.north--intro .north-nav .step-actions__row:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--intro .north-nav .step-actions__row:not(:where([data-viewport="mobile"] *)) {
   justify-content: flex-start;
 }
 
-[data-viewport="web"] .erik-north.north--intro .guide__head-foot > .trail-map:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--intro .guide__head-foot > .trail-map:not(:where([data-viewport="mobile"] *)) {
   grid-column: 2;
   grid-row: 1 / span 2;
   margin: 0;
@@ -18016,10 +18006,10 @@ body > .success-toast--fly {
 
 /* On web the questions and the way on under the Positioning Statement headers keep to the
    Account page's form width, centered, so every page reads the same. */
-[data-viewport="web"] .erik-north.north--now .north__stage:not(:where([data-viewport="mobile"] *)),
-[data-viewport="web"] .erik-north.north--go .north__stage:not(:where([data-viewport="mobile"] *)),
-[data-viewport="web"] .erik-north.north--now .north-nav:not(:where([data-viewport="mobile"] *)),
-[data-viewport="web"] .erik-north.north--go .north-nav:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--now .north__stage:not(:where([data-viewport="mobile"] *)),
+[data-viewport="web"] .guide--wide.north--go .north__stage:not(:where([data-viewport="mobile"] *)),
+[data-viewport="web"] .guide--wide.north--now .north-nav:not(:where([data-viewport="mobile"] *)),
+[data-viewport="web"] .guide--wide.north--go .north-nav:not(:where([data-viewport="mobile"] *)) {
   width: 100%;
   max-width: 28rem;
   margin-inline: auto;
@@ -18060,40 +18050,40 @@ body > .success-toast--fly {
     animation: lite-steps-fill 700ms var(--easing-standard) 150ms both;
   }
 
-  .guide.erik-north .guide__head,
-  .guide.erik-north.north--now .guide__head,
-  .guide.erik-north.north--go .guide__head {
+  .guide.guide--wide .guide__head,
+  .guide.guide--wide.north--now .guide__head,
+  .guide.guide--wide.north--go .guide__head {
     animation: none;
   }
 
-  .guide.erik-north .guide__head > * {
-    animation: erik-rise 520ms var(--easing-standard) both;
+  .guide.guide--wide .guide__head > * {
+    animation: lite-build-in 520ms var(--easing-standard) both;
   }
 
-  .guide.erik-north .guide__head > :nth-child(2) {
+  .guide.guide--wide .guide__head > :nth-child(2) {
     animation-delay: 70ms;
   }
 
-  .guide.erik-north .guide__head > :nth-child(n + 3) {
+  .guide.guide--wide .guide__head > :nth-child(n + 3) {
     animation-delay: 140ms;
   }
 
-  .guide.erik-north.north--now .north__stage,
-  .guide.erik-north.north--go .north__stage,
-  .guide.erik-north.north--now .guide__actions,
-  .guide.erik-north.north--go .guide__actions,
-  .guide.erik-account > .guide__body,
-  .guide.erik-account > .guide__actions {
-    animation: erik-rise 560ms var(--easing-standard) 200ms both;
+  .guide.guide--wide.north--now .north__stage,
+  .guide.guide--wide.north--go .north__stage,
+  .guide.guide--wide.north--now .guide__actions,
+  .guide.guide--wide.north--go .guide__actions,
+  .guide.guide--form > .guide__body,
+  .guide.guide--form > .guide__actions {
+    animation: lite-build-in 560ms var(--easing-standard) 200ms both;
   }
 
-  .guide.erik-north.north--intro .north__gives > li {
-    animation: erik-rise 480ms var(--easing-standard) both;
+  .guide.guide--wide.north--intro .north__gives > li {
+    animation: lite-build-in 480ms var(--easing-standard) both;
     animation-delay: calc(260ms + var(--i, 0) * 90ms);
   }
 
-  .guide.erik-north.north--intro .north-nav .btn {
-    animation: erik-rise 480ms var(--easing-standard) 560ms both;
+  .guide.guide--wide.north--intro .north-nav .btn {
+    animation: lite-build-in 480ms var(--easing-standard) 560ms both;
   }
 }
 
@@ -18101,33 +18091,26 @@ body > .success-toast--fly {
   from { transform: scaleX(0); }
 }
 
-@keyframes erik-rise {
-  from {
-    opacity: 0;
-    transform: translateY(var(--space-sm));
-  }
-}
-
 /* Get started on tablet and web is never smaller than on the phone, where it runs the width
    of the screen (about 22rem). The shared rule sizes it to its words beyond the phone; here it
    keeps a phone's width, centered, with its words a step larger. */
-[data-viewport="tablet"] .erik-welcome .step-actions__row:not(:where([data-viewport="mobile"] *)),
-[data-viewport="web"] .erik-welcome .step-actions__row:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="tablet"] .guide--cover .step-actions__row:not(:where([data-viewport="mobile"] *)),
+[data-viewport="web"] .guide--cover .step-actions__row:not(:where([data-viewport="mobile"] *)) {
   justify-content: center;
 }
 
-[data-viewport="tablet"] .erik-welcome .step-actions__row > .btn:not(:where([data-viewport="mobile"] *)),
-[data-viewport="web"] .erik-welcome .step-actions__row > .btn:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="tablet"] .guide--cover .step-actions__row > .btn:not(:where([data-viewport="mobile"] *)),
+[data-viewport="web"] .guide--cover .step-actions__row > .btn:not(:where([data-viewport="mobile"] *)) {
   flex: none;
   inline-size: min(100%, 24rem);
   min-block-size: var(--space-2xl);
   font-size: var(--text-md);
 }
 
-/* On web, where she is now and where she's going sit in two columns. The dark header holds the
-   left half, full height; its words and the questions on the right start on one line at the top. */
-[data-viewport="web"] .guide.erik-north.north--now:not(:where([data-viewport="mobile"] *)),
-[data-viewport="web"] .guide.erik-north.north--go:not(:where([data-viewport="mobile"] *)) {
+/* GuidePage `split` on web: two columns. The dark header holds the left half, full height; its
+   words and the page's work on the right start on one line at the top, the action under the work.
+   Where You Are, Where You Want to Go and the statement use it. */
+[data-viewport="web"] .guide.guide--split.guide--split:not(:where([data-viewport="mobile"] *)) {
   display: grid;
   flex: 1;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -18137,8 +18120,8 @@ body > .success-toast--fly {
   padding: 0;
 }
 
-[data-viewport="web"] .guide.erik-north.north--now:not(:where([data-viewport="mobile"] *)) > .guide__head,
-[data-viewport="web"] .guide.erik-north.north--go:not(:where([data-viewport="mobile"] *)) > .guide__head {
+[data-viewport="web"] .guide.guide--split.guide--split:not(:where([data-viewport="mobile"] *)) > .guide__head,
+[data-viewport="web"] .guide.guide--split.guide--split:not(:where([data-viewport="mobile"] *)) > .guide__head {
   grid-column: 1;
   grid-row: 1 / -1;
   display: flex;
@@ -18147,37 +18130,30 @@ body > .success-toast--fly {
   padding: var(--space-3xl);
 }
 
-[data-viewport="web"] .guide.erik-north.north--now:not(:where([data-viewport="mobile"] *)) > .guide__body,
-[data-viewport="web"] .guide.erik-north.north--go:not(:where([data-viewport="mobile"] *)) > .guide__body {
+[data-viewport="web"] .guide.guide--split.guide--split:not(:where([data-viewport="mobile"] *)) > .guide__body,
+[data-viewport="web"] .guide.guide--split.guide--split:not(:where([data-viewport="mobile"] *)) > .guide__body {
   grid-column: 2;
   grid-row: 1;
   padding: var(--space-3xl) var(--space-3xl) 0;
 }
 
-[data-viewport="web"] .guide.north.erik-north.erik-north.north--now:not(:where([data-viewport="mobile"] *)) > .guide__actions,
-[data-viewport="web"] .guide.north.erik-north.erik-north.north--go:not(:where([data-viewport="mobile"] *)) > .guide__actions {
+[data-viewport="web"] .guide.guide--split.guide--split.guide--split.guide--split:not(:where([data-viewport="mobile"] *)) > .guide__actions {
   grid-column: 2;
   grid-row: 2;
   margin: 0;
   padding: 0 var(--space-3xl) var(--space-3xl);
 }
 
-/* Her Positioning Statement on web, in the same two columns: the dark card holds the left half,
-   full height, and what it does and the way on sit on the right, centred in it. The body and the
-   statement take the page's grid (subgrid), so the card and the band can each find their place. */
-[data-viewport="web"] .guide.erik-north.north--stated:not(:where([data-viewport="mobile"] *)) {
-  display: grid;
-  flex: 1;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  /* Top-aligned like the other split screens (14 Dec): both halves start 64 under the steps. */
-  grid-template-rows: auto auto 1fr;
-  column-gap: 0;
-  row-gap: var(--space-xl);
+/* Her Positioning Statement on web, in the split's two columns: the dark card holds the left half,
+   full height, and what it does and the way on sit on the right. The body and the statement take
+   the page's grid (subgrid), so the card and the band can each find their place. */
+/* The statement's body fills the split edge to edge: none of the split's padding on the right. */
+[data-viewport="web"] .guide.guide--split.guide--split.north--stated:not(:where([data-viewport="mobile"] *)) > .guide__body {
   padding: 0;
 }
 
-[data-viewport="web"] .guide.erik-north.north--stated:not(:where([data-viewport="mobile"] *)) > .guide__body,
-[data-viewport="web"] .erik-north.north--stated .north-pos:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide.guide--wide.north--stated:not(:where([data-viewport="mobile"] *)) > .guide__body,
+[data-viewport="web"] .guide--wide.north--stated .north-pos:not(:where([data-viewport="mobile"] *)) {
   display: grid;
   grid-column: 1 / -1;
   grid-row: 1 / -1;
@@ -18188,11 +18164,11 @@ body > .success-toast--fly {
 
 /* On the desktop the card is half the screen, so her statement is set larger to fill it: her record
    on the Large body size, where she's going in the serif at 3XL (14 Dec). */
-[data-viewport="web"] .erik-north.north--stated .north-pos .north-star .ns-statement__line:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--stated .north-pos .north-star .ns-statement__line:not(:where([data-viewport="mobile"] *)) {
   font-size: var(--text-lg);
 }
 
-[data-viewport="web"] .erik-north.north--stated .north-pos .north-star .ns-statement__line--ahead:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--stated .north-pos .north-star .ns-statement__line--ahead:not(:where([data-viewport="mobile"] *)) {
   font-size: var(--text-3xl);
   line-height: var(--leading-tight);
   /* Room under her aim, so Today and Where you're headed sit lower rather than crowding it (14 Dec). */
@@ -18200,7 +18176,7 @@ body > .success-toast--fly {
 }
 
 /* The library's Statement Card is the left half, edge to edge (it replaced the hand-built card, 13 Dec). */
-[data-viewport="web"] .erik-north.north--stated .north-pos > .north-star:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--stated .north-pos > .north-star:not(:where([data-viewport="mobile"] *)) {
   grid-column: 1;
   grid-row: 1 / -1;
   justify-content: flex-start;
@@ -18209,18 +18185,11 @@ body > .success-toast--fly {
   border-radius: 0;
 }
 
-[data-viewport="web"] .erik-north.north--stated .north-pos .feed-card__why:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide.north--stated .north-pos .feed-card__why:not(:where([data-viewport="mobile"] *)) {
   grid-column: 2;
   grid-row: 1;
   margin-block-start: var(--space-3xl);
   margin-inline: var(--space-3xl);
-}
-
-[data-viewport="web"] .guide.north.erik-north.erik-north.north--stated:not(:where([data-viewport="mobile"] *)) > .guide__actions {
-  grid-column: 2;
-  grid-row: 2;
-  margin: 0;
-  padding: 0 var(--space-3xl) var(--space-3xl);
 }
 
 /* ExecEngine MVP: the welcome over Home on Day 1, as a card in the middle of the screen. */
@@ -18609,12 +18578,12 @@ body > .success-toast--fly {
 
 /* Presence & Signal Data, in step with Home, Insights and the Workshop. */
 /* Where you stand and Who you are: section titles as on Home, without the heavy rule under them. */
-.eric-presence--mvp .presence-col__head {
+.desk-presence--mvp .presence-col__head {
   padding-bottom: 0;
   border-bottom: 0;
 }
 
-.eric-presence--mvp .presence-col__heading {
+.desk-presence--mvp .presence-col__heading {
   font-family: var(--type-heading-font);
   font-size: var(--type-heading-size);
   font-weight: var(--type-heading-weight);
@@ -18624,41 +18593,41 @@ body > .success-toast--fly {
 
 /* The Positioning Statement keeps to two faces: the statement in Libre, everything else in
    Inter. */
-.eric-presence--mvp .north-star__role {
+.desk-presence--mvp .north-star__role {
   font-family: var(--font-body);
 }
 
 /* Leadership Impact: hairline rows, not boxes inside the card. */
-.eric-presence--mvp .who-box__proof {
+.desk-presence--mvp .who-box__proof {
   padding: var(--space-divided-item) 0;
   border: 0;
   border-block-start: var(--border-width-thin) solid var(--list-divider);
   border-radius: 0;
 }
 
-.eric-presence--mvp .who-box__proof:first-child {
+.desk-presence--mvp .who-box__proof:first-child {
   padding-block-start: var(--space-2xs);
   border-block-start: 0;
 }
 
-.eric-presence--mvp .who-box__proof:last-child {
+.desk-presence--mvp .who-box__proof:last-child {
   padding-block-end: 0;
 }
 
-.eric-presence--mvp .who-box__proofs {
+.desk-presence--mvp .who-box__proofs {
   gap: 0;
 }
 
 /* Core Strengths are hers: tags filled in her color, no edge. */
 
 /* Lists and notes in the cards on the type roles. */
-.eric-presence--mvp :is(.who-box__strengths, .who-box__proof) {
+.desk-presence--mvp :is(.who-box__strengths, .who-box__proof) {
   font-family: var(--type-body-sm-font);
   font-size: var(--type-body-sm-size);
   line-height: var(--type-body-sm-leading);
 }
 
-.eric-presence--mvp :is(.who-box__sub, .who-box__proves) {
+.desk-presence--mvp :is(.who-box__sub, .who-box__proves) {
   font-family: var(--type-caption-font);
   font-size: var(--type-caption-size);
   line-height: var(--type-caption-leading);
@@ -18666,30 +18635,30 @@ body > .success-toast--fly {
 
 /* Your past weeks: rows at the divided-list spacing, and each button at the right, under its
    words, where the thumb is. */
-.eric-presence--mvp .past-weeks__item {
+.desk-presence--mvp .past-weeks__item {
   padding-block: var(--space-divided-item);
 }
 
 @container (max-width: 28rem) {
-  .eric-presence--mvp .past-weeks__action {
+  .desk-presence--mvp .past-weeks__action {
     justify-self: end;
   }
 }
 
 /* Start me at zero and Add your numbers are peers of one size (a skip is never a link).
    Where they don't fit side by side, each takes the card's width. */
-.eric-presence--mvp .presence-signals__foot .who-box__actions,
+.desk-presence--mvp .presence-signals__foot .who-box__actions,
 .signal-picture--two-tone .presence-signals__foot .who-box__actions {
   align-self: stretch;
 }
 
-.eric-presence--mvp .presence-signals__foot .who-box__actions > .btn,
+.desk-presence--mvp .presence-signals__foot .who-box__actions > .btn,
 .signal-picture--two-tone .presence-signals__foot .who-box__actions > .btn {
   flex: 1 1 auto;
 }
 
 /* The Signal Picture's foot: the copy sits as far above the buttons as it sits under the line. */
-.eric-presence--mvp .presence-signals__foot,
+.desk-presence--mvp .presence-signals__foot,
 .signal-picture--two-tone .presence-signals__foot {
   gap: var(--space-md);
 }
@@ -18697,13 +18666,13 @@ body > .success-toast--fly {
 /* Your past weeks on the phone: no icon circle; the icon sits on the bold line's left, and
    the line under it, then the button, run the row's full width. */
 @container (max-width: 28rem) {
-  .eric-presence--mvp .past-weeks__item {
+  .desk-presence--mvp .past-weeks__item {
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     gap: var(--space-3xs) var(--space-xs);
   }
 
-  .eric-presence--mvp .past-weeks__icon {
+  .desk-presence--mvp .past-weeks__icon {
     inline-size: auto;
     block-size: auto;
     border-radius: 0;
@@ -18711,58 +18680,58 @@ body > .success-toast--fly {
     color: var(--color-text-primary);
   }
 
-  .eric-presence--mvp .past-weeks__text {
+  .desk-presence--mvp .past-weeks__text {
     display: contents;
   }
 
   /* The icon hangs: the line under the title starts where the title does. */
-  .eric-presence--mvp .past-weeks__detail {
+  .desk-presence--mvp .past-weeks__detail {
     grid-column: 2;
   }
 
   /* As far under the words as the row's line is under it: the divided-item space less the row gap. */
-  .eric-presence--mvp .past-weeks__action {
+  .desk-presence--mvp .past-weeks__action {
     grid-column: 1 / -1;
     margin-block-start: calc(var(--space-divided-item) - var(--space-3xs));
   }
 }
 
-.eric-presence--mvp .past-weeks__week-name {
+.desk-presence--mvp .past-weeks__week-name {
   color: var(--color-headline-on-inverse);
 }
 
-.eric-presence--mvp .past-weeks__dates {
+.desk-presence--mvp .past-weeks__dates {
   color: var(--color-text-inverse);
 }
 
-.eric-presence--mvp .past-weeks__pager .past-weeks__arrow.btn {
+.desk-presence--mvp .past-weeks__pager .past-weeks__arrow.btn {
   color: var(--color-text-inverse);
 }
 
 /* An arrow that can't go further isn't shown; it keeps its place so the week stays centred. */
-.eric-presence--mvp .past-weeks__pager .past-weeks__arrow.btn:disabled {
+.desk-presence--mvp .past-weeks__pager .past-weeks__arrow.btn:disabled {
   visibility: hidden;
 }
 
-.eric-presence--mvp .past-weeks__pager .past-weeks__arrow.btn:focus-visible {
+.desk-presence--mvp .past-weeks__pager .past-weeks__arrow.btn:focus-visible {
   outline-color: var(--color-focus-inverse);
 }
 
 /* Under the band, one space throughout: 20 from the band to the first row, between the
    rows' parts, and from the last button to the card's foot, the divided-item space. */
-.eric-presence--mvp .past-weeks__pager {
+.desk-presence--mvp .past-weeks__pager {
   margin-inline: calc(var(--space-feature-padding) * -1);
   padding: var(--space-xs);
   background-color: var(--color-surface-inverse);
   margin-block-end: 0;
 }
 
-.eric-presence--mvp .past-weeks__item:first-child {
+.desk-presence--mvp .past-weeks__item:first-child {
   border-top: 0;
   padding-block-start: calc(var(--space-divided-item) - var(--space-xs));
 }
 
-.eric-presence--mvp .past-weeks__item:last-child {
+.desk-presence--mvp .past-weeks__item:last-child {
   padding-block-end: 0;
 }
 
@@ -18788,18 +18757,18 @@ body > .success-toast--fly {
 /* Who you are: each card's title in a slim navy strip, the set strip. Cards that repeat as
    a set take it; one card that leads its section (Your Signal Picture) keeps the feature strip.
    Title plus Edit only, on the Subheading role, in yellow; 16 all round so the strip stays slim. */
-.eric-presence--mvp .presence-col--who :is(.who-box.card, .fill-file) {
+.desk-presence--mvp .presence-col--who :is(.who-box.card, .fill-file) {
   overflow: hidden;
   border-top-color: var(--color-surface-inverse);
 }
 
-.eric-presence--mvp .presence-col--who :is(.who-box__top, .fill-file__top) {
+.desk-presence--mvp .presence-col--who :is(.who-box__top, .fill-file__top) {
   margin: calc(var(--space-card-padding) * -1) calc(var(--space-card-padding) * -1) 0;
   padding: var(--space-card-padding);
   background-color: var(--color-surface-inverse);
 }
 
-.eric-presence--mvp .presence-col--who :is(.who-box__heading, .fill-file__heading) {
+.desk-presence--mvp .presence-col--who :is(.who-box__heading, .fill-file__heading) {
   font-family: var(--type-subheading-font);
   font-size: var(--type-subheading-size);
   font-weight: var(--type-subheading-weight);
@@ -18808,31 +18777,31 @@ body > .success-toast--fly {
   color: var(--color-headline-on-inverse);
 }
 
-.eric-presence--mvp .presence-col--who .who-box__top .link,
-.eric-presence--mvp .presence-col--who .who-box__top .link:visited {
+.desk-presence--mvp .presence-col--who .who-box__top .link,
+.desk-presence--mvp .presence-col--who .who-box__top .link:visited {
   color: var(--color-text-inverse);
 }
 
-.eric-presence--mvp .presence-col--who :is(.who-box__top, .fill-file__top) :focus-visible {
+.desk-presence--mvp .presence-col--who :is(.who-box__top, .fill-file__top) :focus-visible {
   outline-color: var(--color-focus-inverse);
 }
 
 /* Signal Picture, nothing added: Start me at zero (a text link) at the left edge, Add your numbers
    (the button) at the right, on one row at every size (13 Dec). */
-.eric-presence--mvp .who-box__actions.presence-signals__zero {
+.desk-presence--mvp .who-box__actions.presence-signals__zero {
   flex-direction: row;
   flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
 }
 
-.eric-presence--mvp .who-box__actions.presence-signals__zero > .btn {
+.desk-presence--mvp .who-box__actions.presence-signals__zero > .btn {
   flex: none;
   width: auto;
 }
 
 /* Filled in for you has no Edit; its strip keeps the same height as the cards that do. */
-.eric-presence--mvp .presence-col--who .fill-file__top {
+.desk-presence--mvp .presence-col--who .fill-file__top {
   box-sizing: border-box;
   min-block-size: calc(var(--space-lg) + var(--space-card-padding) * 2);
 }
@@ -18866,18 +18835,18 @@ body > .success-toast--fly {
 /* Set strip cards breathe: the body starts the card's padding under the strip, as at its
    sides and foot. In Filled in for you the words, the files and the buttons are 16 apart, double
    the 8 between one file and the next. */
-.eric-presence--mvp .presence-col--who .who-box__top {
+.desk-presence--mvp .presence-col--who .who-box__top {
   margin-block-end: calc(var(--space-card-padding) - var(--space-xs));
 }
 
-.eric-presence--mvp .presence-col--who .fill-file__top {
+.desk-presence--mvp .presence-col--who .fill-file__top {
   margin-block-end: calc(var(--space-card-padding) - var(--space-sm));
 }
 
 /* Core Strengths: her strengths 16 under the line that introduces them, 8 apart each way. */
 
 /* Leadership Impact: the first result 16 under where it came from. */
-.eric-presence--mvp .presence-col--who .who-box__proof:first-child {
+.desk-presence--mvp .presence-col--who .who-box__proof:first-child {
   padding-block-start: calc(var(--space-card-padding) - var(--space-xs));
 }
 
@@ -18899,11 +18868,11 @@ body > .success-toast--fly {
 /* Signal Picture on Presence: each figure column holds five characters (1,240 · 12.5K · 125K,
    about 47) with 8 clear either side of the arrow; the names take the rest. Counts of 10,000 and up
    need the short form (12.5K) to fit. */
-.eric-presence--mvp :is(.baseline-list__heads, .baseline-list__row) {
+.desk-presence--mvp :is(.baseline-list__heads, .baseline-list__row) {
   grid-template-columns: minmax(0, 1fr) 8.25rem;
 }
 
-.eric-presence--mvp .baseline-list__counts {
+.desk-presence--mvp .baseline-list__counts {
   grid-template-columns: minmax(0, 1fr) var(--space-md) minmax(0, 1fr);
   column-gap: var(--space-xs);
 }
@@ -18991,7 +18960,7 @@ ol.who-box__numbered {
 }
 
 /* On web an onboarding rule spaces this list tighter; the text role holds there too. */
-[data-viewport="web"] .erik-north .north__gives.list-gap--text:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .guide--wide .north__gives.list-gap--text:not(:where([data-viewport="mobile"] *)) {
   gap: var(--space-list-item);
 }
 
@@ -19006,8 +18975,8 @@ ol.who-box__numbered {
   margin-inline-end: auto;
 }
 
-.eric-presence--mvp .presence-col--who .fill-file__top .link,
-.eric-presence--mvp .presence-col--who .fill-file__top .link:visited {
+.desk-presence--mvp .presence-col--who .fill-file__top .link,
+.desk-presence--mvp .presence-col--who .fill-file__top .link:visited {
   color: var(--color-text-inverse);
 }
 
@@ -19018,17 +18987,17 @@ ol.who-box__numbered {
    letters, so 16 to a text box looks bigger than 16 to a chip or a file box. Trimming each text
    block to its capitals and baseline makes 16 read as 16. Browsers without text-box keep the
    untrimmed spacing. */
-.eric-presence--mvp .presence-col--who :is(.who-box__sub, .fill-file__body) {
+.desk-presence--mvp .presence-col--who :is(.who-box__sub, .fill-file__body) {
   text-box: trim-both cap alphabetic;
 }
 
 /* In the numbered lists and the results, each item lays its lines out on its own, so the trim goes
    on the words that open and close the card. (The number circles are boxes and keep their 16.) */
-.eric-presence--mvp .presence-col--who :is(.who-box__numbered > li:last-child > span:last-child, .who-box__proof:last-child > :last-child) {
+.desk-presence--mvp .presence-col--who :is(.who-box__numbered > li:last-child > span:last-child, .who-box__proof:last-child > :last-child) {
   text-box: trim-end cap alphabetic;
 }
 
-.eric-presence--mvp .presence-col--who .who-box__proof:first-child > :first-child {
+.desk-presence--mvp .presence-col--who .who-box__proof:first-child > :first-child {
   text-box: trim-start cap alphabetic;
 }
 
@@ -19159,7 +19128,7 @@ ol.who-box__numbered {
 /* On desktop Presence the card takes the Insight of the Day's shape (14 Dec): her statement all in
    the serif on the left, as the insight's quote, and on the right, behind the same hairline, Today
    above Where you're headed, stacked as on the phone. */
-[data-viewport="web"] .eric-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .desk-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   grid-template-areas: "top road" "statement road";
@@ -19168,23 +19137,23 @@ ol.who-box__numbered {
   padding: var(--space-xl);
 }
 
-[data-viewport="web"] .eric-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .north-star__top {
+[data-viewport="web"] .desk-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .north-star__top {
   grid-area: top;
 }
 
-[data-viewport="web"] .eric-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-statement {
+[data-viewport="web"] .desk-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-statement {
   grid-area: statement;
   margin: 0;
 }
 
 /* Where she is now in the sans, at Large, kept to a short measure (a few words a line); where she's
    aiming in the serif, in yellow, the line that matters most (14 Dec). */
-[data-viewport="web"] .eric-presence--mvp > .north-star .ns-statement__line:not(.ns-statement__line--ahead):not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .desk-presence--mvp > .north-star .ns-statement__line:not(.ns-statement__line--ahead):not(:where([data-viewport="mobile"] *)) {
   max-inline-size: var(--content-measure-short);
   text-wrap: pretty;
 }
 
-[data-viewport="web"] .eric-presence--mvp > .north-star .ns-statement__line:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .desk-presence--mvp > .north-star .ns-statement__line:not(:where([data-viewport="mobile"] *)) {
   font-family: var(--type-body-font);
   font-size: var(--text-lg);
   font-weight: var(--type-body-weight);
@@ -19193,7 +19162,7 @@ ol.who-box__numbered {
   color: var(--color-text-inverse);
 }
 
-[data-viewport="web"] .eric-presence--mvp > .north-star .ns-statement__line--ahead:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .desk-presence--mvp > .north-star .ns-statement__line--ahead:not(:where([data-viewport="mobile"] *)) {
   font-family: var(--type-editorial-font);
   font-size: var(--text-2xl);
   font-weight: var(--type-editorial-weight);
@@ -19202,7 +19171,7 @@ ol.who-box__numbered {
   color: var(--color-headline-on-inverse);
 }
 
-[data-viewport="web"] .eric-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow {
+[data-viewport="web"] .desk-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow {
   grid-area: road;
   flex-direction: column;
   align-items: flex-start;
@@ -19214,7 +19183,7 @@ ol.who-box__numbered {
   border-inline-start: var(--border-width-thin) solid var(--color-insight-divider);
 }
 
-[data-viewport="web"] .eric-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow > .north-star__end {
+[data-viewport="web"] .desk-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow > .north-star__end {
   align-items: flex-start;
   max-inline-size: 100%;
   text-align: start;
@@ -19222,11 +19191,11 @@ ol.who-box__numbered {
 
 /* The two roles the same size, and the arrow runs the card's full height between them: the line
    down, into the arrow's own head (14 Dec). */
-[data-viewport="web"] .eric-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) .north-star__role--to {
+[data-viewport="web"] .desk-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) .north-star__role--to {
   font-size: var(--text-xl);
 }
 
-[data-viewport="web"] .eric-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow > .ns-arrow__icon {
+[data-viewport="web"] .desk-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow > .ns-arrow__icon {
   flex: 1;
   flex-direction: column;
   align-items: center;
@@ -19235,14 +19204,14 @@ ol.who-box__numbered {
   margin-inline-start: calc(var(--space-2xs) * -1);
 }
 
-[data-viewport="web"] .eric-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow > .ns-arrow__icon::before {
+[data-viewport="web"] .desk-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow > .ns-arrow__icon::before {
   flex: 1;
   width: var(--border-width-medium);
   height: auto;
   margin: 0 0 calc(var(--space-2xs) * -1);
 }
 
-[data-viewport="web"] .eric-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow > .ns-arrow__icon > svg {
+[data-viewport="web"] .desk-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow > .ns-arrow__icon > svg {
   flex: none;
   transform: rotate(90deg);
 }
@@ -19267,30 +19236,30 @@ ol.who-box__numbered {
 
 /* Each proof reads headline, sentence, footnote: 4px from the figure to what she did, 8px before what
    it proves, so the three hold together against the 20px around each row. */
-.eric-presence--mvp .who-box__proof {
+.desk-presence--mvp .who-box__proof {
   gap: var(--space-2xs);
 }
 
-.eric-presence--mvp .who-box__proof .who-box__proves {
+.desk-presence--mvp .who-box__proof .who-box__proves {
   margin-block-start: calc(var(--space-xs) - var(--space-2xs));
 }
 
 /* Measured to the letters in every row, not only the first and last: each figure trimmed at its top,
    each row's last line at its bottom, so every hairline has 20 to the letters above and below it. */
-.eric-presence--mvp .who-box__proof .who-box__figure {
+.desk-presence--mvp .who-box__proof .who-box__figure {
   text-box: trim-start cap alphabetic;
 }
 
-.eric-presence--mvp .who-box__proof > :last-child {
+.desk-presence--mvp .who-box__proof > :last-child {
   text-box: trim-end cap alphabetic;
 }
 
 /* Under the source link, the first row starts a group's gap below it (16), to the letters. */
-.eric-presence--mvp .who-box__source + .who-box__proofs > .who-box__proof:first-child {
+.desk-presence--mvp .who-box__source + .who-box__proofs > .who-box__proof:first-child {
   padding-block-start: 0;
 }
 
-.eric-presence--mvp .who-box__source + .who-box__proofs {
+.desk-presence--mvp .who-box__source + .who-box__proofs {
   margin-block-start: var(--space-xs);
 }
 

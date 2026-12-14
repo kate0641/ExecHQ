@@ -14,7 +14,7 @@ import { VERSION_COPY } from "@/mock/playbook";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { AddOwn, type OwnItem } from "@/flows/execengine-mvp/desktop/AddOwn";
 import { publisherName } from "@/mock/briefing";
-import { INSIGHTS_COPY, LIBRARY_PANE_COPY, OPPORTUNITIES } from "@/mock/eric";
+import { INSIGHTS_COPY, LIBRARY_PANE_COPY, OPPORTUNITIES } from "@/mock/desktop";
 import { useAwaiting } from "@/flows/execengine-mvp/phone/home/awaiting";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
 import { dayDate, onDay, type DoneItem } from "@/flows/execengine-mvp/phone/home/home-days";
@@ -26,7 +26,7 @@ import { sectionHref, workshopHref } from "@/flows/execengine-mvp/sections";
 import { StepActions } from "@/components/onboarding/StepActions";
 
 /**
- * The Content Library on the phone, from Eric 12/2's reading pane. One list, newest
+ * The Content Library on the phone, from the 12/2 direction's reading pane. One list, newest
  * first (her files from setting up last), with search and a chip a kind: what she wrote in the Workshop and kept (Drafts), what
  * she sent, posted or went to and hasn't logged (Awaiting Feedback, with Log what happened on the
  * row), what she has logged, what she saved from the feed, and what she added herself. Tapping a

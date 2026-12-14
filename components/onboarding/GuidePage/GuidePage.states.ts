@@ -36,6 +36,21 @@ export const guidePageStates = defineComponentStates({
       },
     },
     {
+      label: "Wide (web)",
+      description: "The dark header runs edge to edge on web, the words in a wide centred column. The Positioning Statement's intro.",
+      props: { layout: "wide", kicker: GUIDE_C3.direction.kicker, title: GUIDE_C3.direction.title, lede: GUIDE_C3.direction.lede, primaryLabel: "Continue", onPrimary: noop },
+    },
+    {
+      label: "Split (web)",
+      description: "Two halves on web: the header down the left, the work and its action on the right. Where You Are, Where You Want to Go and the statement.",
+      props: { layout: "split", kicker: GUIDE_C3.direction.kicker, title: GUIDE_C3.direction.title, lede: GUIDE_C3.direction.lede, primaryLabel: "Continue", onPrimary: noop },
+    },
+    {
+      label: "One form (web)",
+      description: "The page's work is one form, held to the short content measure on web with its action the same width. The account.",
+      props: { layout: "wide", form: true, kicker: GUIDE_C3.direction.kicker, title: GUIDE_C3.direction.title, primaryLabel: "Continue", onPrimary: noop },
+    },
+    {
       label: "A foot of its own",
       description: "Something else at the foot in place of the main action, such as the Positioning Statement's Back and Next.",
       props: {

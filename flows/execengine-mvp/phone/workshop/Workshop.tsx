@@ -14,7 +14,7 @@ import { Select } from "@/components/form/Select";
 import { Sheet } from "@/components/layout/Sheet";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
-import { OPPORTUNITIES, PITCH_BUILDER as B, PITCH_TARGETS, leadWith, pitchDraft, readNote, revise, type Opportunity, type PitchTarget } from "@/mock/eric";
+import { OPPORTUNITIES, PITCH_BUILDER as B, PITCH_TARGETS, leadWith, pitchDraft, readNote, revise, type Opportunity, type PitchTarget } from "@/mock/desktop";
 import { FORMATS, KIND_DETAILS, KINDS, kindOf, targetOf, type Kind } from "./kinds";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
 import { markDrafted, notify, saveDraft, saveSteps, useHome, useHomeReady, type WorkshopSteps } from "@/flows/execengine-mvp/store";
@@ -24,7 +24,7 @@ import { VOICE } from "@/flows/execengine-mvp/voice-samples";
 import { useViewport } from "@/lib/viewport-context";
 
 /**
- * The Workshop, Eric 12/2's Growth Advisor on the phone, renamed. Four steps, one
+ * The Workshop, the 12/2 direction's Growth Advisor on the phone, renamed. Four steps, one
  * open at a time; each done step folds to a line she can change. What it's for (where it's going,
  * and what kind). What it's about (a theme in her words, and a source or inspiration if there is
  * one: a call for pitches, an article she's answering). What she wants to say, as long as she

@@ -15,7 +15,7 @@ import { TextLink } from "@/components/primitives/TextLink";
 import { Button } from "@/components/primitives/Button";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { nextRole, saveRoleToday, updateNorthStar, useNorthStar, useRoleToday, type NorthStarSaved } from "@/flows/execengine-mvp/north-star";
-import { useEricVisit } from "@/lib/eric-visit";
+import { useInsightsBox } from "@/lib/insights-box";
 import { whenPhrase } from "@/lib/loop";
 import { useLoop } from "@/lib/loop-store";
 import { noteWins, saveSignalReport, useSignalReports } from "@/flows/execengine-mvp/signal-reports";
@@ -32,7 +32,7 @@ import {
   SIGNAL_SOURCES,
   type SignalSourceId,
   type WhoBoxId,
-} from "@/mock/eric";
+} from "@/mock/desktop";
 import { FillFromFile, type FillFromFileStatus } from "@/components/presence/FillFromFile";
 import { StatementCard } from "@/components/presence/StatementCard";
 import { PastWeeks, type PastWeek } from "@/components/presence/PastWeeks";
@@ -87,7 +87,7 @@ const TAG_LINK = "(opens in your Content Library)";
 /** How long the prototype takes to "read" what she shared. */
 const READ_MS = 1600;
 
-/** The box across the top of Presence: her Positioning Statement, as Erik Lite names it. */
+/** The box across the top of Presence: her Positioning Statement. */
 const STATEMENT = "Your Positioning Statement";
 
 export type PresenceGo = (typeof SIGNAL_SOURCES)[number]["goTo"];
@@ -124,7 +124,7 @@ function WhoBox({
     // filling it in will do for her, an example, and the button that adds it in place of Edit.
     return (
       <Panel tone="strip" className="who-box who-box--empty" headingLevel={4} title={heading} headingId={headingId}>
-        <p className="eric-section__text">{empty.why}</p>
+        <p className="desk-section__text">{empty.why}</p>
         <p className="who-box__example">{empty.example}</p>
         <Button variant="secondary" size="sm" className="who-box__add" onClick={onEdit}>
           <Icon name="plus" size={16} />
@@ -235,7 +235,7 @@ export function PresenceTab(props: {
   const saved = useNorthStar();
   // On her first visit (the dock's first state), the sample has told ExecEngine nothing about
   // herself yet, so the four cards of Who you are show what filling them in will do.
-  const firstVisit = useEricVisit()?.state === "welcome";
+  const firstVisit = useInsightsBox()?.state === "welcome";
   // From Day 3 on she has filled them in.
   const whoFilled = useHome().day > 1;
   return (
@@ -628,7 +628,7 @@ function PresenceTabInner({
     >
       {id === "strengths" ? (
         // Words in a line, not chips: nothing here is tapped (Edit changes them). Removable skill
-        // pills (LinkedIn-style) are noted for Kate as a future library component.
+        // pills (LinkedIn-style) are noted as a future library component.
         <p className="who-box__strengths">{who.strengths.join(" · ")}</p>
       ) : id === "impact" ? (
         <ul className="who-box__proofs">
@@ -687,7 +687,7 @@ function PresenceTabInner({
   );
 
   return (
-    <div className="eric-presence eric-presence--banner eric-presence--mvp">
+    <div className="desk-presence desk-presence--banner desk-presence--mvp">
       {/* Her north star across the top, Where you stand in the wide column under it, the four
           boxes of Who you are in the narrow one. On the phone the title and the statement share
           the page's glow, as Home's greeting and insight do. */}
@@ -700,7 +700,7 @@ function PresenceTabInner({
         </div>
       ) : (
         <>
-          <h2 className="eric-panel__heading" id={headingId}>
+          <h2 className="desk-panel__heading" id={headingId}>
             Presence & Signal Data
           </h2>
           {statementCard}
@@ -825,7 +825,7 @@ function PresenceTabInner({
                   stopUpdating(true);
                 }}
               >
-                <p className="eric-section__text">{L.updateLead}</p>
+                <p className="desk-section__text">{L.updateLead}</p>
                 {signals.map((s) => (
                   <NumberField
                     key={s.id}
@@ -838,7 +838,7 @@ function PresenceTabInner({
                 {signals.some((s) => s.start !== null) ? (
                   fixingStart ? (
                     <fieldset className="presence-signals__starts" ref={startsBox}>
-                      <legend className="eric-section__text">{L.startLead}</legend>
+                      <legend className="desk-section__text">{L.startLead}</legend>
                       {signals
                         .filter((s) => s.start !== null)
                         .map((s) => (
@@ -872,7 +872,7 @@ function PresenceTabInner({
             known.length === 0 ? (
               // Nothing added yet: what adding her numbers will do for her, and the way to.
               <div className="presence-signals__foot">
-                <p className="eric-section__text">{SD.pictureEmpty}</p>
+                <p className="desk-section__text">{SD.pictureEmpty}</p>
                 {/* Start me at zero is the way past (a text link, left); Add your numbers the main choice
                     (the button, right, under the thumb): 13 Dec. */}
                 <div className="who-box__actions presence-signals__zero">
@@ -887,8 +887,8 @@ function PresenceTabInner({
               </div>
             ) : (
             <div className="presence-signals__foot">
-              {missing.length ? <p className="eric-section__text">{SD.missing(missing.map((s) => s.label))}</p> : null}
-              {!first ? <p className="eric-section__text">{SD.needs}</p> : null}
+              {missing.length ? <p className="desk-section__text">{SD.missing(missing.map((s) => s.label))}</p> : null}
+              {!first ? <p className="desk-section__text">{SD.needs}</p> : null}
               <Button variant="secondary" size="sm" ref={updateButton} onClick={() => startUpdating()}>
                 <Icon name="pencil" size={16} />
                 {L.update}

@@ -101,7 +101,7 @@ export interface LoopRecord {
   /** Where or to whom it went. Optional. */
   channel?: string;
   /** Who received it there: a person, or an address or form (a pitch's
-   *  contact, Kate 14 Oct). Optional. Kept apart from `channel`, which is the
+   *  contact). Optional. Kept apart from `channel`, which is the
    *  outlet's tag on the Signal Picture. */
   contact?: string;
   /** When the next follow-up is due, while waiting. */
@@ -137,7 +137,7 @@ export function daysBetween(from: LoopDate, to: LoopDate): number {
 }
 
 /** "Tue, Oct 13, 2026": short day name, short month, day, year. Every date the
- *  product shows is written this way (Kate, 12 Nov; was spelled out from 2 Nov). */
+ *  product shows is written this way (was spelled out until 12 Nov). */
 export function fullDate(date: LoopDate): string {
   const d = toUtc(date);
   return `${WEEKDAYS[d.getUTCDay()].slice(0, 3)}, ${MONTHS[d.getUTCMonth()].slice(0, 3)} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;

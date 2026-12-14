@@ -406,8 +406,8 @@ export interface CohortCounts {
   /** Signed in and took at least one action in the window. */
   active: number;
   /** Planned actions accepted in the window, and how many have been
-   *  completed so far, each within 30 days of accepting it (Kate,
-   *  2026-10-20). Declined and deferred actions are not in the base. */
+   *  completed so far, each within 30 days of accepting it.
+   *  Declined and deferred actions are not in the base. */
   actionsAccepted: number;
   actionsCompleted: number;
   /** Artifacts made, and how many were marked used. Recorded outcomes are
@@ -438,8 +438,8 @@ export interface Cohort {
   /** When the program started. There is no end date: a cohort stops
    *  growing when its code is closed. */
   startsOn: string;
-  /** The day the figures were last updated. They update daily (Kate,
-   *  2026-10-21); the weekly letter still goes out on Mondays. */
+  /** The day the figures were last updated. They update daily;
+   *  the weekly letter still goes out on Mondays. */
   asOf: string;
   code: string;
   /** Still taking new joiners. */
@@ -471,7 +471,7 @@ export interface Cohort {
   /** Set up on this visit: no figures and no issues yet, only the first
    *  update to come. */
   fresh?: boolean;
-  /** The readiness pulse (Concept 1b, Kate, 2026-10-23): how many of the
+  /** The readiness pulse (Concept 1b): how many of the
    *  same people gave each of the three answers (Not yet, Getting there,
    *  Ready; 2026-10-26, was five) when they started and at their latest
    *  check-in, and how many moved up. Invented for the demo. */
@@ -631,7 +631,7 @@ export function weeksIn(day: number): string {
 }
 
 /** "Mon, Sep 14, 2026": every date on the dashboard, as everywhere
- *  else (Kate, 2 Nov). */
+ *  else. */
 export const abbrevDate = fullDate;
 
 /** How many days old the program was when the figures were refreshed. */
@@ -979,7 +979,7 @@ export const TREND_COPY = {
   readWeeks: "Active each week: use the arrow keys to read each week",
   /** A week in the hover pill: its dates, not "Week of". */
   weekRange: (from: string, to: string) => {
-    // Month first, as Kate's dates (2026-11-04): "Sep 14–20", "Sep 28 – Oct 4".
+    // Month first, as dates are written elsewhere: "Sep 14–20", "Sep 28 – Oct 4".
     const [m1] = from.split(" "), [m2, d2] = to.split(" ");
     return m1 === m2 ? `${from}–${d2}` : `${from} – ${to}`;
   },
@@ -1152,8 +1152,8 @@ export const SPONSOR_PERSON = {
   email: "dana.okafor@northgate.com",
 } as const;
 
-/** The initials at the right of the header, opening the profile (Kate,
- *  2026-10-22). They replaced the account menu of 2026-10-21. */
+/** The initials at the right of the header, opening the profile.
+ *  They replaced the account menu of 2026-10-21. */
 export const PROFILE_LINK_COPY = {
   label: (name: string) => `Your profile, ${name}`,
   title: "Your profile",
@@ -1342,10 +1342,10 @@ export const QUESTION_POINTS: Record<QuestionId, DataPointId[]> = {
 };
 
 /* -----------------------------------------------------------------------------
-   READINESS PULSE (Concept 1b, Kate, 2026-10-23)
-   Eric asked for something that shows value beyond use. One question in a
-   participant's check-in, when they start and every 7 days after (Kate,
-   2026-10-23, was 30): "How ready do you feel to {their direction}?", three
+   READINESS PULSE (Concept 1b)
+   Something that shows value beyond use. One question in a
+   participant's check-in, when they start and every 7 days after
+   (was 30): "How ready do you feel to {their direction}?", three
    answers on a slider, 1 to 3 (2026-10-26).
    The sponsor sees the cohort's
    answers at the start and now, as totals, once at least the minimum have
@@ -1575,8 +1575,8 @@ export const C1_COPY = {
     heading: "Your cohort is still filling",
     body: `Until ${MIN_COHORT_SIZE} or more participants are active, you see only how many joined. Every other figure stays hidden, so none can point to one person.`,
   },
-  /** One paragraph at the foot, as Concept 2's report closed (Kate,
-   *  2026-10-22): privacy, the change rule when arrows show, where the
+  /** One paragraph at the foot, as Concept 2's report closed:
+   *  privacy, the change rule when arrows show, where the
    *  numbers come from, and who prepared them. Said once for the page, so
    *  no figure's popover repeats it. */
   footer: (comparing: boolean) =>

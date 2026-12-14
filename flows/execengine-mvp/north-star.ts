@@ -1,7 +1,7 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { loopActions, useLoop } from "@/lib/loop-store";
 import { resetSignalReports } from "@/flows/execengine-mvp/signal-reports";
-import { PRESENCE_PROFILE } from "@/mock/eric";
+import { PRESENCE_PROFILE } from "@/mock/desktop";
 import { profileFiles } from "@/flows/execengine-mvp/phone/profile-files";
 
 /**
