@@ -18711,10 +18711,10 @@ body > .success-toast--fly {
   gap: var(--space-md);
 }
 
-/* The figure type, a step up from the row of numbers above so it leads its words (14 Dec). */
+/* The figure type at its large size (the plan track's stage number), so it leads its words (14 Dec). */
 .ewr__total-card .ewr__hero-value {
   font-family: var(--type-figure-font);
-  font-size: var(--text-2xl);
+  font-size: var(--type-figure-size-lg);
   font-weight: var(--type-figure-weight);
   line-height: 1;
 }
