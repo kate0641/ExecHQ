@@ -15,7 +15,9 @@ export interface DiscProps {
   /** Defaults to md on primary and sm on secondary. A primary disc is sm where room is short
    *  (Day 1's welcome). */
   size?: DiscSize;
-  /** A number in place of the icon: a 24 disc with a 12 number, set after a heading as a note. */
+  /** A number in place of the icon: a 24 disc with a 12 number, set after a heading as a note.
+   *  Given a size too, the number is a figure: the disc at that size, the number in the figure type
+   *  at 18 (Week in review's What you put out there). */
   count?: number;
   className?: string;
 }
@@ -28,7 +30,9 @@ export interface DiscProps {
 export function Disc({ tone = "secondary", icon, count, size, className }: DiscProps) {
   const isCount = count !== undefined;
   const step = size ?? (tone === "primary" ? "md" : "sm");
-  const classes = ["disc", `disc--${tone}`, isCount ? "disc--count" : `disc--${step}`, className].filter(Boolean).join(" ");
+  const isFigure = isCount && size !== undefined;
+  const kind = isFigure ? `disc--${step} disc--figure` : isCount ? "disc--count" : `disc--${step}`;
+  const classes = ["disc", `disc--${tone}`, kind, className].filter(Boolean).join(" ");
   return isCount ? (
     <span className={classes}>{count}</span>
   ) : (

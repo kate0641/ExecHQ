@@ -8,6 +8,7 @@ import { LineChart } from "@/components/charts/LineChart";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { Panel } from "@/components/layout/Panel";
 import { Sheet } from "@/components/layout/Sheet";
+import { Disc } from "@/components/primitives/Disc";
 import { Icon } from "@/components/primitives/Icon";
 import { sectionHref, workshopHref } from "@/flows/execengine-mvp/sections";
 import { reviewText, WEEK_1, WEEK_REVIEW_COPY as C, type WeekReviewWeek } from "./week-review";
@@ -147,11 +148,10 @@ export function WeekReview({ open, onClose, week = WEEK_1 }: { open: boolean; on
               <h3 className="ewr__chart-title" id="ewr-made">
                 {C.madeHeading}
               </h3>
-              <ul className="ewr-tiles list-gap--tight">
+              <ul className="ewr-tiles">
                 {week.made.map((m) => (
                   <li key={m.label} className="ewr-tiles__tile">
-                    <Icon name={m.icon} size={16} />
-                    <span className="ewr-tiles__value">{m.value}</span>
+                    <Disc tone="secondary" size="sm" count={m.value} className="ewr-tiles__value" />
                     <span className="ewr-tiles__label">{m.label}</span>
                   </li>
                 ))}

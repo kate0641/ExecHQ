@@ -660,6 +660,15 @@ button.link {
   color: var(--color-icon-secondary-ink);
 }
 
+/* A figure: a number in the figure type inside the disc, beside the thing it counts (14 Dec). */
+.disc--figure {
+  font-family: var(--type-figure-font);
+  font-size: var(--text-lg);
+  font-weight: var(--type-figure-weight);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
 .disc--count {
   inline-size: var(--space-lg);
   block-size: var(--space-lg);
@@ -16531,30 +16540,19 @@ ul.epres__file-links {
 ul.ewr-tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-xs);
-  margin: 0;
+  gap: var(--space-lg) var(--space-md);
+  margin: var(--space-sm) 0 0;
   padding: 0;
   list-style: none;
 }
 
+/* Each figure as its disc over its name, on the page, not in a card, as on the web (14 Dec). */
 .ewr-tiles__tile {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3xs);
-  padding: var(--space-sm);
-  border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface-raised);
+  align-items: flex-start;
+  gap: var(--space-2xs);
   color: var(--color-text-secondary);
-}
-
-.ewr-tiles__value {
-  font-family: var(--font-display);
-  font-size: var(--text-2xl);
-  font-weight: var(--weight-bold);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-text-primary);
 }
 
 .ewr-tiles__label {
@@ -16955,20 +16953,25 @@ ul.ewr-tiles {
   block-size: 100%;
 }
 
-/* What you put out there, on the web: the admin dashboard's figure row (Getting started), not boxed
-   tiles: six across, divided by hairlines, the number in the figure type over its name (14 Dec). */
+/* What you put out there, on the web: six across, divided by the section dividers' hairline, each
+   number in its day-sky disc (14 Dec). */
 [data-viewport="web"] ul.ewr-tiles:not(:where([data-viewport="mobile"] *)) {
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 0;
 }
 
+/* The section takes the pop-up's full width; the two-line names no longer push it out. */
+[data-viewport="web"] .ewr__made:not(:where([data-viewport="mobile"] *)) {
+  align-self: stretch;
+}
+
+/* On the web the disc sits beside its two-line name, centred on it, as the week's total card. */
 [data-viewport="web"] .ewr-tiles__tile:not(:where([data-viewport="mobile"] *)) {
-  gap: var(--space-3xs);
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-sm);
   padding: 0 var(--space-lg);
-  border: 0;
   border-inline-start: var(--border-width-thin) solid var(--color-border);
-  border-radius: 0;
-  background: none;
 }
 
 [data-viewport="web"] .ewr-tiles__tile:first-child:not(:where([data-viewport="mobile"] *)) {
@@ -16976,18 +16979,9 @@ ul.ewr-tiles {
   border-inline-start: 0;
 }
 
-[data-viewport="web"] .ewr-tiles__tile > .icon:not(:where([data-viewport="mobile"] *)) {
-  display: none;
-}
-
-[data-viewport="web"] .ewr-tiles__value:not(:where([data-viewport="mobile"] *)) {
-  margin-block-end: var(--space-2xs);
-  font-family: var(--type-figure-font);
-  font-size: var(--type-figure-size);
-  font-weight: var(--type-figure-weight);
-}
-
+/* Every name on two lines, a word to a line, so the six read alike at any width (14 Dec). */
 [data-viewport="web"] .ewr-tiles__label:not(:where([data-viewport="mobile"] *)) {
+  max-inline-size: min-content;
   font-size: var(--type-body-sm-size);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-snug);
