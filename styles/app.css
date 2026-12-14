@@ -19291,6 +19291,12 @@ body > .success-toast--fly {
   margin-block-start: calc(var(--space-xl) - var(--space-md));
 }
 
+/* The desktop's hairline, across: under the intro, 32 above and below it. */
+.welcome-pop--narrow .gameplan-welcome__body {
+  padding-block-end: var(--space-xl);
+  border-block-end: var(--border-width-thin) solid var(--color-insight-divider);
+}
+
 .welcome-pop--narrow .gameplan-welcome__parts {
   gap: var(--space-md);
 }
