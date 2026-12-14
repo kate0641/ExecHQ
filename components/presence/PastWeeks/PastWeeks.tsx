@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/primitives/Button";
+import { Disc } from "@/components/primitives/Disc";
 import { Icon } from "@/components/primitives/Icon";
 
 export type PastWeekItemKind = "review" | "check-in";
@@ -105,9 +106,8 @@ export function PastWeeks({ headingId, labels, weeks, startAt = 0, demo, classNa
       <ul className="past-weeks__items">
         {week.items.map((item, i) => (
           <li key={item.kind} className={`past-weeks__item past-weeks__item--${item.kind}`}>
-            <span className="past-weeks__icon" aria-hidden="true">
-              <Icon name={ICONS[item.kind]} size={20} />
-            </span>
+            {/* A kind of item: the library's secondary Disc (14 Dec; was a pale blue circle). */}
+            <Disc tone="secondary" icon={ICONS[item.kind]} className="past-weeks__icon" />
             <span className="past-weeks__text">
               <span className="past-weeks__title">{item.title}</span>
               <span className="past-weeks__detail">{item.detail}</span>

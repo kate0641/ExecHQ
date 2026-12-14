@@ -5804,6 +5804,13 @@ ul.concierge-suggest {
   border-radius: var(--radius-xl);
 }
 
+/* On the web a sheet sits centred as a pop-up, so it has no horizon line, as every pop-up (14 Dec:
+   Week in review and Add to your library still had it). */
+[data-viewport="web"] .sheet__panel:not(:where([data-viewport="mobile"] *)) {
+  border-top: 0;
+  background-image: none;
+}
+
 [data-viewport="web"] .sheet__grab:not(:where([data-viewport="mobile"] *)) {
   display: none;
 }
@@ -17392,6 +17399,26 @@ ul.ewr-tiles {
   display: none;
 }
 
+/* The panel takes focus when it opens and when a click lands on it; that's no keyboard move, so no
+   ring around the whole pop-up (14 Dec). */
+.sheet__panel:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* On the web a full-screen sheet opens as a pop-up in the middle, so it takes a pop-up's corners
+   and room: the phone's takeover had square corners and 16 at the sides (14 Dec). */
+[data-viewport="web"] .sheet--full .sheet__panel:not(:where([data-viewport="mobile"] *)) {
+  border-radius: var(--radius-xl);
+}
+
+[data-viewport="web"] .sheet--full .ehome-takeover__bar:not(:where([data-viewport="mobile"] *)) {
+  padding: var(--space-lg) var(--space-lg) 0;
+}
+
+[data-viewport="web"] .sheet--full .ehome-takeover__body:not(:where([data-viewport="mobile"] *)) {
+  padding: var(--space-sm) var(--space-xl) var(--space-xl);
+}
+
 /* PageNote: a small dismissable note at the top of a page, in the page rather than over it. */
 .page-note {
   display: flex;
@@ -18699,15 +18726,9 @@ body > .success-toast--fly {
   border-top: var(--border-width-thin) solid var(--list-divider);
 }
 
+/* The icon is the library's secondary Disc (14 Dec); the pale blue circle is retired. */
 .past-weeks__icon {
-  display: grid;
   flex: none;
-  place-items: center;
-  inline-size: var(--space-2xl);
-  block-size: var(--space-2xl);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-surface-feature);
-  color: var(--color-text-primary);
 }
 
 .past-weeks__text {
@@ -18983,7 +19004,8 @@ body > .success-toast--fly {
     inline-size: auto;
     block-size: auto;
     border-radius: 0;
-    background-color: transparent;
+    background: none;
+    color: var(--color-text-primary);
   }
 
   .eric-presence--mvp .past-weeks__text {
