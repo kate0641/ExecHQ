@@ -18466,6 +18466,64 @@ body > .success-toast--fly {
   margin-block-start: calc((1lh - var(--space-xl)) / 2);
 }
 
+/* Wide: the headline, intro, closing and Get started on the left; the lead and the parts on the
+   right, past the insight's hairline. 48 either side of it; Get started ends the left column level
+   with the parts' foot. */
+.gameplan-welcome--wide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "head lead"
+    "body parts"
+    "close parts"
+    "start parts";
+  grid-template-rows: auto auto auto 1fr;
+  gap: 0;
+}
+
+.gameplan-welcome--wide :is(.gameplan-welcome__heading, .gameplan-welcome__body, .gameplan-welcome__closing) {
+  padding-inline-end: var(--space-2xl);
+}
+
+.gameplan-welcome--wide .gameplan-welcome__heading {
+  grid-area: head;
+}
+
+.gameplan-welcome--wide .gameplan-welcome__body {
+  grid-area: body;
+  margin-block-start: var(--space-md);
+}
+
+.gameplan-welcome--wide .gameplan-welcome__closing {
+  grid-area: close;
+  margin-block-start: var(--space-lg);
+}
+
+.gameplan-welcome--wide .gameplan-welcome__start {
+  grid-area: start;
+  align-self: end;
+  justify-self: start;
+  margin-block-start: var(--space-xl);
+}
+
+.gameplan-welcome--wide :is(.gameplan-welcome__lead, .gameplan-welcome__parts) {
+  padding-inline-start: var(--space-2xl);
+  border-inline-start: var(--border-width-thin) solid var(--color-insight-divider);
+}
+
+.gameplan-welcome--wide .gameplan-welcome__lead {
+  grid-area: lead;
+  margin: 0;
+  padding-block-start: var(--space-3xs);
+}
+
+.gameplan-welcome--wide .gameplan-welcome__parts {
+  grid-area: parts;
+  gap: var(--space-md);
+  margin: 0;
+  padding-block-start: var(--space-lg);
+}
+
 .gameplan-welcome__name {
   font-weight: var(--weight-semibold);
 }
@@ -19216,6 +19274,17 @@ body > .success-toast--fly {
   position: relative;
   align-items: stretch;
   text-align: start;
+}
+
+/* Tablet: the phone's one column, kept to a reading width (about 60 characters a line). */
+.welcome-pop--narrow .sheet__panel {
+  max-inline-size: 34rem;
+}
+
+/* Desktop: wide enough for two columns of about 50 characters, 48 inside. */
+.welcome-pop--wide .sheet__panel {
+  max-inline-size: 56rem;
+  padding: var(--space-2xl);
 }
 
 /* The welcome's close button, at its top right. */

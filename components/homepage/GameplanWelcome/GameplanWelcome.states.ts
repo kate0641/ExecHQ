@@ -22,6 +22,7 @@ export const gameplanWelcomeStates = defineComponentStates({
   },
   variants: [
     { label: "Default", props: base },
+    { label: "Wide (desktop)", props: { ...base, layout: "wide" } },
     {
       label: "Long text",
       props: {

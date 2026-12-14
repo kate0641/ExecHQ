@@ -26,6 +26,9 @@ export interface GameplanWelcomeProps {
   onStart: () => void;
   /** Catalogue only: shows a state a static page can't reach. */
   demo?: "hover" | "focus" | "active";
+  /** Stacked (phone, tablet): one column. Wide (desktop): the headline, intro, closing and Get started
+   *  on the left; the lead and the parts on the right, past a hairline, as the insight's Why it fits. */
+  layout?: "stacked" | "wide";
   className?: string;
 }
 
@@ -34,9 +37,9 @@ export interface GameplanWelcomeProps {
  * gameplan one line each with an icon, the closing line in the serif, and one button to begin.
  * On the MVP's Home it opens in a modal the first time she arrives, on Day 1.
  */
-export function GameplanWelcome({ headingId, copy, onStart, demo, className }: GameplanWelcomeProps) {
+export function GameplanWelcome({ headingId, copy, onStart, demo, layout = "stacked", className }: GameplanWelcomeProps) {
   return (
-    <div className={["gameplan-welcome", className].filter(Boolean).join(" ")}>
+    <div className={["gameplan-welcome", layout === "wide" ? "gameplan-welcome--wide" : null, className].filter(Boolean).join(" ")}>
       <h2 className="gameplan-welcome__heading" id={headingId}>
         {copy.heading}
       </h2>

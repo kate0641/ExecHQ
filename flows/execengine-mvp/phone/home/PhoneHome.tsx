@@ -220,10 +220,13 @@ export function HomeToday() {
  *  Escape closes it, and it stays closed. */
 function WelcomePopUp({ day }: { day: number }) {
   const seen = useWelcomeSeen();
+  // Desktop: two columns. Tablet: the phone's one column, kept to a reading width.
+  const viewport = useViewport().viewport;
+  const fit = viewport === "web" ? " welcome-pop--wide" : viewport === "tablet" ? " welcome-pop--narrow" : "";
   return (
-    <Sheet open={day === 1 && !seen} onClose={markWelcomeSeen} label={GAMEPLAN_WELCOME.heading} size="modal" className="welcome-pop">
+    <Sheet open={day === 1 && !seen} onClose={markWelcomeSeen} label={GAMEPLAN_WELCOME.heading} size="modal" className={`welcome-pop${fit}`}>
       <CloseButton className="win-pop__close" label={GAMEPLAN_WELCOME.close} onClick={markWelcomeSeen} />
-      <GameplanWelcome headingId="welcome-pop-heading" copy={GAMEPLAN_WELCOME} onStart={markWelcomeSeen} />
+      <GameplanWelcome headingId="welcome-pop-heading" copy={GAMEPLAN_WELCOME} onStart={markWelcomeSeen} layout={viewport === "web" ? "wide" : "stacked"} />
     </Sheet>
   );
 }
