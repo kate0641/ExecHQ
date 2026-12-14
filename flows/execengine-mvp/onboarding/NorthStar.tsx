@@ -39,7 +39,7 @@ import { StatementCard } from "@/components/presence/StatementCard";
 type Frame = Pick<ComponentProps<typeof GuidePage>, "headingId" | "progress">;
 
 /** What her Positioning Statement gives her, said on this page. */
-export const PLAN_GIVES = ["Something to work on each day", "Insights to level up", "A check-in each week to adjust your trajectory", "Private to you: your organization never sees it"] as const;
+export const PLAN_GIVES = ["Something to work on each day", "Insights to level up", "A check-in each week to adjust your\u00a0trajectory", "Private to you: your organization never\u00a0sees\u00a0it"] as const; // Joined words (\u00a0) set where each line breaks: "your trajectory", "never sees it" (13 Dec)
 /** The icon in front of each, as bullets on this page. */
 const GIVES_ICONS = ["target", "lightbulb", "calendar", "lock"] as const;
 

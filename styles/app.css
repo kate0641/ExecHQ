@@ -9913,7 +9913,9 @@ ul.card-carousel__track {
 
 /* --- Leading --- */
 
+/* A leading disc sits at the top of the row's words, never centred on two lines (13 Dec). */
 .list__leading {
+  align-self: flex-start;
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -14546,10 +14548,15 @@ ul.letter-archive__list {
   list-style: none;
 }
 
+/* Circles sit at the top of their words, never centred on a two-line item (13 Dec). The 33ch
+   measure keeps the lines ending near one another: "…your organization / never sees it". */
 .north__gives > li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-md);
+  max-inline-size: calc(33ch + var(--space-lg) + var(--space-md));
+  /* The joined words in the copy choose the breaks; "pretty" would move them. */
+  text-wrap: wrap;
   font-size: var(--text-sm);
   line-height: var(--leading-snug);
   color: var(--color-text-inverse);
