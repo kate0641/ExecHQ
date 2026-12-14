@@ -15668,20 +15668,22 @@ ul.letter-archive__list {
   }
 }
 
-/* The phone's section headers, Insights & Opportunities, the Workshop and Presence & Signal Data: a navy band across the top, the title in yellow, any line under it in the
-   light words. Its foot is a clean edge above what follows. */
+/* The phone's section headers, every page in the main menu (Insights & Opportunities, the Workshop,
+   Presence & Signal Data and, from 14 Dec, the Content Library): a navy band across the top, the
+   title in yellow, any line under it in the light words. Its foot is a clean edge above what follows. */
 .efeed--mvp:not(.ehome--desk) .ehome__head,
-.ework--mvp:not(.ehome--desk) > .ehome__head {
+.ework--mvp:not(.ehome--desk) > .ehome__head,
+.elib--mvp:not(.ehome--desk) > .ehome__head {
   margin: calc(var(--space-screen-top) * -2) calc(var(--space-screen-side) * -1) 0;
   padding: calc(var(--space-screen-top) * 1.5) var(--space-screen-side) var(--space-lg);
   background-color: var(--color-surface-inverse);
 }
 
-:is(.efeed--mvp:not(.ehome--desk) .ehome__head, .ework--mvp:not(.ehome--desk) > .ehome__head) :is(h1, h2) {
+:is(.efeed--mvp:not(.ehome--desk) .ehome__head, .ework--mvp:not(.ehome--desk) > .ehome__head, .elib--mvp:not(.ehome--desk) > .ehome__head) :is(h1, h2) {
   color: var(--color-accent-on-inverse);
 }
 
-:is(.efeed--mvp:not(.ehome--desk) .ehome__head, .ework--mvp:not(.ehome--desk) > .ehome__head) p {
+:is(.efeed--mvp:not(.ehome--desk) .ehome__head, .ework--mvp:not(.ehome--desk) > .ehome__head, .elib--mvp:not(.ehome--desk) > .ehome__head) p {
   color: var(--color-text-inverse);
 }
 
