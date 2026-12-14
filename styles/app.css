@@ -7551,10 +7551,6 @@ ul.baseline-list__rows {
   gap: var(--space-md);
 }
 
-/* The page's own button: 48 above it (13 Dec). */
-.login__form > button[type="submit"] {
-  margin-top: calc(var(--space-before-page-actions) - var(--space-md));
-}
 
 /* "or" between the email and the providers, a rule either side out to the column's edges: a one-off kept by design (13 Dec). */
 .login__or {
