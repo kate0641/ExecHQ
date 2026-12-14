@@ -3,7 +3,7 @@ import { Icon, type IconName } from "@/components/primitives/Icon";
 
 /** default: a titled surface. inverse: all navy. strip: the title in a slim navy strip over a white
  *  body, the card Presence's Who you are repeats as a set. band: the title, small with its icon
- *  at the left,, in a light-blue band across the top of a white card: a note from ExecEngine, such as
+ *  at the left, in a light-blue band across the top of a white card: a note from ExecEngine, such as
  *  Week in review's progress and idea. */
 export type PanelTone = "default" | "inverse" | "strip" | "band";
 export type HeadingLevel = 2 | 3 | 4;
