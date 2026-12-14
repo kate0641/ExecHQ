@@ -976,31 +976,34 @@ export function NorthStar({
                 value={picks.map((text) => DIRECTIONS.find((prompt) => prompt.text === text)?.label ?? text)}
                 onChange={(next) => setPicks(next.map((label) => DIRECTIONS.find((prompt) => prompt.label === label)?.text ?? label))}
               />
-              <button
-                type="button"
-                ref={showMoreButton}
-                className="link north__more"
-                aria-expanded={showMore}
-                onClick={() => setShowMore((open) => !open)}
-              >
-                {showMore ? COPY.direction.fewer : COPY.direction.more}
-                <Icon name={showMore ? "chevron-up" : "chevron-down"} size={16} />
-              </button>
+              {/* Show more at the left, I can't decide at the right, on one line (13 Dec). */}
+              <div className="north__more-row">
+                <button
+                  type="button"
+                  ref={showMoreButton}
+                  className="link north__more"
+                  aria-expanded={showMore}
+                  onClick={() => setShowMore((open) => !open)}
+                >
+                  {showMore ? COPY.direction.fewer : COPY.direction.more}
+                  <Icon name={showMore ? "chevron-up" : "chevron-down"} size={16} />
+                </button>
+                {/* I can't decide: go deeper opens the advisor in a drawer, as Ask or go does. */}
+                <Button
+                  ref={deeperCard}
+                  variant="secondary"
+                  size="sm"
+                  className="north__decide"
+                  aria-haspopup="dialog"
+                  aria-expanded={agentOpen}
+                  onClick={() => setAgentOpen(true)}
+                >
+                  {COPY.deeper.open}
+                </Button>
+              </div>
             </div>
           </div>
 
-          {/* I can't decide: go deeper opens the advisor in a drawer, as Ask or go does. */}
-          <Button
-            ref={deeperCard}
-            variant="secondary"
-            size="sm"
-            className="north__decide"
-            aria-haspopup="dialog"
-            aria-expanded={agentOpen}
-            onClick={() => setAgentOpen(true)}
-          >
-            {COPY.deeper.open}
-          </Button>
           <NorthStarAgent
             open={agentOpen}
             questions={AGENT_QUESTIONS}

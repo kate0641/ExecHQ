@@ -14618,18 +14618,21 @@ ul.letter-archive__list {
   align-self: flex-start;
 }
 
-/* I can't decide: the secondary button, sized to its words, at the right, under the thumb (13 Dec). */
+/* Show more at the left, I can't decide at the right, on one line (13 Dec). */
+.north__more-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-md);
+}
+
 .north__decide {
-  align-self: flex-end;
-  justify-self: end;
+  flex: none;
+  margin-inline-start: auto;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .north__questions > .north__decide {
-    animation: lite-build-in var(--duration-slow) var(--easing-standard) both;
-    animation-delay: calc(120ms + var(--i, 0) * 120ms);
-  }
-
   /* The navy head settles in first; the questions follow it. */
   .north__gives > li {
     animation: lite-build-in var(--duration-slow) var(--easing-standard) both;
