@@ -19294,7 +19294,6 @@ body > .success-toast--fly {
 /* The desktop's hairline, across: under the intro, 32 above and below it. */
 .welcome-pop--narrow .gameplan-welcome__body {
   padding-block-end: var(--space-xl);
-  border-block-end: var(--border-width-thin) solid var(--color-insight-divider);
 }
 
 .welcome-pop--narrow .gameplan-welcome__parts {
@@ -19328,6 +19327,13 @@ body > .success-toast--fly {
   background-color: var(--color-surface-inverse);
   background-image: none;
   color: var(--color-text-inverse);
+}
+
+/* Stacked (phone, tablet): the desktop's hairline, across, under the intro; 24 either side on the
+   phone (the gap above the lead), 32 on the tablet. */
+.welcome-pop:not(.welcome-pop--wide) .gameplan-welcome__body {
+  padding-block-end: var(--space-lg);
+  border-block-end: var(--border-width-thin) solid var(--color-insight-divider);
 }
 
 .welcome-pop .gameplan-welcome__body {
