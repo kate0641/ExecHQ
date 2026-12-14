@@ -15,9 +15,14 @@ import { AGENT_QUESTIONS } from "./deeper-questions";
 import { LiteSteps } from "./LiteSteps";
 import { POSITIONING_MOMENT_MS, PositioningMoment } from "./PositioningMoment";
 import { readFor, sharpenedFor } from "./north-read";
-import { saveProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
-import { ONBOARDING_VOICE } from "@/mock/eric";
+import { profileFileId, saveProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
+import { ONBOARDING_VOICE, filesPhrase } from "@/mock/eric";
+import { FillFromFile, type FillFromFileStatus } from "@/components/presence/FillFromFile";
+import { sectionHref } from "@/flows/execengine-mvp/sections";
 import { Disc } from "@/components/primitives/Disc";
+import { CloseButton } from "@/components/primitives/CloseButton";
+import { Sheet } from "@/components/layout/Sheet";
+import { StatementCard } from "@/components/presence/StatementCard";
 
 /**
  * ExecEngine Lite: Your north star. The first thing she does after her account:
@@ -148,12 +153,15 @@ const TRAIL_MAX_SCALE = 1.2;
  *  map grows taller too, more than it widens, so the curves read more dramatic there than on the
  *  phone without the icons growing. */
 const TRAIL_LIFT = 1.2;
+/** The tallest the waves grow: the split screen's depth, so a full-width map (the intro on web)
+ *  doesn't tower over the words. */
+const TRAIL_MAX_LIFT = 1.85;
 
 /** The trail spread to a wider map: x so the goal's disc still ends at the right edge, y so the
  *  swings deepen with it. */
 function stretchTrail(width: number) {
   const across = (width - 16 - TRAIL_START.x) / (TRAIL_END.x - TRAIL_START.x);
-  const up = 1 + (across - 1) * TRAIL_LIFT;
+  const up = Math.min(1 + (across - 1) * TRAIL_LIFT, TRAIL_MAX_LIFT);
   const spanX = (x: number) => TRAIL_START.x + (x - TRAIL_START.x) * across;
   const spanY = (y: number) => y * up;
   const round = (v: number) => Math.round(v * 100) / 100;
@@ -468,22 +476,27 @@ const COPY = {
   rework: "Rework",
   /** Her resume, on the page with the two questions, not asked in the conversation. */
   resume: {
-    ask: "Upload (optional)",
-    /** After the note: why she would. */
-    why: "ExecEngine reads them for what you’ve already done, so your Positioning Statement and your Next Moves start from your record, not a blank page.",
-    choose: "Choose files",
-    /** Once one is in, the same button adds the next. */
-    addAnother: "Add another",
-    /** She says when she has added everything; only then is it read. */
-    done: "Done",
-    /** The prototype reads nothing: each choice "attaches" the next of these. */
-    samples: ["Resume.pdf", "LinkedIn profile 1.png", "LinkedIn profile 2.png", "LinkedIn profile 3.png"],
-    /** Once read: her files, each with a check, and nothing to change. */
-    uploaded: "Uploaded",
-    uploadedLabel: "Your uploaded files",
-    note: "Upload a PDF of your resume and/or screenshots of your LinkedIn profile, whichever tells your story better.",
-    remove: "Remove",
-    removeLabel: (file: string) => `Remove ${file}`,
+    /** The library's Fill from file box, as on Presence; her files are read when she continues. */
+    fill: {
+      heading: "Upload (optional)",
+      filledHeading: "Your files",
+      updatingHeading: "Update your files",
+      readingHeading: "Your files",
+      body: "Upload a PDF of your resume and/or screenshots of your LinkedIn profile, whichever tells your story better. ExecEngine reads them for what you’ve already done, so your Positioning Statement and your Next Moves start from your record, not a blank page.",
+      filled: (what: string) => `ExecEngine reads ${what} for your Positioning Statement. Kept in your Content Library.`,
+      updatingBody: "Take out any that are out of date and add new ones.",
+      noneLeft: "No files left. Save, and your Positioning Statement starts from your title.",
+      choose: "Choose files",
+      update: "Edit",
+      updateName: "Edit your resume and screenshots",
+      addAnother: "Add another",
+      save: "Save",
+      cancel: "Cancel",
+      filesLabel: "Your files in the Content Library",
+      inLibrary: "(opens in your Content Library)",
+      reading: (what: string) => `Reading ${what}…`,
+      remove: (name: string) => `Remove ${name}`,
+    },
     label: "From your resume",
     /** What the sample resume gives: a tenure the statement uses, and three lines for the card. */
     tenure: "fourteen years in operations",
@@ -612,8 +625,8 @@ export function NorthStar({
   const [files, setFiles] = useState<string[]>([]);
   const [upload, setUpload] = useState<"adding" | "read">("adding");
   const resume = upload === "read";
-  const resumeBox = useRef<HTMLUListElement>(null);
-  const dropButton = useRef<HTMLButtonElement>(null);
+  // Edit, in the Fill from file box: the list she is changing, kept only once she saves.
+  const [draftFiles, setDraftFiles] = useState<string[] | null>(null);
   // Her statement once she has edited it.
   const [shaped, setShaped] = useState<string | null>(null);
   const card = useRef<HTMLElement>(null);
@@ -634,7 +647,9 @@ export function NorthStar({
       setOwn(k.own ?? []);
       setSuggested(k.suggested ?? "");
       setDeeper(k.deeper ?? {});
-      if (k.step) setStep(k.step);
+      // Edit is a modal now, and its drafts aren't kept: coming back, she sees her statement, not
+      // an empty edit box.
+      if (k.step) setStep(k.step === "editing" ? "done" : k.step);
       setFiles(k.files ?? []);
       if (k.upload) setUpload(k.upload);
       setShaped(k.shaped ?? null);
@@ -686,34 +701,23 @@ export function NorthStar({
     landTimer.current = window.setTimeout(land, POSITIONING_MOMENT_MS);
   }
 
-  /** A stand-in for the file picker: the prototype reads nothing, so choosing "attaches" the next sample. */
-  function addFile() {
-    setFiles((all) => {
-      const samples = COPY.resume.samples;
-      const next = samples.find((name) => !all.includes(name)) ?? `LinkedIn profile ${all.length}.png`;
-      return [...all, next];
-    });
-  }
-
-  /** Remove, before or after Done. Once uploaded, focus stays on the list; with
-   *  the last one gone, she is back to choosing files. */
-  function removeFile(name: string) {
-    const left = files.filter((f) => f !== name);
-    setFiles(left);
-    if (upload === "read") saveProfileFiles(left);
-    if (left.length === 0) setUpload("adding");
-    window.requestAnimationFrame(() =>
-      (upload === "read" && left.length > 0 ? resumeBox.current : dropButton.current)?.focus(),
-    );
-  }
-
-  /** Done: her files, each checked, and they take focus. */
-  function readFiles() {
+  /** Her first file, from the box: kept for her Library and her Positioning Statement. The
+   *  picker is real, but only the name is kept. */
+  function chooseFile(name: string) {
+    if (draftFiles) return setDraftFiles((d) => (d && !d.includes(name) ? [...d, name] : d));
+    setFiles([name]);
     setUpload("read");
-    // Kept for her Library and her Positioning Statement.
-    saveProfileFiles(files);
-    window.requestAnimationFrame(() => resumeBox.current?.focus());
+    saveProfileFiles([name]);
   }
+  /** Save, after Edit: with nothing left, she is back to the offer. */
+  function saveFiles() {
+    if (!draftFiles) return;
+    setFiles(draftFiles);
+    saveProfileFiles(draftFiles);
+    setUpload(draftFiles.length ? "read" : "adding");
+    setDraftFiles(null);
+  }
+  const fillStatus: FillFromFileStatus = draftFiles ? "updating" : upload === "read" && files.length ? "filled" : "empty";
 
 
   // The statement is the moment: the card comes into view and takes focus, so it is read whole.
@@ -768,67 +772,19 @@ export function NorthStar({
 
   // Her resume, optional, on the screen about where she is now.
   const resumeSection = (
-    <section className="north__question north__resume" style={{ "--i": 1 } as CSSProperties} aria-labelledby="north-resume-label">
-      <div className="north__resume-head">
-        <h2 className="field__label" id="north-resume-label">
-          {COPY.resume.ask}
-        </h2>
-      </div>
-      <div aria-live="polite">
-        {upload === "read" ? (
-          <ul className="north__files list-gap--tight" ref={resumeBox} tabIndex={-1} aria-label={COPY.resume.uploadedLabel}>
-            {files.map((name, index) => (
-              <li key={name} className="north__resume-file north__file north__file--done" style={{ "--i": index } as CSSProperties}>
-                <span className="north__file-check">
-                  <Icon name="check" />
-                  <span className="u-visually-hidden">{COPY.resume.uploaded}</span>
-                </span>
-                <Icon name={name.endsWith(".pdf") ? "document" : "image"} />
-                <span className="north__resume-name">{name}</span>
-                <button type="button" className="link north__resume-remove" onClick={() => removeFile(name)} aria-label={COPY.resume.removeLabel(name)}>
-                  {COPY.resume.remove}
-                </button>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </div>
-      {upload === "adding" ? (
-        <div className="north__upload">
-          {files.length > 0 ? (
-            <ul className="north__files list-gap--tight">
-              {files.map((name) => (
-                <li key={name} className="north__resume-file north__file">
-                  <Icon name={name.endsWith(".pdf") ? "document" : "image"} />
-                  <span className="north__resume-name">{name}</span>
-                  <button type="button" className="link north__resume-remove" onClick={() => removeFile(name)} aria-label={COPY.resume.removeLabel(name)}>
-                    {COPY.resume.remove}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          <button
-            type="button"
-            ref={dropButton}
-            className={`north__drop${files.length > 0 ? " north__drop--more" : ""}`}
-            aria-describedby="north-upload-note"
-            onClick={addFile}
-          >
-            <Icon name={files.length > 0 ? "plus" : "upload"} />
-            {files.length > 0 ? COPY.resume.addAnother : COPY.resume.choose}
-          </button>
-          {files.length > 0 ? (
-            <Button variant="secondary" fullWidth onClick={readFiles}>
-              {COPY.resume.done}
-            </Button>
-          ) : null}
-          <p className="north__note" id="north-upload-note">
-            {COPY.resume.note} {COPY.resume.why}
-          </p>
-        </div>
-      ) : null}
-    </section>
+    <div className="north__question north__resume" style={{ "--i": 1 } as CSSProperties}>
+      <FillFromFile
+        status={fillStatus}
+        files={(draftFiles ?? files).map((name) => ({ name, href: `${sectionHref("library")}&show=own&open=${profileFileId(name)}` }))}
+        readFrom={filesPhrase(draftFiles ?? files)}
+        onChoose={chooseFile}
+        onUpdate={() => setDraftFiles([...files])}
+        onRemove={(name) => setDraftFiles((d) => (d ?? files).filter((f) => f !== name))}
+        onSave={saveFiles}
+        onCancel={() => setDraftFiles(null)}
+        labels={COPY.resume.fill}
+      />
+    </div>
   );
 
   const actions = !talking
@@ -904,86 +860,64 @@ export function NorthStar({
         // card, Edit at its top right, the sentence writing itself in word by word, her role under
         // it and her files; then what it does, in the why-this band the product uses elsewhere.
         <section className="north-pos" aria-labelledby="north-statement-label" ref={card} tabIndex={-1}>
-          <div className="ehome__insight north-pos__card">
-            <div className="epres__card-head">
-              <h2 className="ehome__eyebrow" id="north-statement-label">
-                <Icon name="compass" size={16} />
-                {COPY.statement.label}
-              </h2>
-              {step === "done" ? (
-                <button type="button" className="link epres__edit-link" aria-label={COPY.statement.editName} onClick={startEdit}>
-                  <Icon name="pencil" size={16} />
-                  {COPY.build.edit}
-                </button>
-              ) : null}
+          {/* The library's Statement Card, as Presence shows it: her sentence, then her role today,
+              an arrow and the role she is aiming for. Edit opens the same modal Presence uses. */}
+          <StatementCard
+            heading={COPY.statement.label}
+            headingId="north-statement-label"
+            editLabel={COPY.build.edit}
+            onEdit={startEdit}
+            statement={statement}
+            today={role}
+            headed={aspired}
+            roadLabels={{
+              today: COPY.statement.today,
+              headed: COPY.statement.aspired,
+              noToday: COPY.statement.notAdded,
+              noHeaded: COPY.statement.notAdded,
+            }}
+          />
+          <Sheet
+            open={step === "editing"}
+            onClose={() => setStep("done")}
+            label={COPY.statement.label}
+            size="modal"
+            className="north-star-edit"
+            returnFocusTo={() => document.querySelector<HTMLElement>(".north-star__edit")}
+          >
+            <CloseButton className="lite-modal__close" label={COPY.build.cancel} onClick={() => setStep("done")} />
+            <h2 className="lite-modal__title">{COPY.statement.label}</h2>
+            <Input
+              multiline
+              label={COPY.build.editLabel}
+              value={draft}
+              onChange={(event) => setDraft(event.target.value)}
+              adornment={<MicButton listening={draftDictation.listening} onToggle={draftDictation.toggle} />}
+            />
+            <Input
+              label={COPY.statement.todayLabel}
+              value={roleDraft}
+              placeholder={COPY.role.placeholder}
+              onChange={(event) => setRoleDraft(event.target.value)}
+              adornment={<MicButton listening={roleDraftDictation.listening} onToggle={roleDraftDictation.toggle} />}
+            />
+            <Input
+              label={COPY.statement.aspiredLabel}
+              value={aspiredDraft}
+              placeholder={COPY.statement.aspiredPlaceholder}
+              onChange={(event) => setAspiredDraft(event.target.value)}
+              adornment={<MicButton listening={aspiredDictation.listening} onToggle={aspiredDictation.toggle} />}
+            />
+            {/* As Presence's edit modals: the way out is a link beside the one main action, at the right. */}
+            <div className="who-box__actions who-box__actions--editor">
+              <button type="button" className="link link--standalone" onClick={() => setStep("done")}>
+                {COPY.build.cancel}
+              </button>
+              <Button variant="primary" onClick={saveEdit} disabled={!draft.trim()}>
+                {COPY.build.save}
+              </Button>
             </div>
-            {step === "editing" ? (
-              <div className="epres__edit epres__edit--inverse">
-                <Input
-                  multiline
-                  label={COPY.build.editLabel}
-                  value={draft}
-                  onChange={(event) => setDraft(event.target.value)}
-                  adornment={<MicButton listening={draftDictation.listening} onToggle={draftDictation.toggle} />}
-                />
-                <Input
-                  label={COPY.statement.todayLabel}
-                  value={roleDraft}
-                  placeholder={COPY.role.placeholder}
-                  onChange={(event) => setRoleDraft(event.target.value)}
-                  adornment={<MicButton listening={roleDraftDictation.listening} onToggle={roleDraftDictation.toggle} />}
-                />
-                <Input
-                  label={COPY.statement.aspiredLabel}
-                  value={aspiredDraft}
-                  placeholder={COPY.statement.aspiredPlaceholder}
-                  onChange={(event) => setAspiredDraft(event.target.value)}
-                  adornment={<MicButton listening={aspiredDictation.listening} onToggle={aspiredDictation.toggle} />}
-                />
-                <div className="who-box__actions">
-                  <Button variant="primary" size="sm" onClick={saveEdit} disabled={!draft.trim()}>
-                    {COPY.build.save}
-                  </Button>
-                  <Button variant="secondary" size="sm" onClick={() => setStep("done")}>
-                    {COPY.build.cancel}
-                  </Button>
-                </div>
-              </div>
-            ) : (
-              <p className="epres__quote north-pos__quote" key={statement}>
-                {`“${statement}”`.split(" ").map((word, index) => (
-                  <span key={index} style={{ "--i": index } as CSSProperties}>
-                    {word}{" "}
-                  </span>
-                ))}
-              </p>
-            )}
-            {step === "editing" ? null : (
-              <dl className="epres__roles">
-                <div>
-                  <dt>{COPY.statement.today}</dt>
-                  <dd>{role}</dd>
-                </div>
-                <div>
-                  <dt>{COPY.statement.aspired}</dt>
-                  {aspired ? <dd>{aspired}</dd> : <dd className="is-empty">{COPY.statement.notAdded}</dd>}
-                </div>
-              </dl>
-            )}
-            {resume && files.length ? (
-              <div className="epres__files" style={{ "--i": 1 } as CSSProperties}>
-                <p className="epres__files-label">{COPY.statement.files}</p>
-                <ul className="epres__file-links list-gap--tight">
-                  {files.map((name) => (
-                    <li key={name} className="north-pos__file">
-                      <Icon name={name.endsWith(".pdf") ? "document" : "image"} size={16} />
-                      {name}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </div>
+          </Sheet>
           <div className="feed-card__why" style={{ "--i": 2 } as CSSProperties}>
             <b>{COPY.statement.usesLabel}</b>
             <ul>
@@ -1060,6 +994,7 @@ export function NorthStar({
           <Button
             ref={deeperCard}
             variant="secondary"
+            size="sm"
             className="north__decide"
             aria-haspopup="dialog"
             aria-expanded={agentOpen}

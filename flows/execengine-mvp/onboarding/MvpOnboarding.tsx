@@ -540,7 +540,7 @@ function VerifyPage({
           {resendLeft > 0 ? (
             c.resendIn(resendLeft)
           ) : (
-            <button type="button" className="login__link" onClick={resend}>
+            <button type="button" className="link" onClick={resend}>
               {c.resend}
             </button>
           )}

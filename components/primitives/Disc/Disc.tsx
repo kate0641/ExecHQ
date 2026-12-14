@@ -1,9 +1,10 @@
 import { Icon, type IconName } from "@/components/primitives/Icon";
 
 export type DiscTone = "primary" | "secondary";
-/** md: 40 (the nav's). sm: 32. Both carry a 20 icon, so a glyph that fills little of its box (the star)
- *  still fills the smaller disc. */
-export type DiscSize = "md" | "sm";
+/** lg: 64, with a 32 icon, for a moment that has the screen to itself (building her Positioning
+ *  Statement). md: 40 (the nav's). sm: 32. Both carry a 20 icon, so a glyph that fills little of its
+ *  box (the star) still fills the smaller disc. */
+export type DiscSize = "lg" | "md" | "sm";
 
 export interface DiscProps {
   /** Primary: the dawn gradient, for a section of the app (the nav's tabs). Secondary: the day sky,
@@ -32,7 +33,7 @@ export function Disc({ tone = "secondary", icon, count, size, className }: DiscP
     <span className={classes}>{count}</span>
   ) : (
     <span className={classes} aria-hidden="true">
-      {icon ? <Icon name={icon} size={20} /> : null}
+      {icon ? <Icon name={icon} size={step === "lg" ? 32 : 20} /> : null}
     </span>
   );
 }

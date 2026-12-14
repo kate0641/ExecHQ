@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type PanelTone = "default" | "sunken" | "inverse";
+export type PanelTone = "default" | "inverse";
 export type HeadingLevel = 2 | 3 | 4;
 
 export interface PanelProps {

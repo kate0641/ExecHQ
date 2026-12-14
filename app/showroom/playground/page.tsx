@@ -73,7 +73,7 @@ export default function PlaygroundPage() {
         </section>
       ))}
 
-      <Panel title="Stepping through" headingLevel={2} tone="sunken">
+      <Panel title="Stepping through" headingLevel={2}>
         <ul className="playground__tips t-measure">
           <li>Open a flow and use it as a person would: every answer moves you on.</li>
           <li>

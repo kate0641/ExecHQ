@@ -27,15 +27,6 @@ export const panelStates = defineComponentStates({
       },
     },
     {
-      label: "Sunken",
-      props: {
-        tone: "sunken",
-        title: "Interaction spec",
-        headingLevel: 3,
-        children: "Not yet written.",
-      },
-    },
-    {
       label: "Inverse",
       props: {
         tone: "inverse",
