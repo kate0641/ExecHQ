@@ -1157,6 +1157,13 @@ button.link {
 /* Band: the strip exactly, in light blue (14 Dec): the same slim head, title role, padding and
    body, with the light-blue band and the title in ink. A note from ExecEngine, such as Week in
    review's. The only light blue a card may carry; the card itself stays white. */
+/* An icon before a panel's title, optional (14 Dec): in the title's colour, centred on its line. */
+.panel__title--icon {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
 .panel.panel--band > .panel__head {
   background-color: var(--color-surface-band);
 }

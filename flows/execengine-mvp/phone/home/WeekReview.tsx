@@ -132,11 +132,11 @@ export function WeekReview({ open, onClose, week = WEEK_1 }: { open: boolean; on
             {/* Her progress and the idea for next week, side by side on the web, under
                 the headline as the week's overview, before the numbers that back it up (14 Dec). */}
             <div className="ewr__notes">
-            <Panel tone="band" title={C.affirmationLabel} headingLevel={3} headingId="ewr-progress" className="ewr__note ewr__note--progress">
+            <Panel tone="band" icon="trend-up" title={C.affirmationLabel} headingLevel={3} headingId="ewr-progress" className="ewr__note ewr__note--progress">
               <p>{week.affirmation}</p>
             </Panel>
 
-            <Panel tone="band" title={C.ideaLabel} headingLevel={3} headingId="ewr-idea" className="ewr__note">
+            <Panel tone="band" icon="lightbulb" title={C.ideaLabel} headingLevel={3} headingId="ewr-idea" className="ewr__note">
               <p>{week.idea}</p>
               <Link className="btn btn--primary btn--sm ewr__note-go" href={workshopHref({ target: "LinkedIn post", from: "home" })}>
                 {week.ideaAction}

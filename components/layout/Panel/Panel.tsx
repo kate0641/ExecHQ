@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Icon, type IconName } from "@/components/primitives/Icon";
 
 /** default: a titled surface. inverse: all navy. strip: the title in a slim navy strip over a white
  *  body, the card Presence's Who you are repeats as a set. band: the strip exactly, in light
@@ -12,6 +13,9 @@ export interface PanelProps {
   headingLevel?: HeadingLevel;
   /** The heading's id, for the section's name and for focus to return to. */
   headingId?: string;
+  /** An icon before the title, optional (14 Dec): it tells apart cards that sit together, such as
+   *  Week in review's Your progress and One idea. Decoration: the title names the card. */
+  icon?: IconName;
   /** Beside the title, at the right: Edit, as a text link. */
   action?: ReactNode;
   tone?: PanelTone;
@@ -23,11 +27,12 @@ export interface PanelProps {
  * A titled surface. The generic container the rest of the prototype composes
  * with: cards, hub sections, catalogue panes and placeholder states.
  */
-export function Panel({ title, headingLevel = 2, headingId, action, tone = "default", className, children }: PanelProps) {
+export function Panel({ title, headingLevel = 2, headingId, icon, action, tone = "default", className, children }: PanelProps) {
   const Heading = `h${headingLevel}` as const;
   const classes = ["panel", `panel--${tone}`, tone === "inverse" ? "u-on-inverse" : null, className].filter(Boolean).join(" ");
   const heading = title ? (
-    <Heading className="panel__title" id={headingId}>
+    <Heading className={icon ? "panel__title panel__title--icon" : "panel__title"} id={headingId}>
+      {icon ? <Icon name={icon} size={20} /> : null}
       {title}
     </Heading>
   ) : null;
