@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, type KeyboardEvent } from "react";
-import { Icon, type IconName } from "@/components/primitives/Icon";
+import type { IconName } from "@/components/primitives/Icon";
+import { Disc } from "@/components/primitives/Disc";
 
 export interface LibraryTab {
   id: string;
@@ -83,9 +84,7 @@ export function LibraryTabs({ tabs, value, onChange, label, idBase, orientation 
             onKeyDown={(event) => move(event, i)}
           >
             {tab.icon ? (
-              <span className="tool-picker__disc library-tabs__disc" aria-hidden="true">
-                <Icon name={tab.icon} size={20} />
-              </span>
+              <Disc tone="primary" icon={tab.icon} className="library-tabs__disc" />
             ) : null}
             {tab.detail ? (
               <span className="library-tabs__text">

@@ -37,6 +37,7 @@ import { reviewCard, reviewOn } from "./week-review";
 import { useLogMoves } from "./log-moves";
 import { useAddToSignal } from "@/flows/execengine-mvp/add-to-signal";
 import { OpportunityCard, OpportunityTakeover } from "./OpportunityCard";
+import { Disc } from "@/components/primitives/Disc";
 
 /**
  * ExecEngine MVP's Home, Erik Lite's: mobile first, and where she lands after onboarding. A greeting,
@@ -355,9 +356,7 @@ function DoneRow({ item, onLog, tagged = false }: { item: DoneItem; onLog: (item
   return (
     <li className={`ehome-done__item${logged ? " is-logged" : ""}${tagged ? ` action-card--kind-${DONE_TAG[item.kind].kind}` : ""}`}>
       {tagged ? null : (
-        <span className={`ehome-done__icon ehome-done__icon--${item.kind}`} aria-hidden="true">
-          <Icon name={DONE_ICON[item.kind]} size={16} />
-        </span>
+        <Disc tone="secondary" icon={DONE_ICON[item.kind]} />
       )}
       <div className="ehome-done__text">
         {tagged ? (

@@ -1,13 +1,18 @@
 import { Icon, type IconName } from "@/components/primitives/Icon";
 
 export type DiscTone = "primary" | "secondary";
+/** md: 40 with a 20 icon (the nav's). sm: 32 with a 16 icon. */
+export type DiscSize = "md" | "sm";
 
 export interface DiscProps {
   /** Primary: the dawn gradient, for a section of the app (the nav's tabs). Secondary: the day sky,
    *  for a kind of item, and for a count. */
   tone?: DiscTone;
-  /** The icon inside: 40 on primary, 32 on secondary, each with a 16 icon. */
+  /** The icon inside. */
   icon?: IconName;
+  /** Defaults to md on primary and sm on secondary. A primary disc is sm where room is short
+   *  (Day 1's welcome). */
+  size?: DiscSize;
   /** A number in place of the icon: a 24 disc with a 12 number, set after a heading as a note. */
   count?: number;
   className?: string;
@@ -18,14 +23,15 @@ export interface DiscProps {
  * of item; the count (day sky, 24) how many, beside a heading. The circle is decoration: an icon is
  * hidden from screen readers (the words beside it name the thing), a count is read.
  */
-export function Disc({ tone = "secondary", icon, count, className }: DiscProps) {
+export function Disc({ tone = "secondary", icon, count, size, className }: DiscProps) {
   const isCount = count !== undefined;
-  const classes = ["disc", `disc--${tone}`, isCount ? "disc--count" : null, className].filter(Boolean).join(" ");
+  const step = size ?? (tone === "primary" ? "md" : "sm");
+  const classes = ["disc", `disc--${tone}`, isCount ? "disc--count" : `disc--${step}`, className].filter(Boolean).join(" ");
   return isCount ? (
     <span className={classes}>{count}</span>
   ) : (
     <span className={classes} aria-hidden="true">
-      {icon ? <Icon name={icon} size={16} /> : null}
+      {icon ? <Icon name={icon} size={step === "md" ? 20 : 16} /> : null}
     </span>
   );
 }

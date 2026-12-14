@@ -1,5 +1,6 @@
 import { Button } from "@/components/primitives/Button";
-import { Icon, type IconName } from "@/components/primitives/Icon";
+import type { IconName } from "@/components/primitives/Icon";
+import { Disc } from "@/components/primitives/Disc";
 
 export interface GameplanWelcomePart {
   id: string;
@@ -44,9 +45,7 @@ export function GameplanWelcome({ headingId, copy, onStart, demo, className }: G
       <ul className="gameplan-welcome__parts">
         {copy.parts.map((part) => (
           <li key={part.id} className="gameplan-welcome__part">
-            <span className="gameplan-welcome__icon" aria-hidden="true">
-              <Icon name={part.icon} size={16} />
-            </span>
+            <Disc tone="primary" size="sm" icon={part.icon} className="gameplan-welcome__icon" />
             <span>
               <b className="gameplan-welcome__name">{part.name}</b>
               {part.rest}

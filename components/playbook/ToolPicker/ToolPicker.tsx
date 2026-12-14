@@ -3,6 +3,7 @@ import { EntryLink } from "@/components/homepage/EntryLink";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import type { ArtifactKind } from "@/mock/loop";
 import { TOOL_ORDER, PLAYBOOK_PAGE, TOOLS } from "@/mock/playbook";
+import { Disc } from "@/components/primitives/Disc";
 
 export const TOOL_ICONS: Record<ArtifactKind, IconName> = {
   positioning: "person",
@@ -55,9 +56,7 @@ export function ToolPicker({ hrefFor, layout, lead, label = "Tools", demo, class
         {TOOL_ORDER.map((kind, i) => (
           <li key={kind} className="tool-picker__item">
             <Link href={hrefFor(kind)} className={["tool-picker__tool", i === 0 && demo && !lead ? `is-${demo}` : null].filter(Boolean).join(" ")}>
-              <span className="tool-picker__disc">
-                <Icon name={TOOL_ICONS[kind]} size={20} className="tool-picker__icon" />
-              </span>
+              <Disc tone="primary" icon={TOOL_ICONS[kind]} />
               <span className="tool-picker__text">
                 <span className="tool-picker__name">{TOOLS[kind].label}</span>
                 <span className="tool-picker__short">{TOOLS[kind].short}</span>

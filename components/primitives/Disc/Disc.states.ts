@@ -19,6 +19,7 @@ export const discStates = defineComponentStates({
   },
   variants: [
     { label: "Primary, a section", props: { tone: "primary", icon: "home" } },
+    { label: "Primary, small (Day 1's welcome)", props: { tone: "primary", size: "sm", icon: "home" } },
     { label: "Secondary, a kind of item", props: { tone: "secondary", icon: "send" } },
     { label: "Count, after a heading", props: { tone: "secondary", count: 7 } },
     { label: "Count, two digits", props: { tone: "secondary", count: 12 } },

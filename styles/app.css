@@ -629,16 +629,22 @@ button.link {
   border-radius: var(--radius-pill);
 }
 
-.disc--primary {
+.disc--md {
   inline-size: 2.5rem;
   block-size: 2.5rem;
+}
+
+.disc--sm {
+  inline-size: var(--icon-secondary-size);
+  block-size: var(--icon-secondary-size);
+}
+
+.disc--primary {
   background: var(--gradient-tool-chip);
   color: var(--color-text-primary);
 }
 
 .disc--secondary {
-  inline-size: var(--icon-secondary-size);
-  block-size: var(--icon-secondary-size);
   background: var(--gradient-icon-secondary);
   color: var(--color-icon-secondary-ink);
 }
@@ -10119,18 +10125,6 @@ ul.card-carousel__track {
   background-color: var(--color-surface-active);
 }
 
-.tool-picker__disc {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: var(--radius-pill);
-  /* The Playbook tool chip: the dawn gradient, on the phone's card and the web rail alike. */
-  background: var(--gradient-tool-chip);
-  color: var(--color-text-primary);
-}
-
 .tool-picker__text {
   display: flex;
   flex: 1;
@@ -10200,7 +10194,7 @@ ul.card-carousel__track {
   background-color: var(--color-surface-active);
 }
 
-.tool-picker--card .tool-picker__disc {
+.tool-picker--card .disc {
   width: var(--tool-picker-chip);
   height: var(--tool-picker-chip);
 }
@@ -15923,16 +15917,6 @@ ul.north__upload {
   color: var(--color-insight-text);
 }
 
-/* The lightbulb in the nav's dawn disc: the same 40px circle and gradient, its icon at 20px. */
-.insight-card__disc {
-  display: grid;
-  place-items: center;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
-  border-radius: var(--radius-pill);
-  background: var(--gradient-tool-chip);
-  color: var(--color-text-primary);
-}
 
 /* 24px from the label down to the headline; 16px from it to the source line. The whole passage,
    never cut short. */
@@ -16268,33 +16252,6 @@ ul.north__upload {
   border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-card);
   background-color: var(--color-surface-raised);
-}
-
-.ehome-done__icon {
-  display: grid;
-  place-items: center;
-  inline-size: var(--button-target);
-  block-size: var(--button-target);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-image-event);
-  color: var(--color-text-primary);
-}
-
-.ehome-done__icon--post {
-  background-color: var(--color-image-article);
-}
-
-.ehome-done__icon--event {
-  background-color: var(--color-image-podcast);
-}
-
-/* On the MVP, the kind sits in the secondary disc: smaller than the nav's, the day blend, one for
-   every kind (the words under the title say which kind). */
-.ehome--mvp .ehome-done__icon {
-  inline-size: var(--icon-secondary-size);
-  block-size: var(--icon-secondary-size);
-  background: var(--gradient-icon-secondary);
-  color: var(--color-icon-secondary-ink);
 }
 
 /* Awaiting Feedback on the phone's Home in navy cards: the Strong level on
@@ -18507,15 +18464,7 @@ body > .success-toast--fly {
    the nav lists, so they look the same. Smaller than the nav's 40px, as the pop-up is short of
    room: 32px, its first line's middle level with the text's. */
 .gameplan-welcome__icon {
-  display: grid;
-  flex: none;
-  place-items: center;
-  inline-size: var(--space-xl);
-  block-size: var(--space-xl);
   margin-block-start: calc((1lh - var(--space-xl)) / 2);
-  border-radius: var(--radius-pill);
-  background: var(--gradient-tool-chip);
-  color: var(--color-text-primary);
 }
 
 .gameplan-welcome__name {

@@ -1,4 +1,5 @@
 import { Icon } from "@/components/primitives/Icon";
+import { Disc } from "@/components/primitives/Disc";
 
 export type InsightMedium = "read" | "listen" | "watch";
 
@@ -47,9 +48,7 @@ export function InsightOfDay({ quote, title, source, length, href, why, headingI
     >
       <div className="insight-card__body">
         <h2 className="insight-card__eyebrow" id={headingId}>
-          <span className="insight-card__disc" aria-hidden="true">
-            <Icon name="lightbulb" size={20} />
-          </span>
+          <Disc tone="primary" icon="lightbulb" />
           {labels.eyebrow}
         </h2>
         <figure className="insight-card__quote">
