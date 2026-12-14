@@ -12,16 +12,13 @@ export interface StepActionsProps {
   /** An icon after the main action's words: Next's chevron. */
   primaryIcon?: IconName;
   /** The way back or out, as a text link (the library's ghost Button): Previous, Cancel, Don't add.
-   *  It comes first, on the left; the main action is on the right. Omit it where there is none. */
+   *  It sits at the left edge and the main action at the right (13 Dec). Omit it where there is none. */
   secondaryLabel?: string;
   onSecondary?: () => void;
   /** An icon before the text link's words: Previous's chevron. */
   secondaryIcon?: IconName;
   /** Words read after the text link by screen readers only, e.g. what Cancel leaves. */
   secondarySrSuffix?: string;
-  /** together: the link and the button side by side (a pop-up's Cancel and Save). split: the link at
-   *  the left edge and the button at the right (onboarding's Previous and Next). */
-  layout?: "together" | "split";
   size?: ButtonSize;
   className?: string;
 }
@@ -41,12 +38,11 @@ export function StepActions({
   onSecondary,
   secondaryIcon,
   secondarySrSuffix,
-  layout = "together",
   size,
   className,
 }: StepActionsProps) {
   const paired = secondaryLabel ? "step-actions--paired" : null;
-  const classes = ["step-actions", paired, layout === "split" ? "step-actions--split" : null, className].filter(Boolean).join(" ");
+  const classes = ["step-actions", paired, className].filter(Boolean).join(" ");
   return (
     <div className={classes}>
       <div className="step-actions__row">

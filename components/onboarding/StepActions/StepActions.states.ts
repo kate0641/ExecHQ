@@ -8,7 +8,7 @@ export const stepActionsStates = defineComponentStates({
   status: "draft",
   flows: ["execengine-mvp", "admin-mvp"],
   description:
-    "The foot of a step or a form: the main action, and the way back or out (Previous, Cancel) as a text link before it. Together: side by side, as a pop-up's Cancel and Save. Split: the link at the left edge and the button at the right, as onboarding's Previous and Next. Alone, the main action is full width on the phone. Cancel is never a filled button.",
+    "The foot of a step or a form: the main action, and the way back or out (Previous, Cancel) as a text link before it. The link sits at the left edge and the main action at the right: Cancel and Save, Previous and Next. Alone, the main action is full width on the phone. Cancel is never a filled button.",
   component: StepActions,
   notApplicable: {
     hover: "Its buttons are the Button component, which shows these states.",
@@ -20,10 +20,10 @@ export const stepActionsStates = defineComponentStates({
   },
   variants: [
     { label: "Main action alone", description: "A step with no way back: the welcome, the account.", props: { primaryLabel: "Continue" } },
-    { label: "Cancel and Save, together", props: { primaryLabel: "Save", secondaryLabel: "Cancel" } },
+    { label: "Cancel and Save", props: { primaryLabel: "Save", secondaryLabel: "Cancel" } },
     {
-      label: "Previous and Next, split",
-      props: { primaryLabel: "Next: Where You're Going", primaryIcon: "chevron", secondaryLabel: "Previous", secondaryIcon: "chevron-left", layout: "split", size: "sm" },
+      label: "Previous and Next",
+      props: { primaryLabel: "Next: Where You're Going", primaryIcon: "chevron", secondaryLabel: "Previous", secondaryIcon: "chevron-left", size: "sm" },
     },
     { label: "Main action disabled", description: "Nothing entered yet.", props: { primaryLabel: "Save", primaryDisabled: true, secondaryLabel: "Cancel" } },
   ],

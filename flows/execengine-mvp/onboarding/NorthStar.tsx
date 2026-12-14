@@ -114,7 +114,6 @@ function StageNav({
   return (
     <StepActions
       className="north-nav"
-      layout="split"
       size="sm"
       primaryLabel={label}
       primaryIcon="chevron"

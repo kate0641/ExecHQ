@@ -270,7 +270,10 @@ export const PRESENCE_LAYOUT_COPY = {
   editName: (box: string) => `Edit ${box}`,
   save: "Save",
   cancel: "Cancel",
-  perLine: "One per line",
+  /** Lists of sentences (goals, impact): Return starts the next one. */
+  perLine: "Press Return to start the next one",
+  /** Core Strengths: short phrases, written as a line (13 Dec). */
+  commas: "Separate each with a comma",
   roleDetail: "What the role means to you",
   /** A box she left empty, in onboarding or since: why it is worth filling in, and a way to. */
   /** A card she left empty, in onboarding or since: what filling it in will do for her, an

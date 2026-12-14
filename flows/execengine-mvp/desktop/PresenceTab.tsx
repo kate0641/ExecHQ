@@ -57,6 +57,16 @@ const lines = (text: string) =>
     .split("\n")
     .map((l) => l.trim())
     .filter(Boolean);
+/** Core Strengths are short phrases, written as a line and separated by commas (13 Dec); the
+ *  other lists hold sentences that may have commas of their own, so Return starts the next one. */
+const byComma = (id: BoxId) => id === "strengths";
+const items = (id: BoxId, text: string) =>
+  byComma(id)
+    ? text
+        .split(/[,\n]/)
+        .map((l) => l.trim())
+        .filter(Boolean)
+    : lines(text);
 
 /** Her boxes: Who you are's, and Success in 12 months, which only the check-in fills in besides. */
 type BoxId = WhoBoxId | "success";
@@ -412,7 +422,7 @@ function PresenceTabInner({
     setDraft(
       id === "direction"
         ? { direction: who.direction, today: who.today, role: who.role, roleDetail: who.roleDetail }
-        : { list: who[id].join("\n") }
+        : { list: who[id].join(byComma(id) ? ", " : "\n") }
     );
   }
   function save(id: BoxId) {
@@ -434,10 +444,10 @@ function PresenceTabInner({
     } else {
       // One set of answers: what a box holds is what the next check-in goes back over.
       const question = questionFor(id);
-      if (question) saveAnswer(question, lines(draft.list).join("\n"));
+      if (question) saveAnswer(question, items(id, draft.list).join("\n"));
       if (id !== "success") {
-        if (saved) updateNorthStar({ [id]: lines(draft.list) });
-        else setSample((w) => ({ ...w, [id]: lines(draft.list) }));
+        if (saved) updateNorthStar({ [id]: items(id, draft.list) });
+        else setSample((w) => ({ ...w, [id]: items(id, draft.list) }));
       }
     }
     if (id === "impact" && !saved) setSampleImpactOwn(true);
@@ -736,7 +746,7 @@ function PresenceTabInner({
             <h2 className="lite-modal__title">{listHeading(editingList)}</h2>
             <p className="lite-modal__lede">{L.empty[editingList].why}</p>
             <Editor onSave={() => save(editingList)} onCancel={cancel} canSave>
-              <Input multiline label={listHeading(editingList)} hint={L.perLine} {...field("list")} />
+              <Input multiline label={listHeading(editingList)} hint={byComma(editingList) ? L.commas : L.perLine} {...field("list")} />
             </Editor>
           </>
         ) : null}

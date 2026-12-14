@@ -4575,27 +4575,34 @@ ul.concierge-suggest {
   flex-direction: row;
 }
 
-/* With a text link (Previous, Cancel): one row at every size, each at its own width, the link
-   first. Split puts the link at the left edge and the button at the right. */
-.step-actions--paired .step-actions__row,
-.step-actions--split .step-actions__row {
+/* With a text link (Previous, Cancel): one row at every size, the full width of what holds it,
+   the link at the left edge and the main action at the right (13 Dec). */
+.step-actions--paired {
+  align-self: stretch;
+}
+
+.step-actions--paired .step-actions__row {
+  flex: 1;
   flex-direction: row;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-md);
 }
 
-.step-actions--paired .step-actions__row > .btn,
-.step-actions--split .step-actions__row > .btn {
+.step-actions--paired .step-actions__row > .btn {
   flex: none;
   width: auto;
 }
 
-.step-actions--split .step-actions__row {
-  justify-content: space-between;
+/* Onboarding's first page has no Previous: Next still sits at the right. */
+.north-nav:not(.step-actions--paired) .step-actions__row {
+  flex-direction: row;
+  justify-content: flex-end;
 }
 
-.step-actions--split .step-actions__row > .btn:only-child {
-  margin-inline-start: auto;
+.north-nav:not(.step-actions--paired) .step-actions__row > .btn {
+  flex: none;
+  width: auto;
 }
 
 /* --- Welcome --- */
@@ -7551,12 +7558,23 @@ ul.baseline-list__rows {
 
 
 
-/* "or" between the email and the providers: the word alone, centred, no rules either side (13 Dec). */
+/* "or" between the email and the providers, a short rule either side: a one-off kept by design (13 Dec). */
 .login__or {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
   margin: 0;
   font-size: var(--text-sm);
   color: var(--color-text-muted);
-  text-align: center;
+}
+
+.login__or::before,
+.login__or::after {
+  content: "";
+  width: var(--space-3xl);
+  height: var(--border-width-thin);
+  background-color: var(--color-border);
 }
 
 .login__small {
@@ -18233,8 +18251,8 @@ body > .success-toast--fly {
 }
 
 /* The intro has no Previous: Next sits under the words, not at the right edge. */
-[data-viewport="web"] .erik-north.north--intro .north-nav .step-actions__row > .btn:only-child:not(:where([data-viewport="mobile"] *)) {
-  margin-inline-start: 0;
+[data-viewport="web"] .erik-north.north--intro .north-nav .step-actions__row:not(:where([data-viewport="mobile"] *)) {
+  justify-content: flex-start;
 }
 
 [data-viewport="web"] .erik-north.north--intro .guide__head-foot > .trail-map:not(:where([data-viewport="mobile"] *)) {
