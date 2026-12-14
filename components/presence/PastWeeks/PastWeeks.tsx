@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/primitives/Button";
 import { Disc } from "@/components/primitives/Disc";
 import { Icon } from "@/components/primitives/Icon";
+import { Panel } from "@/components/layout/Panel";
 
 export type PastWeekItemKind = "review" | "check-in";
 
@@ -82,10 +83,9 @@ export function PastWeeks({ headingId, labels, weeks, startAt = 0, demo, classNa
     else if (to === 0) refocus.current = "earlier";
   };
   return (
-    <section className={["past-weeks", className].filter(Boolean).join(" ")} aria-labelledby={headingId}>
-      <h4 className="past-weeks__heading" id={headingId}>
-        {labels.heading}
-      </h4>
+    // The library's band card (14 Dec): the title on the light-blue head, the week's navy strip
+    // under the line that says what it keeps.
+    <Panel tone="band" title={labels.heading} headingLevel={4} headingId={headingId} className={["past-weeks", className].filter(Boolean).join(" ")}>
       <p className="past-weeks__lede">{labels.lede}</p>
       <div className="past-weeks__pager">
         {weeks.length > 1 ? (
@@ -125,7 +125,7 @@ export function PastWeeks({ headingId, labels, weeks, startAt = 0, demo, classNa
           </li>
         ))}
       </ul>
-    </section>
+    </Panel>
   );
 }
 

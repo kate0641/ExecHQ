@@ -1132,7 +1132,8 @@ button.link {
 }
 
 .panel:is(.panel--strip, .panel--band) > .panel__head {
-  padding: var(--space-xs) var(--space-card-padding);
+  /* The title starts where the body's words do: the feature card's 20 (14 Dec; was 16). */
+  padding: var(--space-xs) var(--space-feature-padding);
   min-block-size: calc(var(--space-lg) + var(--space-card-padding) * 2);
   box-sizing: border-box;
   background-color: var(--color-surface-inverse);
@@ -1151,12 +1152,10 @@ button.link {
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
-  padding: var(--space-card-padding);
+  /* The feature card's 20 all round (14 Dec; at 16 the cards read tight). */
+  padding: var(--space-feature-padding);
 }
 
-/* Band: the strip exactly, in light blue (14 Dec): the same slim head, title role, padding and
-   body, with the light-blue band and the title in ink. A note from ExecEngine, such as Week in
-   review's. The only light blue a card may carry; the card itself stays white. */
 /* An icon before a panel's title, optional (14 Dec): in the title's colour, centred on its line. */
 .panel__title--icon {
   display: flex;
@@ -1164,6 +1163,9 @@ button.link {
   gap: var(--space-xs);
 }
 
+/* Band: the strip exactly, in light blue (14 Dec): the same slim head, title role, padding and
+   body, with the light-blue band and the title in ink. A note from ExecEngine, such as Week in
+   review's. The only light blue a card may carry; the card itself stays white. */
 .panel.panel--band > .panel__head {
   background-color: var(--color-surface-band);
 }
@@ -18610,25 +18612,6 @@ body > .success-toast--fly {
 /* PastWeeks: her past weeks on Presence, under her Signal Picture. A card like the Signal
    Picture's, each week a name and its dates over its rows: an icon, what it is, a line under it,
    and a button at the end. */
-.past-weeks {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  padding: var(--space-feature-padding);
-  border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-card);
-  background-color: var(--color-surface-raised);
-}
-
-.past-weeks__heading {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-snug);
-  color: var(--color-text-primary);
-}
-
 .past-weeks__lede {
   margin: 0;
   font-size: var(--text-sm);
@@ -19205,6 +19188,17 @@ body > .success-toast--fly {
   margin-block-end: calc(var(--space-card-padding) - var(--space-sm));
 }
 
+/* Filled in for you at the strip cards' 20 (14 Dec): the card's padding, its strip's sides and
+   the words under the strip; the strip keeps its 56 height. */
+.desk-presence--mvp .presence-col--who .fill-file {
+  padding: var(--space-feature-padding);
+}
+
+.desk-presence--mvp .presence-col--who .fill-file__top {
+  margin: calc(var(--space-feature-padding) * -1) calc(var(--space-feature-padding) * -1) var(--space-xs);
+  padding: var(--space-xs) var(--space-feature-padding);
+}
+
 /* Core Strengths: her strengths 16 under the line that introduces them, 8 apart each way. */
 
 /* Leadership Impact: the first result 16 under where it came from. */
@@ -19261,32 +19255,11 @@ ol.who-box__numbered {
   gap: var(--space-sm);
 }
 
+/* Each number in the library's count disc (14 Dec), centred on the first line of the item. */
 .who-box__num {
-  display: grid;
+  display: flex;
   flex: none;
-  place-items: center;
-  box-sizing: border-box;
-  inline-size: var(--space-lg);
-  block-size: var(--space-lg);
-  /* Centred on the first line of the goal. */
   margin-block-start: calc((var(--type-body-sm-size) * var(--type-body-sm-leading) - var(--space-lg)) / 2);
-  border: var(--border-width-thin) solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-body);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-text-primary);
-}
-
-/* The goal and obstacle numbers in sky blue: her own words, so the blue written for her,
-   its edge a step deeper; the number in ink. Yellow stays for the one main action. Her goals sit
-   at the list-item spacing role. */
-.who-box__num {
-  border-color: var(--color-border-on-for-her);
-  background-color: var(--color-surface-for-her);
-  color: var(--color-text-primary);
 }
 
 /* --- LIST SPACING ROLES ---
@@ -19616,12 +19589,8 @@ ol.who-box__numbered {
   text-box: trim-end cap alphabetic;
 }
 
-/* Under the source link, the first row starts a group's gap below it (16), to the letters. */
-.desk-presence--mvp .who-box__source + .who-box__proofs > .who-box__proof:first-child {
-  padding-block-start: 0;
-}
-
-.desk-presence--mvp .who-box__source + .who-box__proofs {
+/* The source link at the card's foot, under everything (14 Dec): a group's gap (16) above it. */
+.desk-presence--mvp .who-box .who-box__source {
   margin-block-start: var(--space-xs);
 }
 
