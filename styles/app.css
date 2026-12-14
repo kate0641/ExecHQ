@@ -18212,8 +18212,12 @@ ul.ewr-tiles {
   color: var(--color-note-success-icon);
 }
 
-.page-note--win .page-note__icon {
-  color: var(--color-note-win-icon);
+/* The win's star in the secondary disc, its middle level with the title's line (18 at snug), which
+   starts below the text's top padding. */
+.page-note__disc {
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+  margin-block-start: calc(var(--space-3xs) + (1lh - var(--icon-secondary-size)) / 2);
 }
 
 .page-note__text {
