@@ -5,6 +5,7 @@ import { CodeField } from "@/components/form/CodeField";
 import { Input } from "@/components/form/Input";
 import { Button } from "@/components/primitives/Button";
 import { isAcceptedCode, looksLikeEmail } from "@/mock/login";
+import { StepActions } from "@/components/onboarding/StepActions";
 
 /**
  * Her backup email: optional, added in Profile and confirmed by a code sent to it. If she can't
@@ -217,14 +218,7 @@ export function BackupEmail({
               setError(undefined);
             }}
           />
-          <div className="eprof__actions">
-            <Button variant="ghost" size="sm" onClick={() => close("")}>
-              {C.cancel}
-            </Button>
-            <Button type="submit" size="sm">
-              {C.save}
-            </Button>
-          </div>
+          <StepActions className="eprof__actions" size="sm" secondaryLabel={C.cancel} onSecondary={() => close("")} primaryLabel={C.save} primaryType="submit" />
           {backup ? (
             <button
               type="button"

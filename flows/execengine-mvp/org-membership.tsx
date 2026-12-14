@@ -5,6 +5,7 @@ import { Button } from "@/components/primitives/Button";
 import { Input } from "@/components/form/Input";
 import { loopActions } from "@/lib/loop-store";
 import { MAYA } from "@/mock/account";
+import { StepActions } from "@/components/onboarding/StepActions";
 
 /**
  * Her organization, from Profile: she joins one with the access code her program sent, or leaves
@@ -76,24 +77,19 @@ export function JoinOrg({ today, onJoined, onCancel, className }: { today: strin
             onChange={(event) => setCode(event.target.value)}
             error={missing ? ORG_COPY.missing : undefined}
           />
-          <div className="who-box__actions">
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                setCode("");
-                setTried(false);
-                if (onCancel) return onCancel();
-                setOpen(false);
-              }}
-            >
-              {ORG_COPY.cancel}
-            </Button>
-            <Button type="submit" size="sm">
-              {ORG_COPY.joinButton}
-            </Button>
-          </div>
+          <StepActions
+            className="who-box__actions"
+            size="sm"
+            secondaryLabel={ORG_COPY.cancel}
+            onSecondary={() => {
+              setCode("");
+              setTried(false);
+              if (onCancel) return onCancel();
+              setOpen(false);
+            }}
+            primaryLabel={ORG_COPY.joinButton}
+            primaryType="submit"
+          />
         </form>
       ) : (
         <Button variant="secondary" size="sm" aria-label={ORG_COPY.joinName} onClick={() => setOpen(true)}>

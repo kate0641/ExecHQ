@@ -23,6 +23,7 @@ import { LogChat, stillWaiting } from "@/flows/execengine-mvp/phone/home/LogChat
 import { feedItem, type FeedItem } from "@/flows/execengine-mvp/phone/insights/feed";
 import { profileFileId, removeProfileFile, useProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
 import { sectionHref, workshopHref } from "@/flows/execengine-mvp/sections";
+import { StepActions } from "@/components/onboarding/StepActions";
 
 /**
  * The Content Library on the phone, from Eric 12/2's reading pane. One list, newest
@@ -322,23 +323,18 @@ function RenameOwn({ own }: { own: OwnItem }) {
         onChange={(event) => setName(event.target.value)}
         error={tried && !name.trim() ? LIB_COPY.renameMissing : undefined}
       />
-      <div className="who-box__actions">
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          onClick={() => {
-            setName(own.title);
-            setTried(false);
-            setEditing(false);
-          }}
-        >
-          {LIB_COPY.renameCancel}
-        </Button>
-        <Button type="submit" size="sm">
-          {LIB_COPY.renameSave}
-        </Button>
-      </div>
+      <StepActions
+        className="who-box__actions"
+        size="sm"
+        secondaryLabel={LIB_COPY.renameCancel}
+        onSecondary={() => {
+          setName(own.title);
+          setTried(false);
+          setEditing(false);
+        }}
+        primaryLabel={LIB_COPY.renameSave}
+        primaryType="submit"
+      />
     </form>
   );
   }

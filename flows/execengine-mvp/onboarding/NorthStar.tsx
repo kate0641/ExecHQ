@@ -909,14 +909,14 @@ export function NorthStar({
               adornment={<MicButton listening={aspiredDictation.listening} onToggle={aspiredDictation.toggle} />}
             />
             {/* As Presence's edit modals: the way out is a link beside the one main action, at the right. */}
-            <div className="who-box__actions who-box__actions--editor">
-              <Button variant="ghost" onClick={() => setStep("done")}>
-                {COPY.build.cancel}
-              </Button>
-              <Button variant="primary" onClick={saveEdit} disabled={!draft.trim()}>
-                {COPY.build.save}
-              </Button>
-            </div>
+            <StepActions
+              className="who-box__actions who-box__actions--editor"
+              secondaryLabel={COPY.build.cancel}
+              onSecondary={() => setStep("done")}
+              primaryLabel={COPY.build.save}
+              onPrimary={saveEdit}
+              primaryDisabled={!draft.trim()}
+            />
           </Sheet>
           <div className="feed-card__why" style={{ "--i": 2 } as CSSProperties}>
             <b>{COPY.statement.usesLabel}</b>

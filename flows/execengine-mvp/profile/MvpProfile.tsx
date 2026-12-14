@@ -22,6 +22,7 @@ import { conceptHref } from "@/lib/manifest";
 import { MVP_ORG_NEVER, fullName } from "@/mock/account";
 import { ACCESS_CODE, PROFILE_TAB_COPY as C } from "@/mock/eric";
 import { PROFILE_COPY as P } from "@/mock/profile";
+import { StepActions } from "@/components/onboarding/StepActions";
 
 /**
  * Profile, on the phone and the desktop alike, from the library's SettingsGroup and SettingsRow
@@ -76,12 +77,7 @@ function AccountForm({ onDone }: { onDone: (said: string) => void }) {
       <Input label={P.account.lastNameLabel} value={v.lastName} error={errors.lastName} autoComplete="family-name" onChange={set("lastName")} />
       <Input label={P.account.emailLabel} type="email" value={v.email} error={errors.email} autoComplete="email" onChange={set("email")} />
       <Input label={P.account.titleLabel} hint={P.account.titleHint} value={v.jobTitle} autoComplete="organization-title" onChange={set("jobTitle")} />
-      <div className="lite-modal__actions">
-        <Button variant="ghost" onClick={() => onDone("")}>
-          {P.account.cancel}
-        </Button>
-        <Button type="submit">{P.account.save}</Button>
-      </div>
+      <StepActions className="lite-modal__actions" secondaryLabel={P.account.cancel} onSecondary={() => onDone("")} primaryLabel={P.account.save} primaryType="submit" />
     </form>
   );
 }

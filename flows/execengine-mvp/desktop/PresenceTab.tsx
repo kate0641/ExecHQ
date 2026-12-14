@@ -44,6 +44,7 @@ import { notify, setWinDone, useHome } from "@/flows/execengine-mvp/store";
 import { dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
 import { useSignalNumbers } from "./signal-numbers";
 import { type SignalWin } from "./signal-wins";
+import { StepActions } from "@/components/onboarding/StepActions";
 
 const num = (s: string | number) => (typeof s === "number" ? s : Number(String(s).replace(/[^\d.-]/g, "")) || 0);
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -178,14 +179,7 @@ function Editor({ children, onSave, onCancel, canSave }: { children: ReactNode; 
     >
       {children}
       {/* The way out is a link beside the one main action, both at the right, as in Filled in for you. */}
-      <div className="who-box__actions who-box__actions--editor">
-        <Button variant="ghost" onClick={onCancel}>
-          {L.cancel}
-        </Button>
-        <Button type="submit" variant="primary" disabled={!canSave}>
-          {L.save}
-        </Button>
-      </div>
+      <StepActions className="who-box__actions who-box__actions--editor" secondaryLabel={L.cancel} onSecondary={onCancel} primaryLabel={L.save} primaryType="submit" primaryDisabled={!canSave} />
     </form>
   );
 }
@@ -847,14 +841,14 @@ function PresenceTabInner({
                     </button>
                   )
                 ) : null}
-                <div className="who-box__actions">
-                  <Button type="button" variant="ghost" size={asPage ? undefined : "sm"} onClick={() => stopUpdating(false)}>
-                    {L.cancel}
-                  </Button>
-                  <Button type="submit" variant="primary" size={asPage ? undefined : "sm"}>
-                    {L.save}
-                  </Button>
-                </div>
+                <StepActions
+                  className="who-box__actions"
+                  size={asPage ? undefined : "sm"}
+                  secondaryLabel={L.cancel}
+                  onSecondary={() => stopUpdating(false)}
+                  primaryLabel={L.save}
+                  primaryType="submit"
+                />
               </form>
             ) : undefined
           }

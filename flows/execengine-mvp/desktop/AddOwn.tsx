@@ -6,6 +6,7 @@ import { ToggleGroup } from "@/components/form/ToggleGroup";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { LIBRARY_PANE_COPY } from "@/mock/eric";
+import { StepActions } from "@/components/onboarding/StepActions";
 
 const C = LIBRARY_PANE_COPY.add;
 
@@ -134,12 +135,7 @@ export function AddOwn({ today, onAdd, onCancel }: { today: string; onAdd: (item
         {C.later}
       </p>
 
-      <div className="add-own__actions">
-        <Button variant="ghost" onClick={onCancel}>
-          {C.cancel}
-        </Button>
-        <Button type="submit">{C.save}</Button>
-      </div>
+      <StepActions className="add-own__actions" secondaryLabel={C.cancel} onSecondary={onCancel} primaryLabel={C.save} primaryType="submit" />
     </form>
   );
 }
