@@ -19474,11 +19474,23 @@ ol.who-box__numbered {
   align-items: flex-start;
   gap: var(--space-xs);
   padding-block-start: var(--space-md);
-  border-block-start: var(--border-width-thin) solid var(--color-border-inverse);
+  /* The same hairline as the desktop card's, between her statement and her two roles (14 Dec). */
+  border-block-start: var(--border-width-thin) solid var(--color-insight-divider);
+}
+
+/* On the tablet too: the hairline under her statement, as on the phone, the roles the same size. */
+[data-viewport="tablet"] .ns-arrow {
+  padding-block-start: var(--space-md);
+  border-block-start: var(--border-width-thin) solid var(--color-insight-divider);
+}
+
+[data-viewport="tablet"] .north-star__role--to {
+  font-size: var(--text-xl);
 }
 
 [data-viewport="mobile"] .ns-arrow > .north-star__end {
-  align-items: flex-start;
+  /* The disc centred on its two lines (14 Dec). */
+  align-items: center;
   max-inline-size: 100%;
   text-align: start;
 }
@@ -19548,7 +19560,7 @@ ol.who-box__numbered {
 }
 
 [data-viewport="web"] .desk-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow > .north-star__end {
-  align-items: flex-start;
+  align-items: center;
   max-inline-size: 100%;
   text-align: start;
 }
@@ -19561,6 +19573,8 @@ ol.who-box__numbered {
 
 [data-viewport="web"] .desk-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow > .ns-arrow__icon {
   flex: 1;
+  /* A longer line down from today to where she's headed (14 Dec): 64 at the least. */
+  min-block-size: var(--space-3xl);
   flex-direction: column;
   align-items: center;
   margin: var(--space-xs) 0;
