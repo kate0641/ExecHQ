@@ -2,7 +2,7 @@
 
 import { TextLink } from "@/components/primitives/TextLink";
 import { useState, type CSSProperties } from "react";
-import type { ChartPoint } from "@/components/charts/ColumnChart";
+import { Readout, type ChartPoint } from "@/components/charts/ColumnChart";
 
 export interface LineChartProps {
   heading: string;
@@ -66,10 +66,7 @@ export function LineChart({ heading, headingId, subject, subjectMeta, subjectHre
         {heading}
       </h3>
       {/* The day picked, over her post (14 Dec). */}
-      <output className="ewr__readout" aria-live="polite">
-        {chosen ? readout(chosen) : null}
-      </output>
-      {/* With her post as a card, its caption keeps with the day's views, over the card (14 Dec). */}
+      {/* With her post as a card, its caption sits under the heading, over the card (14 Dec). */}
       {lead && subject && subjectMeta ? <p className="ewr__lead">{lead}</p> : null}
       {subject && subjectMeta ? (
         <div className="ehome-done__item action-card--kind-post ewr__post-card">
@@ -94,6 +91,9 @@ export function LineChart({ heading, headingId, subject, subjectMeta, subjectHre
         <p className="ewr__post">{subject}</p>
       ) : null}
       {lead && !(subject && subjectMeta) ? <p className="ewr__lead">{lead}</p> : null}
+      <output className="ewr__readout" aria-live="polite">
+        {chosen ? <Readout text={readout(chosen)} /> : null}
+      </output>
       <div className="ewr-line">
         <div className="ewr-line__plot">
           <svg className="ewr-line__svg" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">

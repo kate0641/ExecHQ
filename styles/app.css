@@ -16858,11 +16858,6 @@ ul.ewr-tiles {
   margin-block-end: var(--space-2xs);
 }
 
-/* The day's readout stands a step off what's above it, the same in both rows (14 Dec). */
-[data-viewport="web"] .ewr__charts > .ewr__chart > .ewr__readout:not(:where([data-viewport="mobile"] *)) {
-  margin-block-start: var(--space-sm);
-}
-
 /* More room between the sections (14 Dec): above and below each divider, and under What you put
    out there, whose figures read as a row of their own. */
 [data-viewport="web"] .ewr__charts:not(:where([data-viewport="mobile"] *)) {
@@ -16889,11 +16884,6 @@ ul.ewr-tiles {
 /* The readouts are regular weight; the chart's picked point carries the emphasis (14 Dec). */
 .ewr__readout {
   font-weight: var(--weight-regular);
-}
-
-/* Over her post: the day's views and their caption together, a little apart from the heading. */
-[data-viewport="web"] .ewr__charts > .ewr__chart:has(.ewr__post-card) > .ewr__readout:not(:where([data-viewport="mobile"] *)) {
-  margin-block: var(--space-sm) var(--space-2xs);
 }
 
 /* Her post as a card, as her things are in Awaiting Feedback, with the way to see it. Spaced on
@@ -16930,8 +16920,17 @@ ul.ewr-tiles {
   grid-column: 2;
   grid-row: 2 / span 12;
   align-self: stretch;
-  /* Up over the heading's own spacing, so the top line sits level with the heading's foot. */
-  margin-block: calc(-1 * var(--space-xs)) 0;
+  margin-block: var(--space-sm) 0;
+}
+
+/* On the web the picked day's line sits over its chart, level with the heading, so it reads with
+   the bar or point it describes (14 Dec). */
+[data-viewport="web"] .ewr__charts > .ewr__chart > .ewr__readout:not(:where([data-viewport="mobile"] *)) {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  min-block-size: 0;
+  margin: 0;
 }
 
 [data-viewport="web"] .ewr__charts .ewr-line:not(:where([data-viewport="mobile"] *)) {

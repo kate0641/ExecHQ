@@ -31,8 +31,8 @@ export interface ColumnChartProps {
   demo?: "hover" | "focus";
 }
 
-/** The day's line, its date in bold: "**Dec 9**: 2 moves…" (14 Dec). */
-function Readout({ text }: { text: string }) {
+/** A chart's readout line, its date in bold: "**Dec 9**: 2 moves…" (14 Dec). Both charts use it. */
+export function Readout({ text }: { text: string }) {
   const cut = text.indexOf(": ");
   if (cut < 0) return <>{text}</>;
   return (
