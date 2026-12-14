@@ -230,7 +230,7 @@ export function AdminLogin() {
               {C.signIn.send}
             </Button>
           </form>
-          <p className="login__small">{C.signIn.or}</p>
+          <p className="login__or">{C.signIn.or}</p>
           <ProviderButtons onChoose={(p) => setSheet(p)} />
           {/* No sign-up: ExecEngine sets the account up when the program is
               agreed, so this says who sends the way in. */}

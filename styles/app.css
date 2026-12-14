@@ -7551,6 +7551,14 @@ ul.baseline-list__rows {
 
 
 
+/* "or" between the email and the providers: the word alone, centred, no rules either side (13 Dec). */
+.login__or {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
 .login__small {
   margin: 0;
   font-size: var(--text-sm);

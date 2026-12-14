@@ -317,7 +317,7 @@ export function MvpLogin() {
               {C.signIn.send}
             </Button>
           </form>
-          <p className="login__small">{C.signIn.or}</p>
+          <p className="login__or">{C.signIn.or}</p>
           <ProviderButtons onChoose={(p) => setSheet(p)} />
           <p className="login__small login__new">
             {C.signIn.newHere}{" "}
