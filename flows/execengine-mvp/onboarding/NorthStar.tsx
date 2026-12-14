@@ -525,8 +525,8 @@ const COPY = {
     label: "Your Positioning Statement",
     editName: "Edit your Positioning Statement",
     /** Her role under the statement, as Presence shows it. */
-    today: "Your role today",
-    aspired: "Your aspired role",
+    today: "Today",
+    aspired: "Where you’re headed",
     notAdded: "Not added",
     /** Edit's fields for the two roles. */
     todayLabel: "Your role today",
