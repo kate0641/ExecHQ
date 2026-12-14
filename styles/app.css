@@ -18499,10 +18499,10 @@ body > .success-toast--fly {
   margin-block-start: var(--space-lg);
 }
 
-.gameplan-welcome--wide .gameplan-welcome__start {
+.gameplan-welcome--wide .gameplan-welcome__foot {
   grid-area: start;
   align-self: end;
-  justify-self: start;
+  justify-content: flex-start;
   margin-block-start: var(--space-xl);
 }
 
@@ -18539,8 +18539,9 @@ body > .success-toast--fly {
 }
 
 /* Get started at the bottom right, as the main button on a modal. */
-.gameplan-welcome__start {
-  align-self: flex-end;
+.gameplan-welcome__foot {
+  display: flex;
+  justify-content: flex-end;
   margin-block-start: var(--space-xs);
 }
 
@@ -19300,8 +19301,24 @@ body > .success-toast--fly {
   gap: var(--space-md);
 }
 
-.welcome-pop--narrow .gameplan-welcome__start {
+.welcome-pop--narrow .gameplan-welcome__foot {
   margin-block-start: var(--space-sm);
+}
+
+/* The phone: the decision is never hidden. The pop-up scrolls on a 390px phone, so Get started
+   stays pinned at its foot and the text scrolls softly under a navy fade, as the wizard's actions
+   do on the page. The foot's bottom padding is the pop-up's own inset. */
+.welcome-pop:not(.welcome-pop--wide, .welcome-pop--narrow) .sheet__panel {
+  padding-block-end: 0;
+}
+
+.welcome-pop:not(.welcome-pop--wide, .welcome-pop--narrow) .gameplan-welcome__foot {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  margin-block-start: 0;
+  padding: var(--space-lg) 0 var(--space-lg);
+  background: linear-gradient(color-mix(in srgb, var(--color-surface-inverse) 0%, transparent), var(--color-surface-inverse) var(--space-lg));
 }
 
 /* Desktop: wide enough for two columns of about 50 characters, 48 inside. */

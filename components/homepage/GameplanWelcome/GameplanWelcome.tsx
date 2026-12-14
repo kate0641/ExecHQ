@@ -57,9 +57,12 @@ export function GameplanWelcome({ headingId, copy, onStart, demo, layout = "stac
         ))}
       </ul>
       <p className="gameplan-welcome__closing">{copy.closing}</p>
-      <Button className={["gameplan-welcome__start", demo ? `is-${demo}` : null].filter(Boolean).join(" ")} onClick={onStart}>
-        {copy.start}
-      </Button>
+      {/* Get started in its own foot, so the phone's pop-up can pin it while the text scrolls. */}
+      <div className="gameplan-welcome__foot">
+        <Button className={["gameplan-welcome__start", demo ? `is-${demo}` : null].filter(Boolean).join(" ")} onClick={onStart}>
+          {copy.start}
+        </Button>
+      </div>
     </div>
   );
 }
