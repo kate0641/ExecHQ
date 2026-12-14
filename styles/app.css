@@ -16783,7 +16783,7 @@ ul.ewr-tiles {
 }
 
 /* On the web the two notes sit side by side, the same height. */
-[data-viewport="web"] .ewr__notes:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__notes:not(:where([data-viewport="mobile"] *)) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-md);
@@ -16812,7 +16812,7 @@ ul.ewr-tiles {
 }
 
 /* Under the two notes, a hairline before the numbers, as between the chart rows. */
-[data-viewport="web"] .ewr__notes:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__notes:not(:where([data-viewport="mobile"] *)) {
   padding-block-end: var(--space-xl);
   border-block-end: var(--border-width-thin) solid var(--list-divider);
 }
@@ -16826,7 +16826,7 @@ ul.ewr-tiles {
 }
 
 /* On the web the line under the notes does this job for the numbers. */
-[data-viewport="web"] .ewr__made:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__made:not(:where([data-viewport="mobile"] *)) {
   padding-block-start: 0;
   border-block-start: 0;
 }
@@ -16841,12 +16841,12 @@ ul.ewr-tiles {
 
 /* On the web each chart is a row (14 Dec): its heading and words on the left, the chart on the
    right, the two rows divided by hairlines. */
-[data-viewport="web"] .ewr__charts:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts:not(:where([data-viewport="mobile"] *)) {
   gap: 0;
   border-block-end: var(--border-width-thin) solid var(--list-divider);
 }
 
-[data-viewport="web"] .ewr__charts > .ewr__chart:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts > .ewr__chart:not(:where([data-viewport="mobile"] *)) {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   grid-auto-rows: min-content;
@@ -16858,35 +16858,35 @@ ul.ewr-tiles {
 }
 
 /* The words keep their own spacing; the grid's rows have none, so the chart's span adds nothing. */
-[data-viewport="web"] .ewr__charts > .ewr__chart > *:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts > .ewr__chart > *:not(:where([data-viewport="mobile"] *)) {
   grid-column: 1;
   margin-block-end: var(--space-xs);
 }
 
-[data-viewport="web"] .ewr__charts > .ewr__chart > :is(:last-child, :nth-last-child(2):has(+ table)):not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts > .ewr__chart > :is(:last-child, :nth-last-child(2):has(+ table)):not(:where([data-viewport="mobile"] *)) {
   margin-block-end: 0;
 }
 
 /* The heading and its lines stay together; the day's readout stands apart under them (14 Dec). */
-[data-viewport="web"] .ewr__charts > .ewr__chart > :is(.ewr__chart-title, .ewr__post, .ewr__lead):not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts > .ewr__chart > :is(.ewr__chart-title, .ewr__post, .ewr__lead):not(:where([data-viewport="mobile"] *)) {
   margin-block-end: var(--space-2xs);
 }
 
 /* More room between the sections (14 Dec): above and below each divider, and under What you put
    out there, whose figures read as a row of their own. */
-[data-viewport="web"] .ewr__charts:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts:not(:where([data-viewport="mobile"] *)) {
   margin-block: var(--space-lg);
 }
 
-[data-viewport="web"] .ewr__charts > .ewr__chart:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts > .ewr__chart:not(:where([data-viewport="mobile"] *)) {
   padding-block: var(--space-2xl);
 }
 
-[data-viewport="web"] ul.ewr-tiles:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) ul.ewr-tiles:not(:where([data-viewport="mobile"] *)) {
   margin-block-start: var(--space-lg);
 }
 
-[data-viewport="web"] .ewr__made:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__made:not(:where([data-viewport="mobile"] *)) {
   padding-block-end: 0;
 }
 
@@ -16924,13 +16924,13 @@ ul.ewr-tiles {
 }
 
 /* The card's own spacing wins over the chart row's spacing between its lines. */
-[data-viewport="web"] .ewr__charts > .ewr__chart > .ewr__post-card:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts > .ewr__chart > .ewr__post-card:not(:where([data-viewport="mobile"] *)) {
   margin-block: var(--space-group-title) var(--space-copy-card);
 }
 
 /* The chart fills the height of the words beside it (14 Dec): its top line level with the foot of
    the heading, its day names level with the last line of words. Never shorter than its own minimum. */
-[data-viewport="web"] .ewr__charts > .ewr__chart > :is(.ewr-bars, .ewr-line):not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts > .ewr__chart > :is(.ewr-bars, .ewr-line):not(:where([data-viewport="mobile"] *)) {
   grid-column: 2;
   grid-row: 2 / span 12;
   align-self: stretch;
@@ -16939,7 +16939,7 @@ ul.ewr-tiles {
 
 /* On the web the picked day's line sits over its chart, level with the heading, so it reads with
    the bar or point it describes (14 Dec). */
-[data-viewport="web"] .ewr__charts > .ewr__chart > .ewr__readout:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts > .ewr__chart > .ewr__readout:not(:where([data-viewport="mobile"] *)) {
   grid-column: 2;
   grid-row: 1;
   align-self: end;
@@ -16947,34 +16947,34 @@ ul.ewr-tiles {
   margin: 0;
 }
 
-[data-viewport="web"] .ewr__charts .ewr-line:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts .ewr-line:not(:where([data-viewport="mobile"] *)) {
   block-size: 100%;
 }
 
-[data-viewport="web"] .ewr__charts .ewr-line__plot:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts .ewr-line__plot:not(:where([data-viewport="mobile"] *)) {
   flex: 1 1 auto;
   block-size: auto;
   min-block-size: 7rem;
 }
 
 /* Laid over the plot, so the drawing's own shape never props the plot taller than the words. */
-[data-viewport="web"] .ewr__charts .ewr-line__svg:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts .ewr-line__svg:not(:where([data-viewport="mobile"] *)) {
   position: absolute;
   inset: 0;
 }
 
-[data-viewport="web"] .ewr__charts .ewr-bars:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts .ewr-bars:not(:where([data-viewport="mobile"] *)) {
   min-block-size: 12rem;
 }
 
 /* Each day a two-row grid, the bar's room taking the height, so a full bar reaches the top line. */
-[data-viewport="web"] .ewr__charts .ewr-bars__col:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts .ewr-bars__col:not(:where([data-viewport="mobile"] *)) {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto;
   justify-items: center;
 }
 
-[data-viewport="web"] .ewr__charts .ewr-bars__track:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts .ewr-bars__track:not(:where([data-viewport="mobile"] *)) {
   block-size: 100%;
 }
 
@@ -17006,8 +17006,24 @@ ul.ewr-tiles {
   text-align: start;
 }
 
+/* On the tablet the six sit in one row as on the web, each disc over its name as on the phone:
+   a row is too narrow for the name beside it (14 Dec). */
+[data-viewport="tablet"] ul.ewr-tiles:not(:where([data-viewport="mobile"] *)) {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0;
+}
+
+[data-viewport="tablet"] .ewr-tiles__tile:not(:where([data-viewport="mobile"] *)) {
+  padding-inline: var(--space-xs);
+  border-inline-start: var(--border-width-thin) solid var(--color-border);
+}
+
+[data-viewport="tablet"] .ewr-tiles__tile:first-child:not(:where([data-viewport="mobile"] *)) {
+  border-inline-start: 0;
+}
+
 /* The pop-up on the web is wide enough for the rows. */
-[data-viewport="web"] .sheet.ewr .sheet__panel:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .sheet.ewr .sheet__panel:not(:where([data-viewport="mobile"] *)) {
   max-width: 60rem;
 }
 
@@ -18746,7 +18762,7 @@ body > .success-toast--fly {
 
 /* Desktop top (14 Dec): the title and dates on the left, Download, Copy and Share at the right
    on the title's line, so the week's number follows straight on, then the two notes. */
-[data-viewport="web"] .ewr__head:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__head:not(:where([data-viewport="mobile"] *)) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: var(--space-lg);
@@ -18755,7 +18771,7 @@ body > .success-toast--fly {
   inline-size: 100%;
 }
 
-[data-viewport="web"] .ewr__head:not(:where([data-viewport="mobile"] *)) > .ewr__tools {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__head:not(:where([data-viewport="mobile"] *)) > .ewr__tools {
   grid-column: 2;
   grid-row: 1 / span 2;
   align-self: start;
@@ -18763,7 +18779,7 @@ body > .success-toast--fly {
   margin-block-start: 0;
 }
 
-[data-viewport="web"] .ewr__head:not(:where([data-viewport="mobile"] *)) > :not(.ewr__tools) {
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__head:not(:where([data-viewport="mobile"] *)) > :not(.ewr__tools) {
   grid-column: 1;
 }
 
