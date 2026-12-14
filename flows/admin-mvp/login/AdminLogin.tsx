@@ -348,6 +348,7 @@ export function AdminLogin() {
         headingId={HEADING}
         footer={view.footer}
         centred
+        single
         overlay={
           screen === "inbox" && arrived && sheet === null ? (
             <div className="login__notification">

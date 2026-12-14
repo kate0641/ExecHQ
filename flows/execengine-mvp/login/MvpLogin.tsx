@@ -547,8 +547,7 @@ export function MvpLogin() {
         compact={screen !== "sign-in"}
         stackOnTablet
         centred
-        // On web, one centred screen, not split, as Erik Lite's (styles/app.css, .erik-login).
-        className="erik-login"
+        single
         overlay={
           screen === "inbox" && arrived && sheet === null ? (
             <div className="login__notification">
