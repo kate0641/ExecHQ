@@ -1140,7 +1140,7 @@ button.link {
   padding: var(--space-card-padding);
 }
 
-/* Band: the title, small, with its icon at the left, in a light-blue band across the top of a
+/* Band: the title on the Subheading role (as the navy strip's), with its icon at the left, in a light-blue band across the top of a
    white card (14 Dec): a note from ExecEngine. The only light blue a card may carry; the card
    itself stays white. */
 .panel--band {
@@ -1160,10 +1160,11 @@ button.link {
   display: flex;
   align-items: center;
   gap: var(--space-2xs);
-  font-family: var(--type-caption-font);
-  font-size: var(--type-caption-size);
-  font-weight: var(--weight-semibold);
-  line-height: var(--type-caption-leading);
+  font-family: var(--type-subheading-font);
+  font-size: var(--type-subheading-size);
+  font-weight: var(--type-subheading-weight);
+  line-height: var(--type-subheading-leading);
+  letter-spacing: var(--type-subheading-tracking);
   color: var(--color-text-primary);
 }
 
