@@ -16617,7 +16617,7 @@ ul.ewr-tiles {
 /* The bars are the admin dashboard's (Active each week), its one chart style (14 Dec): a blue
    gradient from the top to the base, deeper for the day picked. */
 .ewr-bars__bar {
-  inline-size: var(--space-lg);
+  inline-size: var(--space-xl);  /* 32, half a day's column on the web (14 Dec) */
   min-block-size: var(--border-width-medium);
   border-radius: var(--radius-xs) var(--radius-xs) 0 0;
   background-image: linear-gradient(to bottom, var(--color-trend-week-top), var(--color-trend-week-base));
