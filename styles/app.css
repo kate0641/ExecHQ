@@ -705,7 +705,7 @@ button.link {
   padding: var(--space-3xs) var(--space-xs);
   border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-pill);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   color: var(--color-text-secondary);
   text-transform: uppercase;
   white-space: nowrap;
@@ -962,7 +962,7 @@ button.link {
 .toggle-group__options {
   display: inline-flex;
   padding: var(--space-3xs);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-sm);
   gap: var(--space-3xs);
@@ -1873,7 +1873,7 @@ button.link {
   width: 40px;
   height: 40px;
   border-radius: var(--radius-pill);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   color: var(--color-text-secondary);
 }
 
@@ -2062,7 +2062,7 @@ button.link {
 .spec-doc code {
   padding: 0 var(--space-2xs);
   border-radius: var(--radius-xs);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   font-size: 0.9em;
 }
 
@@ -2073,7 +2073,7 @@ button.link {
   padding: var(--space-md);
   overflow-x: auto;
   border-radius: var(--radius-sm);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   font-size: var(--text-xs);
   line-height: var(--leading-normal);
   color: var(--color-text-primary);
@@ -3095,7 +3095,7 @@ ul.concierge-suggest {
   gap: var(--space-sm);
   padding: var(--space-3xl) var(--space-lg);
   text-align: center;
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   border: var(--border-width-medium) dashed var(--color-border-strong);
   border-radius: var(--radius-lg);
 }
@@ -3311,7 +3311,7 @@ ul.concierge-suggest {
 
 .hub-pages thead th {
   border-top: 0;
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   font-family: var(--font-display);
   font-size: var(--text-xs);
   font-weight: var(--weight-bold);
@@ -3407,7 +3407,7 @@ ul.concierge-suggest {
   flex-direction: column;
   gap: var(--space-md);
   padding: var(--space-md);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-md);
 }
@@ -3641,7 +3641,7 @@ ul.concierge-suggest {
   align-items: flex-start;
   gap: var(--space-md);
   padding: var(--space-lg);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   border: var(--border-width-thin) solid var(--color-border-subtle);
   border-radius: var(--radius-sm);
 }
@@ -4064,7 +4064,7 @@ ul.concierge-suggest {
 .page-recipe__use {
   padding: 0 var(--space-2xs);
   border-radius: var(--radius-xs);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   font-size: var(--text-xs);
 }
 
@@ -4451,7 +4451,7 @@ ul.concierge-suggest {
   display: block;
   width: 100%;
   height: 72px;
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   border: var(--border-width-thin) solid var(--color-border-strong);
 }
 
@@ -5478,7 +5478,7 @@ ul.concierge-suggest {
 }
 
 .chat-composer:has(.chat-composer__field[aria-disabled="true"]) {
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
 }
 
 .chat-composer__field {
@@ -7521,7 +7521,7 @@ ul.baseline-list__rows {
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 50%;
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   font-weight: var(--weight-bold);
 }
 
@@ -7866,7 +7866,7 @@ ul.login__never {
   align-items: flex-start;
   gap: var(--space-xs);
   padding: var(--space-md);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
 }
@@ -13594,7 +13594,7 @@ ul.letter-archive__list {
   gap: var(--space-xs);
   padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius-card);
-  background: var(--color-surface-sunken);
+  background: var(--color-accent-subtle);
   font-size: var(--type-body-sm-size);
   line-height: var(--type-body-sm-leading);
   color: var(--color-text-secondary);
@@ -13677,7 +13677,7 @@ ul.letter-archive__list {
   gap: var(--space-xs);
   padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius-sm);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
 }
 
 .letter__hidden > svg {
@@ -14446,7 +14446,7 @@ ul.letter-archive__list {
 .lite-bar__menu:hover,
 .lite-bar__menu.is-hover,
 .lite-menu__close:hover {
-  background-color: var(--color-surface-feature);
+  background-color: var(--color-surface-hover);
 }
 
 .lite-bar__menu:focus-visible,
@@ -14547,11 +14547,11 @@ ul.letter-archive__list {
 
 .lite-menu__link:hover,
 .lite-menu__link.is-hover {
-  background-color: var(--color-surface-feature);
+  background-color: var(--color-surface-hover);
 }
 
 .lite-menu__link[aria-current="page"] {
-  background-color: var(--color-surface-feature);
+  background-color: var(--color-surface-hover);
   box-shadow: inset var(--border-width-thick) 0 0 var(--color-focus);
 }
 
@@ -16146,7 +16146,7 @@ ul.elib__list {
   inline-size: var(--button-target);
   block-size: var(--button-target);
   border-radius: var(--radius-pill);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   color: var(--color-text-primary);
 }
 
@@ -16593,7 +16593,7 @@ ul.ewr-tiles {
 .ewr-bars__col:hover,
 .ewr-bars__col.is-hover,
 .ewr-bars__col[aria-pressed="true"] {
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
 }
 
 .ewr-bars__col[aria-pressed="true"] {

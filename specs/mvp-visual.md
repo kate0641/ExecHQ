@@ -190,10 +190,13 @@ Stone also has 75 (#fbfaf7, the page) and 250 (#d7d4ce, borders). White is #ffff
 | --- | --- | --- |
 | The page | `--color-surface` | Stone 75 |
 | Cards, fields, menus, lists, pop-ups | `--color-surface-raised` | White |
-| Wells, inset areas and hover | `--color-surface-sunken`, `--color-surface-hover` | Blue 100 |
+| Hover | `--color-surface-hover` | Blue 100 |
+| Small accents only: badges, toggles, icon circles, avatars, a chart's picked column | `--color-accent-subtle` | Blue 100 |
 | Pressed and selected | `--color-surface-active`, `--color-surface-selected` | Blue 200 |
 | Dark surfaces: the top of Home, the login page | `--color-surface-inverse` (hover `-inverse-hover`, deepest `-inverse-deep`) | Navy (blue 800), hover blue 700, deepest blue 900 |
 | Quiet fills, such as a grey chip | `--color-surface-quiet` (hover `-quiet-hover`) | Stone 200, hover stone 250 |
+
+**Retired: light-blue cards and panels.** Never use light blue (Blue 100 or Blue 200) as the background of a card, panel or callout on the stone page; it vibrates against the stone. Cards are white (`--color-surface-raised`) with the stone edge, or navy. Light blue stays for buttons, hover and selected states, and the small accents above.
 | Disabled: off, never tappable | `--color-surface-disabled` | Stone 200 |
 | Her own things (Core Strengths and the rest) | `--color-surface-her-band`, text `--color-text-on-her-band`, edge `--color-border-her-band` | Green 200, text green 800, edge green 400 |
 | The scrim behind a pop-up | `--color-overlay` | Blue 900 at 48% |
@@ -517,8 +520,8 @@ Beside the shared spec. What frames every signed-in page.
 
 | Area | What's in it | Components | Tokens |
 | --- | --- | --- | --- |
-| Menu bar | The menu button, the logo, her initials; it tucks away as she scrolls down and comes back as she scrolls up | MenuBar | `--color-device-screen`, 1px `--color-border-subtle` under it; 56px tall; menu button 48px round, hover `--color-surface-feature`; initials 32px round on `--color-surface-inverse`, 12px semibold display face, ringed when Profile is open |
-| Menu | A panel from the left over a dark scrim: the logo and ×, then the six pages | MenuDrawer | Scrim `--color-overlay`; panel up to 20rem (82% of the screen), `--color-surface-raised`, `--shadow-lg`; links 16px semibold, padding 12px, `--radius-sm`; the current page `--color-surface-feature` with a 3px `--color-focus` bar at its left |
+| Menu bar | The menu button, the logo, her initials; it tucks away as she scrolls down and comes back as she scrolls up | MenuBar | `--color-device-screen`, 1px `--color-border-subtle` under it; 56px tall; menu button 48px round, hover `--color-surface-hover`; initials 32px round on `--color-surface-inverse`, 12px semibold display face, ringed when Profile is open |
+| Menu | A panel from the left over a dark scrim: the logo and ×, then the six pages | MenuDrawer | Scrim `--color-overlay`; panel up to 20rem (82% of the screen), `--color-surface-raised`, `--shadow-lg`; links 16px semibold, padding 12px, `--radius-sm`; the current page `--color-surface-hover` with a 3px `--color-focus` bar at its left |
 | Success bar | Flies in at the top after a save, with a tick and × | SuccessToast | `--color-toast-success-surface`, text `--color-toast-success-text`, `--radius-card`, `--shadow-lg`; 12px from the top, at most 28rem; text 14px |
 
 **Desktop**
@@ -721,7 +724,7 @@ Beside the Content Library spec.
 | Header | The title, a line saying how much is in it, then Make something new (primary) and Add your own (secondary) side by side. No navy band. | Page markup, Button | Title `--type-title-*`; `--space-before-actions` (24px) above the buttons |
 | Search | A field with a magnifying glass | Page markup, Icon | Field styles as Input |
 | Filters | All, then one tab per kind of thing | LibraryTabs |  |
-| Rows | Each a white card: an icon in a disc, an eyebrow, the title, two lines of description, and a Log button where it applies | Page markup, Disc, Button | `--color-surface-raised`, `--radius-card`, padding 12px, 12px between parts; icon disc `--color-surface-sunken`; title display face 16px; description 14px, cut at two lines; 12px between rows |
+| Rows | Each a white card: an icon in a disc, an eyebrow, the title, two lines of description, and a Log button where it applies | Page markup, Disc, Button | `--color-surface-raised`, `--radius-card`, padding 12px, 12px between parts; icon disc `--color-accent-subtle`; title display face 16px; description 14px, cut at two lines; 12px between rows |
 | An opened item | Full screen: bar, title, the item, and a foot with Remove from Library as a link. A draft also shows Mark as submitted and its versions; her own file or link can be renamed. Removing asks first. | Sheet (full), VersionHistory, Button, ConfirmDialog | Title 22px; the draft on the same white card as the Workshop's; 24px above the versions; 16px between the foot's actions |
 | Add your own | A sheet rising from the foot: file or link, the file or link itself, then name, tags and note, then Cancel and Add to library | Sheet, ToggleGroup, Button, Input, StepActions | `--color-surface`, top corners `--radius-xl`, `--shadow-lg`; heading 22px; 16px between fields |
 

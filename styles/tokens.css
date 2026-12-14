@@ -86,7 +86,9 @@
   --color-canvas: var(--brand-stone-75);          /* behind the device frame */
   --color-surface: var(--brand-stone-75);     /* default page surface */
   --color-surface-raised: var(--brand-white);  /* cards and fields above the page */
-  --color-surface-sunken: var(--brand-blue-100);  /* wells and inset areas */
+  /* Light blue for small accents only: badges, toggles, icon circles, avatars, a chart's picked
+     column. Never a card, panel or callout background; light-blue panels on stone are retired. */
+  --color-accent-subtle: var(--brand-blue-100);
   --color-surface-inverse: var(--brand-blue-800);
   --color-surface-inverse-hover: var(--brand-blue-700);
   --color-surface-inverse-deep: var(--brand-blue-900);
@@ -99,7 +101,6 @@
   --color-surface-quiet: var(--brand-stone-200);
   --color-surface-quiet-hover: var(--brand-stone-250);
   --color-surface-selected: var(--brand-blue-200);
-  --color-surface-feature: var(--brand-blue-100);
   --color-surface-her-band: var(--brand-green-200);
   /* Where a feed card's picture goes, tinted by what it is until it has one. */
   --color-image-event: var(--brand-blue-200);
