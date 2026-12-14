@@ -4,7 +4,7 @@ import { SEED_DRAFTS, SEED_SAVED } from "@/flows/execengine-mvp/phone/library/li
 import { DEADLINE_SEED, LOG_SEED, type Day } from "@/flows/execengine-mvp/phone/home/home-days";
 
 /**
- * What ExecEngine MVP keeps between visits, on the phone and the desktop alike: Erik Lite's Home
+ * What ExecEngine MVP keeps between visits, on the phone and the desktop alike: the Lite experiment's Home
  * record, which the desktop's sections now read and write too. Upcoming (the pitches she saved
  * with a deadline, and whether she has sent each), what she saved to her Library, and her logs of
  * how things went, kept with each piece for the Library to show. In this browser only. Picking a

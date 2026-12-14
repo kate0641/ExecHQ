@@ -7,7 +7,7 @@
  * personal email, first and last name, an optional current title, the selected
  * plan, notification settings, and the organization she
  * belongs to, if any. There is no employer or company field, by
- * rule. The current title was added on 2026-09-29 (Kate); like the rest, only
+ * rule. The current title was added on 2026-09-29; like the rest, only
  * she sees it.
  */
 
@@ -43,8 +43,8 @@ export interface Account {
    *  "leading a team". Written by hand in the
    *  prototype; the product needs a way to make it from her words. */
   towardShort?: string;
-  /** The same direction after "How ready do you feel to": "lead a team" (Homepage 4b's weekly check-in, Kate,
-   *  2026-10-26). Written by hand, like towardShort. */
+  /** The same direction after "How ready do you feel to": "lead a team" (Homepage 4b's weekly check-in).
+   *  Written by hand, like towardShort. */
   towardVerb?: string;
   plan: {
     id: string;

@@ -9,7 +9,7 @@ export const selectStates = defineComponentStates({
   status: "draft",
   flows: ["execengine-mvp"],
   description:
-    "A drop-down of choices on the platform's own select, dressed as the text field. First used for the Pitch Builder's theme, tone, format and audience in Growth Advisor (Eric 12/2).",
+    "A drop-down of choices on the platform's own select, dressed as the text field. First used for the Pitch Builder's theme, tone, format and audience in Growth Advisor (the 12/2 direction).",
   component: Select,
   notApplicable: {
     active: "A select has no pressed state; focus covers it.",

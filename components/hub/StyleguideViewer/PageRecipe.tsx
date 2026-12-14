@@ -313,7 +313,7 @@ const RULES: { title: string; note: string; rules: Rule[] }[] = [
       },
       {
         rule: "The product's places are one row of icon tiles, all six in view, the one she is on in navy. While she chats the row stays put above the conversation.",
-        why: "Destinations stay in reach while chatting. Kate's icon row was kept over text tabs.",
+        why: "Destinations stay in reach while chatting. The icon row was kept over text tabs.",
         from: "Navigation",
         uses: ["--color-surface-inverse"],
       },
@@ -388,7 +388,7 @@ const PAGES: { page: string; date: string; added: string[] }[] = [
       "Chat streamlined: slim header, 28px between messages, full-pill field, replies at the left.",
       "On the phone, New chat and close sit in the sheet's top corners with no header row.",
       "Say a thing once: a label is dropped when something above already says it (the advisor's name above each of his messages, under the panel's header).",
-      "The places stay Kate's row of icon tiles, pinned above the chat (2026-10-09); text tabs were tried and set aside.",
+      "The places stay a row of icon tiles, pinned above the chat (2026-10-09); text tabs were tried and set aside.",
     ],
   },
   {

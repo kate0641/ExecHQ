@@ -3,7 +3,7 @@ import { conceptHref } from "@/lib/manifest";
 
 /**
  * ExecEngine MVP's sections: Home, where she lands, then the Main Hub's five, the Growth Advisor
- * as Erik's Workshop. One page holds them all, picked by `?tab=`, so a link can open any of them
+ * as the Workshop. One page holds them all, picked by `?tab=`, so a link can open any of them
  * on the phone or the desktop alike. Profile is reached from her initials at the top right, not
  * from the rail or the menu's list.
  */

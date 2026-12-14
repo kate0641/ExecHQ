@@ -200,8 +200,8 @@ const softCase = (text: string) => (/^[A-Z][a-z]/.test(text) ? lowerFirst(text) 
 export const DIRECTION_MORE_C3: PromptedDirection[] = [
   { id: "bigger-org", label: "Lead a bigger organization", text: "Lead a bigger organization", blurb: "A larger remit than the one you have now.", need: "positioning" },
   { id: "weigh-more", label: "Carry more weight where I am", text: "Carry more weight where I am", blurb: "More say where you already are, without moving to get it.", need: "influence" },
-  // "Get out of where I am" was here: removed, ExecEngine doesn't steer anyone out of their company (Kate, 2026-11-12).
-  // Shown with the first five in Concept 3 (Kate, 2026-11-12), worded as she'd say it.
+  // "Get out of where I am" was here: removed, ExecEngine doesn't steer anyone out of their company.
+  // Shown with the first five in Concept 3, worded as she'd say it.
   { id: "unsure", label: "I\u2019m not sure yet", text: "I do not know yet", blurb: "A ceiling you can feel but cannot put a title to.", need: "exploration" },
 ];
 
@@ -458,7 +458,7 @@ export const REFINEMENT_BY_NEED: Record<DirectionNeed, TailoredQuestion[]> = {
     },
   ],
   influence: [
-    // Meatier (Kate, 2026-11-12): a real decision, coming up, and who makes it; one answer each.
+    // Meatier: a real decision, coming up, and who makes it; one answer each.
     {
       id: "influence-where",
       question: "Which decision in the next few months do you most want a say in?",
@@ -473,7 +473,7 @@ export const REFINEMENT_BY_NEED: Record<DirectionNeed, TailoredQuestion[]> = {
       options: opts("My boss, and they know it well", "My boss, but they undersell me", "My boss\u2019s boss, who barely knows me", "A group of execs I rarely see", "I don\u2019t know who decides").map(withHeard("Your boss decides, and knows your work well, so the job is making the case together.", "Your boss decides but undersells you, so the plan starts with what they say about you.", "Your boss\u2019s boss decides and barely knows you, so being seen one level up comes first.", "A group of execs decides, and you rarely see them, so getting in front of them comes first.", "You don\u2019t know who decides, so finding that out comes first.")),
       more: opts("The CEO", "Finance", "A peer who sees me as a rival", "HR and talent").map(withHeard("The CEO decides, so getting in front of them comes first.", "Finance decides, so the case has to be made in their terms.", "A peer who sees you as a rival is in the way, so the plan builds support around them.", "HR and talent decide, so your case has to fit how they place people.")),
     },
-    // "What\u2019s holding you back?" was asked here, before the plan: dropped (Kate, 2026-11-12).
+    // "What\u2019s holding you back?" was asked here, before the plan: dropped.
 
   ],
   visibility: [
@@ -698,8 +698,8 @@ export interface PlanTemplate {
   /** The open end after the last stage: the plan keeps going. */
   after?: string;
   bestFor: string;
-  /** Signs she can see herself in, shown when the plan opens on the plans page (Kate, 2026-11-13).
-   *  From the brief's situation and constraints, in her words. Draft for Eric's sign-off. */
+  /** Signs she can see herself in, shown when the plan opens on the plans page.
+   *  From the brief's situation and constraints, in her words. Draft, awaiting sign-off. */
   pickIf?: string[];
   /** What she comes away with, after the signs: the brief's desired outcome, in her words. */
   comeAway?: string;
@@ -945,7 +945,7 @@ export const PLAN_TEMPLATES: PlanTemplate[] = [
     id: "explore",
     name: "Find your next direction",
     formalName: "Explore and clarify a next direction",
-    // A move within her company, not out of it (Kate, 2026-11-12).
+    // A move within her company, not out of it.
     bestFor: "You want a different role here, or aren\u2019t sure yet which.",
     pickIf: [
       "You feel stuck or restless, but can\u2019t name what\u2019s next.",
@@ -1011,7 +1011,7 @@ const NEED_TO_PLAN: Record<DirectionNeed, string> = {
   exploration: "explore",
 };
 
-/** A plan she picked herself (Kate, 2026-11-13): its own questions, in their own order, the first
+/** A plan she picked herself: its own questions, in their own order, the first
  *  of which sets her goal where the plan has one to ask. */
 export function questionsForPlan(planId: string): TailoredQuestion[] {
   const need = (Object.keys(NEED_TO_PLAN) as DirectionNeed[]).find((n) => NEED_TO_PLAN[n] === planId) ?? "positioning";
@@ -2104,7 +2104,7 @@ export const CHAT_C2 = {
   },
 } as const;
 
-/** The first visit to Home, after onboarding (Kate, 2026-11-12): three stops, then she can type. */
+/** The first visit to Home, after onboarding: three stops, then she can type. */
 export const TOUR_COPY = {
   label: "A quick tour",
   counter: (at: number, of: number) => `${at} of ${of}`,
@@ -2157,13 +2157,13 @@ export const GUIDE_C3 = {
     lede: "Built exclusively around your goals, your ambitions and your path forward.",
     quote: "Part executive coach, part advisor, part confidant.",
     cta: "Get started",
-    /** The front door has both ways in (Kate, 2026-11-13): Login's "New to ExecEngine? Start here",
+    /** The front door has both ways in: Login's "New to ExecEngine? Start here",
      *  the other way round. */
     haveAccount: "Already have an account?",
     logIn: "Log in",
   },
   /** What ExecEngine is: three statements, the Playbook's tools by name and
-   *  privacy in a line, built in one idea at a time (Kate, 2026-11-12; was a
+   *  privacy in a line, built in one idea at a time (was a
    *  heading, a line, three explained points and a privacy box, about 120
    *  words). 52 words, the line under the heading included. */
   about: {
@@ -2187,7 +2187,7 @@ export const GUIDE_C3 = {
     privacy: "Private. For your eyes only.",
     cta: "Continue",
   },
-  /** A personal email, then the invite code, both required (Kate, 2026-11-12): everyone has a code,
+  /** A personal email, then the invite code, both required: everyone has a code,
    *  so "I don't have a code" is gone, and the reason for a personal address sits under its field,
    *  where the drawer can't cover it. The line and "Why this matters" were cut: the drawer hid them. */
   account: {
@@ -2204,7 +2204,7 @@ export const GUIDE_C3 = {
     pickerLede: (name: string) =>
       `In the product, ${name}\u2019s own window opens here. This stands in for it.`,
   },
-  /** Where she is now, asked before where she wants to go (Kate, 2026-11-12): her situation at work,
+  /** Where she is now, asked before where she wants to go: her situation at work,
    *  as many as are true, with Other for her own words in place of more options. 25 words. */
   today: {
     kicker: "Where you are",
@@ -2294,7 +2294,7 @@ export const GUIDE_C3 = {
     title: "Let\u2019s start with what matters most right now",
     lede: "Choose a starting point. You can change or adjust it at any time.",
     cta: "Use this plan",
-    /** Over the signs, when a plan opens (Kate, 2026-11-13). */
+    /** Over the signs, when a plan opens. */
     signs: "Pick this if",
     /** A link at the foot of the list, not a button pinned to the page. */
     unsure: "I can\u2019t decide",
@@ -2403,7 +2403,7 @@ export const GUIDE_C3 = {
       why: "The people who decide your next role can only back what they know you want.",
     },
   },
-  /** The plan, one page, as a path (Kate, 2026-11-12): where she is, this week's step as the Plan
+  /** The plan, one page, as a path: where she is, this week's step as the Plan
    *  page's move card, three stages each with a sign it's working, and her goal at the end. */
   plan: {
     /** The plan's name is the heading: "Your plan: Step Up". Her goal ends the stages ahead. */
@@ -2543,7 +2543,7 @@ export const GUIDE_C3 = {
     },
     cta: "Continue",
   },
-  /** The end of onboarding, right after the plan (Kate, 2026-11-12): this week's step, and two equal ways
+  /** The end of onboarding, right after the plan: this week's step, and two equal ways
    *  on. The story and its first draft are the plan's first step, done now or later, not setup. */
 
 } as const;
@@ -2618,7 +2618,7 @@ export function recommendationReasonC3(
   return where;
 }
 
-/** Where she is today, as the Recommendation's reason opens with it (Kate, 2026-11-12):
+/** Where she is today, as the Recommendation's reason opens with it:
  *  "Today, you\u2019re new in your role and going through a restructure or merger." Her own
  *  words under Other are quoted as she wrote them. Empty when she gave none. */
 const TODAY_HEARD: Record<string, string> = {

@@ -120,7 +120,7 @@ export interface PageSpec {
  *  both MVPs, since it covers the member pages and the admin's. */
 const VISUAL_SPEC: PageSpec = { slug: "mvp-visual", name: "Visual spec", title: "ExecEngine MVP: visual spec" };
 
-/** The pages to review now, one row each in one table (option C, Kate 3 Dec): the page's name as its
+/** The pages to review now, one row each in one table (option C): the page's name as its
  *  link, one line on what it is, its status and its interaction spec. Grouped as the ExecEngine MVP,
  *  then the Admin Dashboard MVP. Each row names a concept in the manifest; its status and link
  *  come from there. `specs` are its interaction specs for engineering, one per part of the page,
@@ -135,7 +135,7 @@ export const CURRENT_PAGES: readonly {
     rows: [
       { flow: "execengine-mvp", concept: "home",
         name: "ExecEngine MVP",
-        line: "The Main Hub on the desktop and Erik Lite on the tablet and phone, as one product.",
+        line: "The Main Hub on the desktop and the Lite experiment on the tablet and phone, as one product.",
         specs: [
           { slug: "mvp-shared", name: "Shared behaviour and navigation" },
           { slug: "mvp-home", name: "Home" },
@@ -150,7 +150,7 @@ export const CURRENT_PAGES: readonly {
           VISUAL_SPEC,
         ],
       },
-      { flow: "execengine-mvp", concept: "onboarding", name: "Onboarding", line: "Erik\u2019s onboarding: Welcome, Account, then her north star. Ends on Home.", specs: [{ slug: "mvp-onboarding", name: "Onboarding" }] },
+      { flow: "execengine-mvp", concept: "onboarding", name: "Onboarding", line: "The Lite experiment\u2019s onboarding: Welcome, Account, then her north star. Ends on Home.", specs: [{ slug: "mvp-onboarding", name: "Onboarding" }] },
       { flow: "execengine-mvp", concept: "login", name: "Login", line: "How a member gets back in: emailed code, Google or Apple.", specs: [{ slug: "mvp-login", name: "Login" }] },
     ],
   },

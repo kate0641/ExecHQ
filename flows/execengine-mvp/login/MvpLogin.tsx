@@ -38,7 +38,7 @@ import {
 
 /**
  * ExecEngine MVP, the login: how a member who already has an account gets back in. A copy of
- * Erik Lite's Login (itself Login Concept 1 — Open page, one centred screen on web), brought back
+ * the Lite experiment's Login (itself Login Concept 1 — Open page, one centred screen on web), brought back
  * for the MVP; the original stays archived as it was.
  *
  * The same welcome as the start of onboarding: a dark panel with the wordmark,

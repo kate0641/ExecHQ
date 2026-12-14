@@ -1,6 +1,6 @@
 /**
  * Which state the box at the top of Insights & Opportunities shows, picked by the reviewer in the
- * dock (Kate 3 Dec). Six states: her first visit, where it explains ExecEngine; then a day led by a
+ * dock. Six states: her first visit, where it explains ExecEngine; then a day led by a
  * deadline, a win to add, her weekly check-in, or nothing urgent; and caught up, once she has done
  * everything. The box can't be closed.
  *

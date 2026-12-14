@@ -56,8 +56,8 @@ export const TOOLS: Record<ArtifactKind, ToolUseCase> = {
     when: "Make one for each moment that introduces you: a promotion conversation, a new boss, a conference program. Each is kept in your library, ready to build again.",
     needs: ["A few recent accomplishments, if you want them in"],
     planStepId: "bio",
-    // Like the other three: she can start a new one for each use (Kate,
-    // 28 Oct), so it starts one rather than building out the one.
+    // Like the other three: she can start a new one for each use,
+    // so it starts one rather than building out the one.
     start: "Start a positioning statement",
   },
   pitch: {
@@ -78,7 +78,7 @@ export const TOOLS: Record<ArtifactKind, ToolUseCase> = {
     makes: "A one-page brief for a moment that matters: what you want from it, what you will say, what they will ask.",
     // Says what the brief holds, and fits one line on a phone at the
     // caption size (designer, 28 Oct; was "One page before a moment that
-    // matters"). For Kate to confirm.
+    // matters"). To be confirmed.
     short: "Your case, talk track and follow-up",
     when: "Use it a day or two before a review, a negotiation or a hard conversation.",
     needs: ["What the moment is, and when", "What you want to come out of it"],
@@ -555,7 +555,7 @@ export const USE_COPY = {
    *  the Situation Brief, bios and long-form articles (brief's proposed answer). */
   exportable: {
     positioning: true,
-    // Kate, 13 Oct: the pitch exports too.
+    // The pitch exports too.
     pitch: true,
     "situation-brief": true,
     "thought-leadership": false,

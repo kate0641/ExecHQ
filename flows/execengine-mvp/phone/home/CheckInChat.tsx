@@ -20,8 +20,8 @@ import { useSignalNumbers } from "@/flows/execengine-mvp/desktop/signal-numbers"
 import { SIGNAL_DATA_COPY } from "@/mock/desktop";
 
 /**
- * Erik Lite's weekly check-in, from Your Next Moves on Home. A chat, in the drawer
- * the advisor uses elsewhere. ExecEngine says back her Positioning Statement, then asks Eric's four
+ * The weekly check-in, from Your Next Moves on Home. A chat, in the drawer
+ * the advisor uses elsewhere. ExecEngine says back her Positioning Statement, then asks the four
  * questions, the ones I can't decide asks in onboarding, each with its example. Anything she has
  * answered before comes back as she said it: does she still feel aligned, or has
  * something changed. Then the quick ones (her

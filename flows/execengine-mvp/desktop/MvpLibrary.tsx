@@ -23,7 +23,7 @@ const COPY = {
 };
 
 /**
- * The Content Library on the desktop: the Main Hub's reading pane, with Erik Lite's states as its
+ * The Content Library on the desktop: the Main Hub's reading pane, with the Lite experiment's states as its
  * tabs, since they say what to do next. All, Drafts (what she kept in the Workshop), Awaiting
  * Feedback (with Log what happened), Logged, Saved and Yours. The list at the left, with search;
  * the one she picks reads in full at the right, with what she can do with it. The phone shows the

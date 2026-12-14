@@ -18,7 +18,7 @@ const ALL_DIRECTIONS = [...FIRST_DIRECTIONS, ...MORE_DIRECTIONS];
 /**
  * ExecEngine Lite: I can't decide, go deeper. The advisor opens in a drawer, the
  * way the navigation's Ask or go does (a sheet on the phone, a card on tablet and web), and asks
- * Eric's questions one at a time. She answers in her own words or taps an answer. From what she
+ * the four deeper questions one at a time. She answers in her own words or taps an answer. From what she
  * says it suggests a direction; Use this closes it and builds her Positioning Statement from that direction.
  *
  * The same drawer sharpens her north star once it is said (step 6): it asks what she
@@ -30,7 +30,7 @@ export interface AgentQuestion {
   ask: string;
   /** ExecEngine's reply to her answer, before the next question: what it hears, and why it matters. */
   react?: (answer: string) => string;
-  /** Erik Lite: every question is open. ExecEngine gives this example
+  /** Lite experiment: every question is open. ExecEngine gives this example
    *  after asking, and she answers in her own words or skips. */
   example?: string;
 }
@@ -47,7 +47,7 @@ export type AgentMode = "direction" | "sharpen";
 const COUNT = ["", "One question", "Two questions", "Three questions", "Four questions", "Five questions"];
 
 /** A line of the conversation. A statement is her north star, shown as a card in the thread. */
-/** Erik Lite: a question, with its example under it, no box. */
+/** Lite experiment: a question, with its example under it, no box. */
 type Asked = { ask: string; example?: string };
 type Message = { id: number; from: "you" | "advisor"; text: string; statement?: boolean; question?: Asked };
 type Line = string | { statement: string } | { question: Asked };
@@ -93,7 +93,7 @@ const SUCCESS_POINTS: Record<string, string> = {
   "Moved to another part of the company": "Make a move within my company",
 };
 
-/** Erik Lite: her own words, read for where they point, first match wins. Every one is a
+/** Lite experiment: her own words, read for where they point, first match wins. Every one is a
  *  direction on the page, so it reads like a tapped one. */
 const WORDS_POINT: [RegExp, string][] = [
   [/\b(keynote|speak|speaker|conference|content|thought leader|engagement|audience|publish|known for)/i, "Become a thought leader"],

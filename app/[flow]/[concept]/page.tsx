@@ -79,7 +79,7 @@ export default async function ConceptPage({
       <AppChrome flow={flow} navConcept={navConcept} nav={nav}>
         {Built}
         {match.flow.experimental ? <LinkGuard /> : null}
-        {/* Lite's navigation is a menu at the top of the page (Kate, 2026-12-02). */}
+        {/* Lite's navigation is a menu at the top of the page. */}
         {match.flow.slug === "lite" && nav ? <LiteMenu destinations={nav} currentFlow={flow.navAs ?? flow.slug} /> : null}
         {match.flow.slug === "erik-lite" && nav ? <ArchivedLiteMenu destinations={nav} currentFlow={flow.navAs ?? flow.slug} /> : null}
       </AppChrome>

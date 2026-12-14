@@ -26,10 +26,10 @@ const ME = "Profile and settings";
 type Sent = PresenceGo | { tab: "presence" | "library" };
 
 /**
- * ExecEngine MVP on the desktop: the Main Hub's rail, with Home first, Erik Lite's
+ * ExecEngine MVP on the desktop: the Main Hub's rail, with Home first, the Lite experiment's
  * Home, where she lands, under a top bar as on the phone: the logo at the left, so the menu
  * opens under it and is open when she arrives, and Profile as her initials at the right. The section
- * is named in the address (`?tab=`), so Erik's links between sections work here too. What she
+ * is named in the address (`?tab=`), so the links between sections work here too. What she
  * saves, adds and puts on her deadlines is kept in the MVP's one store, which the phone reads too.
  */
 export function DesktopFrame() {
@@ -118,7 +118,7 @@ export function DesktopFrame() {
         ) : section.id === "presence" ? (
           <PresenceTab headingId="desk-panel-heading" onGo={go} openWin={addWin} onOpenedWin={() => setAddWin(null)} />
         ) : section.id === "workshop" ? (
-          // Erik Lite's Workshop, at every size.
+          // The Lite experiment's Workshop, at every size.
           <div className="mvp-desk__workshop">
             <Workshop key={`${params.get("target")}-${params.get("opp")}-${params.get("draft")}`} />
           </div>

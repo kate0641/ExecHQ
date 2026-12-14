@@ -40,7 +40,7 @@ import { OpportunityCard, OpportunityTakeover } from "./OpportunityCard";
 import { Disc } from "@/components/primitives/Disc";
 
 /**
- * ExecEngine MVP's Home, Erik Lite's: mobile first, and where she lands after onboarding. A greeting,
+ * ExecEngine MVP's Home, from the Lite experiment: mobile first, and where she lands after onboarding. A greeting,
  * the insight of the day, and Your Next Moves, four cards in a carousel she swipes through (two by two on the desktop). The
  * reviewer picks Day 1, 3, 7 or 20 from the bar at the top of the window. Picking Day 1 starts
  * her check-ins again, so Day 7 can be seen after a fresh Day 1.

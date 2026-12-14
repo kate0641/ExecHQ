@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 import { PRESENCE_PROFILE as P } from "@/mock/desktop";
 
 /**
- * Erik Lite's weekly check-in, as the system keeps it: her answers to the four
+ * The weekly check-in, as the system keeps it: her answers to the four
  * questions, how she rated her career and ExecEngine, the best thing she did that week, and anything she said. In
  * the product it guides her next week of moves; here it is kept in this browser, so the check-in
  * on Day 7 can go back over what she said on Day 1.

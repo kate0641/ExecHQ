@@ -11,7 +11,7 @@ export const gameplanWelcomeStates = defineComponentStates({
   status: "draft",
   flows: ["execengine-mvp"],
   description:
-    "What ExecEngine is, in Eric's words: the headline, what it helps with, the four parts of her gameplan one line each, the closing line in the serif, and one button to begin. On the MVP's Home it opens in a modal on Day 1, the first time she arrives, and closing it keeps it closed.",
+    "What ExecEngine is, in the product's own words: the headline, what it helps with, the four parts of her gameplan one line each, the closing line in the serif, and one button to begin. On the MVP's Home it opens in a modal on Day 1, the first time she arrives, and closing it keeps it closed.",
   component: GameplanWelcome,
   notApplicable: {
     disabled: "Getting started is always open to her.",

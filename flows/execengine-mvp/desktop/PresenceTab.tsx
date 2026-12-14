@@ -87,7 +87,7 @@ const TAG_LINK = "(opens in your Content Library)";
 /** How long the prototype takes to "read" what she shared. */
 const READ_MS = 1600;
 
-/** The box across the top of Presence: her Positioning Statement, as Erik Lite names it. */
+/** The box across the top of Presence: her Positioning Statement. */
 const STATEMENT = "Your Positioning Statement";
 
 export type PresenceGo = (typeof SIGNAL_SOURCES)[number]["goTo"];
@@ -628,7 +628,7 @@ function PresenceTabInner({
     >
       {id === "strengths" ? (
         // Words in a line, not chips: nothing here is tapped (Edit changes them). Removable skill
-        // pills (LinkedIn-style) are noted for Kate as a future library component.
+        // pills (LinkedIn-style) are noted as a future library component.
         <p className="who-box__strengths">{who.strengths.join(" · ")}</p>
       ) : id === "impact" ? (
         <ul className="who-box__proofs">
