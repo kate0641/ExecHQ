@@ -1,7 +1,8 @@
 import { Icon, type IconName } from "@/components/primitives/Icon";
 
 export type DiscTone = "primary" | "secondary";
-/** md: 40 with a 20 icon (the nav's). sm: 32 with a 16 icon. */
+/** md: 40 (the nav's). sm: 32. Both carry a 20 icon, so a glyph that fills little of its box (the star)
+ *  still fills the smaller disc. */
 export type DiscSize = "md" | "sm";
 
 export interface DiscProps {
@@ -31,7 +32,7 @@ export function Disc({ tone = "secondary", icon, count, size, className }: DiscP
     <span className={classes}>{count}</span>
   ) : (
     <span className={classes} aria-hidden="true">
-      {icon ? <Icon name={icon} size={step === "md" ? 20 : 16} /> : null}
+      {icon ? <Icon name={icon} size={20} /> : null}
     </span>
   );
 }

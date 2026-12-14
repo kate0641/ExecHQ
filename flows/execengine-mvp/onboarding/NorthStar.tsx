@@ -16,6 +16,7 @@ import { POSITIONING_MOMENT_MS, PositioningMoment } from "./PositioningMoment";
 import { readFor, sharpenedFor } from "./north-read";
 import { saveProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
 import { ONBOARDING_VOICE } from "@/mock/eric";
+import { Disc } from "@/components/primitives/Disc";
 
 /**
  * ExecEngine Lite: Your north star. The first thing she does after her account:
@@ -128,12 +129,13 @@ function StageNav({
  *  Statement, in place of two dots on a straight line. The intro shows it still: the start, the
  *  trail and the X. Where you are now pulses the start. Where you want to go draws the trail from
  *  the start, then pulses the X. Drawn at this size; the SVG scales with the header. */
-const TRAIL_W = 240;
+const TRAIL_W = 288;
 const TRAIL_H = 56;
-const TRAIL_PATH = "M10 44 C40 46 44 22 78 22 S118 40 140 30 S176 8 222 12";
-const TRAIL_START = { x: 10, y: 44 };
-const TRAIL_END = { x: 222, y: 12 };
-const TRAIL_ARM = 6;
+const TRAIL_PATH = "M6.25 44 C47 46 52 22 94 22 S144 40 171 30 S215 8 272 12";
+// The pin's outer edge (3.75 in from its point, with its stroke) sits on the column's left edge.
+const TRAIL_START = { x: 6.25, y: 44 };
+// The goal's circle (32) ends flush with the map's right edge.
+const TRAIL_END = { x: 272, y: 12 };
 
 function TrailMap({ stage }: { stage: Stage }) {
   const mask = `trail-map-${useId().replace(/:/g, "")}`;
@@ -146,12 +148,16 @@ function TrailMap({ stage }: { stage: Stage }) {
       </defs>
       <path className="trail-map__trail" d={TRAIL_PATH} mask={`url(#${mask})`} />
       <circle className="trail-map__pulse trail-map__pulse--start" cx={TRAIL_START.x} cy={TRAIL_START.y} r={5} />
-      <circle className="trail-map__start" cx={TRAIL_START.x} cy={TRAIL_START.y} r={5} />
-      <circle className="trail-map__pulse trail-map__pulse--end" cx={TRAIL_END.x} cy={TRAIL_END.y} r={8} />
-      <g className="trail-map__x">
-        <line x1={TRAIL_END.x - TRAIL_ARM} y1={TRAIL_END.y - TRAIL_ARM} x2={TRAIL_END.x + TRAIL_ARM} y2={TRAIL_END.y + TRAIL_ARM} />
-        <line x1={TRAIL_END.x + TRAIL_ARM} y1={TRAIL_END.y - TRAIL_ARM} x2={TRAIL_END.x - TRAIL_ARM} y2={TRAIL_END.y + TRAIL_ARM} />
+      {/* Where she is: the library's pin, dropped with its point on the trail's start (the icon's
+          point sits at 10, 17.5 in its 20 box). */}
+      <g className="trail-map__pin" transform={`translate(${TRAIL_START.x - 10} ${TRAIL_START.y - 17.5})`}>
+        <Icon name="pin" size={20} />
       </g>
+      <circle className="trail-map__pulse trail-map__pulse--end" cx={TRAIL_END.x} cy={TRAIL_END.y} r={8} />
+      {/* Where she is going: the star in the secondary Disc, centred on the trail's end. */}
+      <foreignObject className="trail-map__goal" x={TRAIL_END.x - 16} y={TRAIL_END.y - 16} width={32} height={32}>
+        <Disc tone="secondary" icon="star" />
+      </foreignObject>
     </svg>
   );
 }

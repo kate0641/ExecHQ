@@ -652,7 +652,7 @@
      welcome that walks through the same sections. */
   --gradient-tool-chip: radial-gradient(circle at 50% 100%, var(--tool-chip-heart), var(--tool-chip-ring) 45%, var(--tool-chip-sky) 90%);
   /* The secondary disc: the day sky, blended like the nav's dawn disc, for an icon that
-     marks a kind of item rather than a section of the app (Awaiting Feedback). 32 with a 16 icon,
+     marks a kind of item rather than a section of the app (Awaiting Feedback). 32 with a 20 icon,
      so it sits under the nav's 40. Yellow from the bottom, lime between, blue 300 at the edge. */
   --gradient-icon-secondary: radial-gradient(circle at 50% 100%, var(--brand-yellow-300), var(--brand-green-200) 45%, var(--brand-blue-300) 90%);
   --icon-secondary-size: var(--space-xl);

@@ -18960,8 +18960,8 @@ body > .success-toast--fly {
    the X pulses. Reduced motion: all of it drawn, nothing pulsing. */
 .trail-map {
   display: block;
+  /* The column's full width: the goal sits at its right edge. */
   inline-size: 100%;
-  max-inline-size: 18rem;
   block-size: auto;
   margin: var(--space-sm) 0 var(--space-md);
   overflow: visible;
@@ -18981,16 +18981,18 @@ body > .success-toast--fly {
   stroke-width: 8;
 }
 
-.trail-map__start {
-  fill: var(--color-surface-inverse);
-  stroke: var(--color-map-dot);
-  stroke-width: 2;
+/* Where she is: a dropped pin, filled in the map's dot color, its hole the navy behind. */
+.trail-map__pin {
+  color: var(--color-map-dot);
 }
 
-.trail-map__x line {
-  stroke: var(--color-map-line);
-  stroke-width: 3;
-  stroke-linecap: round;
+.trail-map__pin .icon path {
+  fill: var(--color-map-dot);
+}
+
+.trail-map__pin .icon circle {
+  fill: var(--color-surface-inverse);
+  stroke: none;
 }
 
 .trail-map__pulse {
@@ -19016,7 +19018,7 @@ body > .success-toast--fly {
     animation: trail-map-draw 1100ms cubic-bezier(0.45, 0, 0.3, 1) 350ms forwards;
   }
 
-  .trail-map--go .trail-map__x {
+  .trail-map--go .trail-map__goal {
     transform-box: fill-box;
     transform-origin: center;
     animation: trail-map-stamp 420ms cubic-bezier(0.3, 1.6, 0.5, 1) 1400ms both;
