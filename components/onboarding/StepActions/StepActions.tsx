@@ -1,72 +1,63 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { Button, type ButtonVariant } from "@/components/primitives/Button";
+import { Button, type ButtonSize } from "@/components/primitives/Button";
+import { Icon, type IconName } from "@/components/primitives/Icon";
 
 export interface StepActionsProps {
   primaryLabel: string;
   onPrimary?: () => void;
   primaryDisabled?: boolean;
-  /** `primary` by default. `secondary` where the only action is a way past the
-   *  question — the answer itself is what moves the screen on. */
-  primaryVariant?: ButtonVariant;
-  /** The skip path. Rendered at the same size and weight as the primary action,
-   *  never as a link or a quiet ghost. Omit it where a step has no skip. */
-  skipLabel?: string;
-  onSkip?: () => void;
-  /** A quiet tertiary action, e.g. "Back". Never the skip path. */
-  backLabel?: string;
-  onBack?: () => void;
-  /** Pinned with the actions, above them: things that must stay reachable
-   *  without scrolling, like export links. */
-  lead?: ReactNode;
+  /** "submit" when the row closes a form. */
+  primaryType?: "button" | "submit";
+  /** An icon after the main action's words: Next's chevron. */
+  primaryIcon?: IconName;
+  /** The way back or out, as a text link (the library's ghost Button): Previous, Cancel, Don't add.
+   *  It sits at the left edge and the main action at the right (13 Dec). Omit it where there is none. */
+  secondaryLabel?: string;
+  onSecondary?: () => void;
+  /** An icon before the text link's words: Previous's chevron. */
+  secondaryIcon?: IconName;
+  /** Words read after the text link by screen readers only, e.g. what Cancel leaves. */
+  secondarySrSuffix?: string;
+  size?: ButtonSize;
   className?: string;
 }
 
 /**
- * The actions at the foot of an onboarding step.
- *
- * The skip path is the whole reason this component exists. The brief is explicit
- * that skipping must read as a legitimate choice rather than an escape hatch for
- * people who did not finish, so the two actions are rendered as peers: same
- * size, same row, equal width. Skip is `secondary`, not `ghost` — a ghost button
- * would demote it visually, which is the exact failure to avoid.
- *
- * Skip comes second in the DOM so the primary action is reached first by
- * keyboard, but it is never smaller, quieter or further down the page.
+ * The actions at the foot of a step or a form: the main action, and the way back or out as a
+ * text link before it. Without a text link, the main action stands alone (full width on the
+ * phone, at its own width from tablet up). Cancel is never a filled button (13 Dec).
  */
 export function StepActions({
   primaryLabel,
   onPrimary,
   primaryDisabled = false,
-  primaryVariant = "primary",
-  skipLabel,
-  onSkip,
-  backLabel,
-  onBack,
-  lead,
+  primaryType = "button",
+  primaryIcon,
+  secondaryLabel,
+  onSecondary,
+  secondaryIcon,
+  secondarySrSuffix,
+  size,
   className,
 }: StepActionsProps) {
+  const paired = secondaryLabel ? "step-actions--paired" : null;
+  const classes = ["step-actions", paired, className].filter(Boolean).join(" ");
   return (
-    <div className={["step-actions", className].filter(Boolean).join(" ")}>
-      {lead ? <div className="step-actions__lead">{lead}</div> : null}
+    <div className={classes}>
       <div className="step-actions__row">
-        <Button variant={primaryVariant} onClick={onPrimary} disabled={primaryDisabled}>
-          {primaryLabel}
-        </Button>
-        {skipLabel ? (
-          <Button variant="secondary" onClick={onSkip}>
-            {skipLabel}
+        {secondaryLabel ? (
+          <Button variant="ghost" size={size} onClick={onSecondary}>
+            {secondaryIcon ? <Icon name={secondaryIcon} size={16} /> : null}
+            {secondaryLabel}
+            {secondarySrSuffix ? <span className="u-visually-hidden"> {secondarySrSuffix}</span> : null}
           </Button>
         ) : null}
+        <Button variant="primary" size={size} type={primaryType} onClick={onPrimary} disabled={primaryDisabled}>
+          {primaryLabel}
+          {primaryIcon ? <Icon name={primaryIcon} size={16} /> : null}
+        </Button>
       </div>
-      {backLabel ? (
-        <div className="step-actions__back">
-          <Button variant="ghost" size="sm" onClick={onBack}>
-            {backLabel}
-          </Button>
-        </div>
-      ) : null}
     </div>
   );
 }

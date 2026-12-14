@@ -9,7 +9,6 @@ import { Logo } from "@/components/primitives/Logo";
 import { TITLE_ID } from "@/flows/playbook/usePlaybookPage";
 import { useLoop } from "@/lib/loop-store";
 import { ERIC_COPY } from "@/mock/eric";
-import { desktopDeadlines, replaceDeadlines, toggleSaved, useHome, type DesktopDeadline } from "@/flows/execengine-mvp/store";
 import { LISTED, insightsHref, isSection, sectionHref, workshopHref, type SectionId } from "@/flows/execengine-mvp/sections";
 import { HomeToday } from "@/flows/execengine-mvp/phone/home/PhoneHome";
 import { initials } from "@/components/navigation/MenuBar";
@@ -17,7 +16,7 @@ import { Workshop } from "@/flows/execengine-mvp/phone/workshop/Workshop";
 import { InsightsTab } from "./InsightsTab";
 import { MvpLibrary } from "./MvpLibrary";
 import { PresenceTab, type PresenceGo } from "./PresenceTab";
-import { ProfileTab } from "./ProfileTab";
+import { MvpProfile } from "@/flows/execengine-mvp/profile/MvpProfile";
 
 const ERIC_TABS_ID = "eric-sections";
 
@@ -41,12 +40,6 @@ export function DesktopFrame() {
   const setEricTab = (id: SectionId) => router.push(sectionHref(id), { scroll: false });
   // The rail closes to its icons, so the tab's content gets the width.
   const [railOpen, setRailOpen] = useState(true);
-  // What she saved, added and put on her deadlines: the MVP's one store.
-  const home = useHome();
-  const saved = home.saved;
-  const deadlines = desktopDeadlines(home);
-  const setDeadlines = (next: DesktopDeadline[] | ((all: DesktopDeadline[]) => DesktopDeadline[])) =>
-    replaceDeadlines(typeof next === "function" ? next(deadlines) : next);
   const loop = useLoop();
   // A win she chose to add: Presence opens its form with it.
   const [addWin, setAddWin] = useState<string | null>(null);
@@ -85,21 +78,11 @@ export function DesktopFrame() {
 
   return (
     <div className={["playbook-page playbook-page--c2 playbook-page--rail playbook-page--eric mvp-desk", railOpen ? null : "is-rail-closed"].filter(Boolean).join(" ")}>
-      {/* The top bar, as on the phone: the menu's button and the logo at the left, her initials
-          at the right. The logo sits at the left so the menu can stay open under it. */}
+      {/* The top bar: the logo at the far left, her initials at the right. The button that opens
+          and closes the menu sits at the foot of the menu, so nothing crowds the logo. */}
       <header className="mvp-desk__bar">
-        <button
-          type="button"
-          className="eric-rail__toggle"
-          aria-expanded={railOpen}
-          aria-controls="eric-rail"
-          onClick={() => setRailOpen((open) => !open)}
-        >
-          <Icon name="sidebar" size={20} />
-          <span className="u-visually-hidden">{railOpen ? ERIC_COPY.closeRail : ERIC_COPY.openRail}</span>
-        </button>
         <h1 className="mvp-desk__logo" id={TITLE_ID} tabIndex={-1}>
-          <Logo />
+          <Logo size="xl" />
         </h1>
         {/* Profile is her initials at the top right, as on the phone. */}
         <Link href={sectionHref("profile")} className="lite-bar__me mvp-desk__me" aria-label={ME} aria-current={section.id === "profile" ? "page" : undefined}>
@@ -116,6 +99,16 @@ export function DesktopFrame() {
           orientation="vertical"
           className="eric-tabs"
         />
+        <button
+          type="button"
+          className="eric-rail__toggle mvp-desk__rail-toggle"
+          aria-expanded={railOpen}
+          aria-controls="eric-rail"
+          onClick={() => setRailOpen((open) => !open)}
+        >
+          <Icon name="sidebar" size={20} />
+          <span className="u-visually-hidden">{railOpen ? ERIC_COPY.closeRail : ERIC_COPY.openRail}</span>
+        </button>
       </div>
       <div role="tabpanel" id={`${ERIC_TABS_ID}-panel`} aria-labelledby={section.id === "profile" ? undefined : `${ERIC_TABS_ID}-tab-${section.id}`} aria-label={section.id === "profile" ? section.label : undefined} className="eric-panel">
         {section.id === "home" ? (
@@ -130,9 +123,9 @@ export function DesktopFrame() {
             <Workshop key={`${params.get("target")}-${params.get("opp")}-${params.get("draft")}`} />
           </div>
         ) : section.id === "insights" ? (
-          <InsightsTab headingId="eric-panel-heading" onPitch={(o) => go({ tab: "advisor", target: o.pitch, from: o.id })} onWrite={(target) => go({ tab: "advisor", target })} welcome={null} saved={saved} onToggleSave={toggleSaved} deadlines={deadlines} onDeadlines={setDeadlines} />
+          <InsightsTab headingId="eric-panel-heading" welcome={null} />
         ) : section.id === "profile" ? (
-          <ProfileTab headingId="eric-panel-heading" onPresence={() => go({ tab: "presence" })} />
+          <MvpProfile layout="web" headingId="eric-panel-heading" onPresence={() => go({ tab: "presence" })} />
         ) : section.id === "library" ? (
           <MvpLibrary key={`${params.get("show") ?? "all"}-${params.get("open")}`} headingId="eric-panel-heading" show={params.get("show")} open={params.get("open")} onMake={() => go({ tab: "advisor" })} />
         ) : (

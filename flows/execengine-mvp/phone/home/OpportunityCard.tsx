@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { FeedCard } from "@/components/insights/FeedCard";
+import { ActionCard, type ActionCardMatch, type ActionCardProps } from "@/components/insights/ActionCard";
 import { Badge } from "@/components/primitives/Badge";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { INSIGHTS_COPY, type Opportunity } from "@/mock/eric";
 import { workshopHref } from "@/flows/execengine-mvp/sections";
-import { photoOf } from "@/flows/execengine-mvp/photos";
+import { coverArtOf, coverToneOf, hasLogo, photoOf } from "@/flows/execengine-mvp/photos";
 import { HOME_COPY as C } from "./home-days";
 import { toggleDeadline, toggleSaved, useHome } from "@/flows/execengine-mvp/store";
 
@@ -27,8 +27,9 @@ function Tag({ o, top }: { o: Opportunity; top?: boolean }) {
   );
 }
 
-/** Save it. One with a deadline goes in Upcoming, so its button is a calendar; one without
- *  goes to the Library, a bookmark. On a card it sits at the top right of the picture. */
+/** Save it. The icon is a bookmark on every card; a dated item goes to Upcoming and an undated
+ *  one to the Library, and the green bar says which. On a card it sits at the top right of the
+ *  picture. */
 function SaveIt({ o, className }: { o: Opportunity; className: string }) {
   const home = useHome();
   const isSaved = o.dueOn ? home.deadlines.some((d) => d.id === o.id) : home.saved.includes(o.id);
@@ -41,67 +42,117 @@ function SaveIt({ o, className }: { o: Opportunity; className: string }) {
       aria-pressed={isSaved}
       onClick={() => (o.dueOn ? toggleDeadline(o.id) : toggleSaved(o.id))}
     >
-      <Icon name={o.dueOn ? "calendar" : "bookmark"} size={18} />
+      <Icon name="bookmark" size={24} />
     </button>
   );
 }
 
+/** Once she has drafted a pitch for it, its button reopens that draft. */
+function usePitchLabel(o: Opportunity): string {
+  const home = useHome();
+  const drafted = home.deadlines.some((d) => d.id === o.id && d.drafted) || home.drafts.some((d) => d.opp === o.id);
+  return drafted ? F.continueDraft : F.pitch[o.pitch];
+}
+
 /** Pitch it, at the bottom right; on a card, More details just before it. Save is never down
  *  here: it sits at the top right of the picture. */
-function ActionButtons({ o, more }: { o: Opportunity; more?: ReactNode }) {
+function ActionButtons({ o, more, from = "home" }: { o: Opportunity; more?: ReactNode; from?: "home" | "insights" }) {
+  // In the Insights feed the button is the small size: a list she scans, one action a card.
+  const label = usePitchLabel(o);
   return (
     <>
       {more}
-      <Link href={workshopHref({ opp: o.id, from: "home" })} className="btn btn--primary btn--md" aria-label={F.pitchName(F.pitch[o.pitch], o.name)}>
-        {F.pitch[o.pitch]}
+      <Link href={workshopHref({ opp: o.id, from })} className={`btn btn--primary ${from === "insights" ? "btn--sm" : "btn--md"}`} aria-label={F.pitchName(label, o.name)}>
+        {label}
       </Link>
     </>
   );
 }
 
+/** A podcast's square cover, whole inside a band of its own art blurred, in place of a photo. */
+function coverOf(o: Opportunity): { name: string; tone: string; art: string } | undefined {
+  const tone = o.kind === "podcast" ? coverToneOf(o.id) : undefined;
+  return tone ? { name: o.name, tone, art: coverArtOf(o.id) } : undefined;
+}
+
+/** The line under its name, as on the post card: who posted it, how often a show runs, when and
+ *  where an event is, or the publication. None when it has none of them. */
+function bylineOf(o: Opportunity): { icon: IconName; text: string; srLabel: string } | undefined {
+  if (o.post) return { icon: "linkedin", text: o.post.by, srLabel: C.postBy };
+  if (o.show) return { icon: "mic", text: o.show.cadence, srLabel: C.podcastRuns };
+  if (o.kind === "event" && o.date) return { icon: "calendar", text: o.where ? `${o.date} · ${o.where}` : o.date, srLabel: C.eventOn };
+  if (o.from) return { icon: "document", text: o.from, srLabel: C.publishedIn };
+  return undefined;
+}
+
+/** How well it matches, as the action card's notice. */
+export function matchOf(relevance: number): ActionCardMatch {
+  return relevance >= 85 ? "strong" : relevance >= 70 ? "good" : "worth-a-look";
+}
+
+/** Save, as the action card takes it. A dated pitch goes to Upcoming, an undated one to the Library. */
+function useSave(o: Opportunity): NonNullable<ActionCardProps["save"]> {
+  const home = useHome();
+  const saved = o.dueOn ? home.deadlines.some((d) => d.id === o.id) : home.saved.includes(o.id);
+  return {
+    saved,
+    title: o.dueOn ? (saved ? C.saved : C.save) : saved ? C.savedLibrary : C.saveLibrary,
+    label: o.dueOn ? C.saveName(o.name) : F.saveName(o.name),
+    onToggle: () => (o.dueOn ? toggleDeadline(o.id) : toggleSaved(o.id)),
+  };
+}
+
 /**
- * An opportunity on Home: its picture with one tag (Top Move, or how well it
- * matches), its name, why it fits, the date that matters (its deadline, or when it is), then
- * More details and Pitch this at the bottom right, with Save at the top right of its picture.
+ * An opportunity as an action card: large on Home's Next Moves (its picture over the kind's
+ * divider, Top Move or the kind and its match), medium in the Insights feed (the kind line). Both
+ * show why it fits open, then More details and the button at the foot.
  */
 export function OpportunityCard({
   o,
   top,
   onDetails,
+  as,
+  why,
+  from,
+  size = "large",
 }: {
   o: Opportunity;
   top?: boolean;
   onDetails: (o: Opportunity) => void;
+  as?: "article" | "li";
+  why?: string;
+  from?: "home" | "insights";
+  size?: "large" | "medium";
 }) {
-  const key = o.deadline ?? o.date;
+  const save = useSave(o);
+  const pitchLabel = usePitchLabel(o);
+  const byline = bylineOf(o);
+  const key = o.deadline ?? (o.kind === "event" ? undefined : o.date);
+  const details = [
+    byline ? { icon: byline.icon, label: byline.srLabel, text: byline.text } : null,
+    key ? { icon: (o.deadline ? "clock" : "calendar") as IconName, label: o.deadline ? F.facts.deadline : F.facts.when, text: key } : null,
+  ].filter((d): d is { icon: IconName; label: string; text: string } => d !== null);
+  const photo = photoOf(o.id);
+  const cover = coverOf(o);
   return (
-    <FeedCard
-      className="ehome-move ehome-move--opportunity"
-      picture={{ icon: KIND_ICON[o.kind], tone: o.kind, photo: photoOf(o.id), className: "ehome-move__image" }}
-      tag={{ label: top ? C.topMove : F.matchWord(o.relevance), icon: top ? "star" : undefined }}
-      corner={<SaveIt o={o} className="feed-card__save" />}
-      name={o.name}
-      size="large"
-      why={{ label: F.whyFits, text: o.why }}
-      after={
-        key ? (
-          <p className="ehome-move__date">
-            <Icon name={o.deadline ? "clock" : "calendar"} size={16} />
-            {key}
-          </p>
-        ) : null
+    <ActionCard
+      as={as}
+      size={size}
+      kind="pitch"
+      label={top ? C.topMove : undefined}
+      icon={KIND_ICON[o.kind]}
+      picture={{ tone: o.kind, photo, cover, logo: hasLogo(o.id) ? (o.from ?? o.source) : undefined }}
+      match={matchOf(o.relevance)}
+      save={save}
+      title={o.name}
+      details={details}
+      why={why ?? o.why}
+      secondary={
+        <button type="button" className="link" aria-haspopup="dialog" aria-label={C.detailsName(o.name)} onClick={() => onDetails(o)}>
+          {C.details}
+        </button>
       }
-      actions={
-        <ActionButtons
-          o={o}
-          more={
-            <button type="button" className="link ehome__more ehome-move__more" aria-haspopup="dialog" aria-label={C.detailsName(o.name)} onClick={() => onDetails(o)}>
-              {C.details}
-              <Icon name="chevron" size={16} />
-            </button>
-          }
-        />
-      }
+      action={{ label: pitchLabel, name: F.pitchName(pitchLabel, o.name), href: workshopHref({ opp: o.id, from: from ?? "home" }) }}
     />
   );
 }

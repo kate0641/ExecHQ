@@ -27,7 +27,7 @@ export interface Recommendation {
 }
 
 /**
- * A Plan action with no draft, done on the user's word (decided 2026-09-29).
+ * A Plan action with no draft, done on the user's word.
  * Doing it fills its ring segment and counts toward its stage, labelled as
  * her word; then the Loop asks what came of it, as it does for a draft.
  */

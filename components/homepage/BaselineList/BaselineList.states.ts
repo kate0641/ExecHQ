@@ -16,7 +16,7 @@ export const baselineListStates = defineComponentStates({
   name: "BaselineList",
   group: "cards",
   status: "draft",
-  flows: ["homepage"],
+  flows: ["execengine-mvp"],
   description:
     "Where she started beside where she is now, one row per signal, on Homepage Concepts 2 and 3. The start is always on view, and a value that has not moved shows the same number twice. Her own record, so never a score or a target.",
   component: BaselineList,

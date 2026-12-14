@@ -1,16 +1,20 @@
 "use client";
 
 import { useRef, type KeyboardEvent } from "react";
-import { Icon, type IconName } from "@/components/primitives/Icon";
+import type { IconName } from "@/components/primitives/Icon";
+import { Disc } from "@/components/primitives/Disc";
 
 export interface LibraryTab {
   id: string;
   label: string;
   /** How many it holds, after the name. Left out where a count means nothing (the Playbook's sections on web). */
   count?: number;
-  /** An icon in the tool chip before the name, and a line under it (the Playbook's sections on web, Eric 12/2). */
+  /** An icon in the tool chip before the name, and a line under it. */
   icon?: IconName;
   detail?: string;
+  /** A content kind (read, pitch, post, attend): chosen, its underline takes the kind's color, as
+   *  on the cards' left line and label dot. */
+  kind?: string;
 }
 
 export interface LibraryTabsProps {
@@ -32,7 +36,7 @@ export interface LibraryTabsProps {
 }
 
 /**
- * The library's folders as tabs on web (Playbook Concept 2, option A, 15 Oct):
+ * The library's folders as tabs on web:
  * All, then one per tool, each with how many it holds. A real tab list: one
  * tab in the Tab order, arrow keys move between them and choose, Home and
  * End go to the ends. The panel is the page's, named by the chosen tab.
@@ -75,14 +79,12 @@ export function LibraryTabs({ tabs, value, onChange, label, idBase, orientation 
             aria-selected={chosen}
             aria-controls={`${idBase}-panel`}
             tabIndex={chosen ? 0 : -1}
-            className={["library-tabs__tab", demo && i === demoAt ? `is-${demo}` : null].filter(Boolean).join(" ")}
+            className={["library-tabs__tab", tab.kind ? `library-tabs__tab--kind kind--${tab.kind}` : null, demo && i === demoAt ? `is-${demo}` : null].filter(Boolean).join(" ")}
             onClick={() => onChange(tab.id)}
             onKeyDown={(event) => move(event, i)}
           >
             {tab.icon ? (
-              <span className="tool-picker__disc library-tabs__disc" aria-hidden="true">
-                <Icon name={tab.icon} size={20} />
-              </span>
+              <Disc tone="primary" icon={tab.icon} className="library-tabs__disc" />
             ) : null}
             {tab.detail ? (
               <span className="library-tabs__text">

@@ -13,6 +13,7 @@ import { conceptHref } from "@/lib/manifest";
 import { SPONSOR_PERSON, SPONSOR_PROFILE_COPY as C, abbrevDate, programDay } from "@/mock/enterprise";
 import { MVP_ADMINS_COPY as A, MVP_PRIVACY_COPY as P } from "@/mock/admin-mvp";
 import { useCohort, useShownCohortId } from "../useCohort";
+import { StepActions } from "@/components/onboarding/StepActions";
 
 /** The dashboard concept chosen. */
 const DASHBOARD = conceptHref("admin-mvp", "dashboard");
@@ -76,12 +77,7 @@ function YouEdit({
           setErrors((e) => ({ ...e, role: undefined }));
         }}
       />
-      <div className="sponsor-profile__edit-actions">
-        <Button type="submit">{C.you.save}</Button>
-        <Button type="button" variant="secondary" onClick={onCancel}>
-          {C.you.cancel}
-        </Button>
-      </div>
+      <StepActions className="sponsor-profile__edit-actions" secondaryLabel={C.you.cancel} onSecondary={onCancel} primaryLabel={C.you.save} primaryType="submit" />
     </form>
   );
 }

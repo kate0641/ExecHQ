@@ -10,7 +10,6 @@ const PROFILE = conceptHref("sponsor-profile", "concept-1");
 const MVP_PROFILE = conceptHref("admin-mvp", "profile");
 
 export interface ProfileLinkProps {
-  person?: { name: string; initials: string };
   /** Catalogue only: shows a state a static page can't reach. */
   demo?: "hover" | "focus" | "active" | "current";
   className?: string;
@@ -18,11 +17,11 @@ export interface ProfileLinkProps {
 
 /**
  * The sponsor's initials at the right of the enterprise header, opening
- * their profile. It replaces the account menu: with Your profile and Sign out
- * its only choices, and Sign out at the foot of the profile, a menu was one
- * step too many. On the profile itself it says so.
+ * their profile. There is no account menu: Sign out lives at the foot of the
+ * profile. On the profile itself the link is marked as the current page.
  */
-export function ProfileLink({ person = SPONSOR_PERSON, demo, className }: ProfileLinkProps) {
+export function ProfileLink({ demo, className }: ProfileLinkProps) {
+  const person = SPONSOR_PERSON;
   const pathname = usePathname();
   const href = pathname?.startsWith("/admin-mvp/") ? MVP_PROFILE : PROFILE;
   const current = demo === "current" || pathname === href;

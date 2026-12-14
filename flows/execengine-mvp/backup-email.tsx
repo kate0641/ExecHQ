@@ -5,6 +5,7 @@ import { CodeField } from "@/components/form/CodeField";
 import { Input } from "@/components/form/Input";
 import { Button } from "@/components/primitives/Button";
 import { isAcceptedCode, looksLikeEmail } from "@/mock/login";
+import { StepActions } from "@/components/onboarding/StepActions";
 
 /**
  * Her backup email: optional, added in Profile and confirmed by a code sent to it. If she can't
@@ -88,9 +89,13 @@ export function BackupEmail({
   lineClassName,
   saidClassName,
   onSaid,
+  onClose,
 }: {
   main: string;
-  Row: (props: RowProps) => ReactNode;
+  /** Inline, as a row with Add or Change. Without it, it opens straight on its form (in a
+   *  Sheet, from a settings row) and `onClose` ends it. */
+  Row?: (props: RowProps) => ReactNode;
+  onClose?: () => void;
   formClassName: string;
   mutedClassName: string;
   lineClassName: string;
@@ -99,8 +104,8 @@ export function BackupEmail({
   onSaid: (said: string) => void;
 }) {
   const backup = useBackupEmail();
-  const [step, setStep] = useState<"view" | "edit" | "code">("view");
-  const [draft, setDraft] = useState("");
+  const [step, setStep] = useState<"view" | "edit" | "code">(Row ? "view" : "edit");
+  const [draft, setDraft] = useState(Row ? "" : backup);
   const [error, setError] = useState<string>();
   const [code, setCode] = useState("");
   const [wrong, setWrong] = useState(false);
@@ -127,6 +132,7 @@ export function BackupEmail({
     setError(undefined);
     setCode("");
     setWrong(false);
+    if (!Row) return onClose?.();
     setStep("view");
   }
 
@@ -167,7 +173,7 @@ export function BackupEmail({
           >
             {C.resend}
           </Button>
-          <Button variant="secondary" size="sm" onClick={() => close(C.notAdded)}>
+          <Button variant="ghost" size="sm" onClick={() => close(C.notAdded)}>
             {C.dontAdd}
           </Button>
         </div>
@@ -212,14 +218,7 @@ export function BackupEmail({
               setError(undefined);
             }}
           />
-          <div className="eprof__actions">
-            <Button type="submit" size="sm">
-              {C.save}
-            </Button>
-            <Button variant="secondary" size="sm" onClick={() => close("")}>
-              {C.cancel}
-            </Button>
-          </div>
+          <StepActions className="eprof__actions" size="sm" secondaryLabel={C.cancel} onSecondary={() => close("")} primaryLabel={C.save} primaryType="submit" />
           {backup ? (
             <button
               type="button"
@@ -237,6 +236,7 @@ export function BackupEmail({
     );
   }
 
+  if (!Row) return null;
   return (
     <Row
         label={C.label}

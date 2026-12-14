@@ -29,7 +29,7 @@ const RULES: { title: string; note: string; rules: Rule[] }[] = [
         rule: "Your day lives in daylight; your plan and your progress live in ExecEngine's room. A page about today (Home, the Briefing, the Playbook and her drafts, onboarding's quiet steps) is stone: she reads, writes and acts there. A page about her direction and where she stands (the Plan, the Signal Picture, Profile, onboarding's ExecEngine moments) is navy. For a new screen, ask: is this about today, or about her trajectory?",
         why: "Dark text on a light page reads best for long reading and writing, older readers included (Nielsen Norman Group, 2020), and Home's skies need a light ground to show. Navy makes the few-words, look-once pages feel private and focused. The daily check-in on Home is the day; the Plan's stage check-in is the room. The advisor's sheet and drawers keep their own navy look on any page. The doors (the welcome, Login, signed out) keep the dark brand cover. Long text on a navy page sits on a white card, never light on dark.",
         from: "Home, Plan, Signal Picture, Profile, Onboarding",
-        uses: ["--color-surface", "--color-surface-inverse", ".guide--navy", ".signals-page"],
+        uses: ["--color-surface", "--color-surface-inverse", ".signals-page"],
       },
       {
         rule: "Cards come in four levels, named the same on every page. Strong, look here first, is navy on stone and white on navy, at most one on a stone page. Accent, a step below, is light blue on stone; on navy it is not a card, only the mark. Default, the normal card, is white on stone and darker navy on navy. Open is no card, straight on the page. A navy page's opening section may sit in darker navy and lead by coming first, with its yellow headline and its one yellow button.",
@@ -44,10 +44,16 @@ const RULES: { title: string; note: string; rules: Rule[] }[] = [
         uses: ["--color-surface", "--color-surface-raised", "--color-border", ".card"],
       },
       {
-        rule: "A card gets an edge only when its colour sits close to the page's. White cards take the soft stone edge; light blue cards, flat or gradient, take a blue 200 edge; darker navy on navy takes a blue 700 edge. Each edge is a step deeper than its card. Navy and dark green on stone need none: the colour already draws the line. A gradient card follows the colour it starts from.",
-        why: "The edge is there to show where a card ends, so it goes only where the fill can't. Darker navy is as close to navy (1.2:1) as white is to stone, and fades on a dim phone; navy and green stand far off stone (14:1, 10:1), where an edge only frames them. The same logic as Material's filled and outlined cards.",
-        from: "Playbook",
-        uses: ["--color-border", "--color-border-light-blue", "--color-border-inverse"],
+        rule: "Every light card has an edge, one thin line a step deeper than its fill. White takes the soft stone edge; light blue (blue 100), flat or gradient, takes blue 200; sky blue (blue 200) takes blue 300; darker navy on navy takes blue 700. Navy and dark green on stone need none: the colour already draws the line. A gradient card follows the colour it starts from. Tiles and labels inside a card take none.",
+        why: "The edge shows where a card ends, so the light cards all end the same way. Light blue and sky blue sit close to stone and blended into the page without one, where the white cards beside them were edged. Navy and green stand far off stone (14:1, 10:1), where an edge only frames them. The same logic as Material's filled and outlined cards.",
+        from: "Playbook, ExecEngine MVP Presence",
+        uses: ["--color-border", "--color-border-light-blue", "--color-border-on-for-her", "--color-border-inverse"],
+      },
+      {
+        rule: "A navy strip across a card's top comes in two sizes. One card that leads its section takes the feature strip: an eyebrow and a title on the Heading role, 20px all round. Cards that repeat as a set take the set strip: a title on the Subheading role and its Edit, 16px all round. Both put the title in yellow, and nothing else goes up there.",
+        why: "Size says which card leads and which are the items under it. Five feature strips in a row would each shout; the set strip keeps the navy that ties them together at half the height.",
+        from: "Signal Picture, ExecEngine MVP Presence",
+        uses: ["--color-surface-inverse", "--color-headline-on-inverse", "--type-heading-size", "--type-subheading-size"],
       },
       {
         rule: "A card that takes her somewhere, with an icon, an eyebrow, a title and a line of copy, is always the EntryLink card: the icon on the eyebrow's line, the title, the line under it, a chevron at the right and the soft light blue to lime wash. The whole card is the link. Never a one-off restyle of the same content.",
@@ -191,6 +197,18 @@ const RULES: { title: string; note: string; rules: Rule[] }[] = [
         uses: ["--space-group-title", "--space-list-item", "--space-divided-item"],
       },
       {
+        rule: "Space inside a card is measured to the letters, not to the text's line box. The words that open and close a card body are trimmed to their capitals and baseline (CSS text-box: trim cap alphabetic), so 16 from the strip or the bottom edge looks like 16 whether the card starts or ends on words, chips, file boxes or buttons.",
+        why: "A line of text carries its leading above and below the letters, about 5px at body size, so a card ending on words looked looser than one ending on chips at the same 16. Measuring to the letters makes the same number look the same. Browsers without text-box keep the old, slightly looser spacing.",
+        from: "ExecEngine MVP",
+        uses: ["text-box: trim-both cap alphabetic", "--space-card-padding"],
+      },
+      {
+        rule: "Every list takes one of four gaps, named on the list itself: tight 8 for small things to tap in a group (chips, file boxes, tiles, file links); text 16 for lines of words, bulleted or numbered; cards 12 for cards stacked in a list; divided 20 inside each row for rows split by hairlines. A list sits further from the words above it than its items sit from each other.",
+        why: "Lists of the same kind were 4, 8, 12 or 16 apart from screen to screen. Naming the role on the list (list-gap--tight, --text, --cards, --divided) makes the same kind of list look the same everywhere, and tells dev which it is.",
+        from: "ExecEngine MVP",
+        uses: [".list-gap--tight", ".list-gap--text", ".list-gap--cards", ".list-gap--divided", "--space-list-tight", "--space-list-item", "--space-between-cards", "--space-divided-item"],
+      },
+      {
         rule: "Lists are indented: numbers or bullets sit inside the text's margin and the lines indent after them. Nothing hangs past the padding.",
         why: "Hanging numbers in the advisor's answers ran out past the edge every other line respects.",
         from: "Navigation",
@@ -235,7 +253,7 @@ const RULES: { title: string; note: string; rules: Rule[] }[] = [
   },
   {
     title: "Controls",
-    note: "Only buttons are pills, so the shape means \"press me\".",
+    note: "Buttons do, chips choose. A filled button makes something happen; a white choice chip is an answer, and nothing happens until a button acts on it.",
     rules: [
       {
         rule: "Only a card with a chevron is tappable. A card or chip without one is a reference, and its action sits on a button beside it.",
@@ -266,8 +284,8 @@ const RULES: { title: string; note: string; rules: Rule[] }[] = [
         from: "Onboarding, Profile",
       },
       {
-        rule: "Yellow is the one main action on a screen. Light blue is everything secondary, including the advisor's reply buttons. No white outlined buttons.",
-        why: "One clear next move, and a button looks the same wherever it appears. Still open: whether light blue and yellow are distinct enough side by side.",
+        rule: "Buttons do, chips choose. Buttons are filled: yellow is the one main action on a screen, light blue every other action, red what can't be undone. Choices are the white choice chip with a thin edge, navy once picked (ChipGroup; in a chat, QuickReplies, where picking sends it). No outlined buttons, and no chip drawn by hand.",
+        why: "Doing and choosing must never look alike: a filled shape commits, an outlined one only records an answer. Still open: whether light blue and yellow are distinct enough side by side.",
         from: "Home, Navigation",
         uses: ["--color-action", "--radius-button"],
       },
@@ -418,6 +436,14 @@ const PAGES: { page: string; date: string; added: string[] }[] = [
       "Stay on track: every card centres its content in the white space under its band, with Save or the footer links kept at the bottom; a read-back is the band.",
       "Plan's roadmap shows 40px under every stage card's text, open or closed.",
       "With the drawn keyboard up, an answer drawer keeps its full height and the page above gives way.",
+    ],
+  },
+  {
+    page: "ExecEngine MVP Presence",
+    date: "9 December 2026",
+    added: [
+      "Every light card has an edge a step deeper than its fill: light blue cards blue 200, sky blue cards blue 300, as white cards take stone.",
+      "Two navy strips: the feature strip (Heading title, 20px) for a card that leads its section, the set strip (Subheading title, 16px) for cards that repeat as a set.",
     ],
   },
 ];

@@ -12,10 +12,11 @@ import { TextLink } from "@/components/primitives/TextLink";
  */
 export type FillFromFileStatus = "empty" | "reading" | "filled" | "updating";
 
-/** One of her files, as the Content Library keeps it: its name and where it opens there. */
+/** One of her files, as the Content Library keeps it: its name and where it opens there. Without
+ *  `href` the name is plain words (onboarding: a link would take her out of the flow). */
 export interface FillFromFileItem {
   name: string;
-  href: string;
+  href?: string;
 }
 
 export interface FillFromFileProps {
@@ -28,7 +29,7 @@ export interface FillFromFileProps {
   onChoose: (fileName: string) => void;
   /** Update: change the files. */
   onUpdate: () => void;
-  /** While updating: take a file out. */
+  /** Take a file out: from the list as kept, this starts an update without it (Save or Cancel). */
   onRemove: (fileName: string) => void;
   /** While updating: keep the change and fill in again from what's left. */
   onSave: () => void;
@@ -57,7 +58,7 @@ export interface FillFromFileProps {
     /** Updating, with every file taken out. */
     noneLeft: string;
   };
-  /** The catalogue's way to show a state it cannot hold on its own. */
+  /** Catalogue only: shows a state a static page can't reach. */
   demo?: "hover" | "focus" | "remove-hover" | "remove-focus";
   className?: string;
 }
@@ -67,11 +68,13 @@ const isImage = (name: string) => /\.(png|jpe?g|heic|gif|webp)$/i.test(name);
 /**
  * A callout over the cards of Who you are, about her resume and LinkedIn screenshots. With none
  * yet, it offers to take one and fill in her core strengths and leadership impact from it. With
- * some (from onboarding, which reads them, or added here) it says it filled those in from them,
- * lists them, each a link to it in her Content Library, and offers Update. Updating, each file has
- * an × to take it out and Add another brings in a new one; Save keeps the change, in her Library
- * too, and fills in again from what's left, and Cancel leaves them as they were. An upload, not a
- * connection: she picks the file.
+ * some (from onboarding or added here) it says it filled those in from them and lists them, each
+ * linking to her Content Library with an × to remove it, plus an Update button.
+ *
+ * An × starts an update without that file. While updating, each file keeps its ×, and an empty
+ * box with a plus adds a new one. Save keeps the change (in her Library too) and fills in again
+ * from what is left; Cancel leaves the files as they were. It is an upload, not a connection:
+ * she picks the file.
  *
  * In the prototype the picker is real, but the file is never read or sent: only its name is kept.
  */
@@ -104,12 +107,21 @@ export function FillFromFile({ status, files = [], readFrom = "", onChoose, onUp
   return (
     <section className={["fill-file", `fill-file--${status}`, className].filter(Boolean).join(" ")} aria-labelledby={headingId}>
       <div className="fill-file__top">
-        <span className="fill-file__mark" aria-hidden="true">
-          <Icon name={status === "filled" ? "success" : status === "empty" ? "spark" : "attach"} size={20} />
-        </span>
         <h4 className="fill-file__heading" id={headingId} ref={headingRef} tabIndex={-1}>
           {heading}
         </h4>
+        {status === "filled" ? (
+          // Filled, the way to change her files is an Edit link on the strip, as on every card beside it.
+          <button
+            ref={updateRef}
+            type="button"
+            className={["link link--standalone fill-file__edit", demoClass].filter(Boolean).join(" ")}
+            aria-label={labels.updateName}
+            onClick={onUpdate}
+          >
+            {labels.update}
+          </button>
+        ) : null}
       </div>
       <div className="fill-file__text">
         <input
@@ -134,18 +146,18 @@ export function FillFromFile({ status, files = [], readFrom = "", onChoose, onUp
         </output>
         {status === "reading" ? <span className="fill-file__bar" aria-hidden="true" /> : null}
         {has && status !== "empty" ? (
-          <ul className="fill-file__files" aria-label={labels.filesLabel}>
+          <ul className="fill-file__files list-gap--tight" aria-label={labels.filesLabel}>
             {files.map((file, i) => (
               <li key={file.name} className="fill-file__file">
                 <Icon name={isImage(file.name) ? "image" : "document"} size={16} />
-                {status === "updating" ? (
+                {status === "updating" || !file.href ? (
                   <span className="fill-file__name">{file.name}</span>
                 ) : (
                   <TextLink href={file.href} srSuffix={labels.inLibrary}>
                     {file.name}
                   </TextLink>
                 )}
-                {status === "updating" ? (
+                {status === "updating" || status === "filled" ? (
                   <button
                     type="button"
                     className={["fill-file__remove", i === 0 && demo?.startsWith("remove-") ? `is-${demo.slice(7)}` : null].filter(Boolean).join(" ")}
@@ -159,6 +171,13 @@ export function FillFromFile({ status, files = [], readFrom = "", onChoose, onUp
             ))}
           </ul>
         ) : null}
+        {status === "updating" ? (
+          // After her files, an empty box of the same size with a plus: where another one goes.
+          <button type="button" className="fill-file__add" onClick={pick}>
+            <Icon name="plus" size={20} />
+            <span className="u-visually-hidden">{labels.addAnother}</span>
+          </button>
+        ) : null}
         {status === "empty" ? (
           <div className="fill-file__actions">
             <Button variant="secondary" size="sm" className={["fill-file__choose", demoClass].filter(Boolean).join(" ")} onClick={pick}>
@@ -167,24 +186,12 @@ export function FillFromFile({ status, files = [], readFrom = "", onChoose, onUp
             </Button>
           </div>
         ) : null}
-        {status === "filled" ? (
-          <div className="fill-file__actions">
-            <Button ref={updateRef} variant="secondary" size="sm" className={["fill-file__choose", demoClass].filter(Boolean).join(" ")} aria-label={labels.updateName} onClick={onUpdate}>
-              <Icon name="edit" size={16} />
-              {labels.update}
-            </Button>
-          </div>
-        ) : null}
         {status === "updating" ? (
           <div className="fill-file__actions">
-            <button type="button" className="link link--standalone fill-file__another" onClick={pick}>
-              <Icon name="upload" size={16} />
-              {labels.addAnother}
-            </button>
             <span className="fill-file__end">
-              <button type="button" className="link link--standalone fill-file__cancel" onClick={onCancel}>
+              <Button variant="ghost" className="fill-file__cancel" onClick={onCancel}>
                 {labels.cancel}
-              </button>
+              </Button>
               <Button variant="primary" size="sm" className={["fill-file__save", demoClass].filter(Boolean).join(" ")} onClick={onSave}>
                 {labels.save}
               </Button>

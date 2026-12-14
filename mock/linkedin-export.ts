@@ -129,8 +129,7 @@ export const LINKEDIN_EXPORT: LinkedInExport = {
 /** The words around the view of her LinkedIn export. Plain counts, never a score, never a claim that her work caused them. */
 export const LINKEDIN_PICTURE_COPY = {
   /** Built on the onboarding spec's purpose, "how far your posts reach, and who they reach", and on what LinkedIn's
-   *  export holds: totals, posts by date and reach (no titles), followers, and demographics (designer with Kate,
-   *  2026-10-21; three charts before). */
+   *  export holds: totals, posts by date and reach (no titles), followers, and demographics. */
   /** Wide enough for all four figures, not reach alone. */
   heading: "Your LinkedIn at a glance",
   intro: (from: string, to: string) => `${from} to ${to}, as LinkedIn reports it.`,

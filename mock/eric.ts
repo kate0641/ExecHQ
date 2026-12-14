@@ -215,8 +215,8 @@ export const FILL_FROM_FILE = {
   updatingBody: "Take out any that are out of date and add new ones. When you save, ExecEngine fills in your strengths and impact again from what’s here.",
   noneLeft: "No files left. Save, and your strengths and impact stay as they are for you to edit.",
   choose: "Add a screenshot or file",
-  update: "Update",
-  updateName: "Update your resume and screenshots",
+  update: "Edit",
+  updateName: "Edit your resume and screenshots",
   addAnother: "Add another",
   save: "Save",
   cancel: "Cancel",
@@ -270,7 +270,10 @@ export const PRESENCE_LAYOUT_COPY = {
   editName: (box: string) => `Edit ${box}`,
   save: "Save",
   cancel: "Cancel",
-  perLine: "One per line",
+  /** Lists of sentences (goals, impact): Return starts the next one. */
+  perLine: "Press Return to start the next one",
+  /** Core Strengths: short phrases, written as a line (13 Dec). */
+  commas: "Separate each with a comma",
   roleDetail: "What the role means to you",
   /** A box she left empty, in onboarding or since: why it is worth filling in, and a way to. */
   /** A card she left empty, in onboarding or since: what filling it in will do for her, an
@@ -563,7 +566,7 @@ export const PITCH_BUILDER = {
   audience: { label: "Target audience", options: ["Marketing leaders", "AdTech peers", "Senior executives", "Event and show hosts", "Journalists", "People early in their careers"] },
   choose: "Choose one",
   build: "Write my draft",
-  rebuild: "Rewrite from these",
+  rebuild: "Rewrite",
   /** The draft's side before it is written: a ring that fills as she gives the two things it needs. */
   waiting: {
     label: "Your draft",
@@ -1021,13 +1024,13 @@ export const INSIGHTS_COPY = {
     saved: "In your Library",
     saveName: (title: string) => `Save to Library: ${title}`,
     /** The one button says what ExecEngine does: a draft is waiting in the Growth Advisor (W2, Kate 3 Dec). */
-    pitch: { Stages: "Draft my proposal", Shows: "Draft my guest pitch", "LinkedIn post": "Draft my reply", Press: "Draft my pitch" } as Record<PitchTarget, string>,
+    pitch: { Stages: "Draft my proposal", Shows: "Draft my pitch", "LinkedIn post": "Draft my reply", Press: "Draft my pitch" } as Record<PitchTarget, string>,
     pitchName: (action: string, title: string) => `${action}: ${title}`,
     /** How well it fits her, in words not a number (option C, Kate 3 Dec). */
     matchWord: (n: number) => (n >= 85 ? "Strong match" : n >= 70 ? "Good match" : "Worth a look"),
     /** Time left to pitch, from the dock's today to its deadline. */
     left: (days: number) => (days < 14 ? `${days} day${days === 1 ? "" : "s"} left` : `${Math.floor(days / 7)} weeks left`),
-    /** The deadline as a fact line: Due Fri 15 Jan · 14 weeks left (Kate 3 Dec). */
+    /** The deadline as a fact line: Due Fri, Jan 15 · 14 weeks left (Kate 3 Dec). */
     dueOn: (day: string) => `Due ${day}`,
     dueToday: "Due today",
     /** Saving an opportunity with a deadline puts it on her deadlines, not in the Library (Kate 3 Dec). */
@@ -1153,9 +1156,9 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     value: "A stage in front of the exact audience your goal names",
     why: "It is about campaign measurement, the thing you want to be known for.",
     fit: "A stage on campaign measurement, the thing you want to be known for, in front of the audience your goal names.",
-    date: "Thu 18 March 2027",
+    date: "Thu, Mar 18, 2027",
     where: "New York",
-    deadline: "Talk proposals due Fri 15 January 2027",
+    deadline: "Talk proposals due Fri, Jan 15, 2027",
     contact: { person: "Lena Ortiz, programme lead", route: "speakers@adtechforum.example" },
     dueOn: "2027-01-15",
     site: "https://adtechforum.example",
@@ -1170,9 +1173,9 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     value: "Puts you in a room with leaders two levels above you",
     why: "Its planning track is the work you lead across three regions.",
     fit: "Its planning track is the work you lead across three regions, and the room is leaders two levels above you.",
-    date: "Tue 27 – Wed 28 April 2027",
+    date: "Tue, Apr 27 – Wed, Apr 28, 2027",
     where: "Chicago",
-    deadline: "Call for proposals closes Mon 1 February 2027",
+    deadline: "Call for proposals closes Mon, Feb 1, 2027",
     contact: { route: "Call for proposals form, commercialstrategysummit.example/speak" },
     dueOn: "2027-02-01",
     site: "https://commercialstrategysummit.example",
@@ -1187,9 +1190,9 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     value: "An easier first stage: it wants people doing the work",
     why: "Your one-calendar story across brand, demand and sales is the kind of talk it books.",
     fit: "An easier first stage that wants people doing the work, and your one-calendar story is the kind of talk it books.",
-    date: "Wed 9 June 2027",
+    date: "Wed, Jun 9, 2027",
     where: "Online",
-    deadline: "Proposals reviewed each quarter; next review Wed 31 March 2027",
+    deadline: "Proposals reviewed each quarter; next review Wed, Mar 31, 2027",
     contact: { route: "speakers@planningleaders.example" },
     dueOn: "2027-03-31",
     site: "https://planningleaders.example",
@@ -1247,7 +1250,7 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     why: "It is your perspective, said by someone else. A reply post puts your name next to it.",
     fit: "Someone else is making your argument. A reply puts your name next to it, where your view stands out.",
     from: "LinkedIn",
-    post: { by: "Sam Ruiz, Head of Growth", posted: "Thu 1 October", comments: "214 comments", commenters: "about 40 from marketing leaders", live: "Still being discussed", replyBy: "best to reply this week" },
+    post: { by: "Sam Ruiz, Head of Growth", posted: "Thu, Oct 1", comments: "214 comments", commenters: "about 40 from marketing leaders", live: "Still being discussed", replyBy: "best to reply this week" },
     contact: { person: "Sam Ruiz, Head of Growth", route: "On LinkedIn" },
     site: "https://linkedin.example/posts/sam-ruiz-attribution-is-broken",
     pitch: "LinkedIn post",
@@ -1278,7 +1281,7 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
     fit: "A two-line answer could be your first press mention this year, quoted in front of CMOs.",
     source: "The Oakmont CMO Letter",
     from: "The Oakmont CMO Letter",
-    deadline: "Answers in by Fri 29 January 2027",
+    deadline: "Answers in by Fri, Jan 29, 2027",
     contact: { route: "letters@oakmontcmo.example" },
     dueOn: "2027-01-29",
     site: "https://oakmontcmo.example/roundup",
@@ -1293,6 +1296,8 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
 export const PROFILE_TAB_COPY = {
   lead: "Your account and your settings.",
   pointer: {
+    /** The group's label over the row that goes to Presence. */
+    label: "Who you are",
     heading: "Who you are lives on Presence",
     body: "Your Positioning Statement, goals, strengths, impact and obstacles, with Edit on each.",
     go: "Go to Presence",
@@ -1352,7 +1357,7 @@ export const LIBRARY_PANE_COPY = {
   add: {
     button: "Add your own",
     heading: "Add to your library",
-    lead: "Keep anything you want to come back to: a deck, a talk you gave, an article, a bio.",
+    lead: "Keep anything you want to come back to: a deck, a talk you gave, an article, a bio. ExecEngine reads what you add, and uses it to shape your moves and drafts.",
     kind: "What are you adding?",
     file: "A file",
     link: "A link",

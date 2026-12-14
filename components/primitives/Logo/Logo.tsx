@@ -3,7 +3,7 @@ export type LogoSize = "md" | "xl";
 
 export interface LogoProps {
   /** `dark` (gold and navy) on stone and blue 100; `light` (bright yellow
-   *  and light blue) on any dark colour. */
+   *  and light blue) on any dark color. */
   tone?: LogoTone;
   /** `md` for chrome headers, `xl` where the logo is the first thing on a
    *  screen. */
@@ -13,7 +13,7 @@ export interface LogoProps {
 
 /**
  * The ExecEngine logo: "Exec" in a serif, "Engine" in a sans, drawn from the brand
- * files. Its colours are tokens (--color-logo-*), so it follows the palette.
+ * files. Its colors are tokens (--color-logo-*), so it follows the palette.
  *
  * The artwork is hidden from screen readers, which read the name beside it.
  */

@@ -7,7 +7,7 @@ export const switchStates = defineComponentStates({
   name: "Switch",
   group: "form controls",
   status: "draft",
-  flows: ["profile"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "An on/off setting that takes effect at once. Announced as a switch that is on or off; the thumb moves and the track fills, so state is not colour alone.",
   component: Switch,

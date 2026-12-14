@@ -1,13 +1,11 @@
 /**
  * The onboarding step order.
  *
- * Fixed across all three concepts: the concepts differ in how a step is
- * presented, never in which steps exist or what order they come in. Changing
- * this list changes every concept, which is the point of it living here.
+ * Shared by every concept: concepts differ in how a step is presented, never
+ * in which steps exist or their order. Changing this list changes every concept.
  *
  * Account creation comes before the privacy promise, and the promise comes
- * before any career information is asked for. That ordering is a decision on
- * record, not an accident of the list.
+ * before any career information is asked for. The order is deliberate.
  *
  * Refinement sits before the interpretation, so the system reads everything the
  * user has offered before telling them what it understood — rather than

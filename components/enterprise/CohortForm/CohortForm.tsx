@@ -17,7 +17,7 @@ type Field = "name" | "size" | "starts";
 
 export interface CohortFormProps {
   onCreate: (details: CohortDetails) => void;
-  /** Starting values, as typed. */
+  /** Catalogue only: starting values, as typed. */
   initial?: Partial<Record<"name" | "size" | "startsOn", string>>;
   /** Hides the form's own heading where the page already gives one. */
   headingHidden?: boolean;

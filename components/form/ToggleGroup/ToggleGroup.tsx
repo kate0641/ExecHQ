@@ -21,17 +21,12 @@ export interface ToggleGroupProps {
   options: ToggleOption[];
   /** Controlled value. Omit for an uncontrolled group. */
   value?: string;
+  /** Catalogue only: the option chosen at first in an uncontrolled group. */
   defaultValue?: string;
   onChange?: (value: string) => void;
   size?: "sm" | "md";
   /** Stacks the options instead of placing them in a row. */
   orientation?: "horizontal" | "vertical";
-  /** `segmented` is the default: one joined control on a sunken track.
-   *  `chips` breaks the options into separate pills that wrap — for a set of
-   *  answers that should read as choices rather than as a form control.
-   *  `pill` is a rounded track with the chosen option raised in white — for
-   *  switching between views of one thing. */
-  shape?: "segmented" | "chips" | "pill";
   /** Shows each option's icon only. The label becomes the accessible name and
    *  the tooltip, so nothing is lost — but every option then needs an `icon`. */
   iconOnly?: boolean;
@@ -52,7 +47,6 @@ export function ToggleGroup({
   onChange,
   size = "md",
   orientation = "horizontal",
-  shape = "segmented",
   iconOnly = false,
   className,
 }: ToggleGroupProps) {
@@ -72,7 +66,6 @@ export function ToggleGroup({
     "toggle-group",
     `toggle-group--${size}`,
     `toggle-group--${orientation}`,
-    `toggle-group--${shape}`,
     iconOnly ? "toggle-group--icon" : null,
     className,
   ]
@@ -104,7 +97,7 @@ export function ToggleGroup({
                 onChange={() => handleChange(option.value)}
               />
               <label
-                className={shape === "chips" ? "choice-pill toggle-group__option" : "toggle-group__option"}
+                className="toggle-group__option"
                 id={labelId}
                 htmlFor={optionId}
                 // A pointer user gets the same text the label carries, including

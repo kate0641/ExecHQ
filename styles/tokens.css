@@ -1,10 +1,10 @@
 /* =============================================================================
-   ExecEngine design tokens. The only file with literal colour values
+   ExecEngine design tokens. The only file with literal color values
    (`npm run check:tokens` enforces it).
 
    1. Palette   blue, green, yellow, orange, stone, 100–900 (stone adds 75, 250)
    2. Semantic  what components use, named by role
-   3. Greyscale the palette restated in grey for the colour switch (foot of file)
+   3. Greyscale the palette restated in grey for the color switch (foot of file)
 
    Contrast (WCAG 2.2 AA) — pairs to avoid:
      yellow 700 on navy (2.8:1): use yellow 400
@@ -80,7 +80,7 @@
 
   --shadow-rgb: 3 21 31;
 
-  /* --- 2. SEMANTIC COLOUR --- */
+  /* --- 2. SEMANTIC COLOR --- */
 
   /* Surfaces */
   --color-canvas: var(--brand-stone-75);          /* behind the device frame */
@@ -89,12 +89,8 @@
   --color-surface-sunken: var(--brand-blue-100);  /* wells and inset areas */
   --color-surface-inverse: var(--brand-blue-800);
   --color-surface-inverse-hover: var(--brand-blue-700);
-  --color-surface-inverse-active: var(--brand-blue-900);
   --color-surface-inverse-deep: var(--brand-blue-900);
   --color-surface-progress: var(--brand-green-800);
-  --color-border-progress: var(--brand-green-700);
-  --color-text-on-progress-muted: var(--brand-green-200);
-  --color-eyebrow-on-progress: var(--brand-green-300);
   --color-surface-note: var(--brand-green-200);
   --color-halo: var(--brand-white);
   --color-surface-hover: var(--brand-blue-100);
@@ -110,19 +106,25 @@
   --color-image-podcast: var(--brand-blue-300);
   --color-image-article: var(--brand-yellow-200);
   --color-image-read: var(--brand-green-200);
+  /* Icons on a stand-in picture or a card band, tonal with the color under them: light
+     blue on navy, dark green on lime, navy on light blue and blue 300, yellow 800 on yellow. */
+  --color-image-event-ink: var(--brand-blue-800);
+  --color-image-read-ink: var(--brand-green-800);
+  --color-image-inverse-ink: var(--brand-blue-200);
+  --color-image-podcast-ink: var(--brand-blue-800);
+  --color-image-article-ink: var(--brand-yellow-800);
   --color-text-on-her-band: var(--brand-green-800);
   --color-border-her-band: var(--brand-green-400);
+  /* The Why it fits callout: blue and dark words on a light surface, yellow and
+     white on navy. Only the callout; lime stays for her own things (Core Strengths and the rest). */
+  --color-callout-label: var(--color-text-label);
+  --color-callout-text: var(--color-text-primary);
+  --color-callout-label-on-inverse: var(--color-headline-on-inverse);
+  --color-callout-text-on-inverse: var(--brand-white);
   --color-question-line: var(--brand-green-500);
-  --color-her-halo: color-mix(in srgb, var(--brand-green-200) 25%, transparent);
-  --surface-her-day: radial-gradient(circle at 35% 30% in oklab, var(--brand-yellow-300) 0%, var(--brand-green-300) 55%, var(--brand-blue-300) 100%);
-  --ring-today: conic-gradient(from 200deg in oklab, var(--brand-blue-300), var(--brand-green-300), var(--brand-yellow-300), var(--brand-blue-300));
-  --ring-today-width: calc(var(--border-width-thin) * 2);
   --gradient-horizon: linear-gradient(90deg, var(--brand-blue-200), var(--brand-orange-300) 55%, var(--brand-yellow-200));
   --horizon-line-height: calc(var(--border-width-thin) * 4);
   --color-surface-for-her: var(--brand-blue-200);
-  --color-text-on-for-her: var(--brand-blue-800);
-  --color-text-on-for-her-muted: var(--brand-blue-700);
-  --color-eyebrow-on-for-her: var(--brand-blue-600);
   --color-border-on-for-her: var(--brand-blue-300);
   --color-chart-line: var(--brand-blue-800);
   --color-chart-grid: var(--brand-stone-250);
@@ -139,28 +141,21 @@
   --color-trend-picked-base: var(--brand-blue-300);
   --color-headline-on-inverse: var(--color-accent-on-inverse);
   --color-eyebrow-on-inverse: var(--brand-blue-200);
-  --number-circle-fill-on-inverse: var(--color-accent-on-inverse);
-  --number-circle-ink-on-inverse: var(--brand-blue-800);
   --color-divider-on-inverse: var(--brand-blue-400);
   --color-section-title-on-inverse: var(--brand-blue-200);
   --light-text-primary: var(--color-text-primary);
   --light-text-secondary: var(--color-text-secondary);
   --light-text-muted: var(--color-text-muted);
   --light-text-link: var(--color-text-link);
-  --light-eyebrow: var(--color-eyebrow);
+  --light-eyebrow: var(--color-text-label);
   --light-border: var(--color-border);
   --light-focus: var(--color-focus);
   --light-number-circle-fill: var(--number-circle-fill);
   --light-number-circle-ink: var(--number-circle-ink);
-  --color-stage-1: var(--brand-blue-900);
-  --color-stage-2: var(--brand-blue-800);
-  --color-stage-3: var(--brand-blue-700);
-  --color-stage-4: var(--brand-blue-600);
-  --color-surface-briefing-cover: var(--brand-green-800);
-  --color-text-on-cover: var(--brand-stone-900);
-  --color-cover-light: var(--brand-white);
   --color-image-veil: rgb(3 21 31 / 0.6);
   --color-image-veil-clear: rgb(3 21 31 / 0);
+  /* A podcast cover's blurred backdrop: a light navy veil ties each show's colors to the system. */
+  --color-cover-veil: rgb(3 21 31 / 0.25);
   --image-filter: none;
 
   --color-text-primary: var(--brand-stone-900);
@@ -170,8 +165,7 @@
   --color-text-inverse: var(--brand-blue-100);
   --color-text-inverse-muted: var(--brand-blue-300);
   --color-text-on-accent: var(--brand-white);
-  --color-text-link: var(--brand-blue-800);
-  --color-text-link-hover: var(--brand-blue-800);
+  --color-text-link: var(--brand-blue-800);  /* links stay navy; hover thickens the underline (--border-width-medium) */
 
   --color-border-subtle: var(--brand-stone-250);
   --color-border: var(--brand-stone-250);
@@ -183,7 +177,6 @@
   --color-action-hover: var(--brand-yellow-500);
   --color-action-active: var(--brand-yellow-600);
   --color-text-on-action: var(--brand-stone-900);
-  --color-action-edge: var(--brand-yellow-500);
 
   --color-action-secondary: var(--brand-blue-200);
   --color-action-secondary-hover: var(--brand-blue-300);
@@ -191,64 +184,42 @@
   --color-text-on-action-secondary: var(--brand-blue-800);
 
   --color-action-strong: var(--brand-blue-800);
-  --color-action-strong-hover: var(--brand-blue-700);
-  --color-action-strong-active: var(--brand-blue-900);
-  --color-text-on-action-strong: var(--brand-blue-100);
 
   --color-nav-current: var(--brand-yellow-400);
   --color-nav-current-icon: var(--brand-blue-800);
-  --color-nav-dot: var(--brand-orange-500);
   --color-wash-start: var(--brand-blue-200);
   --color-wash-mid: var(--brand-blue-100);
   --color-wash-end: var(--brand-green-100);
   --color-text-on-wash: var(--brand-blue-800);
-  --color-surface-reference: var(--brand-stone-200);
 
   --color-ring-done: var(--brand-blue-800);
-  --color-ring-progress-start: var(--brand-blue-800);
-  --color-ring-progress-end: var(--brand-blue-200);
   --color-ring-track: var(--brand-stone-200);
-  --color-ring-track-on-sky: var(--brand-white);
-  --color-ring-lift: var(--brand-blue-300);
-  --color-ring-selected: var(--brand-white);
-  --color-ring-selected-edge: var(--brand-stone-250);
-  --color-ring-complete-core: var(--brand-yellow-300);
-  --color-ring-complete-mid: var(--brand-orange-300);
-  --color-ring-complete-edge: var(--brand-blue-200);
-  --color-ring-complete-deep: var(--brand-blue-300);
-  --color-ring-complete-light: var(--brand-white);
+
+  /* The top of Home on navy: the insight is the yellow headline, every other word white. */
+  --color-insight-surface: var(--color-surface-inverse);
+  --color-insight-headline: var(--color-headline-on-inverse);
+  --color-insight-text: var(--brand-white);
+  --color-insight-divider: var(--color-divider-on-inverse);
+
+  /* Insights' four kinds, one color each: a line down the card's left edge and a dot before its
+     label. Each dot is outlined one step darker (-edge). Read blue 600 and Post green 600 sit at the
+     same darkness, lighter than navy and dark green; Attend is the palette orange; Pitch the palette
+     lime. The label always names the kind. */
+  --color-kind-read: var(--brand-blue-600);
+  --color-kind-read-edge: var(--brand-blue-700);
+  --color-kind-pitch: var(--brand-green-300);
+  --color-kind-pitch-edge: var(--brand-green-400);
+  --color-kind-post: var(--brand-green-600);
+  --color-kind-post-edge: var(--brand-green-700);
+  --color-kind-attend: var(--brand-orange-400);
+  --color-kind-attend-edge: var(--brand-orange-500);
+  /* Press is the Workshop's alone, never in the feed: stone, so it takes no other kind's color. */
+  --color-kind-press: var(--brand-stone-400);
+  --color-kind-press-edge: var(--brand-stone-500);
 
   --color-sky-heart-light: var(--brand-yellow-200);
   --color-sky-heart-warm: var(--brand-orange-300);
-  --color-sky-day-heart: var(--brand-yellow-400);
-  --color-sky-day-ring: var(--brand-yellow-300);
   --color-sky-dawn: var(--brand-blue-200);
-  --color-sky-day: var(--brand-blue-300);  /* deeper than dawn */
-  --color-sky-dusk: var(--brand-blue-300);
-  --color-sky-dusk-heart: var(--brand-orange-400);
-  --color-sky-dusk-ring: var(--brand-orange-300);
-  --color-sky-dusk-outer: var(--brand-blue-600);
-  --color-sky-dusk-edge-top: var(--brand-blue-500);
-  --color-sky-day-top-core: var(--brand-yellow-300);  /* a golden centre */
-  --color-sky-day-top-ring: var(--brand-green-300);
-  --color-sky-dusk-top-core: var(--brand-orange-200);
-  --color-sky-dusk-top-ring: var(--brand-orange-300);
-  --color-sky-night-top-core: var(--brand-blue-900);
-  --color-sky-night-top-ring: var(--brand-blue-800);
-  --color-sky-night-top: var(--brand-blue-900);
-  --color-sky-night: var(--brand-blue-800);
-  --color-sky-night-low: var(--brand-blue-700);
-  --color-sky-night-glow: var(--brand-blue-600);
-  --color-sky-night-spark: var(--brand-blue-500);
-  --color-sky-night-horizon: var(--brand-green-300);
-  --color-sky-night-edge: var(--brand-blue-500);
-  --color-sky-night-fade-end: var(--brand-green-100);
-  --color-sky-panel-dusk: var(--brand-blue-700);
-  --color-sky-panel-dusk-deep: var(--brand-blue-800);
-  --color-sky-panel-dusk-mid: var(--brand-blue-600);
-  --color-sky-panel-dusk-heart: var(--brand-orange-200);
-  --color-sky-panel-dusk-ring: var(--brand-orange-300);
-  --color-sky-panel-night-horizon: var(--brand-green-600);
 
   --color-danger: var(--brand-orange-700);
   --color-danger-hover: var(--brand-orange-800);
@@ -258,9 +229,11 @@
   --color-outcome-positive: var(--brand-green-500);
   --color-outcome-neutral: var(--brand-yellow-500);
   --color-outcome-negative: var(--brand-orange-500);
-  --gradient-outcome-positive: linear-gradient(0deg, var(--brand-green-600), var(--brand-green-400));
-  --gradient-outcome-neutral: linear-gradient(0deg, var(--brand-yellow-500), var(--brand-yellow-300));
-  --gradient-outcome-negative: linear-gradient(0deg, var(--brand-orange-500), var(--brand-orange-300));
+  /* How she feels (the weekly check-in's Good, Indifferent, Bad): the only sentiment colours in the
+     product. Each is its palette colour at the top, fading lighter to the foot. */
+  --gradient-feeling-good: linear-gradient(0deg, var(--brand-green-400), var(--brand-green-600) 50%, var(--brand-green-700));
+  --gradient-feeling-indifferent: linear-gradient(0deg, var(--brand-yellow-200), var(--brand-yellow-400));  /* palette: bright yellow */
+  --gradient-feeling-bad: linear-gradient(0deg, var(--brand-orange-200), var(--brand-orange-500));  /* one step past the palette orange, so Bad holds its own beside the deep green */
 
   --color-accent: var(--brand-yellow-700);
   --color-accent-soft: var(--brand-yellow-100);
@@ -270,26 +243,19 @@
   --color-secondary: var(--brand-blue-600);
   --color-secondary-soft: var(--brand-blue-200);
 
-  --color-eyebrow: var(--brand-blue-600);
+  /* The one blue for text: every label, notice, caption and eyebrow on a light surface. Text she can tap stays navy (--color-text-link). */
+  --color-text-label: var(--brand-blue-600);
   --color-icon-surface: var(--brand-green-200);
   --color-icon: var(--brand-green-800);
   --color-icon-default: var(--brand-blue-800);
   --color-here-surface: var(--color-nav-current);
   --color-here-text: var(--color-nav-current-icon);
   --color-surface-check-in-band: var(--brand-blue-200);
-  --color-text-on-check-in-band: var(--brand-blue-800);
-  --color-surface-logged: var(--brand-stone-200);
-  --color-text-on-logged: var(--brand-stone-700);
 
   --color-logo-exec: var(--brand-yellow-700);
   --color-logo-engine: var(--brand-blue-800);
   --color-code-digit: var(--brand-blue-800);
-  --color-headline-on-navy-quiet: var(--brand-green-200);
   --color-surface-quiet-on-inverse: var(--brand-blue-900);
-  --color-card-on-inverse: var(--brand-stone-100);
-  --color-drawer-on-inverse: var(--brand-stone-100);
-  --color-drawer-on-inverse-hover: var(--brand-stone-200);
-  --color-edge-on-inverse: var(--brand-blue-600);
   --color-logo-exec-on-inverse: var(--brand-yellow-400);
   --color-logo-engine-on-inverse: var(--brand-blue-200);
 
@@ -302,24 +268,22 @@
   /* Overlay / scrim */
   --color-overlay: rgb(var(--shadow-rgb) / 0.48);
   /* A lighter scrim, for a modal that blurs the page behind it instead of darkening it. */
-  --color-overlay-soft: rgb(var(--shadow-rgb) / 0.2);
-  --blur-scrim: blur(8px);
+  /* A podcast cover, blown up and blurred into the band behind it. */
+  --blur-cover: blur(24px);
 
   --color-listening-pulse: rgb(var(--shadow-rgb) / 0.28);
   --color-listening-pulse-end: rgb(var(--shadow-rgb) / 0);
-  /* Erik Lite: the ring that pulses out from Get started on the welcome. */
+  /* The ring that pulses out from Get started on the welcome. */
   --color-start-pulse: color-mix(in srgb, var(--color-action) 60%, transparent);
   --color-start-pulse-end: color-mix(in srgb, var(--color-action) 0%, transparent);
   /* On the dark cover the button can be as dark as the cover in greyscale, so
      the ring there is the cover's own light text. */
   --color-start-pulse-on-inverse: color-mix(in srgb, var(--color-text-inverse) 55%, transparent);
   --color-start-pulse-on-inverse-end: color-mix(in srgb, var(--color-text-inverse) 0%, transparent);
-  /* Erik Lite's north star map, on the dark header: two dots and the line between them. */
+  /* The north star map on the dark header: two dots and the line between them. */
   --color-map-dot: var(--color-accent-on-inverse);
-  --color-map-line: var(--color-accent-on-inverse);
   --color-map-track: var(--color-text-inverse-muted);
   --color-map-pulse: color-mix(in srgb, var(--color-accent-on-inverse) 60%, transparent);
-  --color-map-pulse-end: color-mix(in srgb, var(--color-accent-on-inverse) 0%, transparent);
 
   --color-status-draft-surface: var(--brand-blue-100);
   --color-status-draft-text: var(--brand-stone-600);
@@ -339,9 +303,9 @@
   --color-note-success-surface: var(--brand-green-100);
   --color-note-success-border: var(--brand-green-700);
   --color-note-success-icon: var(--brand-green-700);
-  --color-note-win-surface: var(--brand-yellow-100);
-  --color-note-win-border: var(--brand-yellow-700);
-  --color-note-win-icon: var(--brand-yellow-800);
+  /* A win to add: the brand green of SuccessToast's bar, white on it. */
+  --color-note-win-surface: var(--color-toast-success-surface);
+  --color-note-win-border: var(--color-toast-success-surface);
 
   /* SuccessToast: the green bar at the top of the screen when something has been kept. White on
      green-700 is 6:1. */
@@ -398,8 +362,6 @@
 
   --weight-regular: 400;
   --weight-semibold: 600;
-  --weight-serif-medium: 500;
-  --weight-body-medium: 500;
   --weight-google: 500;
   --weight-bold: 700;
 
@@ -410,8 +372,6 @@
   --tracking-wider: 0.03em;
   --tracking-widest: 0.04em;
   --tracking-label: 0.08em;
-
-
 
   /* --- TYPE ROLES --- */
 
@@ -496,8 +456,7 @@
   --type-editorial-size-md: var(--text-lg);
   --type-editorial-size-sm: var(--text-md);
   --type-editorial-size-xs: var(--text-sm);
-  --type-editorial-weight-xs: var(--weight-serif-medium);
-  --type-editorial-leading-quote: var(--leading-normal);
+  --type-editorial-weight-xs: var(--weight-semibold);
   --type-editorial-size-phone: var(--text-xl);
   --type-editorial-weight: var(--weight-regular);
   --type-editorial-leading: var(--leading-snug);
@@ -530,16 +489,20 @@
   --space-between-cards: var(--space-sm);
   --space-between-sections: var(--space-xl); /* 32px */
   --space-card-padding: var(--space-md);
+  --action-card-band: 9rem;                 /* 144px: the large action card's picture band */
   --space-feature-padding: var(--space-md-lg);  /* inside a feature card, which holds more */
   --space-eyebrow-title: var(--space-2xs); /* an eyebrow to the title under it */
   --space-title-copy: var(--space-xs);     /* a title to the copy under it */
   --space-copy-card: var(--space-md);      /* 16px */
   --space-group-title: var(--space-sm);     /* 12px */
   --space-card-title: var(--space-md-lg);   /* 20px */
-  --space-list-item: var(--space-md);       /* 16px */
+  --space-list-tight: var(--space-xs);      /* 8px: chips, file boxes, tiles, small links in a group */
+  --space-list-item: var(--space-md);       /* 16px: lines of words, bulleted or numbered */
   --space-divided-item: var(--space-md-lg); /* 20px */
   --space-copy-action: var(--space-md-lg);
-  --space-before-actions: var(--space-lg);  /* 24px */
+  --space-before-actions-compact: var(--space-md);  /* 16px: short forms and compact cards (13 Dec) */
+  --space-before-actions: var(--space-lg);  /* 24px: pop-ups and cards */
+  --space-before-page-actions: var(--space-2xl);  /* 48px: a page's own buttons; 24 is for pop-ups and cards (13 Dec) */
   --space-drawer-groups: var(--space-lg);  /* 24px */
   --space-drawer-inner: var(--space-sm);   /* 12px */
   --pill-height: 2.25rem;                        /* 36px */
@@ -547,17 +510,9 @@
   --pill-padding-inline: var(--space-md);        /* 16px */
   --space-between-pills: var(--space-xs);        /* 8px, across and down */
   --color-selected: var(--brand-blue-800);
-  --color-selected-hover: var(--brand-blue-700);
   --color-text-on-selected: var(--brand-blue-100);
-  --color-segmented-track: var(--color-surface-sunken);  /* the track behind segments */
-  --color-pill-edge-on-inverse: var(--brand-blue-300);
-  --color-selected-on-inverse: var(--brand-white);
-  --color-text-on-selected-inverse: var(--brand-blue-800);
-  --answer-height: var(--button-height);         /* 44px */
   --icon-button-size: var(--button-target);      /* 44px, round */
   --icon-button-size-in-field: var(--space-xl);  /* 32px, inside a field */
-  --answer-padding-inline: var(--button-padding-inline); /* 20px */
-  --space-between-answers: var(--space-sm);      /* 12px */
 
   /* --- RADII --- */
   --radius-xs: 0.1875rem; /* 3px  */
@@ -569,7 +524,6 @@
   --radius-button: var(--radius-pill);
   --radius-card: var(--radius-xl);      /* 20px */
   --radius-field: var(--radius-md);
-  --radius-tag: var(--radius-sm);
   --radius-device-mobile: 2.75rem; /* 44px */
   --radius-device-tablet: 1.375rem; /* 22px */
 
@@ -590,6 +544,8 @@
   /* The open rail's edge on the desktop Playbook: falls to the right only. */
   --shadow-rail-edge: 6px 0 16px -12px rgb(var(--shadow-rgb) / 0.2);
   --shadow-device: 0 14px 34px rgb(var(--shadow-rgb) / 0.16);
+  /* A soft dark halo behind a light icon set straight on a photo, so it holds on the photo's light patches. */
+  --shadow-icon-on-photo: drop-shadow(0 0 2px rgb(var(--shadow-rgb) / 0.5)) drop-shadow(0 1px 6px rgb(var(--shadow-rgb) / 0.35));
 
   /* --- FOCUS --- */
   --focus-ring-width: 2px;
@@ -597,7 +553,7 @@
   --focus-ring: var(--focus-ring-width) solid var(--color-focus);
 
   /* --- LAYOUT / DEVICE --- */
-  --logo-height-md: 1.3rem;    /* 20.8px: the old mark's letter height */
+  --logo-height-md: 1.3rem;    /* 20.8px */
   --logo-height-xl: 2.25rem;   /* 36px */
   --viewport-mobile-width: 393px;
   --viewport-mobile-height: 852px;
@@ -620,9 +576,9 @@
   --feedback-dot: 8px;
   --feedback-dot-halo: 3px;
   --content-measure: 68ch;
+  /* A short measure for a lead sentence beside a wider column: about eight words to a line (14 Dec). */
+  --content-measure-short: 42ch;
   --page-max-width: 72rem; /* a section that fills the desktop, such as Home */
-  --column-max-width: 44rem; /* one readable column, such as the Workshop */
-  --card-min-width: 16rem; /* the narrowest a card in a grid gets before the row wraps */
 
   /* --- MENUS --- */
   --menu-surface: var(--color-surface-raised);
@@ -643,28 +599,18 @@
   --menu-edge: var(--space-xs);
 
   /* --- ILLUSTRATIONS --- */
-  --illustration-ink: var(--brand-blue-800);
-  --illustration-shade: var(--brand-blue-300);
-  --illustration-paper: var(--color-surface-raised);
-  --illustration-card: var(--color-surface-feature);
-  --illustration-card-border: var(--color-border-light-blue);
-  --folder-card: var(--color-surface-inverse);
-  --folder-card-active: var(--color-surface-inverse-active);
-  --folder-card-name: var(--brand-white);
-  --folder-card-text: var(--color-text-inverse-muted);
-  --folder-card-foot: var(--color-text-inverse);
-  --folder-mark-ink: var(--brand-white);
   --tool-chip-heart: var(--color-sky-heart-light);
   --tool-chip-ring: var(--color-sky-heart-warm);
   --tool-chip-sky: var(--color-sky-dawn);
-
-  --briefing-picture-1: var(--brand-blue-300);
-  --briefing-picture-1-ink: var(--brand-blue-700);
-  --briefing-picture-2: var(--brand-yellow-300);
-  --briefing-picture-2-ink: var(--brand-yellow-800);
-  --briefing-picture-3: var(--brand-stone-300);
-  --briefing-picture-3-ink: var(--brand-stone-700);
-  --briefing-picture-stripe: var(--color-surface-raised);
+  /* The dawn disc behind a nav icon: the desktop rail's tabs, the Playbook tool chip, and the Day 1
+     welcome that walks through the same sections. */
+  --gradient-tool-chip: radial-gradient(circle at 50% 100%, var(--tool-chip-heart), var(--tool-chip-ring) 45%, var(--tool-chip-sky) 90%);
+  /* The secondary disc: the day sky, blended like the nav's dawn disc, for an icon that
+     marks a kind of item rather than a section of the app (Awaiting Feedback). 32 with a 20 icon,
+     so it sits under the nav's 40. Yellow from the bottom, lime between, blue 300 at the edge. */
+  --gradient-icon-secondary: radial-gradient(circle at 50% 100%, var(--brand-yellow-300), var(--brand-green-200) 45%, var(--brand-blue-300) 90%);
+  --icon-secondary-size: var(--space-xl);
+  --color-icon-secondary-ink: var(--brand-blue-800);
 
   /* --- LISTS --- */
   --list-surface: var(--color-surface-raised);
@@ -692,8 +638,6 @@
   --duration-fast: 120ms;
   --duration-base: 200ms;
   --duration-slow: 320ms;
-  /* A line drawing itself in, once, as a page opens. */
-  --duration-draw: 1800ms;
   --easing-standard: cubic-bezier(0.2, 0, 0, 1);
   --easing-exit: cubic-bezier(0.4, 0, 1, 1);
 
@@ -705,8 +649,7 @@
   --z-hub-panel: 60;
 }
 
-
-/* --- 3. GREYSCALE: the palette in grey while the colour switch is off --- */
+/* --- 3. GREYSCALE: the palette in grey while the color switch is off --- */
 :root:not([data-color="on"]) {
   --brand-blue-100: #f3f3f3;
   --brand-blue-200: #e0e0e0;
@@ -760,10 +703,16 @@
   --brand-google-green: #939393;
   --brand-google-yellow: #c6c6c6;
   --brand-google-red: #808080;
+  --brand-google-dark: #131313;
+  --brand-google-dark-hover: #242424;
+  --brand-google-dark-edge: #909090;
+  --brand-google-dark-text: #e3e3e3;
+  --brand-apple-black: #000000;
 
   --shadow-rgb: 0 0 0;
   --color-image-veil: rgb(0 0 0 / 0.6);
   --color-image-veil-clear: rgb(0 0 0 / 0);
+  --color-cover-veil: rgb(0 0 0 / 0.25);
   --image-filter: grayscale(1);
 
   --color-action: var(--brand-stone-800);

@@ -1,19 +1,19 @@
 import type { ReactNode } from "react";
 
-export type PanelTone = "default" | "sunken" | "inverse";
+/** default: a titled surface. inverse: all navy. strip: the title in a slim navy strip over a white
+ *  body, the card Presence's Who you are repeats as a set (13 Dec). */
+export type PanelTone = "default" | "inverse" | "strip";
 export type HeadingLevel = 2 | 3 | 4;
 
 export interface PanelProps {
   title?: string;
   /** Keeps heading order correct on whatever page the panel lands on. */
   headingLevel?: HeadingLevel;
-  eyebrow?: string;
-  description?: string;
-  /** Controls, badges or links shown alongside the title. */
-  actions?: ReactNode;
+  /** The heading's id, for the section's name and for focus to return to. */
+  headingId?: string;
+  /** Beside the title, at the right: Edit, as a text link. */
+  action?: ReactNode;
   tone?: PanelTone;
-  /** Removes the inner padding, for panels whose child manages its own. */
-  flush?: boolean;
   className?: string;
   children?: ReactNode;
 }
@@ -22,42 +22,25 @@ export interface PanelProps {
  * A titled surface. The generic container the rest of the prototype composes
  * with: cards, hub sections, catalogue panes and placeholder states.
  */
-export function Panel({
-  title,
-  headingLevel = 2,
-  eyebrow,
-  description,
-  actions,
-  tone = "default",
-  flush = false,
-  className,
-  children,
-}: PanelProps) {
+export function Panel({ title, headingLevel = 2, headingId, action, tone = "default", className, children }: PanelProps) {
   const Heading = `h${headingLevel}` as const;
-  const classes = [
-    "panel",
-    `panel--${tone}`,
-    flush ? "panel--flush" : null,
-    tone === "inverse" ? "u-on-inverse" : null,
-    className,
-  ]
-    .filter(Boolean)
-    .join(" ");
-
-  const hasHeader = Boolean(title || eyebrow || description || actions);
+  const classes = ["panel", `panel--${tone}`, tone === "inverse" ? "u-on-inverse" : null, className].filter(Boolean).join(" ");
+  const heading = title ? (
+    <Heading className="panel__title" id={headingId}>
+      {title}
+    </Heading>
+  ) : null;
 
   return (
-    <section className={classes}>
-      {hasHeader ? (
-        <header className="panel__header">
-          <div className="panel__heading">
-            {eyebrow ? <p className="t-eyebrow">{eyebrow}</p> : null}
-            {title ? <Heading className="panel__title">{title}</Heading> : null}
-            {description ? <p className="panel__description">{description}</p> : null}
-          </div>
-          {actions ? <div className="panel__actions">{actions}</div> : null}
-        </header>
-      ) : null}
+    <section className={classes} aria-labelledby={title ? headingId : undefined}>
+      {action || tone === "strip" ? (
+        <div className={["panel__head", tone === "strip" ? "u-on-inverse" : null].filter(Boolean).join(" ")}>
+          {heading}
+          {action}
+        </div>
+      ) : (
+        heading
+      )}
       {children ? <div className="panel__body">{children}</div> : null}
     </section>
   );

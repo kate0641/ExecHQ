@@ -23,7 +23,7 @@ export interface MenuDrawerProps {
   onClose: () => void;
   /** She picked a page. */
   onPick?: () => void;
-  /** Shown in place, for the catalogue, rather than over the screen. */
+  /** Catalogue only: shown in place rather than over the screen. */
   inline?: boolean;
   /** Catalogue only: shows the first link in a state a static page can't reach. */
   demo?: "hover" | "focus";

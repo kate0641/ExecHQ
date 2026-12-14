@@ -6,8 +6,8 @@ import { profileFiles } from "@/flows/execengine-mvp/phone/profile-files";
 
 /**
  * ExecEngine MVP: her Positioning Statement and what she told onboarding, read by Presence on the
- * desktop and the phone, the check-in and Profile. A copy of the Main Hub's, under a key of its own
- * so the Main Hub's and Erik Lite's are left alone.
+ * desktop and the phone, the check-in and Profile. Stored under a key of its own so other
+ * prototype flows that keep the same data are left alone.
  */
 const STORAGE_KEY = "exechq-execengine-mvp-north-star";
 
@@ -50,7 +50,7 @@ function write(saved: NorthStarSaved) {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
   } catch {
-    // Storage can be off; the Main Hub falls back to its sample.
+    // Storage can be off; readers fall back to the sample.
   }
   for (const listener of listeners) listener();
 }

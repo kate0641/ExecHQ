@@ -9,8 +9,9 @@ import { useDictation } from "@/flows/execengine-mvp/onboarding/shared/useDictat
 import { VOICE } from "@/flows/execengine-mvp/voice-samples";
 import { NumberField } from "@/components/form/NumberField";
 import { SignalPicture } from "@/components/homepage/SignalPicture";
+import { PageNote } from "@/components/layout/PageNote";
 import { Sheet } from "@/components/layout/Sheet";
-import { Badge } from "@/components/primitives/Badge";
+import { TextLink } from "@/components/primitives/TextLink";
 import { Button } from "@/components/primitives/Button";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { nextRole, saveRoleToday, updateNorthStar, useNorthStar, useRoleToday, type NorthStarSaved } from "@/flows/execengine-mvp/north-star";
@@ -18,7 +19,6 @@ import { useEricVisit } from "@/lib/eric-visit";
 import { whenPhrase } from "@/lib/loop";
 import { useLoop } from "@/lib/loop-store";
 import { noteWins, saveSignalReport, useSignalReports } from "@/flows/execengine-mvp/signal-reports";
-import Link from "next/link";
 import { profileFileId, saveProfileFiles, useProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
 import { sectionHref } from "@/flows/execengine-mvp/sections";
 import {
@@ -45,6 +45,8 @@ import { notify, setWinDone, useHome } from "@/flows/execengine-mvp/store";
 import { dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
 import { useSignalNumbers } from "./signal-numbers";
 import { type SignalWin } from "./signal-wins";
+import { Panel } from "@/components/layout/Panel";
+import { StepActions } from "@/components/onboarding/StepActions";
 
 const num = (s: string | number) => (typeof s === "number" ? s : Number(String(s).replace(/[^\d.-]/g, "")) || 0);
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -56,6 +58,16 @@ const lines = (text: string) =>
     .split("\n")
     .map((l) => l.trim())
     .filter(Boolean);
+/** Core Strengths are short phrases, written as a line and separated by commas (13 Dec); the
+ *  other lists hold sentences that may have commas of their own, so Return starts the next one. */
+const byComma = (id: BoxId) => id === "strengths";
+const items = (id: BoxId, text: string) =>
+  byComma(id)
+    ? text
+        .split(/[,\n]/)
+        .map((l) => l.trim())
+        .filter(Boolean)
+    : lines(text);
 
 /** Her boxes: Who you are's, and Success in 12 months, which only the check-in fills in besides. */
 type BoxId = WhoBoxId | "success";
@@ -107,76 +119,81 @@ function WhoBox({
   children: ReactNode;
 }) {
   const headingId = `who-${id}-heading`;
+  if (empty) {
+    // Nothing in it yet: the same library Panel as a filled box (13 Dec: no dashed edge), with what
+    // filling it in will do for her, an example, and the button that adds it in place of Edit.
+    return (
+      <Panel tone="strip" className="who-box who-box--empty" headingLevel={4} title={heading} headingId={headingId}>
+        <p className="eric-section__text">{empty.why}</p>
+        <p className="who-box__example">{empty.example}</p>
+        <Button variant="secondary" size="sm" className="who-box__add" onClick={onEdit}>
+          <Icon name="plus" size={16} />
+          {empty.add}
+        </Button>
+      </Panel>
+    );
+  }
   return (
-    <section className={`who-box ${empty ? "who-box--empty" : "card"}`} aria-labelledby={headingId}>
-      <div className="who-box__top">
-        <h4 className="who-box__heading" id={headingId}>
-          {heading}
-        </h4>
-        {empty ? null : (
-          <button type="button" className="link link--standalone who-box__edit" onClick={onEdit}>
-            {L.edit}
-            <span className="u-visually-hidden"> {heading}</span>
-          </button>
-        )}
-      </div>
-      {tag && !empty ? (
-        tag.href ? (
-          <Link href={tag.href} className="who-box__tag-link">
-            <Badge icon="document" className="who-box__tag">
+    <Panel
+      tone="strip"
+      className="who-box"
+      headingLevel={4}
+      title={heading}
+      headingId={headingId}
+      action={
+        <Button variant="ghost" size="sm" className="who-box__edit" onClick={onEdit}>
+          {L.edit}
+          <span className="u-visually-hidden"> {heading}</span>
+        </Button>
+      }
+    >
+      {tag ? (
+        // Where the words came from: a plain link to that file in her Content Library, with the file's
+        // icon, as the file links on Filled in for you; plain words when there is no file to open.
+        <p className="who-box__source">
+          <Icon name="document" size={16} />
+          {tag.href ? (
+            <TextLink href={tag.href} srSuffix={TAG_LINK}>
               {tag.label}
-            </Badge>
-            <span className="u-visually-hidden"> {TAG_LINK}</span>
-          </Link>
-        ) : (
-          <Badge icon="document" className="who-box__tag">
-            {tag.label}
-          </Badge>
-        )
+            </TextLink>
+          ) : (
+            <span>{tag.label}</span>
+          )}
+        </p>
       ) : null}
-      {empty ? (
-        <>
-          <p className="eric-section__text">{empty.why}</p>
-          <p className="who-box__example">{empty.example}</p>
-          <Button variant="secondary" size="sm" className="who-box__add" onClick={onEdit}>
-            <Icon name="plus" size={16} />
-            {empty.add}
-          </Button>
-        </>
-      ) : (
-        <>
-          {sub ? <p className="who-box__sub">{sub}</p> : null}
-          {children}
-        </>
-      )}
-    </section>
+      {sub ? <p className="who-box__sub">{sub}</p> : null}
+      {children}
+    </Panel>
   );
 }
 
 function Editor({ children, onSave, onCancel, canSave }: { children: ReactNode; onSave: () => void; onCancel: () => void; canSave: boolean }) {
   // Opening, focus goes to the first field.
   const form = useRef<HTMLFormElement>(null);
+  // Each text box grows to show all she wrote, so nothing sits hidden below its edge.
+  const fit = (area: HTMLTextAreaElement) => {
+    area.style.height = "auto";
+    area.style.height = `${area.scrollHeight + area.offsetHeight - area.clientHeight}px`;
+  };
   useEffect(() => {
+    form.current?.querySelectorAll("textarea").forEach(fit);
     form.current?.querySelector<HTMLElement>("input, textarea")?.focus();
   }, []);
   return (
     <form
       ref={form}
       className="who-box__editor"
+      onInput={(event) => {
+        if (event.target instanceof HTMLTextAreaElement) fit(event.target);
+      }}
       onSubmit={(event) => {
         event.preventDefault();
         if (canSave) onSave();
       }}
     >
       {children}
-      <div className="who-box__actions">
-        <Button type="submit" variant="primary" size="sm" disabled={!canSave}>
-          {L.save}
-        </Button>
-        <Button type="button" variant="secondary" size="sm" onClick={onCancel}>
-          {L.cancel}
-        </Button>
-      </div>
+      {/* The way out is a link beside the one main action, both at the right, as in Filled in for you. */}
+      <StepActions className="who-box__actions who-box__actions--editor" secondaryLabel={L.cancel} onSecondary={onCancel} primaryLabel={L.save} primaryType="submit" primaryDisabled={!canSave} />
     </form>
   );
 }
@@ -402,7 +419,7 @@ function PresenceTabInner({
     setDraft(
       id === "direction"
         ? { direction: who.direction, today: who.today, role: who.role, roleDetail: who.roleDetail }
-        : { list: who[id].join("\n") }
+        : { list: who[id].join(byComma(id) ? ", " : "\n") }
     );
   }
   function save(id: BoxId) {
@@ -424,10 +441,10 @@ function PresenceTabInner({
     } else {
       // One set of answers: what a box holds is what the next check-in goes back over.
       const question = questionFor(id);
-      if (question) saveAnswer(question, lines(draft.list).join("\n"));
+      if (question) saveAnswer(question, items(id, draft.list).join("\n"));
       if (id !== "success") {
-        if (saved) updateNorthStar({ [id]: lines(draft.list) });
-        else setSample((w) => ({ ...w, [id]: lines(draft.list) }));
+        if (saved) updateNorthStar({ [id]: items(id, draft.list) });
+        else setSample((w) => ({ ...w, [id]: items(id, draft.list) }));
       }
     }
     if (id === "impact" && !saved) setSampleImpactOwn(true);
@@ -610,13 +627,9 @@ function PresenceTabInner({
       onEdit={() => edit(id)}
     >
       {id === "strengths" ? (
-        <ul className="eric-section__chips">
-          {who.strengths.map((s) => (
-            <li key={s} className="eric-section__chip">
-              {s}
-            </li>
-          ))}
-        </ul>
+        // Words in a line, not chips: nothing here is tapped (Edit changes them). Removable skill
+        // pills (LinkedIn-style) are noted for Kate as a future library component.
+        <p className="who-box__strengths">{who.strengths.join(" · ")}</p>
       ) : id === "impact" ? (
         <ul className="who-box__proofs">
           {who.impact.map((item) => {
@@ -641,47 +654,62 @@ function PresenceTabInner({
           })}
         </ul>
       ) : (
-        <ul className="who-box__bullets">
-          {who[id].map((item) => (
-            <li key={item}>{item}</li>
+        // Her goals and her obstacles are numbered, each in a small circle, so each reads as one of its own.
+        <ol className="who-box__numbered list-gap--text">
+          {who[id].map((item, index) => (
+            <li key={item}>
+              <span className="who-box__num" aria-hidden="true">
+                {index + 1}
+              </span>
+              <span>{item}</span>
+            </li>
           ))}
-        </ul>
+        </ol>
       )}
     </WhoBox>
   );
   const editingList = editing && editing !== "direction" ? editing : null;
   const listHeading = (id: ListBoxId) => P[id].heading;
 
+  const statementCard = (
+    <StatementCard
+      heading={STATEMENT}
+      headingId="who-direction-heading"
+      editLabel={L.edit}
+      onEdit={() => edit("direction")}
+      statement={who.direction || undefined}
+      today={who.today}
+      headed={who.role}
+      roadLabels={{ today: L.today, headed: L.headed, noToday: L.noToday, noHeaded: L.noAspired }}
+      // Said on her first day only: by the next, the suggestion is simply where she's headed.
+      suggested={who.suggested && day === 1 ? L.suggested : undefined}
+    />
+  );
+
   return (
     <div className="eric-presence eric-presence--banner eric-presence--mvp">
-      {asPage ? (
-        <h1 className="ehome__greeting" id={headingId}>
-          Presence & Signal Data
-        </h1>
-      ) : (
-        <h2 className="eric-panel__heading" id={headingId}>
-          Presence & Signal Data
-        </h2>
-      )}
-
       {/* Her north star across the top, Where you stand in the wide column under it, the four
-          boxes of Who you are in the narrow one. */}
-      <StatementCard
-        heading={STATEMENT}
-        headingId="who-direction-heading"
-        editLabel={L.edit}
-        onEdit={() => edit("direction")}
-        statement={who.direction || undefined}
-        today={who.today}
-        headed={who.role}
-        roadLabels={{ today: L.today, headed: L.headed, noToday: L.noToday, noHeaded: L.noAspired }}
-        // Said on her first day only: by the next, the suggestion is simply where she's headed.
-        suggested={who.suggested && day === 1 ? L.suggested : undefined}
-      />
+          boxes of Who you are in the narrow one. On the phone the title and the statement share
+          the page's glow, as Home's greeting and insight do. */}
+      {asPage ? (
+        <div className="presence-head">
+          <h1 className="ehome__greeting" id={headingId}>
+            Presence & Signal Data
+          </h1>
+          {statementCard}
+        </div>
+      ) : (
+        <>
+          <h2 className="eric-panel__heading" id={headingId}>
+            Presence & Signal Data
+          </h2>
+          {statementCard}
+        </>
+      )}
 
       <Sheet open={editing === "direction"} onClose={cancel} label={STATEMENT} size="modal" className="north-star-edit"
         // Closing, focus goes back to Edit.
-        returnFocusTo={() => document.querySelector<HTMLElement>(".north-star__top .link")}
+        returnFocusTo={() => document.querySelector<HTMLElement>(".north-star__edit")}
       >
         <CloseButton className="lite-modal__close" label={L.cancel} onClick={cancel} />
         <h2 className="lite-modal__title">{STATEMENT}</h2>
@@ -715,7 +743,7 @@ function PresenceTabInner({
             <h2 className="lite-modal__title">{listHeading(editingList)}</h2>
             <p className="lite-modal__lede">{L.empty[editingList].why}</p>
             <Editor onSave={() => save(editingList)} onCancel={cancel} canSave>
-              <Input multiline label={listHeading(editingList)} hint={L.perLine} {...field("list")} />
+              <Input multiline label={listHeading(editingList)} hint={byComma(editingList) ? L.commas : L.perLine} {...field("list")} />
             </Editor>
           </>
         ) : null}
@@ -728,13 +756,55 @@ function PresenceTabInner({
           </h3>
         </div>
 
-        {/* Her Signal Picture, as on Home: where she started beside where she is now, a win to add
-            (or what just went up) on the strip under the title, and one next move at the foot. */}
+        {/* A win to add: the same green note, star in its disc, as Home's (14 Dec; it was a strip
+            in the Signal Picture with the spark, which is Workshop's mark). */}
+        {win && winSignal ? (
+          <PageNote
+            className="presence-col__note"
+            tone="win"
+            icon="star"
+            title={SD.winKicker}
+            body={
+              win.kind === "post"
+                ? SD.winPost(win.name, whenPhrase(win.on, loop.today))
+                : SD.winPitch(win.name, whenPhrase(win.on, loop.today), winSignal.label)
+            }
+            action={{
+              label: SD.addIt,
+              onClick: () => {
+                addWin(win);
+                updateButton.current?.focus();
+              },
+            }}
+            dismissLabel={SD.notNowName(winSignal.label)}
+            onDismiss={() => {
+              noteWins(reportsFor, [win.id]);
+              updateButton.current?.focus();
+            }}
+          />
+        ) : null}
+
+        {/* What just went up, once she has added it: the same green note, so good news always looks
+            the same (14 Dec; it was a strip in the Signal Picture with the spark). */}
+        {!(win && winSignal) && goodJob && justGrew.length ? (
+          <PageNote
+            className="presence-col__note"
+            tone="win"
+            icon="star"
+            title={SD.goodKicker}
+            body={goodJob}
+            dismissLabel={SD.dismissGood(goodJob)}
+            onDismiss={() => setJustGrew([])}
+          />
+        ) : null}
+
+        {/* Her Signal Picture, as on Home: where she started beside where she is now, and one next
+            move at the foot. */}
         <SignalPicture
           name={SD.picture}
           asOf={L.since(since)}
           headingId="presence-signals"
-          className="signal-picture--card"
+          className="signal-picture--card signal-picture--two-tone"
           thenLabel={SD.start}
           nowLabel={SD.now}
           // Nothing added yet: every signal still shows, at zero, so she sees what ExecEngine tracks.
@@ -745,46 +815,6 @@ function PresenceTabInner({
             then: known.length === 0 ? "0" : s.start === null ? "–" : fmt(s.start),
             now: known.length === 0 ? "0" : s.now === null ? SD.noNumber : fmt(s.now),
           }))}
-          spark={
-            win && winSignal
-              ? {
-                  items: [
-                    {
-                      id: win.id,
-                      source: winSignal.label,
-                      text:
-                        win.kind === "post"
-                          ? SD.winPost(win.name, whenPhrase(win.on, loop.today))
-                          : SD.winPitch(win.name, whenPhrase(win.on, loop.today), winSignal.label),
-                      actionLabel: SD.addIt,
-                    },
-                  ],
-                  kicker: SD.winKicker,
-                  label: SD.winLabel,
-                  dismissLabel: SD.notNow,
-                  dismissName: () => SD.notNowName(winSignal.label),
-                  closeIcon: true,
-                  onAction: () => {
-                    addWin(win);
-                    updateButton.current?.focus();
-                  },
-                  onDismiss: (id) => {
-                    noteWins(reportsFor, [id]);
-                    updateButton.current?.focus();
-                  },
-                }
-              : goodJob && justGrew.length
-                ? {
-                    items: [{ id: "just-grew", source: SD.grewSource, text: goodJob }],
-                    kicker: SD.goodKicker,
-                    label: SD.goodJob,
-                    dismissLabel: L.cancel,
-                    dismissName: SD.dismissGood,
-                    closeIcon: true,
-                    onDismiss: () => setJustGrew([]),
-                  }
-                : undefined
-          }
           empty={
             updating ? (
               <form
@@ -802,7 +832,6 @@ function PresenceTabInner({
                     label={s.label}
                     value={numDraft[s.id] ?? ""}
                     onChange={(value) => setNumDraft((d) => ({ ...d, [s.id]: value }))}
-                    size={s.id === "linkedin" ? "wide" : "compact"}
                     placeholder=""
                   />
                 ))}
@@ -818,7 +847,6 @@ function PresenceTabInner({
                             label={L.startLabel(s.label)}
                             value={startDraft[s.id] ?? ""}
                             onChange={(value) => setStartDraft((d) => ({ ...d, [s.id]: value }))}
-                            size={s.id === "linkedin" ? "wide" : "compact"}
                             placeholder=""
                           />
                         ))}
@@ -829,14 +857,14 @@ function PresenceTabInner({
                     </button>
                   )
                 ) : null}
-                <div className="who-box__actions">
-                  <Button type="submit" variant="primary" size="sm">
-                    {L.save}
-                  </Button>
-                  <Button type="button" variant="secondary" size="sm" onClick={() => stopUpdating(false)}>
-                    {L.cancel}
-                  </Button>
-                </div>
+                <StepActions
+                  className="who-box__actions"
+                  size={asPage ? undefined : "sm"}
+                  secondaryLabel={L.cancel}
+                  onSecondary={() => stopUpdating(false)}
+                  primaryLabel={L.save}
+                  primaryType="submit"
+                />
               </form>
             ) : undefined
           }
@@ -845,11 +873,13 @@ function PresenceTabInner({
               // Nothing added yet: what adding her numbers will do for her, and the way to.
               <div className="presence-signals__foot">
                 <p className="eric-section__text">{SD.pictureEmpty}</p>
-                <div className="who-box__actions">
-                  <Button variant="ghost" size="sm" onClick={startAtZero}>
+                {/* Start me at zero is the way past (a text link, left); Add your numbers the main choice
+                    (the button, right, under the thumb): 13 Dec. */}
+                <div className="who-box__actions presence-signals__zero">
+                  <Button variant="ghost" size={asPage ? undefined : "sm"} onClick={startAtZero}>
                     {SD_ZERO.button}
                   </Button>
-                  <Button variant="secondary" size="sm" ref={updateButton} onClick={() => startUpdating()}>
+                  <Button variant="secondary" size={asPage ? undefined : "sm"} ref={updateButton} onClick={() => startUpdating()}>
                     <Icon name="plus" size={16} />
                     {SD.addMissing}
                   </Button>
@@ -900,7 +930,7 @@ function PresenceTabInner({
           readFrom={filesPhrase(fill.reading ? fill.read : files)}
           onChoose={(name) => (draftFiles ? setDraftFiles((d) => (d && !d.includes(name) ? [...d, name] : d)) : addFirst(name))}
           onUpdate={() => setDraftFiles([...files])}
-          onRemove={(name) => setDraftFiles((d) => d && d.filter((f) => f !== name))}
+          onRemove={(name) => setDraftFiles((d) => (d ?? files).filter((f) => f !== name))}
           onSave={saveFiles}
           onCancel={() => setDraftFiles(null)}
           labels={FILL_FROM_FILE}

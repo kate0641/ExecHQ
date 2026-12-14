@@ -9,7 +9,7 @@ export const revisionControlsStates = defineComponentStates({
   group: "form controls",
   feature: "Playbook",
   status: "draft",
-  flows: ["playbook-flow"],
+  flows: [],
   description:
     "How she changes a draft: one tap each on voice, specificity, length, audience and emphasis, and a line to say anything else. Every revision is saved as a new version.",
   component: RevisionControls,

@@ -23,6 +23,7 @@ import { LogChat, stillWaiting } from "@/flows/execengine-mvp/phone/home/LogChat
 import { feedItem, type FeedItem } from "@/flows/execengine-mvp/phone/insights/feed";
 import { profileFileId, removeProfileFile, useProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
 import { sectionHref, workshopHref } from "@/flows/execengine-mvp/sections";
+import { StepActions } from "@/components/onboarding/StepActions";
 
 /**
  * The Content Library on the phone, from Eric 12/2's reading pane. One list, newest
@@ -322,23 +323,18 @@ function RenameOwn({ own }: { own: OwnItem }) {
         onChange={(event) => setName(event.target.value)}
         error={tried && !name.trim() ? LIB_COPY.renameMissing : undefined}
       />
-      <div className="who-box__actions">
-        <Button type="submit" size="sm">
-          {LIB_COPY.renameSave}
-        </Button>
-        <Button
-          type="button"
-          variant="secondary"
-          size="sm"
-          onClick={() => {
-            setName(own.title);
-            setTried(false);
-            setEditing(false);
-          }}
-        >
-          {LIB_COPY.renameCancel}
-        </Button>
-      </div>
+      <StepActions
+        className="who-box__actions"
+        size="sm"
+        secondaryLabel={LIB_COPY.renameCancel}
+        onSecondary={() => {
+          setName(own.title);
+          setTried(false);
+          setEditing(false);
+        }}
+        primaryLabel={LIB_COPY.renameSave}
+        primaryType="submit"
+      />
     </form>
   );
   }
@@ -469,7 +465,7 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
           <div role="tabpanel" id="elib-filters-panel" aria-labelledby={`elib-filters-tab-${filter}`}>
 
           {shown.length ? (
-            <ul className="elib__list" aria-label={LIB_COPY.heading}>
+            <ul className="elib__list list-gap--cards" aria-label={LIB_COPY.heading}>
               {shown.map((row) => (
                 <li key={row.id} className={`elib__row elib__row--${row.filter}`}>
                   <span className="elib__icon" aria-hidden="true">
@@ -547,9 +543,6 @@ function View({
         <CloseButton className="ehome-sheet__close" label={LIB_COPY.close} onClick={onClose} />
       </div>
       <div className="ehome-takeover__body">
-        <span className="elib__icon elib__icon--big" aria-hidden="true">
-          <Icon name={row.icon} size={24} />
-        </span>
         <h2 className="ehome-takeover__title">{row.title}</h2>
         {body}
       </div>
@@ -652,13 +645,11 @@ export function rowParts(
       <>
         <p className="ehome-takeover__desc">{own.source}</p>
         {own.tags.length ? (
-          <ul className="eric-section__chips" aria-label={A.meta.tags}>
-            {own.tags.map((t) => (
-              <li key={t} className="eric-section__chip">
-                {t}
-              </li>
-            ))}
-          </ul>
+          // Words, not chips: tags aren't tapped here.
+          <p className="ehome-takeover__desc">
+            <span className="u-visually-hidden">{A.meta.tags}: </span>
+            {own.tags.join(" · ")}
+          </p>
         ) : null}
         <p className="ehome-takeover__desc">{own.note || A.noNote}</p>
         <p className="elib-view__note">{A.later}</p>

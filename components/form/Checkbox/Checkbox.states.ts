@@ -7,7 +7,7 @@ export const checkboxStates = defineComponentStates({
   name: "Checkbox",
   group: "form controls",
   status: "draft",
-  flows: ["login"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description: "A single yes/no choice with its label beside it. A native checkbox, drawn larger.",
   component: Checkbox,
   notApplicable: {

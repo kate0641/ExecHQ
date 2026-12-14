@@ -6,7 +6,7 @@ export const stepHeaderStates = defineComponentStates({
   name: "StepHeader",
   group: "layout",
   status: "draft",
-  flows: ["onboarding"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "The top of an onboarding step. The heading carries tabIndex -1 so a concept can move focus to it on a step change, which is how focus is never left on a control that has just been replaced.",
   component: StepHeader,
@@ -35,16 +35,6 @@ export const stepHeaderStates = defineComponentStates({
         title: "What would you like to move toward?",
         description:
           "A role, a scope, an aspiration or a challenge. A precise title is optional.",
-      },
-    },
-    {
-      label: "Secondary level",
-      description: "Where steps accumulate on one page and h1 is already spent.",
-      props: {
-        title: "Roughly when?",
-        headingLevel: 2 as const,
-        description:
-          "A rough answer is enough. It changes what we put first, not whether we start.",
       },
     },
   ],

@@ -12,7 +12,7 @@ export const settingsGroupStates = defineComponentStates({
   name: "SettingsGroup",
   group: "cards",
   status: "draft",
-  flows: ["profile"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "A labelled card of SettingsRows. The label is a real heading, so the profile's outline reads as its groups.",
   component: SettingsGroup,
@@ -38,7 +38,7 @@ export const settingsGroupStates = defineComponentStates({
         label: PROFILE_COPY.groups.you,
         children: [
           row({ label: R.direction, value: R.directionValue, onOpen: () => {} }, "d"),
-          row({ label: R.plan, value: R.planValue("Step Up", "Increase leadership scope"), href: "/plan/concept-3" }, "p"),
+          row({ label: R.plan, value: R.planValue("Step Up", "Increase leadership scope"), onOpen: () => {} }, "p"),
         ],
       },
     },

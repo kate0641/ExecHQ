@@ -36,7 +36,7 @@ const BUTTON_ID = "mvp-menu-button";
 const PANEL_ID = "mvp-menu-panel";
 const reduced = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** ExecEngine MVP on the tablet and phone: Erik Lite's menu, listing Home and the
+/** The ExecEngine MVP's menu on the tablet and phone, listing Home and the
  *  sections. The section showing is read from the address. */
 export function MvpMenu() {
   return (

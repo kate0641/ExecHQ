@@ -7,7 +7,7 @@ export const micButtonStates = defineComponentStates({
   name: "MicButton",
   group: "form controls",
   status: "draft",
-  flows: ["onboarding"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "Speak an answer instead of typing it. A pressed-state toggle; its accessible name says what pressing will do. Sits inside a text field's bottom edge through Input's `adornment`. In the prototype, listening is simulated: a sample answer is typed in word by word.",
   component: MicButton,

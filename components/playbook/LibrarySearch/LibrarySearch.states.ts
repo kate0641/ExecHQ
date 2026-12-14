@@ -23,7 +23,7 @@ export const librarySearchStates = defineComponentStates({
   group: "form controls",
   feature: "Playbook",
   status: "draft",
-  flows: ["playbook"],
+  flows: ["execengine-mvp"],
   description:
     "Finding something in the library, in the sheet the magnifying glass opens (Playbook Concept 2). Before she types, her latest work; as she types, the matches update with each letter, best first, with what she typed marked in the title. Each match is a button that opens it.",
   component: LibrarySearch,

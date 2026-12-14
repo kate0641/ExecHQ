@@ -13,7 +13,7 @@ export interface ArchiveDrawerProps {
 }
 
 /**
- * The file hub's Archive: everything superseded on 3 Dec, behind one button at the foot of the
+ * The file hub's Archive: everything archived, behind one button at the foot of the
  * hub, in a drawer from the left like the dock's hub panel (the dock is on the right). Built on
  * HubPanel, so it is a modal dialog: focus moves in, Escape and the backdrop close it, and focus
  * returns to the button.

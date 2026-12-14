@@ -11,8 +11,7 @@
  * shown nor ruled out is a gap. The catalogue lists each component's gaps, and
  * the build fails on any gap not already recorded in `states-baseline.json`.
  *
- * The baseline is the list of gaps that existed when this check arrived. It
- * only ever shrinks: showing a recorded state, or ruling it out, means taking
+ * The baseline lists the gaps already known. It only ever shrinks: showing a recorded state, or ruling it out, means taking
  * it off the list, and the build says exactly which line to remove.
  */
 import baseline from "./states-baseline.json";

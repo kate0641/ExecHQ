@@ -10,7 +10,7 @@ export const mailNotificationStates = defineComponentStates({
   name: "MailNotification",
   group: "feedback",
   status: "draft",
-  flows: ["login"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "The sign-in email arriving, as the phone's notification. It shows what a lock screen would: sender, a neutral subject and preview. Tapping it opens the drawn email.",
   component: MailNotification,

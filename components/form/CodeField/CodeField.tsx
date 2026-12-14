@@ -6,11 +6,7 @@ export interface CodeFieldProps {
   label: string;
   value: string;
   onChange: (value: string) => void;
-  /** How many digits. */
-  length?: number;
   error?: string;
-  /** Moves focus into the field when it appears. */
-  autoFocus?: boolean;
   /** Catalogue only: `is-focus` draws the focused cell. */
   className?: string;
 }
@@ -20,10 +16,13 @@ export interface CodeFieldProps {
  * pasting, the phone's code suggestion (`one-time-code`) and screen readers
  * all work as they would on a plain field. Only digits are kept.
  */
-export function CodeField({ label, value, onChange, length = 6, error, autoFocus, className }: CodeFieldProps) {
+/** How many digits. */
+const DIGITS = 6;
+
+export function CodeField({ label, value, onChange, error, className }: CodeFieldProps) {
   const id = useId();
   const errorId = `${id}-error`;
-  const cursor = Math.min(value.length, length - 1);
+  const cursor = Math.min(value.length, DIGITS - 1);
   return (
     <div className={["code-field", error ? "code-field--error" : null, className].filter(Boolean).join(" ")}>
       <label htmlFor={id} id={`${id}-label`} className="code-field__label">
@@ -35,17 +34,15 @@ export function CodeField({ label, value, onChange, length = 6, error, autoFocus
           className="code-field__input"
           inputMode="numeric"
           autoComplete="one-time-code"
-          maxLength={length}
+          maxLength={DIGITS}
           aria-labelledby={`${id}-label`}
           value={value}
-          // eslint-disable-next-line jsx-a11y/no-autofocus -- it opens as the next step, where the code is the only thing to do
-          autoFocus={autoFocus}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
-          onChange={(event) => onChange(event.target.value.replace(/\D/g, "").slice(0, length))}
+          onChange={(event) => onChange(event.target.value.replace(/\D/g, "").slice(0, DIGITS))}
         />
         <div className="code-field__cells" aria-hidden="true">
-          {Array.from({ length }, (_, i) => (
+          {Array.from({ length: DIGITS }, (_, i) => (
             <span
               key={i}
               className={[

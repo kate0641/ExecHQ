@@ -9,7 +9,7 @@ export const cohortFormStates = defineComponentStates({
   group: "form controls",
   feature: "Admin",
   status: "draft",
-  flows: ["enterprise", "admin-mvp"],
+  flows: ["admin-mvp"],
   description:
     "Starting a cohort: its name, the expected size and when the program starts. No end date: a cohort stops growing when its code is closed. Nothing about the people in it; the sponsor shares one code through its own channels.",
   component: CohortForm,

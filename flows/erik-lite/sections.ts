@@ -2,9 +2,9 @@ import type { IconName } from "@/components/primitives/Icon";
 import { liteHref } from "./href";
 
 /**
- * Erik Lite's sections (Erik, 3 Dec): Home, then the Main Hub's five, Eric 12/2's, reworked for
- * the phone one at a time. They live on one page, Home's, picked by `?tab=`, so the menu reaches
- * them all without a new route. Home is where she lands.
+ * The sections: Home, then the five desktop sections reworked for the phone. They live on one
+ * page, Home's, picked by `?tab=`, so the menu reaches them all without a new route. Home is
+ * where she lands.
  */
 export type SectionId = "home" | "insights" | "presence" | "advisor" | "library" | "profile";
 

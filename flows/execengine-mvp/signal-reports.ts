@@ -1,10 +1,9 @@
 import { useMemo, useSyncExternalStore } from "react";
 
 /**
- * ExecEngine MVP's own copy of what she has reported on Presence's signals herself, kept apart
- * from the Main Hub's so neither changes the other: a number today, and where she started for a
- * signal nothing else knew. Kept in this browser, apart for the person who came
- * through onboarding ("onboarded") and the sample, so each keeps its own. Doing onboarding again
+ * What she has reported on Presence's signals herself: a number today, and where she started for
+ * a signal nothing else knew. Kept in this browser under the MVP's own key, separately for the
+ * person who came through onboarding ("onboarded") and for the sample. Doing onboarding again
  * clears the first; a reset clears both.
  */
 const STORAGE_KEY = "exechq-execengine-mvp-signal-reports";

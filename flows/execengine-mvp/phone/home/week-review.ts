@@ -2,7 +2,7 @@ import type { IconName } from "@/components/primitives/Icon";
 
 /**
  * Her first week in review, shown on Day 7 in place of updating her Signal Picture.
- * The week is Days 1 to 6, Thu 3 to Tue 8 Dec, and matches the rest of the prototype: her
+ * The week is Days 1 to 6, Dec 3 to 8, and matches the rest of the prototype: her
  * LinkedIn post on Day 2, her podcast pitch on Day 5, the measurement breakfast on Day 6, the
  * talk draft she kept on Day 6, and the three reads she saved.
  */
@@ -15,7 +15,7 @@ export const WEEK_REVIEW_COPY = {
     action: "See your week",
   },
   heading: "Your first week in review",
-  dates: "Thu 3 – Tue 8 Dec",
+  dates: "Dec 3 – 8",
   close: "Close your week in review",
   hero: { value: "9", label: "moves this week", sub: "Across 5 of your 6 days" },
   madeHeading: "What you put out there",
@@ -24,7 +24,7 @@ export const WEEK_REVIEW_COPY = {
   dayRead: (day: string, n: number, what: string) => `${day}: ${n} ${n === 1 ? "move" : "moves"}${what ? `. ${what}` : ""}`,
   postHeading: "How your post landed",
   postTitle: "“We stopped counting clicks. Here’s what we count now.”",
-  postLead: "Views on LinkedIn since you posted it on Fri 4 Dec.",
+  postLead: "Views on LinkedIn since you posted it on Dec 4.",
   postRead: (day: string, n: string) => `${day}: ${n} views in all`,
   postFacts: "21 reactions · 4 comments · 3 new followers",
   affirmationLabel: "Your progress",
@@ -60,21 +60,21 @@ export const WEEK_MADE: { label: string; value: number; icon: IconName }[] = [
 
 /** Her moves each day, and what they were. */
 export const WEEK_DAYS: { day: string; short: string; moves: number; what: string }[] = [
-  { day: "Thu 3 Dec", short: "Thu", moves: 2, what: "Your first check-in, and your Signal Picture" },
-  { day: "Fri 4 Dec", short: "Fri", moves: 2, what: "Your LinkedIn post, and a read" },
-  { day: "Sat 5 Dec", short: "Sat", moves: 1, what: "Saved a read on planning season" },
-  { day: "Sun 6 Dec", short: "Sun", moves: 0, what: "A day off" },
-  { day: "Mon 7 Dec", short: "Mon", moves: 2, what: "Your podcast pitch, and a read saved" },
-  { day: "Tue 8 Dec", short: "Tue", moves: 2, what: "The measurement breakfast, and your talk draft" },
+  { day: "Dec 3", short: "Thu", moves: 2, what: "Your first check-in, and your Signal Picture" },
+  { day: "Dec 4", short: "Fri", moves: 2, what: "Your LinkedIn post, and a read" },
+  { day: "Dec 5", short: "Sat", moves: 1, what: "Saved a read on planning season" },
+  { day: "Dec 6", short: "Sun", moves: 0, what: "A day off" },
+  { day: "Dec 7", short: "Mon", moves: 2, what: "Your podcast pitch, and a read saved" },
+  { day: "Dec 8", short: "Tue", moves: 2, what: "The measurement breakfast, and your talk draft" },
 ];
 
 /** Views on her post, in all, at the end of each day since she posted it. */
 export const POST_VIEWS: { day: string; short: string; views: number }[] = [
-  { day: "Fri 4 Dec", short: "Fri", views: 180 },
-  { day: "Sat 5 Dec", short: "Sat", views: 410 },
-  { day: "Sun 6 Dec", short: "Sun", views: 590 },
-  { day: "Mon 7 Dec", short: "Mon", views: 720 },
-  { day: "Tue 8 Dec", short: "Tue", views: 800 },
+  { day: "Dec 4", short: "Fri", views: 180 },
+  { day: "Dec 5", short: "Sat", views: 410 },
+  { day: "Dec 6", short: "Sun", views: 590 },
+  { day: "Dec 7", short: "Mon", views: 720 },
+  { day: "Dec 8", short: "Tue", views: 800 },
 ];
 
 /** One week in review, everything that differs from week to week. */
@@ -113,7 +113,7 @@ export const WEEK_1: WeekReviewWeek = {
 };
 
 /**
- * Her second week, Days 7 to 13, Wed 9 to Tue 15 Dec, matching the rest of the prototype: her
+ * Her second week, Days 7 to 13, Dec 9 to 15, matching the rest of the prototype: her
  * weekly check-in on Day 7, The Commercial Strategy Summit saved to Upcoming, her talk draft for the
  * AdTech Measurement Forum, the Planning Leaders meetup on Day 12, and two reads saved. No post or
  * pitch went out; her first post kept finding readers.
@@ -121,7 +121,7 @@ export const WEEK_1: WeekReviewWeek = {
 export const WEEK_2: WeekReviewWeek = {
   n: 2,
   heading: "Your second week in review",
-  dates: "Wed 9 – Tue 15 Dec",
+  dates: "Dec 9 – 15",
   hero: { value: "6", label: "moves this week", sub: "Across 5 of your 7 days" },
   made: [
     { label: "LinkedIn posts", value: 0, icon: "linkedin" },
@@ -132,25 +132,25 @@ export const WEEK_2: WeekReviewWeek = {
     { label: "Reads saved", value: 2, icon: "bookmark" },
   ],
   days: [
-    { day: "Wed 9 Dec", short: "Wed", moves: 2, what: "Your weekly check-in, and The Commercial Strategy Summit saved" },
-    { day: "Thu 10 Dec", short: "Thu", moves: 1, what: "Saved a read on scope and scale" },
-    { day: "Fri 11 Dec", short: "Fri", moves: 1, what: "Worked on your talk draft for the AdTech Measurement Forum" },
-    { day: "Sat 12 Dec", short: "Sat", moves: 0, what: "A day off" },
-    { day: "Sun 13 Dec", short: "Sun", moves: 0, what: "A day off" },
-    { day: "Mon 14 Dec", short: "Mon", moves: 1, what: "The Planning Leaders meetup, online" },
-    { day: "Tue 15 Dec", short: "Tue", moves: 1, what: "Saved a read on planning season" },
+    { day: "Dec 9", short: "Wed", moves: 2, what: "Your weekly check-in, and The Commercial Strategy Summit saved" },
+    { day: "Dec 10", short: "Thu", moves: 1, what: "Saved a read on scope and scale" },
+    { day: "Dec 11", short: "Fri", moves: 1, what: "Worked on your talk draft for the AdTech Measurement Forum" },
+    { day: "Dec 12", short: "Sat", moves: 0, what: "A day off" },
+    { day: "Dec 13", short: "Sun", moves: 0, what: "A day off" },
+    { day: "Dec 14", short: "Mon", moves: 1, what: "The Planning Leaders meetup, online" },
+    { day: "Dec 15", short: "Tue", moves: 1, what: "Saved a read on planning season" },
   ],
   postHeading: "How your post is still landing",
   postTitle: WEEK_REVIEW_COPY.postTitle,
   postLead: "Views on LinkedIn in its second week, in all since you posted it.",
   postViews: [
-    { day: "Wed 9 Dec", short: "Wed", views: 860 },
-    { day: "Thu 10 Dec", short: "Thu", views: 920 },
-    { day: "Fri 11 Dec", short: "Fri", views: 960 },
-    { day: "Sat 12 Dec", short: "Sat", views: 980 },
-    { day: "Sun 13 Dec", short: "Sun", views: 990 },
-    { day: "Mon 14 Dec", short: "Mon", views: 1010 },
-    { day: "Tue 15 Dec", short: "Tue", views: 1030 },
+    { day: "Dec 9", short: "Wed", views: 860 },
+    { day: "Dec 10", short: "Thu", views: 920 },
+    { day: "Dec 11", short: "Fri", views: 960 },
+    { day: "Dec 12", short: "Sat", views: 980 },
+    { day: "Dec 13", short: "Sun", views: 990 },
+    { day: "Dec 14", short: "Mon", views: 1010 },
+    { day: "Dec 15", short: "Tue", views: 1030 },
   ],
   postFacts: "28 reactions · 6 comments · 5 new followers",
   affirmation:
@@ -209,8 +209,8 @@ export interface PastWeekPlan {
 }
 
 export const PAST_WEEKS: readonly PastWeekPlan[] = [
-  { n: 1, dates: "Thu 3 – Tue 8 Dec", checkInDay: 1, review: { day: 7, week: WEEK_1, summary: "Nine moves in six days." } },
-  { n: 2, dates: "Wed 9 – Tue 15 Dec", checkInDay: 7, review: { day: 14, week: WEEK_2, summary: "Six moves, and a room of planning leaders." } },
+  { n: 1, dates: "Dec 3 – 8", checkInDay: 1, review: { day: 7, week: WEEK_1, summary: "Nine moves in six days." } },
+  { n: 2, dates: "Dec 9 – 15", checkInDay: 7, review: { day: 14, week: WEEK_2, summary: "Six moves, and a room of planning leaders." } },
 ];
 
 /** The week whose review is out on a day: from the day it comes out until the next one. Home

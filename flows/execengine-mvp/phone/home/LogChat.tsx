@@ -13,6 +13,7 @@ import { VOICE } from "@/flows/execengine-mvp/voice-samples";
 import type { DoneItem, DoneKind } from "./home-days";
 import { saveLog, useHome, type LogEntry } from "@/flows/execengine-mvp/store";
 import { useAddToSignal } from "@/flows/execengine-mvp/add-to-signal";
+import { Button } from "@/components/primitives/Button";
 
 /**
  * Log what happened, from Completed on Home: a short chat about something she did.
@@ -296,9 +297,7 @@ export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void
                       {messages.map((m, i) => (
                         <ChatMessage key={m.id} from={m.from} lead={m.from === "advisor" && messages[i - 1]?.from !== "advisor"}>
                           {m.question ? (
-                            <div className="north-agent__question">
-                              <p className="north-agent__question-ask">{m.text}</p>
-                            </div>
+                            <p>{m.text}</p>
                           ) : m.from === "advisor" ? (
                             <p>{m.text}</p>
                           ) : (
@@ -315,9 +314,9 @@ export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void
                     ) : null}
                     {skippable ? (
                       <div className="north-agent__pick-actions" key={`skip-${at}`}>
-                        <button type="button" className="link north-agent__skip" onClick={() => answer(COPY.skip)}>
+                        <Button variant="ghost" size="sm" className="north-agent__skip" onClick={() => answer(COPY.skip)}>
                           {COPY.skip}
-                        </button>
+                        </Button>
                       </div>
                     ) : null}
                   </div>

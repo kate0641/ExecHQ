@@ -73,7 +73,7 @@ const pitch = () =>
   });
 
 /** Two drafts she has going besides the brief, so the Playbook has a
- *  working week to show (Kate, 13 Oct): a post and a second pitch. Both last
+ *  working week to show: a post and a second pitch. Both last
  *  touched before the brief, so Home and the advisor still lead with it. */
 const postDraft = () =>
   startEditing(
@@ -318,7 +318,7 @@ export const BRIEFING_STUB = {
    -------------------------------------------------------------------------- */
 
 /* -----------------------------------------------------------------------------
-   THE WEEKLY CHECK-IN (Homepage Concept 4b, Kate, 2026-10-23)
+   THE WEEKLY CHECK-IN
    The readiness pulse, on her side: one card in Stay on track, once a week,
    "How ready do you feel to {her direction}?", on a slider with three
    answers that are 1 to 3 behind the scenes. Her answers are hers
@@ -344,8 +344,7 @@ export const READINESS_HOME_COPY = {
    *  are 1 to 3 behind the scenes, for her trend and the dashboard. */
   answers: ["Not yet", "Getting there", "Ready"],
   save: "Save",
-  /** Beside Save, on its left: what pressing it will record (Kate,
-   *  2026-10-26). */
+  /** Beside Save, on its left: what pressing it will record. */
   sameAsLast: "Same as last week",
   changedTo: (word: string) => `Changed to ${word}`,
   /** The x's name and tooltip. */
@@ -363,8 +362,7 @@ export const READINESS_HOME_COPY = {
   now: "Now",
   week: (n: number) => `Wk ${n}`,
   later: "No problem. I’ll ask again next week.",
-  /** What the answer changes in her plan, said in the read-back (Kate,
-   *  2026-10-26), so the line under the question is visibly true. Not yet
+  /** What the answer changes in her plan, said in the read-back, so the line under the question is visibly true. Not yet
    *  gives a lighter step, one at a time; Getting there keeps the plan;
    *  Ready offers a stretch step, and only adds it if she says so. */
   plan: {
@@ -401,7 +399,7 @@ export const CONCEPT3_COPY = {
 } as const;
 
 /* -----------------------------------------------------------------------------
-   THE CHECK-IN — one component for everything the Loop asks (2026-09-29).
+   THE CHECK-IN — one component for everything the Loop asks.
    Drawn three ways: Question first (Concept 1), Stepper (Concept 2),
    Conversation (Concept 3). The words are the same in all three.
    -------------------------------------------------------------------------- */

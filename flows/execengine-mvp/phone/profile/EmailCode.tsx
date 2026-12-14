@@ -56,7 +56,7 @@ export function EmailCode({ email, current, className, onDone }: { email: string
         >
           {C.resend}
         </Button>
-        <Button variant="secondary" onClick={() => onDone(C.kept(current))}>
+        <Button variant="ghost" onClick={() => onDone(C.kept(current))}>
           {C.keep}
         </Button>
       </div>

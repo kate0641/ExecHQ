@@ -19,11 +19,9 @@ export interface ColumnChartProps {
   points: readonly ChartPoint[];
   /** The readout above the chart for the chosen column. */
   readout: (point: ChartPoint) => string;
-  /** Each column's name for screen readers; the readout without its note by default. */
-  columnLabel?: (point: ChartPoint) => string;
   /** The same numbers as a table, for screen readers. */
   table: { caption: string; labelColumn: string; valueColumn: string };
-  /** The column chosen at first; the biggest by default. */
+  /** Catalogue only: the column chosen at first; the biggest by default. */
   start?: number;
   /** Catalogue only: shows the first unchosen column in a state a static page can't reach. */
   demo?: "hover" | "focus";
@@ -34,7 +32,7 @@ export interface ColumnChartProps {
  * column is a button, bigger than its mark, that sets the readout above the chart, the phone's
  * version of a hover tooltip. Its numbers are also a table for screen readers.
  */
-export function ColumnChart({ heading, headingId, lead, points, readout, columnLabel = readout, table, start, demo }: ColumnChartProps) {
+export function ColumnChart({ heading, headingId, lead, points, readout, table, start, demo }: ColumnChartProps) {
   const biggest = points.reduce((best, p, i) => (p.value > points[best].value ? i : best), 0);
   const [at, setAt] = useState(start ?? biggest);
   // A step of headroom, so the biggest column doesn't fill the box.
@@ -52,7 +50,7 @@ export function ColumnChart({ heading, headingId, lead, points, readout, columnL
       </output>
       <div className="ewr-bars" style={{ "--cols": points.length } as CSSProperties}>
         {points.map((p, i) => (
-          <button key={p.label} type="button" className={i === demoAt ? `ewr-bars__col is-${demo}` : "ewr-bars__col"} aria-pressed={i === at} aria-label={columnLabel({ ...p, note: undefined })} onClick={() => setAt(i)}>
+          <button key={p.label} type="button" className={i === demoAt ? `ewr-bars__col is-${demo}` : "ewr-bars__col"} aria-pressed={i === at} aria-label={readout({ ...p, note: undefined })} onClick={() => setAt(i)}>
             <span className="ewr-bars__track" aria-hidden="true">
               <span className="ewr-bars__bar" style={{ blockSize: `${(p.value / max) * 100}%` }} />
             </span>

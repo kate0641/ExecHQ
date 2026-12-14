@@ -8,7 +8,7 @@ export const closeButtonStates = defineComponentStates({
   status: "draft",
   flows: ["execengine-mvp"],
   description:
-    "The one close button for every sheet, takeover and modal: a raised white circle with a soft shadow, so it reads over a picture or a full-screen card. Icon only; its label is read aloud and shown as its tooltip.",
+    "The one close button for every sheet, takeover and modal: a flat X in a 44px round tap area, no circle or shadow (9 Dec). Icon only; its label is read aloud and shown as its tooltip.",
   component: CloseButton,
   notApplicable: {
     loading: "Closing is immediate; there is nothing to wait for.",

@@ -9,7 +9,7 @@ export const codeFieldStates = defineComponentStates({
   name: "CodeField",
   group: "form controls",
   status: "draft",
-  flows: ["login"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "A one-time code drawn as six cells but typed into one real input, so paste, the phone's code suggestion and screen readers all work.",
   component: CodeField,

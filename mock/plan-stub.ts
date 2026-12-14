@@ -290,8 +290,7 @@ export const SIGNAL_COPY = {
   /** How far back the homepage looks. */
   windowDays: 7,
   window: (from: string, to: string) => `Last 7 days · ${from} – ${to}`,
-  /* Where a fact comes from, by who can vouch for it (decided 2026-09-29,
-     option B, "Mark the outside"). What ExecEngine saw happen is the baseline and
+  /* Where a fact comes from, by who can vouch for it. What ExecEngine saw happen is the baseline and
      carries no label; a key says so once. What the user reported is marked
      "Your word", and tapping it says how ExecEngine knows. */
   key: "Unmarked lines happened in ExecEngine.",

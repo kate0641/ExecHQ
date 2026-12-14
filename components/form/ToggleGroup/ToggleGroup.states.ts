@@ -11,7 +11,7 @@ export const toggleGroupStates = defineComponentStates({
   name: "ToggleGroup",
   group: "form controls",
   status: "draft",
-  flows: [],
+  flows: ["execengine-mvp"],
   description:
     "Single-select segmented control built on native radio inputs, so arrow-key navigation and screen-reader semantics come from the platform. Used by the viewport toggle.",
   component: ToggleGroup,
@@ -19,23 +19,6 @@ export const toggleGroupStates = defineComponentStates({
     loading: "The options are fixed: nothing to wait for.",
   },
   variants: [
-    {
-      label: "Chips",
-      description:
-        "Separate pills that wrap. For answers that should read as choices rather than as a form control.",
-      props: {
-        label: "Roughly when?",
-        labelHidden: true,
-        shape: "chips" as const,
-        options: [
-          { value: "now", label: "Already underway" },
-          { value: "year", label: "Within a year" },
-          { value: "two-three", label: "Two to three years" },
-          { value: "unsure", label: "No fixed timeline" },
-        ],
-        defaultValue: "year",
-      },
-    },
     {
       label: "Default",
       props: { label: "Viewport", options: viewportOptions, defaultValue: "web" },

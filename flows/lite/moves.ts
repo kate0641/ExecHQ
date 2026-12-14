@@ -1,7 +1,7 @@
 import type { ActionStep } from "@/mock/plan";
 
 /**
- * ExecEngine Lite's own words for the plan's moves (Kate, 2 Dec). In Lite, ExecEngine knows only
+ * ExecEngine Lite's own words for the plan's moves. In Lite, ExecEngine knows only
  * what she told it in onboarding: not her calendar, not a 1:1, a check-in, a planning review or a
  * workstream. So every move is something she can do any week to build momentum, and its why rests
  * on what the move does, not on a date. The real product's moves are unchanged; Lite reads them

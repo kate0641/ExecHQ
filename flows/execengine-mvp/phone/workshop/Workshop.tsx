@@ -412,10 +412,11 @@ export function Workshop() {
   };
 
   /** The draft and what she can do with it: in the sheet on the phone, in the pane on the desktop. */
-  const draftParts = (draft: Draft, Title: "h2" | "h3") => (
+  const kindLabel = (draft: Draft) => <Badge className={`badge--kind kind--${kindOf(draft.target).toLowerCase()}`}>{kindOf(draft.target)}</Badge>;
+  const draftParts = (draft: Draft, Title: "h2" | "h3", kindInBody = true) => (
     <>
       <div className="ehome-takeover__body">
-        <Badge>{kindOf(draft.target)}</Badge>
+        {kindInBody ? kindLabel(draft) : null}
         <Title className="ehome-takeover__title">{draft.title}</Title>
         {draft.for ? <p className="ework-draft__for">{COPY.draftFor(draft.for)}</p> : null}
         {draft.changed ? <p className="ework-draft__changed">{B.changed(draft.changed)}</p> : null}
@@ -438,7 +439,7 @@ export function Workshop() {
               adornment={<MicButton listening={noteDictation.listening} onToggle={noteDictation.toggle} />}
             />
           </div>
-          <Button variant="secondary" onClick={reviseDraft} disabled={!changes.length && !note.trim()}>
+          <Button variant="secondary" size="sm" onClick={reviseDraft} disabled={!changes.length && !note.trim()}>
             {B.feedback.revise}
           </Button>
         </div>
@@ -593,8 +594,8 @@ export function Workshop() {
           <h2 className="ehome__section-title" id="ework-draft">
             {COPY.draftLabel(draft.version)}
           </h2>
-          <div className="ework__waiting card">
-            <Badge>{kindOf(draft.target)}</Badge>
+          <div className={`ework__waiting card kind--${kindOf(draft.target).toLowerCase()}`}>
+            {kindLabel(draft)}
             <p className="ework__waiting-title">{draft.title}</p>
             {draft.for ? <p className="ework-draft__for">{COPY.draftFor(draft.for)}</p> : null}
             <Button variant="secondary" size="sm" className="ework__waiting-open" ref={opener} aria-label={COPY.openName(draft.title)} onClick={() => setOpen(true)}>
@@ -609,9 +610,10 @@ export function Workshop() {
           <>
             <div className="ehome-takeover__bar ework-draft__bar">
               <p className="ehome-card__eyebrow">{COPY.draftLabel(draft.version)}</p>
+              {kindLabel(draft)}
               <CloseButton className="ehome-sheet__close" label={COPY.close} onClick={() => setOpen(false)} />
             </div>
-            {draftParts(draft, "h2")}
+            {draftParts(draft, "h2", false)}
           </>
         ) : null}
       </Sheet>

@@ -10,7 +10,7 @@ export const toolPickerStates = defineComponentStates({
   group: "navigation",
   feature: "Playbook",
   status: "draft",
-  flows: ["playbook"],
+  flows: ["execengine-mvp"],
   description:
     "The four tools, always first on the Playbook: each row the icon, the name and what it makes, with the next move on her plan under them when there is one. On the phone the rows sit in one card, a hairline between them (Concept 2); on web they are the rail down the left of the page (Concept 2, option A).",
   component: ToolPicker,

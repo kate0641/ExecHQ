@@ -5,11 +5,11 @@ import { Icon } from "@/components/primitives/Icon";
 import { setColorMode, useColorMode } from "@/lib/color-mode";
 
 /**
- * Turns the brand colours on and off. Off (greyscale) is the default, so a
- * reviewer sees structure and hierarchy before colour.
+ * Turns the brand colors on and off. Off (greyscale) is the default, so a
+ * reviewer sees structure and hierarchy before color.
  *
- * A single button with `aria-pressed`: pressed means colour is showing. On the
- * hub and the showroom, which always show colour, it is disabled with the
+ * A single button with `aria-pressed`: pressed means color is showing. On the
+ * hub and the showroom, which always show color, it is disabled with the
  * reason, like the viewport options on a web-only page.
  */
 export function ColorSwitch() {

@@ -17,8 +17,6 @@ export interface NoticeProps {
   title?: string;
   children: ReactNode;
   tone?: NoticeTone;
-  /** Actions offered by the notice, e.g. retry and carry on. */
-  actions?: ReactNode;
   /** Announces the notice politely when it appears as a result of an action.
    *  Leave off for notices that are present from the first paint. */
   live?: boolean;
@@ -29,11 +27,11 @@ export interface NoticeProps {
  * A short block of explanation attached to whatever the user just did.
  *
  * `explain` is the one that matters in onboarding: a rejected corporate email
- * and an unrecognised invite code are both states where a bare validation error
+ * and an unrecognized invite code are both states where a bare validation error
  * would be the wrong answer. The user is told what happened and why the rule
  * exists, in the product's voice, not in the browser's.
  *
- * Tones map onto the feedback colours: info, success, explain (warning) and
+ * Tones map onto the feedback colors: info, success, explain (warning) and
  * problem (danger). Tone is shown by a small halo dot on a label line, and
  * never carries meaning on its own: the label names the tone in words and
  * the title and body say the situation.
@@ -43,7 +41,6 @@ export function Notice({
   title,
   children,
   tone = "info",
-  actions,
   live = false,
   className,
 }: NoticeProps) {
@@ -63,7 +60,6 @@ export function Notice({
       </p>
       {title ? <p className="notice__title">{title}</p> : null}
       <div className="notice__body">{children}</div>
-      {actions ? <div className="notice__actions">{actions}</div> : null}
     </Wrapper>
   );
 }

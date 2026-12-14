@@ -20,8 +20,6 @@ export interface BaselineListProps {
   /** Column captions over the pair. */
   thenLabel?: string;
   nowLabel?: string;
-  /** Read out after a link that opens in a new tab. */
-  newTabNote?: string;
   className?: string;
 }
 
@@ -29,9 +27,9 @@ export interface BaselineListProps {
  * Where she started beside where she is now, one row per signal. The start
  * is always on view, and a value that has not moved shows the same number
  * twice rather than hiding. It is her own record, so it never reads as a
- * score or a target. Shared by Homepage Concepts 2 and 3.
+ * score or a target.
  */
-export function BaselineList({ rows, thenLabel = "Start", nowLabel = "Now", newTabNote = "(opens in a new tab)", className }: BaselineListProps) {
+export function BaselineList({ rows, thenLabel = "Start", nowLabel = "Now", className }: BaselineListProps) {
   return (
     <div className={["baseline-list", className].filter(Boolean).join(" ")}>
       <div className="baseline-list__heads" aria-hidden="true">
@@ -66,7 +64,7 @@ export function BaselineList({ rows, thenLabel = "Start", nowLabel = "Now", newT
                 {row.latestHref ? (
                   <a href={row.latestHref} target="_blank" rel="noopener noreferrer">
                     {row.latest}
-                    <span className="u-visually-hidden"> {newTabNote}</span>
+                    <span className="u-visually-hidden"> (opens in a new tab)</span>
                   </a>
                 ) : (
                   row.latest

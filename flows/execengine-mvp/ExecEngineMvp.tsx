@@ -9,8 +9,8 @@ import { MvpMenu } from "./phone/MvpMenu";
 import { Notices } from "./Notices";
 
 /**
- * ExecEngine MVP: the Main Hub and Erik Lite as one product. The desktop gets the
- * Main Hub's rail; the tablet and phone get Erik's menu and his screens. Both read and write one
+ * ExecEngine MVP: one product with a desktop layout and a phone layout. The desktop gets the
+ * side rail; the tablet and phone get the menu and the phone screens. Both read and write one
  * store, so what she does on one shows on the other. The reviewer's day bar (Day 1, 3, 7, 20) is
  * declared here, once, so it stays as she moves between sections.
  */
@@ -25,7 +25,7 @@ function Sized() {
       </>
     );
   return (
-    // The Main Hub's class keeps the old navigation and the chat bar off: no chat in V1.
+    // This class hides the app chrome's navigation and the chat bar; the MVP has no chat.
     <div className="mvp-phone playbook-page--eric">
       <PhoneSections />
       <MvpMenu />

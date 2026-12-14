@@ -34,7 +34,7 @@ export interface ToolUseCase {
   /** A few words, for a tile: "Bios and your narrative". */
   short: string;
   /** The name in two words, under an icon where four share one row: each
-   *  two words, so no one name runs much longer than the others (Kate, 13 Oct). */
+   *  two words, so no one name runs much longer than the others. */
   label: string;
   /** One sentence: when to use it. */
   when: string;
@@ -192,7 +192,7 @@ export const TL_INPUTS_FROM_BRIEFING: readonly ToolInput[] = [
     optional: true,
     placeholder: "Ask a question, invite a reply, or nothing",
   },
-  // The PRD's evidence, voice and length, each changing the draft (Kate, 13 Oct).
+  // The PRD's evidence, voice and length, each changing the draft.
   {
     id: "evidence",
     label: "Any result or evidence to point to?",
@@ -366,7 +366,7 @@ export const FLOW_COPY = {
   backLabel: "Back to the Playbook",
   /** Every change is kept as she goes. */
   saved: "Saved in your library",
-  /** On the open draft, after its status: "Draft · Saved" (designer, 28 Oct). */
+  /** On the open draft, after its status: "Draft · Saved". */
   savedShort: "Saved",
   step: (n: number, of: number) => `Step ${n} of ${of}`,
   /** Concept 2's bar at the foot of a draft, and its Inputs sheet. */
@@ -404,7 +404,7 @@ export const FLOW_COPY = {
   /** Concept 3: the pinned card before and after the first draft. */
   /** Concept 3: the card before there is a written draft. */
   soFar: "Your draft so far",
-  /** Web (option B, 19 Oct): under the page's label before it is written. */
+  /** Web: under the page's label before it is written. */
   pageNote: "Fills in as you answer. The shaded part is where this answer goes.",
   /** For screen readers, on the shaded section. */
   pageLit: "where this answer goes",
@@ -544,7 +544,7 @@ export const USE_COPY = {
   pdfShort: "PDF",
   wordShort: "Word",
   exported: (format: string) => `Downloading as ${format}.`,
-  /** A pitch's file starts with where it goes and the four steps, so it works on its own (Kate, 14 Oct). */
+  /** A pitch's file starts with where it goes and the four steps, so it works on its own. */
   exportedPitch: (format: string) => `Downloading as ${format}, starting with where it goes and the four steps.`,
   markReady: "Mark ready",
   /** "Mark published", "Mark sent", "Mark used". */
@@ -655,7 +655,7 @@ export const LIBRARY_COPY = {
   heading: "Library",
   lead: "Everything you’ve made, wherever you started it.",
   search: "Search your library",
-  /** The sheet the magnifying glass opens (Concept 2, 14 Oct). */
+  /** The sheet the magnifying glass opens. */
   searchSheet: {
     field: "Search your library",
     recent: "Recent",
@@ -663,7 +663,7 @@ export const LIBRARY_COPY = {
     noMatch: (q: string) => `Nothing in your library mentions “${q}”.`,
   },
   /** When she last touched it, on each row: up to two weeks, how long ago;
-   *  after that, the date (Kate, 14 Oct). */
+   *  after that, the date. */
   touched: {
     today: "Today",
     days: (n: number) => (n === 1 ? "1 day ago" : `${n} days ago`),
@@ -706,7 +706,7 @@ export const LIBRARY_COPY = {
     back: "Library",
     /** The folder's own page (phone): back to the Playbook. */
     backToPlaybook: "Playbook",
-    /** Web (option A, 15 Oct): the folders as tabs, All first. */
+    /** Web: the folders as tabs, All first. */
     tabs: "Folders",
     /** Under the search field on web, once she types. */
     acrossFolders: (n: number) => (n === 1 ? "1 match across every folder" : `${n} matches across every folder`),
@@ -719,7 +719,7 @@ export const LIBRARY_COPY = {
     chosen: (filter: string, choice: string) => `${filter}: ${choice}`,
     noneInStatus: (status: string) => `Nothing here is ${status.toLowerCase()}.`,
     /** Under a positioning statement in its folder, as tags: each moment
-     *  she picked, without its "A" or "An" (designer, 28 Oct). */
+     *  she picked, without its "A" or "An". */
     moment: (picked: string) => {
       const bare = picked.replace(/^(a|an) /i, "");
       return bare.charAt(0).toUpperCase() + bare.slice(1);
@@ -821,7 +821,7 @@ export const TOUCHED_GROUPS = {
 export const PITCH_INPUTS: readonly ToolInput[] = [
   { id: "type", label: "What are you pitching for?", kind: "choice", options: ["Speaking", "Podcast", "Press"] },
   // Asked, not taken from her direction: an outlet's audience can differ
-  // from hers (CEO, 19 Oct). Her direction's audience leads the chips. Asked
+  // from hers. Her direction's audience leads the chips. Asked
   // before Who, so "Not sure yet" can suggest outlets that reach it.
   {
     id: "audience",
@@ -833,7 +833,7 @@ export const PITCH_INPUTS: readonly ToolInput[] = [
   {
     id: "target",
     label: "Who are you pitching?",
-    // Required (Kate, 14 Oct): a pitch is for one place. "Not sure yet"
+    // Required: a pitch is for one place. "Not sure yet"
     // offers up to three that fit.
     hint: "The event, show or publication.",
     kind: "text",
@@ -859,13 +859,13 @@ export const PITCH_INPUTS: readonly ToolInput[] = [
   { id: "role", label: "Your role, as you’d say it", kind: "text", source: "plan" },
   { id: "statement", label: "Your positioning statement", kind: "long", source: "onboarding" },
   // Her short bio, once Positioning Builder has built it: About me uses it
-  // in place of the statement (CEO, 19 Oct). Left out until it exists.
+  // in place of the statement. Left out until it exists.
   { id: "bio", label: "Your short bio", kind: "long", source: "positioning" },
 ];
 
 export const BRIEF_INPUTS: readonly ToolInput[] = [
   { id: "type", label: "What is the moment?", kind: "choice", options: ["A review", "A negotiation", "An executive conversation", "Something else"] },
-  // Asked only after Something else, so the brief names it (CEO, 19 Oct).
+  // Asked only after Something else, so the brief names it.
   { id: "named", label: "What is it?", hint: "A skip-level, an offsite, a dinner. Say as much as you like.", kind: "text", placeholder: "A skip-level with my manager’s manager" },
   { id: "date", label: "When is it?", hint: "If you know. ExecEngine asks how it went after it.", kind: "date", optional: true },
   {
@@ -876,7 +876,7 @@ export const BRIEF_INPUTS: readonly ToolInput[] = [
     placeholder: "Agreement that I lead the planning workstream",
   },
   { id: "audience", label: "Who will be there?", kind: "text", placeholder: "My manager" },
-  // The PRD's stakeholder context and risks, each used in the draft (Kate, 13 Oct).
+  // The PRD's stakeholder context and risks, each used in the draft.
   {
     id: "stakes",
     label: "What do they care about?",
@@ -1033,7 +1033,7 @@ export const TOOL_COPY = {
 } as const;
 
 /* -----------------------------------------------------------------------------
-   PITCH BUILDER: WHERE IT GOES (Kate, 14 Oct)
+   PITCH BUILDER: WHERE IT GOES
    A pitch is for one place. Above the draft, the outlet, what it asks for,
    who receives it and how to send it, each from the outlet's own published
    page, linked and dated. A contact the outlet doesn't publish is a question
@@ -1071,7 +1071,7 @@ export type OutletContact =
   | { route: "email"; address: string; person?: string };
 
 /** The audiences "Not sure yet" matches on: her direction's, then others an
- *  outlet's audience can be (CEO, 19 Oct). */
+ *  outlet's audience can be. */
 export type OutletAudience = "Marketing and commercial leaders" | "Senior executives" | "Operators and practitioners" | "Founders and investors";
 
 export interface Outlet {
@@ -1089,7 +1089,7 @@ export interface Outlet {
   /** Why it fits her angle and audience, in a line, for "Not sure yet". */
   fits?: string;
   /** Who it reaches, and the plan areas it serves: the list ExecEngine keeps
-   *  for "Not sure yet" is filed by both (CEO, 19 Oct). */
+   *  for "Not sure yet" is filed by both. */
   audiences?: readonly OutletAudience[];
   areas?: readonly string[];
 }
@@ -1115,7 +1115,7 @@ export const OUTLETS: readonly Outlet[] = [
         { field: "Episode idea", part: "short" },
         { field: "Tell us more", part: "pitch" },
       ],
-      // Named on the guest page, so shown by name (CEO, 19 Oct).
+      // Named on the guest page, so shown by name.
       person: "Priya Shah, guest producer",
     },
     source: { url: "marketingleaders.example/guests", checked: "2026-10-01" },
@@ -1222,7 +1222,7 @@ export function outletFor(name: string | undefined): Outlet | undefined {
 }
 
 /** Who receives it, as "Sent to" keeps it: the person the outlet names, else
- *  its address, else its form (Kate, 14 Oct). */
+ *  its address, else its form. */
 export function contactLine(outlet: Outlet | undefined): string {
   const c = outlet?.contact;
   if (!c) return "";
@@ -1301,7 +1301,7 @@ export const OUTLET_COPY = {
   overLimit: (words: number, now: number) => `They ask for ${words} words. This is ${now}. What can go?`,
 } as const;
 
-/** Send it in four steps (Kate, 14 Oct): under the draft, filled in from
+/** Send it in four steps: under the draft, filled in from
  *  Where it goes. Ticking a step is hers alone; nothing is sent. */
 export const SUGGEST_COPY = {
   open: (n: number) => `Not sure yet? See ${["one", "two", "three"][n - 1] ?? n} that fit`,
@@ -1366,7 +1366,7 @@ export const SEND_STEPS_COPY = {
  *  headed are known; only what she is known for is asked. The values that
  *  depend on her account are filled in by the flow. */
 export const POSITIONING_INPUTS: readonly ToolInput[] = [
-  // The moment comes first (Kate, 2026-11-18): a statement is made for each
+  // The moment comes first: a statement is made for each
   // one, so what this one is for leads the interview.
   {
     id: "context",
@@ -1387,7 +1387,7 @@ export const POSITIONING_INPUTS: readonly ToolInput[] = [
     placeholder: "Getting teams that don’t report to me to plan as one",
   },
   { id: "strengths", label: "Strengths you’d want named", kind: "text", optional: true, placeholder: "Calm in a hard room; turning data into a decision" },
-  // The PRD's optional audience and desired format, asked apart (Kate, 13 Oct).
+  // The PRD's optional audience and desired format, asked apart.
   {
     id: "audience",
     label: "Who is it mainly for?",
@@ -1429,12 +1429,12 @@ export const POSITIONING_COPY = {
   fromOnboarding: "Your statement from onboarding",
   onboardingVersion: "Your statement, from onboarding",
   builtOut: "Built out in Positioning Builder",
-  /** Each build continues the artifact (CEO, 19 Oct). */
+  /** Each build continues the artifact. */
   builtAgain: "Built out again",
   buildAgain: "Build it out again",
   /** Built out already, the start button opens it. */
   openIt: "Open your positioning",
-  /** A closed statement, built out again (CEO, 19 Oct): it reopens, and
+  /** A closed statement, built out again: it reopens, and
    *  says she had covered it before. */
   closedBefore: (date: string) => `You closed this statement on ${date}.`,
   reopened: (date: string) => `You closed this statement on ${date}, then built it out again.`,
@@ -1465,7 +1465,7 @@ export const GOES_WITH = {
   drawsOn: {
     pitch: "Your pitch draws on it for who you are.",
     "situation-brief": "Your opening statement draws on it.",
-    // The promise is taken off (CEO, 19 Oct): the post doesn't draw on it.
+    // The promise is taken off: the post doesn't draw on it.
     "thought-leadership": "",
     positioning: "",
   } as Record<ArtifactKind, string>,
@@ -1481,7 +1481,7 @@ export const GOES_WITH = {
 } as const;
 
 /* -----------------------------------------------------------------------------
-   AFTER SHE SAYS HOW IT WENT (13 October)
+   AFTER SHE SAYS HOW IT WENT
    Her one-tap answer is the whole of the feedback: ExecEngine asks nothing more
    and always comes back with the next step, built by rules from her answer,
    the work itself and her Plan (no model in the pilot). One leads, and at
@@ -1540,7 +1540,7 @@ export const AFTER_ANSWER: Record<ArtifactKind, Record<OutcomeType, AfterAnswer>
     "no-longer-relevant": { readback: "It’s no longer relevant, so it’s closed.", offers: [NEXT_ON_PLAN] },
   },
   pitch: {
-    // In the words of "Did you hear back?" (Kate, 19 Oct).
+    // In the words of "Did you hear back?".
     positive: {
       readback: "It’s on.",
       offers: [
@@ -1614,7 +1614,7 @@ export const AFTER_ANSWER: Record<ArtifactKind, Record<OutcomeType, AfterAnswer>
       offers: [{ type: "copy", sections: ["bio-short"], title: "Use it where you’re next introduced", body: "The short bio fits a speaker list, an invite or an intro email.", action: "Copy the short bio", copied: "Copied the short bio." }],
     },
     // Her statement is what every tool draws on, so it never closes: ExecEngine
-    // only stops asking about this use of it (13 Oct).
+    // only stops asking about this use of it.
     "no-longer-relevant": { readback: "It’s no longer relevant. ExecEngine won’t ask about it again.", offers: [NEXT_ON_PLAN] },
   },
 };
@@ -1654,7 +1654,7 @@ export const NEXT_STEP_COPY = {
 } as const;
 
 /* -----------------------------------------------------------------------------
-   PLAYBOOK FLOW CONCEPT 3 — ANSWERS AS TAPS (13 October)
+   PLAYBOOK FLOW CONCEPT 3 — ANSWERS AS TAPS
    Every question in the Interview is answered with chips: check all that
    apply, or pick one where there is only one answer, plus Other for her own
    words. Where ExecEngine knows something only she would say (her example
@@ -1717,7 +1717,7 @@ export const PICK_COPY = {
   peek: "Tap to answer",
 } as const;
 
-/** Over a new draft, for about five seconds (UX review, 2026-11-18): it's
+/** Over a new draft, for about five seconds: it's
  *  safe, and where it lives. */
 export const SAVED_NOTICE_COPY = {
   title: "Draft saved to your library",

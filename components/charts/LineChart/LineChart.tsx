@@ -18,9 +18,7 @@ export interface LineChartProps {
   table: { caption: string; labelColumn: string; valueColumn: string };
   /** How numbers are written: 1,240. */
   format?: (n: number) => string;
-  /** The top of the scale rounds up to a multiple of this. */
-  step?: number;
-  /** The point chosen at first; the latest by default. */
+  /** Catalogue only: the point chosen at first; the latest by default. */
   start?: number;
   /** Catalogue only: shows the first point's button focused, which a static page can't do. */
   demo?: "focus";
@@ -37,7 +35,9 @@ const plain = (n: number) => n.toLocaleString("en-US");
  * than its marker, that sets the readout above the chart and moves the crosshair to it; the
  * latest point is chosen at first. Its numbers are also a table for screen readers.
  */
-export function LineChart({ heading, headingId, subject, lead, points, readout, facts, table, format = plain, step = 250, start, demo }: LineChartProps) {
+export function LineChart({ heading, headingId, subject, lead, points, readout, facts, table, format = plain, start, demo }: LineChartProps) {
+  /** The top of the scale rounds up to a multiple of this. */
+  const step = 250;
   const last = points.length - 1;
   const [at, setAt] = useState(start ?? last);
   const max = Math.max(step, Math.ceil(Math.max(0, ...points.map((p) => p.value)) / step) * step);

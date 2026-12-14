@@ -6,7 +6,7 @@ export const noticeStates = defineComponentStates({
   name: "Notice",
   group: "feedback",
   status: "draft",
-  flows: ["onboarding"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "Explanation attached to what the user just did: a white card with a label line whose halo dot shows the tone (info, success, explain for warning, problem for danger). The 'explain' tone exists because a rejected corporate email and an unrecognised invite code both deserve a reason in the product's voice rather than a bare validation error. Tone never carries meaning alone — the label names it and every notice says its situation in words.",
   component: Notice,

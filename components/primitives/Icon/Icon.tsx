@@ -14,6 +14,7 @@ export type IconName =
   | "pencil"
   | "edit"
   | "flag"
+  | "barricade"
   | "attach"
   | "reset"
   | "home"
@@ -95,7 +96,7 @@ export interface IconProps {
 
 /**
  * The prototype's icon set. Hand-drawn on a 20×20 grid, stroked in
- * `currentColor` so every icon takes the colour of whatever it sits in.
+ * `currentColor` so every icon takes the color of whatever it sits in.
  *
  * Icons are always decorative here: every use pairs one with a visible or
  * visually-hidden text label, so they are hidden from assistive technology.
@@ -188,6 +189,20 @@ const PATHS: Record<IconName, React.ReactNode> = {
     <g transform="rotate(45 10 10)">
       <path d="M14.2 6.6v6a4.2 4.2 0 0 1-8.4 0V6.2a2.8 2.8 0 0 1 5.6 0v6a1.4 1.4 0 0 1-2.8 0V7.6" />
     </g>
+  ),
+  // A roadblock: what stands in her way. A striped board on two posts, each post on a foot.
+  barricade: (
+    <>
+      <path d="M3.5 5.5h13a1 1 0 0 1 1 1V10a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z" />
+      <path d="M8.5 5.5 6 11" />
+      <path d="M14 5.5 11.5 11" />
+      <path d="M5.5 3.5v2" />
+      <path d="M14.5 3.5v2" />
+      <path d="M5.5 11v5.5" />
+      <path d="M14.5 11v5.5" />
+      <path d="M4 16.5h3" />
+      <path d="M13 16.5h3" />
+    </>
   ),
   // A destination: where the plan is headed. The cloth waves once, low by
   // the pole and rising to a notched tip.
@@ -288,7 +303,7 @@ const PATHS: Record<IconName, React.ReactNode> = {
   ),
   // A small four-pointed star: something worth a note has moved.
   spark: <path d="M10 3c.7 4.2 2.8 6.3 7 7-4.2.7-6.3 2.8-7 7-.7-4.2-2.8-6.3-7-7 4.2-.7 6.3-2.8 7-7Z" />,
-  // Colour on or off: a disc, half of it filled.
+  // Color on or off: a disc, half of it filled.
   contrast: (
     <>
       <circle cx="10" cy="10" r="7.5" />

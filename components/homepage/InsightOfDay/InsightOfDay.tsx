@@ -1,4 +1,5 @@
-import { Icon, type IconName } from "@/components/primitives/Icon";
+import { Icon } from "@/components/primitives/Icon";
+import { Disc } from "@/components/primitives/Disc";
 
 export type InsightMedium = "read" | "listen" | "watch";
 
@@ -11,7 +12,7 @@ export interface InsightOfDayProps {
   length?: string;
   /** Where it is. Opens in a new tab. */
   href: string;
-  /** Why it fits her: a green box under where it is from, as on the Insights cards. */
+  /** Why it fits her: under a hairline at the foot (beside the quote, in its own column, when wide). */
   why?: { label: string; text: string };
   /** The heading's id, so the page can point at it. */
   headingId: string;
@@ -22,30 +23,32 @@ export interface InsightOfDayProps {
     /** The button's full name for screen readers: what it opens, and that it opens a new tab. */
     takeName: string;
   };
-  /** The catalogue's way to show a state it cannot hold on its own. */
+  /** stacked: centred, Read it under the quote, Why it fits at the foot (the phone and tablet).
+   *  wide: the label, quote and Read it on the left, Why it fits in its own column (the desktop). */
+  layout?: "stacked" | "wide";
+  /** Inside a navy block that already carries the color (Home's top on the phone): the card
+   *  draws no surface or padding of its own. */
+  inset?: boolean;
+  /** Catalogue only: shows a state a static page can't reach. */
   demo?: "hover" | "focus" | "active";
   className?: string;
 }
 
-/** The tile's picture: what kind of thing it is. */
-const TILE: Record<InsightMedium, IconName> = { read: "book", listen: "mic", watch: "video" };
-
 /**
- * The insight of the day on Home: a light card in the family of Your Next Moves, not a dark band.
- * A tile says what it is (a read, a podcast or a talk), then the quote cut to two lines (four on the
- * phone, where the tile sits beside the label and the quote takes the full width), where it is
- * from, why it fits her in a green box as on the Insights cards, and Read it, Listen or Watch at
- * the card's bottom right, opening it in a new tab.
+ * The insight of the day on Home, on navy: the lightbulb in the nav's dawn disc over
+ * the label, the quote as the yellow headline, where it is from in white, Read it, Listen or Watch as
+ * the one yellow button (opening it in a new tab), and why it fits her under a hairline. Stacked on
+ * the phone and tablet, centred; wide on the desktop, with Why it fits in its own column.
  */
-export function InsightOfDay({ medium, quote, title, source, length, href, why, headingId, labels, demo, className }: InsightOfDayProps) {
+export function InsightOfDay({ quote, title, source, length, href, why, headingId, labels, layout = "stacked", inset = false, demo, className }: InsightOfDayProps) {
   return (
-    <section className={["insight-card", className].filter(Boolean).join(" ")} aria-labelledby={headingId}>
-      <span className="insight-card__tile" aria-hidden="true">
-        <Icon name={TILE[medium]} size={28} />
-      </span>
+    <section
+      className={["insight-card", layout === "wide" ? "insight-card--wide" : null, inset ? "insight-card--inset" : null, className].filter(Boolean).join(" ")}
+      aria-labelledby={headingId}
+    >
       <div className="insight-card__body">
         <h2 className="insight-card__eyebrow" id={headingId}>
-          <Icon name="lightbulb" size={16} />
+          <Disc tone="primary" size="sm" icon="lightbulb" />
           {labels.eyebrow}
         </h2>
         <figure className="insight-card__quote">
@@ -63,7 +66,7 @@ export function InsightOfDay({ medium, quote, title, source, length, href, why, 
         ) : null}
         <div className="insight-card__actions">
           <a
-            className={["btn btn--strong btn--sm insight-card__take", demo ? `is-${demo}` : null].filter(Boolean).join(" ")}
+            className={["btn btn--primary btn--sm insight-card__take", demo ? `is-${demo}` : null].filter(Boolean).join(" ")}
             href={href}
             target="_blank"
             rel="noopener noreferrer"

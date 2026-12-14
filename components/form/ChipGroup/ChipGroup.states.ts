@@ -9,7 +9,7 @@ export const chipGroupStates = defineComponentStates({
   name: "ChipGroup",
   group: "form controls",
   status: "draft",
-  flows: ["onboarding"],
+  flows: ["execengine-mvp"],
   description:
     "Pressable chips for picking one, or up to a set number. Toggle buttons, so single and multiple choice look and behave the same and no arrow key ever chooses. At the limit, the other chips disable and the legend's note says why.",
   component: ChipGroup,
@@ -31,6 +31,19 @@ export const chipGroupStates = defineComponentStates({
         value: ["Be seen as an executive"],
         max: 3,
         equalWidth: true,
+        onChange: noop,
+      },
+    },
+    {
+      label: "Equal width, words at the left",
+      description: "Sentence-length options read from the left (onboarding's directions).",
+      props: {
+        label: "Where do you want to go next?",
+        options: ["Reach the C-suite within three years", "Take on a bigger leadership role", "Be seen as an executive"],
+        value: ["Be seen as an executive"],
+        max: 3,
+        equalWidth: true,
+        alignStart: true,
         onChange: noop,
       },
     },

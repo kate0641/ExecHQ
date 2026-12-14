@@ -11,7 +11,7 @@ export const detailPanelStates = defineComponentStates({
   name: "DetailPanel",
   group: "layout",
   status: "draft",
-  flows: ["profile"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "The frame every profile detail sits in: a heading and, in a sheet, a close button. The same detail rises as a sheet on mobile and tablet and fills the pane on web.",
   component: DetailPanel,

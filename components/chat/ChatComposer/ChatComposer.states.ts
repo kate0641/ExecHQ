@@ -8,7 +8,7 @@ export const chatComposerStates = defineComponentStates({
   name: "ChatComposer",
   group: "form controls",
   status: "draft",
-  flows: ["onboarding"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "The chat's message field, pinned to the foot: type or speak, then send. Disabled while ExecEngine is writing. Send stays disabled until there is something to send.",
   component: ChatComposer,
@@ -32,17 +32,6 @@ export const chatComposerStates = defineComponentStates({
       label: "Sending held, still typeable",
       description: "The advisor's sheet while he replies: the box looks as usual and takes typing; only send rests.",
       props: { value: "What about next week?", onChange: noop, onSend: noop, holdSend: true },
-    },
-    {
-      label: "With attach",
-      description: "Only while a file is being asked for: the LinkedIn spreadsheet.",
-      props: {
-        value: "",
-        onChange: noop,
-        onSend: noop,
-        voice: { listening: false, onToggle: noop },
-        attach: { label: CHAT_C2.signals.attach, onAttach: noop },
-      },
     },
   ],
 });

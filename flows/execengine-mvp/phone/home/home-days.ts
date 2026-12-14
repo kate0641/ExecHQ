@@ -1,5 +1,6 @@
 import { LISTEN_WATCH, OPPORTUNITIES, PUBLISHER_SITES, READ_FIT, SAMPLE_WIN, type Opportunity } from "@/mock/eric";
 import { publisherName, TODAYS_READS } from "@/mock/briefing";
+import { monthDay } from "@/components/dates";
 
 /**
  * Erik Lite's Home on four days: Day 1, the day after onboarding; Day 3; Day 7,
@@ -40,6 +41,10 @@ export const HOME_COPY = {
   remove: "Remove",
   removeName: (name: string) => `Remove ${name} from Upcoming`,
   daysLeft: (n: number) => (n <= 0 ? "Due today" : n === 1 ? "1 day left" : n < 14 ? `${n} days left` : `${Math.floor(n / 7)} weeks left`),
+  /** Upcoming shows its 3 soonest; View all opens the rest in place (8 Dec, the designer). */
+  upcomingShown: 3,
+  upcomingAllName: (n: number) => `View all ${n} upcoming deadlines`,
+  upcomingFewer: "Show fewer",
   completed: "Awaiting Feedback",
   completedEmpty: "Nothing yet. When you send a pitch, publish a post or go to an event, it shows here so you can log how it went.",
   viewAll: "View all",
@@ -55,6 +60,11 @@ export const HOME_COPY = {
   detailsName: (name: string) => `More details: ${name}`,
   closeDetails: "Close",
   topMove: "Top Move",
+  postBy: "LinkedIn post by",
+  // The byline's words for a screen reader, before what each card shows (8 Dec).
+  podcastRuns: "Podcast:",
+  eventOn: "Event:",
+  publishedIn: "Published in",
   save: "Save to Upcoming",
   saved: "In Upcoming",
   saveName: (name: string) => `Save to Upcoming: ${name}`,
@@ -73,16 +83,16 @@ export const JOINED = (() => {
 
 const SHORT_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-/** "2027-01-29" → "Fri 29 Jan". */
+/** "2027-01-29" → "Fri, Jan 29": US order, no year. */
 export const shortDay = (iso: string) => {
   const d = new Date(`${iso}T00:00:00Z`);
-  return `${SHORT_DAYS[d.getUTCDay()]} ${d.getUTCDate()} ${SHORT_MONTHS[d.getUTCMonth()]}`;
+  return `${SHORT_DAYS[d.getUTCDay()]}, ${SHORT_MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`;
 };
-/** Any day of her first weeks as a date: Day 2 → "Fri 4 Dec". */
+/** Any day of her first weeks as a date, in the short form since it is always recent: Day 2 → "Dec 4". */
 export const onDay = (n: number) => {
   const d = new Date(`${START}T00:00:00Z`);
   d.setUTCDate(d.getUTCDate() + n - 1);
-  return shortDay(d.toISOString().slice(0, 10));
+  return monthDay(d.toISOString().slice(0, 10));
 };
 
 export function dayDate(day: Day): string {
@@ -299,7 +309,7 @@ export const HOME_DAYS: Record<Day, HomeDay> = {
       {
         kind: "deadline",
         title: "Your talk pitch is due in 3 weeks",
-        body: "Talk proposals for the AdTech Measurement Forum close Fri 15 January. Your draft is in the Workshop, ready to finish.",
+        body: "Talk proposals for the AdTech Measurement Forum close Fri, Jan 15. Your draft is in the Workshop, ready to finish.",
         action: "Finish your pitch",
         opportunity: opp("adtech-measurement-forum"),
       },

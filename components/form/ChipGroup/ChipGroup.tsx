@@ -20,6 +20,9 @@ export interface ChipGroupProps {
   /** Every chip the same width, one to a row, for options that are long
    *  sentences rather than short tags. */
   equalWidth?: boolean;
+  /** With `equalWidth`: the words start at the left instead of centred, for options long enough
+   *  to read as sentences. Chosen screen by screen. */
+  alignStart?: boolean;
   /** A line under an option's label, by option. Sets the chips as stacked
    *  cards, left-aligned, so a longer line has room. */
   details?: Readonly<Record<string, string>>;
@@ -31,7 +34,7 @@ export interface ChipGroupProps {
  *
  * Toggle buttons rather than radios or checkboxes, so one component covers
  * single and multiple choice with the same look and the same keyboard
- * behaviour, and nothing changes on an arrow key. Once `max` is reached the
+ * behavior, and nothing changes on an arrow key. Once `max` is reached the
  * unchosen chips are disabled, with the reason in the legend's note.
  */
 export function ChipGroup({
@@ -43,6 +46,7 @@ export function ChipGroup({
   onChange,
   max = 1,
   equalWidth = false,
+  alignStart = false,
   details,
   className,
 }: ChipGroupProps) {
@@ -59,7 +63,7 @@ export function ChipGroup({
   }
 
   return (
-    <fieldset className={["chip-group", equalWidth ? "chip-group--equal" : null, details ? "chip-group--detailed" : null, className].filter(Boolean).join(" ")}>
+    <fieldset className={["chip-group", equalWidth ? "chip-group--equal" : null, alignStart ? "chip-group--start" : null, details ? "chip-group--detailed" : null, className].filter(Boolean).join(" ")}>
       <legend className={labelHidden ? "u-visually-hidden" : "chip-group__label"} id={legendId}>
         {label}
         {note ? <span className="chip-group__note"> {note}</span> : null}

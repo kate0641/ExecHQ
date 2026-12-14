@@ -21,7 +21,6 @@ export const AGENT_QUESTIONS: OpenQuestion[] = [
     topic: "Biggest career obstacle",
     ask: "What’s your biggest career obstacle right now?",
     example: "I’m not being considered for an SVP role despite my experience",
-    options: [],
     react: replyTo(
       [
         [/\b(considered|overlooked|passed over)/i, "That’s a frustrating spot, and a common one: the experience is there, but the people choosing don’t yet see you in that seat. That’s about visibility and positioning more than credentials, and both can be worked on."],
@@ -37,7 +36,6 @@ export const AGENT_QUESTIONS: OpenQuestion[] = [
     topic: "Success in 12 months",
     ask: "What does success look like in 12 months?",
     example: "Leading a company-wide initiative, keynote at one major conference",
-    options: [],
     react: replyTo(
       [
         [/\b(keynote|conference|speak)/i, "Good, that’s concrete. Stages tend to go to people already known for a point of view, so we’ll build that alongside the asks."],
@@ -52,7 +50,6 @@ export const AGENT_QUESTIONS: OpenQuestion[] = [
     topic: "Core growth goals",
     ask: "What are your core growth goals?",
     example: "Become a more respected event speaker, create content that generates meaningful engagement",
-    options: [],
     react: replyTo(
       [
         [/\b(speak|speaker|content|engagement|writing|audience)/i, "Those go well together: content builds the audience, and speaking turns it into reputation. Both get better with steady practice, which is exactly what your Next Moves are for."],
@@ -67,7 +64,6 @@ export const AGENT_QUESTIONS: OpenQuestion[] = [
     ask: "How would you describe your leadership impact? (optional)",
     example:
       "I lead a team of 35 across 3 regions. Known for developing talent and driving cross-functional alignment — working on being more visible at the executive level.",
-    options: [],
     react: replyTo(
       [
         [/\b(develop|talent|coach|mentor|grow)/i, "That’s exactly what senior leaders look for: someone who makes other people better. It’s worth saying out loud more often."],

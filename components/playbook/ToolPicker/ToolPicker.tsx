@@ -3,6 +3,7 @@ import { EntryLink } from "@/components/homepage/EntryLink";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import type { ArtifactKind } from "@/mock/loop";
 import { TOOL_ORDER, PLAYBOOK_PAGE, TOOLS } from "@/mock/playbook";
+import { Disc } from "@/components/primitives/Disc";
 
 export const TOOL_ICONS: Record<ArtifactKind, IconName> = {
   positioning: "person",
@@ -28,8 +29,7 @@ export interface ToolPickerProps {
   hrefFor: (kind: ArtifactKind) => string;
   /**
    * - `rail`: a column of four rows, each the icon, the name and what it
-   *   makes, for the column down the left of the page on web (Concept 2,
-   *   option A, 15 Oct). With a `lead`, the next step's tool is under them.
+   *   makes, for the column down the left of the page on web. With a `lead`, the next step's tool is under them.
    * - `card`: the rail's rows in one card, a hairline between them and
    *   each icon in its dawn, for the phone, so what each tool makes is
    *   said there too. With a `lead`, under them.
@@ -56,9 +56,7 @@ export function ToolPicker({ hrefFor, layout, lead, label = "Tools", demo, class
         {TOOL_ORDER.map((kind, i) => (
           <li key={kind} className="tool-picker__item">
             <Link href={hrefFor(kind)} className={["tool-picker__tool", i === 0 && demo && !lead ? `is-${demo}` : null].filter(Boolean).join(" ")}>
-              <span className="tool-picker__disc">
-                <Icon name={TOOL_ICONS[kind]} size={20} className="tool-picker__icon" />
-              </span>
+              <Disc tone="primary" icon={TOOL_ICONS[kind]} />
               <span className="tool-picker__text">
                 <span className="tool-picker__name">{TOOLS[kind].label}</span>
                 <span className="tool-picker__short">{TOOLS[kind].short}</span>

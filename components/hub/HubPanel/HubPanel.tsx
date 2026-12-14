@@ -22,7 +22,7 @@ export interface HubPanelProps {
  * Built on a native `<dialog>` opened with `showModal()`, so focus trapping,
  * Escape-to-close, returning focus to the trigger, and making the rest of the
  * page inert all come from the platform rather than from hand-rolled key
- * handlers. The only behaviour added here is moving initial focus to the close
+ * handlers. The only behavior added here is moving initial focus to the close
  * button and closing on a backdrop click.
  *
  * The slide-in transition uses `@starting-style` and `allow-discrete`; where

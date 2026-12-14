@@ -8,10 +8,8 @@ import {
 /**
  * The onboarding flow's state and the reducer that moves it.
  *
- * Presentation-free on purpose: no React, no classes, no copy. All three
- * concepts run this same machine and differ only in what they draw for a given
- * state, which is what makes them comparable as design directions rather than
- * as three different products.
+ * Presentation-free on purpose: no React, no classes, no copy. Every concept
+ * runs this same machine and differs only in what it draws for a given state.
  */
 
 export type PlanSource = "recommended" | "switched" | "custom" | "chosen";
@@ -21,7 +19,7 @@ export type AccountRoute = "email" | "google" | "apple";
 export type DirectionSource = "prompted" | "free";
 
 /**
- * The LinkedIn analytics export the user brings, by decision on 2026-09-28.
+ * The LinkedIn analytics export the user brings.
  * LinkedIn has no connection to make: the user exports a spreadsheet from
  * their analytics page and uploads it. Reading it runs in the background, so
  * nothing waits on it.
@@ -63,9 +61,9 @@ export interface PositioningInputs {
   edits: Record<string, string>;
   /** True once "Build my story" has been pressed: the outputs page shows. */
   built: boolean;
-  /** Concept 2: markers for the story's choices, "sharpen" once the user
-   *  chose to sharpen it and "story" once they approved it. Concept 1 has no
-   *  review in the thread and leaves it empty. */
+  /** Markers for the story's choices: "sharpen" once the user chose to
+   *  sharpen it and "story" once they approved it. Empty when the thread has
+   *  no review step. */
   approved: string[];
 }
 
@@ -289,8 +287,8 @@ export function makeReducer(refinementCount: number, customPlanCount: number) {
         );
 
       // Skipping leaves the refinement step entirely and lands on whatever comes
-      // next in the list, rather than naming a destination — the step order has
-      // moved once already and a hard-coded target would have gone stale silently.
+      // next in the list, rather than naming a destination, so reordering the
+      // steps never leaves a stale target.
       case "refinement-to":
         return { ...state, refinementIndex: action.index };
 

@@ -22,8 +22,8 @@ const SNAPSHOT_GLYPHS: Record<SnapshotId, string> = {
   "just-answered": "5",
 };
 
-/** On the Main Hub the numbers pick the state of the box at the top of Insights & Opportunities
- *  instead (Kate 3 Dec). */
+/** On the MVP's desktop layout the numbers pick the state of the box at the top of
+ *  Insights & Opportunities instead. */
 const MAIN_HUB = "/execengine/eric-12-2";
 const BOX_STATES: Record<EricBoxState, { label: string; description: string }> = {
   welcome: { label: "First visit", description: "What ExecEngine is, with a card for each part." },
@@ -50,7 +50,8 @@ const DATE_FORMAT = new Intl.DateTimeFormat("en-GB", {
  * always tells the truth: answering a follow-up moves it to "Just answered" on
  * its own, and the live region says so.
  *
- * On the Main Hub it picks the state of the box at the top of Insights & Opportunities instead.
+ * On the MVP's desktop layout it picks the state of the box at the top of Insights &
+ * Opportunities instead.
  *
  * Only on signed-in pages (the manifest's `app` chrome): nothing anywhere else
  * reads the Loop, so the control would do nothing there. The choice and every

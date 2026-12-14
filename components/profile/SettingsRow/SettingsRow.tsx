@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useId } from "react";
 import { Switch } from "@/components/form/Switch";
 import { Icon, type IconName } from "@/components/primitives/Icon";
@@ -11,23 +10,18 @@ interface RowBase {
   label: string;
   /** A line under the label, e.g. what a switch does right now. */
   description?: string;
-  /** `danger` for deleting the account. */
-  tone?: "default" | "danger";
   /** Catalogue only: `is-hover`, `is-focus`, `is-active`. */
   className?: string;
 }
 
-/** Opens a detail: a sheet on mobile and tablet, the detail pane on web. */
+/** Opens a detail: the detail pane beside the list. */
 export interface OpenRowProps extends RowBase {
   kind?: "open";
   /** The current value, at the end of the row. */
   value?: string;
   onOpen?: () => void;
-  /** Goes to another page instead of opening a detail. */
-  href?: string;
   /** Its detail is the one showing in the web pane. */
   current?: boolean;
-  disabled?: boolean;
 }
 
 /** Does something at once, with no detail to open: a download, say. The value
@@ -36,8 +30,6 @@ export interface ActionRowProps extends RowBase {
   kind: "action";
   value?: string;
   onAction: () => void;
-  /** It is working: the button says so to assistive technology. */
-  busy?: boolean;
 }
 
 /** A value that can be read here but is changed nowhere, e.g. the email. */
@@ -53,33 +45,19 @@ export interface SwitchRowProps extends RowBase {
   onChange: (checked: boolean) => void;
 }
 
-/** A setting a later sprint designs, shown so the group's place is settled. */
-export interface LaterRowProps extends RowBase {
-  kind: "later";
-  /** Says when it arrives, e.g. "With the Briefing". */
-  tag: string;
-}
-
-export type SettingsRowProps = OpenRowProps | ActionRowProps | StaticRowProps | SwitchRowProps | LaterRowProps;
+export type SettingsRowProps = OpenRowProps | ActionRowProps | StaticRowProps | SwitchRowProps;
 
 /**
  * One row of a SettingsGroup: an optional icon, a label, and whatever the row does
- * at its end — a value and a chevron, a switch, a value for an action that
- * happens at once, or a note that the setting comes later.
+ * at its end — a value and a chevron, a switch, or a value for an action that
+ * happens at once.
  */
 export function SettingsRow(props: SettingsRowProps) {
   const labelId = useId();
   const descriptionId = useId();
-  const { icon, label, description, tone = "default", className } = props;
+  const { icon, label, description, className } = props;
   const kind = props.kind ?? "open";
-  const classes = [
-    "settings-row",
-    `settings-row--${kind}`,
-    tone === "danger" ? "settings-row--danger" : null,
-    className,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const classes = ["settings-row", `settings-row--${kind}`, className].filter(Boolean).join(" ");
 
   const text = (
     <span className="settings-row__text">
@@ -130,7 +108,6 @@ export function SettingsRow(props: SettingsRowProps) {
         type="button"
         className={classes.replace("settings-row--action", "settings-row--open settings-row--action")}
         onClick={props.onAction}
-        aria-busy={props.busy ? "true" : undefined}
       >
         {mark}
         {text}
@@ -139,46 +116,15 @@ export function SettingsRow(props: SettingsRowProps) {
     );
   }
 
-  if (props.kind === "later") {
-    return (
-      <div className={classes}>
-        {mark}
-        {text}
-        <span className="settings-row__later">{props.tag}</span>
-      </div>
-    );
-  }
-
-  const { value, onOpen, href, current, disabled } = props;
-  const inner = (
-    <>
+  const { value, onOpen, current } = props;
+  return (
+    <button type="button" className={classes} onClick={onOpen} aria-current={current ? "true" : undefined} data-detail-row>
       {mark}
       {text}
       {value ? <span className="settings-row__value">{value}</span> : null}
       <span className="settings-row__chevron">
         <Icon name="chevron" size={16} />
       </span>
-    </>
-  );
-
-  if (href && !disabled) {
-    return (
-      <Link className={classes} href={href}>
-        {inner}
-      </Link>
-    );
-  }
-
-  return (
-    <button
-      type="button"
-      className={classes}
-      onClick={onOpen}
-      disabled={disabled}
-      aria-current={current ? "true" : undefined}
-      data-detail-row
-    >
-      {inner}
     </button>
   );
 }

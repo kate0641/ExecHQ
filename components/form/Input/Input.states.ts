@@ -5,7 +5,7 @@ export const inputStates = defineComponentStates({
   name: "Input",
   group: "form controls",
   status: "draft",
-  flows: [],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "Text field. The label is a required prop, so an unlabelled field cannot be built by accident. Errors are wired to the field with aria-describedby and never rely on color alone.",
   component: Input,

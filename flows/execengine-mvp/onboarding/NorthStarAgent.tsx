@@ -2,16 +2,15 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { Button } from "@/components/primitives/Button";
 import { keepTabInside } from "@/components/focus";
 import { ChatComposer } from "@/components/chat/ChatComposer";
 import { ChatMessage } from "@/components/chat/ChatMessage";
 import { QuickReplies } from "@/components/chat/QuickReplies";
 import { ConciergePanel } from "@/components/navigation/ConciergePanel";
-import { Icon } from "@/components/primitives/Icon";
 import { useViewport } from "@/lib/viewport-context";
 import { FIRST_DIRECTIONS, MORE_DIRECTIONS } from "./directions";
 import { useDictation } from "./shared/useDictation";
+import { Button } from "@/components/primitives/Button";
 
 /** Show me the options: every direction the page offers, Show more's included. */
 const ALL_DIRECTIONS = [...FIRST_DIRECTIONS, ...MORE_DIRECTIONS];
@@ -29,12 +28,9 @@ const ALL_DIRECTIONS = [...FIRST_DIRECTIONS, ...MORE_DIRECTIONS];
 export interface AgentQuestion {
   id: string;
   ask: string;
-  options: readonly string[];
   /** ExecEngine's reply to her answer, before the next question: what it hears, and why it matters. */
   react?: (answer: string) => string;
-  /** How many she can pick; any number unless said. */
-  max?: number;
-  /** Erik Lite: an open question has no options. ExecEngine gives this example
+  /** Erik Lite: every question is open. ExecEngine gives this example
    *  after asking, and she answers in her own words or skips. */
   example?: string;
 }
@@ -72,8 +68,6 @@ const COPY = {
   /** Every question can be skipped; ExecEngine lets it go lightly and moves on. */
   skip: "Skip",
   next: "Next",
-  pickAny: "Pick all that fit",
-  pickUpTo: (n: number) => `Pick up to ${["", "one", "two", "three", "four", "five"][n] ?? n}`,
   skipped: ["No problem. We can come back to it.", "That’s fine. Let’s keep going.", "Sure, we’ll leave that one.", "Fine, moving on."],
   /** Before the suggestion or the sharpened statement. */
   wrap: "Thanks. That gives a clear picture.",
@@ -256,14 +250,10 @@ export function NorthStarAgent({
     el.scrollTo({ top: Math.max(0, Math.min(bottom, askedTop)), behavior: reduced() ? "auto" : "smooth" });
   }, [messages, typing, at]);
 
-  // The cards she has picked for the question being asked.
-  const [picked, setPicked] = useState<string[]>([]);
-
   /** Her answer to a question: the cards she picked, or her own words. */
   function answerPicks(picks: string[], said: string) {
     if (typing || at < 0 || at >= questions.length) return;
     setMessages((all) => [...all, { id: nextId.current++, from: "you", text: said }]);
-    setPicked([]);
     const q = questions[at];
     const skipped = picks.length === 0;
     const next = skipped ? answers : { ...answers, [q.id]: picks };
@@ -317,9 +307,8 @@ export function NorthStarAgent({
         : at === questions.length
           ? [{ label: COPY.use }, { label: mode === "sharpen" ? COPY.keep : COPY.other, quiet: true }]
           : [];
-  // A question: her answers as cards she can pick several of, then Next, or Skip.
+  // A question: she answers in the box below, or skips.
   const asking = !typing && at >= 0 && at < questions.length ? questions[at] : undefined;
-  const full = Boolean(asking?.max && picked.length >= asking.max);
 
   return (
     <>
@@ -357,14 +346,15 @@ export function NorthStarAgent({
                       {messages.map((m, i) => (
                         <ChatMessage key={m.id} from={m.from} lead={m.from === "advisor" && messages[i - 1]?.from !== "advisor"}>
                           {m.question ? (
-                            <div className="north-agent__question">
-                              <p className="north-agent__question-ask">{m.question.ask}</p>
+                            // A question is an ordinary message: the ask, then its example with the label in bold.
+                            <>
+                              <p>{m.question.ask}</p>
                               {m.question.example ? (
-                                <p className="north-agent__question-example">
+                                <p>
                                   <strong>{COPY.exampleLabel}</strong> “{m.question.example}”
                                 </p>
                               ) : null}
-                            </div>
+                            </>
                           ) : m.statement ? (
                             <figure className="north-agent__statement">
                               <figcaption className="north-agent__statement-label">{COPY.statementLabel}</figcaption>
@@ -381,48 +371,12 @@ export function NorthStarAgent({
                     </div>
                     {/* Her answers sit in the conversation, under the question, so the question stays in view. */}
                     {/* An open question: she answers in the box below, or skips. */}
-                    {asking && !asking.options.length ? (
+                    {asking ? (
                       <div className="north-agent__pick-actions" key={`open-${at}`}>
-                        <button type="button" className="link north-agent__skip" onClick={() => answerPicks([], COPY.skip)}>
+                        <Button variant="ghost" size="sm" className="north-agent__skip" onClick={() => answerPicks([], COPY.skip)}>
                           {COPY.skip}
-                        </button>
+                        </Button>
                       </div>
-                    ) : null}
-                    {asking && asking.options.length ? (
-                      <fieldset className="north-agent__pick" key={`pick-${at}`}>
-                        <legend className="north-agent__hint">{asking.max ? COPY.pickUpTo(asking.max) : COPY.pickAny}</legend>
-                        <div className="north-agent__cards">
-                          {asking.options.map((option) => {
-                            const on = picked.includes(option);
-                            return (
-                              <button
-                                key={option}
-                                type="button"
-                                className="north-agent__card"
-                                aria-pressed={on}
-                                disabled={!on && full}
-                                onClick={() => setPicked((all) => (on ? all.filter((o) => o !== option) : [...all, option]))}
-                              >
-                                <span className="north-agent__card-text">{option}</span>
-                                <span className="north-agent__card-check" aria-hidden="true">
-                                  {on ? <Icon name="check" size={14} /> : null}
-                                </span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                        <div className="north-agent__pick-actions">
-                          <button type="button" className="link north-agent__skip" onClick={() => answerPicks([], COPY.skip)}>
-                            {COPY.skip}
-                          </button>
-                          <Button
-                            disabled={!picked.length}
-                            onClick={() => answerPicks(picked, picked.join(", "))}
-                          >
-                            {COPY.next}
-                          </Button>
-                        </div>
-                      </fieldset>
                     ) : null}
                     {replies.length ? (
                       <div className="north-agent__replies" key={`replies-${at}`}>

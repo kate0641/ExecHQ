@@ -6,7 +6,7 @@ export const iconStates = defineComponentStates({
   name: "Icon",
   group: "primitives",
   status: "draft",
-  flows: [],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "The prototype's icon set, drawn on a 20×20 grid and stroked in currentColor. Always decorative: every use pairs an icon with a visible or visually-hidden label.",
   component: Icon,
@@ -67,6 +67,11 @@ export const iconStates = defineComponentStates({
       label: "Reset",
       description: "Puts the prototype's snapshots back as they started. Dock only.",
       props: { name: "reset" },
+    },
+    {
+      label: "Barricade",
+      description: "A roadblock: what stands in her way (Biggest Obstacles).",
+      props: { name: "barricade" },
     },
     {
       label: "Flag",

@@ -6,10 +6,6 @@ export interface ConciergePillProps {
   here: { label: string; icon: IconName };
   /** The prompt beside it. */
   ask?: string;
-  /** A follow-up is due: the quiet dot. Never a count. */
-  followUpDue?: boolean;
-  /** ExecEngine recorded something for her that she has not seen yet: the same quiet dot. */
-  newSignals?: boolean;
   expanded?: boolean;
   /** The id of the panel it opens. */
   controls?: string;
@@ -28,8 +24,6 @@ export interface ConciergePillProps {
 export function ConciergePill({
   here,
   ask = "Ask or go",
-  followUpDue = false,
-  newSignals = false,
   expanded = false,
   controls,
   onClick,
@@ -53,19 +47,8 @@ export function ConciergePill({
           {here.label}
           <span className="u-visually-hidden">. </span>
         </span>
-        {/* The dot rides on the chip's top right corner, not out beside the
-            advisor's mark. */}
-        {followUpDue || newSignals ? <span className="concierge-pill__dot" aria-hidden="true" /> : null}
       </span>
       <span className="concierge-pill__ask">{ask}</span>
-      {followUpDue || newSignals ? (
-        <>
-          <span className="u-visually-hidden">
-            {followUpDue ? ". A follow-up is waiting" : ""}
-            {newSignals ? ". New in your Signal Picture" : ""}
-          </span>
-        </>
-      ) : null}
       <AdvisorMark size={20} className="concierge-pill__mark" />
     </button>
   );

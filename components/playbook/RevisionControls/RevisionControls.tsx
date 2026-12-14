@@ -15,7 +15,7 @@ export interface RevisionControlsProps {
   revising?: boolean;
   /** Which options show. All five by default. */
   options?: readonly RevisionOption[];
-  /** Opens with these chosen (catalogue). */
+  /** Catalogue only: opens with these chosen. */
   initial?: RevisionChoice;
   initialFollowUp?: string;
   /** Opens having pressed Revise with nothing chosen (catalogue). */

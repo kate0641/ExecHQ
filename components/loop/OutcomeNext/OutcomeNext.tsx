@@ -39,8 +39,7 @@ export interface OutcomeNextProps {
 }
 
 /**
- * What comes after she says how something went (the Situation Brief first,
- * 13 October). Her one-tap answer is all the feedback there is: ExecEngine asks
+ * What comes after she says how something went. Her one-tap answer is all the feedback there is: ExecEngine asks
  * nothing more. It says her answer back and gives the next step whatever it
  * was, built from her answer, the work's own goal and her Plan, each with one
  * action: a Plan step (added only when she says so), the follow-up email, a

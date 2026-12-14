@@ -28,7 +28,7 @@ export const pageNoteStates = defineComponentStates({
   status: "draft",
   flows: ["execengine-mvp"],
   description:
-    "A small note at the top of a page, in the page rather than over it: an icon, a line in bold, maybe a line under it, one link and an X. Green for something done, gold for good news to act on, each with its own icon. It stays until she closes it or follows its link, never takes focus, and is announced politely. For a win to add, at the top of Home; something kept (a draft, a save to her library or Upcoming) is SuccessToast's green bar.",
+    "A small note at the top of a page, in the page rather than over it: an icon, a line in bold, maybe a line under it, one link and an X. Light green for something done; good news to act on in brand green, white on it, like SuccessToast's bar. Each has its own icon. It stays until she closes it or follows its link, never takes focus, and is announced politely. For a win to add, at the top of Home; something kept (a draft, a save to her library or Upcoming) is SuccessToast's green bar.",
   component: PageNote,
   notApplicable: {
     disabled: "Its link and X always work.",

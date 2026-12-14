@@ -4,7 +4,6 @@ export interface MailNotificationProps {
   from: string;
   subject: string;
   preview: string;
-  when?: string;
   onOpen?: () => void;
   /** Catalogue only. */
   className?: string;
@@ -15,7 +14,7 @@ export interface MailNotificationProps {
  * there to show what a lock screen would show: the sender, a neutral subject
  * and a neutral preview, never anything about the person's career.
  */
-export function MailNotification({ from, subject, preview, when = "now", onOpen, className }: MailNotificationProps) {
+export function MailNotification({ from, subject, preview, onOpen, className }: MailNotificationProps) {
   return (
     <button type="button" className={["mail-notification", className].filter(Boolean).join(" ")} onClick={onOpen}>
       <span className="mail-notification__app" aria-hidden="true">
@@ -26,7 +25,7 @@ export function MailNotification({ from, subject, preview, when = "now", onOpen,
         <span className="mail-notification__subject">{subject}</span>
         <span className="mail-notification__preview">{preview}</span>
       </span>
-      <span className="mail-notification__when">{when}</span>
+      <span className="mail-notification__when">now</span>
     </button>
   );
 }

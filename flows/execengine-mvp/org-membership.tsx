@@ -5,6 +5,7 @@ import { Button } from "@/components/primitives/Button";
 import { Input } from "@/components/form/Input";
 import { loopActions } from "@/lib/loop-store";
 import { MAYA } from "@/mock/account";
+import { StepActions } from "@/components/onboarding/StepActions";
 
 /**
  * Her organization, from Profile: she joins one with the access code her program sent, or leaves
@@ -43,8 +44,8 @@ export function leaveOrg() {
 
 /** Join an organization: a button, then the code's field with Join and Cancel. Focus goes to the
  *  field as it opens, and back to the button if she cancels. */
-export function JoinOrg({ today, onJoined, className }: { today: string; onJoined: (name: string) => void; className?: string }) {
-  const [open, setOpen] = useState(false);
+export function JoinOrg({ today, onJoined, onCancel, className }: { today: string; onJoined: (name: string) => void; /** In a Sheet: opens on its form, and Cancel ends it. */ onCancel?: () => void; className?: string }) {
+  const [open, setOpen] = useState(Boolean(onCancel));
   const [code, setCode] = useState("");
   const [tried, setTried] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -76,23 +77,19 @@ export function JoinOrg({ today, onJoined, className }: { today: string; onJoine
             onChange={(event) => setCode(event.target.value)}
             error={missing ? ORG_COPY.missing : undefined}
           />
-          <div className="who-box__actions">
-            <Button type="submit" size="sm">
-              {ORG_COPY.joinButton}
-            </Button>
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              onClick={() => {
-                setCode("");
-                setTried(false);
-                setOpen(false);
-              }}
-            >
-              {ORG_COPY.cancel}
-            </Button>
-          </div>
+          <StepActions
+            className="who-box__actions"
+            size="sm"
+            secondaryLabel={ORG_COPY.cancel}
+            onSecondary={() => {
+              setCode("");
+              setTried(false);
+              if (onCancel) return onCancel();
+              setOpen(false);
+            }}
+            primaryLabel={ORG_COPY.joinButton}
+            primaryType="submit"
+          />
         </form>
       ) : (
         <Button variant="secondary" size="sm" aria-label={ORG_COPY.joinName} onClick={() => setOpen(true)}>

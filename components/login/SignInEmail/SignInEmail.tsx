@@ -8,10 +8,8 @@ export interface SignInEmailProps {
   onBack: () => void;
   /** Opens the code again once it has expired. */
   onExpired?: () => void;
+  /** Catalogue only: a heading id of its own, for several on one page. */
   headingId?: string;
-  /** Other words for the same email, e.g. confirming an address at sign-up.
-   *  Defaults to the login code's. */
-  message?: Partial<Record<"subject" | "preview" | "codeLead" | "footer", string>>;
 }
 
 /**
@@ -20,8 +18,8 @@ export interface SignInEmailProps {
  * is no button: she types the code into ExecEngine. Nothing in it says anything
  * about the person's career.
  */
-export function SignInEmail({ email, code, onBack, onExpired, headingId = "sign-in-email", message }: SignInEmailProps) {
-  const C = { ...LOGIN_COPY.email, ...message };
+export function SignInEmail({ email, code, onBack, onExpired, headingId = "sign-in-email" }: SignInEmailProps) {
+  const C = LOGIN_COPY.email;
   const spaced = `${code.slice(0, 3)} ${code.slice(3)}`;
   return (
     <article className="sign-in-email" aria-labelledby={headingId}>

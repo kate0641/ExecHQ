@@ -138,7 +138,7 @@ export function MvpLibrary({
             />
             <div role="tabpanel" id={`${TABS}-panel`} aria-labelledby={`${TABS}-tab-${filter}`}>
               {shown.length ? (
-                <ul className="reading__list" aria-label={COPY.listLabel}>
+                <ul className="reading__list list-gap--cards" aria-label={COPY.listLabel}>
                   {shown.map((row) => (
                     <li key={row.id}>
                       <button type="button" className="reading-row" aria-current={row.id === chosen?.id ? "true" : undefined} onClick={() => choose(row.id)}>
@@ -162,9 +162,6 @@ export function MvpLibrary({
             {chosen && parts ? (
               <>
                 <div className="reading-pane__top">
-                  <span className="reading-pane__disc" aria-hidden="true">
-                    <Icon name={chosen.icon} size={20} />
-                  </span>
                   <div>
                     <p className="eric-signal__label">{chosen.eyebrow}</p>
                     <h3 className="reading-pane__title" id="reading-pane-heading" ref={paneHeading} tabIndex={-1}>

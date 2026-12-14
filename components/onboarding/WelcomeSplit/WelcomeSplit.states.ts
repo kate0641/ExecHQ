@@ -13,9 +13,9 @@ export const welcomeSplitStates = defineComponentStates({
   name: "WelcomeSplit",
   group: "layout",
   status: "draft",
-  flows: ["onboarding", "login", "sponsor-login"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
-    "The onboarding and login welcome: a dark panel with the wordmark and one serif line, over (mobile) or beside (tablet, web) a white sheet with the welcome, the email field and the action. The screen that uses it switches the device status bar to the inverse tone so the dark panel runs to the top edge.",
+    "The onboarding and login welcome: a dark panel with the wordmark and one serif line, over (mobile) or beside (tablet, web) a white sheet with the welcome and the email field, which carries its own actions. The screen that uses it switches the device status bar to the inverse tone so the dark panel runs to the top edge.",
   component: WelcomeSplit,
   notApplicable: {
     ...CONTROLS_INSIDE,
@@ -30,7 +30,6 @@ export const welcomeSplitStates = defineComponentStates({
         title: WELCOME.heading,
         description: WELCOME.lede,
         children: email,
-        primaryLabel: WELCOME.cta,
       },
     },
     {
@@ -46,7 +45,6 @@ export const welcomeSplitStates = defineComponentStates({
           required: true,
           error: "We need an email address to create the account.",
         }),
-        primaryLabel: WELCOME.cta,
       },
     },
     {
@@ -74,7 +72,7 @@ export const welcomeSplitStates = defineComponentStates({
       },
     },
     {
-      label: "A footer instead of an action",
+      label: "With a footer",
       description: "Login: the form carries its own actions, and a line about privacy sits at the foot.",
       props: {
         quote: LOGIN_COPY.welcome.quote,
@@ -87,11 +85,10 @@ export const welcomeSplitStates = defineComponentStates({
     },
     {
       label: "Empty",
-      description: "No form: the welcome and the action alone.",
+      description: "No form: the welcome alone.",
       props: {
         quote: WELCOME.quote,
         title: WELCOME.heading,
-        primaryLabel: WELCOME.cta,
       },
     },
   ],

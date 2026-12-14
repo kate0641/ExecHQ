@@ -65,15 +65,15 @@ export default function PlaygroundPage() {
       {/* Every screen of a flow at once: the page and each sheet and end
           state, so nothing is missed in a review. */}
       {FLOW_SCREENS.map((entry) => (
-        <section key={entry.flow} className="hub__section" aria-labelledby={`screens-${entry.flow}`}>
-          <h2 className="hub__section-title" id={`screens-${entry.flow}`}>
+        <section key={`${entry.flow}-${entry.concept}`} className="hub__section" aria-labelledby={`screens-${entry.flow}-${entry.concept}`}>
+          <h2 className="hub__section-title" id={`screens-${entry.flow}-${entry.concept}`}>
             Every screen: {entry.title}
           </h2>
           <ScreenFrames {...entry} />
         </section>
       ))}
 
-      <Panel title="Stepping through" headingLevel={2} tone="sunken">
+      <Panel title="Stepping through" headingLevel={2}>
         <ul className="playground__tips t-measure">
           <li>Open a flow and use it as a person would: every answer moves you on.</li>
           <li>

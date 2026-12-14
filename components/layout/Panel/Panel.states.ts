@@ -5,9 +5,8 @@ import { Panel } from "./Panel";
 export const panelStates = defineComponentStates({
   name: "Panel",
   group: "layout",
-  feature: "Prototype only",
   status: "draft",
-  flows: [],
+  flows: ["execengine-mvp"],
   description:
     "A titled surface. The generic container everything else composes with. `headingLevel` is explicit so heading order stays correct on whatever page the panel lands on.",
   component: Panel,
@@ -27,31 +26,23 @@ export const panelStates = defineComponentStates({
       },
     },
     {
-      label: "With eyebrow and description",
-      props: {
-        eyebrow: "Sprint 3",
-        title: "Plan",
-        headingLevel: 3,
-        description: "Roadmap, action steps and plan progress in one place.",
-        children: "Panel body content sits here.",
-      },
-    },
-    {
-      label: "Sunken",
-      props: {
-        tone: "sunken",
-        title: "Interaction spec",
-        headingLevel: 3,
-        children: "Not yet written.",
-      },
-    },
-    {
       label: "Inverse",
       props: {
         tone: "inverse",
         title: "Privacy promise",
         headingLevel: 3,
         children: "Your employer, your network and your colleagues never see this.",
+      },
+    },
+    {
+      label: "Strip, with Edit",
+      description: "The title in a slim navy strip, Edit at its right as a text link: Presence's Who you are cards.",
+      props: {
+        tone: "strip",
+        title: "Core Strengths",
+        headingLevel: 3,
+        headingId: "panel-strip-demo",
+        children: "Setting strategy · Getting people aligned · Turning results around",
       },
     },
     {

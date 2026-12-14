@@ -76,8 +76,8 @@ export function CurrentPageList({ headingLevel = 3 }: { headingLevel?: 3 | 4 | 5
  * flow or a concept there is enough to make it appear here.
  *
  * Concepts kept for a later version (`savedFor`) leave their flow's list and
- * sit in a section of their own after the sprints, "V2",
- * each with the flow it belongs to.
+ * sit in a section of their own after the sprints, each with the flow it
+ * belongs to.
  *
  * Archived concepts (`archivedOn`, on the concept or its flow) keep their
  * status badge and gain an Archived one beside it.

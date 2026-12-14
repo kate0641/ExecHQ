@@ -6,7 +6,7 @@ export const buttonStates = defineComponentStates({
   name: "Button",
   group: "primitives",
   status: "draft",
-  flows: [],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "Primary action control. Primary carries the single most important action on a surface; secondary and ghost step back from it. Danger is kept for confirming something that cannot be undone.",
   component: Button,
@@ -43,13 +43,6 @@ export const buttonStates = defineComponentStates({
       label: "Secondary — disabled",
       props: { variant: "secondary", children: "Skip for now", disabled: true },
     },
-    {
-      label: "Strong — default",
-      description: "Navy, for a light surface the light blue disappears on, such as a lime card. Never the page's one main action.",
-      props: { variant: "strong", children: "Answer" },
-    },
-    { label: "Strong — hover", props: { variant: "strong", children: "Answer", className: "is-hover" } },
-    { label: "Strong — pressed", props: { variant: "strong", children: "Answer", className: "is-active" } },
     { label: "Ghost — default", props: { variant: "ghost", children: "Cancel" } },
     {
       label: "Ghost — hover",

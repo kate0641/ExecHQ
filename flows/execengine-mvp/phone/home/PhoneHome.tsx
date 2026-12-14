@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { DeadlineList } from "@/components/insights/DeadlineList";
-import { FeedCard } from "@/components/insights/FeedCard";
+import { ActionCard } from "@/components/insights/ActionCard";
 import { InsightOfDay } from "@/components/homepage/InsightOfDay";
 import { CardCarousel } from "@/components/layout/CardCarousel";
 import { SidePanel } from "@/components/homepage/SidePanel";
@@ -31,13 +30,14 @@ import { InsightsFeed } from "@/flows/execengine-mvp/phone/insights/InsightsFeed
 import { PhonePresence } from "@/flows/execengine-mvp/phone/presence/PhonePresence";
 import { Workshop } from "@/flows/execengine-mvp/phone/workshop/Workshop";
 import { Library } from "@/flows/execengine-mvp/phone/library/Library";
-import { Profile } from "@/flows/execengine-mvp/phone/profile/Profile";
+import { MvpProfile } from "@/flows/execengine-mvp/profile/MvpProfile";
 import { LogChat, stillWaiting } from "./LogChat";
 import { WeekReview } from "./WeekReview";
 import { reviewCard, reviewOn } from "./week-review";
 import { useLogMoves } from "./log-moves";
 import { useAddToSignal } from "@/flows/execengine-mvp/add-to-signal";
 import { OpportunityCard, OpportunityTakeover } from "./OpportunityCard";
+import { Disc } from "@/components/primitives/Disc";
 
 /**
  * ExecEngine MVP's Home, Erik Lite's: mobile first, and where she lands after onboarding. A greeting,
@@ -51,7 +51,6 @@ import { OpportunityCard, OpportunityTakeover } from "./OpportunityCard";
 
 const F = INSIGHTS_COPY.feed;
 const DONE_ICON: Record<DoneKind, IconName> = { pitch: "send", post: "linkedin", event: "people" };
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const oppById = (id: string) => OPPORTUNITIES.find((o) => o.id === id);
 
 export function HomeToday() {
@@ -93,27 +92,34 @@ export function HomeToday() {
   ));
 
   return (
-    <div className={desk ? "ehome ehome--mvp ehome--desk" : "ehome ehome--mvp"} key={day}>
-      <WinNote moves={moves} onAdd={addWin} />
-      <header className="ehome__head">
-        <h1 className="ehome__greeting">{today.greeting}</h1>
-        <p className="ehome__on-tap">{today.note ?? C.onTap}</p>
-      </header>
+    <div className={desk ? "ehome ehome--mvp ehome--desk ehome--glow" : "ehome ehome--mvp ehome--glow"} key={day}>
+      {/* The win note, the greeting, the insight of the day and its link: one navy block on the
+          phone and tablet. On the desktop (10 Dec) only the insight is navy, beside its Why it fits;
+          the note and the greeting sit on the page. */}
+      <div className="ehome__lead">
+        <WinNote moves={moves} onAdd={addWin} />
+        <header className="ehome__head">
+          <h1 className="ehome__greeting">{today.greeting}</h1>
+          <p className="ehome__on-tap">{today.note ?? C.onTap}</p>
+        </header>
 
-      <InsightOfDay
-        {...today.insight}
-        why={{ label: C.insightWhy, text: today.insight.fit }}
-        headingId="ehome-insight"
-        labels={{
-          eyebrow: C.insightLabel,
-          take: C.take[today.insight.medium],
-          takeName: C.takeAll(C.takeName[today.insight.medium], today.insight.title, today.insight.length),
-        }}
-      />
-      <Link className="link ehome__more ehome__insight-more" href={`${sectionHref("insights")}&show=read`}>
-        {C.moreInsights}
-        <Icon name="chevron" size={16} />
-      </Link>
+        <InsightOfDay
+          {...today.insight}
+          why={{ label: C.insightWhy, text: today.insight.fit }}
+          headingId="ehome-insight"
+          layout={desk ? "wide" : "stacked"}
+          inset={!desk}
+          labels={{
+            eyebrow: C.insightLabel,
+            take: C.take[today.insight.medium],
+            takeName: C.takeAll(C.takeName[today.insight.medium], today.insight.title, today.insight.length),
+          }}
+        />
+        <Link className="link ehome__more ehome__insight-more" href={`${sectionHref("insights")}&show=read`}>
+          {C.moreInsights}
+          <Icon name="chevron" size={16} />
+        </Link>
+      </div>
 
       {desk ? (
         <div className="ehome-desk-body">
@@ -121,7 +127,7 @@ export function HomeToday() {
             <h2 className="ehome__section-title" id="ehome-moves">
               {C.movesHeading}
             </h2>
-            <ul className="ehome-desk-moves" aria-label={C.movesLabel}>
+            <ul className="ehome-desk-moves list-gap--cards" aria-label={C.movesLabel}>
               {moveCards.map((card, i) => (
                 <li key={i}>{card}</li>
               ))}
@@ -141,9 +147,9 @@ export function HomeToday() {
                 heading: C.completed,
                 count: awaiting.length,
                 children: awaiting.length ? (
-                  <ul className="ehome-done">
+                  <ul className="ehome-done list-gap--cards">
                     {awaiting.slice(0, 3).map((item) => (
-                      <DoneRow key={item.id} item={item} onLog={setLogging} />
+                      <DoneRow key={item.id} item={item} onLog={setLogging} tagged />
                     ))}
                   </ul>
                 ) : (
@@ -181,7 +187,7 @@ export function HomeToday() {
             </h2>
             {awaiting.length ? (
               <>
-                <ul className="ehome-done">
+                <ul className="ehome-done ehome-done--navy list-gap--cards">
                   {awaiting.slice(0, 3).map((item) => (
                     <DoneRow key={item.id} item={item} onLog={setLogging} />
                   ))}
@@ -214,10 +220,13 @@ export function HomeToday() {
  *  Escape closes it, and it stays closed. */
 function WelcomePopUp({ day }: { day: number }) {
   const seen = useWelcomeSeen();
+  // Desktop: two columns. Tablet: the phone's one column, kept to a reading width.
+  const viewport = useViewport().viewport;
+  const fit = viewport === "web" ? " welcome-pop--wide" : viewport === "tablet" ? " welcome-pop--narrow" : "";
   return (
-    <Sheet open={day === 1 && !seen} onClose={markWelcomeSeen} label={GAMEPLAN_WELCOME.heading} size="modal" className="welcome-pop">
+    <Sheet open={day === 1 && !seen} onClose={markWelcomeSeen} label={GAMEPLAN_WELCOME.heading} size="modal" className={`welcome-pop${fit}`}>
       <CloseButton className="win-pop__close" label={GAMEPLAN_WELCOME.close} onClick={markWelcomeSeen} />
-      <GameplanWelcome headingId="welcome-pop-heading" copy={GAMEPLAN_WELCOME} onStart={markWelcomeSeen} />
+      <GameplanWelcome headingId="welcome-pop-heading" copy={GAMEPLAN_WELCOME} onStart={markWelcomeSeen} layout={viewport === "web" ? "wide" : "stacked"} pinStart={viewport === "mobile"} />
     </Sheet>
   );
 }
@@ -278,19 +287,49 @@ function useMyDeadlines() {
 
 function Deadlines({ date, desk }: { date: string; desk: boolean }) {
   // On the desktop's Home they sit in the side panel.
-  const mine = useMyDeadlines();
+  const all = useMyDeadlines();
+  // On the phone, the 3 soonest, as Awaiting Feedback shows 3; View all opens the rest in place,
+  // since no other page lists them (8 Dec, the designer).
+  const [open, setOpen] = useState(false);
+  const capped = !desk && all.length > C.upcomingShown;
+  const mine = capped && !open ? all.slice(0, C.upcomingShown) : all;
   return (
     <div className="ehome-deadlines">
-      <DeadlineList
-        layout={desk ? "panel" : "column"}
-        items={mine.map(({ id, o }) => {
-          const due = new Date(`${o.dueOn}T00:00:00Z`);
-          return { id, month: MONTHS[due.getUTCMonth()], day: due.getUTCDate(), name: o.name, what: o.deadline ?? "", left: C.daysLeft(daysBetween(date, o.dueOn!)) };
-        })}
-        onSubmitted={(id) => setSubmitted(id, true)}
-        onRemove={toggleDeadline}
-        labels={{ submitted: C.markSubmitted, submittedName: C.markSubmittedName, remove: C.remove, removeName: C.removeName, empty: C.deadlinesEmpty }}
-      />
+      {mine.length ? (
+        <ul className="ehome-upcoming list-gap--cards" aria-label={C.upcoming}>
+          {mine.map(({ id, o }) => (
+            <ActionCard
+              key={id}
+              as="li"
+              size="compact"
+              kind="pitch"
+              timeLeft={C.daysLeft(daysBetween(date, o.dueOn!))}
+              title={o.name}
+              details={o.deadline ? [{ icon: "clock", label: F.facts.deadline, text: o.deadline, urgent: true }] : undefined}
+              secondary={
+                <button type="button" className="link" aria-label={C.removeName(o.name)} onClick={() => toggleDeadline(id)}>
+                  {C.remove}
+                </button>
+              }
+              action={{ label: C.markSubmitted, name: C.markSubmittedName(o.name), onClick: () => setSubmitted(id, true) }}
+            />
+          ))}
+        </ul>
+      ) : (
+        <p className="ehome__empty">{C.deadlinesEmpty}</p>
+      )}
+      {capped ? (
+        <button
+          type="button"
+          className="link ehome__more ehome-deadlines__all"
+          aria-expanded={open}
+          aria-label={open ? undefined : C.upcomingAllName(all.length)}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? C.upcomingFewer : C.viewAll}
+          <Icon name="chevron" size={16} className={open ? "ehome-deadlines__fewer" : "ehome-deadlines__more"} />
+        </button>
+      ) : null}
     </div>
   );
 }
@@ -298,19 +337,41 @@ function Deadlines({ date, desk }: { date: string; desk: boolean }) {
 /** Awaiting Feedback: pitches she just marked submitted, newest first, then what came before. */
 /** Something awaiting feedback: what it was, when, and Log what happened, or that it's logged.
  *  A pitch she just marked submitted can go back to Upcoming if it wasn't sent after all. */
-function DoneRow({ item, onLog }: { item: DoneItem; onLog: (item: DoneItem) => void }) {
+/** The card's own kind and word, for the label row: Upcoming's "• Pitch". */
+/** "Pitch · sent Dec 20" → "Sent Dec 20": the label row already says Pitch. */
+const when = (detail: string) => {
+  const rest = detail.split(" · ").slice(1).join(" · ") || detail;
+  return rest.charAt(0).toUpperCase() + rest.slice(1);
+};
+const DONE_TAG: Record<DoneKind, { kind: "pitch" | "post" | "attend"; word: string }> = {
+  pitch: { kind: "pitch", word: "Pitch" },
+  post: { kind: "post", word: "Post" },
+  event: { kind: "attend", word: "Event" },
+};
+
+/** Tagged (the desktop's side panel): no disc; the action card's label row (the kind's dot and
+ *  word) over the title, and only the when under it, as the heading's disc names the section. */
+function DoneRow({ item, onLog, tagged = false }: { item: DoneItem; onLog: (item: DoneItem) => void; tagged?: boolean }) {
   const home = useHome();
   // A pitch still waiting to hear back can be logged again.
   const logged = Boolean(home.logs[item.id]) && !stillWaiting(home.logs[item.id]);
   const deadlineId = item.id.startsWith("submitted-") ? item.id.slice("submitted-".length) : null;
   return (
-    <li className={`ehome-done__item${logged ? " is-logged" : ""}`}>
-      <span className={`ehome-done__icon ehome-done__icon--${item.kind}`} aria-hidden="true">
-        <Icon name={DONE_ICON[item.kind]} size={20} />
-      </span>
+    <li className={`ehome-done__item${logged ? " is-logged" : ""}${tagged ? ` action-card--kind-${DONE_TAG[item.kind].kind}` : ""}`}>
+      {tagged ? null : (
+        <Disc tone="secondary" icon={DONE_ICON[item.kind]} />
+      )}
       <div className="ehome-done__text">
+        {tagged ? (
+          <div className="action-card__top">
+            <span className="action-card__dot" aria-hidden="true" />
+            <p className="action-card__label">
+              <span className="action-card__type">{DONE_TAG[item.kind].word}</span>
+            </p>
+          </div>
+        ) : null}
         <p className="ehome-done__title">{item.title}</p>
-        <p className="ehome-done__detail">{item.detail}</p>
+        <p className="ehome-done__detail">{tagged ? when(item.detail) : item.detail}</p>
         {logged ? (
           <p className="ehome-done__logged">
             <span className="north__file-check" aria-hidden="true">
@@ -371,66 +432,62 @@ function MoveCard({
     return <OpportunityCard o={move.opportunity} top={top} onDetails={(o) => onDetails(o, top)} />;
   }
   const look = MOVE_LOOK[move.kind];
+  const timeLeft = move.kind === "deadline" && move.opportunity.dueOn ? C.daysLeft(daysBetween(date, move.opportunity.dueOn)) : undefined;
+  const doneNote = done ? (
+    <>
+      <span className="north__file-check" aria-hidden="true">
+        <Icon name="check" />
+      </span>
+      {move.kind === "win" ? C.winAdded : C.done}
+    </>
+  ) : undefined;
+  const doneLink = !done ? undefined : move.kind === "win" ? (
+    <Link className="link" href={sectionHref("presence")}>
+      {C.seeWin}
+    </Link>
+  ) : (
+    <button type="button" className="link" onClick={onCheckIn}>
+      {C.again}
+    </button>
+  );
   return (
-    <FeedCard
-      className={`ehome-move ehome-move--${move.kind}${done ? " is-done" : ""}`}
-      picture={{ icon: done ? "check" : look.icon, tone: move.kind, className: `ehome-move__image ehome-move__image--${move.kind}` }}
-      tag={{ label: look.tag }}
-      name={move.title}
+    <ActionCard
+      className={done ? "is-done" : undefined}
       size="large"
-      desc={move.body}
-      actions={
-        <>
-          {move.kind === "deadline" && move.opportunity.dueOn ? (
-            <span className="feed-card__left">
-              <b>{F.left(daysBetween(date, move.opportunity.dueOn))}</b>
-              {C.toPitch}
-            </span>
-          ) : null}
-          {done ? (
-            <>
-              <p className="ehome-card__done">
-                <span className="north__file-check" aria-hidden="true">
-                  <Icon name="check" />
-                </span>
-                {move.kind === "win" ? C.winAdded : C.done}
-              </p>
-              {move.kind === "win" ? (
-                <Link className="link" href={sectionHref("presence")}>
-                  {C.seeWin}
-                </Link>
-              ) : (
-                <button type="button" className="link" onClick={onCheckIn}>
-                  {C.again}
-                </button>
-              )}
-            </>
-          ) : move.kind === "follow-up" ? (
-            <Button variant="primary" onClick={() => onLog(move.item)} aria-haspopup="dialog">
-              {move.action}
-            </Button>
-          ) : move.kind === "check-in" || move.kind === "review" ? (
-            <Button variant="primary" onClick={move.kind === "review" ? onReview : onCheckIn} aria-haspopup="dialog">
-              {move.action}
-            </Button>
-          ) : (
-            <Link
-              href={
-                move.kind === "deadline"
-                  ? // The draft she started for it, when there is one; else the Workshop set up for it.
-                    workshopHref({ opp: move.opportunity.id, draft: home.drafts.find((d) => d.opp === move.opportunity.id)?.id, from: "home" })
-                  : sectionHref("presence")
-              }
-              className="btn btn--primary btn--md"
-              onClick={move.kind === "win" ? () => onAddWin(move) : undefined}
-            >
-              {move.action}
-            </Link>
-          )}
-        </>
+      kind={move.kind}
+      label={look.tag}
+      icon={done ? "check" : look.icon}
+      timeLeft={timeLeft}
+      title={move.title}
+      body={move.body}
+      status={doneNote}
+      secondary={doneLink}
+      action={
+        done
+          ? undefined
+          : move.kind === "follow-up"
+            ? { label: move.action, onClick: () => onLog(move.item), hasPopup: true }
+            : move.kind === "check-in" || move.kind === "review"
+              ? { label: move.action, onClick: move.kind === "review" ? onReview : onCheckIn, hasPopup: true }
+              : {
+                  label: move.action,
+                  // A deadline opens the draft she started for it, when there is one; else the Workshop set up for it.
+                  href:
+                    move.kind === "deadline"
+                      ? workshopHref({ opp: move.opportunity.id, draft: home.drafts.find((d) => d.opp === move.opportunity.id)?.id, from: "home" })
+                      : sectionHref("presence"),
+                  onClick: move.kind === "win" ? () => onAddWin(move) : undefined,
+                }
       }
     />
   );
+}
+
+/** Profile on the phone: the shared page, under the day bar. */
+function PhoneProfile() {
+  const router = useRouter();
+  useDayBar();
+  return <MvpProfile layout="phone" onPresence={() => router.push(sectionHref("presence"))} />;
 }
 
 /** The section the address names, as the phone shows it. */
@@ -442,7 +499,7 @@ export function PhoneSections() {
   if (tab === "presence") return <PhonePresence />;
   if (tab === "workshop") return <Workshop key={`${params.get("target")}-${params.get("opp")}-${params.get("draft")}`} />;
   if (tab === "library") return <Library key={`${params.get("show")}-${params.get("open")}`} show={params.get("show")} open={params.get("open")} />;
-  if (tab === "profile") return <Profile />;
+  if (tab === "profile") return <PhoneProfile />;
   return <HomeToday />;
 }
 

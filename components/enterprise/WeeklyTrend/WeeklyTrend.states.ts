@@ -1,12 +1,9 @@
 import { defineComponentStates } from "@/components/types";
 import { weeklyView } from "@/mock/admin-mvp";
-import { COHORTS, presetRange, trendFor, type TrendView } from "@/mock/enterprise";
+import { COHORTS, trendFor, type TrendView } from "@/mock/enterprise";
 import { WeeklyTrend } from "./WeeklyTrend";
 
 const demo = trendFor(COHORTS.demo);
-
-const thisWeek = presetRange("this-week", COHORTS.demo);
-const lastMonth = presetRange("last-month", COHORTS.demo);
 
 /** The demo with its third week below the minimum, to show the gap. */
 const withGap: TrendView = {
@@ -28,12 +25,12 @@ export const weeklyTrendStates = defineComponentStates({
   group: "cards",
   feature: "Admin",
   status: "draft",
-  flows: ["enterprise", "admin-mvp"],
+  flows: ["admin-mvp"],
   description:
-    "People active each week since the program started, Monday to Sunday, as bars. There are no weekly updates, so it shows from the first week; this week, still going, is hatched. It always shows every week and shades the ones the dates chosen touch. A week below 10 is a gap; below the minimum cohort size it is hidden. Hovering picks a week; the figures are also in a table for screen readers.",
+    "People active each week since the program started, Monday to Sunday, as fading bars, from the first week on; this week, still going, is darker and its pill says so far. A week below 10 is a gap; below the minimum cohort size it is hidden. Hovering, or the arrow keys, picks a week; the figures are also in a table for screen readers.",
   component: WeeklyTrend,
   notApplicable: {
-    focus: "Nothing in it takes focus: the weekly figures are in a table for keyboard and screen reader users.",
+    focus: "A static page can't hold focus on the plot; focused, the arrow keys pick a week as a hover does (shown).",
     active: "Hovering picks a week; there is nothing to press.",
     disabled: "Not a control.",
     loading: "Figures are in the page already, updated daily: there is nothing to wait for.",
@@ -41,17 +38,13 @@ export const weeklyTrendStates = defineComponentStates({
     filled: "Not an input, so there is nothing to fill in.",
   },
   variants: [
-    { label: "This week shaded — default, the December demo", props: { trend: demo, highlight: thisWeek } },
-    { label: "Last month shaded", props: { trend: demo, highlight: lastMonth } },
-    { label: "Every week, with no dates", props: { trend: demo } },
-    { label: "Whole weeks only — figures that update weekly (Admin Dashboard MVP)", props: { trend: trendFor(weeklyView(COHORTS.demo).cohort), look: "fade" } },
+    { label: "Every week — default, the December demo", props: { trend: demo } },
+    { label: "Whole weeks only — figures that update weekly (Admin Dashboard MVP)", props: { trend: trendFor(weeklyView(COHORTS.demo).cohort) } },
     { label: "Taller, as on the admin card", props: { trend: demo, height: 240 } },
-    { label: "Fading bars, this week darker, numbers on hover", props: { trend: demo, height: 240, look: "fade" } },
-    { label: "Filling the height it is given", props: { trend: demo, height: "fill", look: "fade" } },
-    { label: "Fading bars, a week picked — hover", props: { trend: demo, height: 240, look: "fade", demoWeek: 7 } },
-    { label: "A week picked — hover", props: { trend: demo, highlight: thisWeek, demoWeek: 7 } },
-    { label: "A gap where a week was hidden", props: { trend: withGap, highlight: thisWeek } },
-    { label: "Three weeks in, the pilot", props: { trend: trendFor(COHORTS.pilot), highlight: presetRange("this-week", COHORTS.pilot) } },
+    { label: "Filling the height it is given", props: { trend: demo, height: "fill" } },
+    { label: "A week picked — hover", props: { trend: demo, height: 240, demoWeek: 7 } },
+    { label: "A gap where a week was hidden", props: { trend: withGap } },
+    { label: "Three weeks in, the pilot", props: { trend: trendFor(COHORTS.pilot) } },
     { label: "Hidden — below the minimum, empty", props: { trend: trendFor(COHORTS.small) } },
     { label: "Half a year — a long run", props: { trend: longRun } },
   ],

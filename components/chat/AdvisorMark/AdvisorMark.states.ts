@@ -6,7 +6,7 @@ export const advisorMarkStates = defineComponentStates({
   name: "AdvisorMark",
   group: "primitives",
   status: "draft",
-  flows: ["onboarding"],
+  flows: ["execengine-mvp", "admin-mvp"],
   description:
     "ExecEngine's mark in the conversation, chosen on 2026-09-24: a centre with six points gathered around it. Drawn in currentColor; always decorative.",
   component: AdvisorMark,

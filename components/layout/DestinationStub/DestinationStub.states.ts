@@ -7,7 +7,7 @@ export const destinationStubStates = defineComponentStates({
   group: "layout",
   feature: "Prototype only",
   status: "draft",
-  flows: ["plan", "playbook", "daily-briefing"],
+  flows: [],
   description:
     "A signed-in destination a later sprint designs. A heading and one line, so the navigation is reviewed against pages that look intentional, without committing that sprint to a layout.",
   component: DestinationStub,

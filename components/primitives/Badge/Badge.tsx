@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { STATUS_LABELS, archivedLabel, type Status } from "@/lib/manifest";
 
-/** `when` is a date or time in sentence case ("Oct 6", "This week"). */
+/** `when` is a date or time in sentence case. */
 export type BadgeTone = "neutral" | "when" | Status;
 
 export interface BadgeProps {
@@ -15,7 +15,7 @@ export interface BadgeProps {
   className?: string;
 }
 
-/** Small status or metadata label. Colour is never the only cue — the word is
+/** Small status or metadata label. Color is never the only cue — the word is
  *  always present — so status stays legible when the palette changes. */
 export function Badge({ tone = "neutral", children, srPrefix, icon, className }: BadgeProps) {
   const classes = ["badge", `badge--${tone}`, className].filter(Boolean).join(" ");

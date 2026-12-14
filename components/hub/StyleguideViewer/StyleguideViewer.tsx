@@ -5,6 +5,7 @@ import { getHubPage } from "@/lib/hub-pages";
 import { AppIconGuide } from "./AppIconGuide";
 import { IconGuide } from "./IconGuide";
 import { PageRecipe } from "./PageRecipe";
+import { TapOverview } from "./TapOverview";
 import { Specimens } from "./Specimens";
 import { StyleguideSections } from "./StyleguideSections";
 import { TypeLab, type TypeLabRole } from "./TypeLab";
@@ -40,7 +41,7 @@ function TokenRow({ token, children }: { token: Token; children?: React.ReactNod
   );
 }
 
-/** The main brand colours, by role. Each points at a palette name in tokens.css. */
+/** The main brand colors, by role. Each points at a palette name in tokens.css. */
 const BRAND_GROUPS: {
   title: string;
   role: string;
@@ -76,7 +77,7 @@ const BRAND_GROUPS: {
   },
 ];
 
-/** The semantic colour tokens, grouped by the job they do. First match wins. */
+/** The semantic color tokens, grouped by the job they do. First match wins. */
 const ROLE_GROUPS: { title: string; note: string; prefixes: string[]; kind?: "samples" }[] = [
   {
     title: "Surfaces",
@@ -145,7 +146,7 @@ function landsOn(name: string, tokens: Map<string, Token>): string {
   const step = resolve(name, tokens);
   if (!step) return "";
   if (VAR_REFERENCE.test(step.value)) return step.value;
-  // A halo is its bright colour softened towards white.
+  // A halo is its bright color softened towards white.
   const mixed = /^color-mix\(in srgb, var\((--[\w-]+)\) (\d+)%/.exec(step.value);
   if (mixed) {
     const base = resolve(mixed[1], tokens);
@@ -407,7 +408,7 @@ const SCALES: { key: string; title: string; role: string }[] = [
 
 const STEPS = [100, 200, 300, 400, 500, 600, 700, 800, 900];
 
-/** The semantic colour tokens that resolve to each token, through any aliases. */
+/** The semantic color tokens that resolve to each token, through any aliases. */
 function colourUses(tokens: Token[]): Map<string, string[]> {
   const values = new Map(tokens.map((token) => [token.name, token.value]));
   const uses = new Map<string, string[]>();
@@ -546,7 +547,7 @@ function typeLabRoles(tokens: Map<string, Token>): TypeLabRole[] {
 
 export function StyleguideViewer() {
   // The greyscale block at the foot of tokens.css restates some tokens for
-  // when colour is off; the page shows each token once, as first declared.
+  // when color is off; the page shows each token once, as first declared.
   const allTokens = readTokens().filter(
     (token, index, list) => list.findIndex((other) => other.name === token.name) === index
   );
@@ -841,7 +842,7 @@ export function StyleguideViewer() {
           id: "buttons",
           label: "Buttons",
           group: "Components",
-          description: "Every button variant and state, rendered from the real component.",
+          description: "Everything she can tap, one row per family, then every button variant and state. All rendered from the real components: a control on a screen that matches none of these rows is drawn by hand there.",
           actions: (
             <TextLink href={getHubPage("components").href} tone="standalone">
                 Every component in the catalogue
@@ -849,10 +850,15 @@ export function StyleguideViewer() {
           ),
           source: "components/primitives/Button",
           content: (
+          <>
+          <div className="styleguide-layout__card">
+            <TapOverview />
+          </div>
           <div className="styleguide-layout__card">
             <Specimens id="button" />
             <Specimens id="textlink" />
           </div>
+          </>
           ),
         },
         {

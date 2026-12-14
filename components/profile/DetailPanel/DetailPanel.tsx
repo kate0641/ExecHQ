@@ -11,7 +11,6 @@ export interface DetailPanelProps {
   lead?: ReactNode;
   /** Shows a close button: in a sheet. The web pane has none. */
   onClose?: () => void;
-  closeLabel?: string;
   children?: ReactNode;
   className?: string;
 }
@@ -26,7 +25,6 @@ export function DetailPanel({
   headingId,
   lead,
   onClose,
-  closeLabel = "Close",
   children,
   className,
 }: DetailPanelProps) {
@@ -37,7 +35,7 @@ export function DetailPanel({
           {heading}
         </h2>
         {onClose ? (
-          <Button variant="ghost" size="sm" onClick={onClose} aria-label={closeLabel} className="detail-panel__close">
+          <Button variant="ghost" size="sm" onClick={onClose} aria-label="Close" className="detail-panel__close">
             <Icon name="close" size={16} />
           </Button>
         ) : null}

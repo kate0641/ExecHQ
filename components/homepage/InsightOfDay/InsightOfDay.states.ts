@@ -19,7 +19,7 @@ export const insightOfDayStates = defineComponentStates({
   status: "draft",
   flows: ["execengine-mvp"],
   description:
-    "The insight of the day on Home, as a light card beside Your Next Moves rather than a dark band: a tile for what it is (a read, a podcast or a talk), the quote cut to two lines (four on the phone, where it takes the full width), where it is from, why it fits her in a green box as on the Insights cards, and Read it, Listen or Watch at the bottom right, opening it in a new tab. View more insights stays under the card, on the page.",
+    "The insight of the day on Home, on navy: the lightbulb in the nav's dawn disc over the label, the quote as the yellow headline (never cut), where it is from in white, Read it, Listen or Watch as the one yellow button (opening it in a new tab), and why it fits her under a hairline. Stacked and centred on the phone and tablet, where it sits inset in Home's navy top under the greeting; wide on the desktop, a navy card with Why it fits in its own column. View more insights stays under it, on the page.",
   component: InsightOfDay,
   notApplicable: {
     disabled: "There is always something to open.",
@@ -30,6 +30,8 @@ export const insightOfDayStates = defineComponentStates({
   },
   variants: [
     { label: "Default — a read", props: read },
+    { label: "Wide — the desktop, Why it fits in its own column", props: { ...read, layout: "wide" as const } },
+    { label: "Inset — inside Home's navy top on the phone", description: "No surface of its own: the navy block around it carries the colour.", props: { ...read, inset: true } },
     {
       label: "A podcast, with its length",
       props: {
@@ -55,7 +57,7 @@ export const insightOfDayStates = defineComponentStates({
       },
     },
     {
-      label: "Long text — the quote stops at two lines",
+      label: "Long text — the whole quote, never cut",
       props: {
         ...read,
         quote:

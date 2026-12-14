@@ -15,7 +15,7 @@ export const entryLinkStates = defineComponentStates({
   name: "EntryLink",
   group: "navigation",
   status: "draft",
-  flows: ["homepage"],
+  flows: ["execengine-mvp"],
   description:
     "A way from the homepage to another destination that says what’s there: what it is, the one thing it leads to, and why it matters. Homepage Concept 1 uses it for the plan, a draft to pick up, and today’s Briefing.",
   component: EntryLink,
