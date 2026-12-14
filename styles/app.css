@@ -10463,21 +10463,15 @@ ul.card-carousel__track {
 }
 
 /* What ExecEngine does with the card, under its heading. */
+/* Core Strengths: her strengths as words in one line (13 Dec), not chips: nothing here is tapped. */
+.who-box__strengths {
+  margin: 0;
+}
+
 .who-box__sub {
   margin: 0 0 var(--space-2xs);
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
-}
-
-ul.who-box__bullets {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  margin: 0;
-  padding-inline-start: var(--space-md);
-  list-style: disc;
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
 }
 
 /* Leadership Impact as proof points: the figure large, what it was, the strength it proves. */
@@ -18952,7 +18946,7 @@ body > .success-toast--fly {
 /* Core Strengths are hers: tags filled in her color, no edge. */
 
 /* Lists and notes in the cards on the type roles. */
-.eric-presence--mvp :is(ul.who-box__bullets, .who-box__proof) {
+.eric-presence--mvp :is(.who-box__strengths, .who-box__proof) {
   font-family: var(--type-body-sm-font);
   font-size: var(--type-body-sm-size);
   line-height: var(--type-body-sm-leading);

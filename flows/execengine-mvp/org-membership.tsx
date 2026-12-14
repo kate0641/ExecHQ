@@ -77,9 +77,6 @@ export function JoinOrg({ today, onJoined, onCancel, className }: { today: strin
             error={missing ? ORG_COPY.missing : undefined}
           />
           <div className="who-box__actions">
-            <Button type="submit" size="sm">
-              {ORG_COPY.joinButton}
-            </Button>
             <Button
               type="button"
               variant="ghost"
@@ -92,6 +89,9 @@ export function JoinOrg({ today, onJoined, onCancel, className }: { today: strin
               }}
             >
               {ORG_COPY.cancel}
+            </Button>
+            <Button type="submit" size="sm">
+              {ORG_COPY.joinButton}
             </Button>
           </div>
         </form>

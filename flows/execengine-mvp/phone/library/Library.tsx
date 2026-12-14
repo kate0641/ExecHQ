@@ -323,9 +323,6 @@ function RenameOwn({ own }: { own: OwnItem }) {
         error={tried && !name.trim() ? LIB_COPY.renameMissing : undefined}
       />
       <div className="who-box__actions">
-        <Button type="submit" size="sm">
-          {LIB_COPY.renameSave}
-        </Button>
         <Button
           type="button"
           variant="ghost"
@@ -337,6 +334,9 @@ function RenameOwn({ own }: { own: OwnItem }) {
           }}
         >
           {LIB_COPY.renameCancel}
+        </Button>
+        <Button type="submit" size="sm">
+          {LIB_COPY.renameSave}
         </Button>
       </div>
     </form>

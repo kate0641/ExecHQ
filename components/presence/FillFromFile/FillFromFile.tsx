@@ -12,10 +12,11 @@ import { TextLink } from "@/components/primitives/TextLink";
  */
 export type FillFromFileStatus = "empty" | "reading" | "filled" | "updating";
 
-/** One of her files, as the Content Library keeps it: its name and where it opens there. */
+/** One of her files, as the Content Library keeps it: its name and where it opens there. Without
+ *  `href` the name is plain words (onboarding: a link would take her out of the flow). */
 export interface FillFromFileItem {
   name: string;
-  href: string;
+  href?: string;
 }
 
 export interface FillFromFileProps {
@@ -149,7 +150,7 @@ export function FillFromFile({ status, files = [], readFrom = "", onChoose, onUp
             {files.map((file, i) => (
               <li key={file.name} className="fill-file__file">
                 <Icon name={isImage(file.name) ? "image" : "document"} size={16} />
-                {status === "updating" ? (
+                {status === "updating" || !file.href ? (
                   <span className="fill-file__name">{file.name}</span>
                 ) : (
                   <TextLink href={file.href} srSuffix={labels.inLibrary}>

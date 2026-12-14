@@ -15,10 +15,9 @@ import { AGENT_QUESTIONS } from "./deeper-questions";
 import { LiteSteps } from "./LiteSteps";
 import { POSITIONING_MOMENT_MS, PositioningMoment } from "./PositioningMoment";
 import { readFor, sharpenedFor } from "./north-read";
-import { profileFileId, saveProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
+import { saveProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
 import { ONBOARDING_VOICE, filesPhrase } from "@/mock/eric";
 import { FillFromFile, type FillFromFileStatus } from "@/components/presence/FillFromFile";
-import { sectionHref } from "@/flows/execengine-mvp/sections";
 import { Disc } from "@/components/primitives/Disc";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
@@ -775,7 +774,7 @@ export function NorthStar({
     <div className="north__question north__resume" style={{ "--i": 1 } as CSSProperties}>
       <FillFromFile
         status={fillStatus}
-        files={(draftFiles ?? files).map((name) => ({ name, href: `${sectionHref("library")}&show=own&open=${profileFileId(name)}` }))}
+        files={(draftFiles ?? files).map((name) => ({ name }))}
         readFrom={filesPhrase(draftFiles ?? files)}
         onChoose={chooseFile}
         onUpdate={() => setDraftFiles([...files])}

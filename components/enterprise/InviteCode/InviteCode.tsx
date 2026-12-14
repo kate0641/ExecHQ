@@ -102,6 +102,9 @@ export function InviteCode({
           </p>
           <p className="invite-code__ask-body">{asking === "regenerate" ? C.regenerateBody : C.closeBody}</p>
           <div className="invite-code__actions">
+            <Button variant="ghost" size="sm" onClick={() => setAsking(null)}>
+              {C.cancel}
+            </Button>
             <Button
               variant={asking === "close" ? "danger" : "primary"}
               size="sm"
@@ -113,9 +116,6 @@ export function InviteCode({
               }}
             >
               {asking === "regenerate" ? C.regenerateConfirm : C.closeConfirm}
-            </Button>
-            <Button variant="ghost" size="sm" onClick={() => setAsking(null)}>
-              {C.cancel}
             </Button>
           </div>
         </div>

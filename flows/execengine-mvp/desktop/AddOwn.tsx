@@ -135,10 +135,10 @@ export function AddOwn({ today, onAdd, onCancel }: { today: string; onAdd: (item
       </p>
 
       <div className="add-own__actions">
-        <Button type="submit">{C.save}</Button>
         <Button variant="ghost" onClick={onCancel}>
           {C.cancel}
         </Button>
+        <Button type="submit">{C.save}</Button>
       </div>
     </form>
   );

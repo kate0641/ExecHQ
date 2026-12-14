@@ -218,11 +218,11 @@ export function BackupEmail({
             }}
           />
           <div className="eprof__actions">
-            <Button type="submit" size="sm">
-              {C.save}
-            </Button>
             <Button variant="ghost" size="sm" onClick={() => close("")}>
               {C.cancel}
+            </Button>
+            <Button type="submit" size="sm">
+              {C.save}
             </Button>
           </div>
           {backup ? (

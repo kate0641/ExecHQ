@@ -117,8 +117,6 @@
   --color-border-her-band: var(--brand-green-400);
   /* The Why it fits callout: blue and dark words on a light surface, yellow and
      white on navy. Only the callout; lime stays for her own things (Core Strengths and the rest). */
-  --color-callout-surface: var(--brand-blue-100);
-  --color-callout-border: var(--brand-blue-400);
   --color-callout-label: var(--color-text-label);
   --color-callout-text: var(--color-text-primary);
   --color-callout-label-on-inverse: var(--color-headline-on-inverse);
@@ -127,7 +125,6 @@
   --gradient-horizon: linear-gradient(90deg, var(--brand-blue-200), var(--brand-orange-300) 55%, var(--brand-yellow-200));
   --horizon-line-height: calc(var(--border-width-thin) * 4);
   --color-surface-for-her: var(--brand-blue-200);
-  --color-text-on-for-her: var(--brand-blue-800);
   --color-border-on-for-her: var(--brand-blue-300);
   --color-chart-line: var(--brand-blue-800);
   --color-chart-grid: var(--brand-stone-250);
@@ -144,8 +141,6 @@
   --color-trend-picked-base: var(--brand-blue-300);
   --color-headline-on-inverse: var(--color-accent-on-inverse);
   --color-eyebrow-on-inverse: var(--brand-blue-200);
-  --number-circle-fill-on-inverse: var(--color-accent-on-inverse);
-  --number-circle-ink-on-inverse: var(--brand-blue-800);
   --color-divider-on-inverse: var(--brand-blue-400);
   --color-section-title-on-inverse: var(--brand-blue-200);
   --light-text-primary: var(--color-text-primary);
@@ -189,13 +184,9 @@
   --color-text-on-action-secondary: var(--brand-blue-800);
 
   --color-action-strong: var(--brand-blue-800);
-  --color-action-strong-hover: var(--brand-blue-700);
-  --color-action-strong-active: var(--brand-blue-900);
-  --color-text-on-action-strong: var(--brand-blue-100);
 
   --color-nav-current: var(--brand-yellow-400);
   --color-nav-current-icon: var(--brand-blue-800);
-  --color-nav-dot: var(--brand-orange-500);
   --color-wash-start: var(--brand-blue-200);
   --color-wash-mid: var(--brand-blue-100);
   --color-wash-end: var(--brand-green-100);
@@ -297,7 +288,6 @@
   --color-logo-exec: var(--brand-yellow-700);
   --color-logo-engine: var(--brand-blue-800);
   --color-code-digit: var(--brand-blue-800);
-  --color-headline-on-navy-quiet: var(--brand-green-200);
   --color-surface-quiet-on-inverse: var(--brand-blue-900);
   --color-logo-exec-on-inverse: var(--brand-yellow-400);
   --color-logo-engine-on-inverse: var(--brand-blue-200);
@@ -327,7 +317,6 @@
   --color-start-pulse-on-inverse-end: color-mix(in srgb, var(--color-text-inverse) 0%, transparent);
   /* The north star map on the dark header: two dots and the line between them. */
   --color-map-dot: var(--color-accent-on-inverse);
-  --color-map-line: var(--color-accent-on-inverse);
   --color-map-track: var(--color-text-inverse-muted);
   --color-map-pulse: color-mix(in srgb, var(--color-accent-on-inverse) 60%, transparent);
 
@@ -352,7 +341,6 @@
   /* A win to add: the brand green of SuccessToast's bar, white on it. */
   --color-note-win-surface: var(--color-toast-success-surface);
   --color-note-win-border: var(--color-toast-success-surface);
-  --color-note-win-icon: var(--color-toast-success-text);
 
   /* SuccessToast: the green bar at the top of the screen when something has been kept. White on
      green-700 is 6:1. */
@@ -555,12 +543,7 @@
   --pill-padding-inline: var(--space-md);        /* 16px */
   --space-between-pills: var(--space-xs);        /* 8px, across and down */
   --color-selected: var(--brand-blue-800);
-  --color-selected-hover: var(--brand-blue-700);
   --color-text-on-selected: var(--brand-blue-100);
-  --color-segmented-track: var(--color-surface-sunken);  /* the track behind segments */
-  --color-pill-edge-on-inverse: var(--brand-blue-300);
-  --color-selected-on-inverse: var(--brand-white);
-  --color-text-on-selected-inverse: var(--brand-blue-800);
   --icon-button-size: var(--button-target);      /* 44px, round */
   --icon-button-size-in-field: var(--space-xl);  /* 32px, inside a field */
 

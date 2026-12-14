@@ -77,10 +77,10 @@ function YouEdit({
         }}
       />
       <div className="sponsor-profile__edit-actions">
-        <Button type="submit">{C.you.save}</Button>
         <Button type="button" variant="ghost" onClick={onCancel}>
           {C.you.cancel}
         </Button>
+        <Button type="submit">{C.you.save}</Button>
       </div>
     </form>
   );

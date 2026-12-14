@@ -619,14 +619,9 @@ function PresenceTabInner({
       onEdit={() => edit(id)}
     >
       {id === "strengths" ? (
-        // Words, not chips: nothing here is tapped (Edit changes them), so they read as a list.
-        <ul className="who-box__bullets list-gap--text">
-          {who.strengths.map((s) => (
-            <li key={s}>
-              {s}
-            </li>
-          ))}
-        </ul>
+        // Words in a line, not chips: nothing here is tapped (Edit changes them). Removable skill
+        // pills (LinkedIn-style) are noted for Kate as a future library component.
+        <p className="who-box__strengths">{who.strengths.join(" · ")}</p>
       ) : id === "impact" ? (
         <ul className="who-box__proofs">
           {who.impact.map((item) => {
@@ -853,11 +848,11 @@ function PresenceTabInner({
                   )
                 ) : null}
                 <div className="who-box__actions">
-                  <Button type="submit" variant="primary" size={asPage ? undefined : "sm"}>
-                    {L.save}
-                  </Button>
                   <Button type="button" variant="ghost" size={asPage ? undefined : "sm"} onClick={() => stopUpdating(false)}>
                     {L.cancel}
+                  </Button>
+                  <Button type="submit" variant="primary" size={asPage ? undefined : "sm"}>
+                    {L.save}
                   </Button>
                 </div>
               </form>
