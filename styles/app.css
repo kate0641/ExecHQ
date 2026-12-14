@@ -16955,25 +16955,25 @@ ul.ewr-tiles {
   block-size: 100%;
 }
 
-/* What you put out there, on the web: the admin dashboard's figure row (Getting started), not boxed
-   tiles: six across, divided by hairlines, the number in the figure type over its name (14 Dec). */
+/* What you put out there, on the web: six cards across, in the band card's light blue (14 Dec; part
+   of the band sweep, and an exception to light blue being retired for cards); the number in the
+   figure type over its name. */
 [data-viewport="web"] ul.ewr-tiles:not(:where([data-viewport="mobile"] *)) {
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0;
+  gap: var(--space-sm);
+}
+
+/* The section takes the pop-up's full width; the two-line names no longer push it out. */
+[data-viewport="web"] .ewr__made:not(:where([data-viewport="mobile"] *)) {
+  align-self: stretch;
 }
 
 [data-viewport="web"] .ewr-tiles__tile:not(:where([data-viewport="mobile"] *)) {
   gap: var(--space-3xs);
-  padding: 0 var(--space-lg);
+  padding: var(--space-feature-padding);
   border: 0;
-  border-inline-start: var(--border-width-thin) solid var(--color-border);
-  border-radius: 0;
-  background: none;
-}
-
-[data-viewport="web"] .ewr-tiles__tile:first-child:not(:where([data-viewport="mobile"] *)) {
-  padding-inline-start: 0;
-  border-inline-start: 0;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface-band);
 }
 
 [data-viewport="web"] .ewr-tiles__tile > .icon:not(:where([data-viewport="mobile"] *)) {
@@ -16987,7 +16987,10 @@ ul.ewr-tiles {
   font-weight: var(--type-figure-weight);
 }
 
+/* Every name on two lines, a word to a line, so the six read alike at any width (14 Dec).
+   The names are two words each; a longer one would take a line per word. */
 [data-viewport="web"] .ewr-tiles__label:not(:where([data-viewport="mobile"] *)) {
+  max-inline-size: min-content;
   font-size: var(--type-body-sm-size);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-snug);
