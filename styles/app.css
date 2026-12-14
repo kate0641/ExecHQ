@@ -669,6 +669,11 @@ button.link {
   font-variant-numeric: tabular-nums;
 }
 
+/* In the large disc the figure is the large figure size: the week's total (14 Dec). */
+.disc--lg.disc--figure {
+  font-size: var(--type-figure-size-lg);
+}
+
 .disc--count {
   inline-size: var(--space-lg);
   block-size: var(--space-lg);
@@ -16482,15 +16487,6 @@ ul.epres__file-links {
   margin: 0;
 }
 
-.ewr__hero-value {
-  grid-row: span 2;
-  font-family: var(--font-display);
-  font-size: var(--text-4xl);
-  font-weight: var(--weight-bold);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
 .ewr__hero-label {
   font-family: var(--font-display);
   font-size: var(--text-lg);
@@ -18714,13 +18710,7 @@ body > .success-toast--fly {
   gap: var(--space-md);
 }
 
-/* The figure type at its large size (the plan track's stage number), so it leads its words (14 Dec). */
-.ewr__total-card .ewr__hero-value {
-  font-family: var(--type-figure-font);
-  font-size: var(--type-figure-size-lg);
-  font-weight: var(--type-figure-weight);
-  line-height: 1;
-}
+
 
 .ewr__total-card .ewr__hero-words {
   display: flex;

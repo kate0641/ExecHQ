@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
+import { Disc } from "@/components/primitives/Disc";
 
 export interface ChartPoint {
   /** In full, for the readout and the table: "Thu 3 Dec". */
@@ -54,7 +55,7 @@ export function ColumnChart({ heading, headingId, lead, points, readout, table, 
       {total ? (
         <div className="ehome-done__item ewr__post-card ewr__total-card">
           <p className="ewr__hero">
-            <span className="ewr__hero-value">{total.value}</span>
+            <Disc tone="secondary" size="lg" count={Number(total.value)} />
             <span className="ewr__hero-words">
               <span className="ewr__hero-label">{total.label}</span>
               {total.sub ? <span className="ewr__hero-sub">{total.sub}</span> : null}
