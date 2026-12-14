@@ -194,11 +194,6 @@
 
   --color-ring-done: var(--brand-blue-800);
   --color-ring-track: var(--brand-stone-200);
-  --color-ring-complete-core: var(--brand-yellow-300);
-  --color-ring-complete-mid: var(--brand-orange-300);
-  --color-ring-complete-edge: var(--brand-blue-200);
-  --color-ring-complete-deep: var(--brand-blue-300);
-  --color-ring-complete-light: var(--brand-white);
 
   /* The top of Home on navy: the insight is the yellow headline, every other word white. */
   --color-insight-surface: var(--color-surface-inverse);
@@ -224,35 +219,7 @@
 
   --color-sky-heart-light: var(--brand-yellow-200);
   --color-sky-heart-warm: var(--brand-orange-300);
-  --color-sky-day-heart: var(--brand-yellow-400);
-  --color-sky-day-ring: var(--brand-yellow-300);
   --color-sky-dawn: var(--brand-blue-200);
-  --color-sky-day: var(--brand-blue-300);  /* deeper than dawn */
-  --color-sky-dusk: var(--brand-blue-300);
-  --color-sky-dusk-heart: var(--brand-orange-400);
-  --color-sky-dusk-ring: var(--brand-orange-300);
-  --color-sky-dusk-outer: var(--brand-blue-600);
-  --color-sky-dusk-edge-top: var(--brand-blue-500);
-  --color-sky-day-top-core: var(--brand-yellow-300);  /* a golden centre */
-  --color-sky-day-top-ring: var(--brand-green-300);
-  --color-sky-dusk-top-core: var(--brand-orange-200);
-  --color-sky-dusk-top-ring: var(--brand-orange-300);
-  --color-sky-night-top-core: var(--brand-blue-900);
-  --color-sky-night-top-ring: var(--brand-blue-800);
-  --color-sky-night-top: var(--brand-blue-900);
-  --color-sky-night: var(--brand-blue-800);
-  --color-sky-night-low: var(--brand-blue-700);
-  --color-sky-night-glow: var(--brand-blue-600);
-  --color-sky-night-spark: var(--brand-blue-500);
-  --color-sky-night-horizon: var(--brand-green-300);
-  --color-sky-night-edge: var(--brand-blue-500);
-  --color-sky-night-fade-end: var(--brand-green-100);
-  --color-sky-panel-dusk: var(--brand-blue-700);
-  --color-sky-panel-dusk-deep: var(--brand-blue-800);
-  --color-sky-panel-dusk-mid: var(--brand-blue-600);
-  --color-sky-panel-dusk-heart: var(--brand-orange-200);
-  --color-sky-panel-dusk-ring: var(--brand-orange-300);
-  --color-sky-panel-night-horizon: var(--brand-green-600);
 
   --color-danger: var(--brand-orange-700);
   --color-danger-hover: var(--brand-orange-800);

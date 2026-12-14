@@ -10,7 +10,7 @@ import { Sheet } from "@/components/layout/Sheet";
 import { AccountPicker } from "@/components/login/AccountPicker";
 import { ProviderButtons } from "@/components/login/ProviderButtons";
 import { DetailPanel } from "@/components/profile/DetailPanel";
-import { GuidePage, type SkyGlow } from "@/components/onboarding/GuidePage";
+import { GuidePage } from "@/components/onboarding/GuidePage";
 import { Notice } from "@/components/onboarding/Notice";
 import { Button } from "@/components/primitives/Button";
 import {
@@ -88,13 +88,7 @@ const PAGES: Page[] = [
   { id: "north", label: "Positioning Statement", step: "direction" },
 ];
 
-type Frame = Pick<ComponentProps<typeof GuidePage>, "headingId" | "part" | "file" | "sky" | "glow">;
-
-/** The sky's glow moves round the panel from one page to the next. */
-const GLOW_FOR: Partial<Record<PageId, SkyGlow>> = {
-  account: "top-right",
-  verify: "bottom-right",
-};
+type Frame = Pick<ComponentProps<typeof GuidePage>, "headingId" | "part" | "file">;
 
 
 const STEP_NAV = PAGES.filter((page) => !page.offBar).map((page) => ({ id: page.id, label: page.label }));
@@ -187,7 +181,7 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
   }, [pageId, headingId]);
 
   function frame(): Frame {
-    return { headingId, sky: true, glow: GLOW_FOR[pageId] };
+    return { headingId };
   }
 
   switch (pageId) {

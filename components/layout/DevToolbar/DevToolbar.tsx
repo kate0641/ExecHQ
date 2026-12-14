@@ -12,7 +12,7 @@ import {
   type RefObject,
 } from "react";
 import { ColorSwitch } from "@/components/hub/ColorSwitch";
-import { SkyPicker, SnapshotPicker } from "@/components/hub/SnapshotPicker";
+import { SnapshotPicker } from "@/components/hub/SnapshotPicker";
 import { CohortPicker } from "@/components/hub/CohortPicker";
 import { ViewportToggle } from "@/components/hub/ViewportToggle";
 import { Icon } from "@/components/primitives/Icon";
@@ -275,8 +275,6 @@ export function DevToolbar({ hubOpen, onToggleHub, hubTriggerRef }: DevToolbarPr
 
         {/* Signed-in pages only; renders nothing elsewhere. */}
         <SnapshotPicker />
-        {/* Pages that draw a sky only: Home, onboarding and the Plan. */}
-        <SkyPicker />
         {/* Enterprise pages only. */}
         <CohortPicker />
 
