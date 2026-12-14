@@ -621,7 +621,7 @@ button.link {
 /* --- Badge --- */
 
 /* Disc: the gradient circle. Primary (dawn, 40) for a section of the app; secondary (day sky, 32)
-   for a kind of item; the count (day sky, 24, a 12 number) after a heading, as a note. */
+   for a kind of item; extra small (24) to lead a line of small text; the count (day sky, 24, a 12 number) after a heading, as a note. */
 .disc {
   display: inline-grid;
   flex: none;
@@ -642,6 +642,12 @@ button.link {
 .disc--sm {
   inline-size: var(--icon-secondary-size);
   block-size: var(--icon-secondary-size);
+}
+
+/* Extra small: the count's 24 circle with a 14 icon, to lead a line of small text. */
+.disc--xs {
+  inline-size: var(--space-lg);
+  block-size: var(--space-lg);
 }
 
 .disc--primary {
