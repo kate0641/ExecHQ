@@ -1110,21 +1110,21 @@ button.link {
 
 /* Strip: the title in a slim navy strip over a white body (Presence's Who you are, 13 Dec).
    Title on the Subheading role in yellow; 16 all round so the strip stays slim. */
-.panel--strip {
+.panel:is(.panel--strip, .panel--band) {
   gap: 0;
   padding: 0;
   overflow: hidden;
   border-radius: var(--radius-card);
 }
 
-.panel--strip > .panel__head {
+.panel:is(.panel--strip, .panel--band) > .panel__head {
   padding: var(--space-xs) var(--space-card-padding);
   min-block-size: calc(var(--space-lg) + var(--space-card-padding) * 2);
   box-sizing: border-box;
   background-color: var(--color-surface-inverse);
 }
 
-.panel--strip .panel__title {
+.panel:is(.panel--strip, .panel--band) .panel__title {
   font-family: var(--type-subheading-font);
   font-size: var(--type-subheading-size);
   font-weight: var(--type-subheading-weight);
@@ -1133,47 +1133,22 @@ button.link {
   color: var(--color-headline-on-inverse);
 }
 
-.panel--strip > .panel__body {
+.panel:is(.panel--strip, .panel--band) > .panel__body {
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
   padding: var(--space-card-padding);
 }
 
-/* Band: the title on the Subheading role (as the navy strip's), with its icon at the left, in a light-blue band across the top of a
-   white card (14 Dec): a note from ExecEngine. The only light blue a card may carry; the card
-   itself stays white. */
-.panel--band {
-  gap: 0;
-  padding: 0;
-  overflow: hidden;
-  border-radius: var(--radius-card);
-}
-
-.panel--band > .panel__head {
-  justify-content: flex-start;
-  padding: var(--space-sm) var(--space-card-padding);
+/* Band: the strip exactly, in light blue (14 Dec): the same slim head, title role, padding and
+   body, with the light-blue band and the title in ink. A note from ExecEngine, such as Week in
+   review's. The only light blue a card may carry; the card itself stays white. */
+.panel.panel--band > .panel__head {
   background-color: var(--color-surface-band);
 }
 
-.panel--band .panel__title {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2xs);
-  font-family: var(--type-subheading-font);
-  font-size: var(--type-subheading-size);
-  font-weight: var(--type-subheading-weight);
-  line-height: var(--type-subheading-leading);
-  letter-spacing: var(--type-subheading-tracking);
+.panel.panel--band .panel__title {
   color: var(--color-text-primary);
-}
-
-.panel--band > .panel__body {
-  display: flex;
-  flex: 1 0 auto;
-  flex-direction: column;
-  gap: var(--space-xs);
-  padding: var(--space-feature-padding);
 }
 
 /* A text link on navy reads in the light text. */
@@ -16814,6 +16789,10 @@ ul.ewr-tiles {
 .ewr__note-go {
   align-self: flex-end;
   margin-block-start: calc(var(--space-copy-action) - var(--space-xs));
+}
+
+.ewr__note > .panel__body {
+  flex: 1 0 auto;
 }
 
 .ewr__note .panel__body > p {

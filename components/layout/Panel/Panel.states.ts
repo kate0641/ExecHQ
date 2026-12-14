@@ -36,10 +36,9 @@ export const panelStates = defineComponentStates({
     },
     {
       label: "Band, a note from ExecEngine",
-      description: "The title on the Subheading role, with its icon at the left,, in a light-blue band across the top of a white card. Week in review's Your progress and One idea for the week ahead.",
+      description: "The navy strip exactly, in light blue with the title in ink: a note from ExecEngine. Week in review's Your progress and One idea for the week ahead.",
       props: {
         tone: "band",
-        icon: "star",
         title: "Your progress",
         headingLevel: 3,
         children: "A quieter week out loud, and a useful one underneath.",
