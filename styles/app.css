@@ -18706,21 +18706,36 @@ body > .success-toast--fly {
    below: the number in the figure type, what it counts beside it. */
 .ewr__total-card .ewr__hero {
   display: flex;
-  /* The caption's last line sits on the number's baseline (14 Dec). */
-  align-items: last baseline;
+  /* The number centred on its two lines of words (14 Dec). */
+  align-items: center;
   gap: var(--space-md);
 }
 
-/* The figure size the row of numbers in What you put out there uses (14 Dec). */
+/* The figure type, a step up from the row of numbers above so it leads its words (14 Dec). */
 .ewr__total-card .ewr__hero-value {
   font-family: var(--type-figure-font);
-  font-size: var(--type-figure-size);
+  font-size: var(--text-2xl);
   font-weight: var(--type-figure-weight);
+  line-height: 1;
 }
 
 .ewr__total-card .ewr__hero-words {
   display: flex;
   flex-direction: column;
+}
+
+/* What it counts on the Subheading role; the line under it as the chart's own caption. */
+.ewr__total-card .ewr__hero-label {
+  font-family: var(--type-subheading-font);
+  font-size: var(--type-subheading-size);
+  font-weight: var(--type-subheading-weight);
+  line-height: var(--type-subheading-leading);
+}
+
+.ewr__total-card .ewr__hero-sub {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
 }
 
 /* Desktop top (14 Dec): the title and dates on the left, Download, Copy and Share at the right
