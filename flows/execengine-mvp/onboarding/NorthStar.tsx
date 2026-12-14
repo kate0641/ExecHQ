@@ -177,9 +177,13 @@ function stretchTrail(width: number) {
 
 /** The intro's trail map: a one-off illustration by design (approved 13 Dec), not a library
  *  component. Its pin and goal are the library's Disc; the dotted path is artwork for this screen. */
-function TrailMap({ stage }: { stage: Stage }) {
+function TrailMap({ stage, done = false }: { stage: Stage; done?: boolean }) {
   const mask = `trail-map-${useId().replace(/:/g, "")}`;
   const ref = useRef<SVGSVGElement>(null);
+  const walked = useRef<SVGPathElement>(null);
+  // How far along the trail each stop sits, as a share of its length: the web fills the trail
+  // solid up to her stop (14 Dec).
+  const [stops, setStops] = useState<[number, number]>([0.33, 0.66]);
   const [drawn, setDrawn] = useState(TRAIL_W);
   useEffect(() => {
     const svg = ref.current;
@@ -194,14 +198,61 @@ function TrailMap({ stage }: { stage: Stage }) {
     return () => watch.disconnect();
   }, []);
   const { d, height, start, end } = stretchTrail(drawn);
+  // The stops are the trail's two turning points: the crest and the far side of the dip.
+  const pairs = (d.match(/-?\d+(\.\d+)?/g) ?? []).map(Number);
+  const stopAt = (k: number) => ({ x: pairs[k * 2], y: pairs[k * 2 + 1] });
+  const stopA = stopAt(3);
+  const stopB = stopAt(5);
+  useEffect(() => {
+    const path = walked.current;
+    if (!path || typeof path.getTotalLength !== "function") return;
+    const total = path.getTotalLength();
+    if (!total) return;
+    // The share of the length nearest each stop, found by walking the path.
+    const near = (p: { x: number; y: number }) => {
+      let best = 0, gap = Infinity;
+      for (let i = 0; i <= 400; i++) {
+        const q = path.getPointAtLength((total * i) / 400);
+        const g = (q.x - p.x) ** 2 + (q.y - p.y) ** 2;
+        if (g < gap) { gap = g; best = i / 400; }
+      }
+      return best;
+    };
+    setStops([near(stopA), near(stopB)]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [d]);
+  const reached = done ? 1 : stage === "go" ? stops[1] : stage === "now" ? stops[0] : 0;
+  const before = stage === "go" ? stops[0] : stage === "now" ? 0 : 0;
   return (
-    <svg ref={ref} className={`trail-map trail-map--${stage}`} viewBox={`0 0 ${drawn} ${height}`} aria-hidden="true">
+    <svg
+      ref={ref}
+      className={`trail-map trail-map--${stage}${done ? " trail-map--done" : ""}`}
+      viewBox={`0 0 ${drawn} ${height}`}
+      aria-hidden="true"
+      style={{ "--trail-reached": reached, "--trail-before": before } as React.CSSProperties}
+    >
       <defs>
         <mask id={mask} maskUnits="userSpaceOnUse" x={0} y={0} width={drawn} height={height}>
           <path className="trail-map__reveal" d={d} pathLength={1} />
         </mask>
       </defs>
       <path className="trail-map__trail" d={d} mask={`url(#${mask})`} />
+      {/* The way she has come: solid, up to her stop (web only; hidden elsewhere). */}
+      <path ref={walked} className="trail-map__walked" d={d} pathLength={1} />
+      <circle
+        className={`trail-map__stop${stage !== "intro" ? " trail-map__stop--reached" : ""}`}
+        cx={stopA.x}
+        cy={stopA.y}
+        r={5}
+      />
+      <circle
+        className={`trail-map__stop${stage === "go" ? " trail-map__stop--reached" : ""}`}
+        cx={stopB.x}
+        cy={stopB.y}
+        r={5}
+      />
+      {/* Before she's done, the end is an open circle; the star comes when she is. */}
+      <circle className="trail-map__end" cx={end.x} cy={end.y} r={7} />
       <circle className="trail-map__pulse trail-map__pulse--start" cx={start.x} cy={start.y} r={5} />
       {/* Where she is: the library's pin at 24, dropped with its point on the trail's start (the
           icon's point sits at 12, 21 in its 24 box). */}
@@ -836,7 +887,7 @@ export function NorthStar({
         <>
           {talking ? null : (
             <>
-              <TrailMap stage={stage} />
+              <TrailMap stage={stage} done={stage === "go" && !!direction && !!role} />
               <p className="guide__lede">{stage === "intro" ? COPY.lede : COPY[stage].lede}</p>
             </>
           )}

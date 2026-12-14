@@ -18204,6 +18204,67 @@ body > .success-toast--fly {
   }
 }
 
+/* The steps on the trail, web only (14 Dec): as she moves through the screens, the way she has come
+   turns solid and each stop she reaches fills white, like the step bars above; the way ahead stays
+   dotted, and the end is an open circle until she has answered, when the star grows there. The
+   phone and tablet keep the map as it was: it shows on the intro only. */
+.trail-map__walked,
+.trail-map__stop,
+.trail-map__end {
+  display: none;
+}
+
+[data-viewport="web"] .trail-map:not(:where([data-viewport="mobile"] *)) .trail-map__walked {
+  display: inline;
+  fill: none;
+  stroke: var(--color-text-inverse);
+  stroke-width: var(--border-width-thick);
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--trail-reached, 0));
+  transition: stroke-dashoffset 900ms cubic-bezier(0.45, 0, 0.3, 1);
+}
+
+[data-viewport="web"] .trail-map:not(:where([data-viewport="mobile"] *)) :is(.trail-map__stop, .trail-map__end) {
+  display: inline;
+  fill: var(--color-surface-inverse);
+  stroke: var(--color-text-inverse);
+  stroke-width: var(--border-width-thick);
+  transition: fill 300ms ease 700ms;
+}
+
+[data-viewport="web"] .trail-map:not(:where([data-viewport="mobile"] *)) .trail-map__stop--reached {
+  fill: var(--color-text-inverse);
+}
+
+/* The star waits for the end: hidden until she's done, then it grows out over the open circle. */
+[data-viewport="web"] .trail-map:not(.trail-map--done):not(:where([data-viewport="mobile"] *)) :is(.trail-map__goal, .trail-map__pulse--end) {
+  visibility: hidden;
+}
+
+[data-viewport="web"] .trail-map--done:not(:where([data-viewport="mobile"] *)) .trail-map__end {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Each screen walks on from where the last one stopped. */
+  [data-viewport="web"] .trail-map:not(:where([data-viewport="mobile"] *)) .trail-map__walked {
+    animation: trail-map-walk 900ms cubic-bezier(0.45, 0, 0.3, 1) 500ms both;
+  }
+
+  [data-viewport="web"] .trail-map--done:not(:where([data-viewport="mobile"] *)) .trail-map__goal {
+    animation: trail-map-grow 480ms cubic-bezier(0.3, 1.6, 0.5, 1) 700ms both;
+  }
+
+  [data-viewport="web"] .trail-map--done:not(:where([data-viewport="mobile"] *)) .trail-map__goal .icon {
+    animation: trail-map-spin 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 950ms both;
+  }
+}
+
+@keyframes trail-map-walk {
+  from { stroke-dashoffset: calc(1 - var(--trail-before, 0)); }
+}
+
 @keyframes trail-map-draw {
   to { stroke-dashoffset: 0; }
 }
@@ -18404,6 +18465,8 @@ body > .success-toast--fly {
 [data-viewport="web"] .erik-north.north--stated .north-pos .north-star .ns-statement__line--ahead:not(:where([data-viewport="mobile"] *)) {
   font-size: var(--text-3xl);
   line-height: var(--leading-tight);
+  /* Room under her aim, so Today and Where you're headed sit lower rather than crowding it (14 Dec). */
+  margin-block-end: var(--space-2xl);
 }
 
 /* The library's Statement Card is the left half, edge to edge (it replaced the hand-built card, 13 Dec). */
