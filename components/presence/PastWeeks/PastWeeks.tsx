@@ -83,9 +83,9 @@ export function PastWeeks({ headingId, labels, weeks, startAt = 0, demo, classNa
     else if (to === 0) refocus.current = "earlier";
   };
   return (
-    // The library's band card (14 Dec): the title on the light-blue head, the week's navy strip
-    // under the line that says what it keeps.
-    <Panel tone="band" title={labels.heading} headingLevel={4} headingId={headingId} className={["past-weeks", className].filter(Boolean).join(" ")}>
+    // The library's strip card (14 Dec), as the cards beside it: the title on the navy head, the
+    // week's strip in the band's light blue under the line that says what it keeps.
+    <Panel tone="strip" title={labels.heading} headingLevel={4} headingId={headingId} className={["past-weeks", className].filter(Boolean).join(" ")}>
       <p className="past-weeks__lede">{labels.lede}</p>
       <div className="past-weeks__pager">
         {weeks.length > 1 ? (

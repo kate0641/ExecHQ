@@ -630,7 +630,17 @@ function PresenceTabInner({
       {id === "strengths" ? (
         // Words in a line, not chips: nothing here is tapped (Edit changes them). Removable skill
         // pills (LinkedIn-style) are noted as a future library component.
-        <p className="who-box__strengths">{who.strengths.join(" · ")}</p>
+        // A dot before each, clipped off at the start of a line, so dots only ever sit between two.
+        <p className="who-box__strengths">
+          <span className="who-box__strength-list">
+            {who.strengths.map((strength, i) => (
+              <span key={strength} className="who-box__strength">
+                {i ? <span className="u-visually-hidden">, </span> : null}
+                {strength}
+              </span>
+            ))}
+          </span>
+        </p>
       ) : id === "impact" ? (
         <ul className="who-box__proofs">
           {who.impact.map((item) => {
