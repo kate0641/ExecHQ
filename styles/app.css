@@ -18236,7 +18236,7 @@ body > .success-toast--fly {
 [data-viewport="web"] .erik-north.north--intro .guide__head-foot:not(:where([data-viewport="mobile"] *)) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: var(--space-2xl);
+  column-gap: var(--space-3xl);
   row-gap: var(--space-xl);
   align-items: center;
 }
@@ -18254,7 +18254,7 @@ body > .success-toast--fly {
 
 /* The headline keeps to the copy's column, and the way on sits under what it gives her. */
 [data-viewport="web"] .erik-north.north--intro .guide__head > :is(.guide__kicker, .guide__title):not(:where([data-viewport="mobile"] *)) {
-  max-inline-size: calc((100% - var(--space-2xl)) / 2);
+  max-inline-size: calc((100% - var(--space-3xl)) / 2);
 }
 
 [data-viewport="web"] .erik-north.north--intro .north-nav:not(:where([data-viewport="mobile"] *)) {
