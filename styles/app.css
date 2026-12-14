@@ -5249,54 +5249,6 @@ ul.concierge-suggest {
   display: flex;
 }
 
-/* --- The paged wizard --- */
-
-.wizard {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-  width: 100%;
-  max-width: var(--content-measure);
-  margin: 0 auto;
-  padding: var(--space-lg) var(--space-md) var(--space-2xl);
-}
-
-[data-viewport="tablet"] .wizard:not(:where([data-viewport="mobile"] *)),
-[data-viewport="web"] .wizard:not(:where([data-viewport="mobile"] *)) {
-  padding: var(--space-2xl) var(--space-lg) var(--space-3xl);
-  gap: var(--space-xl);
-}
-
-/* The decision on a screen is never hidden. On a 390px phone some steps do not fit
-   (six prompted directions plus a free-text field), so the actions stick to the bottom of
-   the scrolling area while the content scrolls. Web and tablet leave them in flow. */
-[data-viewport="mobile"] .wizard .step-actions {
-  position: sticky;
-  bottom: 0;
-  z-index: var(--z-sticky);
-  /* Pinned to the foot of the screen, at the same inset as the welcome and
-     privacy screens, so the button never moves between steps. The bottom
-     padding is the inset, so it holds while content scrolls behind it. */
-  margin-top: auto;
-  padding: var(--space-sm) 0 var(--space-xl);
-  /* The top gap fades from clear to the page, so content scrolls softly under the actions. */
-  background: linear-gradient(color-mix(in srgb, var(--color-surface) 0%, transparent), var(--color-surface) var(--space-sm));
-}
-
-/* The wizard fills the screen so the actions can sit at its foot, and takes
-   the same side inset as the welcome and privacy screens. The actions carry
-   the bottom inset themselves. */
-[data-viewport="mobile"] .chrome__main:has(> .wizard) {
-  display: flex;
-  flex-direction: column;
-  padding: 0;
-}
-
-[data-viewport="mobile"] .wizard {
-  flex: 1;
-  padding: var(--space-2xl) var(--space-lg) 0;
-}
-
 /* A step with no skip path has one button, and stretching it across the full
    measure makes a single "Continue" look like a banner. Equal width only
    matters when there is something to be equal to. On mobile it stays full
@@ -6046,8 +5998,8 @@ ul.concierge-suggest {
 
 /* In the phone's browser a guided page can be taller than the room Safari
    leaves it, so on a page with no drawer the main action
-   sticks to the foot of the screen and the content scrolls behind it, as the
-   wizard's does. The button is always where the thumb expects it. The
+   sticks to the foot of the screen and the content scrolls behind it
+   (PinnedFoot). The button is always where the thumb expects it. The
    actions carry the bottom inset, so it holds while content scrolls. */
 [data-viewport="mobile"] .guide:not(.guide--drawer, .guide--cover) {
   padding-bottom: 0;
@@ -14411,11 +14363,6 @@ ul.letter-archive__list {
   padding: 0;
 }
 
-.chrome__main:has(> .wizard--tinted),
-.chrome:has(.wizard--tinted) {
-  background-color: var(--color-surface-sunken);
-}
-
 .intro-card__quote {
   font-family: var(--font-serif);
   font-size: var(--text-md);
@@ -19321,8 +19268,8 @@ body > .success-toast--fly {
 }
 
 /* The phone: the decision is never hidden. The pop-up scrolls on a 390px phone, so Get started
-   stays pinned at its foot and the text scrolls softly under a navy fade, as the wizard's actions
-   do on the page. The foot's bottom padding is the pop-up's own inset. */
+   stays pinned at its foot and the text scrolls softly under a navy fade, as a guided page's
+   actions do (PinnedFoot). The foot's bottom padding is the pop-up's own inset. */
 .welcome-pop:not(.welcome-pop--wide, .welcome-pop--narrow) .sheet__panel {
   padding-block-end: 0;
 }
