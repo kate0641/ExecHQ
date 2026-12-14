@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AdvisorMark } from "@/components/chat/AdvisorMark";
 import { ChatComposer } from "@/components/chat/ChatComposer";
+import { QuickReplies } from "@/components/chat/QuickReplies";
 import { MVP_ASSISTANT_PROMPTS } from "@/mock/admin-mvp";
 import { ASSISTANT_COPY, type LetterIssue } from "@/mock/enterprise";
 import { AnswerText } from "../AnswerText";
@@ -53,15 +54,12 @@ export function LetterReplies({ issue }: { issue: LetterIssue }) {
         </div>
       ) : null}
 
-      <ul className="letter-replies__suggest" aria-label={C.suggested}>
-        {MVP_ASSISTANT_PROMPTS.letter.map((prompt) => (
-          <li key={prompt.label}>
-            <button type="button" className="choice-pill letter-replies__chip" onClick={() => assistant.ask(prompt.label, prompt.key)}>
-              {prompt.label}
-            </button>
-          </li>
-        ))}
-      </ul>
+      <QuickReplies
+        className="letter-replies__suggest"
+        label={C.suggested}
+        replies={MVP_ASSISTANT_PROMPTS.letter.map((prompt) => ({ label: prompt.label }))}
+        onChoose={(label) => assistant.ask(label, MVP_ASSISTANT_PROMPTS.letter.find((prompt) => prompt.label === label)?.key)}
+      />
       <ChatComposer
         value={draft}
         onChange={setDraft}

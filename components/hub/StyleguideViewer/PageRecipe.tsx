@@ -253,7 +253,7 @@ const RULES: { title: string; note: string; rules: Rule[] }[] = [
   },
   {
     title: "Controls",
-    note: "Only buttons are pills, so the shape means \"press me\".",
+    note: "Buttons do, chips choose. A filled button makes something happen; a white choice chip is an answer, and nothing happens until a button acts on it.",
     rules: [
       {
         rule: "Only a card with a chevron is tappable. A card or chip without one is a reference, and its action sits on a button beside it.",
@@ -284,8 +284,8 @@ const RULES: { title: string; note: string; rules: Rule[] }[] = [
         from: "Onboarding, Profile",
       },
       {
-        rule: "Yellow is the one main action on a screen. Light blue is everything secondary, including the advisor's reply buttons. No white outlined buttons.",
-        why: "One clear next move, and a button looks the same wherever it appears. Still open: whether light blue and yellow are distinct enough side by side.",
+        rule: "Buttons do, chips choose. Buttons are filled: yellow is the one main action on a screen, light blue every other action, red what can't be undone. Choices are the white choice chip with a thin edge, navy once picked (ChipGroup; in a chat, QuickReplies, where picking sends it). No outlined buttons, and no chip drawn by hand.",
+        why: "Doing and choosing must never look alike: a filled shape commits, an outlined one only records an answer. Still open: whether light blue and yellow are distinct enough side by side.",
         from: "Home, Navigation",
         uses: ["--color-action", "--radius-button"],
       },

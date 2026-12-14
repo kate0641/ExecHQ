@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState, type ComponentProps, type CSSProperties } from "react";
 import { keep, readKept, useClient } from "./resume";
+import { ChipGroup } from "@/components/form/ChipGroup";
 import { Input } from "@/components/form/Input";
 import { MicButton } from "@/components/form/MicButton";
 import { GuidePage } from "@/components/onboarding/GuidePage";
@@ -130,12 +131,13 @@ function StageNav({
  *  trail and the X. Where you are now pulses the start. Where you want to go draws the trail from
  *  the start, then pulses the X. Drawn at this size; the SVG scales with the header. */
 const TRAIL_W = 288;
-const TRAIL_H = 56;
-const TRAIL_PATH = "M6.25 44 C47 46 52 22 94 22 S144 40 171 30 S215 8 272 12";
-// The pin's outer edge (3.75 in from its point, with its stroke) sits on the column's left edge.
-const TRAIL_START = { x: 6.25, y: 44 };
+const TRAIL_H = 84;
+// Deep swings, climbing overall: from low left, over a crest and through a dip, up to the goal.
+const TRAIL_PATH = "M7.5 70 C36 80 46 22 94 26 S138 80 178 64 S222 10 272 16";
+// The pin (24) has its outer edge 7.5 left of its point, so the edge sits on the column's left edge.
+const TRAIL_START = { x: 7.5, y: 70 };
 // The goal's circle (32) ends flush with the map's right edge.
-const TRAIL_END = { x: 272, y: 12 };
+const TRAIL_END = { x: 272, y: 16 };
 
 function TrailMap({ stage }: { stage: Stage }) {
   const mask = `trail-map-${useId().replace(/:/g, "")}`;
@@ -148,10 +150,10 @@ function TrailMap({ stage }: { stage: Stage }) {
       </defs>
       <path className="trail-map__trail" d={TRAIL_PATH} mask={`url(#${mask})`} />
       <circle className="trail-map__pulse trail-map__pulse--start" cx={TRAIL_START.x} cy={TRAIL_START.y} r={5} />
-      {/* Where she is: the library's pin, dropped with its point on the trail's start (the icon's
-          point sits at 10, 17.5 in its 20 box). */}
-      <g className="trail-map__pin" transform={`translate(${TRAIL_START.x - 10} ${TRAIL_START.y - 17.5})`}>
-        <Icon name="pin" size={20} />
+      {/* Where she is: the library's pin at 24, dropped with its point on the trail's start (the
+          icon's point sits at 12, 21 in its 24 box). */}
+      <g className="trail-map__pin" transform={`translate(${TRAIL_START.x - 12} ${TRAIL_START.y - 21})`}>
+        <Icon name="pin" size={24} />
       </g>
       <circle className="trail-map__pulse trail-map__pulse--end" cx={TRAIL_END.x} cy={TRAIL_END.y} r={8} />
       {/* Where she is going: the star in the secondary Disc, centred on the trail's end. */}
@@ -617,7 +619,6 @@ export function NorthStar({
     setPicks((all) => (all.includes(typed) ? all : [...all, typed]));
     setDirText("");
   };
-  const togglePick = (text: string) => setPicks((all) => (all.includes(text) ? all.filter((t) => t !== text) : [...all, text]));
   const showMoreButton = useRef<HTMLButtonElement>(null);
 
   const landTimer = useRef<number | undefined>(undefined);
@@ -983,30 +984,19 @@ export function NorthStar({
               }}
               adornment={<MicButton listening={dirDictation.listening} onToggle={dirDictation.toggle} />}
             />
-            <fieldset className="north__suggest">
-              <legend className="u-visually-hidden">{COPY.direction.suggestLabel}</legend>
-              {own.map((text) => (
-                <button
-                  key={`own-${text}`}
-                  type="button"
-                  className="choice-pill north__own-pill"
-                  aria-pressed={picks.includes(text)}
-                  onClick={() => togglePick(text)}
-                >
-                  <span className="u-bold-hold" data-label={text}>{text}</span>
-                </button>
-              ))}
-              {(showMore ? DIRECTIONS : FIRST_DIRECTIONS).map((prompt, index) => (
-                <button
-                  key={prompt.id}
-                  type="button"
-                  className={index >= FIRST_DIRECTIONS.length ? "choice-pill north__more-pill" : "choice-pill"}
-                  aria-pressed={picks.includes(prompt.text)}
-                  onClick={() => togglePick(prompt.text)}
-                >
-                  <span className="u-bold-hold" data-label={prompt.label}>{prompt.label}</span>
-                </button>
-              ))}
+            <div className="north__suggest">
+              {/* The library's choice chips: her own words first, then the suggestions; picked ones
+                  turn navy, and the order she taps them is her direction. */}
+              <ChipGroup
+                label={COPY.direction.suggestLabel}
+                labelHidden
+                equalWidth
+                alignStart
+                options={[...own, ...(showMore ? DIRECTIONS : FIRST_DIRECTIONS).map((prompt) => prompt.label)]}
+                max={own.length + DIRECTIONS.length}
+                value={picks.map((text) => DIRECTIONS.find((prompt) => prompt.text === text)?.label ?? text)}
+                onChange={(next) => setPicks(next.map((label) => DIRECTIONS.find((prompt) => prompt.label === label)?.text ?? label))}
+              />
               <button
                 type="button"
                 ref={showMoreButton}
@@ -1017,7 +1007,7 @@ export function NorthStar({
                 {showMore ? COPY.direction.fewer : COPY.direction.more}
                 <Icon name={showMore ? "chevron-up" : "chevron-down"} size={16} />
               </button>
-            </fieldset>
+            </div>
           </div>
 
           {/* I can't decide: go deeper opens the advisor in a drawer, as Ask or go does. */}

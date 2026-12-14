@@ -2739,8 +2739,7 @@ ul.concierge-suggest {
 
 /* Every prompt in the sheet: the raised surface, a thin edge, and fixed 20px corners so
    one line is a pill and two lines a rounded box, never a stretched one. */
-.concierge-suggest__item,
-.concierge-panel .quick-replies__chip {
+.concierge-suggest__item {
   display: inline-flex;
   align-items: center;
   min-height: var(--button-target);
@@ -2767,11 +2766,6 @@ ul.concierge-suggest {
 }
 
 .concierge-suggest__item:hover {
-  border-color: transparent;
-  background-color: var(--color-surface-inverse-hover);
-}
-
-.concierge-panel .quick-replies__chip:hover {
   border-color: transparent;
   background-color: var(--color-surface-inverse-hover);
 }
@@ -2815,10 +2809,6 @@ ul.concierge-suggest {
   width: var(--button-target);
   height: var(--button-target);
   transform: translate(-50%, -50%);
-}
-
-.concierge-panel .quick-replies__chip {
-  min-height: var(--button-target);
 }
 
 /* One even gap between every message, his and hers: 28px, so the chat
@@ -3838,6 +3828,46 @@ ul.concierge-suggest {
 }
 
 /* For content that is already cards, like a scale's steps: no second card. */
+/* Everything she can tap: name, job, the real control, one row per family. */
+.tap-overview {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.tap-overview__row {
+  display: grid;
+  grid-template-columns: 10rem 1fr 18rem;
+  gap: var(--space-md);
+  align-items: center;
+  padding-block: var(--space-md);
+  border-block-end: var(--border-thin);
+}
+
+.tap-overview__row:last-child {
+  border-block-end: 0;
+}
+
+.tap-overview__name {
+  font-weight: var(--weight-semibold);
+}
+
+.tap-overview__job {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.tap-overview__sample {
+  margin: 0;
+}
+
+.tap-overview__pair {
+  display: inline-flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
 .styleguide-layout__card--plain {
   padding: 0;
   background-color: transparent;
@@ -5632,6 +5662,11 @@ ul.concierge-suggest {
 
 .chip-group--equal .chip-group__chip {
   text-align: center;
+}
+
+.chip-group--start .chip-group__chip {
+  justify-content: flex-start;
+  text-align: start;
 }
 
 .chip-group--detailed .chip-group__chip {
@@ -9714,26 +9749,27 @@ ul.card-carousel__track {
   gap: var(--space-2xs);
   min-height: var(--button-target);
   padding: 0 var(--space-sm) 0 var(--space-md);
-  border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-surface-raised);
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--radius-button);
+  /* A menu button is an action, so it wears the secondary button: light blue, no outline. */
+  background-color: var(--color-action-secondary);
   font: inherit;
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
-  color: var(--color-text-primary);
+  color: var(--color-text-on-action-secondary);
   cursor: pointer;
   transition: border-color var(--duration-fast) var(--easing-standard), background-color var(--duration-fast) var(--easing-standard);
 }
 
 .dropdown__trigger:hover,
 .dropdown__trigger.is-hover {
-  border-color: var(--color-border-strong);
+  background-color: var(--color-action-secondary-hover);
 }
 
 .dropdown__trigger:active,
 .dropdown__trigger.is-active,
 .dropdown__trigger.is-open {
-  background-color: var(--menu-item-active);
+  background-color: var(--color-action-secondary-active);
 }
 
 .dropdown__trigger:focus-visible,
@@ -14091,28 +14127,16 @@ ul.letter-archive__list {
   line-height: var(--leading-relaxed);
 }
 
-.letter-replies__suggest {
-  display: flex;
+/* The letter's suggested replies wrap, so all three show on the page's width. */
+.quick-replies.letter-replies__suggest {
   flex-wrap: wrap;
-  gap: var(--space-xs);
   margin: 0;
-  padding: 0;
-  list-style: none;
+  overflow: visible;
 }
 
-.letter-replies__chip {
-  font-family: inherit;
-  line-height: inherit;
-  text-align: left;
-}
-
-.letter-replies__chip:hover {
-  background-color: var(--color-surface-active);
-}
-
-.letter-replies__chip:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
+.quick-replies.letter-replies__suggest::before,
+.quick-replies.letter-replies__suggest::after {
+  content: none;
 }
 
 .letter__numbers {
@@ -14743,22 +14767,8 @@ ul.letter-archive__list {
   border: 0;
 }
 
-/* One bubble a line, each the column's full width, its words at the start: a list to pick from,
-   her own words (Enter in the field) first. */
-.north__suggest > .choice-pill {
-  justify-content: flex-start;
-  inline-size: 100%;
-  text-align: start;
-}
-
 .north__suggest > .north__more {
   align-self: flex-start;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .north__own-pill {
-    animation: lite-build-in var(--duration-slow) var(--easing-standard) both;
-  }
 }
 
 .north__deeper-card {
@@ -14851,16 +14861,6 @@ ul.letter-archive__list {
   align-self: center;
   min-height: var(--space-2xl);
   padding: 0 var(--space-2xs);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .north__more-pill {
-    animation: lite-build-in var(--duration-slow) var(--easing-standard) both;
-  }
-
-  .north__more-pill + .north__more-pill {
-    animation-delay: 80ms;
-  }
 }
 
 .north__resume .north__upload {
@@ -18970,9 +18970,9 @@ body > .success-toast--fly {
 .trail-map__trail {
   fill: none;
   stroke: var(--color-map-track);
-  stroke-width: 2;
+  stroke-width: var(--border-width-thick);
   stroke-linecap: round;
-  stroke-dasharray: 0.1 6;
+  stroke-dasharray: 0.1 7;
 }
 
 .trail-map__reveal {
@@ -19018,10 +19018,16 @@ body > .success-toast--fly {
     animation: trail-map-draw 1100ms cubic-bezier(0.45, 0, 0.3, 1) 350ms forwards;
   }
 
+  /* The goal grows out from the trail's end as the line reaches it (no fade), then the star turns
+     once inside its circle and settles upright. */
   .trail-map--go .trail-map__goal {
     transform-box: fill-box;
     transform-origin: center;
-    animation: trail-map-stamp 420ms cubic-bezier(0.3, 1.6, 0.5, 1) 1400ms both;
+    animation: trail-map-grow 480ms cubic-bezier(0.3, 1.6, 0.5, 1) 1400ms both;
+  }
+
+  .trail-map--go .trail-map__goal .icon {
+    animation: trail-map-spin 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 1650ms both;
   }
 
   .trail-map--go .trail-map__pulse--end {
@@ -19033,9 +19039,14 @@ body > .success-toast--fly {
   to { stroke-dashoffset: 0; }
 }
 
-@keyframes trail-map-stamp {
-  0% { transform: scale(0.4); opacity: 0; }
-  100% { transform: none; opacity: 1; }
+@keyframes trail-map-grow {
+  from { transform: scale(0); }
+  to { transform: none; }
+}
+
+@keyframes trail-map-spin {
+  from { transform: rotate(-360deg); }
+  to { transform: none; }
 }
 
 @keyframes trail-map-pulse {

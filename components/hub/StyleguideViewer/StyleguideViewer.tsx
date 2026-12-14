@@ -5,6 +5,7 @@ import { getHubPage } from "@/lib/hub-pages";
 import { AppIconGuide } from "./AppIconGuide";
 import { IconGuide } from "./IconGuide";
 import { PageRecipe } from "./PageRecipe";
+import { TapOverview } from "./TapOverview";
 import { Specimens } from "./Specimens";
 import { StyleguideSections } from "./StyleguideSections";
 import { TypeLab, type TypeLabRole } from "./TypeLab";
@@ -841,7 +842,7 @@ export function StyleguideViewer() {
           id: "buttons",
           label: "Buttons",
           group: "Components",
-          description: "Every button variant and state, rendered from the real component.",
+          description: "Everything she can tap, one row per family, then every button variant and state. All rendered from the real components: a control on a screen that matches none of these rows is drawn by hand there.",
           actions: (
             <TextLink href={getHubPage("components").href} tone="standalone">
                 Every component in the catalogue
@@ -849,10 +850,15 @@ export function StyleguideViewer() {
           ),
           source: "components/primitives/Button",
           content: (
+          <>
+          <div className="styleguide-layout__card">
+            <TapOverview />
+          </div>
           <div className="styleguide-layout__card">
             <Specimens id="button" />
             <Specimens id="textlink" />
           </div>
+          </>
           ),
         },
         {
