@@ -301,8 +301,6 @@
   /* Overlay / scrim */
   --color-overlay: rgb(var(--shadow-rgb) / 0.48);
   /* A lighter scrim, for a modal that blurs the page behind it instead of darkening it. */
-  --color-overlay-soft: rgb(var(--shadow-rgb) / 0.2);
-  --blur-scrim: blur(8px);
   /* A podcast cover, blown up and blurred into the band behind it. */
   --blur-cover: blur(24px);
 

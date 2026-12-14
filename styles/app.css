@@ -17834,13 +17834,11 @@ body > .success-toast--fly {
    Onboarding: building her Positioning Statement. A modal: the title, and the
    star in a large Disc turning while ExecEngine works.
    -------------------------------------------------------------------------- */
-.pos-moment .sheet__scrim {
-  background-color: var(--color-overlay-soft);
-  backdrop-filter: var(--blur-scrim);
-}
-
+/* The pop-up's own scrim, darkened, not blurred, as every pop-up (13 Dec). Content centred, the
+   same space above the star as below the words. */
 .pos-moment .sheet__panel {
   align-items: center;
+  justify-content: center;
   gap: var(--space-sm);
   padding: var(--space-xl) var(--space-md);
   background-color: var(--color-surface-inverse);
@@ -17865,7 +17863,7 @@ body > .success-toast--fly {
 /* The star in the medium day-sky Disc (40, 13 Dec) grows in, then turns, over and over, while it builds: the same
    turn as the goal's on the trail map. */
 .pos-moment__star {
-  margin-block: var(--space-md) var(--space-xs);
+  margin: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
