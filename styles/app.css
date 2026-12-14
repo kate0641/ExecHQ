@@ -10150,20 +10150,25 @@ ul.card-carousel__track {
   gap: var(--space-sm);
 }
 
+/* Each end: the gradient disc with its pin or flag, the label and role to its right, left-aligned,
+   centred on the disc (14 Dec). */
 .north-star__end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0;
+  min-width: 0;
+  text-align: start;
+}
+
+.north-star__words {
   display: flex;
   flex-direction: column;
   gap: var(--space-2xs);
-  margin: 0;
   min-width: 0;
 }
 
-.north-star__end--to {
-  align-items: flex-end;
-  text-align: right;
-}
-
-.north-star__end > .who-box__label {
+.north-star__words > .who-box__label {
   margin: 0;
   color: var(--color-text-inverse-muted);
 }
@@ -19479,7 +19484,8 @@ ol.who-box__numbered {
 }
 
 [data-viewport="mobile"] .ns-arrow__icon {
-  margin: 0;
+  /* Centred under the 32 disc (14 Dec). */
+  margin: 0 0 0 var(--space-2xs);
   transform: rotate(90deg);
 }
 
@@ -19558,8 +19564,8 @@ ol.who-box__numbered {
   flex-direction: column;
   align-items: center;
   margin: var(--space-xs) 0;
-  /* Centred under the 16 pin, with the 24 arrow head. */
-  margin-inline-start: calc(var(--space-2xs) * -1);
+  /* Centred under the 32 disc, with the 24 arrow head. */
+  margin-inline-start: var(--space-2xs);
 }
 
 [data-viewport="web"] .desk-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow > .ns-arrow__icon::before {
