@@ -16678,17 +16678,18 @@ ul.ewr-tiles {
 /* Under the line, the bars' blue fading down to the foot, to give the climb some weight (14 Dec). */
 .ewr-line__fill-top {
   stop-color: var(--color-trend-week-top);
-  stop-opacity: 0.4;
+  stop-opacity: 0.6;
 }
 
 .ewr-line__fill-base {
   stop-color: var(--color-trend-week-base);
-  stop-opacity: 0.15;
+  stop-opacity: 0.3;
 }
 
 .ewr-line__path {
   fill: none;
-  stroke: var(--color-chart-line);
+  /* Lighter than the points (14 Dec): the bars' blue, so the navy dots lead. */
+  stroke: var(--color-trend-week-top);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
