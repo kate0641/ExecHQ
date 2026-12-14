@@ -44,7 +44,7 @@ export function BaselineList({ rows, thenLabel = "Start", nowLabel = "Now", clas
         {rows.map((row) => (
           <li key={row.id} className="baseline-list__row">
             <span className={row.icon ? "baseline-list__label baseline-list__label--icon" : "baseline-list__label"}>
-              {row.icon ? <Disc tone="tint" icon={row.icon} /> : null}
+              {row.icon ? <Disc tone="secondary" icon={row.icon} /> : null}
               {row.label}
             </span>
             <span className="baseline-list__counts">

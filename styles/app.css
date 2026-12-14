@@ -660,12 +660,6 @@ button.link {
   color: var(--color-icon-secondary-ink);
 }
 
-/* Tint: flat light blue, the band's, for a mark that repeats down a list (14 Dec). */
-.disc--tint {
-  background: var(--color-surface-band);
-  color: var(--color-text-primary);
-}
-
 /* A figure: a number in the figure type inside the disc, beside the thing it counts (14 Dec). */
 .disc--figure {
   font-family: var(--type-figure-font);
@@ -6563,11 +6557,29 @@ ul.baseline-list__rows {
   align-items: center;
 }
 
-/* Each signal's icon in a light-blue disc (14 Dec), 12 before its name. */
+/* Each signal's icon in the gradient disc (14 Dec), 12 before its name. */
 .baseline-list__label--icon {
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
+}
+
+/* On the phone, where the names need the room: the bare 16 icon in grey, 8 before its name, as
+   before the discs (14 Dec). */
+[data-viewport="mobile"] .baseline-list__label--icon {
+  gap: var(--space-xs);
+}
+
+[data-viewport="mobile"] .baseline-list__label--icon > .disc {
+  inline-size: auto;
+  block-size: auto;
+  background: none;
+  color: var(--color-text-secondary);
+}
+
+[data-viewport="mobile"] .baseline-list__label--icon > .disc > svg {
+  inline-size: var(--space-md);
+  block-size: var(--space-md);
 }
 
 /* Start, arrow and now sit in fixed columns, so the arrows line up down the
@@ -19256,17 +19268,18 @@ body > .success-toast--fly {
   resize: none;
 }
 
-/* Signal Picture on Presence, more room under its navy head (14 Dec): 24 between its parts, 16
-   above and below each row, 24 between the line at its foot and its buttons. */
-.desk-presence--mvp .signal-picture--card.account-card {
+/* Signal Picture on Presence on desktop and tablet, more room under its navy head (14 Dec): 24
+   between its parts, 16 above and below each row, 24 between the line at its foot and its buttons.
+   The phone keeps its tighter spacing. */
+:is([data-viewport="web"], [data-viewport="tablet"]) .desk-presence--mvp .signal-picture--card.account-card:not(:where([data-viewport="mobile"] *)) {
   gap: var(--space-lg);
 }
 
-.desk-presence--mvp .baseline-list__row {
+:is([data-viewport="web"], [data-viewport="tablet"]) .desk-presence--mvp .baseline-list__row:not(:where([data-viewport="mobile"] *)) {
   padding-block: var(--space-md);
 }
 
-.desk-presence--mvp .signal-picture--two-tone .presence-signals__foot {
+:is([data-viewport="web"], [data-viewport="tablet"]) .desk-presence--mvp .signal-picture--two-tone .presence-signals__foot:not(:where([data-viewport="mobile"] *)) {
   gap: var(--space-lg);
 }
 
