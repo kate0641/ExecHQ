@@ -2523,8 +2523,8 @@ ul.chrome__nav-list {
   padding-bottom: 0;
 }
 
-/* On desktop the pop-up's words sit 24 from its sides, as in every pop-up (14 Dec). */
-[data-viewport="web"] .concierge-host.north-agent :is(.concierge-panel__body, .concierge-panel__foot):not(:where([data-viewport="mobile"] *)) {
+/* On desktop and tablet the pop-up's words sit 24 from its sides, as in every pop-up (14 Dec). */
+:is([data-viewport="web"], [data-viewport="tablet"]) .concierge-host.north-agent :is(.concierge-panel__body, .concierge-panel__foot):not(:where([data-viewport="mobile"] *)) {
   padding-inline: var(--space-lg);
 }
 
@@ -8106,6 +8106,12 @@ ul.login__never {
 }
 
 /* A row of cards to swipe or step through. */
+
+/* On the tablet Your Next Moves shows two cards and the edge of a third: half the width of the
+   phone's (14 Dec). */
+[data-viewport="tablet"] .ehome__moves .card-carousel__slide:not(:where([data-viewport="mobile"] *)) {
+  flex-basis: 44%;
+}
 
 .card-carousel {
   display: flex;
@@ -14577,6 +14583,11 @@ ul.letter-archive__list {
   color: var(--color-text-inverse);
 }
 
+/* On the tablet the intro runs the screen's width, so each item keeps to one line (14 Dec). */
+[data-viewport="tablet"] .north__gives > li:not(:where([data-viewport="mobile"] *)) {
+  max-inline-size: none;
+}
+
 /* The question is the field's label, set as ExecEngine's line rather than a form label. */
 .north__question .field__label {
   font-family: var(--type-card-title-font);
@@ -18043,7 +18054,8 @@ body > .success-toast--fly {
   padding-inline: 0;
 }
 
-[data-viewport="web"] .erik-account > .guide__actions :is(.step-actions, .step-actions__row, .step-actions__row > .btn):not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .erik-account > .guide__actions :is(.step-actions, .step-actions__row, .step-actions__row > .btn):not(:where([data-viewport="mobile"] *)),
+[data-viewport="tablet"] .erik-account > .guide__actions :is(.step-actions, .step-actions__row, .step-actions__row > .btn):not(:where([data-viewport="mobile"] *)) {
   flex: 1 1 auto;
   width: 100%;
 }
