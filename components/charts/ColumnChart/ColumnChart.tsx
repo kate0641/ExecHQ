@@ -55,8 +55,10 @@ export function ColumnChart({ heading, headingId, lead, points, readout, table, 
         <div className="ehome-done__item ewr__post-card ewr__total-card">
           <p className="ewr__hero">
             <span className="ewr__hero-value">{total.value}</span>
-            <span className="ewr__hero-label">{total.label}</span>
-            {total.sub ? <span className="ewr__hero-sub">{total.sub}</span> : null}
+            <span className="ewr__hero-words">
+              <span className="ewr__hero-label">{total.label}</span>
+              {total.sub ? <span className="ewr__hero-sub">{total.sub}</span> : null}
+            </span>
           </p>
         </div>
       ) : null}

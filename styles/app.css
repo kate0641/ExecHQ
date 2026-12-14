@@ -18703,15 +18703,24 @@ body > .success-toast--fly {
 }
 
 /* The week's total as a card on Your week, day by day (14 Dec), as her post's card on the chart
-   below: the number in the large figure type the row of numbers uses, what it counts beside it. */
+   below: the number in the figure type, what it counts beside it. */
 .ewr__total-card .ewr__hero {
-  column-gap: var(--space-xs);
+  display: flex;
+  /* The caption's last line sits on the number's baseline (14 Dec). */
+  align-items: last baseline;
+  gap: var(--space-md);
 }
 
+/* The figure size the row of numbers in What you put out there uses (14 Dec). */
 .ewr__total-card .ewr__hero-value {
   font-family: var(--type-figure-font);
-  font-size: var(--type-figure-size-lg);
+  font-size: var(--type-figure-size);
   font-weight: var(--type-figure-weight);
+}
+
+.ewr__total-card .ewr__hero-words {
+  display: flex;
+  flex-direction: column;
 }
 
 /* Desktop top (14 Dec): the title and dates on the left, Download, Copy and Share at the right
