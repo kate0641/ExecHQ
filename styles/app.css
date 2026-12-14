@@ -16537,16 +16537,18 @@ ul.epres__file-links {
   color: var(--color-text-primary);
 }
 
-/* The section takes the pop-up's full width; the two-line names no longer push it out. */
+/* The section takes the pop-up's full width; the two-line names no longer push it out. On the
+   phone the discs get more room above and below than a section of text (14 Dec). */
 .ewr__made {
   align-self: stretch;
+  padding-block-end: var(--space-lg);
 }
 
 ul.ewr-tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-lg) var(--space-md);
-  margin: var(--space-sm) 0 0;
+  margin: var(--space-lg) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -16877,6 +16879,10 @@ ul.ewr-tiles {
 
 [data-viewport="web"] ul.ewr-tiles:not(:where([data-viewport="mobile"] *)) {
   margin-block-start: var(--space-lg);
+}
+
+[data-viewport="web"] .ewr__made:not(:where([data-viewport="mobile"] *)) {
+  padding-block-end: 0;
 }
 
 /* Over her post, the day picked reads as the heading's line: close under it, one line tall. */
