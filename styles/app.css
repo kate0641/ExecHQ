@@ -16955,49 +16955,39 @@ ul.ewr-tiles {
   block-size: 100%;
 }
 
-/* What you put out there, on the web: six cards across, in the band card's light blue (14 Dec; part
-   of the band sweep, and an exception to light blue being retired for cards); the number in the
-   figure type beside its name. */
+/* What you put out there, on the web: the admin dashboard's figure row (Getting started), not boxed
+   tiles: six across, divided by hairlines, the number in the figure type over its name (14 Dec). */
 [data-viewport="web"] ul.ewr-tiles:not(:where([data-viewport="mobile"] *)) {
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: var(--space-sm);
+  gap: 0;
 }
 
-/* The section takes the pop-up's full width; the two-line names no longer push it out. */
-[data-viewport="web"] .ewr__made:not(:where([data-viewport="mobile"] *)) {
-  align-self: stretch;
-}
-
-/* The number beside its two-line name, centred on it, as the week's total card (14 Dec). */
 [data-viewport="web"] .ewr-tiles__tile:not(:where([data-viewport="mobile"] *)) {
-  flex-direction: row;
-  align-items: center;
-  gap: var(--space-sm);
-  padding: var(--space-feature-padding);
+  gap: var(--space-3xs);
+  padding: 0 var(--space-lg);
   border: 0;
-  border-radius: var(--radius-card);
-  background-color: var(--color-surface-band);
+  border-inline-start: var(--border-width-thin) solid var(--color-border);
+  border-radius: 0;
+  background: none;
+}
+
+[data-viewport="web"] .ewr-tiles__tile:first-child:not(:where([data-viewport="mobile"] *)) {
+  padding-inline-start: 0;
+  border-inline-start: 0;
 }
 
 [data-viewport="web"] .ewr-tiles__tile > .icon:not(:where([data-viewport="mobile"] *)) {
   display: none;
 }
 
-/* The number underlined in the secondary blue, thicker than a link's so it doesn't read as one (14 Dec). */
 [data-viewport="web"] .ewr-tiles__value:not(:where([data-viewport="mobile"] *)) {
-  text-decoration-line: underline;
-  text-decoration-color: var(--color-secondary);
-  text-decoration-thickness: var(--border-width-thick);
-  text-underline-offset: 0.2em;
+  margin-block-end: var(--space-2xs);
   font-family: var(--type-figure-font);
   font-size: var(--type-figure-size);
   font-weight: var(--type-figure-weight);
 }
 
-/* Every name on two lines, a word to a line, so the six read alike at any width (14 Dec).
-   The names are two words each; a longer one would take a line per word. */
 [data-viewport="web"] .ewr-tiles__label:not(:where([data-viewport="mobile"] *)) {
-  max-inline-size: min-content;
   font-size: var(--type-body-sm-size);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-snug);
