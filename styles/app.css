@@ -6760,6 +6760,11 @@ ul.baseline-list__rows {
   text-wrap: balance;
 }
 
+/* Working: held until it finishes. */
+.settings-row[aria-disabled="true"] {
+  cursor: progress;
+}
+
 .settings-row__value {
   font-family: var(--type-body-sm-font);
   font-size: var(--type-body-sm-size);
@@ -19771,6 +19776,23 @@ ol.who-box__numbered {
 
 .mvp-profile__delete {
   align-self: flex-start;
+}
+
+/* A group and the line under it that says what just happened there ("Saved."). Empty, it takes no room. */
+.mvp-profile__group {
+  display: flex;
+  flex-direction: column;
+}
+
+.mvp-profile__said {
+  display: block;
+  margin: 0;
+  font-size: var(--type-body-sm-size);
+  color: var(--color-text-muted);
+}
+
+.mvp-profile__said:not(:empty) {
+  margin-top: var(--space-xs);
 }
 
 .mvp-profile--end {

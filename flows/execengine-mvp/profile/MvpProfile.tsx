@@ -38,6 +38,12 @@ const LOGIN_HREF = conceptHref("execengine-mvp", "login");
 const sentence = (parts: readonly string[]) => parts.map((part) => `${part.charAt(0).toUpperCase()}${part.slice(1)}.`).join(" ");
 
 type Open = "account" | "backup" | "join" | "delete" | null;
+/** The group whose line says what just happened. */
+type Group = "account" | "org" | "data";
+const JOIN_ID = "mvp-profile-join";
+const LEAVE_ID = "mvp-profile-leave";
+/** A pop-up that edits something opens on its first field. */
+const FIRST_FIELD = "input:not([type=hidden]), textarea";
 
 /** Her name, email and title. */
 function AccountForm({ onDone }: { onDone: (said: string) => void }) {
@@ -90,7 +96,8 @@ export function MvpProfile({ headingId, onPresence, layout }: { headingId?: stri
   const roleToday = useRoleToday();
   const backup = useBackupEmail();
   const [open, setOpen] = useState<Open>(null);
-  const [said, setSaid] = useState("");
+  const [said, setSaidState] = useState<{ text: string; group: Group }>({ text: "", group: "account" });
+  const setSaid = (text: string, group: Group = "account") => setSaidState({ text, group });
   const [downloading, setDownloading] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [leaving, setLeaving] = useState(false);
@@ -103,23 +110,31 @@ export function MvpProfile({ headingId, onPresence, layout }: { headingId?: stri
     setSaid("");
     setOpen(what);
   };
-  const close = (message = "") => {
+  const close = (message = "", group: Group = "account") => {
     setOpen(null);
-    if (message) setSaid(message);
+    if (message) setSaid(message, group);
   };
   useEffect(() => {
     if (ended) endHeading.current?.focus();
   }, [ended]);
 
   function download() {
+    if (downloading) return;
     setDownloading(true);
-    setSaid(C.data.downloadStarted(account.email));
+    setSaid(C.data.downloadStarted(account.email), "data");
     setTimeout(() => setDownloading(false), 2000);
   }
 
   const Heading = layout === "web" ? "h2" : "h1";
   const headingClass = layout === "web" ? "eric-panel__heading" : "ehome__greeting";
   const leadClass = layout === "web" ? "eric-section__text" : "ehome__on-tap";
+  // Each group is a heading under the page's: one level down on the desktop, where the page's is h2.
+  const groupLevel = layout === "web" ? 3 : 2;
+  const line = (group: Group) => (
+    <output className="mvp-profile__said" aria-live="polite">
+      {said.group === group ? said.text : ""}
+    </output>
+  );
 
   if (ended) {
     const copy = ended === "deleted" ? P.delete : P.signOut;
@@ -136,8 +151,11 @@ export function MvpProfile({ headingId, onPresence, layout }: { headingId?: stri
     );
   }
 
+  // Where focus goes when the row that opened a Sheet has been replaced: joining swaps Join for Leave.
+  const fallback = (what: Exclude<Open, null>) => () =>
+    opener.current?.isConnected ? opener.current : what === "join" ? document.getElementById(LEAVE_ID) : null;
   const sheet = (what: Exclude<Open, null>, title: string, body: ReactNode) => (
-    <Sheet open={open === what} onClose={() => close()} label={title} size="modal" returnFocusTo={() => opener.current}>
+    <Sheet open={open === what} onClose={() => close()} label={title} size="modal" initialFocus={FIRST_FIELD} returnFocusTo={fallback(what)}>
       <CloseButton className="lite-modal__close" label={P.account.cancel} onClick={() => close()} />
       <h2 className="lite-modal__title">{title}</h2>
       {body}
@@ -153,49 +171,74 @@ export function MvpProfile({ headingId, onPresence, layout }: { headingId?: stri
         <p className={leadClass}>{C.lead}</p>
       </header>
 
-      <SettingsGroup label={C.pointer.label}>
+      <SettingsGroup headingLevel={groupLevel} label={C.pointer.label}>
         <SettingsRow label={C.pointer.heading} description={C.pointer.body} onOpen={onPresence} />
       </SettingsGroup>
 
-      <SettingsGroup label={C.account.heading}>
+      <div className="mvp-profile__group">
+      <SettingsGroup headingLevel={groupLevel} label={C.account.heading}>
         <SettingsRow kind="static" label={C.account.name} value={fullName(account) || P.noName} />
         <SettingsRow kind="static" label={C.account.email} value={account.email} />
-        <SettingsRow label={BACKUP_COPY.label} description={BACKUP_COPY.why} value={backup || BACKUP_COPY.none} onOpen={() => show("backup")} />
+        <SettingsRow
+          label={BACKUP_COPY.label}
+          description={BACKUP_COPY.why}
+          value={backup || BACKUP_COPY.none}
+          name={backup ? BACKUP_COPY.changeName : BACKUP_COPY.addName}
+          onOpen={() => show("backup")}
+        />
         <SettingsRow kind="static" label={C.account.title} value={roleToday || C.account.noTitle} />
         <SettingsRow label={C.account.editName} onOpen={() => show("account")} />
       </SettingsGroup>
+      {line("account")}
+      </div>
 
-      <SettingsGroup label={C.org.heading}>
+      <div className="mvp-profile__group">
+      <SettingsGroup headingLevel={groupLevel} label={C.org.heading}>
         {account.org ? (
           <>
-            <SettingsRow kind="static" label={C.org.membership} description={ORG_COPY.joined(fullDate(account.org.code ? account.org.joinedOn : JOINED))} value={account.org.name} />
+            <SettingsRow kind="static" label={C.org.membership} description={C.org.joined(fullDate(account.org.code ? account.org.joinedOn : JOINED))} value={account.org.name} />
             <SettingsRow
               kind="static"
               label={C.accessCode.label}
               description={account.org.code ? C.accessCode.fromJoined : C.accessCode.from}
               value={C.accessCode.masked(account.org.code ?? ACCESS_CODE.last4)}
+              valueLabel={C.accessCode.last4Name(account.org.code ?? ACCESS_CODE.last4)}
             />
             <SettingsRow kind="static" label={C.org.sees} description={sentence(account.org.sees)} value="" />
             <SettingsRow kind="static" label={C.org.private} description={sentence(MVP_ORG_NEVER)} value="" />
-            <SettingsRow label={ORG_COPY.leaveLabel} description={ORG_COPY.leaveBody} onOpen={() => setLeaving(true)} />
+            <SettingsRow
+              id={LEAVE_ID}
+              label={ORG_COPY.leaveLabel}
+              description={ORG_COPY.leaveBody}
+              name={ORG_COPY.leaveName(account.org.name)}
+              onOpen={() => setLeaving(true)}
+            />
           </>
         ) : (
-          <SettingsRow label={ORG_COPY.join} description={P.organization.noneLead} value={P.rows.noOrganization} onOpen={() => show("join")} />
+          <SettingsRow id={JOIN_ID} label={ORG_COPY.join} description={P.organization.noneLead} value={P.rows.noOrganization} onOpen={() => show("join")} />
         )}
       </SettingsGroup>
+      {line("org")}
+      </div>
 
-      <SettingsGroup label={C.data.heading}>
-        <SettingsRow kind="action" label={C.data.download} description={C.data.downloadBody} value={downloading ? C.data.downloadWorking : C.data.downloadButton} onAction={download} />
+      <div className="mvp-profile__group">
+      <SettingsGroup headingLevel={groupLevel} label={C.data.heading}>
+        <SettingsRow
+          kind="action"
+          label={C.data.download}
+          description={C.data.downloadBody}
+          value={downloading ? C.data.downloadWorking : C.data.downloadButton}
+          busy={downloading}
+          onAction={download}
+        />
         <SettingsRow label={P.rows.signOut} description={C.data.signOutBody} onOpen={() => setSigningOut(true)} />
       </SettingsGroup>
+      {line("data")}
+      </div>
       {/* The one thing here that can't be undone: the library's red button, under her data. */}
-      <Button variant="danger" size="sm" className="mvp-profile__delete" onClick={() => show("delete")}>
+      <Button variant="danger" size="sm" className="mvp-profile__delete" aria-label={P.delete.heading} onClick={() => show("delete")}>
         {P.rows.delete}
       </Button>
-
-      <output className="u-visually-hidden" aria-live="polite">
-        {said}
-      </output>
 
       {sheet("account", C.account.editName, <AccountForm onDone={(message) => close(message)} />)}
       {sheet(
@@ -207,7 +250,7 @@ export function MvpProfile({ headingId, onPresence, layout }: { headingId?: stri
           mutedClassName="field__hint"
           lineClassName=""
           saidClassName="field__hint"
-          onSaid={setSaid}
+          onSaid={(text) => setSaid(text)}
           onClose={() => close()}
         />,
       )}
@@ -217,7 +260,7 @@ export function MvpProfile({ headingId, onPresence, layout }: { headingId?: stri
         <JoinOrg
           className="mvp-profile__form"
           today={dayDate(home.day)}
-          onJoined={(name) => close(ORG_COPY.joined(name))}
+          onJoined={(name) => close(ORG_COPY.joined(name), "org")}
           onCancel={() => close()}
         />,
       )}
@@ -245,7 +288,9 @@ export function MvpProfile({ headingId, onPresence, layout }: { headingId?: stri
           const name = account.org?.name ?? "";
           setLeaving(false);
           leaveOrg();
-          setSaid(ORG_COPY.left(name));
+          setSaid(ORG_COPY.left(name), "org");
+          // Leave has gone; Join takes its place and focus.
+          window.setTimeout(() => document.getElementById(JOIN_ID)?.focus(), 0);
         }}
         onCancel={() => setLeaving(false)}
       />
