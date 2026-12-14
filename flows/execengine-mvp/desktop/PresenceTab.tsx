@@ -79,17 +79,6 @@ const STATEMENT = "Your Positioning Statement";
 
 export type PresenceGo = (typeof SIGNAL_SOURCES)[number]["goTo"];
 
-/** The mark before each Who you are card's title, from the icon library: Goals a target, Core
- *  Strengths a star, Leadership Impact a rising line, Biggest Obstacles a barricade, Success in
- *  12 Months a flag (as where she's headed, in her Positioning Statement). */
-const WHO_ICONS: Record<ListBoxId, IconName> = {
-  goals: "target",
-  strengths: "star",
-  impact: "trend-up",
-  obstacles: "barricade",
-  success: "flag",
-};
-
 /**
  * One card of Who you are: its heading, Edit at the top right (it opens the card in a modal), a line
  * under the heading when the card says what ExecEngine does with it, then what she said. Empty (she
@@ -102,7 +91,6 @@ function WhoBox({
   sub,
   tag,
   empty,
-  icon,
   onEdit,
   children,
 }: {
@@ -114,8 +102,6 @@ function WhoBox({
   tag?: { label: string; href?: string };
   /** Nothing in it yet: what it will do for her, an example, and the button that adds it. */
   empty?: { why: string; example: string; add: string };
-  /** A mark before the title on the strip, as Filled in for you has. */
-  icon?: IconName;
   onEdit: () => void;
   children: ReactNode;
 }) {
@@ -123,11 +109,6 @@ function WhoBox({
   return (
     <section className={`who-box ${empty ? "who-box--empty" : "card"}`} aria-labelledby={headingId}>
       <div className="who-box__top">
-        {icon ? (
-          <span className="fill-file__mark who-box__mark" aria-hidden="true">
-            <Icon name={icon} size={20} />
-          </span>
-        ) : null}
         <h4 className="who-box__heading" id={headingId}>
           {heading}
         </h4>
@@ -635,7 +616,6 @@ function PresenceTabInner({
             : undefined
       }
       empty={who[id].length === 0 ? L.empty[id] : undefined}
-      icon={WHO_ICONS[id]}
       onEdit={() => edit(id)}
     >
       {id === "strengths" ? (

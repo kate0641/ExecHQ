@@ -16,7 +16,7 @@ import { Workshop } from "@/flows/execengine-mvp/phone/workshop/Workshop";
 import { InsightsTab } from "./InsightsTab";
 import { MvpLibrary } from "./MvpLibrary";
 import { PresenceTab, type PresenceGo } from "./PresenceTab";
-import { ProfileTab } from "./ProfileTab";
+import { MvpProfile } from "@/flows/execengine-mvp/profile/MvpProfile";
 
 const ERIC_TABS_ID = "eric-sections";
 
@@ -125,7 +125,7 @@ export function DesktopFrame() {
         ) : section.id === "insights" ? (
           <InsightsTab headingId="eric-panel-heading" welcome={null} />
         ) : section.id === "profile" ? (
-          <ProfileTab headingId="eric-panel-heading" onPresence={() => go({ tab: "presence" })} />
+          <MvpProfile layout="web" headingId="eric-panel-heading" onPresence={() => go({ tab: "presence" })} />
         ) : section.id === "library" ? (
           <MvpLibrary key={`${params.get("show") ?? "all"}-${params.get("open")}`} headingId="eric-panel-heading" show={params.get("show")} open={params.get("open")} onMake={() => go({ tab: "advisor" })} />
         ) : (

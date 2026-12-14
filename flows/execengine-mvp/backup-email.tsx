@@ -88,9 +88,13 @@ export function BackupEmail({
   lineClassName,
   saidClassName,
   onSaid,
+  onClose,
 }: {
   main: string;
-  Row: (props: RowProps) => ReactNode;
+  /** Inline, as a row with Add or Change. Without it, it opens straight on its form (in a
+   *  Sheet, from a settings row) and `onClose` ends it. */
+  Row?: (props: RowProps) => ReactNode;
+  onClose?: () => void;
   formClassName: string;
   mutedClassName: string;
   lineClassName: string;
@@ -99,8 +103,8 @@ export function BackupEmail({
   onSaid: (said: string) => void;
 }) {
   const backup = useBackupEmail();
-  const [step, setStep] = useState<"view" | "edit" | "code">("view");
-  const [draft, setDraft] = useState("");
+  const [step, setStep] = useState<"view" | "edit" | "code">(Row ? "view" : "edit");
+  const [draft, setDraft] = useState(Row ? "" : backup);
   const [error, setError] = useState<string>();
   const [code, setCode] = useState("");
   const [wrong, setWrong] = useState(false);
@@ -127,6 +131,7 @@ export function BackupEmail({
     setError(undefined);
     setCode("");
     setWrong(false);
+    if (!Row) return onClose?.();
     setStep("view");
   }
 
@@ -237,6 +242,7 @@ export function BackupEmail({
     );
   }
 
+  if (!Row) return null;
   return (
     <Row
         label={C.label}

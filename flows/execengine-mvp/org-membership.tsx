@@ -43,8 +43,8 @@ export function leaveOrg() {
 
 /** Join an organization: a button, then the code's field with Join and Cancel. Focus goes to the
  *  field as it opens, and back to the button if she cancels. */
-export function JoinOrg({ today, onJoined, className }: { today: string; onJoined: (name: string) => void; className?: string }) {
-  const [open, setOpen] = useState(false);
+export function JoinOrg({ today, onJoined, onCancel, className }: { today: string; onJoined: (name: string) => void; /** In a Sheet: opens on its form, and Cancel ends it. */ onCancel?: () => void; className?: string }) {
+  const [open, setOpen] = useState(Boolean(onCancel));
   const [code, setCode] = useState("");
   const [tried, setTried] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -87,6 +87,7 @@ export function JoinOrg({ today, onJoined, className }: { today: string; onJoine
               onClick={() => {
                 setCode("");
                 setTried(false);
+                if (onCancel) return onCancel();
                 setOpen(false);
               }}
             >

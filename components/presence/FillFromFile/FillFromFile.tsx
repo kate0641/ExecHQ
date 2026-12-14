@@ -106,9 +106,6 @@ export function FillFromFile({ status, files = [], readFrom = "", onChoose, onUp
   return (
     <section className={["fill-file", `fill-file--${status}`, className].filter(Boolean).join(" ")} aria-labelledby={headingId}>
       <div className="fill-file__top">
-        <span className="fill-file__mark" aria-hidden="true">
-          <Icon name={status === "filled" ? "success" : status === "empty" ? "spark" : "attach"} size={20} />
-        </span>
         <h4 className="fill-file__heading" id={headingId} ref={headingRef} tabIndex={-1}>
           {heading}
         </h4>

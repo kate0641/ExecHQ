@@ -30,7 +30,7 @@ import { InsightsFeed } from "@/flows/execengine-mvp/phone/insights/InsightsFeed
 import { PhonePresence } from "@/flows/execengine-mvp/phone/presence/PhonePresence";
 import { Workshop } from "@/flows/execengine-mvp/phone/workshop/Workshop";
 import { Library } from "@/flows/execengine-mvp/phone/library/Library";
-import { Profile } from "@/flows/execengine-mvp/phone/profile/Profile";
+import { MvpProfile } from "@/flows/execengine-mvp/profile/MvpProfile";
 import { LogChat, stillWaiting } from "./LogChat";
 import { WeekReview } from "./WeekReview";
 import { reviewCard, reviewOn } from "./week-review";
@@ -483,6 +483,13 @@ function MoveCard({
   );
 }
 
+/** Profile on the phone: the shared page, under the day bar. */
+function PhoneProfile() {
+  const router = useRouter();
+  useDayBar();
+  return <MvpProfile layout="phone" onPresence={() => router.push(sectionHref("presence"))} />;
+}
+
 /** The section the address names, as the phone shows it. */
 export function PhoneSections() {
   const params = useSearchParams();
@@ -492,7 +499,7 @@ export function PhoneSections() {
   if (tab === "presence") return <PhonePresence />;
   if (tab === "workshop") return <Workshop key={`${params.get("target")}-${params.get("opp")}-${params.get("draft")}`} />;
   if (tab === "library") return <Library key={`${params.get("show")}-${params.get("open")}`} show={params.get("show")} open={params.get("open")} />;
-  if (tab === "profile") return <Profile />;
+  if (tab === "profile") return <PhoneProfile />;
   return <HomeToday />;
 }
 

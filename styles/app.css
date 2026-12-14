@@ -6643,6 +6643,7 @@ ul.baseline-list__rows {
 }
 
 .settings-group__rows {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -10575,14 +10576,6 @@ ul.who-box__bullets {
 .fill-file__choose {
   max-inline-size: 100%;
   white-space: normal;
-}
-
-.fill-file__mark {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-text-primary);
 }
 
 .fill-file__text {
@@ -15252,156 +15245,8 @@ ul.letter-archive__list {
    Profile as a settings list: who she is lives on
    Presence; here, five groups of rows, label, value and action.
    -------------------------------------------------------------------------- */
-.eric-profile {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-}
-
-.eric-profile__head {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3xs);
-}
-
-.eric-profile__col {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-  max-inline-size: 48rem;
-}
-
-.settings-pointer {
-  display: flex;
-  align-items: center;
-  gap: var(--space-md);
-  padding: var(--space-md) var(--space-lg);
-  border-radius: var(--radius-lg);
-  /* A neutral card on stone (light-blue panels retired, 13 Dec). */
-  border: var(--border-width-thin) solid var(--color-border);
-  background: var(--color-surface-raised);
-}
-
-.settings-pointer__disc {
-  display: grid;
-  flex: none;
-  place-items: center;
-  inline-size: var(--space-2xl);
-  block-size: var(--space-2xl);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-surface-raised);
-}
-
-.settings-pointer__text {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--space-3xs);
-}
-
-.settings-list__group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-}
 
 /* A group's heading with its action (Edit) at the right. */
-.settings-list__group-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-sm);
-}
-
-.settings-list__heading {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-md);
-  font-weight: var(--weight-semibold);
-}
-
-.settings-list {
-  border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface-raised);
-}
-
-.settings-list__row {
-  display: grid;
-  grid-template-columns: 12rem minmax(0, 1fr) auto;
-  gap: var(--space-md);
-  align-items: center;
-  padding: var(--space-sm) var(--space-lg);
-  border-block-end: var(--border-width-thin) solid var(--color-border);
-}
-
-.settings-list__row:last-child {
-  border-block-end: 0;
-}
-
-.settings-list__key {
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-}
-
-.settings-list__key--danger,
-.settings-list__danger {
-  color: var(--color-feedback-danger-text);
-}
-
-.settings-list__value {
-  min-width: 0;
-  font-size: var(--text-md);
-  overflow-wrap: anywhere;
-}
-
-.settings-list__muted {
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
-  color: var(--color-text-secondary);
-}
-
-.settings-list__line {
-  display: block;
-  margin-block-start: var(--space-3xs);
-}
-
-.settings-list__code {
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
-}
-
-.settings-list__said {
-  display: block;
-  min-block-size: 1lh;
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
-}
-
-.settings-list__form {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-md);
-  padding: var(--space-md) var(--space-lg) var(--space-lg);
-}
-
-.settings-list__wide {
-  grid-column: 1 / -1;
-}
-
-.settings-list__actions {
-  display: flex;
-  gap: var(--space-sm);
-}
-
-.settings-end {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-md);
-  max-inline-size: 32rem;
-  padding-block: var(--space-2xl);
-}
 
 /* ---------------------------------------------------------------------------
    Home on the phone: a greeting, the insight of the day, then Your Next Moves,
@@ -15871,10 +15716,6 @@ ul.letter-archive__list {
   gap: var(--space-2xs);
 }
 
-.ehome-done__item.is-logged {
-  background-color: var(--color-surface-sunken);
-}
-
 /* The log chat: what it's about, on top. */
 .log-chat__about {
   display: flex;
@@ -15883,7 +15724,8 @@ ul.letter-archive__list {
   margin: 0 0 var(--space-sm);
   padding: var(--space-sm);
   border-radius: var(--radius-md);
-  background-color: var(--color-surface-sunken);
+  border: var(--border-width-thin) solid var(--color-border);
+  background-color: var(--color-surface-raised);
   font-size: var(--text-sm);
 }
 
@@ -16601,7 +16443,8 @@ ul.letter-archive__list {
   margin: 0 0 var(--space-sm);
   padding: var(--space-sm);
   border-radius: var(--radius-md);
-  background-color: var(--color-surface-sunken);
+  border: var(--border-width-thin) solid var(--color-border);
+  background-color: var(--color-surface-raised);
   font-size: var(--text-sm);
 }
 
@@ -16899,132 +16742,16 @@ ul.epres__file-links {
    Profile on the phone: the settings list in one column. A card to Presence, then
    groups of rows, each label over its value with the action at the right.
    -------------------------------------------------------------------------- */
-.eprof {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-}
-
-.eprof--end {
-  align-items: flex-start;
-  gap: var(--space-md);
-  padding-block: var(--space-xl);
-}
-
-.eprof__pointer {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  padding: var(--space-md);
-  border-radius: var(--radius-lg);
-  /* A neutral card on stone (light-blue panels retired, 13 Dec). */
-  border: var(--border-width-thin) solid var(--color-border);
-  background: var(--color-surface-raised);
-  color: var(--color-text-primary);
-  text-decoration: none;
-}
-
-.eprof__pointer:hover b {
-  text-decoration: underline;
-}
-
-.eprof__disc {
-  display: grid;
-  flex: none;
-  place-items: center;
-  inline-size: var(--space-2xl);
-  block-size: var(--space-2xl);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-surface-raised);
-}
-
-.eprof__pointer-text {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--space-3xs);
-  min-width: 0;
-}
-
-.eprof__group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-}
-
-.eprof__group-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-sm);
-}
-
-.eprof__heading {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-md);
-  font-weight: var(--weight-semibold);
-}
-
-.eprof__list {
-  border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface-raised);
-}
-
-.eprof__row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  padding: var(--space-sm) var(--space-md);
-  border-block-end: var(--border-width-thin) solid var(--color-border);
-}
-
-.eprof__row:last-child {
-  border-block-end: 0;
-}
-
-.eprof__text {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--space-3xs);
-  min-width: 0;
-}
-
-.eprof__key {
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-}
-
-.eprof__key--danger,
-.eprof__danger {
-  color: var(--color-feedback-danger-text);
-}
 
 .eprof__value {
   font-size: var(--text-md);
   overflow-wrap: anywhere;
 }
 
-.eprof__end {
-  flex: none;
-}
-
 .eprof__muted {
   font-size: var(--text-sm);
   line-height: var(--leading-normal);
   color: var(--color-text-secondary);
-}
-
-.eprof__line {
-  display: block;
-  margin-block-start: var(--space-3xs);
-}
-
-.eprof__code {
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.06em;
 }
 
 .eprof__said {
@@ -17034,38 +16761,15 @@ ul.epres__file-links {
   color: var(--color-text-secondary);
 }
 
-.eprof__form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-  padding: var(--space-md);
-}
-
 .eprof__actions {
   display: flex;
   gap: var(--space-sm);
 }
 
 /* ExecEngine MVP: the card to Presence, its button at the bottom right under the words. */
-.eprof--mvp .eprof__pointer {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: var(--space-sm);
-}
-
-.eprof--mvp .eprof__pointer-go {
-  grid-column: 1 / -1;
-  justify-self: end;
-}
 
 /* ExecEngine MVP: a message line with nothing to say takes no room, so every section sits
    the same distance below the one before. */
-.eprof--mvp .eprof__said:empty,
-.eric-profile--mvp .settings-list__said:empty {
-  position: absolute;
-  min-block-size: 0;
-}
 
 /* Her initials at the right of the bar, the way to Profile. */
 .lite-bar__me {
@@ -19443,10 +19147,6 @@ body > .success-toast--fly {
   color: var(--color-headline-on-inverse);
 }
 
-.eric-presence--mvp .presence-col--who .fill-file__mark {
-  color: var(--color-headline-on-inverse);
-}
-
 .eric-presence--mvp .presence-col--who .who-box__top .link,
 .eric-presence--mvp .presence-col--who .who-box__top .link:visited {
   color: var(--color-text-inverse);
@@ -19539,14 +19239,6 @@ body > .success-toast--fly {
 /* Goals: a mark before the title on its strip, as Filled in for you has, with Edit kept at
    the right; and her goals numbered, each number in a small circle hung in the margin, so each
    line reads as one goal. */
-.who-box__mark + .who-box__heading {
-  margin-inline-end: auto;
-}
-
-.eric-presence--mvp .presence-col--who .who-box__mark {
-  align-self: center;
-  color: var(--color-headline-on-inverse);
-}
 
 ol.who-box__numbered {
   display: flex;
@@ -19688,19 +19380,9 @@ ol.who-box__numbered {
 
 /* Profile: hairline rows, each label over its value; every row is trimmed, so the space to a
    hairline reads the same as the space to the card's edge. */
-.eprof__row .eprof__key {
-  text-box: trim-start cap alphabetic;
-}
-
-.eprof__row .eprof__value {
-  text-box: trim-end cap alphabetic;
-}
 
 /* Measured to the letters, each row takes the card's padding above and below (16), which is how
    far its words already looked from the line before the trim. */
-.eprof__row {
-  padding-block: var(--space-card-padding);
-}
 
 /* Onboarding: her Positioning Statement card ends on her roles; the What it does box (and every
    Why it fits like it) opens on its label and ends on its last point. */
@@ -19975,8 +19657,7 @@ ol.who-box__numbered {
    Library, Profile) stands 12 clear of its line. Home's greeting is built otherwise. */
 .efeed--mvp > .ehome__head,
 .ework--mvp > .ehome__head,
-.elib--mvp > .ehome__head,
-.eprof--mvp > .ehome__head {
+.elib--mvp > .ehome__head {
   row-gap: var(--space-sm);
 }
 
@@ -20325,10 +20006,6 @@ ol.who-box__numbered {
 }
 
 /* Profile: Join an organization, under None, opening the access code's field. */
-.eprof__join,
-.settings-list__join {
-  margin-top: var(--space-sm);
-}
 
 .org-join {
   display: flex;
@@ -20347,4 +20024,63 @@ ol.who-box__numbered {
 .check-in-chat__numbers > .btn {
   grid-column: 1 / -1;
   justify-self: start;
+}
+
+/* Profile (13 Dec): one page for the phone and the desktop, from SettingsGroup and SettingsRow.
+   Groups 24 apart; on the desktop the column keeps a reading width. */
+.mvp-profile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.mvp-profile__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+}
+
+.mvp-profile--web {
+  max-inline-size: 48rem;
+}
+
+.mvp-profile--end {
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+/* A form in one of its Sheets: fields 16 apart. */
+.mvp-profile__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* SettingsRow in a narrow card (the phone): a value that only shows sits under its label, at the
+   start, so an email or a program name reads on one line instead of squeezing beside it. */
+@container (max-width: 26rem) {
+  .settings-row--static {
+    flex-wrap: wrap;
+    row-gap: var(--space-3xs);
+  }
+
+  /* Label, then its value, then the line about it. */
+  .settings-row--static > .settings-row__text {
+    display: contents;
+  }
+
+  .settings-row--static :is(.settings-row__label, .settings-row__value, .settings-row__description) {
+    flex-basis: 100%;
+  }
+
+  .settings-row--static .settings-row__description {
+    order: 1;
+  }
+
+  .settings-row--static > .settings-row__value {
+    max-width: none;
+    margin-inline-start: 0;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
 }

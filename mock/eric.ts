@@ -1293,6 +1293,8 @@ export const OPPORTUNITIES: readonly Opportunity[] = [
 export const PROFILE_TAB_COPY = {
   lead: "Your account and your settings.",
   pointer: {
+    /** The group's label over the row that goes to Presence. */
+    label: "Who you are",
     heading: "Who you are lives on Presence",
     body: "Your Positioning Statement, goals, strengths, impact and obstacles, with Edit on each.",
     go: "Go to Presence",
