@@ -658,6 +658,30 @@ button.link {
   font-variant-numeric: tabular-nums;
 }
 
+/* PinnedFoot: the decision is never hidden. Pinned to the foot of the scrolling area, the content
+   scrolling softly under a fade of the surface behind (clear to solid over its top 12). It carries
+   the bottom inset: xl at a screen's foot, lg at a pop-up's. Phone: pinned on the phone only. */
+.pinned-foot--page {
+  --pinned-foot-surface: var(--color-surface);
+}
+
+.pinned-foot--inverse {
+  --pinned-foot-surface: var(--color-surface-inverse);
+}
+
+.pinned-foot--always,
+[data-viewport="mobile"] .pinned-foot--phone {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  padding: var(--space-sm) 0 var(--space-xl);
+  background: linear-gradient(color-mix(in srgb, var(--pinned-foot-surface) 0%, transparent), var(--pinned-foot-surface) var(--space-sm));
+}
+
+:is(.pinned-foot--always, [data-viewport="mobile"] .pinned-foot--phone).pinned-foot--inset-lg {
+  padding-block-end: var(--space-lg);
+}
+
 .badge {
   font-family: var(--type-eyebrow-font);
   font-size: var(--type-eyebrow-size);
@@ -6029,17 +6053,8 @@ ul.concierge-suggest {
   padding-bottom: 0;
 }
 
-[data-viewport="mobile"] .guide:not(.guide--drawer, .guide--cover) > .guide__actions {
-  position: sticky;
-  bottom: 0;
-  z-index: var(--z-sticky);
-  padding: var(--space-sm) 0 var(--space-xl);
-  /* The top gap fades from clear to the page, so content scrolls softly under the actions. */
-  background: linear-gradient(color-mix(in srgb, var(--color-surface) 0%, transparent), var(--color-surface) var(--space-sm));
-}
-
 /* A card pinned at the foot (First draft's What next?) sits as far from the bottom as from the sides. */
-[data-viewport="mobile"] .guide:not(.guide--drawer, .guide--cover) > .guide__actions:has(> .card) {
+[data-viewport="mobile"] .guide > .pinned-foot--phone:has(> .card) {
   padding-bottom: var(--space-lg);
 }
 
@@ -19313,12 +19328,7 @@ body > .success-toast--fly {
 }
 
 .welcome-pop:not(.welcome-pop--wide, .welcome-pop--narrow) .gameplan-welcome__foot {
-  position: sticky;
-  bottom: 0;
-  z-index: var(--z-sticky);
   margin-block-start: 0;
-  padding: var(--space-lg) 0 var(--space-lg);
-  background: linear-gradient(color-mix(in srgb, var(--color-surface-inverse) 0%, transparent), var(--color-surface-inverse) var(--space-lg));
 }
 
 /* Desktop: wide enough for two columns of about 50 characters, 48 inside. */

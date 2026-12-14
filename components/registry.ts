@@ -24,6 +24,7 @@ import { statementCardStates } from "./presence/StatementCard/StatementCard.stat
 import { pastWeeksStates } from "./presence/PastWeeks/PastWeeks.states";
 import { actionCardStates } from "./insights/ActionCard/ActionCard.states";
 import { sidePanelStates } from "./homepage/SidePanel/SidePanel.states";
+import { pinnedFootStates } from "./layout/PinnedFoot/PinnedFoot.states";
 import { gameplanWelcomeStates } from "./homepage/GameplanWelcome/GameplanWelcome.states";
 import { insightOfDayStates } from "./homepage/InsightOfDay/InsightOfDay.states";
 import { pageNoteStates } from "./layout/PageNote/PageNote.states";
@@ -140,6 +141,7 @@ export const registry: RegisteredComponent[] = [
   fillFromFileStates,
   actionCardStates,
   sidePanelStates,
+  pinnedFootStates,
   gameplanWelcomeStates,
   insightOfDayStates,
   pageNoteStates,

@@ -5,6 +5,7 @@ import { useSky } from "@/components/hub/SnapshotPicker/use-sky";
 import { StepActions } from "@/components/onboarding/StepActions";
 import { Wordmark } from "@/components/primitives/Wordmark";
 import { keepAfterComma } from "@/components/primitives/keep-after-comma";
+import { PinnedFoot } from "@/components/layout/PinnedFoot";
 
 /** The progress line's name, read with its value ("Onboarding progress, 35%"). */
 const PROGRESS_LABEL = "Onboarding progress";
@@ -114,15 +115,11 @@ export function GuidePage({
 
       {children ? <div className="guide__body">{children}</div> : null}
 
-      {foot ? (
-        <div className="guide__actions">{foot}</div>
-      ) : primaryLabel ? (
-        <StepActions
-          className="guide__actions"
-          primaryLabel={primaryLabel}
-          onPrimary={onPrimary}
-          primaryDisabled={primaryDisabled}
-        />
+      {foot || primaryLabel ? (
+        // On the phone the main action pins to the foot (not on the cover or a page with a drawer).
+        <PinnedFoot pin={cover || drawer ? "never" : "phone"} className="guide__actions">
+          {foot ?? <StepActions primaryLabel={primaryLabel!} onPrimary={onPrimary} primaryDisabled={primaryDisabled} />}
+        </PinnedFoot>
       ) : null}
 
       {after ? <div className="guide__after">{after}</div> : null}

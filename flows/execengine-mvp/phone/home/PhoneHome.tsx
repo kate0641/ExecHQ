@@ -226,7 +226,7 @@ function WelcomePopUp({ day }: { day: number }) {
   return (
     <Sheet open={day === 1 && !seen} onClose={markWelcomeSeen} label={GAMEPLAN_WELCOME.heading} size="modal" className={`welcome-pop${fit}`}>
       <CloseButton className="win-pop__close" label={GAMEPLAN_WELCOME.close} onClick={markWelcomeSeen} />
-      <GameplanWelcome headingId="welcome-pop-heading" copy={GAMEPLAN_WELCOME} onStart={markWelcomeSeen} layout={viewport === "web" ? "wide" : "stacked"} />
+      <GameplanWelcome headingId="welcome-pop-heading" copy={GAMEPLAN_WELCOME} onStart={markWelcomeSeen} layout={viewport === "web" ? "wide" : "stacked"} pinStart={viewport === "mobile"} />
     </Sheet>
   );
 }
