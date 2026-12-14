@@ -1,10 +1,11 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { Badge, StatusBadge } from "@/components/primitives/Badge";
 import { Input } from "@/components/form/Input";
 import {
   componentId,
+  getComponent,
   registry,
   registryByFeature,
   registryByGroup,
@@ -34,6 +35,27 @@ export function ComponentCatalogue() {
   );
   const statusFilterId = useId();
   const flowFilterId = useId();
+
+  // The chosen component is kept in the address's hash (#actioncard), so a link can open the
+  // catalogue on one component, and a copied address shows what was being looked at.
+  useEffect(() => {
+    const fromHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1)).toLowerCase();
+      if (!id || !getComponent(id)) return;
+      setSelectedId(id);
+      window.requestAnimationFrame(() =>
+        document.querySelector(".catalogue__item.is-selected")?.scrollIntoView({ block: "nearest" })
+      );
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
+  }, []);
+
+  const choose = (id: string) => {
+    setSelectedId(id);
+    window.history.replaceState(null, "", `#${encodeURIComponent(id)}`);
+  };
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
@@ -153,7 +175,7 @@ export function ComponentCatalogue() {
                             <button
                               type="button"
                               className={`catalogue__item${isSelected ? " is-selected" : ""}`}
-                              onClick={() => setSelectedId(id)}
+                              onClick={() => choose(id)}
                               aria-current={isSelected ? "true" : undefined}
                             >
                               <span className="catalogue__item-name">{component.name}</span>
