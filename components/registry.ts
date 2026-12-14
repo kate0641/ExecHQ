@@ -55,6 +55,7 @@ import { sheetStates } from "./layout/Sheet/Sheet.states";
 import { confirmDialogStates } from "./layout/ConfirmDialog/ConfirmDialog.states";
 import { stepHeaderStates } from "./onboarding/StepHeader/StepHeader.states";
 import { stepActionsStates } from "./onboarding/StepActions/StepActions.states";
+import { onboardingStepsStates } from "./onboarding/OnboardingSteps/OnboardingSteps.states";
 import { noticeStates } from "./onboarding/Notice/Notice.states";
 import { welcomeSplitStates } from "./onboarding/WelcomeSplit/WelcomeSplit.states";
 import { guidePageStates } from "./onboarding/GuidePage/GuidePage.states";
@@ -123,6 +124,7 @@ export const registry: RegisteredComponent[] = [
   listStates,
   stepHeaderStates,
   stepActionsStates,
+  onboardingStepsStates,
   noticeStates,
   welcomeSplitStates,
   guidePageStates,

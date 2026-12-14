@@ -7,17 +7,12 @@ import { Wordmark } from "@/components/primitives/Wordmark";
 import { keepAfterComma } from "@/components/primitives/keep-after-comma";
 import { PinnedFoot } from "@/components/layout/PinnedFoot";
 
-/** The progress line's name, read with its value ("Onboarding progress, 35%"). */
-const PROGRESS_LABEL = "Onboarding progress";
 
 export type SkyGlow = "bottom-right" | "top-right" | "bottom-left" | "top-left";
 
 export interface GuidePageProps {
   /** Where the user is, in words: the part of onboarding, e.g. "About you". */
   part?: string;
-  /** How far through onboarding she is, 0 to 1: a thin line at the top of
-   *  the page, with no words. Left off the cover. */
-  progress?: number;
   /** What ExecEngine knows so far, carried on every page. */
   file?: ReactNode;
   /** The small line over the heading. Done gives it a tick: "Your plan: Step Up, saved". */
@@ -66,7 +61,6 @@ export interface GuidePageProps {
  */
 export function GuidePage({
   part,
-  progress,
   file,
   kicker,
   wordmark = false,
@@ -88,12 +82,8 @@ export function GuidePage({
 }: GuidePageProps) {
   const sky = useSky();
   const inSky = skyPanel && Boolean(drawer) && !cover;
-  const percent = progress === undefined ? undefined : Math.round(Math.min(1, Math.max(0, progress)) * 100);
   const page = (
     <>
-      {percent !== undefined && !cover ? (
-        <progress className="guide__progress" aria-label={PROGRESS_LABEL} max={100} value={percent} />
-      ) : null}
       {part && !cover ? (
         <div className="guide__top">
           <p className="guide__where">

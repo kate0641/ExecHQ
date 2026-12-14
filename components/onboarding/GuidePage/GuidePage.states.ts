@@ -14,7 +14,7 @@ export const guidePageStates = defineComponentStates({
   status: "draft",
   flows: ["execengine-mvp"],
   description:
-    "One page of the guided onboarding: a thin progress line with no words, the page, and its main action at the foot. With an answer drawer, the question stays on the page and the drawer holds only the answer.",
+    "One page of the guided onboarding: the page and its main action at the foot. OnboardingSteps sits just before it. With an answer drawer, the question stays on the page and the drawer holds only the answer.",
   component: GuidePage,
   notApplicable: {
     ...CONTENT_INSIDE,
@@ -26,11 +26,8 @@ export const guidePageStates = defineComponentStates({
       props: { cover: true, wordmark: true, title: GUIDE_C3.welcome.title, lede: GUIDE_C3.welcome.lede, primaryLabel: GUIDE_C3.welcome.cta, onPrimary: noop },
     },
     {
-      label: "With the progress line",
-      description:
-        "A thin line at the top of every onboarding page after the Welcome, with no words: how far through she is, an estimate since paths differ. Here, about a third of the way.",
+      label: "A page",
       props: {
-        progress: 0.35,
         kicker: GUIDE_C3.direction.kicker,
         title: GUIDE_C3.direction.title,
         lede: GUIDE_C3.direction.lede,

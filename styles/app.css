@@ -5812,39 +5812,10 @@ ul.concierge-suggest {
 /* Onboarding's progress line: one thin line at the top of every page after the
    Welcome, no words. The track is the border color and the fill the text color, so a navy page
    remaps both to its inverse set. */
-.guide__progress {
-  display: block;
-  flex: none;
-  inline-size: 100%;
-  block-size: var(--border-width-thick);
-  border: 0;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-border);
-  color: var(--color-text-primary);
-  overflow: hidden;
-  appearance: none;
-}
 
-.guide__progress::-webkit-progress-bar {
-  background-color: var(--color-border);
-  border-radius: var(--radius-pill);
-}
 
-.guide__progress::-webkit-progress-value {
-  background-color: var(--color-text-primary);
-  border-radius: var(--radius-pill);
-}
 
-.guide__progress::-moz-progress-bar {
-  background-color: var(--color-text-primary);
-  border-radius: var(--radius-pill);
-}
 
-@media (prefers-reduced-motion: no-preference) {
-  .guide__progress::-webkit-progress-value {
-    transition: inline-size var(--duration-base) ease;
-  }
-}
 
 .guide__top {
   display: flex;
@@ -14487,13 +14458,6 @@ ul.letter-archive__list {
 /* ---- Lite north star: a navy head with what the plan gives, then ExecEngine asking. Each
    answer is her words in a field, with options under it that fill the field in; Go deeper is a
    card that opens the extra questions under it. */
-.north .guide__progress {
-  margin-inline: calc(-1 * var(--space-lg));
-  inline-size: auto;
-  border-radius: 0;
-  background-color: var(--color-border-inverse);
-  color: var(--color-text-inverse);
-}
 
 .north .guide__head {
   --color-text-primary: var(--color-text-inverse);
@@ -14519,11 +14483,6 @@ ul.letter-archive__list {
   border-radius: var(--radius-card);
 }
 
-[data-viewport="tablet"] .north .guide__progress:not(:where([data-viewport="mobile"] *)),
-[data-viewport="web"] .north .guide__progress:not(:where([data-viewport="mobile"] *)) {
-  margin-inline: 0;
-  border-radius: var(--radius-pill);
-}
 
 /* What the plan gives her: a short list, each line led by its icon. */
 .north__gives {
@@ -17948,11 +17907,6 @@ body > .success-toast--fly {
   padding-inline: var(--north-gutter);
 }
 
-[data-viewport="web"] .erik-north .guide__progress:not(:where([data-viewport="mobile"] *)) {
-  margin: 0;
-  padding: 0;
-  border-radius: 0;
-}
 
 [data-viewport="web"] .erik-north .guide__head:not(:where([data-viewport="mobile"] *)) {
   margin: 0;
@@ -17991,11 +17945,6 @@ body > .success-toast--fly {
   gap: 0;
 }
 
-[data-viewport="web"] .guide.erik-north.north--intro:not(:where([data-viewport="mobile"] *)) > .guide__progress {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline: 0;
-}
 
 [data-viewport="web"] .guide.erik-north.north--intro:not(:where([data-viewport="mobile"] *)) > .guide__head {
   margin: 0;

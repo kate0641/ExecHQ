@@ -30,7 +30,7 @@ import { resetWelcome } from "@/flows/execengine-mvp/phone/home/welcome-seen";
 import { NorthStar } from "./NorthStar";
 import { clearKept, keep, readKept, useClient } from "./resume";
 import type { OnboardingState } from "./shared/state";
-import { LiteSteps } from "./LiteSteps";
+import { OnboardingSteps } from "@/components/onboarding/OnboardingSteps";
 import { VERIFY_WHY } from "@/mock/eric";
 import { useStatusBarTone } from "@/lib/device-tone";
 import { useStepNav } from "@/lib/step-nav";
@@ -88,7 +88,7 @@ const PAGES: Page[] = [
   { id: "north", label: "Positioning Statement", step: "direction" },
 ];
 
-type Frame = Pick<ComponentProps<typeof GuidePage>, "headingId" | "part" | "file" | "sky" | "glow" | "progress">;
+type Frame = Pick<ComponentProps<typeof GuidePage>, "headingId" | "part" | "file" | "sky" | "glow">;
 
 /** The sky's glow moves round the panel from one page to the next. */
 const GLOW_FOR: Partial<Record<PageId, SkyGlow>> = {
@@ -381,7 +381,7 @@ function AccountPage({
   // Continue stays pinned at the page's foot.
   return (
     <>
-      <LiteSteps at={0} />
+      <OnboardingSteps at={0} />
       <GuidePage
         {...frame}
         // Erik Lite: the dark header the Positioning Statement pages open with.

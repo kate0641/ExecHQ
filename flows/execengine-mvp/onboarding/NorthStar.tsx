@@ -13,7 +13,7 @@ import { FIRST_DIRECTIONS, MORE_DIRECTIONS } from "./directions";
 import { NorthStarAgent } from "./NorthStarAgent";
 import { useDictation } from "./shared/useDictation";
 import { AGENT_QUESTIONS } from "./deeper-questions";
-import { LiteSteps } from "./LiteSteps";
+import { OnboardingSteps } from "@/components/onboarding/OnboardingSteps";
 import { POSITIONING_MOMENT_MS, PositioningMoment } from "./PositioningMoment";
 import { readFor, sharpenedFor } from "./north-read";
 import { saveProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
@@ -37,7 +37,7 @@ import { StatementCard } from "@/components/presence/StatementCard";
  * questions she has not answered yet (step 6); Edit it opens the sentence to change by hand.
  */
 
-type Frame = Pick<ComponentProps<typeof GuidePage>, "headingId" | "progress">;
+type Frame = Pick<ComponentProps<typeof GuidePage>, "headingId">;
 
 /** What her Positioning Statement gives her, said on this page. */
 export const PLAN_GIVES = ["Something to work on each day", "Insights to level up", "A check-in each week to adjust your\u00a0trajectory", "Private to you: your organization never\u00a0sees\u00a0it"] as const; // Joined words (\u00a0) set where each line breaks: "your trajectory", "never sees it" (13 Dec)
@@ -820,7 +820,7 @@ export function NorthStar({
     <>
     {/* Positioning Statement: the intro and where she is now; Your Future: where she wants to go,
         and the statement it builds. */}
-    {steps ? <LiteSteps at={talking || stage === "go" ? 2 : 1} /> : null}
+    {steps ? <OnboardingSteps at={talking || stage === "go" ? 2 : 1} /> : null}
     <GuidePage
       // A new screen remounts, so its head and body fly in from the right. The key comes before
       // the spread, or React reads the children as an unkeyed list.
