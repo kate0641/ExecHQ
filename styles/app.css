@@ -14549,7 +14549,7 @@ ul.letter-archive__list {
 .north__gives > li {
   display: flex;
   align-items: center;
-  gap: var(--space-xs);
+  gap: var(--space-md);
   font-size: var(--text-sm);
   line-height: var(--leading-snug);
   color: var(--color-text-inverse);
