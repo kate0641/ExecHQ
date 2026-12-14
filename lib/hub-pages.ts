@@ -111,7 +111,14 @@ export function getHubPage(key: HubPageKey): HubPage {
 export interface PageSpec {
   slug: string;
   name: string;
+  /** The page's whole title, for a document that is not an interaction spec. Defaults to
+   *  "<name>: interaction spec". */
+  title?: string;
 }
+
+/** The MVP's visual spec: how every MVP page looks, beside the interaction specs. Listed under
+ *  both MVPs, since it covers the member pages and the admin's. */
+const VISUAL_SPEC: PageSpec = { slug: "mvp-visual", name: "Visual spec", title: "ExecEngine MVP: visual spec" };
 
 /** The pages to review now, one row each in one table (option C, Kate 3 Dec): the page's name as its
  *  link, one line on what it is, its status and its interaction spec. Grouped as the ExecEngine MVP,
@@ -140,6 +147,7 @@ export const CURRENT_PAGES: readonly {
           { slug: "mvp-presence", name: "Presence & Signal Data" },
           { slug: "mvp-library", name: "Content Library" },
           { slug: "mvp-profile", name: "Profile" },
+          VISUAL_SPEC,
         ],
       },
       { flow: "execengine-mvp", concept: "onboarding", name: "Onboarding", line: "Erik\u2019s onboarding: Welcome, Account, then her north star. Ends on Home.", specs: [{ slug: "mvp-onboarding", name: "Onboarding" }] },
@@ -149,7 +157,7 @@ export const CURRENT_PAGES: readonly {
   {
     title: "Admin Dashboard MVP",
     rows: [
-      { flow: "admin-mvp", concept: "dashboard", name: "Admin Dashboard", line: "What the program admin sees: the cohort, never a person.", specs: [{ slug: "admin-mvp-dashboard", name: "Admin Dashboard" }] },
+      { flow: "admin-mvp", concept: "dashboard", name: "Admin Dashboard", line: "What the program admin sees: the cohort, never a person.", specs: [{ slug: "admin-mvp-dashboard", name: "Admin Dashboard" }, VISUAL_SPEC] },
       { flow: "admin-mvp", concept: "weekly-letter", name: "The weekly letter", line: "The dashboard as a Monday letter instead." },
       { flow: "admin-mvp", concept: "profile", name: "Admin profile", line: "The admin\u2019s own account, from the dashboard\u2019s header.", specs: [{ slug: "admin-mvp-profile", name: "Admin profile" }] },
       { flow: "admin-mvp", concept: "login", name: "Admin login", line: "How an admin gets back in: emailed code, Google or Apple.", specs: [{ slug: "admin-mvp-login", name: "Admin login" }] },
@@ -157,6 +165,8 @@ export const CURRENT_PAGES: readonly {
   },
 ];
 
-/** Every interaction spec the current pages list, for the spec pages' routes. */
-export const PAGE_SPECS: readonly PageSpec[] = CURRENT_PAGES.flatMap((group) => group.rows.flatMap((row) => row.specs ?? []));
+/** Every interaction spec the current pages list, once each, for the spec pages' routes. */
+export const PAGE_SPECS: readonly PageSpec[] = [
+  ...new Map(CURRENT_PAGES.flatMap((group) => group.rows.flatMap((row) => row.specs ?? [])).map((item) => [item.slug, item])).values(),
+];
 

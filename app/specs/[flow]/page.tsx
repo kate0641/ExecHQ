@@ -15,16 +15,17 @@ export function generateStaticParams() {
   ];
 }
 
-/** The spec's title: a flow's, or one of the current pages' own specs. */
+/** The page's whole title: a flow's spec, one of the current pages' own, or a document with a title of its own. */
 function specTitle(slug: string): string | undefined {
   const page = PAGE_SPECS.find((item) => item.slug === slug);
-  if (page) return page.name;
-  return getFlow(slug)?.title;
+  if (page) return page.title ?? `${page.name}: interaction spec`;
+  const flow = getFlow(slug);
+  return flow ? `${flow.title}: interaction spec` : undefined;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ flow: string }> }) {
   const title = specTitle((await params).flow);
-  return { title: title ? `${title} — interaction spec` : "Interaction spec" };
+  return { title: title ?? "Interaction spec" };
 }
 
 /**
@@ -42,7 +43,7 @@ export default async function SpecPage({ params }: { params: Promise<{ flow: str
     <HubChrome
       page="hub"
       bare
-      title={`${title}: interaction spec`}
+      title={title}
       intro={
         <p>
           <TextLink href="/" tone="standalone">
