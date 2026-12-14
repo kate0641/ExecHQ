@@ -660,6 +660,12 @@ button.link {
   color: var(--color-icon-secondary-ink);
 }
 
+/* Tint: flat light blue, the band's, for a mark that repeats down a list (14 Dec). */
+.disc--tint {
+  background: var(--color-surface-band);
+  color: var(--color-text-primary);
+}
+
 /* A figure: a number in the figure type inside the disc, beside the thing it counts (14 Dec). */
 .disc--figure {
   font-family: var(--type-figure-font);
@@ -6552,15 +6558,16 @@ ul.baseline-list__rows {
 }
 
 /* An icon before the label, grey, so the words still lead. */
+/* A row with a disc: name and numbers centred on the disc, so they share one line (14 Dec). */
+.baseline-list__row:has(> .baseline-list__label--icon) {
+  align-items: center;
+}
+
+/* Each signal's icon in a light-blue disc (14 Dec), 12 before its name. */
 .baseline-list__label--icon {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-xs);
-}
-
-.baseline-list__label--icon > svg {
-  flex: none;
-  color: var(--color-text-secondary);
+  gap: var(--space-sm);
 }
 
 /* Start, arrow and now sit in fixed columns, so the arrows line up down the
@@ -19247,6 +19254,20 @@ body > .success-toast--fly {
 .north-star-edit .who-box__editor textarea {
   overflow: hidden;
   resize: none;
+}
+
+/* Signal Picture on Presence, more room under its navy head (14 Dec): 24 between its parts, 16
+   above and below each row, 24 between the line at its foot and its buttons. */
+.desk-presence--mvp .signal-picture--card.account-card {
+  gap: var(--space-lg);
+}
+
+.desk-presence--mvp .baseline-list__row {
+  padding-block: var(--space-md);
+}
+
+.desk-presence--mvp .signal-picture--two-tone .presence-signals__foot {
+  gap: var(--space-lg);
 }
 
 /* Signal Picture on Presence: each figure column holds five characters (1,240 · 12.5K · 125K,
