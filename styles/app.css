@@ -10550,13 +10550,6 @@ ul.card-carousel__track {
   color: var(--color-text-secondary);
 }
 
-/* A box she left empty: dashed, with why it matters and an Add button. */
-.who-box--empty {
-  padding: var(--space-md) var(--space-lg);
-  border: var(--border-width-medium) dashed var(--color-border-strong);
-  border-radius: var(--radius-card);
-}
-
 .who-box__add {
   align-self: flex-start;
 }
@@ -19020,13 +19013,6 @@ body > .success-toast--fly {
 
 .eric-presence--mvp .presence-col--who :is(.who-box__top, .fill-file__top) :focus-visible {
   outline-color: var(--color-focus-inverse);
-}
-
-/* An empty box keeps its dashed edge, and its strip runs edge to edge like the filled cards': the
-   card's own padding, the strip clipped to its corners (13 Dec; it sat 8 in from each side). */
-.eric-presence--mvp .presence-col--who .who-box--empty {
-  overflow: hidden;
-  padding: var(--space-card-padding);
 }
 
 /* Signal Picture, nothing added: Start me at zero (a text link) at the left edge, Add your numbers

@@ -119,21 +119,17 @@ function WhoBox({
 }) {
   const headingId = `who-${id}-heading`;
   if (empty) {
-    // Nothing in it yet: dashed, with what filling it in will do for her and the button that adds it.
+    // Nothing in it yet: the same library Panel as a filled box (13 Dec: no dashed edge), with what
+    // filling it in will do for her, an example, and the button that adds it in place of Edit.
     return (
-      <section className="who-box who-box--empty" aria-labelledby={headingId}>
-        <div className="who-box__top">
-          <h4 className="who-box__heading" id={headingId}>
-            {heading}
-          </h4>
-        </div>
+      <Panel tone="strip" className="who-box who-box--empty" headingLevel={4} title={heading} headingId={headingId}>
         <p className="eric-section__text">{empty.why}</p>
         <p className="who-box__example">{empty.example}</p>
         <Button variant="secondary" size="sm" className="who-box__add" onClick={onEdit}>
           <Icon name="plus" size={16} />
           {empty.add}
         </Button>
-      </section>
+      </Panel>
     );
   }
   return (
