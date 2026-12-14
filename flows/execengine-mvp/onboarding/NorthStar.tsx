@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type ComponentProps, type CSSProperties } from "react";
 import { keep, readKept, useClient } from "./resume";
 import { ChipGroup } from "@/components/form/ChipGroup";
+import { StepActions } from "@/components/onboarding/StepActions";
 import { Input } from "@/components/form/Input";
 import { MicButton } from "@/components/form/MicButton";
 import { GuidePage } from "@/components/onboarding/GuidePage";
@@ -111,20 +112,18 @@ function StageNav({
   previousLabel?: string;
 }) {
   return (
-    <div className="north-nav">
-      {onPrevious ? (
-        <button type="button" className="link north-nav__back" onClick={onPrevious}>
-          <Icon name="chevron-left" size={16} />
-          {previousLabel}
-        </button>
-      ) : (
-        <span />
-      )}
-      <Button variant="primary" size="sm" onClick={onNext} disabled={disabled}>
-        {label}
-        <Icon name="chevron" size={16} />
-      </Button>
-    </div>
+    <StepActions
+      className="north-nav"
+      layout="split"
+      size="sm"
+      primaryLabel={label}
+      primaryIcon="chevron"
+      onPrimary={onNext}
+      primaryDisabled={disabled}
+      secondaryLabel={onPrevious ? previousLabel : undefined}
+      secondaryIcon="chevron-left"
+      onSecondary={onPrevious}
+    />
   );
 }
 
@@ -177,6 +176,8 @@ function stretchTrail(width: number) {
   };
 }
 
+/** The intro's trail map: a one-off illustration by design (approved 13 Dec), not a library
+ *  component. Its pin and goal are the library's Disc; the dotted path is artwork for this screen. */
 function TrailMap({ stage }: { stage: Stage }) {
   const mask = `trail-map-${useId().replace(/:/g, "")}`;
   const ref = useRef<SVGSVGElement>(null);

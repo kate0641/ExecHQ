@@ -4526,6 +4526,29 @@ ul.concierge-suggest {
   flex-direction: row;
 }
 
+/* With a text link (Previous, Cancel): one row at every size, each at its own width, the link
+   first. Split puts the link at the left edge and the button at the right. */
+.step-actions--paired .step-actions__row,
+.step-actions--split .step-actions__row {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.step-actions--paired .step-actions__row > .btn,
+.step-actions--split .step-actions__row > .btn {
+  flex: none;
+  width: auto;
+}
+
+.step-actions--split .step-actions__row {
+  justify-content: space-between;
+}
+
+.step-actions--split .step-actions__row > .btn:only-child {
+  margin-inline-start: auto;
+}
+
 /* --- Welcome --- */
 /* The first screen of onboarding. A dark panel with the wordmark and one serif
    line, and a white sheet with the welcome and the ask. Full-bleed, so the
@@ -4986,22 +5009,7 @@ ul.concierge-suggest {
 }
 
 .north-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-md);
   margin-top: var(--space-lg);
-}
-
-.north-nav .btn {
-  flex: none;
-  width: auto;
-}
-
-.north-nav__back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3xs);
 }
 
 /* After Continue the north star's box is the screen: the dark header and its copy go. Its
@@ -5019,11 +5027,6 @@ ul.concierge-suggest {
 
 /* The Refine It sheet. It rises from the foot of the screen; the close button stays at the
    top and Update my north star at the foot while the three questions scroll between them. */
-
-/* On the dark intro, Previous reads in the header's light text. */
-.north--intro .north-nav__back {
-  color: var(--color-text-inverse);
-}
 
 @keyframes north-fly-in {
   from {
@@ -7526,23 +7529,7 @@ ul.baseline-list__rows {
   gap: var(--space-md);
 }
 
-.login__or {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-sm);
-  margin: 0;
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-}
 
-.login__or::before,
-.login__or::after {
-  content: "";
-  width: var(--space-3xl);
-  height: var(--border-width-thin);
-  background-color: var(--color-border);
-}
 
 .login__small {
   margin: 0;
@@ -14919,27 +14906,9 @@ ul.letter-archive__list {
   .north-agent__pick-actions { animation-delay: 250ms; }
 }
 
-/* Each question reads as the advisor talking: no box, the question a touch heavier than
-   the lines around it, its example under it, quieter. */
-.north-agent__question {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2xs);
-}
 
-.north-agent__question > p {
-  margin: 0;
-}
 
-.north-agent__question-ask {
-  font-weight: var(--weight-semibold);
-  color: var(--color-text-primary);
-}
 
-.north-agent__question-example {
-  font-size: var(--text-sm);
-  color: var(--color-text-secondary);
-}
 
 /* Skip is a text link, a way past the question rather than an answer. */
 .north-agent__skip {
@@ -18257,13 +18226,9 @@ body > .success-toast--fly {
   max-inline-size: calc((100% - var(--space-3xl)) / 2);
 }
 
-[data-viewport="web"] .erik-north.north--intro .north-nav:not(:where([data-viewport="mobile"] *)) {
-  justify-content: flex-start;
-}
-
-/* The intro has no Previous: its empty slot would push the button in by the gap. */
-[data-viewport="web"] .erik-north.north--intro .north-nav > span:empty:not(:where([data-viewport="mobile"] *)) {
-  display: none;
+/* The intro has no Previous: Next sits under the words, not at the right edge. */
+[data-viewport="web"] .erik-north.north--intro .north-nav .step-actions__row > .btn:only-child:not(:where([data-viewport="mobile"] *)) {
+  margin-inline-start: 0;
 }
 
 [data-viewport="web"] .erik-north.north--intro .guide__head-foot > .trail-map:not(:where([data-viewport="mobile"] *)) {

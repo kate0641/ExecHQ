@@ -1,49 +1,66 @@
 "use client";
 
-import { Button } from "@/components/primitives/Button";
+import { Button, type ButtonSize } from "@/components/primitives/Button";
+import { Icon, type IconName } from "@/components/primitives/Icon";
 
 export interface StepActionsProps {
   primaryLabel: string;
   onPrimary?: () => void;
   primaryDisabled?: boolean;
-  /** The skip path. Rendered at the same size and weight as the primary action,
-   *  never as a link or a quiet ghost. Omit it where a step has no skip. */
-  skipLabel?: string;
-  onSkip?: () => void;
+  /** "submit" when the row closes a form. */
+  primaryType?: "button" | "submit";
+  /** An icon after the main action's words: Next's chevron. */
+  primaryIcon?: IconName;
+  /** The way back or out, as a text link (the library's ghost Button): Previous, Cancel, Don't add.
+   *  It comes first, on the left; the main action is on the right. Omit it where there is none. */
+  secondaryLabel?: string;
+  onSecondary?: () => void;
+  /** An icon before the text link's words: Previous's chevron. */
+  secondaryIcon?: IconName;
+  /** Words read after the text link by screen readers only, e.g. what Cancel leaves. */
+  secondarySrSuffix?: string;
+  /** together: the link and the button side by side (a pop-up's Cancel and Save). split: the link at
+   *  the left edge and the button at the right (onboarding's Previous and Next). */
+  layout?: "together" | "split";
+  size?: ButtonSize;
   className?: string;
 }
 
 /**
- * The actions at the foot of an onboarding step.
- *
- * The skip path is the whole reason this component exists. The brief is explicit
- * that skipping must read as a legitimate choice rather than an escape hatch for
- * people who did not finish, so the two actions are rendered as peers: same
- * size, same row, equal width. Skip is `secondary`, not `ghost` — a ghost button
- * would demote it visually, which is the exact failure to avoid.
- *
- * Skip comes second in the DOM so the primary action is reached first by
- * keyboard, but it is never smaller, quieter or further down the page.
+ * The actions at the foot of a step or a form: the main action, and the way back or out as a
+ * text link before it. Without a text link, the main action stands alone (full width on the
+ * phone, at its own width from tablet up). Cancel is never a filled button (13 Dec).
  */
 export function StepActions({
   primaryLabel,
   onPrimary,
   primaryDisabled = false,
-  skipLabel,
-  onSkip,
+  primaryType = "button",
+  primaryIcon,
+  secondaryLabel,
+  onSecondary,
+  secondaryIcon,
+  secondarySrSuffix,
+  layout = "together",
+  size,
   className,
 }: StepActionsProps) {
+  const paired = secondaryLabel ? "step-actions--paired" : null;
+  const classes = ["step-actions", paired, layout === "split" ? "step-actions--split" : null, className].filter(Boolean).join(" ");
   return (
-    <div className={["step-actions", className].filter(Boolean).join(" ")}>
+    <div className={classes}>
       <div className="step-actions__row">
-        <Button variant="primary" onClick={onPrimary} disabled={primaryDisabled}>
-          {primaryLabel}
-        </Button>
-        {skipLabel ? (
-          <Button variant="secondary" onClick={onSkip}>
-            {skipLabel}
+        {secondaryLabel ? (
+          <Button variant="ghost" size={size} onClick={onSecondary}>
+            {secondaryIcon ? <Icon name={secondaryIcon} size={16} /> : null}
+            {secondaryLabel}
+            {secondarySrSuffix ? <span className="u-visually-hidden"> {secondarySrSuffix}</span> : null}
           </Button>
         ) : null}
+        <Button variant="primary" size={size} type={primaryType} onClick={onPrimary} disabled={primaryDisabled}>
+          {primaryLabel}
+          {primaryIcon ? <Icon name={primaryIcon} size={16} /> : null}
+        </Button>
       </div>
     </div>
   );

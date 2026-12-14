@@ -345,14 +345,15 @@ export function NorthStarAgent({
                       {messages.map((m, i) => (
                         <ChatMessage key={m.id} from={m.from} lead={m.from === "advisor" && messages[i - 1]?.from !== "advisor"}>
                           {m.question ? (
-                            <div className="north-agent__question">
-                              <p className="north-agent__question-ask">{m.question.ask}</p>
+                            // A question is an ordinary message: the ask, then its example with the label in bold.
+                            <>
+                              <p>{m.question.ask}</p>
                               {m.question.example ? (
-                                <p className="north-agent__question-example">
+                                <p>
                                   <strong>{COPY.exampleLabel}</strong> “{m.question.example}”
                                 </p>
                               ) : null}
-                            </div>
+                            </>
                           ) : m.statement ? (
                             <figure className="north-agent__statement">
                               <figcaption className="north-agent__statement-label">{COPY.statementLabel}</figcaption>

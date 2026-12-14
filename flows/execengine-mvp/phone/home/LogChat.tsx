@@ -296,9 +296,7 @@ export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void
                       {messages.map((m, i) => (
                         <ChatMessage key={m.id} from={m.from} lead={m.from === "advisor" && messages[i - 1]?.from !== "advisor"}>
                           {m.question ? (
-                            <div className="north-agent__question">
-                              <p className="north-agent__question-ask">{m.text}</p>
-                            </div>
+                            <p>{m.text}</p>
                           ) : m.from === "advisor" ? (
                             <p>{m.text}</p>
                           ) : (

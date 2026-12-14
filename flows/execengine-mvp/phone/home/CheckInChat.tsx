@@ -463,20 +463,20 @@ export function CheckInChat({ day, onClose }: { day: number; onClose: () => void
                       {messages.map((m, i) => (
                         <ChatMessage key={m.id} from={m.from} lead={m.from === "advisor" && messages[i - 1]?.from !== "advisor"}>
                           {m.question ? (
-                            <div className="north-agent__question">
+                            <>
                               {m.question.said ? (
                                 <figure className="check-in-chat__said">
                                   <figcaption className="check-in-chat__said-topic">{m.question.topic}</figcaption>
                                   <blockquote>“{m.question.said}”</blockquote>
                                 </figure>
                               ) : null}
-                              <p className="north-agent__question-ask">{m.question.ask}</p>
+                              <p>{m.question.ask}</p>
                               {m.question.example ? (
-                                <p className="north-agent__question-example">
+                                <p>
                                   <strong>{COPY.exampleLabel}</strong> “{m.question.example}”
                                 </p>
                               ) : null}
-                            </div>
+                            </>
                           ) : m.statement ? (
                             <figure className="north-agent__statement">
                               <figcaption className="north-agent__statement-label">{COPY.statementLabel}</figcaption>
