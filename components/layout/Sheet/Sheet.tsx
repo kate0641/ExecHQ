@@ -19,6 +19,10 @@ export interface SheetProps {
   /** How much of the screen it takes: up from the foot (the default), taller, a card in the
    *  middle (`modal`), or the whole screen with no grab bar (`full`). */
   size?: "default" | "tall" | "modal" | "full";
+  /** A selector inside the sheet for what takes focus as it opens, such as
+   *  "textarea, input" for a sheet that edits something. Defaults to the
+   *  heading (with tabindex="-1"), else the first control. */
+  initialFocus?: string;
   className?: string;
 }
 
@@ -39,6 +43,7 @@ export function Sheet({
   returnFocusTo,
   inline = false,
   size = "default",
+  initialFocus,
   className,
 }: SheetProps) {
   const anchor = useRef<HTMLSpanElement>(null);
@@ -46,9 +51,9 @@ export function Sheet({
   const [host, setHost] = useState<Element | null>(null);
   // The latest handlers, so the modal setup runs once per opening rather than
   // on every render.
-  const handlers = useRef({ onClose, returnFocusTo });
+  const handlers = useRef({ onClose, returnFocusTo, initialFocus });
   useEffect(() => {
-    handlers.current = { onClose, returnFocusTo };
+    handlers.current = { onClose, returnFocusTo, initialFocus };
   });
 
   // Find the device screen this sheet belongs to, from where it is mounted.
@@ -67,7 +72,9 @@ export function Sheet({
     // The sheet's heading takes focus when it can (one with tabindex="-1"), so
     // a screen reader starts at the top and no ring sits on the close button
     // as the sheet opens. Otherwise the first control.
+    const wanted = handlers.current.initialFocus;
     const start =
+      (wanted ? panel.current?.querySelector<HTMLElement>(wanted) : null) ??
       panel.current?.querySelector<HTMLElement>(':is(h1, h2, h3)[tabindex="-1"]') ??
       panel.current?.querySelector<HTMLElement>(FOCUSABLE);
     start?.focus({ preventScroll: true });

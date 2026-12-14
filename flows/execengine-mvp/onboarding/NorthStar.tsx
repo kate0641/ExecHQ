@@ -932,6 +932,7 @@ export function NorthStar({
             onClose={() => setStep("done")}
             label={COPY.statement.label}
             size="modal"
+            initialFocus="textarea"
             className="north-star-edit"
             returnFocusTo={() => document.querySelector<HTMLElement>(".north-star__edit")}
           >
