@@ -1096,6 +1096,55 @@ button.link {
   min-width: 0;
 }
 
+/* A title with an action beside it (Edit), at the right. */
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.panel__head > .panel__title {
+  margin: 0;
+}
+
+/* Strip: the title in a slim navy strip over a white body (Presence's Who you are, 13 Dec).
+   Title on the Subheading role in yellow; 16 all round so the strip stays slim. */
+.panel--strip {
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.panel--strip > .panel__head {
+  padding: var(--space-xs) var(--space-card-padding);
+  min-block-size: calc(var(--space-lg) + var(--space-card-padding) * 2);
+  box-sizing: border-box;
+  background-color: var(--color-surface-inverse);
+}
+
+.panel--strip .panel__title {
+  font-family: var(--type-subheading-font);
+  font-size: var(--type-subheading-size);
+  font-weight: var(--type-subheading-weight);
+  line-height: var(--type-subheading-leading);
+  letter-spacing: var(--type-subheading-tracking);
+  color: var(--color-headline-on-inverse);
+}
+
+.panel--strip > .panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-card-padding);
+}
+
+/* A text link on navy reads in the light text. */
+.u-on-inverse .btn--ghost {
+  color: var(--color-text-inverse);
+}
+
 /* --- 5. SHELL --- */
 
 .prototype {

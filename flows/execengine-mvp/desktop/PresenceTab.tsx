@@ -44,6 +44,7 @@ import { notify, setWinDone, useHome } from "@/flows/execengine-mvp/store";
 import { dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
 import { useSignalNumbers } from "./signal-numbers";
 import { type SignalWin } from "./signal-wins";
+import { Panel } from "@/components/layout/Panel";
 import { StepActions } from "@/components/onboarding/StepActions";
 
 const num = (s: string | number) => (typeof s === "number" ? s : Number(String(s).replace(/[^\d.-]/g, "")) || 0);
@@ -107,20 +108,39 @@ function WhoBox({
   children: ReactNode;
 }) {
   const headingId = `who-${id}-heading`;
+  if (empty) {
+    // Nothing in it yet: dashed, with what filling it in will do for her and the button that adds it.
+    return (
+      <section className="who-box who-box--empty" aria-labelledby={headingId}>
+        <div className="who-box__top">
+          <h4 className="who-box__heading" id={headingId}>
+            {heading}
+          </h4>
+        </div>
+        <p className="eric-section__text">{empty.why}</p>
+        <p className="who-box__example">{empty.example}</p>
+        <Button variant="secondary" size="sm" className="who-box__add" onClick={onEdit}>
+          <Icon name="plus" size={16} />
+          {empty.add}
+        </Button>
+      </section>
+    );
+  }
   return (
-    <section className={`who-box ${empty ? "who-box--empty" : "card"}`} aria-labelledby={headingId}>
-      <div className="who-box__top">
-        <h4 className="who-box__heading" id={headingId}>
-          {heading}
-        </h4>
-        {empty ? null : (
-          <button type="button" className="link link--standalone who-box__edit" onClick={onEdit}>
-            {L.edit}
-            <span className="u-visually-hidden"> {heading}</span>
-          </button>
-        )}
-      </div>
-      {tag && !empty ? (
+    <Panel
+      tone="strip"
+      className="who-box"
+      headingLevel={4}
+      title={heading}
+      headingId={headingId}
+      action={
+        <Button variant="ghost" size="sm" className="who-box__edit" onClick={onEdit}>
+          {L.edit}
+          <span className="u-visually-hidden"> {heading}</span>
+        </Button>
+      }
+    >
+      {tag ? (
         // Where the words came from: a plain link to that file in her Content Library, with the file's
         // icon, as the file links on Filled in for you; plain words when there is no file to open.
         <p className="who-box__source">
@@ -134,22 +154,9 @@ function WhoBox({
           )}
         </p>
       ) : null}
-      {empty ? (
-        <>
-          <p className="eric-section__text">{empty.why}</p>
-          <p className="who-box__example">{empty.example}</p>
-          <Button variant="secondary" size="sm" className="who-box__add" onClick={onEdit}>
-            <Icon name="plus" size={16} />
-            {empty.add}
-          </Button>
-        </>
-      ) : (
-        <>
-          {sub ? <p className="who-box__sub">{sub}</p> : null}
-          {children}
-        </>
-      )}
-    </section>
+      {sub ? <p className="who-box__sub">{sub}</p> : null}
+      {children}
+    </Panel>
   );
 }
 
