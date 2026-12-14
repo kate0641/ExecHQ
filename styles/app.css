@@ -19474,14 +19474,29 @@ ol.who-box__numbered {
   align-items: flex-start;
   gap: var(--space-xs);
   padding-block-start: var(--space-md);
-  /* The same hairline as the desktop card's, between her statement and her two roles (14 Dec). */
-  border-block-start: var(--border-width-thin) solid var(--color-insight-divider);
+  /* The statement's hairline, between her statement and her two roles (14 Dec). */
+  border-block-start: var(--border-width-thin) solid var(--color-statement-divider);
 }
 
 /* On the tablet too: the hairline under her statement, as on the phone, the roles the same size. */
 [data-viewport="tablet"] .ns-arrow {
-  padding-block-start: var(--space-md);
-  border-block-start: var(--border-width-thin) solid var(--color-insight-divider);
+  padding-block-start: var(--space-lg);
+  border-block-start: var(--border-width-thin) solid var(--color-statement-divider);
+}
+
+/* The tablet card as the desktop's: 32 all round, 24 between its parts (14 Dec). */
+[data-viewport="tablet"] :is(.mvp-presence .presence-head, .north-pos) > .who-box--navy.north-star {
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+}
+
+/* On the phone: 24 all round, and 16 between each disc and its words (14 Dec). */
+[data-viewport="mobile"] :is(.mvp-presence .presence-head, .north-pos) > .who-box--navy.north-star {
+  padding: var(--space-lg);
+}
+
+[data-viewport="mobile"] .ns-arrow > .north-star__end {
+  gap: var(--space-md);
 }
 
 [data-viewport="tablet"] .north-star__role--to {
@@ -19556,7 +19571,7 @@ ol.who-box__numbered {
   margin: 0;
   padding: 0 0 0 var(--space-xl);
   border: 0;
-  border-inline-start: var(--border-width-thin) solid var(--color-insight-divider);
+  border-inline-start: var(--border-width-thin) solid var(--color-statement-divider);
 }
 
 [data-viewport="web"] .desk-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow > .north-star__end {
