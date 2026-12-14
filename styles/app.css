@@ -18793,7 +18793,8 @@ body > .success-toast--fly {
 :is([data-viewport="web"], [data-viewport="tablet"]) .ewr__head:not(:where([data-viewport="mobile"] *)) > .ewr__tools {
   grid-column: 2;
   grid-row: 1 / span 2;
-  align-self: start;
+  /* The buttons' foot level with the date's (14 Dec). */
+  align-self: end;
   justify-content: flex-end;
   margin-block-start: 0;
 }
