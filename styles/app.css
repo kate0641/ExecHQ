@@ -16029,7 +16029,7 @@ ul.north__upload {
 .insight-card--wide .insight-card__why b {
   display: flex;
   align-items: center;
-  min-block-size: 2.5rem;
+  min-block-size: var(--icon-secondary-size);
   margin-block-end: var(--space-md);
 }
 
