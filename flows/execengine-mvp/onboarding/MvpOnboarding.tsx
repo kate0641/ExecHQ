@@ -195,9 +195,7 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
           </Link>
         </p>
       );
-      // Erik Lite: one screen on web too, not split. Splitting the statement from its
-      // serif line across two panels broke the message apart; on web it is the phone's dark cover,
-      // larger and centred (styles/app.css, [data-viewport="web"] .erik-welcome).
+      // One screen on web too, not split: the cover keeps the statement and its serif line together.
       return (
         <GuidePage
           cover
@@ -208,7 +206,6 @@ function OnboardingGuide({ edit }: { edit: boolean }) {
           primaryLabel={GUIDE_C3.welcome.cta}
           onPrimary={next}
           after={logIn}
-          className="erik-welcome"
         >
           <p className="guide__quote">{GUIDE_C3.welcome.quote}</p>
         </GuidePage>

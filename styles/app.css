@@ -4983,25 +4983,15 @@ ul.concierge-suggest {
   }
 }
 
-/* The welcome: Get started pulses, a ring breathing out from the button, to draw the
-   eye to the one way in. Still for reduced motion. */
-.erik-welcome {
-  --start-pulse: var(--color-start-pulse);
-  --start-pulse-end: var(--color-start-pulse-end);
-}
-
-/* The welcome's headline is yellow, as every headline on navy. */
-.erik-welcome.guide--cover .guide__title {
-  color: var(--color-headline-on-inverse);
-}
-
-.erik-welcome.guide--cover {
+/* The cover (GuidePage `cover`): Get started pulses, a ring breathing out from the button, to
+   draw the eye to the one way in. Still for reduced motion. */
+.guide--cover {
   --start-pulse: var(--color-start-pulse-on-inverse);
   --start-pulse-end: var(--color-start-pulse-on-inverse-end);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .erik-welcome .step-actions__row > .btn:first-child {
+  .guide--cover .step-actions__row > .btn:first-child {
     animation: start-pulse 1.8s ease-out infinite;
   }
 }
@@ -6031,9 +6021,13 @@ ul.concierge-suggest {
   margin-inline: auto;
 }
 
-.guide--cover .guide__title,
 .guide--cover .guide__lede {
   color: var(--color-text-inverse);
+}
+
+/* The headline is yellow, as every headline on navy. */
+.guide--cover .guide__title {
+  color: var(--color-headline-on-inverse);
 }
 
 .guide--cover .guide__quote {
@@ -17562,45 +17556,45 @@ body > .success-toast--fly {
   }
 }
 
-/* The welcome on web: the phone's dark cover, larger and centered, with Get started right
+/* The cover on web: the phone's dark cover, larger and centered, with Get started right
    under its words, so the message stays in one piece. */
-[data-viewport="web"] .erik-welcome.guide--cover > * {
+[data-viewport="web"] .guide--cover > * {
   max-width: 44rem;
   text-align: center;
 }
 
-[data-viewport="web"] .erik-welcome .guide__head {
+[data-viewport="web"] .guide--cover .guide__head {
   align-items: center;
   gap: var(--space-lg);
 }
 
-[data-viewport="web"] .erik-welcome .guide__wordmark {
+[data-viewport="web"] .guide--cover .guide__wordmark {
   justify-content: center;
   margin-bottom: var(--space-sm);
 }
 
-[data-viewport="web"] .erik-welcome .guide__title {
+[data-viewport="web"] .guide--cover .guide__title {
   font-size: var(--type-display-size);
   line-height: var(--type-display-leading);
 }
 
-[data-viewport="web"] .erik-welcome .guide__lede {
+[data-viewport="web"] .guide--cover .guide__lede {
   font-size: var(--text-xl);
 }
 
-[data-viewport="web"] .erik-welcome .guide__body {
+[data-viewport="web"] .guide--cover .guide__body {
   margin-block: var(--space-lg) 0;
 }
 
-[data-viewport="web"] .erik-welcome .guide__quote {
+[data-viewport="web"] .guide--cover .guide__quote {
   font-size: var(--type-editorial-size-md);
 }
 
-[data-viewport="web"] .erik-welcome .guide__actions {
+[data-viewport="web"] .guide--cover .guide__actions {
   margin-block: var(--space-xl) auto;
 }
 
-[data-viewport="web"] .erik-welcome .step-actions__row {
+[data-viewport="web"] .guide--cover .step-actions__row {
   justify-content: center;
 }
 
@@ -18067,7 +18061,7 @@ body > .success-toast--fly {
   }
 
   .guide.erik-north .guide__head > * {
-    animation: erik-rise 520ms var(--easing-standard) both;
+    animation: lite-build-in 520ms var(--easing-standard) both;
   }
 
   .guide.erik-north .guide__head > :nth-child(2) {
@@ -18084,16 +18078,16 @@ body > .success-toast--fly {
   .guide.erik-north.north--go .guide__actions,
   .guide.erik-account > .guide__body,
   .guide.erik-account > .guide__actions {
-    animation: erik-rise 560ms var(--easing-standard) 200ms both;
+    animation: lite-build-in 560ms var(--easing-standard) 200ms both;
   }
 
   .guide.erik-north.north--intro .north__gives > li {
-    animation: erik-rise 480ms var(--easing-standard) both;
+    animation: lite-build-in 480ms var(--easing-standard) both;
     animation-delay: calc(260ms + var(--i, 0) * 90ms);
   }
 
   .guide.erik-north.north--intro .north-nav .btn {
-    animation: erik-rise 480ms var(--easing-standard) 560ms both;
+    animation: lite-build-in 480ms var(--easing-standard) 560ms both;
   }
 }
 
@@ -18101,23 +18095,16 @@ body > .success-toast--fly {
   from { transform: scaleX(0); }
 }
 
-@keyframes erik-rise {
-  from {
-    opacity: 0;
-    transform: translateY(var(--space-sm));
-  }
-}
-
 /* Get started on tablet and web is never smaller than on the phone, where it runs the width
    of the screen (about 22rem). The shared rule sizes it to its words beyond the phone; here it
    keeps a phone's width, centered, with its words a step larger. */
-[data-viewport="tablet"] .erik-welcome .step-actions__row:not(:where([data-viewport="mobile"] *)),
-[data-viewport="web"] .erik-welcome .step-actions__row:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="tablet"] .guide--cover .step-actions__row:not(:where([data-viewport="mobile"] *)),
+[data-viewport="web"] .guide--cover .step-actions__row:not(:where([data-viewport="mobile"] *)) {
   justify-content: center;
 }
 
-[data-viewport="tablet"] .erik-welcome .step-actions__row > .btn:not(:where([data-viewport="mobile"] *)),
-[data-viewport="web"] .erik-welcome .step-actions__row > .btn:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="tablet"] .guide--cover .step-actions__row > .btn:not(:where([data-viewport="mobile"] *)),
+[data-viewport="web"] .guide--cover .step-actions__row > .btn:not(:where([data-viewport="mobile"] *)) {
   flex: none;
   inline-size: min(100%, 24rem);
   min-block-size: var(--space-2xl);
