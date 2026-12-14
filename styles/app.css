@@ -16830,24 +16830,32 @@ ul.ewr-tiles {
   margin-block-end: calc((1em - 1lh) / 2);
 }
 
-/* Under the two notes, a hairline before the numbers, as between the chart rows. */
+/* Under the two notes, no hairline (14 Dec): the cards' own edges already close them off. The
+   numbers' heading stands the section step (48) under them. */
 :is([data-viewport="web"], [data-viewport="tablet"]) .ewr__notes:not(:where([data-viewport="mobile"] *)) {
-  padding-block-end: var(--space-xl);
-  border-block-end: var(--border-width-thin) solid var(--list-divider);
+  padding-block-end: var(--space-lg);
 }
 
 /* On the phone too, a hairline between the sections, the section dividers' weight (14 Dec): over
-   the numbers and over each chart, the heading a step under it. */
+   each chart, the heading a step under it. Not over the numbers: the notes' card edges close
+   them off; the numbers stand the same 48 under them as on the web. */
 .ewr__made,
 .ewr__charts > .ewr__chart {
   padding-block-start: var(--space-lg);
+}
+
+.ewr__charts > .ewr__chart {
   border-block-start: var(--border-width-thin) solid var(--list-divider);
 }
 
-/* On the web the line under the notes does this job for the numbers. */
 :is([data-viewport="web"], [data-viewport="tablet"]) .ewr__made:not(:where([data-viewport="mobile"] *)) {
   padding-block-start: 0;
-  border-block-start: 0;
+}
+
+/* The title and its buttons stand further off the notes, so they read as the whole pop-up's
+   head, not the first card's (14 Dec). */
+.ewr__head {
+  margin-block-end: var(--space-lg);
 }
 
 /* Both charts in one column on the phone; side by side where there is room. */
