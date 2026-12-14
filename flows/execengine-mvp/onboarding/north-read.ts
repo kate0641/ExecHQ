@@ -71,7 +71,7 @@ const STRENGTHS: Record<string, { who: string; asset: string }> = {
 
 const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
-/** Erik Lite: her own words mid-sentence. "I" stays a capital, and the full stop goes. */
+/** Lite experiment: her own words mid-sentence. "I" stays a capital, and the full stop goes. */
 const inLine = (text: string) => {
   const t = text.trim().replace(/[.!]+$/, "");
   return /^I(\s|’|')/.test(t) ? t : lowerFirst(t);
@@ -107,7 +107,7 @@ function first<T>(picks: readonly string[] | undefined, table: Record<string, T>
  * matters, the asset she has, and what her plan will lean on.
  */
 export function readFor(answers: Answers): string[] {
-  // Erik Lite: the questions are open, so most answers are her own words. Those are read back,
+  // Lite experiment: the questions are open, so most answers are her own words. Those are read back,
   // briefly, rather than matched to a name.
   const saidObstacle = ownWords(answers.obstacle, OBSTACLES)[0];
   const saidGoal = ownWords(answers.success, GOALS)[0];
@@ -202,7 +202,7 @@ function inSentence(role: string): string {
   return LISTED_ROLES.has(role) ? lowerFirst(role) : role;
 }
 
-/** Erik Lite: where she is going, as the "now" of her north star, in her voice. Keyed by the
+/** Lite experiment: where she is going, as the "now" of her north star, in her voice. Keyed by the
  *  direction she picked. */
 const NOW: Record<string, string> = {
   "Reach the C-suite within three years": "Now I’m aiming for the top table, within three years",
@@ -235,11 +235,11 @@ const upperFirst = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
 const sentence = (text: string) => `${upperFirst(text.trim().replace(/[.]$/, ""))}.`;
 
 /**
- * Erik Lite: her north star, written from what she has told ExecEngine and nothing it can't
+ * Lite experiment: her north star, written from what she has told ExecEngine and nothing it can't
  * know, with ExecEngine's read folded in. Who she is and what backs her (her role, her record
  * when she added her resume, her impact); where she is going now; then, as she adds details,
  * what success looks like, what has held her back and so where she'll focus, who decides, and
- * what she's building. Erik (2 Dec): impactful, not mad libs.
+ * what she's building. Impactful, not mad libs.
  */
 export function sharpenedFor(
   /** typed: her own words for where she's going, beside what she picked. */

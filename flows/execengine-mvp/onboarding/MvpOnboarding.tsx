@@ -31,7 +31,7 @@ import { NorthStar } from "./NorthStar";
 import { clearKept, keep, readKept, useClient } from "./resume";
 import type { OnboardingState } from "./shared/state";
 import { OnboardingSteps } from "@/components/onboarding/OnboardingSteps";
-import { VERIFY_WHY } from "@/mock/eric";
+import { VERIFY_WHY } from "@/mock/desktop";
 import { useStatusBarTone } from "@/lib/device-tone";
 import { useStepNav } from "@/lib/step-nav";
 import { useViewport } from "@/lib/viewport-context";
@@ -48,18 +48,18 @@ import {
 } from "@/mock/login";
 
 /**
- * ExecEngine MVP's onboarding: Erik Lite's, copied here so his stays as it is, with no plan page at
+ * ExecEngine MVP's onboarding: the Lite experiment's, copied here so the archived flow stays as it was, with no plan page at
  * the end. Looks Good saves her Positioning Statement, her role today and what she told Refine It
  * into the MVP's north star, and goes to Home.
  *
- * Erik Lite's note: ExecEngine Lite's onboarding, cut down from Concept 3: Welcome, What ExecEngine is,
+ * The Lite experiment's note: ExecEngine Lite's onboarding, cut down from Concept 3: Welcome, What ExecEngine is,
  * Account (and Check your email for a typed address), Your north star, and Your plan, where it ends.
  * Picking a plan, I can't decide's long way, the reflections, the questions, the old plan page and
  * the first story draft are cut. The real onboarding (flows/onboarding) keeps all of them.
  *
  * Pages map to the shared step they belong to, so a step-bar jump fills in everything before it.
  */
-// Erik Lite: no What ExecEngine is page; the welcome goes straight to Account.
+// Lite experiment: no What ExecEngine is page; the welcome goes straight to Account.
 // No Your plan page either; Ready to Go goes to Day 1 Home.
 type PageId = "welcome" | "account" | "verify" | "north";
 
@@ -355,7 +355,7 @@ function AccountPage({
 
   const via = route === "email" ? null : route;
 
-  // Erik Lite, for demos: anything typed, or nothing, goes on.
+  // Lite experiment, for demos: anything typed, or nothing, goes on.
   // No check on the address or the invite code. A typed address still goes
   // to the emailed code, which takes any six digits.
   const ready = true;

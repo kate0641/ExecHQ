@@ -6,7 +6,7 @@ import { Sheet } from "@/components/layout/Sheet";
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
-import { LIBRARY_PANE_COPY } from "@/mock/eric";
+import { LIBRARY_PANE_COPY } from "@/mock/desktop";
 import { AddOwn } from "@/flows/execengine-mvp/desktop/AddOwn";
 import { LogChat } from "@/flows/execengine-mvp/phone/home/LogChat";
 import { dayDate, type DoneItem } from "@/flows/execengine-mvp/phone/home/home-days";
@@ -23,7 +23,7 @@ const COPY = {
 };
 
 /**
- * The Content Library on the desktop: the Main Hub's reading pane, with Erik Lite's states as its
+ * The Content Library on the desktop: the Main Hub's reading pane, with the Lite experiment's states as its
  * tabs, since they say what to do next. All, Drafts (what she kept in the Workshop), Awaiting
  * Feedback (with Log what happened), Logged, Saved and Yours. The list at the left, with search;
  * the one she picks reads in full at the right, with what she can do with it. The phone shows the
@@ -84,13 +84,13 @@ export function MvpLibrary({
   const parts = chosen ? rowParts(chosen, { onCopy: copy, onRemove: setAsking, onLog: setLogging }) : null;
 
   return (
-    <div className="eric-library reading mvp-library">
+    <div className="desk-library reading mvp-library">
       <div className="reading__head">
         <div className="studio__head">
-          <h2 className="eric-panel__heading" id={headingId}>
+          <h2 className="desk-panel__heading" id={headingId}>
             {COPY.heading}
           </h2>
-          <p className="eric-section__text">{LIB_COPY.lead(rows.length)}</p>
+          <p className="desk-section__text">{LIB_COPY.lead(rows.length)}</p>
         </div>
         <div className="reading__head-actions">
           <Button size="sm" onClick={onMake}>
@@ -106,7 +106,7 @@ export function MvpLibrary({
       <output className="reading__said">{said}</output>
 
       {rows.length === 0 ? (
-        <p className="eric-section__text">{LIB_COPY.empty}</p>
+        <p className="desk-section__text">{LIB_COPY.empty}</p>
       ) : (
         <div className="reading__grid">
           <div className="reading__side">
@@ -143,7 +143,7 @@ export function MvpLibrary({
                     <li key={row.id}>
                       <button type="button" className="reading-row" aria-current={row.id === chosen?.id ? "true" : undefined} onClick={() => choose(row.id)}>
                         <span className="reading-row__top">
-                          <span className="eric-signal__label">{row.eyebrow}</span>
+                          <span className="desk-signal__label">{row.eyebrow}</span>
                           {row.filter === "awaiting" ? <Badge>{FILTERS.find((f) => f.id === "awaiting")?.label}</Badge> : null}
                         </span>
                         <b className="reading-row__title">{row.title}</b>
@@ -153,7 +153,7 @@ export function MvpLibrary({
                   ))}
                 </ul>
               ) : (
-                <p className="eric-section__text reading__none">{q ? LIB_COPY.noneQuery(query.trim()) : LIB_COPY.none}</p>
+                <p className="desk-section__text reading__none">{q ? LIB_COPY.noneQuery(query.trim()) : LIB_COPY.none}</p>
               )}
             </div>
           </div>
@@ -163,7 +163,7 @@ export function MvpLibrary({
               <>
                 <div className="reading-pane__top">
                   <div>
-                    <p className="eric-signal__label">{chosen.eyebrow}</p>
+                    <p className="desk-signal__label">{chosen.eyebrow}</p>
                     <h3 className="reading-pane__title" id="reading-pane-heading" ref={paneHeading} tabIndex={-1}>
                       {chosen.title}
                     </h3>

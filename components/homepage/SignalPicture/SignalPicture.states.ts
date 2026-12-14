@@ -4,7 +4,7 @@ import { Button } from "@/components/primitives/Button";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 import { NumberField } from "@/components/form/NumberField";
 import { NOT_AN_INPUT } from "@/components/not-applicable";
-import { PRESENCE_LAYOUT_COPY as L, SIGNAL_DATA_COPY as SD, SIGNAL_SOURCES, type SignalSourceId } from "@/mock/eric";
+import { PRESENCE_LAYOUT_COPY as L, SIGNAL_DATA_COPY as SD, SIGNAL_SOURCES, type SignalSourceId } from "@/mock/desktop";
 import { SignalPicture } from "./SignalPicture";
 
 const noop = () => {};
@@ -42,7 +42,7 @@ const updateFoot = (lead?: string) =>
   h(
     "div",
     { className: "presence-signals__foot" },
-    lead ? h("p", { className: "eric-section__text" }, lead) : null,
+    lead ? h("p", { className: "desk-section__text" }, lead) : null,
     h(Button, { variant: "secondary", size: "sm", onClick: noop, children: h(Fragment, null, h(Icon, { name: "pencil", size: 16 }), L.update) }),
   );
 
@@ -50,7 +50,7 @@ const updateFoot = (lead?: string) =>
 const zeroFoot = h(
   "div",
   { className: "presence-signals__foot" },
-  h("p", { className: "eric-section__text" }, SD.pictureEmpty),
+  h("p", { className: "desk-section__text" }, SD.pictureEmpty),
   h(
     "div",
     { className: "who-box__actions" },
@@ -63,7 +63,7 @@ const zeroFoot = h(
 const form = h(
   "form",
   { className: "presence-signals__form", onSubmit: (e: { preventDefault: () => void }) => e.preventDefault() },
-  h("p", { className: "eric-section__text" }, L.updateLead),
+  h("p", { className: "desk-section__text" }, L.updateLead),
   ...SIGNAL_SOURCES.map((s) =>
     h(NumberField, { key: s.id, label: s.label, value: "", onChange: noop, placeholder: "" }),
   ),

@@ -1,7 +1,7 @@
 "use client";
 
 import { SuccessToast } from "@/components/layout/SuccessToast";
-import { SUCCESS_TOAST_COPY as C } from "@/mock/eric";
+import { SUCCESS_TOAST_COPY as C } from "@/mock/desktop";
 import { clearNotice, useNotice, type NoticeKind } from "./store";
 import { MVP_HREF, sectionHref } from "./sections";
 

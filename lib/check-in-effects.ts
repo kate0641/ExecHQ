@@ -3,7 +3,7 @@
  * what she said, and returns her steps as they should be, with a line for each step it brought in that
  * says why it is there. Her answers are kept as she gave them in `lib/stage-checkins.ts`; this only acts on them.
  *
- * The rules, as Kate set them on 2026-10-08:
+ * The rules:
  *
  * - Partly got what finishing looks like: the step aimed at the gap is offered first.
  * - Not yet: the same step first, and the stage stays open until it is done (the page reads that from her

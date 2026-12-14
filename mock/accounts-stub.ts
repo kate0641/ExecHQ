@@ -144,7 +144,7 @@ export const PRESENCE_STUB = {
 /* -----------------------------------------------------------------------------
    THE SPARK: a small note when something she can see has moved, by decision
    on 2026-09-30. It names the thing and says what changed. On 2026-10-02
-   Kate dropped the no-praise rule, so it is friendly now: a warm word and
+   the no-praise rule was dropped, so it is friendly now: a warm word and
    an exclamation mark are fine. It still never says her work caused it,
    and there are no streaks. It appears inline at the top of the signals section, is
    dismissed in one press, and is gone for good once dismissed.

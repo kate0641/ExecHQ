@@ -1,6 +1,6 @@
 import { defineComponentStates } from "@/components/types";
 import { NOT_AN_INPUT } from "@/components/not-applicable";
-import { PRESENCE_LAYOUT_COPY as L } from "@/mock/eric";
+import { PRESENCE_LAYOUT_COPY as L } from "@/mock/desktop";
 import { StatementCard } from "./StatementCard";
 
 const noop = () => {};

@@ -1,4 +1,4 @@
-import { pitchDraft, type PitchInputs } from "@/mock/eric";
+import { pitchDraft, type PitchInputs } from "@/mock/desktop";
 import type { Day } from "@/flows/execengine-mvp/phone/home/home-days";
 import type { SavedDraft } from "@/flows/execengine-mvp/store";
 

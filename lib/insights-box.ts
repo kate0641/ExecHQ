@@ -1,6 +1,6 @@
 /**
  * Which state the box at the top of Insights & Opportunities shows, picked by the reviewer in the
- * dock (Kate 3 Dec). Six states: her first visit, where it explains ExecEngine; then a day led by a
+ * dock. Six states: her first visit, where it explains ExecEngine; then a day led by a
  * deadline, a win to add, her weekly check-in, or nothing urgent; and caught up, once she has done
  * everything. The box can't be closed.
  *
@@ -11,21 +11,21 @@
 
 import { useSyncExternalStore } from "react";
 
-const KEY = "exechq.eric-box";
+const KEY = "exechq.insights-box";
 
-export type EricBoxState = "welcome" | "deadline" | "win" | "checkin" | "everyday" | "caught-up";
+export type InsightsBoxState = "welcome" | "deadline" | "win" | "checkin" | "everyday" | "caught-up";
 
 /** In the dock's order. */
-export const ERIC_BOX_STATES: readonly EricBoxState[] = ["welcome", "deadline", "win", "checkin", "everyday", "caught-up"];
+export const INSIGHTS_BOX_STATES: readonly InsightsBoxState[] = ["welcome", "deadline", "win", "checkin", "everyday", "caught-up"];
 
-export interface EricVisit {
-  state: EricBoxState;
+export interface InsightsBox {
+  state: InsightsBoxState;
 }
 
 const listeners = new Set<() => void>();
-let cached: EricVisit | null = null;
+let cached: InsightsBox | null = null;
 
-function save(visit: EricVisit) {
+function save(visit: InsightsBox) {
   cached = visit;
   try {
     window.localStorage.setItem(KEY, visit.state);
@@ -36,14 +36,14 @@ function save(visit: EricVisit) {
 }
 
 /** Read once a page load: the state picked last. */
-function arrive(): EricVisit {
+function arrive(): InsightsBox {
   let stored: string | null = null;
   try {
     stored = window.localStorage.getItem(KEY);
   } catch {
     stored = null;
   }
-  const state = ERIC_BOX_STATES.find((s) => s === stored) ?? "welcome";
+  const state = INSIGHTS_BOX_STATES.find((s) => s === stored) ?? "welcome";
   return { state };
 }
 
@@ -53,7 +53,7 @@ const subscribe = (listener: () => void) => {
 };
 
 /** The box's state, or null until the browser has said (on the server and the first paint). */
-export function useEricVisit(): EricVisit | null {
+export function useInsightsBox(): InsightsBox | null {
   return useSyncExternalStore(
     subscribe,
     () => (cached ??= arrive()),
@@ -62,16 +62,16 @@ export function useEricVisit(): EricVisit | null {
 }
 
 /** The dock's pick: the box shows that state. */
-export function pickBoxState(state: EricBoxState): void {
+export function pickBoxState(state: InsightsBoxState): void {
   save({ state });
 }
 
 /** The state showing now, for the dock: null on the server. */
-export function useBoxState(): EricBoxState | null {
-  return useEricVisit()?.state ?? null;
+export function useBoxState(): InsightsBoxState | null {
+  return useInsightsBox()?.state ?? null;
 }
 
 /** The dock's reset: back to her first visit. */
-export function resetEricVisit(): void {
+export function resetInsightsBox(): void {
   save({ state: "welcome" });
 }

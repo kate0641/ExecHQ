@@ -112,7 +112,7 @@ const SECTIONS: SectionId[] = ["you", "cohort", "privacy"];
  * Admin Dashboard MVP, the profile: a copy of the Admin profile, Concept 1 — Sections, to bring
  * in line with the ExecEngine MVP. The original is archived and stays as it was.
  *
- * Kate, 2026-10-23, option Sections from
+ * Option Sections from
  * https://claude.ai/artifact/F3EcH7M8GsygRqraLPP9DK: the page uses the width,
  * as the participant Profile does on web. A list of sections on the left
  * (Your details, Your cohort, What you can see), Sign out in the page's bottom right corner, and

@@ -7,7 +7,7 @@
  * account, so it never reveals who is a member. After login the reviewer
  * lands on Home.
  *
- * Changed 2026-09-29 (Kate): the email route is a one-time code, not a link.
+ * Changed 2026-09-29: the email route is a one-time code, not a link.
  * The email carries a 6-digit code and no button; she types it in the app,
  * which also works the same on any device.
  *
@@ -25,7 +25,7 @@ export const SIGN_IN_CODE = "482913";
 export const WRONG_CODE = "000000";
 
 /** Any six digits sign in, so a reviewer never has to open the drawn email
- *  to move on (Kate, 2026-11-13; was only SIGN_IN_CODE, 2026-10-08). 000000
+ *  to move on (was only SIGN_IN_CODE until 2026-11-13). 000000
  *  still shows the wrong-code error. Prototype only: the product checks the
  *  real code. */
 export function isAcceptedCode(code: string): boolean {
@@ -174,7 +174,7 @@ export function looksLikeEmail(value: string): boolean {
 }
 
 /**
- * The MVP's way back in when her main inbox is gone (Eric, 9 December): a code to the backup
+ * The MVP's way back in when her main inbox is gone : a code to the backup
  * email she added in Profile, then a new main email, confirmed by its own code. Without a
  * backup, the support team checks it's her and moves the account. Nothing says whether her
  * account has a backup, so no one can find out from Login.

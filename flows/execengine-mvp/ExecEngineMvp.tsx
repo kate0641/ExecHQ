@@ -2,7 +2,7 @@
 
 import { Suspense } from "react";
 import { useViewport } from "@/lib/viewport-context";
-import { DesktopFrame } from "./desktop/EricPage";
+import { DesktopFrame } from "./desktop/DesktopFrame";
 import { useDayBarControl } from "./phone/home/day-bar";
 import { PhoneSections } from "./phone/home/PhoneHome";
 import { MvpMenu } from "./phone/MvpMenu";
@@ -26,7 +26,7 @@ function Sized() {
     );
   return (
     // This class hides the app chrome's navigation and the chat bar; the MVP has no chat.
-    <div className="mvp-phone playbook-page--eric">
+    <div className="mvp-phone playbook-page--desk">
       <PhoneSections />
       <MvpMenu />
       <Notices />

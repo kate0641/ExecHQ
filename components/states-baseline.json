@@ -15,5 +15,5 @@
   "StepHeader": ["long text"],
   "TextLink": ["active", "long text"],
   "ToggleGroup": ["hover", "focus", "active", "error", "empty", "long text"],
-  "WelcomeSplit": ["long text"]
+  "Welcome": ["long text"]
 }

@@ -17,7 +17,7 @@ import { OnboardingSteps } from "@/components/onboarding/OnboardingSteps";
 import { POSITIONING_MOMENT_MS, PositioningMoment } from "./PositioningMoment";
 import { readFor, sharpenedFor } from "./north-read";
 import { saveProfileFiles } from "@/flows/execengine-mvp/phone/profile-files";
-import { ONBOARDING_VOICE, filesPhrase } from "@/mock/eric";
+import { ONBOARDING_VOICE, filesPhrase } from "@/mock/desktop";
 import { FillFromFile, type FillFromFileStatus } from "@/components/presence/FillFromFile";
 import { Disc } from "@/components/primitives/Disc";
 import { CloseButton } from "@/components/primitives/CloseButton";
@@ -29,7 +29,7 @@ import { StatementCard } from "@/components/presence/StatementCard";
  * where she is now and where she wants to go.
  *
  * Both questions are open on arrival and both must be answered to move on: her role
- * today, and where she wants to go, where she can tap more than one and Show more opens the rest. Go deeper opens Eric's questions on the same
+ * today, and where she wants to go, where she can tap more than one and Show more opens the rest. Go deeper opens the four deeper questions on the same
  * page. Continue gathers what she said into a card and hands over to the advisor, as a
  * conversation: her resume, now or later, then the card closes up into one sentence, her
  * statement, with what it does. Then ExecEngine asks whether to get started with it (step 5):
@@ -60,7 +60,7 @@ export interface NorthStarAnswers {
   direction: string;
   /** How she got there: a prompt (or ExecEngine's suggestion), or her own words. */
   source: "prompted" | "free";
-  /** Eric's questions, by id, for those she answered. */
+  /** The deeper questions, by id, for those she answered. */
   deeper: Record<string, string[]>;
   /** Whether she added her resume, and the statement the card closed up into. */
   resume: boolean;
@@ -73,7 +73,7 @@ export interface NorthStarAnswers {
  *  changes it by hand). */
 type Step = "gathered" | "done" | "editing";
 
-/** Erik Lite: before Continue the step is three screens, each flying in from the right. The
+/** Lite experiment: before Continue the step is three screens, each flying in from the right. The
  *  intro draws the map (two dots, a line between them) and drops in what her Positioning Statement gives her;
  *  then where she is now (the left dot pulsing); then where she wants to go (the line joins
  *  the dots, the right one pulsing). */
@@ -95,7 +95,7 @@ type NorthKept = {
   shaped: string | null;
 };
 
-/** Erik Lite: on the three screens before Continue, the way on is a smaller button on the right
+/** Lite experiment: on the three screens before Continue, the way on is a smaller button on the right
  *  with Previous, a text link, on the left. They sit under the content, not pinned to the foot
  *  of the screen. */
 function StageNav({
@@ -128,7 +128,7 @@ function StageNav({
 
 /** The map in the dark header: where she is, the line, where she is going. Decorative: each
  *  screen's title says the same thing in words. */
-/** Erik Lite: the header's map, the trail to an X from Building your Positioning
+/** Lite experiment: the header's map, the trail to an X from Building your Positioning
  *  Statement, in place of two dots on a straight line. The intro shows it still: the start, the
  *  trail and the X. Where you are now pulses the start. Where you want to go draws the trail from
  *  the start, then pulses the X. Drawn at this size; the SVG scales with the header. */
@@ -325,7 +325,7 @@ const COPY = {
   deeper: {
     open: "I can’t decide: go deeper",
     note: "ExecEngine asks four questions and suggests a direction from your answers.",
-    /** Eric's questions (2 Dec). His desired role and current title are the two above. */
+    /** The deeper questions. Desired role and current title are the two above. */
     questions: [
       {
         id: "obstacle",
@@ -434,10 +434,10 @@ const COPY = {
         heard: "That’s a strong way to put it. It belongs in your Positioning Statement.",
       },
     ] satisfies DeeperQuestion[],
-    /** Broader ones, for going deeper once Eric's are answered (on the way to a direction, say). */
+    /** Broader ones, for going deeper once the four are answered (on the way to a direction, say). */
     broader: [
       {
-        // Erik Lite: Core Strengths, one of the three things Add Details covers.
+        // Lite experiment: Core Strengths, one of the three things Add Details covers.
         id: "strengths",
         ask: "What would you say is your core strength?",
         label: "Core strength",
@@ -520,7 +520,7 @@ const COPY = {
   cta: "Continue",
   /** While ExecEngine writes her north star, after Continue. */
   /** Under her statement: on to Home. */
-  /** Erik Lite: under the statement, Rework to where she wants to go, and Ready to Go. */
+  /** Lite experiment: under the statement, Rework to where she wants to go, and Ready to Go. */
   start: "Ready to Go",
   /** Beside it, back to where she wants to go, to rework her answers. */
   rework: "Rework",
@@ -559,7 +559,7 @@ const COPY = {
   /** Step 5, under her statement. */
   build: {
     ask: "Want ExecEngine to get started from this, or go deeper first?",
-    // Erik Lite: it opens the chat, as Ask or go does elsewhere.
+    // Lite experiment: it opens the chat, as Ask or go does elsewhere.
     deeper: "Refine It",
     edit: "Edit",
     sharpened: "That’s your Positioning Statement now. Get started with it, or keep going?",
@@ -634,7 +634,7 @@ export function NorthStar({
 }) {
   // The two questions, open together; then the advisor's conversation.
   const [talking, setTalking] = useState(false);
-  // Erik Lite: the intro, then where she is now, then where she wants to go.
+  // Lite experiment: the intro, then where she is now, then where she wants to go.
   const [stage, setStage] = useState<Stage>("intro");
   /** On to the next screen; its heading takes focus, so it is read from the top. */
   const advance = (to: Stage) => {
@@ -671,7 +671,7 @@ export function NorthStar({
   const [step, setStep] = useState<Step>("gathered");
   // While ExecEngine writes her north star, between Continue and the screen.
   const [thinking, setThinking] = useState(false);
-  // Erik Lite: she adds as many files as she likes, then Done; each comes back with a check.
+  // Lite experiment: she adds as many files as she likes, then Done; each comes back with a check.
   const [files, setFiles] = useState<string[]>([]);
   const [upload, setUpload] = useState<"adding" | "read">("adding");
   const resume = upload === "read";
@@ -785,12 +785,12 @@ export function NorthStar({
     }
   }, [talking, step, thinking]);
 
-  // Erik Lite: her record, when she added her resume, goes into her north star as it reads.
+  // Lite experiment: her record, when she added her resume, goes into her north star as it reads.
   const record = resume ? lowerFirst(COPY.resume.facts[0]) : undefined;
   const said = direction ? sharpenedFor({ role, direction, picks, typed, record }, deeper) : "";
   const statement = shaped ?? said;
   const stated = talking && !thinking && (step === "done" || step === "editing");
-  // Erik Lite: Refine It is gone. Edit opens the statement in place, to change by hand.
+  // Lite experiment: Refine It is gone. Edit opens the statement in place, to change by hand.
   // Edit changes the sentence and both roles together, each field with a mic.
   const [draft, setDraft] = useState("");
   const [roleDraft, setRoleDraft] = useState("");
@@ -907,7 +907,7 @@ export function NorthStar({
       {...actions}
     >
       {stated ? (
-        // Erik Lite: her statement as Presence shows it, without Who You Are: the dark
+        // Lite experiment: her statement as Presence shows it, without Who You Are: the dark
         // card, Edit at its top right, the sentence writing itself in word by word, her role under
         // it and her files; then what it does, in the why-this band the product uses elsewhere.
         <section className="north-pos" aria-labelledby="north-statement-label" ref={card} tabIndex={-1}>
@@ -985,7 +985,7 @@ export function NorthStar({
 
       {talking || stage !== "now" ? null : (
         <div className="north__questions north__stage">
-          {/* Erik Lite: her role in her own words, no options to tap. */}
+          {/* Lite experiment: her role in her own words, no options to tap. */}
           <div className="north__question" style={{ "--i": 0 } as CSSProperties}>
             <Input
               label={COPY.role.ask}

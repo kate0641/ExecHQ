@@ -430,7 +430,7 @@ export const CHECKIN_COPY = {
 } as const;
 
 /* -----------------------------------------------------------------------------
-   HOMEPAGE CONCEPT 4 — COMBINED. Written 2026-10-02 from Kate's notes on the
+   HOMEPAGE CONCEPT 4 — COMBINED. Written 2026-10-02 from design notes on the
    three concepts: a briefing callout, a map of rings, then what is in
    progress, then Your Signal Picture.
    -------------------------------------------------------------------------- */

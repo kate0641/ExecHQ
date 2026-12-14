@@ -1,4 +1,4 @@
-import { PITCH_BUILDER as B, type PitchTarget } from "@/mock/eric";
+import { PITCH_BUILDER as B, type PitchTarget } from "@/mock/desktop";
 
 /** What the MVP's Workshop makes: a post, a pitch (to a stage or a show) or press. */
 export type Kind = "Post" | "Pitch" | "Press";

@@ -3,7 +3,7 @@
 import { useNorthStar } from "@/flows/execengine-mvp/north-star";
 import { useLoop } from "@/lib/loop-store";
 import { noteWins, useNotedWins } from "@/flows/execengine-mvp/signal-reports";
-import { SAMPLE_WIN, SIGNAL_SOURCES } from "@/mock/eric";
+import { SAMPLE_WIN, SIGNAL_SOURCES } from "@/mock/desktop";
 import { signalWins, type SignalWin } from "./signal-wins";
 import { useHome } from "@/flows/execengine-mvp/store";
 import { landed } from "@/flows/execengine-mvp/phone/home/LogChat";

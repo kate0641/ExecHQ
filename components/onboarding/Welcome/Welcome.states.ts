@@ -5,18 +5,18 @@ import { Input } from "@/components/form/Input";
 import { WELCOME } from "@/mock/onboarding";
 import { LOGIN_COPY } from "@/mock/login";
 import { SPONSOR_LOGIN_COPY } from "@/mock/sponsor-login";
-import { WelcomeSplit } from "./WelcomeSplit";
+import { Welcome } from "./Welcome";
 
 const email = createElement(Input, { label: "Email", type: "email", required: true });
 
-export const welcomeSplitStates = defineComponentStates({
-  name: "WelcomeSplit",
+export const welcomeStates = defineComponentStates({
+  name: "Welcome",
   group: "layout",
   status: "draft",
   flows: ["execengine-mvp", "admin-mvp"],
   description:
-    "The onboarding and login welcome: a dark panel with the wordmark and one serif line, over (mobile) or beside (tablet, web) a white sheet with the welcome and the email field, which carries its own actions. The screen that uses it switches the device status bar to the inverse tone so the dark panel runs to the top edge.",
-  component: WelcomeSplit,
+    "The onboarding and login welcome: a dark panel with the wordmark and one serif line, over a white sheet on mobile, and on tablet and web one screen, the dark page edge to edge with the wordmark centred over the sheet, with the welcome and the email field, which carries its own actions. The screen that uses it switches the device status bar to the inverse tone so the dark panel runs to the top edge.",
+  component: Welcome,
   notApplicable: {
     ...CONTROLS_INSIDE,
     loading: "Fixed welcome copy: there is nothing to wait for.",
@@ -45,17 +45,6 @@ export const welcomeSplitStates = defineComponentStates({
           required: true,
           error: "We need an email address to create the account.",
         }),
-      },
-    },
-    {
-      label: "Single screen, the logins",
-      description: "On tablet and web, one screen: the dark page edge to edge, the wordmark and its line centred over the sheet. The phone keeps the band over the sheet.",
-      props: {
-        quote: LOGIN_COPY.welcome.quote,
-        title: "Log in to ExecEngine",
-        children: email,
-        centred: true,
-        single: true,
       },
     },
     {
