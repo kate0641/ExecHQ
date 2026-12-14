@@ -18702,45 +18702,13 @@ body > .success-toast--fly {
   margin-block-start: var(--space-sm);
 }
 
-.ewr__top {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-}
-
-/* On the web the top is a navy band, as the Insight of the Day: her number in the yellow headline
-   colour, the title in white, the dates muted (14 Dec). */
-[data-viewport="web"] .ewr__top:not(:where([data-viewport="mobile"] *)) {
-  align-self: stretch;
-  gap: var(--space-md);
-  padding: var(--space-xl);
-  border-radius: var(--radius-card);
-  background-color: var(--color-surface-inverse);
-  color: var(--color-text-inverse);
-}
-
-[data-viewport="web"] .ewr__top:not(:where([data-viewport="mobile"] *)) .ewr__hero-value {
-  color: var(--color-headline-on-inverse);
-}
-
-[data-viewport="web"] .ewr__top:not(:where([data-viewport="mobile"] *)) .ewr__hero-label,
-[data-viewport="web"] .ewr__top:not(:where([data-viewport="mobile"] *)) .ehome-takeover__title {
-  color: var(--color-callout-text-on-inverse);
-}
-
-[data-viewport="web"] .ewr__top:not(:where([data-viewport="mobile"] *)) .ewr__hero-sub,
-[data-viewport="web"] .ewr__top:not(:where([data-viewport="mobile"] *)) .ehome-takeover__desc,
-[data-viewport="web"] .ewr__top:not(:where([data-viewport="mobile"] *)) .ewr__tools-said {
-  color: var(--color-text-inverse-muted);
-}
-
-/* Desktop top (14 Dec): the week's number leads, above the title, in the figure type the row of
-   numbers below uses (the large size, as the plan track's stage number). */
-[data-viewport="web"] .ewr__hero:not(:where([data-viewport="mobile"] *)) {
+/* The week's total as a card on Your week, day by day (14 Dec), as her post's card on the chart
+   below: the number in the large figure type the row of numbers uses, what it counts beside it. */
+.ewr__total-card .ewr__hero {
   column-gap: var(--space-xs);
 }
 
-[data-viewport="web"] .ewr__hero-value:not(:where([data-viewport="mobile"] *)) {
+.ewr__total-card .ewr__hero-value {
   font-family: var(--type-figure-font);
   font-size: var(--type-figure-size-lg);
   font-weight: var(--type-figure-weight);

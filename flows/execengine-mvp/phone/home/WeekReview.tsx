@@ -34,6 +34,7 @@ function DayBars({ week }: { week: WeekReviewWeek }) {
       heading={C.daysHeading}
       headingId="ewr-days"
       lead={C.daysLead}
+      total={week.hero}
       points={week.days.map((d) => ({ label: d.day, short: d.short, value: d.moves, note: d.what }))}
       readout={(p) => C.dayRead(p.label, p.value, p.note ?? "")}
       table={{ caption: C.tableLabel(C.daysHeading), labelColumn: C.dayCol, valueColumn: C.movesCol }}
@@ -126,15 +127,6 @@ export function WeekReview({ open, onClose, week = WEEK_1 }: { open: boolean; on
               <p className="ehome-takeover__desc">{week.dates}</p>
               <Tools week={week} />
             </header>
-
-            {/* Her number for the week in a navy band on the web, under the title (14 Dec). */}
-            <div className="ewr__top">
-            <p className="ewr__hero">
-              <span className="ewr__hero-value">{week.hero.value}</span>
-              <span className="ewr__hero-label">{week.hero.label}</span>
-              <span className="ewr__hero-sub">{week.hero.sub}</span>
-            </p>
-            </div>
 
             {/* Her progress and the idea for next week, side by side on the web, under
                 the headline as the week's overview, before the numbers that back it up (14 Dec). */}

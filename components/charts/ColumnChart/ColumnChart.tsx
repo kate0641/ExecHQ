@@ -21,6 +21,9 @@ export interface ColumnChartProps {
   readout: (point: ChartPoint) => string;
   /** The same numbers as a table, for screen readers. */
   table: { caption: string; labelColumn: string; valueColumn: string };
+  /** The chart's total as a card under the words, as the line chart's post card: the figure, what
+   *  it counts and a line under it. Week in review: "6 moves this week, across 5 of your 7 days". */
+  total?: { value: string | number; label: string; sub?: string };
   /** Catalogue only: the column chosen at first; the biggest by default. */
   start?: number;
   /** Catalogue only: shows the first unchosen column in a state a static page can't reach. */
@@ -32,7 +35,7 @@ export interface ColumnChartProps {
  * column is a button, bigger than its mark, that sets the readout above the chart, the phone's
  * version of a hover tooltip. Its numbers are also a table for screen readers.
  */
-export function ColumnChart({ heading, headingId, lead, points, readout, table, start, demo }: ColumnChartProps) {
+export function ColumnChart({ heading, headingId, lead, points, readout, table, total, start, demo }: ColumnChartProps) {
   const biggest = points.reduce((best, p, i) => (p.value > points[best].value ? i : best), 0);
   const [at, setAt] = useState(start ?? biggest);
   // A step of headroom, so the biggest column doesn't fill the box.
@@ -48,6 +51,15 @@ export function ColumnChart({ heading, headingId, lead, points, readout, table, 
       <output className="ewr__readout" aria-live="polite">
         {chosen ? readout(chosen) : null}
       </output>
+      {total ? (
+        <div className="ehome-done__item ewr__post-card ewr__total-card">
+          <p className="ewr__hero">
+            <span className="ewr__hero-value">{total.value}</span>
+            <span className="ewr__hero-label">{total.label}</span>
+            {total.sub ? <span className="ewr__hero-sub">{total.sub}</span> : null}
+          </p>
+        </div>
+      ) : null}
       <div className="ewr-bars" style={{ "--cols": points.length } as CSSProperties}>
         {points.map((p, i) => (
           <button key={p.label} type="button" className={i === demoAt ? `ewr-bars__col is-${demo}` : "ewr-bars__col"} aria-pressed={i === at} aria-label={readout({ ...p, note: undefined })} onClick={() => setAt(i)}>
