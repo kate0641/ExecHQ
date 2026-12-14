@@ -533,7 +533,8 @@
   --space-list-item: var(--space-md);       /* 16px: lines of words, bulleted or numbered */
   --space-divided-item: var(--space-md-lg); /* 20px */
   --space-copy-action: var(--space-md-lg);
-  --space-before-actions: var(--space-lg);  /* 24px */
+  --space-before-actions-compact: var(--space-md);  /* 16px: short forms and compact cards (13 Dec) */
+  --space-before-actions: var(--space-lg);  /* 24px: pop-ups and cards */
   --space-before-page-actions: var(--space-2xl);  /* 48px: a page's own buttons; 24 is for pop-ups and cards (13 Dec) */
   --space-drawer-groups: var(--space-lg);  /* 24px */
   --space-drawer-inner: var(--space-sm);   /* 12px */

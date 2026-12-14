@@ -10561,6 +10561,11 @@ ul.card-carousel__track {
   align-self: flex-start;
 }
 
+/* A compact card: 16 above its button (13 Dec). */
+.who-box--empty .who-box__add {
+  margin-block-start: calc(var(--space-before-actions-compact) - var(--space-xs));
+}
+
 /* Over Core Strengths and Leadership Impact: fill them in from a screenshot or a file. */
 .fill-file {
   display: flex;
@@ -16409,7 +16414,8 @@ ul.letter-archive__list {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-xs);
-  margin-block-start: var(--space-xs);
+  /* 24 above the buttons, the default (13 Dec): the head's 4 and the lead's 8 below its words make up the rest. */
+  margin-block-start: calc(var(--space-before-actions) - var(--space-sm));
 }
 
 .elib__body {
