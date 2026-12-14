@@ -115,6 +115,7 @@ export function OpportunityCard({
   why,
   from,
   size = "large",
+  headingLevel,
 }: {
   o: Opportunity;
   top?: boolean;
@@ -123,6 +124,8 @@ export function OpportunityCard({
   why?: string;
   from?: "home" | "insights";
   size?: "large" | "medium";
+  /** 4 where the cards sit under a level-3 heading, as on the desktop's Insights days. */
+  headingLevel?: 3 | 4;
 }) {
   const save = useSave(o);
   const pitchLabel = usePitchLabel(o);
@@ -138,6 +141,7 @@ export function OpportunityCard({
     <ActionCard
       as={as}
       size={size}
+      headingLevel={headingLevel}
       kind="pitch"
       label={top ? C.topMove : undefined}
       icon={KIND_ICON[o.kind]}

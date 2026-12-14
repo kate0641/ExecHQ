@@ -131,9 +131,12 @@ export function InsightsFeed() {
 export function FeedRow({
   entry,
   onDetails,
+  headingLevel,
 }: {
   entry: FeedEntry;
   onDetails: (o: Opportunity) => void;
+  /** 4 on the desktop, where the day headings are level 3. */
+  headingLevel?: 3 | 4;
 }) {
   const home = useHome();
   const { item } = entry;
@@ -141,7 +144,7 @@ export function FeedRow({
 
   if (item.kind === "pitch") {
     const o = item.opp;
-    return <OpportunityCard as="li" size="medium" o={o} why={o.fit} from="insights" onDetails={onDetails} />;
+    return <OpportunityCard as="li" size="medium" o={o} why={o.fit} from="insights" onDetails={onDetails} headingLevel={headingLevel} />;
   }
 
   const save = (name: string) => ({
@@ -188,5 +191,5 @@ export function FeedRow({
     };
   }
 
-  return <ActionCard as="li" size="medium" save={save(props.title)} {...props} />;
+  return <ActionCard as="li" size="medium" headingLevel={headingLevel} save={save(props.title)} {...props} />;
 }

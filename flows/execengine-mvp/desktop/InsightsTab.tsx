@@ -75,7 +75,7 @@ export function InsightsTab({ headingId, welcome }: { headingId: string; welcome
                 </h3>
                 <ul className="insights-feed__list list-gap--cards" aria-label={F.feedLabel}>
                   {d.entries.map((e) => (
-                    <FeedRow key={`${d.date}-${e.item.id}`} entry={e} onDetails={setDetails} />
+                    <FeedRow key={`${d.date}-${e.item.id}`} entry={e} onDetails={setDetails} headingLevel={4} />
                   ))}
                 </ul>
               </section>
