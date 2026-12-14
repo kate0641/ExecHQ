@@ -15687,6 +15687,32 @@ ul.letter-archive__list {
   color: var(--color-text-inverse);
 }
 
+/* On the tablet the page's sides are 24, not the phone's 16: the band reaches both edges, and its
+   words keep in line with the page under it (14 Dec). */
+[data-viewport="tablet"] :is(.efeed--mvp:not(.ehome--desk) .ehome__head, .ework--mvp:not(.ehome--desk) > .ehome__head, .elib--mvp:not(.ehome--desk) > .ehome__head, .mvp-presence .presence-head > h1) {
+  margin-inline: calc(var(--space-lg) * -1);
+  padding-inline: var(--space-lg);
+}
+
+/* The Content Library's buttons on the tablet: at the band's right, beside the title and its line,
+   level with the line's foot (14 Dec). */
+[data-viewport="tablet"] .elib--mvp:not(.ehome--desk) > .ehome__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+
+[data-viewport="tablet"] .elib--mvp:not(.ehome--desk) > .ehome__head > :not(.elib__head-actions) {
+  grid-column: 1;
+}
+
+[data-viewport="tablet"] .elib--mvp:not(.ehome--desk) > .ehome__head > .elib__head-actions {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: end;
+  margin: 0;
+}
+
 /* The tabs sit right under the glow: 8px below its edge rather than a section's gap, so they
    read as the header's filter and the feed starts sooner. */
 .efeed--mvp:not(.ehome--desk) .efeed__tabs {
