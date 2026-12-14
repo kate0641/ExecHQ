@@ -10,6 +10,8 @@ This doc sits beside the locked MVP interaction specs and does not replace them.
 
 The specs were locked at commit e54f657e. This doc describes main after the design-system clean-up (PR #37, merged 14 Dec 2026) and the fixes that followed it.
 
+**Updated for PR #41** (Week in Review, Presence, the navy page headers, Insights' pictures). It changes: section 1's shared, Week in Review, Insights, Presence and Content Library rows; the colour table; the Disc, Panel, ActionCard, BaselineList, PastWeeks, StatementCard and ColumnChart rows; and the Week in Review, Insights, Presence, Content Library and Admin dashboard page sections. The PR's diff of this file shows every line.
+
 ## 1. Where the build differs from the interaction spec
 
 The build has moved on from the locked specs in 60 places, almost all from the design-system clean-up. Each is listed below by page. Where a row and the spec disagree, follow the row.
@@ -37,6 +39,7 @@ These show up in several specs. Each applies wherever the spec describes the thi
 | --- | --- | --- |
 | Rail open/close button (§3, §4.1) | At the left of the desktop top bar, before the logo | At the foot of the rail, under the section icons. The top bar holds only the logo at the left and her initials at the right. Its names (“Close the menu” / “Open the menu”) and aria-expanded are unchanged. |
 | Desktop top bar sizes | Not described | The logo at its extra-large size (36px); the initials circle 40px. |
+| Page headers on the phone and tablet | Not described | Every page in the main menu except Home opens with the navy header band: the page title in `--color-accent-on-inverse` and its lead in `--color-text-inverse`. On the tablet the band runs to the screen's edges, as on the phone. Content Library now has it too. |
 
 ### Onboarding
 
@@ -88,7 +91,17 @@ These show up in several specs. Each applies wherever the spec describes the thi
 
 ### Week in Review
 
-Only the two rows under “Across every page” apply here: the zero tile (no quieter look and no separate state) and the dates (“Dec 3 – 8”, “Dec 4: 2 moves…”, “posted it on Dec 4.”; the download is “ExecEngine - Your first week in review (Dec 3 – 8).txt”). Everything else matches the spec.
+The two rows under “Across every page” apply: the zero tile (no quieter look and no separate state) and the dates (“Dec 3 – 8”, “Dec 4: 2 moves…”, “posted it on Dec 4.”; the download is “ExecEngine - Your first week in review (Dec 3 – 8).txt”). The page itself was redesigned after the clean-up:
+
+| Area | The spec says | The build (follow this) |
+| --- | --- | --- |
+| Order (§3) | Head, the headline number, What you put out there, the two charts, Your progress, One idea | Head; Your progress and One idea (side by side on tablet and desktop); What you put out there; then the two charts. The content is unchanged. |
+| Head (§3.1) | Heading, dates, then Download, Copy and Share | On tablet and desktop the three buttons sit at the right, their foot level with the dates. |
+| Headline number (§3.2) | A large number with its label and a line under it, on its own | A card at the top of Your week, day by day: the number in the large (64px) gradient disc, with “moves this week” and its line beside it. |
+| What you put out there (§3.3) | Six tiles, each with an icon, a number and a label | Six figures, no tiles and no icons: each number in a medium (40px) gradient disc. Desktop: one row of six, each name beside its disc, hairlines between. Tablet: one row of six, each name under its disc. Phone: three across, names under the discs. |
+| Your progress and One idea (§3.6, §3.7) | A note with a star; a note with a lightbulb | Two white cards with a light-blue head (Panel band), each with an icon before its title: trend-up for Your progress, lightbulb for One idea. Write it in the Workshop sits at the right of the card's foot. |
+| Readouts (§3.4, §3.5) | Above each chart | The chosen day's line, its date in bold: over its chart on tablet and desktop, under the card on the phone. |
+| How your post landed (§3.5) | The post's title, the lead, the chart, then the reactions line | The post as a card (Awaiting Feedback's card) with its reactions and “See it in your Library”; every point on the line labelled with its number. |
 
 ### Insights and Opportunities
 
@@ -99,7 +112,7 @@ Only the two rows under “Across every page” apply here: the zero tile (no qu
 | Link out under the title (§1, §3.5) | “See the event on site”, “Listen on…”, “See it on…”, in a new tab | Not on the card. The way out is Visit site inside More details. |
 | Deadline (§3.5, §4) | “Due Fri 15 Jan · 3 weeks left”; a day count under two weeks; “Due today”; bold on desktop | The listing’s own text, as a clock line: “Talk proposals due Fri, Jan 15, 2027”. No countdown and no bold; the under-two-weeks and Due today states are gone. Home’s Upcoming still counts down. |
 | Facts on the phone (§3.5) | One line: the deadline, or when it is | Up to two lines: the byline first (an event’s “date · place”, a show’s cadence, the publication), then the deadline, or the date when there is none. |
-| Desktop cards (§2, §3.3–§3.5, §7) | A picture at the top; full facts (Read adds “Useful for”; a stage adds When, Where, Key contact; a show adds The show, Who listens…); the pitch button alone, no More details | The same medium cards as the phone: no picture, the phone’s facts, and More details opening the full-screen sheet. Still three across. |
+| Desktop cards (§2, §3.3–§3.5, §7) | A picture at the top; full facts (Read adds “Useful for”; a stage adds When, Where, Key contact; a show adds The show, Who listens…); the pitch button alone, no More details | The same cards as the phone: large ActionCards, each with its picture band (its real picture, otherwise the kind's colour and icon; never a stock picture), the phone’s facts, and More details opening the full-screen sheet. Still three across. |
 | Filter tabs | Not described | The chosen tab’s underline takes the kind’s colour; All stays navy. |
 | Card buttons | Not described | The small 36px button size. More details is a plain link with a 44px tap area; Save is a bare navy bookmark with a 44px target. |
 
@@ -116,22 +129,25 @@ Only the two rows under “Across every page” apply here: the zero tile (no qu
 | Area | The spec says | The build (follow this) |
 | --- | --- | --- |
 | Her statement (§3) | In large serif | One line per sentence. Lines before the one starting “Now…” (otherwise before the last sentence) are white body text; from that line on, the yellow serif. |
-| The road (§3) | “Today” on the left, an arrow, “Where you’re headed” on the right | Phone: the two roles stacked under a hairline, the arrow pointing down. Desktop: the statement in the left two-thirds; the roles stacked in the right column behind a divider, joined by a full-height down arrow. Pin and flag icons on the two labels. The suggested-role caption sits plainly under the headed role, with no spark. |
+| The road (§3) | “Today” on the left, an arrow, “Where you’re headed” on the right | Phone: the two roles stacked under a hairline, the arrow pointing down. Desktop: the statement in the left two-thirds; the roles stacked in the right column behind a divider, joined by a full-height down arrow. The pin and the flag each sit in a gradient disc (32px), with the label and role at its right, left-aligned; the arrow is centred under the discs. The suggested-role caption sits plainly under the headed role, with no spark. |
 | A win to add (§4.3) | A strip under the Signal Picture’s title: “Nice one!”, “To add to your signals”, Add it, a Not now button, and an × | A green note above the Signal Picture card, outside it: a star, “Nice one!”, the body, and Add it as a text link. No “To add to your signals” label and no Not now button; the only dismissal is the ×, named “Not now: don’t add it to signal”. |
 | What went up (§4.2) | A “Good work.” strip under the title, in the card | The same green note, above the card, titled “Good work.”, with an × named “Dismiss: …”. |
-| Goals, Success in 12 months, Biggest obstacles (§5.2) | A bulleted list | A numbered list, each number in a small circle. |
+| Goals, Success in 12 months, Biggest obstacles (§5.2) | A bulleted list | A numbered list, each number in a count disc (24px). |
 | Field hints when editing a box (§5.2) | “One per line” | “Press Return to start the next one”. Core Strengths: “Separate each with a comma”, filled in comma-separated, and split on commas and new lines when saved. |
 | Her resume files (§5.1) | Filled: her files and an Update button. Updating: Add another, Save, Cancel | Filled: “Edit” as a text link on the heading strip (named “Edit your resume and screenshots”); each file has an × that starts an update without it. Updating: Add another is an empty box with a plus after the files; Cancel (a link) before Save. |
-| “From your resume” (§5.2) | A tag | A text link with a document icon; the screen-reader wording is unchanged. |
+| “From your resume” (§5.2) | A tag | A text link with a document icon, at the foot of the card; the screen-reader wording is unchanged. |
+| Core Strengths (§5.2) | Not described | Separated by small round dots (4px), which never hang at the end of a line. |
 | Who you are boxes | Not described | Each box is a panel with a navy title strip, and Edit as a ghost button on the strip. |
 | Empty Signal Picture | Not described | Start me at zero is a text button at the left; Add your numbers is the main button at the right. |
-| Phone header and past weeks | Not described | The heading sits in a navy band with the statement card under it. Past weeks’ icons sit in discs. |
+| Phone header and past weeks | Not described | The heading sits in a navy band with the statement card under it. Your past weeks is a Panel strip (navy head) with its week pager on the light-blue band; each row's icon sits in a gradient disc. |
+| Signal Picture's icons | Not described | On tablet and desktop each signal's icon sits in a gradient disc (32px), the row centred on it, with more room between the rows. The phone keeps the bare icons. |
 
 ### Content Library
 
 | Area | The spec says | The build (follow this) |
 | --- | --- | --- |
 | One thing in full (§4.1) | A large icon, then its title | No large icon, on the phone or in the desktop pane’s head. |
+| Header on the phone and tablet | Not described | The navy page header, as every page in the main menu. On the tablet, Make something new and Add your own sit at its right. |
 | Add your own (§5) | Lead “Keep anything you want to come back to: a deck, a talk you gave, an article, a bio.”, and under the fields, with a spark, “ExecEngine reads what you add…” | The lead carries both: “Keep anything you want to come back to: a deck, a talk you gave, an article, a bio. ExecEngine reads what you add, and uses it to shape your moves and drafts.” Nothing under the fields. |
 
 ### Profile
@@ -193,13 +209,14 @@ Stone also has 75 (#fbfaf7, the page) and 250 (#d7d4ce, borders). White is #ffff
 | Hover | `--color-surface-hover` | Blue 100 |
 | Small accents only: badges, toggles, icon circles, avatars, a chart's picked column | `--color-accent-subtle` | Blue 100 |
 | Pressed and selected | `--color-surface-active`, `--color-surface-selected` | Blue 200 |
+| The light-blue head of a band card (Panel band), the admin's Still filling in band | `--color-surface-band` | Blue 200 |
 | Dark surfaces: the top of Home, the login page | `--color-surface-inverse` (hover `-inverse-hover`, deepest `-inverse-deep`) | Navy (blue 800), hover blue 700, deepest blue 900 |
 | Quiet fills, such as a grey chip | `--color-surface-quiet` (hover `-quiet-hover`) | Stone 200, hover stone 250 |
-
-**Retired: light-blue cards and panels.** Never use light blue (Blue 100 or Blue 200) as the background of a card, panel or callout on the stone page; it vibrates against the stone. Cards are white (`--color-surface-raised`) with the stone edge, or navy. Light blue stays for buttons, hover and selected states, and the small accents above.
 | Disabled: off, never tappable | `--color-surface-disabled` | Stone 200 |
 | Her own things (Core Strengths and the rest) | `--color-surface-her-band`, text `--color-text-on-her-band`, edge `--color-border-her-band` | Green 200, text green 800, edge green 400 |
 | The scrim behind a pop-up | `--color-overlay` | Blue 900 at 48% |
+
+**Retired: light-blue cards and panels.** Never use light blue (Blue 100 or Blue 200) as the background of a card, panel or callout on the stone page; it vibrates against the stone. Cards are white (`--color-surface-raised`) with the stone edge, or navy. Light blue stays for buttons, hover and selected states, the small accents above, and one band: the head of a Panel band card (`--color-surface-band`), always on a white card.
 
 **Text.**
 
@@ -215,7 +232,7 @@ Stone also has 75 (#fbfaf7, the page) and 250 (#d7d4ce, borders). White is #ffff
 | A headline on dark | `--color-headline-on-inverse` | Bright yellow (yellow 400) |
 | An eyebrow on dark | `--color-eyebrow-on-inverse` | Blue 200 |
 
-**Borders.** `--color-border` stone 250 for every card, field and divider (`--color-border-subtle` is the same). `--color-border-strong` stone 400 where a line must show against white. On dark, `--color-border-inverse` blue 700.
+**Borders.** `--color-border` stone 250 for every card, field and divider (`--color-border-subtle` is the same). `--color-border-strong` stone 400 where a line must show against white. On dark, `--color-border-inverse` blue 700. The Positioning Statement's hairlines are `--color-statement-divider`, blue 600: softer than white on the navy.
 
 **Actions.**
 
@@ -419,7 +436,7 @@ The tables follow the group each component belongs to (primitives, form controls
 | [Badge](/showroom/components#badge) | A small label: a status, a tag such as Top Move or Awaiting Feedback, or a date tag. The word is always there, so it never depends on colour. | Insights, Workshop, Content Library, Admin dashboard | Neutral, with an icon, a date, Draft, In review, Approved, Archived |
 | [CloseButton](/showroom/components#closebutton) | The one close button for every sheet, takeover and pop-up: a flat × in a 44px round tap area, no circle or shadow. Its name is read aloud and shown as its tooltip. | Every sheet and pop-up | Rest, hover, focus, pressed, disabled |
 | [TextLink](/showroom/components#textlink) | A link, underlined by default so it shows without colour. Quiet drops the underline in dense lists. | Presence | Default, hover, focus, quiet, standalone |
-| [Disc](/showroom/components#disc) | The gradient circle behind an icon. Primary (the dawn gradient, 40px) marks a section of the app; secondary (the day sky, 32px) marks a kind of item; large (64px) for a moment with the screen to itself; extra small (24px) in a line of text; and a count after a heading. | Home, onboarding, Presence, Content Library | Primary, primary small, secondary, secondary large, secondary extra small, count, two-digit count |
+| [Disc](/showroom/components#disc) | The gradient circle behind an icon. Primary (the dawn gradient, 40px) marks a section of the app; secondary (the day sky, 32px) marks a kind of item; large (64px) for a moment with the screen to itself; extra small (24px) in a line of text; and a count after a heading. Given a size, a count becomes a figure: the number in the figure type (18px; in the large disc, the large figure size). | Home, onboarding, Presence, Content Library, Week in Review | Primary, primary small, secondary, secondary large, secondary extra small, count, two-digit count, figure |
 | [Logo](/showroom/components#logo) | The ExecEngine logo. Dark (gold and navy) on stone and blue 100; light (bright yellow and light blue) on any dark colour. | Through Wordmark | Dark on stone, light on dark, dark extra large |
 | [Wordmark](/showroom/components#wordmark) | The logo as the product places it, optionally with a product line after it ("Enterprise"). Every appearance of the logo goes through it. | Headers, the welcome, both logins | Medium in a header, medium with a suffix, extra large on a welcome |
 | [AdvisorMark](/showroom/components#advisormark) | ExecEngine's mark in a conversation: a centre with six points around it. Decorative. | The check-in, the Log, onboarding's north star, the Admin weekly letter | 20px in a message, 48px large |
@@ -447,17 +464,17 @@ The tables follow the group each component belongs to (primitives, form controls
 
 | Component | What it is | Where in the MVP | Variants shown |
 | --- | --- | --- | --- |
-| [ActionCard](/showroom/components#actioncard) | One card for everything she can act on, at three sizes. Large: a picture band over a 4px divider in the kind's colour (Home's Next Moves). Medium: a line down the left edge in the kind's colour (the Insights feed). Compact: one detail (lists such as Upcoming). Every size shares the body: the kind's dot and word, title, details, Why it fits, the foot. 16px inside, 8px between parts, 16px before Why it fits, 24px before the foot. | Home, Insights & Opportunities | Large (a pitch, ExecEngine's own move, a deadline), medium (open, saved, a read with no match, long text), compact |
+| [ActionCard](/showroom/components#actioncard) | One card for everything she can act on, at three sizes. Large: a picture band over a 4px divider in the kind's colour (Home's Next Moves, the Insights feed); with no picture, the band takes the kind's colour and icon. Medium: a line down the left edge in the kind's colour (in the catalogue; no MVP page uses it now). Compact: one detail (lists such as Upcoming). Every size shares the body: the kind's dot and word, title, details, Why it fits, the foot. 16px inside, 8px between parts, 16px before Why it fits, 24px before the foot. | Home, Insights & Opportunities | Large (a pitch, ExecEngine's own move, a deadline), medium (open, saved, a read with no match, long text), compact |
 | [InsightOfDay](/showroom/components#insightofday) | The insight of the day on navy: the lightbulb in a dawn disc, the quote as the yellow headline (never cut), its source in white, one yellow button (Read it, Listen or Watch), and Why it fits under a hairline. Stacked and centred on phone and tablet, inset in Home's navy top; wide on desktop. | Home | Default, wide, inset, a podcast, a talk, long text, without Why it fits, the button's hover, focus, pressed |
 | [GameplanWelcome](/showroom/components#gameplanwelcome) | What ExecEngine is, in Eric's words: the headline, what it helps with, the four parts of her gameplan, the closing serif line, one button. Opens in a pop-up on Day 1. | Home, Day 1 | Default, wide, long text, the button's hover, focus, pressed |
 | [SignalPicture](/showroom/components#signalpicture) | Where she stands: a two-tone card, its title in a navy head, then her six signals with an icon each, where she started beside where she is now. A win to add or what just went up sits on a strip under the head; then the way to change her numbers and one next move. | Presence & Signal Data | Default, a win to add, just grew, empty (every signal at zero), adding her numbers, some missing, long text |
-| [BaselineList](/showroom/components#baselinelist) | Inside SignalPicture: one row per signal, the start beside now. A value that hasn't moved shows the same number twice. Never a score or a target. | Presence | Moved, with icons, not moved, text values, a link, long text |
+| [BaselineList](/showroom/components#baselinelist) | Inside SignalPicture: one row per signal, the start beside now. A value that hasn't moved shows the same number twice. Never a score or a target. On tablet and desktop each icon sits in a gradient disc (32px), the row centred on it; on the phone the icons are bare. | Presence | Moved, with icons, not moved, text values, a link, long text |
 | [Spark](/showroom/components#spark) | Inside SignalPicture: a small note when something she can see has moved. Warm, never claiming her work caused it, no streaks; the newest only, dismissed for good in one press. | Presence | One note, two, her first of a kind, dismissed with ×, added for you, long text, empty |
-| [StatementCard](/showroom/components#statementcard) | Her Positioning Statement on a navy card: her sentence, then her role today, an arrow, and the role she's aiming for, on one line at every width. | Presence, onboarding | Default, suggested role, empty, long text, Edit hover and focus |
+| [StatementCard](/showroom/components#statementcard) | Her Positioning Statement on a navy card: her sentence, then her role today, an arrow, and the role she's aiming for. Each role sits at the right of its pin or flag in a gradient disc (32px), left-aligned; the hairlines are `--color-statement-divider`. | Presence, onboarding | Default, suggested role, empty, long text, Edit hover and focus |
 | [FillFromFile](/showroom/components#fillfromfile) | A callout over Who you are about her resume and LinkedIn screenshots: offers to fill in her core strengths and leadership impact, or says it did, listing the files. | Presence, onboarding | Filled from her files, empty, one screenshot, updating, a file swapped, every file out, loading, long text, Choose hover and focus |
-| [PastWeeks](/showroom/components#pastweeks) | Her past weeks under the Signal Picture, one week at a time between two arrows: its week in review and a check-in not yet had. | Presence | Default, two weeks (newest, earlier), review only, check-in only, five weeks, long text, button states |
+| [PastWeeks](/showroom/components#pastweeks) | Her past weeks under the Signal Picture, one week at a time between two arrows: its week in review and a check-in not yet had. A Panel strip (navy head); the week's name and arrows sit on the light-blue band; each row's icon in a gradient disc. | Presence | Default, two weeks (newest, earlier), review only, check-in only, five weeks, long text, button states |
 | [ChatMessage](/showroom/components#chatmessage) | One message in a conversation. ExecEngine's words sit on the page at full width, with the mark and name at the start of each run; hers sit at the right in dark bubbles and can carry “Change this answer”. Typing shows three dots, hidden from screen readers. | The check-in, the Log, onboarding's north star | From ExecEngine (starting a run, later in a run), from her, typing |
-| [ColumnChart](/showroom/components#columnchart) | One series as columns in the chart ink; no legend, the heading names it. Each column is a button that sets the readout above; its numbers are also a hidden table. | Week in Review (moves by day) | Biggest day chosen, another chosen, hover, focus, empty, long text |
+| [ColumnChart](/showroom/components#columnchart) | One series as columns, blue gradient bars 32px wide; it can lead with the series' total as a card (the number in a large figure disc); no legend, the heading names it. Each column is a button that sets the readout above; its numbers are also a hidden table. | Week in Review (moves by day) | Biggest day chosen, another chosen, hover, focus, empty, long text |
 | [LineChart](/showroom/components#linechart) | One series as a line, light gridlines at top, middle and zero. Each point is a wide button that sets the readout and moves the crosshair; also a hidden table. | Week in Review (how her post landed) | Latest chosen, another chosen, focus, empty, long text |
 | [SettingsGroup](/showroom/components#settingsgroup) | A labelled white card of settings rows. The label is a real heading. | Profile, Admin profile | Default, rows without icons, label hidden, a long label |
 | [SettingsRow](/showroom/components#settingsrow) | One row: opens something (with a chevron), does something at once, or shows a value. Value at the right, description under the label; they stack under 26rem. | Profile, Admin profile | Opens (rest, hover, focus, pressed, current), no icon, no value, action, action loading, read only, read aloud differently, a long value cut short |
@@ -485,7 +502,7 @@ The tables follow the group each component belongs to (primitives, form controls
 | [StepHeader](/showroom/components#stepheader) | The top of a step: eyebrow, heading and a line. The heading can take focus, so focus is never left on a control that has just been replaced. | Both logins, inside WelcomeSplit | Default, with an eyebrow, with a line |
 | [CardCarousel](/showroom/components#cardcarousel) | A row of cards she swipes or steps through, the next one peeking. Previous, Next and a count are there for anyone who can't swipe; left out with one card. | Home on the phone | Three cards, one card, Previous off at the first, long text |
 | [SidePanel](/showroom/components#sidepanel) | A narrow panel beside the main column, holding short lists under headings with counts. | Home on desktop (Upcoming, Awaiting Feedback) | Default, empty, long text |
-| [Panel](/showroom/components#panel) | A titled surface; the plain container others build on. Its heading level is set by the page. | Presence | Default, inverse, strip with Edit, no header, empty |
+| [Panel](/showroom/components#panel) | A titled surface; the plain container others build on. Its heading level is set by the page. Strip: a slim navy head over a white body, the title on the Subheading role in yellow. Band: the strip exactly, with a light-blue head (`--color-surface-band`) and the title in ink; a note from ExecEngine. Either can carry an icon before its title. Head padding 8px / 20px; body 20px (`--space-feature-padding`) all round. | Presence, Week in Review | Default, inverse, strip with Edit, band, with an icon, no header, empty |
 | [BuilderStep](/showroom/components#builderstep) | One step of the Workshop's builder: one open at a time with its question and button; done ones fold to a line with Change; the rest wait, greyed. Going on unanswered says what's missing. | Workshop | Open, error, done, Change hover and focus, ahead, long text |
 | [DraftRing](/showroom/components#draftring) | Where her draft will appear before it's written: a ring that fills as she answers each step, a spark in the middle, a check when every step is answered. | Workshop on desktop | Two of four, none, all four |
 
@@ -614,23 +631,29 @@ Beside the Weekly check-in and Log specs. The two are the same chat; Log adds a 
 
 ### Week in Review
 
-Beside the Week in Review spec.
+Beside the Week in Review spec. A full-screen sheet on the phone; a centred pop-up on tablet and desktop.
 
 **Phone**
 
 | Area | What's in it | Components | Tokens |
 | --- | --- | --- | --- |
 | Bar | Full screen; × at the right | Sheet (full), CloseButton | Padding 12px / `--space-screen-side` |
-| Head | The title, the week's dates, then Download, Copy and Share | Button (secondary, small) | Title display face 22px; dates 16px `--color-text-secondary` |
-| Headline number | One big figure, what it is, a line under it | Page markup | Figure 44px bold; label 18px; line 14px `--color-text-secondary` |
-| What you made | Three tiles | Page markup | `--color-surface-raised`, 1px `--color-border`, `--radius-md`, padding 12px; figure 28px, label 12px |
-| Charts | Columns, then a line, stacked | ColumnChart, LineChart | Ink `--color-chart-line`, grid `--color-chart-grid`; columns 7rem tall, line 8rem; readout 14px semibold |
-| Affirmation | A navy card | Page markup | `--color-surface-inverse`, text `--color-text-inverse`, `--radius-card`, padding 16px, eyebrow `--color-accent-on-inverse` |
-| Idea | A bordered card with a small button at the right | Button (primary, small) | 1px `--color-border`, `--radius-card`, padding 16px |
+| Head | The title, the week's dates, then Download, Copy and Share | Button (secondary, small) | Title `--type-title-*`; dates 16px `--color-text-secondary`; 12px above the buttons, 4px between them; 48px from the head to the cards |
+| Your progress, One idea | Two band cards, stacked; One idea ends with Write it in the Workshop at the right | Panel (band, with an icon), Button (primary, small) | White card, head `--color-surface-band`, title in ink; padding `--space-feature-padding` (20px); `--space-between-cards` between them |
+| What you put out there | The section heading, then six figures three across, each name under its disc | Disc (secondary, medium, figure) | Heading `--text-xl` display face semibold; disc 40px, figure 18px; names `--type-body-sm-*` semibold, two lines, centred; 48px above the heading, 32px from it to the figures, 24px down and 16px across between them |
+| Your week, day by day | Heading and lead, the total card, the chosen day's line, then the columns | ColumnChart, Disc (secondary, large, figure) | Total card padding 20px, the 64px disc 16px from its words, “moves this week” `--type-subheading-*`; bars 32px wide, 7rem tall, `--color-trend-week-*` gradient, the chosen day `--color-trend-now-*`; readout 14px, its date bold |
+| How your post landed | Heading, the post's card, the chosen day's line, then the line | LineChart | The post on the Awaiting Feedback card, padding 20px; line 1.5px in `--color-trend-week-top` over a fill fading to the foot; dots 8px `--color-chart-line`; gridlines dotted `--color-chart-grid`; every point labelled, caption size |
 
-24px between areas. Only the charts stretch to the full width; the other areas are as wide as their content.
+A hairline (`--list-divider`) above each chart, 24px over its heading.
 
-**Desktop:** a centred pop-up, at most 68ch wide, `--radius-xl`, padding 24px in its bar and 32px in its body; the two charts side by side, 32px apart.
+**Tablet and desktop:** a centred pop-up, at most 60rem wide, `--radius-xl`, padding 24px in its bar and 32px in its body.
+
+| Area | What changes from the phone | Tokens |
+| --- | --- | --- |
+| Head | The buttons at the right, their foot level with the dates | 24px between the words and the buttons; 48px from the head to the cards |
+| Your progress, One idea | Side by side, equal height | Two equal columns, 16px apart; 48px from the cards to What you put out there, which has no hairline |
+| What you put out there | One row of six. Desktop: each name beside its disc, a hairline between figures. Tablet: each name under its disc, a hairline between figures. | Desktop 12px from disc to name, 16px each side of a hairline; tablet 8px |
+| The two charts | Each a row: heading, words and the card at the left (2 parts), the readout over the chart at the right (3 parts), the chart filling the height of its words | 48px between the parts; each row 48px above and below, a hairline above it; the last row ends the pop-up |
 
 ### Insights & Opportunities
 
@@ -643,7 +666,7 @@ Beside the Insights spec. Phone and desktop draw the same card row, so a card ch
 | Header band | The page title and a one-line lead on navy, running to the screen's edges | Page markup | `--color-surface-inverse`; title `--type-title-*` at the phone size (28px) in `--color-accent-on-inverse`; lead `--type-body-*` in `--color-text-inverse`; side padding `--space-screen-side`, 12px title to lead |
 | Filters | All, Read, Pitch, Post, Attend, each with a count; the chosen tab's line in its kind's colour | LibraryTabs | 1px `--color-border` under the row; 8px below the band |
 | Day groups | A date heading that sticks while its cards scroll, then that day's cards | Page markup | Date `--type-eyebrow-*`, capitals, `--color-text-secondary`, on `--color-surface`; 24px from date to cards, 48px between days, `--space-between-cards` (12px) between cards |
-| Cards | Read, Post and Attend as medium ActionCards; Pitch as the same card with its pitch actions | ActionCard | `--color-surface-raised`, `--radius-card` (20px), `--border-thin`, a 4px line in the kind's colour down the left; padding `--space-md`; title `--type-card-title-*`; 16px above Why it fits |
+| Cards | Read, Post and Attend as large ActionCards; Pitch as the same card with its pitch actions | ActionCard (large) | `--color-surface-raised`, `--radius-card` (20px), `--border-thin`; the picture band on top (her picture, else the kind's `--color-image-*` and icon) over a 4px divider in the kind's colour; padding `--space-md`; title `--type-card-title-*`; 16px above Why it fits |
 | End of the feed | One short line | Page markup | 14px, `--color-text-secondary` |
 | An opened opportunity | Full screen: a close bar, the picture, title, Visit site, description, Why it fits, the facts, and the actions in a foot that stays put | Sheet (full), CloseButton, Badge, Button | Padding `--space-screen-side`; picture corners `--radius-lg`; title display face 22px; description 16px `--color-text-secondary`; foot on `--color-surface` with a 1px `--color-border` above |
 
@@ -692,26 +715,27 @@ Beside the Presence spec. Every edit opens a centred pop-up (Sheet, modal): `--c
 | Area | What's in it | Components | Tokens |
 | --- | --- | --- | --- |
 | Title band | The page title on navy, edge to edge | Page markup | `--color-surface-inverse`; title `--type-title-*` in `--color-accent-on-inverse`; side padding `--space-screen-side` |
-| Positioning Statement | Eyebrow and Edit, her statement, a hairline, then Today above Where you're headed | StatementCard | `--color-surface-inverse`, `--radius-card`; eyebrow `--color-eyebrow-on-inverse`; Today 16px in `--color-text-inverse`, Where you're headed 18px in `--color-headline-on-inverse`; hairline 1px `--color-border-inverse`; padding 24px / `--space-card-padding` |
+| Positioning Statement | Eyebrow and Edit, her statement, a hairline, then Today above Where you're headed, each at the right of its pin or flag in a disc, the arrow between them | StatementCard, Disc (secondary) | `--color-surface-inverse`, `--radius-card`; eyebrow `--color-eyebrow-on-inverse`; Today 16px in `--color-text-inverse`, Where you're headed 18px in `--color-headline-on-inverse`; hairline 1px `--color-statement-divider`; padding 24px all round; 16px from each disc to its words |
 | Where you stand | A section heading | Page markup | `--type-heading-*`; 16px between the pieces below |
 | Win note | Only when there is one: a win to add, or well done | PageNote (win) | `--color-note-win-surface` with white text, `--radius-card` |
 | Your Signal Picture | A navy title strip with the date, her six signals (start beside now), then Update or Add your numbers, and one next move. Updating turns the rows into number fields. | SignalPicture, NumberField, StepActions | `--color-surface-raised`, strip `--color-surface-inverse`, title `--color-accent-on-inverse`, date `--type-eyebrow-*`; padding `--space-feature-padding` (20px); `--radius-card`; 1px `--color-border` |
-| Past weeks | One week at a time between arrows | PastWeeks | `--color-surface-raised`, `--radius-card`, padding 20px, 1px `--color-border` |
+| Past weeks | One week at a time between arrows | PastWeeks, Panel (strip), Disc (secondary) | Navy strip head; the week's name and arrows in `--color-text-primary`, its dates `--color-text-secondary`, on a `--color-surface-band` row across the card; padding 20px; `--radius-card` |
 | Who you are | A section heading | Page markup | `--type-heading-*` |
-| Filled in for you | What was filled in from her resume and screenshots | FillFromFile | `--color-surface-raised`, navy strip with its title `--type-subheading-*` in `--color-headline-on-inverse`; `--radius-card` |
-| Five boxes | Goals, Success, Core Strengths, Leadership Impact, Obstacles. An empty box says why it matters, gives an example and offers Add. | Panel (strip) | Navy strip, title `--type-subheading-*` in `--color-headline-on-inverse`; body padding `--space-card-padding`, 8px between lines; `--radius-card` |
+| Filled in for you | What was filled in from her resume and screenshots | FillFromFile | `--color-surface-raised`, navy strip with its title `--type-subheading-*` in `--color-headline-on-inverse`; padding `--space-feature-padding` (20px); `--radius-card` |
+| Five boxes | Goals, Success, Core Strengths, Leadership Impact, Obstacles. An empty box says why it matters, gives an example and offers Add. | Panel (strip), Disc (count) | Navy strip, title `--type-subheading-*` in `--color-headline-on-inverse`; body padding `--space-feature-padding` (20px), 8px between lines; numbered items in 24px count discs; Core Strengths between 4px dots; the source link at the card's foot; `--radius-card` |
 
 **Desktop**
 
 | Area | What's in it | Components | Tokens |
 | --- | --- | --- | --- |
 | Heading | The page title, full width, no band | Page markup | Display face 28px |
-| Positioning Statement | Full width, in two parts: the statement at the left (2 parts), Today over Where you're headed at the right (1 part), with an arrow down between them | StatementCard | Where you're headed `--type-editorial-*` at 28px, at most `--content-measure-short` (42ch) wide; padding 32px; corners `--radius-lg` (16px, not 20) |
+| Positioning Statement | Full width, in two parts: the statement at the left (2 parts), Today over Where you're headed at the right (1 part) behind a divider, with an arrow down between them, centred under the discs | StatementCard | Where you're headed `--type-editorial-*` at 28px, at most `--content-measure-short` (42ch) wide; divider 1px `--color-statement-divider`; the arrow at least 64px (`--space-3xl`) tall; padding 32px; corners `--radius-lg` (16px, not 20) |
+| Your Signal Picture | As the phone, each icon in a 32px gradient disc | SignalPicture, BaselineList, Disc (secondary) | 24px between the card's parts; rows 16px above and below |
 | Two columns | Where you stand (win note, Signal Picture, past weeks) at the left, 1.75 parts; Who you are (filled in, the five boxes) at the right, 1 part | As phone | 24px down and 32px across between the columns |
 
 Buttons are small on desktop and full size on the phone.
 
-**On tablet** the spec has one column, as on the phone, and so does the page's own code comment; but its one-column style applies to the phone only, so tablet shows the desktop's two columns under the title band. That is a build fault: follow the spec.
+**On tablet** the spec has one column, as on the phone, and so does the page's own code comment; but its one-column style applies to the phone only, so tablet shows the desktop's two columns under the title band. That is a build fault: follow the spec. On tablet the Positioning Statement takes the desktop's 32px padding with 24px between its parts, both roles at `--text-xl`, and the hairline under the statement.
 
 ### Content Library
 
@@ -721,18 +745,20 @@ Beside the Content Library spec.
 
 | Area | What's in it | Components | Tokens |
 | --- | --- | --- | --- |
-| Header | The title, a line saying how much is in it, then Make something new (primary) and Add your own (secondary) side by side. No navy band. | Page markup, Button | Title `--type-title-*`; `--space-before-actions` (24px) above the buttons |
+| Header | The navy page header: the title, a line saying how much is in it, then Make something new (primary) and Add your own (secondary) side by side | Page markup, Button | `--color-surface-inverse`, running to the screen's edges; title `--type-title-*` in `--color-accent-on-inverse`; line in `--color-text-inverse`; `--space-before-actions` (24px) above the buttons |
 | Search | A field with a magnifying glass | Page markup, Icon | Field styles as Input |
 | Filters | All, then one tab per kind of thing | LibraryTabs |  |
 | Rows | Each a white card: an icon in a disc, an eyebrow, the title, two lines of description, and a Log button where it applies | Page markup, Disc, Button | `--color-surface-raised`, `--radius-card`, padding 12px, 12px between parts; icon disc `--color-accent-subtle`; title display face 16px; description 14px, cut at two lines; 12px between rows |
 | An opened item | Full screen: bar, title, the item, and a foot with Remove from Library as a link. A draft also shows Mark as submitted and its versions; her own file or link can be renamed. Removing asks first. | Sheet (full), VersionHistory, Button, ConfirmDialog | Title 22px; the draft on the same white card as the Workshop's; 24px above the versions; 16px between the foot's actions |
 | Add your own | A sheet rising from the foot: file or link, the file or link itself, then name, tags and note, then Cancel and Add to library | Sheet, ToggleGroup, Button, Input, StepActions | `--color-surface`, top corners `--radius-xl`, `--shadow-lg`; heading 22px; 16px between fields |
 
+**On tablet** the navy header holds the buttons at its right, level with the foot of the line.
+
 **Desktop**
 
 | Area | What's in it | Components | Tokens |
 | --- | --- | --- | --- |
-| Head | Title and line at the left, the two buttons at the right | Page markup, Button |  |
+| Head | Title and line at the left, the two buttons at the right, no navy band | Page markup, Button |  |
 | Two columns | The list, at most 27.5rem wide, beside a reading pane that takes the rest | Page markup | 24px between the columns |
 | List rows | Compact rows; the one open is marked | Page markup | `--radius-md`; the open row has a 3px edge at its left and `--color-surface-selected` |
 | Reading pane | A white card that stays in view as the list scrolls, showing the same item, versions and foot as the phone's sheet | Card, VersionHistory, Button | Padding 24px; title 22px; text at most 42rem wide |
@@ -801,7 +827,7 @@ Beside the Admin dashboard spec. Desktop only. The page is at most 1440px wide, 
 | Area | What's in it | Components | Tokens |
 | --- | --- | --- | --- |
 | Header band | The as-of date, the cohort's name, a line about it, and a note when figures are late; navy, edge to edge | Page markup | `--color-surface-inverse`; name `--type-display-*` (48px) in `--color-headline-on-inverse`, stepping to `--type-title-*` when the name is long; date `--color-eyebrow-on-inverse`; line `--color-text-inverse-muted`; padding 32px |
-| Still filling in | Only while the program is young: a full-width band | Page markup | `--color-surface-check-in-band` |
+| Still filling in | Only while the program is young: a full-width band | Page markup | `--color-surface-band` |
 | Dates and export | At the right | DateRangePicker, DropdownMenu |  |
 | Opening figures | Four across, a hairline between them, a bar above each number | CohortFigure, Meter | `--color-surface-raised`, `--radius-card`, padding 32px; number `--type-figure-*` at 36px; bar `--color-chart-grid` and `--color-stats-bar` |
 | How their career feels | A full-width card of the Good, Indifferent and Bad answers | ReadinessBars | The feeling gradients |
