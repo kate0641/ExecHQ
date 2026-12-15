@@ -9891,12 +9891,10 @@ ul.card-carousel__track {
   gap: var(--space-lg);
 }
 
-/* Open, the rail shows its edge: a hairline down its right with a soft
-   shadow falling onto the page beside it. */
+/* Open, the rail shows its edge: a hairline down its right, no shadow (16 Dec). */
 .playbook-page--desk:not(.is-rail-closed) .desk-rail {
   padding-inline-end: var(--space-md);
   border-inline-end: var(--border-width-thin) solid var(--color-border);
-  box-shadow: var(--shadow-rail-edge);
 }
 
 .desk-rail__toggle {
@@ -19920,9 +19918,7 @@ ol.who-box__numbered {
   color: var(--color-text-primary);
 }
 
-.action-card--large {
-  box-shadow: var(--shadow-md);
-}
+/* Flat like every card: a card resting on the page uses its outline, no shadow (16 Dec). */
 
 /* The kind's color is always a 4px strip across the top of the words: under the picture on a
    large card, across the card's top on medium and compact (no picture). Never a line down the
