@@ -324,7 +324,7 @@ The Continue with Google button alone is set in Google Sans Medium, as Google's 
 
 **Eyebrow colour (16 Dec).** On light, an eyebrow is always the label blue (`--color-text-label`, Blue 600), as Why it fits; no body text is that blue, so an eyebrow never matches its words. This covers Insights' date headers, Workshop's step labels and the Signal Picture's Start and Now. The kind label on a card stays dark beside its coloured dot. On navy it takes the colour the words under it don't: yellow (`--color-eyebrow-on-inverse`) over white words, white (`--color-eyebrow-over-accent`) over yellow words (Insight of the day over its quote, Your Positioning Statement over hers, the Signal Picture's date over its title).
 
-**The size scale** behind the roles: 11, 12, 13, 14, 15, 16, 18, 22, 28, 32, 36 and 48px (`--text-2xs` to `--text-4xl`). Line heights 1.15, 1.3, 1.55 and 1.7 (`--leading-tight` to `--leading-relaxed`).
+**The size scale** behind the roles: 11, 12, 13, 14, 16, 18, 22, 28, 36 and 48px; 15 and 32 were dropped (16 Dec): the menu names went to 14 and nothing used 32 (`--text-2xs` to `--text-4xl`). Line heights 1.15, 1.3, 1.55 and 1.7 (`--leading-tight` to `--leading-relaxed`).
 
 **Links** are navy with a 1px underline set 0.2em below the text. On hover the underline thickens to 2px; the colour does not change. A link dressed as a button keeps the button's look.
 
@@ -553,7 +553,7 @@ Beside the shared spec. What frames every signed-in page.
 | Area | What's in it | Components | Tokens |
 | --- | --- | --- | --- |
 | Menu bar | The menu button, the logo, her initials; it tucks away as she scrolls down and comes back as she scrolls up | MenuBar | `--color-device-screen`, 1px `--color-border-subtle` under it; 56px tall; menu button 48px round, hover `--color-surface-hover`; initials 32px round on `--color-surface-inverse`, 12px semibold display face, ringed when Profile is open |
-| Menu | A panel from the left over a dark scrim: the logo and ×, then the six pages | MenuDrawer | Scrim `--color-overlay`; panel up to 20rem (82% of the screen), `--color-surface-raised`, `--shadow-lg`; the same as the desktop menu (15 Dec): each link its section's primary gradient Disc (40px), the name (`--text-sm-plus`, `--color-text-secondary`) and a line on what's inside (`--text-xs`); `--radius-md`, a transparent 1px border; the current page a white card with `--color-border`, `--shadow-sm`, its name semibold in `--color-text-primary`. No fill, no bar |
+| Menu | A panel from the left over a dark scrim: the logo and ×, then the six pages | MenuDrawer | Scrim `--color-overlay`; panel up to 20rem (82% of the screen), `--color-surface-raised`, `--shadow-lg`; the same as the desktop menu (15 Dec): each link its section's primary gradient Disc (40px), the name (`--text-sm`, `--color-text-secondary`) and a line on what's inside (`--text-xs`); `--radius-md`, a transparent 1px border; the current page a white card with `--color-border`, `--shadow-sm`, its name semibold in `--color-text-primary`. No fill, no bar |
 | Success bar | Flies in at the top after a save, with a tick and × | SuccessToast | `--color-toast-success-surface`, text `--color-toast-success-text`, `--radius-card`, `--shadow-lg`; 12px from the top, at most 28rem; text 14px |
 
 **Desktop**
