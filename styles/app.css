@@ -16505,7 +16505,8 @@ ul.epres__file-links {
 }
 
 .lite-bar__me:hover {
-  background-color: var(--color-surface-inverse-hover);
+  /* One shade darker than its navy 800 (16 Dec). */
+  background-color: var(--brand-blue-900);
 }
 
 .lite-bar__me[aria-current="page"] {
