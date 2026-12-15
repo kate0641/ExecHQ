@@ -19934,16 +19934,13 @@ ol.who-box__numbered {
 .action-card--kind-pitch { --ac-kind: var(--color-kind-pitch); --ac-kind-edge: var(--color-kind-pitch-edge); --ac-band: var(--color-surface-inverse); --ac-band-ink: var(--color-kind-pitch-on-inverse); }
 .action-card--kind-post { --ac-kind: var(--color-kind-post); --ac-kind-edge: var(--color-kind-post-edge); --ac-band: var(--color-surface-inverse); --ac-band-ink: var(--color-kind-post-on-inverse); }
 .action-card--kind-attend { --ac-kind: var(--color-kind-attend); --ac-kind-edge: var(--color-kind-attend-edge); --ac-band: var(--color-surface-inverse); --ac-band-ink: var(--color-kind-attend-on-inverse); }
-.action-card--kind-check-in {
-  --ac-kind: var(--color-surface-inverse);
-  --ac-band: var(--color-surface-inverse);
-  --ac-band-ink: var(--color-image-inverse-ink);
+/* Her own tasks (not content): every one the same light blue tint, the Momentum card's, with a navy
+   icon (16 Dec; they were light blue, lime, yellow and navy by task). */
+.action-card:is(.action-card--kind-check-in, .action-card--kind-signals, .action-card--kind-deadline, .action-card--kind-follow-up, .action-card--kind-review, .action-card--kind-win) {
+  --ac-kind: var(--color-image-podcast);
+  --ac-band: var(--color-image-podcast);
+  --ac-band-ink: var(--color-image-podcast-ink);
 }
-.action-card--kind-signals { --ac-kind: var(--color-image-read); --ac-band: var(--color-image-read); --ac-band-ink: var(--color-image-read-ink); }
-.action-card--kind-deadline { --ac-kind: var(--color-image-article); --ac-band: var(--color-image-article); --ac-band-ink: var(--color-image-article-ink); }
-.action-card--kind-follow-up { --ac-kind: var(--color-image-event); --ac-band: var(--color-image-event); --ac-band-ink: var(--color-image-event-ink); }
-.action-card--kind-review { --ac-kind: var(--color-image-event); --ac-band: var(--color-image-event); --ac-band-ink: var(--color-image-event-ink); }
-.action-card--kind-win { --ac-kind: var(--color-image-podcast); --ac-band: var(--color-image-podcast); --ac-band-ink: var(--color-image-podcast-ink); }
 
 /* A pitch whose source gave no picture: the same navy stand-in, its icon in the Pitch lime, on the
    card and in More details. */
