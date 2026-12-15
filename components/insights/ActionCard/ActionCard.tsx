@@ -242,13 +242,16 @@ export function ActionCard({
             <p>{whyOpen}</p>
           </div>
         ) : null}
-        <div className="action-card__foot">
-          {status ? <span className="action-card__status">{status}</span> : null}
-          {secondary ? (
-            <span className="action-card__secondary">{secondary}</span>
-          ) : null}
-          {mainButton}
-        </div>
+        {/* No foot when there is nothing in it: a card shown only for context (16 Dec). */}
+        {status || secondary || mainButton ? (
+          <div className="action-card__foot">
+            {status ? <span className="action-card__status">{status}</span> : null}
+            {secondary ? (
+              <span className="action-card__secondary">{secondary}</span>
+            ) : null}
+            {mainButton}
+          </div>
+        ) : null}
       </div>
     </Tag>
   );

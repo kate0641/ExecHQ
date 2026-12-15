@@ -22,7 +22,7 @@ import { CheckInChat } from "./CheckInChat";
 import { useCheckIns } from "./check-in-store";
 import { useAwaiting } from "./awaiting";
 import { useDayBar } from "./day-bar";
-import { dayDate, HOME_COPY as C, HOME_DAYS, type DoneItem, type DoneKind, type Move } from "./home-days";
+import { dayDate, DONE_TAG, doneWhen as when, HOME_COPY as C, HOME_DAYS, type DoneItem, type DoneKind, type Move } from "./home-days";
 import { notify, seeWin, setSubmitted, setWinDone, toggleDeadline, useHome } from "@/flows/execengine-mvp/store";
 import { useNorthStar } from "@/flows/execengine-mvp/north-star";
 import { noteWins } from "@/flows/execengine-mvp/signal-reports";
@@ -339,15 +339,6 @@ function Deadlines({ date, desk }: { date: string; desk: boolean }) {
  *  A pitch she just marked submitted can go back to Upcoming if it wasn't sent after all. */
 /** The card's own kind and word, for the label row: Upcoming's "• Pitch". */
 /** "Pitch · sent Dec 20" → "Sent Dec 20": the label row already says Pitch. */
-const when = (detail: string) => {
-  const rest = detail.split(" · ").slice(1).join(" · ") || detail;
-  return rest.charAt(0).toUpperCase() + rest.slice(1);
-};
-const DONE_TAG: Record<DoneKind, { kind: "pitch" | "post" | "attend"; word: string }> = {
-  pitch: { kind: "pitch", word: "Pitch" },
-  post: { kind: "post", word: "Post" },
-  event: { kind: "attend", word: "Event" },
-};
 
 /** Tagged (the desktop's side panel): no disc; the action card's label row (the kind's dot and
  *  word) over the title, and only the when under it, as the heading's disc names the section. */

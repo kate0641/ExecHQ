@@ -327,3 +327,16 @@ export const HOME_DAYS: Record<Day, HomeDay> = {
     ],
   },
 };
+
+/** When a done item went out ("Sent Dec 20"), as its card's label row says it. */
+export const doneWhen = (detail: string) => {
+  const rest = detail.split(" · ").slice(1).join(" · ") || detail;
+  return rest.charAt(0).toUpperCase() + rest.slice(1);
+};
+
+/** A done item's kind on its card: the action card's kind and the word (16 Dec). */
+export const DONE_TAG: Record<DoneKind, { kind: "pitch" | "post" | "attend"; word: string }> = {
+  pitch: { kind: "pitch", word: "Pitch" },
+  post: { kind: "post", word: "Post" },
+  event: { kind: "attend", word: "Event" },
+};

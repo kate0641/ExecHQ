@@ -15397,20 +15397,10 @@ ul.letter-archive__list {
 }
 
 /* The log chat: what it's about, on top. */
-.log-chat__about {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3xs);
-  margin: 0 0 var(--space-sm);
-  padding: var(--space-sm);
-  border-radius: var(--radius-md);
-  border: var(--border-width-thin) solid var(--color-border);
-  background-color: var(--color-surface-raised);
-  font-size: var(--text-sm);
-}
 
-.log-chat__about span {
-  color: var(--color-text-secondary);
+/* What she's logging is the compact ActionCard she tapped (16 Dec). */
+.log-chat__about {
+  margin: 0 0 var(--space-sm);
 }
 
 /* ---- Insights & Opportunities as a feed ------------------------------------ */
@@ -16103,27 +16093,10 @@ ul.letter-archive__list {
   font-size: var(--text-sm);
 }
 
+
+/* What she's pitching is the compact ActionCard (16 Dec); only its spacing is set here. */
 .ework__from {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: var(--space-2xs) var(--space-xs);
   margin: 0 0 var(--space-sm);
-  padding: var(--space-sm);
-  border-radius: var(--radius-md);
-  border: var(--border-width-thin) solid var(--color-border);
-  background-color: var(--color-surface-raised);
-  font-size: var(--text-sm);
-}
-
-.ework__from > span {
-  flex: 1;
-  min-inline-size: 60%;
-}
-
-.ework__from-due {
-  display: block;
-  color: var(--color-text-secondary);
 }
 
 .ework-draft__for {

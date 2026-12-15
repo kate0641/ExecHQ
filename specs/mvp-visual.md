@@ -643,7 +643,7 @@ Beside the Weekly check-in and Log specs. The two are the same chat; Log adds a 
 | --- | --- | --- | --- |
 | Scrim | Darkens the page behind | Page markup | `--color-overlay` |
 | Sheet | Rises to 7% from the top of the screen, a grab strip and × at its top | ConciergePanel, CloseButton | `--color-surface`, top corners `--radius-xl`, `--shadow-lg` |
-| What she's logging (Log only) | A small card: what it is and a detail line | Page markup | `--color-surface-raised`, 1px `--color-border`, `--radius-md`, padding 12px, 14px |
+| What she's logging (Log only) | The same compact card she tapped Log it on: the kind's strip, the label row with when it was sent, the title (16 Dec) | ActionCard (compact), no action | As ActionCard compact |
 | Conversation | The advisor's messages and hers; what she said before as a quote in Inter (16 Dec); her north star on a navy card | ChatMessage | Padding 16px / `--space-screen-side`; 28px between messages; her bubbles `--color-surface-inverse`, `--radius-xl`; the quote with a 2px `--color-border-strong` rule; north star card `--color-surface-inverse`, `--radius-card`, label `--color-accent-on-inverse` |
 | Answers | Tap-to-answer choices; the numbers in two columns; Skip at the right | QuickReplies, Input, Button | 16px above, 8px between choices; 12px between number fields |
 | Composer | Her message field with voice and send | ChatComposer | `--color-surface-raised`, `--border-thin`, `--radius-xl`; foot padding 8px / 16px / 24px |
@@ -714,7 +714,7 @@ Beside the Workshop spec. The builder is the same on every size; what changes is
 | --- | --- | --- | --- |
 | Back link | Only when another page sent her here | Page markup | 14px |
 | Header band | "Workshop" and its line on navy, as on Insights | Page markup | As Insights |
-| From an opportunity | When she came from one: a box naming it, above the steps | Page markup | `--radius-md`, 14px |
+| From an opportunity | When she came from one: the opportunity as a compact card above the steps, labelled Pitching, its deadline, and Start fresh as its link (16 Dec) | ActionCard (compact), no action | As ActionCard compact |
 | Builder | One white card holding the four steps, a hairline between them. Step 1: what kind (ChipGroup, stacked) and the format (ChipGroup, two across). Step 2: two fields. Step 3: a field with voice. Step 4: two drop-downs, and a field when Other is chosen. | Card, BuilderStep, ChipGroup, Input, MicButton, Select, Button | `--color-surface-raised`, `--radius-card`, padding `--space-card-padding`; `--space-divided-item` (20px) either side of each hairline; open step title 18px, others 16px; step label `--type-eyebrow-*`; folded summary `--type-body-sm-*`; what's missing `--type-caption-*`; the step's button at the right, `--space-before-actions` (24px) above it |
 | The written draft | Full screen: a bar with the eyebrow, the kind and ×; the title, short notes, the draft on a white card, a way to revise it, and Copy and Share at the right of the foot | Sheet (full), the action card's label row (16 Dec; was Badge), CloseButton, ChipGroup, Input, MicButton, Button | Title 22px; notes `--type-caption-*`; draft card `--color-surface-raised`, `--radius-card`, padding `--space-card-padding`, `--type-body-*`, `--space-paragraph` (12px) between paragraphs |
 | Draft waiting | After she closes the draft: a card to reopen it | ActionCard (compact), as Upcoming (16 Dec) | As ActionCard compact: the kind's strip across the top, the label row, Card title 18, who it's for as a detail, Open (secondary). No line down the left |

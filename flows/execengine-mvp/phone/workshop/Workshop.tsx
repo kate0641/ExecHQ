@@ -485,16 +485,20 @@ export function Workshop() {
           {COPY.builder}
         </h2>
         {opp ? (
-          <p className="ework__from">
-            <Icon name="send" size={16} />
-            <span>
-              {COPY.pitching} <b>{opp.name}</b>
-              {opp.deadline ? <span className="ework__from-due">{opp.deadline}</span> : null}
-            </span>
-            <button type="button" className="link" onClick={startFresh}>
-              {COPY.startFresh}
-            </button>
-          </p>
+          // What she's pitching: the compact card, as Upcoming shows it (16 Dec).
+          <ActionCard
+            size="compact"
+            className="ework__from"
+            kind="pitch"
+            label={COPY.pitching}
+            title={opp.name}
+            details={opp.deadline ? [{ icon: "clock", text: opp.deadline }] : undefined}
+            secondary={
+              <button type="button" className="link" onClick={startFresh}>
+                {COPY.startFresh}
+              </button>
+            }
+          />
         ) : null}
 
 
