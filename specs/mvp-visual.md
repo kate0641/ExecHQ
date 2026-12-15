@@ -264,8 +264,8 @@ Stone also has 75 (#fbfaf7, the page) and 250 (#d7d4ce, borders). White is #ffff
 
 | Kind | Token | Colour, edge |
 | --- | --- | --- |
-| Read | `--color-kind-read` | Blue 600, edge blue 700 |
-| Pitch | `--color-kind-pitch` | Lime (green 300), edge green 400 |
+| Read | `--color-kind-read` | Blue 500, edge blue 600 |
+| Pitch | `--color-kind-pitch` | Lime (green 300), edge green 500 |
 | Post | `--color-kind-post` | Green 600, edge green 700 |
 | Attend | `--color-kind-attend` | Orange 400, edge orange 500 |
 | Press: the Workshop only, never in the feed | `--color-kind-press` | Stone 400, edge stone 500 |
