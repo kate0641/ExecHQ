@@ -15538,6 +15538,11 @@ ul.letter-archive__list {
   border-radius: var(--radius-lg);
 }
 
+/* More details has the room: the name standing in for a logo goes one size up (15 Dec). */
+.ehome-takeover__body .feed-card__logo {
+  font-size: var(--text-2xl);
+}
+
 /* Under its picture, the kind's 4px strip, as on the card (15 Dec). */
 .ehome-takeover__body .feed-card__media .action-card__picture {
   border-block-end: var(--space-2xs) solid var(--ac-kind);
