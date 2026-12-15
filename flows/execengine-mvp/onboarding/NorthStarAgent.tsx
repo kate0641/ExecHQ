@@ -57,7 +57,7 @@ const COPY = {
   close: "Close",
   opening: {
     direction: (n: number) => [
-      "Not knowing yet is more common than you’d think at this point in a career. Let’s work it out together.",
+      "Not sure yet? Many experienced executives aren’t. Clarity often comes from exploring, so let’s start there.",
       `${COUNT[n]}, and ExecEngine will suggest a direction from your answers. Answer in your own words, or skip any of them.`,
     ],
     sharpen: (n: number) => [

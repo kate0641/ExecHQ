@@ -86,7 +86,9 @@
   --color-canvas: var(--brand-stone-75);          /* behind the device frame */
   --color-surface: var(--brand-stone-75);     /* default page surface */
   --color-surface-raised: var(--brand-white);  /* cards and fields above the page */
-  --color-surface-sunken: var(--brand-blue-100);  /* wells and inset areas */
+  /* Light blue for small accents only: badges, toggles, icon circles, avatars, a chart's picked
+     column. Never a card, panel or callout background; light-blue panels on stone are retired. */
+  --color-accent-subtle: var(--brand-blue-100);
   --color-surface-inverse: var(--brand-blue-800);
   --color-surface-inverse-hover: var(--brand-blue-700);
   --color-surface-inverse-deep: var(--brand-blue-900);
@@ -99,7 +101,6 @@
   --color-surface-quiet: var(--brand-stone-200);
   --color-surface-quiet-hover: var(--brand-stone-250);
   --color-surface-selected: var(--brand-blue-200);
-  --color-surface-feature: var(--brand-blue-100);
   --color-surface-her-band: var(--brand-green-200);
   /* Where a feed card's picture goes, tinted by what it is until it has one. */
   --color-image-event: var(--brand-blue-200);
@@ -200,6 +201,8 @@
   --color-insight-headline: var(--color-headline-on-inverse);
   --color-insight-text: var(--brand-white);
   --color-insight-divider: var(--color-divider-on-inverse);
+  /* The positioning statement's hairline: a lighter blue than the navy, quieter than the insight's (14 Dec). */
+  --color-statement-divider: var(--brand-blue-600);
 
   /* Insights' four kinds, one color each: a line down the card's left edge and a dot before its
      label. Each dot is outlined one step darker (-edge). Read blue 600 and Post green 600 sit at the
@@ -250,7 +253,8 @@
   --color-icon-default: var(--brand-blue-800);
   --color-here-surface: var(--color-nav-current);
   --color-here-text: var(--color-nav-current-icon);
-  --color-surface-check-in-band: var(--brand-blue-200);
+  /* The light-blue band across the top of a white card (Panel band). Never a whole card. */
+  --color-surface-band: var(--brand-blue-200);
 
   --color-logo-exec: var(--brand-yellow-700);
   --color-logo-engine: var(--brand-blue-800);

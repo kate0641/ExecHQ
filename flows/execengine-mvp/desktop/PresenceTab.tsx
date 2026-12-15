@@ -46,6 +46,7 @@ import { dayDate } from "@/flows/execengine-mvp/phone/home/home-days";
 import { useSignalNumbers } from "./signal-numbers";
 import { type SignalWin } from "./signal-wins";
 import { Panel } from "@/components/layout/Panel";
+import { Disc } from "@/components/primitives/Disc";
 import { StepActions } from "@/components/onboarding/StepActions";
 
 const num = (s: string | number) => (typeof s === "number" ? s : Number(String(s).replace(/[^\d.-]/g, "")) || 0);
@@ -147,8 +148,10 @@ function WhoBox({
         </Button>
       }
     >
+      {sub ? <p className="who-box__sub">{sub}</p> : null}
+      {children}
       {tag ? (
-        // Where the words came from: a plain link to that file in her Content Library, with the file's
+        // Where the words came from, at the foot under everything (14 Dec): a plain link to that file in her Content Library, with the file's
         // icon, as the file links on Filled in for you; plain words when there is no file to open.
         <p className="who-box__source">
           <Icon name="document" size={16} />
@@ -161,8 +164,6 @@ function WhoBox({
           )}
         </p>
       ) : null}
-      {sub ? <p className="who-box__sub">{sub}</p> : null}
-      {children}
     </Panel>
   );
 }
@@ -629,7 +630,17 @@ function PresenceTabInner({
       {id === "strengths" ? (
         // Words in a line, not chips: nothing here is tapped (Edit changes them). Removable skill
         // pills (LinkedIn-style) are noted as a future library component.
-        <p className="who-box__strengths">{who.strengths.join(" · ")}</p>
+        // A dot before each, clipped off at the start of a line, so dots only ever sit between two.
+        <p className="who-box__strengths">
+          <span className="who-box__strength-list">
+            {who.strengths.map((strength, i) => (
+              <span key={strength} className="who-box__strength">
+                {i ? <span className="u-visually-hidden">, </span> : null}
+                {strength}
+              </span>
+            ))}
+          </span>
+        </p>
       ) : id === "impact" ? (
         <ul className="who-box__proofs">
           {who.impact.map((item) => {
@@ -658,8 +669,10 @@ function PresenceTabInner({
         <ol className="who-box__numbered list-gap--text">
           {who[id].map((item, index) => (
             <li key={item}>
+              {/* The library's count disc (14 Dec; was a pale blue ring). The list numbers it for
+                  screen readers, so the disc is hidden from them. */}
               <span className="who-box__num" aria-hidden="true">
-                {index + 1}
+                <Disc tone="secondary" count={index + 1} />
               </span>
               <span>{item}</span>
             </li>

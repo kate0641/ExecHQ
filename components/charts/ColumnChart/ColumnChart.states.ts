@@ -38,6 +38,7 @@ export const columnChartStates = defineComponentStates({
   variants: [
     { label: "Default — the biggest day chosen", props: base },
     { label: "Active — another day chosen", props: { ...base, start: 1 } },
+    { label: "With its total as a card — Week in review", props: { ...base, total: { value: 9, label: "moves this week", sub: "Across 5 of your 6 days" } } },
     { label: "Hover", props: { ...base, demo: "hover" as const } },
     { label: "Focus", props: { ...base, demo: "focus" as const } },
     { label: "Empty — a week with no moves", props: { ...base, points: week.map((p) => ({ ...p, value: 0, note: undefined })) } },

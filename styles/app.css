@@ -660,6 +660,20 @@ button.link {
   color: var(--color-icon-secondary-ink);
 }
 
+/* A figure: a number in the figure type inside the disc, beside the thing it counts (14 Dec). */
+.disc--figure {
+  font-family: var(--type-figure-font);
+  font-size: var(--text-lg);
+  font-weight: var(--type-figure-weight);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* In the large disc the figure is the large figure size: the week's total (14 Dec). */
+.disc--lg.disc--figure {
+  font-size: var(--type-figure-size-lg);
+}
+
 .disc--count {
   inline-size: var(--space-lg);
   block-size: var(--space-lg);
@@ -705,7 +719,7 @@ button.link {
   padding: var(--space-3xs) var(--space-xs);
   border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-pill);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   color: var(--color-text-secondary);
   text-transform: uppercase;
   white-space: nowrap;
@@ -962,7 +976,7 @@ button.link {
 .toggle-group__options {
   display: inline-flex;
   padding: var(--space-3xs);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-sm);
   gap: var(--space-3xs);
@@ -1110,21 +1124,22 @@ button.link {
 
 /* Strip: the title in a slim navy strip over a white body (Presence's Who you are, 13 Dec).
    Title on the Subheading role in yellow; 16 all round so the strip stays slim. */
-.panel--strip {
+.panel:is(.panel--strip, .panel--band) {
   gap: 0;
   padding: 0;
   overflow: hidden;
   border-radius: var(--radius-card);
 }
 
-.panel--strip > .panel__head {
-  padding: var(--space-xs) var(--space-card-padding);
+.panel:is(.panel--strip, .panel--band) > .panel__head {
+  /* The title starts where the body's words do: the feature card's 20 (14 Dec; was 16). */
+  padding: var(--space-xs) var(--space-feature-padding);
   min-block-size: calc(var(--space-lg) + var(--space-card-padding) * 2);
   box-sizing: border-box;
   background-color: var(--color-surface-inverse);
 }
 
-.panel--strip .panel__title {
+.panel:is(.panel--strip, .panel--band) .panel__title {
   font-family: var(--type-subheading-font);
   font-size: var(--type-subheading-size);
   font-weight: var(--type-subheading-weight);
@@ -1133,11 +1148,30 @@ button.link {
   color: var(--color-headline-on-inverse);
 }
 
-.panel--strip > .panel__body {
+.panel:is(.panel--strip, .panel--band) > .panel__body {
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
-  padding: var(--space-card-padding);
+  /* The feature card's 20 all round (14 Dec; at 16 the cards read tight). */
+  padding: var(--space-feature-padding);
+}
+
+/* An icon before a panel's title, optional (14 Dec): in the title's colour, centred on its line. */
+.panel__title--icon {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* Band: the strip exactly, in light blue (14 Dec): the same slim head, title role, padding and
+   body, with the light-blue band and the title in ink. A note from ExecEngine, such as Week in
+   review's. The only light blue a card may carry; the card itself stays white. */
+.panel.panel--band > .panel__head {
+  background-color: var(--color-surface-band);
+}
+
+.panel.panel--band .panel__title {
+  color: var(--color-text-primary);
 }
 
 /* A text link on navy reads in the light text. */
@@ -1873,7 +1907,7 @@ button.link {
   width: 40px;
   height: 40px;
   border-radius: var(--radius-pill);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   color: var(--color-text-secondary);
 }
 
@@ -2062,7 +2096,7 @@ button.link {
 .spec-doc code {
   padding: 0 var(--space-2xs);
   border-radius: var(--radius-xs);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   font-size: 0.9em;
 }
 
@@ -2073,7 +2107,7 @@ button.link {
   padding: var(--space-md);
   overflow-x: auto;
   border-radius: var(--radius-sm);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   font-size: var(--text-xs);
   line-height: var(--leading-normal);
   color: var(--color-text-primary);
@@ -3095,7 +3129,7 @@ ul.concierge-suggest {
   gap: var(--space-sm);
   padding: var(--space-3xl) var(--space-lg);
   text-align: center;
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   border: var(--border-width-medium) dashed var(--color-border-strong);
   border-radius: var(--radius-lg);
 }
@@ -3311,7 +3345,7 @@ ul.concierge-suggest {
 
 .hub-pages thead th {
   border-top: 0;
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   font-family: var(--font-display);
   font-size: var(--text-xs);
   font-weight: var(--weight-bold);
@@ -3407,7 +3441,7 @@ ul.concierge-suggest {
   flex-direction: column;
   gap: var(--space-md);
   padding: var(--space-md);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   border: var(--border-width-thin) solid var(--color-border);
   border-radius: var(--radius-md);
 }
@@ -3641,7 +3675,7 @@ ul.concierge-suggest {
   align-items: flex-start;
   gap: var(--space-md);
   padding: var(--space-lg);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   border: var(--border-width-thin) solid var(--color-border-subtle);
   border-radius: var(--radius-sm);
 }
@@ -4064,7 +4098,7 @@ ul.concierge-suggest {
 .page-recipe__use {
   padding: 0 var(--space-2xs);
   border-radius: var(--radius-xs);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   font-size: var(--text-xs);
 }
 
@@ -4451,7 +4485,7 @@ ul.concierge-suggest {
   display: block;
   width: 100%;
   height: 72px;
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   border: var(--border-width-thin) solid var(--color-border-strong);
 }
 
@@ -5478,7 +5512,7 @@ ul.concierge-suggest {
 }
 
 .chat-composer:has(.chat-composer__field[aria-disabled="true"]) {
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
 }
 
 .chat-composer__field {
@@ -6518,15 +6552,34 @@ ul.baseline-list__rows {
 }
 
 /* An icon before the label, grey, so the words still lead. */
+/* A row with a disc: name and numbers centred on the disc, so they share one line (14 Dec). */
+.baseline-list__row:has(> .baseline-list__label--icon) {
+  align-items: center;
+}
+
+/* Each signal's icon in the gradient disc (14 Dec), 12 before its name. */
 .baseline-list__label--icon {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-sm);
+}
+
+/* On the phone, where the names need the room: the bare 16 icon in grey, 8 before its name, as
+   before the discs (14 Dec). */
+[data-viewport="mobile"] .baseline-list__label--icon {
   gap: var(--space-xs);
 }
 
-.baseline-list__label--icon > svg {
-  flex: none;
+[data-viewport="mobile"] .baseline-list__label--icon > .disc {
+  inline-size: auto;
+  block-size: auto;
+  background: none;
   color: var(--color-text-secondary);
+}
+
+[data-viewport="mobile"] .baseline-list__label--icon > .disc > svg {
+  inline-size: var(--space-md);
+  block-size: var(--space-md);
 }
 
 /* Start, arrow and now sit in fixed columns, so the arrows line up down the
@@ -7521,7 +7574,7 @@ ul.baseline-list__rows {
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 50%;
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   font-weight: var(--weight-bold);
 }
 
@@ -7866,7 +7919,7 @@ ul.login__never {
   align-items: flex-start;
   gap: var(--space-xs);
   padding: var(--space-md);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
 }
@@ -10116,20 +10169,25 @@ ul.card-carousel__track {
   gap: var(--space-sm);
 }
 
+/* Each end: the gradient disc with its pin or flag, the label and role to its right, left-aligned,
+   centred on the disc (14 Dec). */
 .north-star__end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0;
+  min-width: 0;
+  text-align: start;
+}
+
+.north-star__words {
   display: flex;
   flex-direction: column;
   gap: var(--space-2xs);
-  margin: 0;
   min-width: 0;
 }
 
-.north-star__end--to {
-  align-items: flex-end;
-  text-align: right;
-}
-
-.north-star__end > .who-box__label {
+.north-star__words > .who-box__label {
   margin: 0;
   color: var(--color-text-inverse-muted);
 }
@@ -10240,6 +10298,34 @@ ul.card-carousel__track {
 /* Core Strengths: her strengths as words in one line (13 Dec), not chips: nothing here is tapped. */
 .who-box__strengths {
   margin: 0;
+}
+
+/* Between her strengths, a round dot bigger than a middle dot (14 Dec), 8 each side. Each
+   strength carries a dot before it; the list is pulled left by one dot and its space, and the
+   card clips it, so a dot at the start of a line is never seen, and none hangs at a line's end. */
+.who-box__strengths {
+  overflow: clip;
+}
+
+.who-box__strength-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin-inline-start: calc((var(--space-2xs) + var(--space-xs) * 2) * -1);
+}
+
+.who-box__strength {
+  display: inline-flex;
+  align-items: center;
+}
+
+.who-box__strength::before {
+  content: "";
+  flex: none;
+  inline-size: var(--space-2xs);
+  block-size: var(--space-2xs);
+  margin-inline: var(--space-xs);
+  border-radius: var(--radius-pill);
+  background-color: currentColor;
 }
 
 .who-box__sub {
@@ -11247,7 +11333,7 @@ ul.card-carousel__track {
   justify-content: center;
   margin: calc(var(--space-md) * -1) calc(var(--space-md) * -1) 0;
   padding: var(--space-sm) var(--space-md);
-  background-color: var(--color-surface-check-in-band);
+  background-color: var(--color-surface-band);
   font-size: var(--type-caption-size);
   color: var(--color-text-primary);
 }
@@ -12137,7 +12223,7 @@ ul.card-carousel__track {
 /* Still filling: a light blue band under the header, full width, one line. */
 .ent-notices {
   margin-inline: calc(var(--space-lg) * -1);
-  background-color: var(--color-surface-check-in-band);
+  background-color: var(--color-surface-band);
   color: var(--color-text-primary);
 }
 
@@ -13594,7 +13680,7 @@ ul.letter-archive__list {
   gap: var(--space-xs);
   padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius-card);
-  background: var(--color-surface-sunken);
+  background: var(--color-accent-subtle);
   font-size: var(--type-body-sm-size);
   line-height: var(--type-body-sm-leading);
   color: var(--color-text-secondary);
@@ -13677,7 +13763,7 @@ ul.letter-archive__list {
   gap: var(--space-xs);
   padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius-sm);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
 }
 
 .letter__hidden > svg {
@@ -14446,7 +14532,7 @@ ul.letter-archive__list {
 .lite-bar__menu:hover,
 .lite-bar__menu.is-hover,
 .lite-menu__close:hover {
-  background-color: var(--color-surface-feature);
+  background-color: var(--color-surface-hover);
 }
 
 .lite-bar__menu:focus-visible,
@@ -14547,11 +14633,11 @@ ul.letter-archive__list {
 
 .lite-menu__link:hover,
 .lite-menu__link.is-hover {
-  background-color: var(--color-surface-feature);
+  background-color: var(--color-surface-hover);
 }
 
 .lite-menu__link[aria-current="page"] {
-  background-color: var(--color-surface-feature);
+  background-color: var(--color-surface-hover);
   box-shadow: inset var(--border-width-thick) 0 0 var(--color-focus);
 }
 
@@ -15523,6 +15609,16 @@ ul.letter-archive__list {
   line-height: var(--leading-snug);
 }
 
+/* Week in review's title names the whole pop-up, so it takes the page-title role and leads every
+   section heading inside it. */
+.ewr .ewr__head .ehome-takeover__title {
+  font-family: var(--type-title-font);
+  font-size: var(--type-title-size);
+  font-weight: var(--type-title-weight);
+  line-height: var(--type-title-leading);
+  letter-spacing: var(--type-title-tracking);
+}
+
 .ehome-takeover__desc {
   font-size: var(--text-md);
   line-height: var(--leading-normal);
@@ -15572,21 +15668,49 @@ ul.letter-archive__list {
   }
 }
 
-/* The phone's section headers, Insights & Opportunities, the Workshop and Presence & Signal Data: a navy band across the top, the title in yellow, any line under it in the
-   light words. Its foot is a clean edge above what follows. */
+/* The phone's section headers, every page in the main menu (Insights & Opportunities, the Workshop,
+   Presence & Signal Data and, from 14 Dec, the Content Library): a navy band across the top, the
+   title in yellow, any line under it in the light words. Its foot is a clean edge above what follows. */
 .efeed--mvp:not(.ehome--desk) .ehome__head,
-.ework--mvp:not(.ehome--desk) > .ehome__head {
+.ework--mvp:not(.ehome--desk) > .ehome__head,
+.elib--mvp:not(.ehome--desk) > .ehome__head {
   margin: calc(var(--space-screen-top) * -2) calc(var(--space-screen-side) * -1) 0;
   padding: calc(var(--space-screen-top) * 1.5) var(--space-screen-side) var(--space-lg);
   background-color: var(--color-surface-inverse);
 }
 
-:is(.efeed--mvp:not(.ehome--desk) .ehome__head, .ework--mvp:not(.ehome--desk) > .ehome__head) :is(h1, h2) {
+:is(.efeed--mvp:not(.ehome--desk) .ehome__head, .ework--mvp:not(.ehome--desk) > .ehome__head, .elib--mvp:not(.ehome--desk) > .ehome__head) :is(h1, h2) {
   color: var(--color-accent-on-inverse);
 }
 
-:is(.efeed--mvp:not(.ehome--desk) .ehome__head, .ework--mvp:not(.ehome--desk) > .ehome__head) p {
+:is(.efeed--mvp:not(.ehome--desk) .ehome__head, .ework--mvp:not(.ehome--desk) > .ehome__head, .elib--mvp:not(.ehome--desk) > .ehome__head) p {
   color: var(--color-text-inverse);
+}
+
+/* On the tablet the page's sides are 24, not the phone's 16: the band reaches both edges, and its
+   words keep in line with the page under it (14 Dec). */
+[data-viewport="tablet"] :is(.efeed--mvp:not(.ehome--desk) .ehome__head, .ework--mvp:not(.ehome--desk) > .ehome__head, .elib--mvp:not(.ehome--desk) > .ehome__head, .mvp-presence .presence-head > h1) {
+  margin-inline: calc(var(--space-lg) * -1);
+  padding-inline: var(--space-lg);
+}
+
+/* The Content Library's buttons on the tablet: at the band's right, beside the title and its line,
+   level with the line's foot (14 Dec). */
+[data-viewport="tablet"] .elib--mvp:not(.ehome--desk) > .ehome__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+
+[data-viewport="tablet"] .elib--mvp:not(.ehome--desk) > .ehome__head > :not(.elib__head-actions) {
+  grid-column: 1;
+}
+
+[data-viewport="tablet"] .elib--mvp:not(.ehome--desk) > .ehome__head > .elib__head-actions {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: end;
+  margin: 0;
 }
 
 /* The tabs sit right under the glow: 8px below its edge rather than a section's gap, so they
@@ -16146,7 +16270,7 @@ ul.elib__list {
   inline-size: var(--button-target);
   block-size: var(--button-target);
   border-radius: var(--radius-pill);
-  background-color: var(--color-surface-sunken);
+  background-color: var(--color-accent-subtle);
   color: var(--color-text-primary);
 }
 
@@ -16452,15 +16576,6 @@ ul.epres__file-links {
   margin: 0;
 }
 
-.ewr__hero-value {
-  grid-row: span 2;
-  font-family: var(--font-display);
-  font-size: var(--text-4xl);
-  font-weight: var(--weight-bold);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
 .ewr__hero-label {
   font-family: var(--font-display);
   font-size: var(--text-lg);
@@ -16507,38 +16622,39 @@ ul.epres__file-links {
   color: var(--color-text-primary);
 }
 
+/* The section takes the pop-up's full width; the two-line names no longer push it out. On the
+   phone the discs get more room above and below than a section of text (14 Dec). */
+.ewr__made {
+  align-self: stretch;
+  padding-block-end: var(--space-lg);
+}
+
 ul.ewr-tiles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-xs);
-  margin: 0;
+  gap: var(--space-lg) var(--space-md);
+  margin: var(--space-lg) 0 0;
   padding: 0;
   list-style: none;
 }
 
+/* Each figure as its disc over its name, on the page, not in a card, as on the web (14 Dec). */
 .ewr-tiles__tile {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3xs);
-  padding: var(--space-sm);
-  border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface-raised);
-  color: var(--color-text-secondary);
+  align-items: center;
+  gap: var(--space-2xs);
+  text-align: center;
 }
 
-.ewr-tiles__value {
-  font-family: var(--font-display);
-  font-size: var(--text-2xl);
-  font-weight: var(--weight-bold);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-text-primary);
-}
-
+/* The name in the web's style on the phone too: small, semibold, the primary text; a word to a
+   line, so every name is two lines and the six read alike (14 Dec). */
 .ewr-tiles__label {
-  font-size: var(--text-xs);
-  line-height: var(--leading-normal);
+  max-inline-size: min-content;
+  font-size: var(--type-body-sm-size);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  color: var(--color-text-primary);
 }
 
 /* Bars: each day is a button, taller and wider than its bar. */
@@ -16547,6 +16663,10 @@ ul.ewr-tiles {
   /* One column a day, however many days the week has. */
   grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr));
   gap: var(--space-2xs);
+}
+
+/* The base under the bars, solid as on the dashboard; the day names sit below it. */
+.ewr-bars__track {
   border-block-end: var(--border-width-thin) solid var(--color-chart-grid);
 }
 
@@ -16562,7 +16682,8 @@ ul.ewr-tiles {
   background: none;
   color: var(--color-text-secondary);
   font: inherit;
-  font-size: var(--text-xs);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-leading);
   cursor: pointer;
 }
 
@@ -16582,18 +16703,24 @@ ul.ewr-tiles {
   block-size: 7rem;
 }
 
+/* The bars are the admin dashboard's (Active each week), its one chart style (14 Dec): a blue
+   gradient from the top to the base, deeper for the day picked. */
 .ewr-bars__bar {
-  inline-size: var(--space-md);
+  inline-size: var(--space-xl);  /* 32, half a day's column on the web (14 Dec) */
   min-block-size: var(--border-width-medium);
-  border-radius: var(--space-2xs) var(--space-2xs) 0 0;
-  background-color: var(--color-chart-line);
+  border-radius: var(--radius-xs) var(--radius-xs) 0 0;
+  background-image: linear-gradient(to bottom, var(--color-trend-week-top), var(--color-trend-week-base));
+  transition: filter 120ms ease;
 }
 
-/* The day shown in the readout: its column shaded, its name in full ink. */
-.ewr-bars__col:hover,
-.ewr-bars__col.is-hover,
-.ewr-bars__col[aria-pressed="true"] {
-  background-color: var(--color-surface-sunken);
+.ewr-bars__col:hover .ewr-bars__bar,
+.ewr-bars__col.is-hover .ewr-bars__bar {
+  background-image: linear-gradient(to bottom, var(--color-trend-picked-top), var(--color-trend-picked-base));
+}
+
+/* The day shown in the readout: its bar the deepest blue, its name in full ink. */
+.ewr-bars__col[aria-pressed="true"] .ewr-bars__bar {
+  background-image: linear-gradient(to bottom, var(--color-trend-now-top), var(--color-trend-now-base));
 }
 
 .ewr-bars__col[aria-pressed="true"] {
@@ -16624,9 +16751,11 @@ ul.ewr-tiles {
   overflow: visible;
 }
 
+/* The gridlines dotted, as on the dashboard's chart. */
 .ewr-line__grid {
   stroke: var(--color-chart-grid);
   stroke-width: 1;
+  stroke-dasharray: 2 3;
 }
 
 .ewr-line__cross {
@@ -16635,10 +16764,22 @@ ul.ewr-tiles {
   stroke-dasharray: 3 3;
 }
 
+/* Under the line, the bars' blue fading down to the foot, to give the climb some weight (14 Dec). */
+.ewr-line__fill-top {
+  stop-color: var(--color-trend-week-top);
+  stop-opacity: 0.6;
+}
+
+.ewr-line__fill-base {
+  stop-color: var(--color-trend-week-base);
+  stop-opacity: 0.3;
+}
+
 .ewr-line__path {
   fill: none;
-  stroke: var(--color-chart-line);
-  stroke-width: 2;
+  /* Lighter than the points (14 Dec): the bars' blue, so the navy dots lead. */
+  stroke: var(--color-trend-week-top);
+  stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -16659,6 +16800,28 @@ ul.ewr-tiles {
   block-size: calc(var(--space-xs) + var(--space-2xs));
 }
 
+/* Each point's number, just over its marker, centred on it; the day picked in full ink. */
+.ewr-line__value {
+  position: absolute;
+  font-size: var(--type-caption-size);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - var(--space-sm)));
+  pointer-events: none;
+}
+
+/* The day picked: its number in full ink, over its marker, with the dotted line broken behind it
+   (the page's colour around the number) and carrying on above (14 Dec). */
+.ewr-line__value.is-on {
+  padding: var(--space-3xs) var(--space-2xs);
+  background-color: var(--color-surface);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
+  transform: translate(-50%, calc(-100% - var(--space-sm) + var(--space-3xs)));
+}
+
 .ewr-line__axis {
   position: absolute;
   inset-block-start: 0;
@@ -16667,7 +16830,7 @@ ul.ewr-tiles {
   flex-direction: column;
   justify-content: space-between;
   block-size: 50%;
-  font-size: var(--text-xs);
+  font-size: var(--type-caption-size);
   line-height: 1;
   color: var(--color-text-secondary);
   pointer-events: none;
@@ -16702,17 +16865,8 @@ ul.ewr-tiles {
 .ewr-line__labels {
   display: flex;
   justify-content: space-between;
-  font-size: var(--text-xs);
+  font-size: var(--type-caption-size);
   color: var(--color-text-secondary);
-}
-
-.ewr__note {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  padding: var(--space-md);
-  border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-card);
 }
 
 .ewr__note p {
@@ -16720,23 +16874,70 @@ ul.ewr-tiles {
   line-height: var(--leading-normal);
 }
 
-.ewr__note h3 {
-  margin: 0;
+/* Your progress and One idea are both notes from ExecEngine about her week, so they are one card
+   (14 Dec): the navy fill on Your progress is retired. */
+
+.ewr__notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-between-cards);
 }
 
-.ewr__note--progress {
-  border: 0;
-  background-color: var(--color-surface-inverse);
-  color: var(--color-text-inverse);
+/* On the web the two notes sit side by side, the same height. */
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__notes:not(:where([data-viewport="mobile"] *)) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
 }
 
-.ewr__note--progress .ehome__eyebrow {
-  color: var(--color-accent-on-inverse);
-}
-
-/* The idea's button, at the bottom right of its card. */
+/* The idea's button, at the bottom right of its card, the system's copy-to-action space above
+   it (14 Dec; it sat 8 under the words). The words take any extra height, so the button keeps
+   the card's padding under it when the two cards are drawn the same height. */
 .ewr__note-go {
   align-self: flex-end;
+  margin-block-start: calc(var(--space-copy-action) - var(--space-xs));
+}
+
+.ewr__note > .panel__body {
+  flex: 1 0 auto;
+}
+
+.ewr__note .panel__body > p {
+  flex: 1 0 auto;
+}
+
+/* A card that ends in words: trim the last line's leading, so the space under the words looks
+   the same as the space over the eyebrow (14 Dec). */
+.ewr__note .panel__body > p:last-child {
+  margin-block-end: calc((1em - 1lh) / 2);
+}
+
+/* Under the two notes, no hairline (14 Dec): the cards' own edges already close them off. The
+   numbers' heading stands the section step (48) under them. */
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__notes:not(:where([data-viewport="mobile"] *)) {
+  padding-block-end: var(--space-lg);
+}
+
+/* On the phone too, a hairline between the sections, the section dividers' weight (14 Dec): over
+   each chart, the heading a step under it. Not over the numbers: the notes' card edges close
+   them off; the numbers stand the same 48 under them as on the web. */
+.ewr__made,
+.ewr__charts > .ewr__chart {
+  padding-block-start: var(--space-lg);
+}
+
+.ewr__charts > .ewr__chart {
+  border-block-start: var(--border-width-thin) solid var(--list-divider);
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__made:not(:where([data-viewport="mobile"] *)) {
+  padding-block-start: 0;
+}
+
+/* The title and its buttons stand further off the notes, so they read as the whole pop-up's
+   head, not the first card's (14 Dec). */
+.ewr__head {
+  margin-block-end: var(--space-lg);
 }
 
 /* Both charts in one column on the phone; side by side where there is room. */
@@ -16747,10 +16948,197 @@ ul.ewr-tiles {
   align-self: stretch;
 }
 
-[data-viewport="web"] .ewr__charts {
+/* On the web each chart is a row (14 Dec): its heading and words on the left, the chart on the
+   right, the two rows divided by hairlines. */
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts:not(:where([data-viewport="mobile"] *)) {
+  gap: 0;
+}
+
+/* The last chart ends the pop-up: no closing hairline, no padding under it; the pop-up's own
+   bottom inset is the space (14 Dec). */
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts > .ewr__chart:last-child:not(:where([data-viewport="mobile"] *)) {
+  padding-block-end: 0;
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts > .ewr__chart:not(:where([data-viewport="mobile"] *)) {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-xl);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-auto-rows: min-content;
+  column-gap: var(--space-2xl);
+  row-gap: 0;
+  align-content: start;
+  padding-block: var(--space-xl);
+  border-block-start: var(--border-width-thin) solid var(--list-divider);
+}
+
+/* The words keep their own spacing; the grid's rows have none, so the chart's span adds nothing. */
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts > .ewr__chart > *:not(:where([data-viewport="mobile"] *)) {
+  grid-column: 1;
+  margin-block-end: var(--space-xs);
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts > .ewr__chart > :is(:last-child, :nth-last-child(2):has(+ table)):not(:where([data-viewport="mobile"] *)) {
+  margin-block-end: 0;
+}
+
+/* The heading and its lines stay together; the day's readout stands apart under them (14 Dec). */
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts > .ewr__chart > :is(.ewr__chart-title, .ewr__post, .ewr__lead):not(:where([data-viewport="mobile"] *)) {
+  margin-block-end: var(--space-2xs);
+}
+
+/* More room between the sections (14 Dec): above and below each divider, and under What you put
+   out there, whose figures read as a row of their own. */
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts:not(:where([data-viewport="mobile"] *)) {
+  margin-block: var(--space-lg) 0;
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts > .ewr__chart:not(:where([data-viewport="mobile"] *)) {
+  padding-block: var(--space-2xl);
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) ul.ewr-tiles:not(:where([data-viewport="mobile"] *)) {
+  margin-block-start: var(--space-lg);
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__made:not(:where([data-viewport="mobile"] *)) {
+  padding-block-end: 0;
+}
+
+/* Over her post, the day picked reads as the heading's line: close under it, one line tall. */
+.ewr__chart:has(.ewr__post-card) > .ewr__readout {
+  min-block-size: 1lh;
+}
+
+/* The readouts are regular weight; the chart's picked point carries the emphasis (14 Dec). */
+.ewr__readout {
+  font-weight: var(--weight-regular);
+}
+
+/* Her post as a card, as her things are in Awaiting Feedback, with the way to see it. Spaced on
+   the system's card roles (14 Dec): a feature card's padding, the eyebrow to its title, and the
+   copy to its action; the card set apart from the heading above and the words below. */
+.ewr__post-card {
+  display: block;
+  margin-block: var(--space-group-title) var(--space-copy-card);
+  padding: var(--space-feature-padding);
+}
+
+.ewr__post-card .ehome-done__text {
+  gap: var(--space-eyebrow-title);
+}
+
+/* Its numbers stand off the title and keep with the link under them (14 Dec). */
+.ewr__post-facts {
+  margin-block-start: calc(var(--space-sm) - var(--space-eyebrow-title));
+}
+
+.ewr__post-link {
+  align-self: flex-start;
+  margin-block-start: calc(var(--space-xs) - var(--space-eyebrow-title));
+}
+
+/* The card's own spacing wins over the chart row's spacing between its lines. */
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts > .ewr__chart > .ewr__post-card:not(:where([data-viewport="mobile"] *)) {
+  margin-block: var(--space-group-title) var(--space-copy-card);
+}
+
+/* The chart fills the height of the words beside it (14 Dec): its top line level with the foot of
+   the heading, its day names level with the last line of words. Never shorter than its own minimum. */
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts > .ewr__chart > :is(.ewr-bars, .ewr-line):not(:where([data-viewport="mobile"] *)) {
+  grid-column: 2;
+  grid-row: 2 / span 12;
+  align-self: stretch;
+  margin-block: var(--space-sm) 0;
+}
+
+/* On the web the picked day's line sits over its chart, level with the heading, so it reads with
+   the bar or point it describes (14 Dec). */
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts > .ewr__chart > .ewr__readout:not(:where([data-viewport="mobile"] *)) {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  min-block-size: 0;
+  margin: 0;
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts .ewr-line:not(:where([data-viewport="mobile"] *)) {
+  block-size: 100%;
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts .ewr-line__plot:not(:where([data-viewport="mobile"] *)) {
+  flex: 1 1 auto;
+  block-size: auto;
+  min-block-size: 7rem;
+}
+
+/* Laid over the plot, so the drawing's own shape never props the plot taller than the words. */
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts .ewr-line__svg:not(:where([data-viewport="mobile"] *)) {
+  position: absolute;
+  inset: 0;
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts .ewr-bars:not(:where([data-viewport="mobile"] *)) {
+  min-block-size: 12rem;
+}
+
+/* Each day a two-row grid, the bar's room taking the height, so a full bar reaches the top line. */
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts .ewr-bars__col:not(:where([data-viewport="mobile"] *)) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__charts .ewr-bars__track:not(:where([data-viewport="mobile"] *)) {
+  block-size: 100%;
+}
+
+/* What you put out there, on the web: six across, divided by the section dividers' hairline, each
+   number in its day-sky disc (14 Dec). */
+[data-viewport="web"] ul.ewr-tiles:not(:where([data-viewport="mobile"] *)) {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0;
+}
+
+
+/* On the web the disc sits beside its two-line name, centred on it, as the week's total card. */
+[data-viewport="web"] .ewr-tiles__tile:not(:where([data-viewport="mobile"] *)) {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-sm);
+  /* md each side, not lg, so the 40 disc and its longest name clear the divider (14 Dec). */
+  padding: 0 var(--space-md);
+  border-inline-start: var(--border-width-thin) solid var(--color-border);
+}
+
+[data-viewport="web"] .ewr-tiles__tile:first-child:not(:where([data-viewport="mobile"] *)) {
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+/* Beside the disc on the web, the name reads from its left edge. */
+[data-viewport="web"] .ewr-tiles__label:not(:where([data-viewport="mobile"] *)) {
+  text-align: start;
+}
+
+/* On the tablet the six sit in one row as on the web, each disc over its name as on the phone:
+   a row is too narrow for the name beside it (14 Dec). */
+[data-viewport="tablet"] ul.ewr-tiles:not(:where([data-viewport="mobile"] *)) {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0;
+}
+
+[data-viewport="tablet"] .ewr-tiles__tile:not(:where([data-viewport="mobile"] *)) {
+  padding-inline: var(--space-xs);
+  border-inline-start: var(--border-width-thin) solid var(--color-border);
+}
+
+[data-viewport="tablet"] .ewr-tiles__tile:first-child:not(:where([data-viewport="mobile"] *)) {
+  border-inline-start: 0;
+}
+
+/* The pop-up on the web is wide enough for the rows. */
+:is([data-viewport="web"], [data-viewport="tablet"]) .sheet.ewr .sheet__panel:not(:where([data-viewport="mobile"] *)) {
+  max-width: 60rem;
 }
 
 /* --- ExecEngine MVP: the desktop and phone layouts as one product --- */
@@ -17084,7 +17472,9 @@ ul.ewr-tiles {
   max-height: 100%;
   gap: 0;
   padding: 0;
-  overflow: hidden;
+  /* clip, not hidden: a hidden box can still be scrolled by focus or a jump to a link, which slid
+     the close bar up out of view and left a gap at the foot (14 Dec). Only the body scrolls. */
+  overflow: clip;
   border-radius: 0;
 }
 
@@ -18302,25 +18692,6 @@ body > .success-toast--fly {
 /* PastWeeks: her past weeks on Presence, under her Signal Picture. A card like the Signal
    Picture's, each week a name and its dates over its rows: an icon, what it is, a line under it,
    and a button at the end. */
-.past-weeks {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  padding: var(--space-feature-padding);
-  border: var(--border-width-thin) solid var(--color-border);
-  border-radius: var(--radius-card);
-  background-color: var(--color-surface-raised);
-}
-
-.past-weeks__heading {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-snug);
-  color: var(--color-text-primary);
-}
-
 .past-weeks__lede {
   margin: 0;
   font-size: var(--text-sm);
@@ -18454,6 +18825,60 @@ body > .success-toast--fly {
   align-items: center;
   gap: var(--space-2xs);
   margin-block-start: var(--space-sm);
+}
+
+/* The week's total as a card on Your week, day by day (14 Dec), as her post's card on the chart
+   below: the number in the figure type, what it counts beside it. */
+.ewr__total-card .ewr__hero {
+  display: flex;
+  /* The number centred on its two lines of words (14 Dec). */
+  align-items: center;
+  gap: var(--space-md);
+}
+
+
+
+.ewr__total-card .ewr__hero-words {
+  display: flex;
+  flex-direction: column;
+}
+
+/* What it counts on the Subheading role; the line under it as the chart's own caption. */
+.ewr__total-card .ewr__hero-label {
+  font-family: var(--type-subheading-font);
+  font-size: var(--type-subheading-size);
+  font-weight: var(--type-subheading-weight);
+  line-height: var(--type-subheading-leading);
+}
+
+.ewr__total-card .ewr__hero-sub {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+/* Desktop top (14 Dec): the title and dates on the left, Download, Copy and Share at the right
+   on the title's line, so the week's number follows straight on, then the two notes. */
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__head:not(:where([data-viewport="mobile"] *)) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-lg);
+  row-gap: var(--space-3xs);
+  align-self: stretch;
+  inline-size: 100%;
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__head:not(:where([data-viewport="mobile"] *)) > .ewr__tools {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  /* The buttons' foot level with the date's (14 Dec). */
+  align-self: end;
+  justify-content: flex-end;
+  margin-block-start: 0;
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) .ewr__head:not(:where([data-viewport="mobile"] *)) > :not(.ewr__tools) {
+  grid-column: 1;
 }
 
 .ewr__tools-said {
@@ -18663,21 +19088,18 @@ body > .success-toast--fly {
   gap: var(--space-md);
 }
 
-/* Your past weeks on the phone: no icon circle; the icon sits on the bold line's left, and
-   the line under it, then the button, run the row's full width. */
+/* Your past weeks in a narrow card: the gradient disc (14 Dec, back) beside the title and its line,
+   centred on the two; the button under them, at the row's full width. */
 @container (max-width: 28rem) {
   .desk-presence--mvp .past-weeks__item {
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    gap: var(--space-3xs) var(--space-xs);
+    gap: var(--space-3xs) var(--space-sm);
   }
 
   .desk-presence--mvp .past-weeks__icon {
-    inline-size: auto;
-    block-size: auto;
-    border-radius: 0;
-    background: none;
-    color: var(--color-text-primary);
+    grid-row: span 2;
+    align-self: center;
   }
 
   .desk-presence--mvp .past-weeks__text {
@@ -18696,16 +19118,18 @@ body > .success-toast--fly {
   }
 }
 
+/* The week's strip in the band's light blue (14 Dec), under the card's navy title strip: the
+   week in ink, its dates a step quieter. */
 .desk-presence--mvp .past-weeks__week-name {
-  color: var(--color-headline-on-inverse);
+  color: var(--color-text-primary);
 }
 
 .desk-presence--mvp .past-weeks__dates {
-  color: var(--color-text-inverse);
+  color: var(--color-text-secondary);
 }
 
 .desk-presence--mvp .past-weeks__pager .past-weeks__arrow.btn {
-  color: var(--color-text-inverse);
+  color: var(--color-text-primary);
 }
 
 /* An arrow that can't go further isn't shown; it keeps its place so the week stays centred. */
@@ -18713,16 +19137,12 @@ body > .success-toast--fly {
   visibility: hidden;
 }
 
-.desk-presence--mvp .past-weeks__pager .past-weeks__arrow.btn:focus-visible {
-  outline-color: var(--color-focus-inverse);
-}
-
 /* Under the band, one space throughout: 20 from the band to the first row, between the
    rows' parts, and from the last button to the card's foot, the divided-item space. */
 .desk-presence--mvp .past-weeks__pager {
   margin-inline: calc(var(--space-feature-padding) * -1);
   padding: var(--space-xs);
-  background-color: var(--color-surface-inverse);
+  background-color: var(--color-surface-band);
   margin-block-end: 0;
 }
 
@@ -18843,6 +19263,17 @@ body > .success-toast--fly {
   margin-block-end: calc(var(--space-card-padding) - var(--space-sm));
 }
 
+/* Filled in for you at the strip cards' 20 (14 Dec): the card's padding, its strip's sides and
+   the words under the strip; the strip keeps its 56 height. */
+.desk-presence--mvp .presence-col--who .fill-file {
+  padding: var(--space-feature-padding);
+}
+
+.desk-presence--mvp .presence-col--who .fill-file__top {
+  margin: calc(var(--space-feature-padding) * -1) calc(var(--space-feature-padding) * -1) var(--space-xs);
+  padding: var(--space-xs) var(--space-feature-padding);
+}
+
 /* Core Strengths: her strengths 16 under the line that introduces them, 8 apart each way. */
 
 /* Leadership Impact: the first result 16 under where it came from. */
@@ -18863,6 +19294,21 @@ body > .success-toast--fly {
 .north-star-edit .who-box__editor textarea {
   overflow: hidden;
   resize: none;
+}
+
+/* Signal Picture on Presence on desktop and tablet, more room under its navy head (14 Dec): 24
+   between its parts, 16 above and below each row, 24 between the line at its foot and its buttons.
+   The phone keeps its tighter spacing. */
+:is([data-viewport="web"], [data-viewport="tablet"]) .desk-presence--mvp .signal-picture--card.account-card:not(:where([data-viewport="mobile"] *)) {
+  gap: var(--space-lg);
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) .desk-presence--mvp .baseline-list__row:not(:where([data-viewport="mobile"] *)) {
+  padding-block: var(--space-md);
+}
+
+:is([data-viewport="web"], [data-viewport="tablet"]) .desk-presence--mvp .signal-picture--two-tone .presence-signals__foot:not(:where([data-viewport="mobile"] *)) {
+  gap: var(--space-lg);
 }
 
 /* Signal Picture on Presence: each figure column holds five characters (1,240 · 12.5K · 125K,
@@ -18899,32 +19345,11 @@ ol.who-box__numbered {
   gap: var(--space-sm);
 }
 
+/* Each number in the library's count disc (14 Dec), centred on the first line of the item. */
 .who-box__num {
-  display: grid;
+  display: flex;
   flex: none;
-  place-items: center;
-  box-sizing: border-box;
-  inline-size: var(--space-lg);
-  block-size: var(--space-lg);
-  /* Centred on the first line of the goal. */
   margin-block-start: calc((var(--type-body-sm-size) * var(--type-body-sm-leading) - var(--space-lg)) / 2);
-  border: var(--border-width-thin) solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-body);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-text-primary);
-}
-
-/* The goal and obstacle numbers in sky blue: her own words, so the blue written for her,
-   its edge a step deeper; the number in ink. Yellow stays for the one main action. Her goals sit
-   at the list-item spacing role. */
-.who-box__num {
-  border-color: var(--color-border-on-for-her);
-  background-color: var(--color-surface-for-her);
-  color: var(--color-text-primary);
 }
 
 /* --- LIST SPACING ROLES ---
@@ -19111,17 +19536,45 @@ ol.who-box__numbered {
   align-items: flex-start;
   gap: var(--space-xs);
   padding-block-start: var(--space-md);
-  border-block-start: var(--border-width-thin) solid var(--color-border-inverse);
+  /* The statement's hairline, between her statement and her two roles (14 Dec). */
+  border-block-start: var(--border-width-thin) solid var(--color-statement-divider);
+}
+
+/* On the tablet too: the hairline under her statement, as on the phone, the roles the same size. */
+[data-viewport="tablet"] .ns-arrow {
+  padding-block-start: var(--space-lg);
+  border-block-start: var(--border-width-thin) solid var(--color-statement-divider);
+}
+
+/* The tablet card as the desktop's: 32 all round, 24 between its parts (14 Dec). */
+[data-viewport="tablet"] :is(.mvp-presence .presence-head, .north-pos) > .who-box--navy.north-star {
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+}
+
+/* On the phone: 24 all round, and 16 between each disc and its words (14 Dec). */
+[data-viewport="mobile"] :is(.mvp-presence .presence-head, .north-pos) > .who-box--navy.north-star {
+  padding: var(--space-lg);
 }
 
 [data-viewport="mobile"] .ns-arrow > .north-star__end {
-  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+[data-viewport="tablet"] .north-star__role--to {
+  font-size: var(--text-xl);
+}
+
+[data-viewport="mobile"] .ns-arrow > .north-star__end {
+  /* The disc centred on its two lines (14 Dec). */
+  align-items: center;
   max-inline-size: 100%;
   text-align: start;
 }
 
 [data-viewport="mobile"] .ns-arrow__icon {
-  margin: 0;
+  /* Centred under the 32 disc (14 Dec). */
+  margin: 0 0 0 var(--space-2xs);
   transform: rotate(90deg);
 }
 
@@ -19180,11 +19633,11 @@ ol.who-box__numbered {
   margin: 0;
   padding: 0 0 0 var(--space-xl);
   border: 0;
-  border-inline-start: var(--border-width-thin) solid var(--color-insight-divider);
+  border-inline-start: var(--border-width-thin) solid var(--color-statement-divider);
 }
 
 [data-viewport="web"] .desk-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow > .north-star__end {
-  align-items: flex-start;
+  align-items: center;
   max-inline-size: 100%;
   text-align: start;
 }
@@ -19197,11 +19650,13 @@ ol.who-box__numbered {
 
 [data-viewport="web"] .desk-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow > .ns-arrow__icon {
   flex: 1;
+  /* A longer line down from today to where she's headed (14 Dec): 64 at the least. */
+  min-block-size: var(--space-3xl);
   flex-direction: column;
   align-items: center;
   margin: var(--space-xs) 0;
-  /* Centred under the 16 pin, with the 24 arrow head. */
-  margin-inline-start: calc(var(--space-2xs) * -1);
+  /* Centred under the 32 disc, with the 24 arrow head. */
+  margin-inline-start: var(--space-2xs);
 }
 
 [data-viewport="web"] .desk-presence--mvp > .north-star:not(:where([data-viewport="mobile"] *)) > .ns-arrow > .ns-arrow__icon::before {
@@ -19254,12 +19709,8 @@ ol.who-box__numbered {
   text-box: trim-end cap alphabetic;
 }
 
-/* Under the source link, the first row starts a group's gap below it (16), to the letters. */
-.desk-presence--mvp .who-box__source + .who-box__proofs > .who-box__proof:first-child {
-  padding-block-start: 0;
-}
-
-.desk-presence--mvp .who-box__source + .who-box__proofs {
+/* The source link at the card's foot, under everything (14 Dec): a group's gap (16) above it. */
+.desk-presence--mvp .who-box .who-box__source {
   margin-block-start: var(--space-xs);
 }
 

@@ -124,9 +124,10 @@ export function InsightsFeed() {
   );
 }
 
-/* Each pick is a medium action card (10 Dec): the kind's line and dot, the kind then its match on
- * the label row, Save at the top right, the title, up to three detail lines, Why it fits open, then
- * the foot: its link at the left and the one button at the right. A pitch is the opportunity card at medium. */
+/* Each pick is a large action card, as Home's Next Moves (14 Dec; it was medium from 10 Dec, which
+ * dropped the picture): the picture band, its real picture when the pick has one and otherwise the
+ * kind's color and icon (never a stock image), then the label row with Save, the title, up to three
+ * detail lines, why it fits, and the one button. A pitch is the opportunity card at large. */
 
 export function FeedRow({
   entry,
@@ -144,7 +145,7 @@ export function FeedRow({
 
   if (item.kind === "pitch") {
     const o = item.opp;
-    return <OpportunityCard as="li" size="medium" o={o} why={o.fit} from="insights" onDetails={onDetails} headingLevel={headingLevel} />;
+    return <OpportunityCard as="li" size="large" o={o} why={o.fit} from="insights" onDetails={onDetails} headingLevel={headingLevel} />;
   }
 
   const save = (name: string) => ({
@@ -191,5 +192,5 @@ export function FeedRow({
     };
   }
 
-  return <ActionCard as="li" size="medium" headingLevel={headingLevel} save={save(props.title)} {...props} />;
+  return <ActionCard as="li" size="large" headingLevel={headingLevel} save={save(props.title)} {...props} />;
 }

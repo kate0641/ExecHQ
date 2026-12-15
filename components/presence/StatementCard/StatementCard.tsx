@@ -1,5 +1,6 @@
 "use client";
 
+import { Disc } from "@/components/primitives/Disc";
 import { Icon } from "@/components/primitives/Icon";
 
 export interface StatementCardProps {
@@ -78,32 +79,32 @@ interface StatementArrowProps {
 }
 
 /** Her role today, an arrow, and the role she is aiming for, both in white. The pin (where she is)
- *  and the flag (where she wants to go) sit in their labels, as an EntryLink's icon sits in its
- *  eyebrow (14 Dec). Today comes first, read aloud too. */
+ *  and the flag (where she wants to go) each sit in the library's gradient disc, the label and the
+ *  role to its right, left-aligned (14 Dec). Today comes first, read aloud too. */
 function StatementArrow({ today, headed, labels, suggested }: StatementArrowProps) {
   return (
     <div className="ns-arrow">
       <p className="north-star__end">
-        <span className="who-box__label north-star__label">
-          <Icon name="pin" size={16} />
-          {labels.today}
+        <Disc tone="secondary" icon="pin" className="north-star__disc" />
+        <span className="north-star__words">
+          <span className="who-box__label north-star__label">{labels.today}</span>
+          <span className="north-star__role">{today || labels.noToday}</span>
         </span>
-        <span className="north-star__role">{today || labels.noToday}</span>
       </p>
       <span className="ns-arrow__icon" aria-hidden="true">
         <Icon name="arrow-right" size={24} />
       </span>
       <p className="north-star__end north-star__end--to">
-        <span className="who-box__label north-star__label">
-          <Icon name="flag" size={16} />
-          {labels.headed}
+        <Disc tone="secondary" icon="flag" className="north-star__disc" />
+        <span className="north-star__words">
+          <span className="who-box__label north-star__label">{labels.headed}</span>
+          {headed ? (
+            <span className="north-star__role north-star__role--to">{headed}</span>
+          ) : (
+            <span className="who-box__detail">{labels.noHeaded}</span>
+          )}
+          {headed && suggested ? <span className="who-box__detail north-star__suggested">{suggested}</span> : null}
         </span>
-        {headed ? (
-          <span className="north-star__role north-star__role--to">{headed}</span>
-        ) : (
-          <span className="who-box__detail">{labels.noHeaded}</span>
-        )}
-        {headed && suggested ? <span className="who-box__detail north-star__suggested">{suggested}</span> : null}
       </p>
     </div>
   );

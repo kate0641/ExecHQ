@@ -6,9 +6,11 @@ import { Button } from "@/components/primitives/Button";
 import { ColumnChart } from "@/components/charts/ColumnChart";
 import { LineChart } from "@/components/charts/LineChart";
 import { CloseButton } from "@/components/primitives/CloseButton";
+import { Panel } from "@/components/layout/Panel";
 import { Sheet } from "@/components/layout/Sheet";
+import { Disc } from "@/components/primitives/Disc";
 import { Icon } from "@/components/primitives/Icon";
-import { workshopHref } from "@/flows/execengine-mvp/sections";
+import { sectionHref, workshopHref } from "@/flows/execengine-mvp/sections";
 import { reviewText, WEEK_1, WEEK_REVIEW_COPY as C, type WeekReviewWeek } from "./week-review";
 
 /**
@@ -33,6 +35,7 @@ function DayBars({ week }: { week: WeekReviewWeek }) {
       heading={C.daysHeading}
       headingId="ewr-days"
       lead={C.daysLead}
+      total={week.hero}
       points={week.days.map((d) => ({ label: d.day, short: d.short, value: d.moves, note: d.what }))}
       readout={(p) => C.dayRead(p.label, p.value, p.note ?? "")}
       table={{ caption: C.tableLabel(C.daysHeading), labelColumn: C.dayCol, valueColumn: C.movesCol }}
@@ -47,6 +50,9 @@ function PostLine({ week }: { week: WeekReviewWeek }) {
       heading={week.postHeading}
       headingId="ewr-post"
       subject={week.postTitle}
+      subjectMeta={C.postMeta}
+      subjectHref={`${sectionHref("library")}&open=post-attribution`}
+      subjectLink={C.postOpen}
       lead={week.postLead}
       points={week.postViews.map((p) => ({ label: p.day, short: p.short, value: p.views }))}
       readout={(p) => C.postRead(p.label, fmt(p.value))}
@@ -123,21 +129,29 @@ export function WeekReview({ open, onClose, week = WEEK_1 }: { open: boolean; on
               <Tools week={week} />
             </header>
 
-            <p className="ewr__hero">
-              <span className="ewr__hero-value">{week.hero.value}</span>
-              <span className="ewr__hero-label">{week.hero.label}</span>
-              <span className="ewr__hero-sub">{week.hero.sub}</span>
-            </p>
+            {/* Her progress and the idea for next week, side by side on the web, under
+                the headline as the week's overview, before the numbers that back it up (14 Dec). */}
+            <div className="ewr__notes">
+            <Panel tone="band" icon="trend-up" title={C.affirmationLabel} headingLevel={3} headingId="ewr-progress" className="ewr__note ewr__note--progress">
+              <p>{week.affirmation}</p>
+            </Panel>
+
+            <Panel tone="band" icon="lightbulb" title={C.ideaLabel} headingLevel={3} headingId="ewr-idea" className="ewr__note">
+              <p>{week.idea}</p>
+              <Link className="btn btn--primary btn--sm ewr__note-go" href={workshopHref({ target: "LinkedIn post", from: "home" })}>
+                {week.ideaAction}
+              </Link>
+            </Panel>
+            </div>
 
             <section className="ewr__made" aria-labelledby="ewr-made">
               <h3 className="ewr__chart-title" id="ewr-made">
                 {C.madeHeading}
               </h3>
-              <ul className="ewr-tiles list-gap--tight">
+              <ul className="ewr-tiles">
                 {week.made.map((m) => (
                   <li key={m.label} className="ewr-tiles__tile">
-                    <Icon name={m.icon} size={16} />
-                    <span className="ewr-tiles__value">{m.value}</span>
+                    <Disc tone="secondary" size="md" count={m.value} className="ewr-tiles__value" />
                     <span className="ewr-tiles__label">{m.label}</span>
                   </li>
                 ))}
@@ -149,24 +163,6 @@ export function WeekReview({ open, onClose, week = WEEK_1 }: { open: boolean; on
               <PostLine week={week} />
             </div>
 
-            <section className="ewr__note ewr__note--progress" aria-labelledby="ewr-progress">
-              <h3 className="ehome__eyebrow" id="ewr-progress">
-                <Icon name="star" size={16} />
-                {C.affirmationLabel}
-              </h3>
-              <p>{week.affirmation}</p>
-            </section>
-
-            <section className="ewr__note" aria-labelledby="ewr-idea">
-              <h3 className="ehome__eyebrow" id="ewr-idea">
-                <Icon name="lightbulb" size={16} />
-                {C.ideaLabel}
-              </h3>
-              <p>{week.idea}</p>
-              <Link className="btn btn--primary btn--sm ewr__note-go" href={workshopHref({ target: "LinkedIn post", from: "home" })}>
-                {week.ideaAction}
-              </Link>
-            </section>
           </div>
         </>
       ) : null}

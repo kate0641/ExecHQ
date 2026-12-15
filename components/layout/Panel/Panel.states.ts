@@ -35,6 +35,38 @@ export const panelStates = defineComponentStates({
       },
     },
     {
+      label: "Band, a note from ExecEngine",
+      description: "The navy strip exactly, in light blue with the title in ink: a note from ExecEngine. Week in review's Your progress and One idea for the week ahead.",
+      props: {
+        tone: "band",
+        title: "Your progress",
+        headingLevel: 3,
+        children: "A quieter week out loud, and a useful one underneath.",
+      },
+    },
+    {
+      label: "Band, with an icon",
+      description: "The band with an icon before its title, to tell apart notes that sit together: Week in review's Your progress (trend up) and One idea (lightbulb).",
+      props: {
+        tone: "band",
+        title: "One idea for the week ahead",
+        icon: "lightbulb",
+        headingLevel: 3,
+        children: "Write up one thing you heard at the Planning Leaders meetup while it's fresh.",
+      },
+    },
+    {
+      label: "Strip, with an icon",
+      description: "The navy strip with an icon before its title; optional, as on the band.",
+      props: {
+        tone: "strip",
+        title: "Core Strengths",
+        icon: "star",
+        headingLevel: 3,
+        children: "Setting strategy · Getting people aligned · Turning results around",
+      },
+    },
+    {
       label: "Strip, with Edit",
       description: "The title in a slim navy strip, Edit at its right as a text link: Presence's Who you are cards.",
       props: {

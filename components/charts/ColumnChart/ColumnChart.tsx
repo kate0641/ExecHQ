@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
+import { Disc } from "@/components/primitives/Disc";
 
 export interface ChartPoint {
   /** In full, for the readout and the table: "Thu 3 Dec". */
@@ -21,18 +22,33 @@ export interface ColumnChartProps {
   readout: (point: ChartPoint) => string;
   /** The same numbers as a table, for screen readers. */
   table: { caption: string; labelColumn: string; valueColumn: string };
+  /** The chart's total as a card under the words, as the line chart's post card: the figure, what
+   *  it counts and a line under it. Week in review: "6 moves this week, across 5 of your 7 days". */
+  total?: { value: string | number; label: string; sub?: string };
   /** Catalogue only: the column chosen at first; the biggest by default. */
   start?: number;
   /** Catalogue only: shows the first unchosen column in a state a static page can't reach. */
   demo?: "hover" | "focus";
 }
 
+/** A chart's readout line, its date in bold: "**Dec 9**: 2 moves…" (14 Dec). Both charts use it. */
+export function Readout({ text }: { text: string }) {
+  const cut = text.indexOf(": ");
+  if (cut < 0) return <>{text}</>;
+  return (
+    <>
+      <strong>{text.slice(0, cut)}</strong>
+      {text.slice(cut)}
+    </>
+  );
+}
+
 /**
  * One series as columns, in the chart ink, so it needs no legend: the heading names it. Each
- * column is a button, bigger than its mark, that sets the readout above the chart, the phone's
+ * column is a button, bigger than its mark, that sets the readout under the total, by the chart, the phone's
  * version of a hover tooltip. Its numbers are also a table for screen readers.
  */
-export function ColumnChart({ heading, headingId, lead, points, readout, table, start, demo }: ColumnChartProps) {
+export function ColumnChart({ heading, headingId, lead, points, readout, table, total, start, demo }: ColumnChartProps) {
   const biggest = points.reduce((best, p, i) => (p.value > points[best].value ? i : best), 0);
   const [at, setAt] = useState(start ?? biggest);
   // A step of headroom, so the biggest column doesn't fill the box.
@@ -45,8 +61,19 @@ export function ColumnChart({ heading, headingId, lead, points, readout, table, 
         {heading}
       </h3>
       {lead ? <p className="ewr__lead">{lead}</p> : null}
+      {total ? (
+        <div className="ehome-done__item ewr__post-card ewr__total-card">
+          <p className="ewr__hero">
+            <Disc tone="secondary" size="lg" count={Number(total.value)} />
+            <span className="ewr__hero-words">
+              <span className="ewr__hero-label">{total.label}</span>
+              {total.sub ? <span className="ewr__hero-sub">{total.sub}</span> : null}
+            </span>
+          </p>
+        </div>
+      ) : null}
       <output className="ewr__readout" aria-live="polite">
-        {chosen ? readout(chosen) : null}
+        {chosen ? <Readout text={readout(chosen)} /> : null}
       </output>
       <div className="ewr-bars" style={{ "--cols": points.length } as CSSProperties}>
         {points.map((p, i) => (
