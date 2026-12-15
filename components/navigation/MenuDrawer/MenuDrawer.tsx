@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { IconName } from "@/components/primitives/Icon";
-import { Icon } from "@/components/primitives/Icon";
+import { CloseButton } from "@/components/primitives/CloseButton";
 import { Logo } from "@/components/primitives/Logo";
 import { Disc } from "@/components/primitives/Disc";
 
@@ -45,10 +45,7 @@ export function MenuDrawer({ id, label, closeLabel, items, currentId, shown, onC
       <nav className="lite-menu__panel" id={id} aria-label={label}>
         <div className="lite-menu__head">
           <Logo />
-          <button type="button" className="lite-menu__close" onClick={onClose}>
-            <Icon name="close" size={20} />
-            <span className="u-visually-hidden">{closeLabel}</span>
-          </button>
+          <CloseButton className="lite-menu__close" label={closeLabel} onClick={onClose} />
         </div>
         <ul className="lite-menu__list">
           {items.map((item, i) => (

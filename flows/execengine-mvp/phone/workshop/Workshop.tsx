@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BuilderStep } from "@/components/playbook/BuilderStep";
 import { DraftRing } from "@/components/playbook/DraftRing";
-import { Badge } from "@/components/primitives/Badge";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { ChipGroup } from "@/components/form/ChipGroup";
 import { Input } from "@/components/form/Input";
@@ -15,6 +14,7 @@ import { Sheet } from "@/components/layout/Sheet";
 import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { OPPORTUNITIES, PITCH_BUILDER as B, PITCH_TARGETS, leadWith, pitchDraft, readNote, revise, type Opportunity, type PitchTarget } from "@/mock/desktop";
+import { RowLabel, type RowTag } from "../library/Library";
 import { FORMATS, KIND_DETAILS, KINDS, kindOf, targetOf, type Kind } from "./kinds";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
 import { markDrafted, notify, saveDraft, saveSteps, useHome, useHomeReady, type WorkshopSteps } from "@/flows/execengine-mvp/store";
@@ -412,7 +412,8 @@ export function Workshop() {
   };
 
   /** The draft and what she can do with it: in the sheet on the phone, in the pane on the desktop. */
-  const kindLabel = (draft: Draft) => <Badge className={`badge--kind kind--${kindOf(draft.target).toLowerCase()}`}>{kindOf(draft.target)}</Badge>;
+  // The kind as the cards and the Library say it: the action card's label row (16 Dec; was its own dotted badge).
+  const kindLabel = (draft: Draft) => <RowLabel tag={{ kind: kindOf(draft.target).toLowerCase() as RowTag["kind"], word: kindOf(draft.target) }} />;
   const draftParts = (draft: Draft, Title: "h2" | "h3", kindInBody = true) => (
     <>
       <div className="ehome-takeover__body">

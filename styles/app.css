@@ -668,10 +668,12 @@ button.link {
 }
 
 /* A figure: a number in the figure type inside the disc, beside the thing it counts (14 Dec). */
+/* A figure in a disc is in the interface face, Rethink semibold, as the counts (16 Dec; was Libre bold). */
 .disc--figure {
-  font-family: var(--type-figure-font);
+  font-family: var(--font-display);
   font-size: var(--text-lg);
-  font-weight: var(--type-figure-weight);
+  font-weight: var(--weight-semibold);
+  letter-spacing: normal;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -2751,32 +2753,7 @@ ul.chrome__nav-list {
   outline-offset: var(--focus-ring-offset);
 }
 
-.concierge-panel__close {
-  display: grid;
-  place-items: center;
-  width: var(--button-target);
-  height: var(--button-target);
-  border-radius: var(--radius-md);
-  color: var(--color-text-secondary);
-  transition: background-color var(--duration-fast), transform var(--duration-fast);
-}
-
-.concierge-panel__close:hover,
-.concierge-panel__close.is-hover {
-  background-color: var(--color-surface-hover);
-  color: var(--color-text-primary);
-}
-
-.concierge-panel__close:focus-visible,
-.concierge-panel__close.is-focus {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
-}
-
-.concierge-panel__close:active,
-.concierge-panel__close.is-active {
-  transform: scale(0.94);
-}
+/* The close is the library CloseButton (16 Dec); the panel only places it. */
 
 .concierge-panel__body {
   flex: 1;
@@ -14005,7 +13982,6 @@ ul.letter-archive__list {
 .card-carousel__controls > .btn,
 .stepper__button,
 .saved-page__remove,
-.concierge-panel__close,
 .mic-button {
   width: var(--icon-button-size);
   height: var(--icon-button-size);
@@ -14451,19 +14427,7 @@ ul.letter-archive__list {
 }
 
 .lite-bar__menu,
-.lite-menu__close {
-  display: inline-grid;
-  place-items: center;
-  width: var(--space-2xl);
-  height: var(--space-2xl);
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: none;
-  color: var(--color-text-primary);
-  cursor: pointer;
-}
+/* The menu's × is the library CloseButton (16 Dec). */
 
 .lite-bar__menu:hover,
 .lite-bar__menu.is-hover,
@@ -20488,8 +20452,7 @@ ol.who-box__numbered {
   background-clip: content-box;
 }
 
-.lite-bar__menu,
-.lite-menu__close {
+.lite-bar__menu {
   padding: calc((var(--space-2xl) - var(--space-xl)) / 2);
   background-clip: content-box;
 }
