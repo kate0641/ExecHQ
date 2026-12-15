@@ -31,6 +31,7 @@ These show up in several specs. Each applies wherever the spec describes the thi
 | The kind label | A badge with the kind and an icon (Read: book, Pitch: send, Post: LinkedIn, Attend: calendar). Home: “one tag on the picture”, and Top Move “with a star” | A coloured dot and the kind’s word, on a label row under the picture, then the match: “• Pitch · Strong match”. Every opportunity reads “Pitch”, LinkedIn reply posts included. Top Move reads “Top Move · Strong match” with no star. Medium cards have a 4px line in the kind’s colour down the left edge. |
 | Chips that only show | Presence Core Strengths and Library tags “as chips” | Plain words joined by “ · ”. |
 | Close buttons | Shared: the drawer’s close is “a flat cross, not the raised close button used on sheets” | Every close button is a flat ×, sheets included. |
+| Insights feed columns | Not described | One column on the phone, two across on the tablet, three across on the desktop; each card keeps its own height (15 Dec). |
 | Phone page headers | Not described | Insights, Workshop, Presence and Content Library open with a navy band and a yellow title on the phone and the tablet (see “Page headers on the phone and tablet” below). Profile, reached from her initials, has no band. |
 
 ### Shared behaviour and navigation

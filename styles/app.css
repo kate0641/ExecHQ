@@ -15711,6 +15711,14 @@ ul.letter-archive__list {
   gap: var(--space-between-cards);
 }
 
+/* Tablet has the width for two: Insights' cards sit two across, each card its own height
+   (15 Dec, the designer's call; phone stays one column, desktop three). */
+[data-viewport="tablet"] .efeed--mvp .efeed__list:has(> .action-card):not(:where([data-viewport="mobile"] *)) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
 /* The desktop's deadlines on Insights, as on Home: a card's button at its bottom right, the button
    last. */
 .mvp-desk .ehome-deadline__actions {
