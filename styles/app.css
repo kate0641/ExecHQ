@@ -19930,10 +19930,10 @@ ol.who-box__numbered {
 
 /* With no picture of its own a content card is navy, the kind's icon in its accent colour over the
    kind's strip: one set (15 Dec; they were each a light tint). */
-.action-card--kind-read { --ac-kind: var(--color-kind-read); --ac-band: var(--color-surface-inverse); --ac-band-ink: var(--color-kind-read-on-inverse); }
-.action-card--kind-pitch { --ac-kind: var(--color-kind-pitch); --ac-band: var(--color-surface-inverse); --ac-band-ink: var(--color-kind-pitch-on-inverse); }
-.action-card--kind-post { --ac-kind: var(--color-kind-post); --ac-band: var(--color-surface-inverse); --ac-band-ink: var(--color-kind-post-on-inverse); }
-.action-card--kind-attend { --ac-kind: var(--color-kind-attend); --ac-band: var(--color-surface-inverse); --ac-band-ink: var(--color-kind-attend-on-inverse); }
+.action-card--kind-read { --ac-kind: var(--color-kind-read); --ac-kind-edge: var(--color-kind-read-edge); --ac-band: var(--color-surface-inverse); --ac-band-ink: var(--color-kind-read-on-inverse); }
+.action-card--kind-pitch { --ac-kind: var(--color-kind-pitch); --ac-kind-edge: var(--color-kind-pitch-edge); --ac-band: var(--color-surface-inverse); --ac-band-ink: var(--color-kind-pitch-on-inverse); }
+.action-card--kind-post { --ac-kind: var(--color-kind-post); --ac-kind-edge: var(--color-kind-post-edge); --ac-band: var(--color-surface-inverse); --ac-band-ink: var(--color-kind-post-on-inverse); }
+.action-card--kind-attend { --ac-kind: var(--color-kind-attend); --ac-kind-edge: var(--color-kind-attend-edge); --ac-band: var(--color-surface-inverse); --ac-band-ink: var(--color-kind-attend-on-inverse); }
 .action-card--kind-check-in {
   --ac-kind: var(--color-surface-inverse);
   --ac-band: var(--color-surface-inverse);
@@ -19994,6 +19994,8 @@ ol.who-box__numbered {
   block-size: var(--space-xs);
   border-radius: var(--radius-pill);
   background-color: var(--ac-kind);
+  /* Outlined in the kind's edge, so the lime holds on white (16 Dec). */
+  box-shadow: 0 0 0 var(--border-width-thin) var(--ac-kind-edge, transparent);
 }
 
 .action-card__label {

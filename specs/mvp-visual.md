@@ -260,7 +260,7 @@ Stone also has 75 (#fbfaf7, the page) and 250 (#d7d4ce, borders). White is #ffff
 | A success note at the top of a page (PageNote) | `--color-note-success-*` | Green 100, with a green 700 edge and icon |
 | An error | `--color-feedback-danger-surface`, `-text`, `-border` | Orange 100, text orange 700, edge orange 500 |
 
-**The kinds of opportunity.** One colour each, shown as a 4px strip across the top of the card's words (under the picture on a large card, across the card's top on medium and compact) and a dot before its label (15 Dec). The dot is outlined one step darker. The label always names the kind, so colour is never the only cue.
+**The kinds of opportunity.** One colour each, shown as a 4px strip across the top of the card's words (under the picture on a large card, across the card's top on medium and compact) and a dot before its label (15 Dec). The dot is outlined 1px in the kind's edge colour, on cards as on the Workshop badge: Read Blue 500 outlined Blue 600 (Read was Blue 600, too close to navy), Pitch lime outlined Green 500 (two steps, as lime is faint on white), Post and Attend one step darker (16 Dec). The label always names the kind, so colour is never the only cue.
 
 | Kind | Token | Colour, edge |
 | --- | --- | --- |

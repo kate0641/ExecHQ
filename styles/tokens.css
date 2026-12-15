@@ -209,10 +209,12 @@
      label. Each dot is outlined one step darker (-edge). Read blue 600 and Post green 600 sit at the
      same darkness, lighter than navy and dark green; Attend is the palette orange; Pitch the palette
      lime. The label always names the kind. */
-  --color-kind-read: var(--brand-blue-600);
-  --color-kind-read-edge: var(--brand-blue-700);
+  /* Read one step lighter, so it reads as blue beside navy (16 Dec; it was Blue 600). */
+  --color-kind-read: var(--brand-blue-500);
+  --color-kind-read-edge: var(--brand-blue-600);
   --color-kind-pitch: var(--brand-green-300);
-  --color-kind-pitch-edge: var(--brand-green-400);
+  /* Pitch's edge two steps darker: lime is faint on white (16 Dec; it was Green 400). */
+  --color-kind-pitch-edge: var(--brand-green-500);
   --color-kind-post: var(--brand-green-600);
   --color-kind-post-edge: var(--brand-green-700);
   --color-kind-attend: var(--brand-orange-400);
