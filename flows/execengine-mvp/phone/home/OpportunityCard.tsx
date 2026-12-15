@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ActionCard, type ActionCardMatch, type ActionCardProps } from "@/components/insights/ActionCard";
-import { Badge } from "@/components/primitives/Badge";
+import { ActionCard, ActionCardLabel, type ActionCardMatch, type ActionCardProps } from "@/components/insights/ActionCard";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
 import { Icon, type IconName } from "@/components/primitives/Icon";
@@ -16,16 +15,6 @@ import { toggleDeadline, toggleSaved, useHome } from "@/flows/execengine-mvp/sto
 const F = INSIGHTS_COPY.feed;
 const KIND_ICON: Record<Opportunity["kind"], IconName> = { event: "calendar", podcast: "mic", article: "document" };
 
-/** Its one tag: Top Move, with a star, when it leads the day; otherwise how well it matches. */
-function Tag({ o, top }: { o: Opportunity; top?: boolean }) {
-  return (
-    <p className="feed-card__tags">
-      <Badge icon={top ? "star" : undefined}>
-        {top ? C.topMove : F.matchWord(o.relevance)}
-      </Badge>
-    </p>
-  );
-}
 
 /** Save it. The icon is a bookmark on every card; a dated item goes to Upcoming and an undated
  *  one to the Library, and the green bar says which. On a card it sits at the top right of the
@@ -191,9 +180,11 @@ export function OpportunityTakeover({ o, top, onClose }: { o: Opportunity | null
               <div className={`feed-card__image feed-card__image--${o.kind}${photo ? ` feed-card__image--photo photo--${photo}` : ""}`} aria-hidden="true">
                 {photo ? null : <Icon name={KIND_ICON[o.kind]} size={48} />}
               </div>
-              <Tag o={o} top={top} />
               <SaveIt o={o} className="feed-card__save" />
             </div>
+            {/* The card's own label row, in the card's place above the title: the kind's dot, Pitch
+                (or Top Move) and the match. No tag on the picture (15 Dec). */}
+            <ActionCardLabel kind="pitch" label={top ? C.topMove : undefined} match={matchOf(o.relevance)} className="action-card--kind-pitch ehome-takeover__label" />
             <h2 className="ehome-takeover__title">{o.name}</h2>
             <a className="feed-card__visit" href={o.site} target="_blank" rel="noopener noreferrer" aria-label={C.visitName(o.name)}>
               {C.visit}

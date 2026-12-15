@@ -164,16 +164,6 @@ export function ActionCard({
   const whyOpen = !compact && why ? why : undefined;
 
   const notices = [shownMatch ? MATCH_LABEL[shownMatch] : null, timeLeft].filter(Boolean);
-  const labelRow = (
-    <>
-      <span className="action-card__type">{label ?? KIND_NAME[kind]}</span>
-      {notices.map((n) => (
-        <span key={n} className="action-card__notice">
-          {n}
-        </span>
-      ))}
-    </>
-  );
 
   const saveButton = shownSave ? (
     <button
@@ -250,11 +240,9 @@ export function ActionCard({
         </div>
       ) : null}
       <div className="action-card__in">
-        <div className="action-card__top">
-          {CONTENT_KINDS.has(kind) ? <span className="action-card__dot" aria-hidden="true" /> : null}
-          <p className="action-card__label">{labelRow}</p>
+        <ActionCardLabel kind={kind} label={label} notices={notices}>
           {saveButton}
-        </div>
+        </ActionCardLabel>
         <Heading className="action-card__title">{title}</Heading>
         {shownBody ? <p className="action-card__body">{shownBody}</p> : null}
         {shownDetails && shownDetails.length > 0 ? (
@@ -283,6 +271,41 @@ export function ActionCard({
         </div>
       </div>
     </Tag>
+  );
+}
+
+/** The card's label row: the kind's dot, the kind (or a label such as Top Move), then its notices,
+ *  such as the match. Exported so a fuller view of the same thing (More details) says it the same
+ *  way, in the same place: above the title (15 Dec). */
+export function ActionCardLabel({
+  kind,
+  label,
+  notices,
+  match,
+  className,
+  children,
+}: {
+  kind: ActionCardKind;
+  label?: string;
+  notices?: (string | undefined | null)[];
+  match?: ActionCardMatch;
+  className?: string;
+  children?: ReactNode;
+}) {
+  const shown = notices ?? [match ? MATCH_LABEL[match] : null];
+  return (
+    <div className={["action-card__top", className].filter(Boolean).join(" ")}>
+      {CONTENT_KINDS.has(kind) ? <span className="action-card__dot" aria-hidden="true" /> : null}
+      <p className="action-card__label">
+        <span className="action-card__type">{label ?? KIND_NAME[kind]}</span>
+        {shown.filter(Boolean).map((n) => (
+          <span key={n as string} className="action-card__notice">
+            {n}
+          </span>
+        ))}
+      </p>
+      {children}
+    </div>
   );
 }
 
