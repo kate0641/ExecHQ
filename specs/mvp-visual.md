@@ -537,7 +537,7 @@ The tables follow the group each component belongs to (primitives, form controls
 | Component | What it is | Where in the MVP | Variants shown |
 | --- | --- | --- | --- |
 | [SuccessToast](/showroom/components#successtoast) | The green bar that drops in at the top when something she did is kept: a white check, one line, a link to where it went, and an ×. Goes after about five seconds, waiting while the pointer or focus is on it; never takes focus; announced politely. | After saving, adding to the library or to Upcoming | Added to your library, added to Upcoming, saved to your drafts, no link, long text, link hover and focus |
-| [PageNote](/showroom/components#pagenote) | A small note at the top of a page, in the page, not over it: an icon, a bold line, maybe a line under it, one link and an ×. Light green for something done; brand green with white for a win to add. Stays until closed; never takes focus. | Home (a win to add), Presence | Draft saved, a win to add, long text, link hover and focus |
+| [PageNote](/showroom/components#pagenote) | A small note at the top of a page, in the page, not over it: an icon, a bold line, maybe a line under it, one link and an × (a 32 circle in a 44 tap area, 16 Dec). Light green for something done; brand green with white for a win to add. Stays until closed; never takes focus. | Home (a win to add), Presence | Draft saved, a win to add, long text, link hover and focus |
 | [MailNotification](/showroom/components#mailnotification) | The sign-in email arriving as the phone's notification: sender, a neutral subject and a preview. Tapping it opens the email. | Both logins | Default, hover, focus, pressed, a long preview cut short |
 
 ### Kept for phase 2
@@ -849,7 +849,7 @@ Beside the Admin dashboard spec. Desktop only. The page is at most 1440px wide, 
 
 | Area | What's in it | Components | Tokens |
 | --- | --- | --- | --- |
-| Header band | The as-of date, the cohort's name, a line about it, and a note when figures are late; navy, edge to edge | Page markup | `--color-surface-inverse`; name `--type-display-*` (48px) in `--color-headline-on-inverse`, stepping to `--type-title-*` when the name is long; date `--color-eyebrow-on-inverse`; line `--color-text-inverse-muted`; padding 32px |
+| Header band | The as-of date, the cohort's name, a line about it, and a note when figures are late; navy, edge to edge | Page markup | `--color-surface-inverse`; name `--type-display-*` (48px) in `--color-headline-on-inverse`, stepping to `--type-title-*` when the name is long; date white `--color-eyebrow-over-accent`, over the yellow name (16 Dec); line `--color-text-inverse-muted`; padding 32px |
 | Still filling in | Only while the program is young: a full-width band | Page markup | `--color-surface-band` |
 | Dates and export | At the right | DateRangePicker, DropdownMenu |  |
 | Opening figures | Four across, a hairline between them, a bar above each number | CohortFigure, Meter | `--color-surface-raised`, `--radius-card`, padding 32px; number `--type-figure-*` at 36px; bar `--color-chart-grid` and `--color-stats-bar` |

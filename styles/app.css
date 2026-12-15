@@ -12210,7 +12210,8 @@ ul.card-carousel__track {
 /* When the figures are from, as the eyebrow over the name. */
 .ent-band .ent-header__asof {
   margin-bottom: var(--space-eyebrow-title);
-  color: var(--color-eyebrow-on-inverse);
+  /* White over the yellow name (16 Dec). */
+  color: var(--color-eyebrow-over-accent);
 }
 
 .ent-band .ent-header__covers {
@@ -17555,12 +17556,16 @@ button.page-note__action {
   display: grid;
   flex: none;
   place-items: center;
-  inline-size: var(--space-xl);
-  block-size: var(--space-xl);
-  padding: 0;
+  /* A 44 tap area round the 32 circle, the icon-button rule (16 Dec); the negative margin keeps
+     the note's layout as it was. */
+  inline-size: var(--button-target);
+  block-size: var(--button-target);
+  margin: calc((var(--space-xl) - var(--button-target)) / 2);
+  padding: calc((var(--button-target) - var(--space-xl)) / 2);
+  background-clip: content-box;
   border: 0;
   border-radius: var(--radius-pill);
-  background: none;
+  background-color: transparent;
   color: var(--color-text-secondary);
   cursor: pointer;
 }
