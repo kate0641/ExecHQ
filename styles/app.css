@@ -14571,7 +14571,8 @@ ul.letter-archive__list {
 }
 
 .lite-menu__detail {
-  font-size: var(--text-xs);
+  /* Caption 13, as the desktop rail's (16 Dec). */
+  font-size: var(--type-caption-size);
   font-weight: var(--weight-regular);
   line-height: var(--leading-snug);
   color: var(--color-text-secondary);
