@@ -174,7 +174,7 @@ export function ActionCard({
       aria-pressed={shownSave.saved}
       onClick={shownSave.onToggle}
     >
-      <Icon name="bookmark" size={24} />
+      <Icon name="bookmark" size={large ? 28 : 24} />
     </button>
   ) : null;
 

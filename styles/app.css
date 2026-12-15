@@ -20017,8 +20017,8 @@ ol.who-box__numbered {
   outline-offset: calc(var(--focus-ring-offset) * -1);
 }
 
-/* On a large card Save sits at the picture's top right: the bookmark alone, in yellow, the
-   picture's accent (15 Dec). On a photo or cover art it takes the soft dark halo, so it holds on
+/* On a large card, and in its More details, Save sits at the picture's top right: the bookmark
+   alone, in yellow, the picture's accent, at 28px, 15% over the interface's 24 (15 Dec). On a photo or cover art it takes the soft dark halo, so it holds on
    the picture's light patches. Saved fills it. */
 .action-card__save--picture {
   position: absolute;
@@ -20028,7 +20028,7 @@ ol.who-box__numbered {
   color: var(--color-accent-on-inverse);
 }
 
-.action-card__band:has(.feed-card__image--photo, .feed-card__image--cover) .action-card__save--picture {
+:is(.action-card__band, .feed-card__media):has(.feed-card__image--photo, .feed-card__image--cover) .action-card__save--picture {
   filter: var(--shadow-icon-on-photo);
 }
 

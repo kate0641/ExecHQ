@@ -31,7 +31,7 @@ function SaveIt({ o, className }: { o: Opportunity; className: string }) {
       aria-pressed={isSaved}
       onClick={() => (o.dueOn ? toggleDeadline(o.id) : toggleSaved(o.id))}
     >
-      <Icon name="bookmark" size={24} />
+      <Icon name="bookmark" size={28} />
     </button>
   );
 }
@@ -182,7 +182,7 @@ export function OpportunityTakeover({ o, top, onClose }: { o: Opportunity | null
                 picture={{ tone: o.kind, photo, cover: coverOf(o), logo: hasLogo(o.id) ? (o.from ?? o.source) : undefined }}
                 icon={KIND_ICON[o.kind]}
               />
-              <SaveIt o={o} className="feed-card__save" />
+              <SaveIt o={o} className="action-card__save action-card__save--picture" />
             </div>
             {/* The card's own label row, in the card's place above the title: the kind's dot, Pitch
                 (or Top Move) and the match. No tag on the picture (15 Dec). */}
