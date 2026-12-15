@@ -15,6 +15,7 @@ import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { OPPORTUNITIES, PITCH_BUILDER as B, PITCH_TARGETS, leadWith, pitchDraft, readNote, revise, type Opportunity, type PitchTarget } from "@/mock/desktop";
 import { RowLabel, type RowTag } from "../library/Library";
+import { Panel } from "@/components/layout/Panel";
 import { ActionCard, type ActionCardKind } from "@/components/insights/ActionCard";
 import { FORMATS, KIND_DETAILS, KINDS, kindOf, targetOf, type Kind } from "./kinds";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
@@ -479,97 +480,107 @@ export function Workshop() {
       </header>
 
       <div className={desk ? `ework__split${draft ? " has-draft" : ""}` : "ework__single"}>
-      {/* The opportunity's card and the builder share one column (on desktop, the left). */}
-      <div className="ework__col">
-      {opp ? (
-        // The opportunity she came from: the compact card, above the builder, not inside it (16 Dec).
-        <ActionCard
-          size="compact"
-          className="ework__from"
-          kind={(opp.pitch ? kindOf(opp.pitch).toLowerCase() : "pitch") as ActionCardKind}
-          title={opp.name}
-          details={opp.deadline ? [{ icon: "clock", text: opp.deadline }] : undefined}
-          secondary={
-            <button type="button" className="link" onClick={startFresh}>
-              {COPY.startFresh}
-            </button>
-          }
-        />
-      ) : null}
-      <section className="ework__builder card" aria-labelledby="ework-builder" ref={builder}>
-        {/* The page's headline already names it; the builder's heading is for screen readers. */}
-        <h2 className="u-visually-hidden" id="ework-builder">
-          {COPY.builder}
-        </h2>
-
-
-        {step(
-          1,
+      {(() => {
+        const steps = (
           <>
-            <ChipGroup
-              label={B.target.label}
-              labelHidden
-              options={KINDS}
-              details={KIND_DETAILS}
-              equalWidth
-              value={one(target)}
-              onChange={(chosen) => {
-                const t = (chosen[0] as Kind) ?? "";
-                setTarget(t);
-                setFormat(t ? FORMATS[t][0] : "");
-              }}
-              className="ework__targets"
-            />
-            {target ? <ChipGroup label={COPY.kind} options={FORMATS[target]} equalWidth value={one(format)} onChange={(chosen) => setFormat(chosen[0] ?? "")} className="ework__formats" /> : null}
-          </>,
-          COPY.forMissing
-        )}
+            {step(
+              1,
+              <>
+                <ChipGroup
+                  label={B.target.label}
+                  labelHidden
+                  options={KINDS}
+                  details={KIND_DETAILS}
+                  equalWidth
+                  value={one(target)}
+                  onChange={(chosen) => {
+                    const t = (chosen[0] as Kind) ?? "";
+                    setTarget(t);
+                    setFormat(t ? FORMATS[t][0] : "");
+                  }}
+                  className="ework__targets"
+                />
+                {target ? <ChipGroup label={COPY.kind} options={FORMATS[target]} equalWidth value={one(format)} onChange={(chosen) => setFormat(chosen[0] ?? "")} className="ework__formats" /> : null}
+              </>,
+              COPY.forMissing
+            )}
 
-        {step(
-          2,
-          <>
-            <Input label={COPY.theme} hint={COPY.themeHint} placeholder={COPY.themePlaceholder} value={theme} onChange={(event) => setTheme(event.target.value)} />
-            <Input
-              label={COPY.source}
-              hint={opp ? `${COPY.sourceFrom}. ${COPY.sourceHint}` : COPY.sourceHint}
-              placeholder={COPY.sourcePlaceholder}
-              multiline
-              rows={3}
-              value={source}
-              onChange={(event) => setSource(event.target.value)}
-            />
-          </>,
-          COPY.themeMissing
-        )}
+            {step(
+              2,
+              <>
+                <Input label={COPY.theme} hint={COPY.themeHint} placeholder={COPY.themePlaceholder} value={theme} onChange={(event) => setTheme(event.target.value)} />
+                <Input
+                  label={COPY.source}
+                  hint={opp ? `${COPY.sourceFrom}. ${COPY.sourceHint}` : COPY.sourceHint}
+                  placeholder={COPY.sourcePlaceholder}
+                  multiline
+                  rows={3}
+                  value={source}
+                  onChange={(event) => setSource(event.target.value)}
+                />
+              </>,
+              COPY.themeMissing
+            )}
 
-        {step(
-          3,
-          <Input
-            label={COPY.say}
-            labelHidden
-            hint={SAY[target || "Post"].hint}
-            placeholder={SAY[target || "Post"].placeholder}
-            multiline
-            rows={6}
-            value={say}
-            onChange={(event) => setSay(event.target.value)}
-            adornment={<MicButton listening={sayDictation.listening} onToggle={sayDictation.toggle} />}
-          />,
-          COPY.sayMissing
-        )}
+            {step(
+              3,
+              <Input
+                label={COPY.say}
+                labelHidden
+                hint={SAY[target || "Post"].hint}
+                placeholder={SAY[target || "Post"].placeholder}
+                multiline
+                rows={6}
+                value={say}
+                onChange={(event) => setSay(event.target.value)}
+                adornment={<MicButton listening={sayDictation.listening} onToggle={sayDictation.toggle} />}
+              />,
+              COPY.sayMissing
+            )}
 
-        {step(
-          4,
-          <>
-            <Select label={B.tone.label} placeholder={B.choose} options={[...B.tone.options, COPY.other]} value={tone} onChange={(e) => setTone(e.target.value)} />
-            {otherTone ? <Input label={COPY.ownTone} placeholder={COPY.ownTonePlaceholder} value={ownTone} onChange={(event) => setOwnTone(event.target.value)} /> : null}
-            <Select label={B.audience.label} placeholder={B.choose} options={[...B.audience.options, COPY.other]} value={audience} onChange={(e) => setAudience(e.target.value)} />
-            {other ? <Input label={COPY.ownAudience} placeholder={COPY.ownAudiencePlaceholder} value={ownAudience} onChange={(event) => setOwnAudience(event.target.value)} /> : null}
-          </>,
-          COPY.shapeMissing
-        )}
-      </section>
-      </div>
+            {step(
+              4,
+              <>
+                <Select label={B.tone.label} placeholder={B.choose} options={[...B.tone.options, COPY.other]} value={tone} onChange={(e) => setTone(e.target.value)} />
+                {otherTone ? <Input label={COPY.ownTone} placeholder={COPY.ownTonePlaceholder} value={ownTone} onChange={(event) => setOwnTone(event.target.value)} /> : null}
+                <Select label={B.audience.label} placeholder={B.choose} options={[...B.audience.options, COPY.other]} value={audience} onChange={(e) => setAudience(e.target.value)} />
+                {other ? <Input label={COPY.ownAudience} placeholder={COPY.ownAudiencePlaceholder} value={ownAudience} onChange={(event) => setOwnAudience(event.target.value)} /> : null}
+              </>,
+              COPY.shapeMissing
+            )}
+          </>
+        );
+        // Came from an opportunity: one panel, the opportunity in its navy head and the steps in its
+        // body (16 Dec; was a card above the builder). Otherwise the builder card alone.
+        return opp ? (
+          <Panel
+            ref={builder}
+            tone="strip"
+            className="ework__builder ework__builder--from"
+            headingLevel={2}
+            headingId="ework-builder"
+            title={opp.name}
+            titleSize="large"
+            eyebrow={<RowLabel tag={{ kind: (opp.pitch ? kindOf(opp.pitch).toLowerCase() : "pitch") as RowTag["kind"], word: opp.pitch ? kindOf(opp.pitch) : "Pitch" }} />}
+            lead={opp.deadline}
+            action={
+              <button type="button" className="link ework__fresh" onClick={startFresh}>
+                {COPY.startFresh}
+              </button>
+            }
+          >
+            {steps}
+          </Panel>
+        ) : (
+          <section className="ework__builder card" aria-labelledby="ework-builder" ref={builder}>
+            {/* The page's headline already names it; the builder's heading is for screen readers. */}
+            <h2 className="u-visually-hidden" id="ework-builder">
+              {COPY.builder}
+            </h2>
+            {steps}
+          </section>
+        );
+      })()}
 
       {desk ? (
         <aside className="ework__pane" aria-labelledby="ework-pane-heading">

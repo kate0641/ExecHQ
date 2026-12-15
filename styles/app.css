@@ -1165,6 +1165,46 @@ button.link {
   padding: var(--space-feature-padding);
 }
 
+/* A strip whose head stacks (16 Dec): an eyebrow line, the title, a lead line, then the action,
+   each on its own line. For a panel that names what the page works on (Workshop's opportunity). */
+.panel:is(.panel--strip, .panel--band) > .panel__head--stacked {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+  padding: var(--space-feature-padding);
+}
+
+.panel__eyebrow .action-card__top {
+  min-block-size: 0;
+}
+
+.panel__head.u-on-inverse .action-card__type {
+  color: var(--color-text-inverse);
+}
+
+/* Large: Title small, 22 (16 Dec). */
+.panel:is(.panel--strip, .panel--band) .panel__title--large {
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+}
+
+.panel__lead {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-inverse-muted);
+}
+
+/* The action under a stacked head: a 14 link, smaller than the title it follows; light on navy. */
+.panel__head--stacked > .link {
+  margin-block-start: var(--space-xs);
+  font-size: var(--text-sm);
+}
+
+.panel__head.u-on-inverse > .link {
+  color: var(--color-text-inverse);
+  text-decoration-color: currentColor;
+}
+
 /* An icon before a panel's title, optional (14 Dec): in the title's colour, centred on its line. */
 .panel__title--icon {
   display: flex;
@@ -15927,6 +15967,22 @@ ul.letter-archive__list {
   inline-size: auto;
 }
 
+/* The builder as one panel under the opportunity (16 Dec): the panel sets the padding, and the
+   navy head's hard edge does the first divider's job, so the first step has no line above it. */
+.ework--mvp .ework__builder.ework__builder--from {
+  padding: 0;
+  gap: 0;
+}
+
+.ework--mvp .ework__builder--from > .panel__body {
+  gap: 0;
+}
+
+.ework--mvp .ework__builder--from > .panel__body > .ework__step:first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
 /* The draft waiting is the compact ActionCard (16 Dec); its own card styles are gone. */
 .ework--mvp .ework-draft__kept {
   flex-basis: 100%;
@@ -16094,17 +16150,6 @@ ul.letter-archive__list {
 }
 
 
-/* What she's pitching is the compact ActionCard (16 Dec); only its spacing is set here. */
-.ework__col {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-between-cards);
-  min-inline-size: 0;
-}
-
-.ework__from {
-  margin: 0;
-}
 
 .ework-draft__for {
   font-size: var(--text-sm);

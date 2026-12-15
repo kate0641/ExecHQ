@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 import { Icon, type IconName } from "@/components/primitives/Icon";
 
 /** default: a titled surface. inverse: all navy. strip: the title in a slim navy strip over a white
@@ -16,8 +16,17 @@ export interface PanelProps {
   /** An icon before the title, optional (14 Dec): it tells apart cards that sit together, such as
    *  Week in review's Your progress and One idea. Decoration: the title names the card. */
   icon?: IconName;
-  /** Beside the title, at the right: Edit, as a text link. */
+  /** Beside the title, at the right: Edit, as a text link. With eyebrow or lead, under them. */
   action?: ReactNode;
+  /** Strip only, optional (16 Dec): a line above the title, such as the kind's label row. With it
+   *  or a lead, the head stacks: eyebrow, title, lead, then the action. */
+  eyebrow?: ReactNode;
+  /** Strip only, optional (16 Dec): a line under the title, such as a deadline. */
+  lead?: ReactNode;
+  /** Large: the title at 22 (Title small), for a panel that names what the whole page works on,
+   *  such as the opportunity at the head of Workshop's builder (16 Dec). */
+  titleSize?: "default" | "large";
+  ref?: Ref<HTMLElement>;
   tone?: PanelTone;
   className?: string;
   children?: ReactNode;
@@ -27,21 +36,24 @@ export interface PanelProps {
  * A titled surface. The generic container the rest of the prototype composes
  * with: cards, hub sections, catalogue panes and placeholder states.
  */
-export function Panel({ title, headingLevel = 2, headingId, icon, action, tone = "default", className, children }: PanelProps) {
+export function Panel({ title, headingLevel = 2, headingId, icon, action, eyebrow, lead, titleSize = "default", ref, tone = "default", className, children }: PanelProps) {
+  const stacked = Boolean(eyebrow || lead);
   const Heading = `h${headingLevel}` as const;
   const classes = ["panel", `panel--${tone}`, tone === "inverse" ? "u-on-inverse" : null, className].filter(Boolean).join(" ");
   const heading = title ? (
-    <Heading className={icon ? "panel__title panel__title--icon" : "panel__title"} id={headingId}>
+    <Heading className={["panel__title", icon ? "panel__title--icon" : null, titleSize === "large" ? "panel__title--large" : null].filter(Boolean).join(" ")} id={headingId}>
       {icon ? <Icon name={icon} size={20} /> : null}
       {title}
     </Heading>
   ) : null;
 
   return (
-    <section className={classes} aria-labelledby={title ? headingId : undefined}>
+    <section ref={ref} className={classes} aria-labelledby={title ? headingId : undefined}>
       {action || tone === "strip" || tone === "band" ? (
-        <div className={["panel__head", tone === "strip" ? "u-on-inverse" : null].filter(Boolean).join(" ")}>
+        <div className={["panel__head", tone === "strip" ? "u-on-inverse" : null, stacked ? "panel__head--stacked" : null].filter(Boolean).join(" ")}>
+          {eyebrow ? <div className="panel__eyebrow">{eyebrow}</div> : null}
           {heading}
+          {lead ? <p className="panel__lead">{lead}</p> : null}
           {action}
         </div>
       ) : (
