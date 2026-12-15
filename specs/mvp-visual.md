@@ -387,11 +387,15 @@ A page's main start or continue button is pinned to the foot of the page, never 
 | `--shadow-xs` | 0 1px 2px at 6% | The lightest lift: a chosen option in a toggle group, the chat box |
 | `--shadow-sm` | 0 1px 3px at 8%, with 0 1px 2px at 4% | Small raised pieces: a switch's knob, a selected tab, the current tab in the desktop rail |
 | `--shadow-md` | 0 4px 12px at 10%, with 0 1px 3px at 6% | The large action card, the draft editor, a chart's tip |
-| `--shadow-lg` | 0 12px 32px at 14%, with 0 2px 8px at 6% | Menus, the advisor's pill, the green success bar. Never a pop-up or sheet (16 Dec) |
+| `--shadow-lg` | 0 12px 32px at 14%, with 0 2px 8px at 6% | What floats over the page with no scrim: the green success bar, the sign-in email notification, the advisor's pill. Never a pop-up, sheet or the phone's menu (16 Dec) |
 | `--shadow-panel` | 8px 0 40px at 18% | A panel sliding in from the side |
 | `--shadow-icon-on-photo` | Two soft dark halos | A light icon set straight on a photo |
 
-Pop-ups and sheets have no shadow: the scrim behind them sets them apart.
+**When to use a shadow (16 Dec): by what's behind it.**
+- **None** when a dark scrim is behind it: pop-ups, sheets, the phone's menu. The scrim sets them apart. Cards resting on the page use their outline.
+- **Small** (`--shadow-xs`, `--shadow-sm`) to lift one thing on the page: a hover, the current item, a chosen option.
+- **Medium** (`--shadow-md`) for the few raised pieces listed above: the large action card, the draft editor, a chart's tip.
+- **Large** (`--shadow-lg`) for what floats over the page with nothing behind it: the success bar, the sign-in email notification.
 
 ### Focus, motion and layering
 

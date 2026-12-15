@@ -14520,7 +14520,8 @@ ul.letter-archive__list {
   width: min(20rem, 82%);
   padding: var(--space-2xs) var(--space-xs) var(--space-lg);
   background-color: var(--color-surface-raised);
-  box-shadow: var(--shadow-lg);
+  /* No shadow: the scrim sets it apart, as every pop-up (16 Dec). */
+  box-shadow: none;
   transform: translateX(-104%);
   transition: transform var(--duration-slow) cubic-bezier(0.2, 0.8, 0.2, 1);
 }
