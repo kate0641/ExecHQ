@@ -2,7 +2,7 @@
    ExecEngine design tokens. The only file with literal color values
    (`npm run check:tokens` enforces it).
 
-   1. Palette   blue, green, yellow, orange, stone, 100–900 (stone adds 75, 250)
+   1. Palette   blue, green, yellow, orange, stone, 100–900 (stone adds 75, 150, 250)
    2. Semantic  what components use, named by role
    3. Greyscale the palette restated in grey for the color switch (foot of file)
 
@@ -56,6 +56,7 @@
 
   --brand-stone-75: #fbfaf7;
   --brand-stone-100: #f7f6f1;  /* palette: stone */
+  --brand-stone-150: #efede7;  /* hover on white only, through --color-surface-hover (15 Dec) */
   --brand-stone-200: #e7e4de;
   --brand-stone-250: #d7d4ce;
   --brand-stone-300: #c7c4bd;
@@ -95,12 +96,12 @@
   --color-surface-progress: var(--brand-green-800);
   --color-surface-note: var(--brand-green-200);
   --color-halo: var(--brand-white);
-  --color-surface-hover: var(--brand-blue-100);
+  --color-surface-hover: var(--brand-stone-150);
   --color-surface-active: var(--brand-blue-200);
   --color-surface-disabled: var(--brand-stone-200);  /* grey: off, never tappable */
   --color-surface-quiet: var(--brand-stone-200);
   --color-surface-quiet-hover: var(--brand-stone-250);
-  --color-surface-selected: var(--brand-blue-200);
+  --color-surface-selected: var(--brand-blue-100);
   --color-surface-her-band: var(--brand-green-200);
   /* Where a feed card's picture goes, tinted by what it is until it has one. */
   --color-image-event: var(--brand-blue-200);

@@ -2332,7 +2332,7 @@ ul.chrome__nav-list {
 [data-viewport="mobile"] .chrome__nav-link[aria-current="page"] {
   border-bottom-color: transparent;
   border-top-color: var(--color-accent);
-  background-color: var(--color-surface-hover);
+  background-color: var(--color-surface-selected);
 }
 
 [data-viewport="tablet"] .chrome__main:not(:where([data-viewport="mobile"] *)) {
@@ -14552,7 +14552,7 @@ ul.letter-archive__list {
 }
 
 .lite-menu__link[aria-current="page"] {
-  background-color: var(--color-surface-hover);
+  background-color: var(--color-surface-selected);
   box-shadow: inset var(--border-width-thick) 0 0 var(--color-focus);
 }
 
@@ -14776,10 +14776,11 @@ ul.letter-archive__list {
   background-color: var(--color-surface-hover);
 }
 
+/* The open row: the selected pale blue with the small shadow the desktop menu's current section
+   has, and its usual outline. No thick left edge (retired, 15 Dec). */
 .reading-row[aria-current="true"] {
-  border-color: var(--color-border-strong);
-  border-inline-start-width: var(--border-width-thick);
   background-color: var(--color-surface-selected);
+  box-shadow: var(--shadow-sm);
 }
 
 .reading-row__top {

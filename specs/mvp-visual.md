@@ -206,9 +206,10 @@ Stone also has 75 (#fbfaf7, the page) and 250 (#d7d4ce, borders). White is #ffff
 | --- | --- | --- |
 | The page | `--color-surface` | Stone 75 |
 | Cards, fields, menus, lists, pop-ups | `--color-surface-raised` | White |
-| Hover | `--color-surface-hover` | Blue 100 |
+| Hover, on white | `--color-surface-hover` | Stone 150 (a half step, for hover only; 15 Dec) |
 | Small accents only: badges, toggles, icon circles, avatars, a chart's picked column | `--color-accent-subtle` | Blue 100 |
-| Pressed and selected | `--color-surface-active`, `--color-surface-selected` | Blue 200 |
+| Pressed | `--color-surface-active` | Blue 200 |
+| Selected: where you are, or the item open | `--color-surface-selected` | Blue 100. Never a thick left edge with it. |
 | The light-blue band at the head of a white card: the Panel band head, the check-in read-back strip, Presence's past-weeks pager, the admin's Still filling in band | `--color-surface-band` | Blue 200 |
 | A small note that something moved (the spark note), with a white 2px halo | `--color-surface-note`, `--color-halo` | Green 200, white |
 | Dark surfaces: the top of Home, the login page | `--color-surface-inverse` (hover `-inverse-hover`, deepest `-inverse-deep`) | Navy (blue 800), hover blue 700, deepest blue 900 |
@@ -243,7 +244,7 @@ Stone also has 75 (#fbfaf7, the page) and 250 (#d7d4ce, borders). White is #ffff
 | Secondary button | `--color-action-secondary` | Blue 200, 300, 400 | Navy |
 | Danger button | `--color-danger` | Orange 700, 800, 900 | White |
 | A navy icon control on a light surface, such as the Save bookmark | `--color-action-strong` | Navy, unchanged on hover; saved fills it. On a dark picture (cover, logo, photo) it turns blue 100 (`--color-text-inverse`), and on a photo or art it takes `--shadow-icon-on-photo` | No fill |
-| The current page in the phone menu | `--color-surface-hover`, `--color-focus` | Blue 100 fill with a 3px navy bar on the left | — |
+| The current page in the phone menu | `--color-surface-selected`, `--color-focus` | Blue 100 fill with a 3px navy bar on the left | — |
 | The current tab in the desktop rail | `--color-surface-raised`, `--color-border`, `--shadow-sm` | White with the stone edge and a small shadow; the name semibold | — |
 | Her initials when on Profile | `--color-surface-inverse` | A navy ring | — |
 | A selected pill or chip | `--color-selected` | Navy | Blue 100 |
@@ -761,7 +762,7 @@ Beside the Content Library spec.
 | --- | --- | --- | --- |
 | Head | Title and line at the left, the two buttons at the right, no navy band | Page markup, Button |  |
 | Two columns | The list, at most 27.5rem wide, beside a reading pane that takes the rest | Page markup | 24px between the columns |
-| List rows | Compact rows; the one open is marked | Page markup | `--radius-md`; the open row has a 3px edge at its left and `--color-surface-selected` |
+| List rows | Compact rows; the one open is marked | Page markup | `--radius-md`; the open row keeps its outline, takes `--color-surface-selected` (Blue 100) and `--shadow-sm`, as the desktop menu's current section. No thick left edge (15 Dec). Hover `--color-surface-hover` (Stone 150) |
 | Reading pane | A white card that stays in view as the list scrolls, showing the same item, versions and foot as the phone's sheet | Card, VersionHistory, Button | Padding 24px; title 22px; text at most 42rem wide |
 | Add your own | As on the phone, as a centred pop-up | Sheet | `--radius-xl`, at most 68ch wide |
 
