@@ -32,6 +32,7 @@ These show up in several specs. Each applies wherever the spec describes the thi
 | Chips that only show | Presence Core Strengths and Library tags “as chips” | Plain words joined by “ · ”. |
 | Close buttons | Shared: the drawer’s close is “a flat cross, not the raised close button used on sheets” | Every close button is a flat ×, sheets included. |
 | More details on tablet and desktop | Not described | A pop-up in the middle with rounded corners, only as tall as its content; past the screen's height it scrolls inside. The phone keeps the full-screen takeover (15 Dec; the tablet had the phone's full-height takeover, leaving a long empty stretch). |
+| Headings on the phone | Not described | One size step smaller than on the tablet and desktop: section titles, column headings and her statement 22 (28), the page greeting 28 (36), her roles 16–18 (22). Body text, labels and buttons are the same at every size. The designer's call after the breakpoint sweep (16 Dec); every other component looks the same at every size. |
 | Insights feed columns | Not described | One column on the phone, two across on the tablet, three across on the desktop; each card keeps its own height (15 Dec). |
 | Phone page headers | Not described | Insights, Workshop, Presence and Content Library open with a navy band and a yellow title on the phone and the tablet (see “Page headers on the phone and tablet” below). Profile, reached from her initials, has no band. |
 
