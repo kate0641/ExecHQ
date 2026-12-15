@@ -18398,6 +18398,73 @@ body > .success-toast--fly {
   100% { opacity: 0.55; transform: scale(0.9); }
 }
 
+/* Phone and tablet see the map on the intro only, so it plays the whole way there: the line walks
+   every stop, each turns yellow, and the star grows and glows at the end, to get the point across.
+   The web fills in as she goes instead (15 Dec). */
+:is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map {
+  --trail-reached: 1;
+}
+
+:is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map .trail-map__stop {
+  fill: var(--color-map-dot);
+  stroke: var(--color-surface-inverse);
+  stroke-width: 2;
+}
+
+:is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map :is(.trail-map__goal, .trail-map__pulse--end) {
+  visibility: visible;
+}
+
+:is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map .trail-map__end {
+  display: none;
+}
+
+:is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map .trail-map__glow {
+  display: inline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* After the dotted trail draws (1.45s), the line walks it in 2.4s at an even pace, so each stop
+     turns yellow as the line reaches it (about a third and two thirds along); then the star. */
+  :is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map .trail-map__walked {
+    animation: trail-map-walk-all 2400ms linear 1500ms both;
+  }
+
+  :is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map .trail-map__stop {
+    transition: none;
+    animation: trail-map-stop-reach 300ms ease 2300ms both;
+  }
+
+  :is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map .trail-map__stop + .trail-map__stop {
+    animation-delay: 3100ms;
+  }
+
+  :is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map .trail-map__goal {
+    animation: trail-map-grow 480ms cubic-bezier(0.3, 1.6, 0.5, 1) 3900ms both;
+  }
+
+  :is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map .trail-map__goal .icon {
+    animation: trail-map-spin 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 4150ms both;
+  }
+
+  :is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map .trail-map__pulse--end {
+    animation: trail-map-pulse 1.8s ease-out 4200ms infinite;
+  }
+
+  :is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map .trail-map__glow {
+    animation: trail-map-glow 1600ms ease-in-out 4300ms infinite alternate both;
+  }
+}
+
+@keyframes trail-map-walk-all {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes trail-map-stop-reach {
+  from { fill: var(--color-surface-inverse); stroke: var(--color-text-inverse); }
+}
+
 @keyframes trail-map-walk {
   from { stroke-dashoffset: calc(1 - var(--trail-before, 0)); }
 }
