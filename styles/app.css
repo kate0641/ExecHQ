@@ -5146,81 +5146,6 @@ ul.concierge-suggest {
   gap: var(--space-md);
 }
 
-/* --- Notice --- */
-
-/* A white card on the page. Tone is the halo dot on the label line; the card
-   itself stays neutral, so the bright accents show without tinting it. */
-.notice {
-  --notice-dot: var(--color-feedback-info-dot);
-  --notice-halo: var(--color-feedback-info-halo);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  padding: var(--space-sm) var(--space-md);
-  background-color: var(--color-surface-raised);
-  border: var(--border-subtle);
-  border-radius: var(--radius-md);
-}
-
-.notice--success {
-  --notice-dot: var(--color-feedback-success-dot);
-  --notice-halo: var(--color-feedback-success-halo);
-}
-
-.notice--explain {
-  --notice-dot: var(--color-feedback-warning-dot);
-  --notice-halo: var(--color-feedback-warning-halo);
-}
-
-.notice--problem {
-  --notice-dot: var(--color-feedback-danger-dot);
-  --notice-halo: var(--color-feedback-danger-halo);
-}
-
-/* The label is an eyebrow set in the body face, so the display face stays for
-   headings and primary UI. */
-.notice__head {
-  font-family: var(--type-eyebrow-font);
-  font-size: var(--type-eyebrow-size);
-  font-weight: var(--type-eyebrow-weight);
-  line-height: var(--type-eyebrow-leading);
-  letter-spacing: var(--type-eyebrow-tracking);
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
-}
-
-/* The halo is a spread shadow, so the row is padded by it to stay aligned. */
-.notice__dot {
-  flex: none;
-  width: var(--feedback-dot);
-  height: var(--feedback-dot);
-  margin-inline: var(--feedback-dot-halo);
-  border-radius: var(--radius-pill);
-  background-color: var(--notice-dot);
-  box-shadow: 0 0 0 var(--feedback-dot-halo) var(--notice-halo);
-}
-
-.notice__title {
-  font-family: var(--type-label-font);
-  font-size: var(--type-label-size);
-  font-weight: var(--type-label-weight);
-  line-height: var(--type-label-leading);
-  letter-spacing: var(--type-label-tracking);
-  color: var(--color-text-primary);
-}
-
-.notice__body {
-  font-family: var(--type-body-sm-font);
-  font-size: var(--type-body-sm-size);
-  font-weight: var(--type-body-sm-weight);
-  line-height: var(--type-body-sm-leading);
-  letter-spacing: var(--type-body-sm-tracking);
-  color: var(--color-text-secondary);
-}
-
 /* --- Generating --- */
 
 .generating {
@@ -5258,8 +5183,7 @@ ul.concierge-suggest {
 /* `output` is inline by default, and several status regions above are laid out
    as blocks or rows. Restated here rather than at each use so the element
    choice stays an accessibility decision rather than a styling constraint. */
-.generating,
-.notice {
+.generating {
   display: flex;
 }
 
@@ -14475,7 +14399,7 @@ ul.letter-archive__list {
   height: var(--space-lg);
   border-radius: var(--radius-pill);
   color: var(--color-text-inverse);
-  background-color: var(--color-feedback-success-dot);
+  background-color: var(--color-note-success-icon);
 }
 
 .north__file-check > svg {

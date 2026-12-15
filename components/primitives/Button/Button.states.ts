@@ -11,7 +11,7 @@ export const buttonStates = defineComponentStates({
     "Primary action control. Primary carries the single most important action on a surface; secondary and ghost step back from it. Danger is kept for confirming something that cannot be undone.",
   component: Button,
   notApplicable: {
-    error: "A button reports no error itself; the field or Notice beside it does.",
+    error: "A button reports no error itself; the field beside it does.",
     empty: "Always has a label.",
     filled: NOT_AN_INPUT,
   },

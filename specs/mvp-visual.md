@@ -256,7 +256,6 @@ Stone also has 75 (#fbfaf7, the page) and 250 (#d7d4ce, borders). White is #ffff
 | The green bar at the top when something is saved (SuccessToast), and the win note on Home | `--color-toast-success-surface`, text `--color-toast-success-text` | Green 700 with white (6:1) |
 | A success note at the top of a page (PageNote) | `--color-note-success-*` | Green 100, with a green 700 edge and icon |
 | An error | `--color-feedback-danger-surface`, `-text`, `-border` | Orange 100, text orange 700, edge orange 500 |
-| Status dots, each with a soft halo | `--color-feedback-info-dot`, `-success-dot`, `-warning-dot`, `-danger-dot` | Blue 500, green 600, yellow 500, orange 500. Halos blue 200, green 300, yellow 400 and orange 300, each mixed 75% with white. Used only in Notice, which no MVP screen shows any more (15 Dec). |
 
 **The kinds of opportunity.** One colour each, shown as a line down the card's left edge and a dot before its label. The dot is outlined one step darker. The label always names the kind, so colour is never the only cue.
 
@@ -525,7 +524,6 @@ The tables follow the group each component belongs to (primitives, form controls
 | --- | --- | --- | --- |
 | [SuccessToast](/showroom/components#successtoast) | The green bar that drops in at the top when something she did is kept: a white check, one line, a link to where it went, and an ×. Goes after about five seconds, waiting while the pointer or focus is on it; never takes focus; announced politely. | After saving, adding to the library or to Upcoming | Added to your library, added to Upcoming, saved to your drafts, no link, long text, link hover and focus |
 | [PageNote](/showroom/components#pagenote) | A small note at the top of a page, in the page, not over it: an icon, a bold line, maybe a line under it, one link and an ×. Light green for something done; brand green with white for a win to add. Stays until closed; never takes focus. | Home (a win to add), Presence | Draft saved, a win to add, long text, link hover and focus |
-| [Notice](/showroom/components#notice) | A reason attached to what she just did: a white card whose label has a dot showing the tone (info, success, explain, problem). | No MVP screen (15 Dec): the three it was on were notes to the team, not copy for her. To archive. | Info, saved, ready, explain, problem |
 | [MailNotification](/showroom/components#mailnotification) | The sign-in email arriving as the phone's notification: sender, a neutral subject and a preview. Tapping it opens the email. | Both logins | Default, hover, focus, pressed, a long preview cut short |
 
 ## 4. Page by page

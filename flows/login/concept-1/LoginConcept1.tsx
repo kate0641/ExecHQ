@@ -11,7 +11,6 @@ import { AccountPicker } from "@/components/login/AccountPicker";
 import { MailNotification } from "@/components/login/MailNotification";
 import { ProviderButtons } from "@/components/login/ProviderButtons";
 import { SignInEmail } from "@/components/login/SignInEmail";
-import { Notice } from "@/components/onboarding/Notice";
 import { Welcome } from "@/components/onboarding/Welcome";
 import { DetailPanel } from "@/components/profile/DetailPanel";
 import { Button } from "@/components/primitives/Button";
@@ -78,7 +77,6 @@ export function LoginConcept1() {
   const [arrived, setArrived] = useState(false);
   const [resendLeft, setResendLeft] = useState(0);
   const [sheet, setSheet] = useState<SheetId>(null);
-  const [otherWhy, setOtherWhy] = useState<Provider>("google");
   const [message, setMessage] = useState("");
   const moved = useRef(false);
 
@@ -130,7 +128,6 @@ export function LoginConcept1() {
       signIn();
       return;
     }
-    setOtherWhy(provider);
     setSheet(null);
     setScreen("other-account");
   }
@@ -173,9 +170,6 @@ export function LoginConcept1() {
       return (
         <DetailPanel heading={C.recovery.heading} headingId="login-sheet-heading" onClose={() => setSheet(null)}>
           <p className="detail-panel__body">{C.recovery.body}</p>
-          <Notice tone="explain" label={LOGIN_PROVISIONAL.label}>
-            {LOGIN_PROVISIONAL.recovery}
-          </Notice>
           <Button variant="secondary" fullWidth onClick={() => setSheet(null)}>
             {C.recovery.close}
           </Button>
@@ -352,9 +346,6 @@ export function LoginConcept1() {
       description: C.otherAccount.lede,
       children: (
         <>
-          <Notice tone="explain" label={LOGIN_PROVISIONAL.label}>
-            {otherWhy === "apple" ? LOGIN_PROVISIONAL.relay : LOGIN_PROVISIONAL.work}
-          </Notice>
           <div className="login__buttons">
             <Button fullWidth onClick={() => setScreen("sign-in")}>
               {C.otherAccount.back}

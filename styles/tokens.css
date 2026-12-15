@@ -318,14 +318,6 @@
   --color-toast-success-check: var(--brand-green-700);
   --color-toast-success-hover: color-mix(in srgb, var(--brand-white) 18%, transparent);
 
-  --color-feedback-info-dot: var(--brand-blue-500);
-  --color-feedback-info-halo: color-mix(in srgb, var(--brand-blue-200) 75%, var(--brand-white));
-  --color-feedback-success-dot: var(--brand-green-600);
-  --color-feedback-success-halo: color-mix(in srgb, var(--brand-green-300) 75%, var(--brand-white));
-  --color-feedback-warning-dot: var(--brand-yellow-500);
-  --color-feedback-warning-halo: color-mix(in srgb, var(--brand-yellow-400) 75%, var(--brand-white));
-  --color-feedback-danger-dot: var(--brand-orange-500);
-  --color-feedback-danger-halo: color-mix(in srgb, var(--brand-orange-300) 75%, var(--brand-white));
 
   /* Device frame */
   --color-device-bezel: var(--brand-stone-900);
@@ -577,8 +569,6 @@
   --dock-control: 30px;
   --hub-panel-width: 420px;
   --hub-archive-width: 720px; /* the hub's Archive drawer, which holds longer lists */
-  --feedback-dot: 8px;
-  --feedback-dot-halo: 3px;
   --content-measure: 68ch;
   /* A short measure for a lead sentence beside a wider column: about eight words to a line (14 Dec). */
   --content-measure-short: 42ch;

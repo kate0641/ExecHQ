@@ -30,7 +30,7 @@ export const CONTROLS_INSIDE: Reasons = {
 /** A frame whose content is other components, each with its own states. */
 export const CONTENT_INSIDE: Reasons = {
   loading: "A frame: the content placed in it shows its own loading state.",
-  error: "A frame: errors are shown by the fields inside it, or by a Notice.",
+  error: "A frame: errors are shown by the fields inside it.",
   filled: "A frame: the fields inside it show their own filled state.",
 };
 

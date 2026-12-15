@@ -73,7 +73,6 @@ const PREVIEW: { id: string; variant?: string }[] = [
   { id: "entrylink", variant: "Today’s Briefing" },
   { id: "entrylink", variant: "A draft to pick up" },
   { id: "settingsgroup" },
-  { id: "notice" },
   { id: "input" },
   { id: "button" },
 ];
