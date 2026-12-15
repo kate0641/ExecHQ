@@ -17448,17 +17448,38 @@ ul.ewr-tiles {
   outline: none;
 }
 
-/* On the web a full-screen sheet opens as a pop-up in the middle, so it takes a pop-up's corners
-   and room: the phone's takeover had square corners and 16 at the sides (14 Dec). */
+/* On the tablet and the web a full-screen sheet opens as a pop-up in the middle, so it takes a
+   pop-up's corners and room (the phone's takeover had square corners and 16 at the sides, 14 Dec),
+   and it is only as tall as its content, scrolling past the screen's height: at full height it
+   left a long empty stretch under short content (15 Dec; the tablet had the phone's takeover).
+   More details only: the drafting, week-in-review and library sheets keep their full height. */
+[data-viewport="tablet"] .sheet--full:has(.ehome-takeover__label):not(:where([data-viewport="mobile"] *)) {
+  justify-content: center;
+  padding: var(--space-xl) var(--space-lg);
+}
+
 [data-viewport="web"] .sheet--full .sheet__panel:not(:where([data-viewport="mobile"] *)) {
   border-radius: var(--radius-xl);
 }
 
-[data-viewport="web"] .sheet--full .ehome-takeover__bar:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="tablet"], [data-viewport="web"]) .sheet--full .sheet__panel:has(.ehome-takeover__label):not(:where([data-viewport="mobile"] *)) {
+  block-size: auto;
+  border-top: 0;
+  border-radius: var(--radius-xl);
+  background-image: none;
+}
+
+:is([data-viewport="tablet"], [data-viewport="web"]) .sheet--full .sheet__panel:has(.ehome-takeover__label) .ehome-takeover__body:not(:where([data-viewport="mobile"] *)) {
+  flex: 0 1 auto;
+}
+
+[data-viewport="web"] .sheet--full .ehome-takeover__bar:not(:where([data-viewport="mobile"] *)),
+[data-viewport="tablet"] .sheet--full:has(.ehome-takeover__label) .ehome-takeover__bar:not(:where([data-viewport="mobile"] *)) {
   padding: var(--space-lg) var(--space-lg) 0;
 }
 
-[data-viewport="web"] .sheet--full .ehome-takeover__body:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .sheet--full .ehome-takeover__body:not(:where([data-viewport="mobile"] *)),
+[data-viewport="tablet"] .sheet--full:has(.ehome-takeover__label) .ehome-takeover__body:not(:where([data-viewport="mobile"] *)) {
   padding: var(--space-sm) var(--space-xl) var(--space-xl);
 }
 
