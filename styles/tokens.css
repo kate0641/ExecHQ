@@ -108,8 +108,6 @@
   --color-image-podcast: var(--brand-blue-300);
   --color-image-article: var(--brand-yellow-200);
   --color-image-read: var(--brand-green-200);
-  /* A site's own logo sits whole, in its own colours, on stone (15 Dec). */
-  --color-image-logo: var(--brand-stone-100);
   /* Icons on a stand-in picture or a card band, tonal with the color under them: light
      blue on navy, dark green on lime, navy on light blue and blue 300, yellow 800 on yellow. */
   --color-image-event-ink: var(--brand-blue-800);

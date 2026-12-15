@@ -10802,21 +10802,21 @@ ul.card-carousel__track {
   --cover-art: url("./images/mvp-podcast-cover-marketing.webp");
 }
 
-/* A site that gives only its logo: the logo whole, in its own colours, in the middle of a stone
-   band, never stretched, cropped or recoloured; most logos are made for light grounds (15 Dec; it
-   was navy, where red or dark logos fail). In the prototype the publication's name, set as a navy
-   wordmark, stands in for it. With no logo at all, the real product sets the name in white on navy
-   (the old look) before falling back to the kind's stand-in. */
+/* A site that gives only its logo: the logo whole, made one colour (white), in the middle of a
+   navy band, never stretched or cropped. White on dark is the reversed version most brand
+   guidelines allow. A logo that can't be made white cleanly (on a solid box, or with detail inside)
+   shows the publication's name instead, set plainly in white, as the prototype does here. The name
+   is set in the body face at a plain weight, so it reads as a label, not a redrawn logo (15 Dec). */
 .feed-card__image--logo {
-  background-color: var(--color-image-logo);
+  background-color: var(--color-surface-inverse);
 }
 .feed-card__logo {
   max-inline-size: 70%;
-  font-family: var(--font-serif);
+  font-family: var(--font-body);
   font-size: var(--text-xl);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
-  color: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
   text-align: center;
   text-wrap: balance;
 }
@@ -10989,7 +10989,7 @@ ul.card-carousel__track {
   box-shadow: none;
   color: var(--color-action-strong);
 }
-.ehome--mvp :is(.feed-card__image--cover, .feed-card__image--photo) ~ .feed-card__save {
+.ehome--mvp :is(.feed-card__image--cover, .feed-card__image--logo, .feed-card__image--photo) ~ .feed-card__save {
   color: var(--color-text-inverse);
 }
 .ehome--mvp .feed-card__save:hover,
@@ -10997,7 +10997,7 @@ ul.card-carousel__track {
   background-color: transparent;
   color: var(--color-action-strong);
 }
-.ehome--mvp :is(.feed-card__image--cover, .feed-card__image--photo) ~ .feed-card__save:is(:hover, [aria-pressed="true"]) {
+.ehome--mvp :is(.feed-card__image--cover, .feed-card__image--logo, .feed-card__image--photo) ~ .feed-card__save:is(:hover, [aria-pressed="true"]) {
   color: var(--color-text-inverse);
 }
 .ehome--mvp :is(.feed-card__image--photo, .feed-card__image--art) ~ .feed-card__save svg {
@@ -15536,11 +15536,6 @@ ul.letter-archive__list {
   align-self: stretch;
   overflow: hidden;
   border-radius: var(--radius-lg);
-}
-
-/* More details sits on stone, so a logo's stone band takes the card's stone edge to hold its shape. */
-.ehome-takeover__body .feed-card__media:has(.feed-card__image--logo) {
-  border: var(--border-thin);
 }
 
 /* Under its picture, the kind's 4px strip, as on the card (15 Dec). */
