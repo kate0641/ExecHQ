@@ -13724,13 +13724,9 @@ ul.letter-archive__list {
   display: flex;
   flex-direction: column;
   gap: var(--space-3xs);
-  padding-left: var(--space-md);
-  border-left: var(--border-width-medium) solid var(--color-border);
 }
 
-.letter-replies__turn--advisor {
-  border-left-color: var(--color-text-primary);
-}
+/* No line beside a turn: the name over it and the space between turns say who is talking (16 Dec). */
 
 .letter-replies__who,
 .letter-replies__writing {
@@ -14704,7 +14700,7 @@ ul.letter-archive__list {
 
 .north-agent__statement blockquote {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-body);
   font-size: var(--text-md);
   line-height: var(--leading-normal);
 }
@@ -15065,7 +15061,8 @@ ul.letter-archive__list {
 
 .insight-card__quote blockquote {
   margin: 0;
-  font-family: var(--type-editorial-font);
+  /* Quotes are set in the body face, not the serif, for now (16 Dec). */
+  font-family: var(--font-body);
   font-size: var(--type-editorial-size);
   font-weight: var(--type-editorial-weight);
   line-height: var(--type-editorial-leading);
@@ -16507,14 +16504,15 @@ ul.epres__file-links {
   font-weight: var(--weight-semibold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-text-secondary);
+  /* The cards' blue label colour, as Why it fits (16 Dec). */
+  color: var(--color-text-label);
 }
 
 .check-in-chat__said blockquote {
   margin: 0;
   padding-inline-start: var(--space-sm);
   border-inline-start: var(--border-width-medium) solid var(--color-border-strong);
-  font-family: var(--font-serif);
+  font-family: var(--font-body);
   line-height: var(--leading-normal);
   color: var(--color-text-primary);
 }
