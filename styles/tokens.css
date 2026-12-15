@@ -142,7 +142,10 @@
   --color-trend-picked-top: var(--brand-blue-600);
   --color-trend-picked-base: var(--brand-blue-300);
   --color-headline-on-inverse: var(--color-accent-on-inverse);
-  --color-eyebrow-on-inverse: var(--brand-blue-200);
+  /* Eyebrows on navy take the colour the words under them don't (16 Dec): yellow over white
+     words, white over yellow ones (a yellow quote or statement). */
+  --color-eyebrow-on-inverse: var(--color-accent-on-inverse);
+  --color-eyebrow-over-accent: var(--brand-white);
   --color-divider-on-inverse: var(--brand-blue-400);
   --color-section-title-on-inverse: var(--brand-blue-200);
   --light-text-primary: var(--color-text-primary);

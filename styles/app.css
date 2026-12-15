@@ -8210,7 +8210,8 @@ ul.card-carousel__track {
   line-height: var(--type-eyebrow-leading);
   letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--color-text-inverse-muted);
+  /* Over the yellow title, so white (16 Dec). */
+  color: var(--color-eyebrow-over-accent);
 }
 
 .signal-picture--card:is(.map-home *, .desk-presence *, .signal-picture--two-tone) > ul.spark {
@@ -10103,7 +10104,7 @@ ul.card-carousel__track {
 
 .north-star__words > .who-box__label {
   margin: 0;
-  color: var(--color-text-inverse-muted);
+  color: var(--color-eyebrow-on-inverse);
 }
 
 .north-star__role {
@@ -19563,8 +19564,9 @@ ol.who-box__numbered {
   align-items: center;
 }
 
-:is(.mvp-presence .presence-head, .north-pos) .north-star .who-box__heading {
-  color: var(--color-eyebrow-on-inverse);
+/* Over her yellow statement, so white (16 Dec), at every size. */
+.north-star .who-box__heading {
+  color: var(--color-eyebrow-over-accent);
 }
 
 :is(.mvp-presence .presence-head, .north-pos) .north-star__edit {
