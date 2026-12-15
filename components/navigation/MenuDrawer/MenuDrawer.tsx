@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { IconName } from "@/components/primitives/Icon";
 import { Icon } from "@/components/primitives/Icon";
 import { Logo } from "@/components/primitives/Logo";
+import { Disc } from "@/components/primitives/Disc";
 
 export interface MenuDrawerItem {
   id: string;
@@ -56,7 +57,8 @@ export function MenuDrawer({ id, label, closeLabel, items, currentId, shown, onC
                 aria-current={item.id === currentId ? "page" : undefined}
                 onClick={onPick}
               >
-                <Icon name={item.icon} size={20} />
+                {/* The same gradient disc as the desktop menu, at every size (15 Dec). */}
+                <Disc tone="primary" icon={item.icon} />
                 {item.label}
               </Link>
             </li>

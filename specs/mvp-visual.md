@@ -540,7 +540,7 @@ Beside the shared spec. What frames every signed-in page.
 | Area | What's in it | Components | Tokens |
 | --- | --- | --- | --- |
 | Menu bar | The menu button, the logo, her initials; it tucks away as she scrolls down and comes back as she scrolls up | MenuBar | `--color-device-screen`, 1px `--color-border-subtle` under it; 56px tall; menu button 48px round, hover `--color-surface-hover`; initials 32px round on `--color-surface-inverse`, 12px semibold display face, ringed when Profile is open |
-| Menu | A panel from the left over a dark scrim: the logo and ×, then the six pages | MenuDrawer | Scrim `--color-overlay`; panel up to 20rem (82% of the screen), `--color-surface-raised`, `--shadow-lg`; links 16px semibold, padding 12px, `--radius-sm`; the current page `--color-surface-hover` with a 3px `--color-focus` bar at its left |
+| Menu | A panel from the left over a dark scrim: the logo and ×, then the six pages | MenuDrawer | Scrim `--color-overlay`; panel up to 20rem (82% of the screen), `--color-surface-raised`, `--shadow-lg`; links 16px semibold, padding 12px, `--radius-sm`, each with its section's primary gradient Disc (40px), as the desktop menu (15 Dec); the current page `--color-surface-selected`, no bar |
 | Success bar | Flies in at the top after a save, with a tick and × | SuccessToast | `--color-toast-success-surface`, text `--color-toast-success-text`, `--radius-card`, `--shadow-lg`; 12px from the top, at most 28rem; text 14px |
 
 **Desktop**
