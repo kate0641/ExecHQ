@@ -6434,7 +6434,7 @@ ul.spark {
   line-height: var(--type-eyebrow-leading);
   letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--color-text-muted);
+  color: var(--color-text-label);
 }
 
 .baseline-list__heads-pair {
@@ -15450,7 +15450,7 @@ ul.letter-archive__list {
   font-weight: var(--type-eyebrow-weight);
   letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--color-text-secondary);
+  color: var(--color-text-label);
 }
 
 .efeed__list {
@@ -16109,7 +16109,7 @@ ul.letter-archive__list {
   font-weight: var(--type-eyebrow-weight);
   letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--color-text-secondary);
+  color: var(--color-text-label);
 }
 
 .ework__step.is-done .ework__step-title {
