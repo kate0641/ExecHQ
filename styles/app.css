@@ -16095,8 +16095,15 @@ ul.letter-archive__list {
 
 
 /* What she's pitching is the compact ActionCard (16 Dec); only its spacing is set here. */
+.ework__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-between-cards);
+  min-inline-size: 0;
+}
+
 .ework__from {
-  margin: 0 0 var(--space-sm);
+  margin: 0;
 }
 
 .ework-draft__for {

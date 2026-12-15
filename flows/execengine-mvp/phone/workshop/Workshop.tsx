@@ -479,26 +479,28 @@ export function Workshop() {
       </header>
 
       <div className={desk ? `ework__split${draft ? " has-draft" : ""}` : "ework__single"}>
+      {/* The opportunity's card and the builder share one column (on desktop, the left). */}
+      <div className="ework__col">
+      {opp ? (
+        // The opportunity she came from: the compact card, above the builder, not inside it (16 Dec).
+        <ActionCard
+          size="compact"
+          className="ework__from"
+          kind={(opp.pitch ? kindOf(opp.pitch).toLowerCase() : "pitch") as ActionCardKind}
+          title={opp.name}
+          details={opp.deadline ? [{ icon: "clock", text: opp.deadline }] : undefined}
+          secondary={
+            <button type="button" className="link" onClick={startFresh}>
+              {COPY.startFresh}
+            </button>
+          }
+        />
+      ) : null}
       <section className="ework__builder card" aria-labelledby="ework-builder" ref={builder}>
         {/* The page's headline already names it; the builder's heading is for screen readers. */}
         <h2 className="u-visually-hidden" id="ework-builder">
           {COPY.builder}
         </h2>
-        {opp ? (
-          // What she's pitching: the compact card, as Upcoming shows it (16 Dec).
-          <ActionCard
-            size="compact"
-            className="ework__from"
-            kind={(opp.pitch ? kindOf(opp.pitch).toLowerCase() : "pitch") as ActionCardKind}
-            title={opp.name}
-            details={opp.deadline ? [{ icon: "clock", text: opp.deadline }] : undefined}
-            secondary={
-              <button type="button" className="link" onClick={startFresh}>
-                {COPY.startFresh}
-              </button>
-            }
-          />
-        ) : null}
 
 
         {step(
@@ -567,6 +569,7 @@ export function Workshop() {
           COPY.shapeMissing
         )}
       </section>
+      </div>
 
       {desk ? (
         <aside className="ework__pane" aria-labelledby="ework-pane-heading">
