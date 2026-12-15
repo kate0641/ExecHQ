@@ -244,7 +244,7 @@ Stone also has 75 (#fbfaf7, the page) and 250 (#d7d4ce, borders). White is #ffff
 | Secondary button | `--color-action-secondary` | Blue 200, 300, 400 | Navy |
 | Danger button | `--color-danger` | Orange 700, 800, 900 | White |
 | A navy icon control on a light surface, such as the Save bookmark | `--color-action-strong` | Navy, unchanged on hover; saved fills it. On a dark picture (cover, logo, photo) it turns blue 100 (`--color-text-inverse`), and on a photo or art it takes `--shadow-icon-on-photo` | No fill |
-| The current page in the phone menu | `--color-surface-selected`, `--color-focus` | Blue 100 fill with a 3px navy bar on the left | — |
+| The current page in the phone menu | `--color-surface-selected` | Blue 100 fill. No bar on the left (left bars on selected things are retired, 15 Dec) | — |
 | The current tab in the desktop rail | `--color-surface-raised`, `--color-border`, `--shadow-sm` | White with the stone edge and a small shadow; the name semibold | — |
 | Her initials when on Profile | `--color-surface-inverse` | A navy ring | — |
 | A selected pill or chip | `--color-selected` | Navy | Blue 100 |

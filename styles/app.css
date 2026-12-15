@@ -6775,11 +6775,10 @@ ul.baseline-list__rows {
   outline-offset: calc(-1 * var(--border-width-medium));
 }
 
-/* The row whose detail is showing in the web pane: filled, with a bar at
-   its edge so it does not rest on the fill alone. */
+/* The row whose detail is showing in the web pane: the selected pale blue. No bar at its edge:
+   left bars on selected things are retired (15 Dec). */
 .settings-row[aria-current="true"] {
   background-color: var(--color-surface-selected);
-  box-shadow: inset var(--border-width-thick) 0 0 var(--color-surface-inverse);
 }
 
 /* On the light blue fill the muted grey falls short of 4.5:1, so the line under the name darkens one step. */
@@ -13620,7 +13619,6 @@ ul.letter-archive__list {
 
 .letter-archive__item[aria-current="true"] {
   background-color: var(--color-surface-selected);
-  box-shadow: inset var(--border-width-medium) 0 0 var(--color-accent);
 }
 
 .letter-archive__item:focus-visible {
@@ -14553,7 +14551,6 @@ ul.letter-archive__list {
 
 .lite-menu__link[aria-current="page"] {
   background-color: var(--color-surface-selected);
-  box-shadow: inset var(--border-width-thick) 0 0 var(--color-focus);
 }
 
 @media (prefers-reduced-motion: reduce) {
