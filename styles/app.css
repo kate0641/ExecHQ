@@ -20017,19 +20017,19 @@ ol.who-box__numbered {
   outline-offset: calc(var(--focus-ring-offset) * -1);
 }
 
-/* On a large card Save sits at the picture's top right, as in More details: a white circle with
-   the navy bookmark, so it holds on navy, a photo or cover art alike (15 Dec). */
+/* On a large card Save sits at the picture's top right: the bookmark alone, in yellow, the
+   picture's accent (15 Dec). On a photo or cover art it takes the soft dark halo, so it holds on
+   the picture's light patches. Saved fills it. */
 .action-card__save--picture {
   position: absolute;
   inset-block-start: var(--space-xs);
   inset-inline-end: var(--space-xs);
   margin: 0;
-  background-color: var(--color-surface-raised);
-  box-shadow: var(--shadow-sm);
+  color: var(--color-accent-on-inverse);
 }
 
-.action-card__save--picture:hover {
-  background-color: var(--color-surface-hover);
+.action-card__band:has(.feed-card__image--photo, .feed-card__image--cover) .action-card__save--picture {
+  filter: var(--shadow-icon-on-photo);
 }
 
 .action-card__save--picture:focus-visible {
