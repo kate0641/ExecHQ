@@ -282,7 +282,7 @@ Stone also has 75 (#fbfaf7, the page) and 250 (#d7d4ce, borders). White is #ffff
 | --- | --- | --- |
 | A feed card's picture before it has one, tinted by kind, with an icon in the matching ink | `--color-image-event`, `-podcast`, `-article`, `-read` (inks `-ink`) | Blue 200, blue 300, yellow 200, green 200. Inks navy, navy, yellow 800, green 800. |
 | The veil over a photo, so words on it hold | `--color-image-veil` | Blue 900 at 60% |
-| The horizon line | `--gradient-horizon`, 4px tall | Blue 200, orange 300 at 55%, yellow 200, left to right |
+| The horizon line | `--gradient-horizon`, 4px tall | Blue 200, orange 300 at 55%, yellow 200, left to right. Kept in the system for later; not used in the app for now (sheets and drawers no longer carry it). |
 | The dawn disc behind a navigation icon | `--gradient-tool-chip` | From the foot: yellow 200, orange 300, blue 200 |
 | The disc behind an icon that marks a kind of item, such as Awaiting Feedback (32px with a 20px icon) | `--gradient-icon-secondary` | From the foot: yellow 300, green 200, blue 300 |
 
@@ -622,7 +622,7 @@ Beside the Weekly check-in and Log specs. The two are the same chat; Log adds a 
 | Area | What's in it | Components | Tokens |
 | --- | --- | --- | --- |
 | Scrim | Darkens the page behind | Page markup | `--color-overlay` |
-| Sheet | Rises to 7% from the top of the screen, a grab strip and × at its top | ConciergePanel, CloseButton | `--color-surface`, top corners `--radius-xl`, `--shadow-lg`, the horizon line along its top |
+| Sheet | Rises to 7% from the top of the screen, a grab strip and × at its top | ConciergePanel, CloseButton | `--color-surface`, top corners `--radius-xl`, `--shadow-lg` |
 | What she's logging (Log only) | A small card: what it is and a detail line | Page markup | `--color-surface-raised`, 1px `--color-border`, `--radius-md`, padding 12px, 14px |
 | Conversation | The advisor's messages and hers; what she said before as a serif quote; her north star on a navy card | ChatMessage | Padding 16px / `--space-screen-side`; 28px between messages; her bubbles `--color-surface-inverse`, `--radius-lg`; the quote with a 2px `--color-border-strong` rule; north star card `--color-surface-inverse`, `--radius-card`, label `--color-accent-on-inverse` |
 | Answers | Tap-to-answer choices; the numbers in two columns; Skip at the right | QuickReplies, Input, Button | 16px above, 8px between choices; 12px between number fields |

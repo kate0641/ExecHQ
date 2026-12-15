@@ -5765,22 +5765,10 @@ ul.concierge-suggest {
   }
 }
 
-/* Drawers and sheets that rise from the foot: the horizon line along the top edge, so it reads as in
-   front of the page whatever the colors (navy on navy included). It is drawn in the top border, which
-   scrolled content never covers: content is clipped inside the border. Under it, one handle row: 24
-   tall, the bar centred, so the bar sits 10 below the line everywhere. Pop-ups (a modal in the middle
-   of the screen) have no horizon line (13 Dec). */
-.sheet__panel,
-.drawer__panel,
-.answer-drawer,
-.concierge-panel--sheet {
-  border-top: var(--horizon-line-height) solid transparent;
-  background-image: var(--gradient-horizon);
-  background-origin: border-box;
-  background-size: 100% var(--horizon-line-height);
-  background-position: top;
-  background-repeat: no-repeat;
-}
+/* Drawers and sheets that rise from the foot no longer carry the horizon line (15 Dec). It was made
+   to set a stone drawer apart from a white screen (and the reverse); the line stays in the design
+   system (--gradient-horizon, --horizon-line-height) for later, but nothing in the app uses it on
+   a sheet for now. */
 
 /* The drawer: up from the foot of the screen, with the page behind left alone. */
 .drawer {
