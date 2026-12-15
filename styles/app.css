@@ -14701,7 +14701,7 @@ ul.letter-archive__list {
 
 .north-agent__statement blockquote {
   margin: 0;
-  font-family: var(--font-body);
+  font-family: var(--font-serif);
   font-size: var(--text-md);
   line-height: var(--leading-normal);
 }
@@ -15062,8 +15062,8 @@ ul.letter-archive__list {
 
 .insight-card__quote blockquote {
   margin: 0;
-  /* Quotes are set in the body face, not the serif, for now (16 Dec). */
-  font-family: var(--font-body);
+  /* The Insight of the day keeps the serif; only a quote with a side line is set in Inter (16 Dec). */
+  font-family: var(--type-editorial-font);
   font-size: var(--type-editorial-size);
   font-weight: var(--type-editorial-weight);
   line-height: var(--type-editorial-leading);
@@ -17184,9 +17184,10 @@ ul.ewr-tiles {
   grid-row: 2;
 }
 
+/* Three across on the desktop (16 Dec; it was two). */
 .ehome-desk-moves {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-md);
   margin: 0;
   padding: 0;
