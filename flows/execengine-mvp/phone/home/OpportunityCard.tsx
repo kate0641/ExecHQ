@@ -176,7 +176,7 @@ export function OpportunityTakeover({ o, top, onClose }: { o: Opportunity | null
             <CloseButton className="ehome-sheet__close" label={C.closeDetails} onClick={onClose} />
           </div>
           <div className="ehome-takeover__body">
-            <div className="feed-card__media">
+            <div className="feed-card__media action-card--kind-pitch">
               {/* The card's own picture (cover, logo on navy, photo or stand-in), as on the card (15 Dec). */}
               <ActionCardPictureView
                 picture={{ tone: o.kind, photo, cover: coverOf(o), logo: hasLogo(o.id) ? (o.from ?? o.source) : undefined }}
