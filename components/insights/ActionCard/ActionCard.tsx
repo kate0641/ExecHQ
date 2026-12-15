@@ -168,7 +168,7 @@ export function ActionCard({
   const saveButton = shownSave ? (
     <button
       type="button"
-      className="action-card__save"
+      className={large ? "action-card__save action-card__save--picture" : "action-card__save"}
       title={shownSave.title}
       aria-label={shownSave.label}
       aria-pressed={shownSave.saved}
@@ -213,11 +213,12 @@ export function ActionCard({
               <Icon name={icon ?? KIND_ICON[kind]} size={48} />
             </span>
           )}
+          {saveButton}
         </div>
       ) : null}
       <div className="action-card__in">
         <ActionCardLabel kind={kind} label={label} notices={notices}>
-          {saveButton}
+          {large ? null : saveButton}
         </ActionCardLabel>
         <Heading className="action-card__title">{title}</Heading>
         {shownBody ? <p className="action-card__body">{shownBody}</p> : null}

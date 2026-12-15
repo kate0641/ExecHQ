@@ -20017,6 +20017,25 @@ ol.who-box__numbered {
   outline-offset: calc(var(--focus-ring-offset) * -1);
 }
 
+/* On a large card Save sits at the picture's top right, as in More details: a white circle with
+   the navy bookmark, so it holds on navy, a photo or cover art alike (15 Dec). */
+.action-card__save--picture {
+  position: absolute;
+  inset-block-start: var(--space-xs);
+  inset-inline-end: var(--space-xs);
+  margin: 0;
+  background-color: var(--color-surface-raised);
+  box-shadow: var(--shadow-sm);
+}
+
+.action-card__save--picture:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.action-card__save--picture:focus-visible {
+  outline-offset: var(--focus-ring-offset);
+}
+
 .action-card__title {
   margin: 0;
   font-family: var(--type-card-title-font);
