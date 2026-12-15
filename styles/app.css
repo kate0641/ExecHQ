@@ -19103,11 +19103,8 @@ body > .success-toast--fly {
   letter-spacing: var(--type-heading-tracking);
 }
 
-/* The Positioning Statement keeps to two faces: the statement in Libre, everything else in
-   Inter. */
-.desk-presence--mvp .north-star__role {
-  font-family: var(--font-body);
-}
+/* Her roles are the smaller headings, in Rethink like every heading (16 Dec: were Inter, on no role).
+   The statement stays in Libre. */
 
 /* Leadership Impact: hairline rows, not boxes inside the card. */
 .desk-presence--mvp .who-box__proof {
