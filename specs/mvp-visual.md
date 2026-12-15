@@ -359,9 +359,8 @@ A page's main start or continue button is pinned to the foot of the page, never 
 | Paragraphs | `--space-paragraph` | 12px |
 | Copy and the card under it | `--space-copy-card` | 16px |
 | A group's title and its card | `--space-group-title` | 12px |
-| Copy and the action under it | `--space-copy-action` | 20px |
 | Chips, file boxes, tiles and small links in a group | `--space-list-tight` | 8px |
-| Lines of words, bulleted or numbered | `--space-list-item` | 16px |
+| Lines of words, bulleted or numbered | `--space-list-item` | 16px, more than paragraphs (12) on purpose: list items are separate thoughts she scans (16 Dec) |
 | Items with a divider between them | `--space-divided-item` | 20px |
 | Groups in a drawer, and the space inside one | `--space-drawer-groups`, `--space-group-title` | 24px, 12px |
 

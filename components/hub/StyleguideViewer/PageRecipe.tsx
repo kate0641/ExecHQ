@@ -344,7 +344,7 @@ const RULES: { title: string; note: string; rules: Rule[] }[] = [
         rule: "Inside a card, three steps of space, each wider than the last: eyebrow to title 4px, title to copy 8px, copy to button 20px.",
         why: "The eyebrow and title read as one label, the copy belongs to them, and the button stands apart as the thing to do. Most cards take this; a card that needs otherwise is adjusted on its own.",
         from: "Home",
-        uses: ["--space-eyebrow-title", "--space-title-copy", "--space-copy-action"],
+        uses: ["--space-eyebrow-title", "--space-title-copy", "--space-before-actions"],
       },
       {
         rule: "Sections sit 32px apart; inside a section, heading, line and card sit 12px apart.",

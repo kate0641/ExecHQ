@@ -6333,7 +6333,7 @@ ul.concierge-suggest {
 }
 
 .account-card__try > .account-card__cta {
-  margin-top: var(--space-copy-action);
+  margin-top: var(--space-before-actions);
 }
 
 /* A card's own button sits right, in reach of the thumb (page recipe). */
@@ -8346,7 +8346,7 @@ ul.card-carousel__track {
 }
 
 .signals-page :is(.momentum__next, .presence-clean__try) > .btn {
-  margin-top: calc(var(--space-copy-action) - var(--space-xs));
+  margin-top: calc(var(--space-before-actions) - var(--space-xs));
 }
 
 .signals-page :is(.presence-clean__try > .btn, .presence-clean__add) {
@@ -16859,7 +16859,7 @@ ul.ewr-tiles {
    the card's padding under it when the two cards are drawn the same height. */
 .ewr__note-go {
   align-self: flex-end;
-  margin-block-start: calc(var(--space-copy-action) - var(--space-xs));
+  margin-block-start: calc(var(--space-before-actions) - var(--space-xs));
 }
 
 .ewr__note > .panel__body {
