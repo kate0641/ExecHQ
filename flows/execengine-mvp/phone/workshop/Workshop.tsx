@@ -15,6 +15,7 @@ import { Button } from "@/components/primitives/Button";
 import { Icon } from "@/components/primitives/Icon";
 import { OPPORTUNITIES, PITCH_BUILDER as B, PITCH_TARGETS, leadWith, pitchDraft, readNote, revise, type Opportunity, type PitchTarget } from "@/mock/desktop";
 import { RowLabel, type RowTag } from "../library/Library";
+import { ActionCard, type ActionCardKind } from "@/components/insights/ActionCard";
 import { FORMATS, KIND_DETAILS, KINDS, kindOf, targetOf, type Kind } from "./kinds";
 import { useDayBar } from "@/flows/execengine-mvp/phone/home/day-bar";
 import { markDrafted, notify, saveDraft, saveSteps, useHome, useHomeReady, type WorkshopSteps } from "@/flows/execengine-mvp/store";
@@ -228,7 +229,7 @@ export function Workshop() {
   }
   const noteDictation = useDictation(note, setNote, VOICE.note);
   const builder = useRef<HTMLElement>(null);
-  const opener = useRef<HTMLButtonElement>(null);
+  const waiting = useRef<HTMLDivElement>(null);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
   // It grows with what she types or says; emptied, after a revise, it shrinks back to a line.
@@ -595,18 +596,21 @@ export function Workshop() {
           <h2 className="ehome__section-title" id="ework-draft">
             {COPY.draftLabel(draft.version)}
           </h2>
-          <div className={`ework__waiting card kind--${kindOf(draft.target).toLowerCase()}`}>
-            {kindLabel(draft)}
-            <p className="ework__waiting-title">{draft.title}</p>
-            {draft.for ? <p className="ework-draft__for">{COPY.draftFor(draft.for)}</p> : null}
-            <Button variant="secondary" size="sm" className="ework__waiting-open" ref={opener} aria-label={COPY.openName(draft.title)} onClick={() => setOpen(true)}>
-              {COPY.open}
-            </Button>
+          {/* The compact action card, as Upcoming's (16 Dec; was its own card with a line down the left). */}
+          <div ref={waiting}>
+            <ActionCard
+              size="compact"
+              className="ework__waiting"
+              kind={kindOf(draft.target).toLowerCase() as ActionCardKind}
+              title={draft.title}
+              details={draft.for ? [{ icon: "calendar", text: COPY.draftFor(draft.for) }] : undefined}
+              action={{ label: COPY.open, name: COPY.openName(draft.title), onClick: () => setOpen(true), hasPopup: true }}
+            />
           </div>
         </section>
       ) : null}
 
-      <Sheet open={open && draft !== null && !desk} onClose={() => setOpen(false)} label={B.draftLabel} size="full" className="ework-draft ework--mvp" returnFocusTo={() => opener.current ?? builder.current}>
+      <Sheet open={open && draft !== null && !desk} onClose={() => setOpen(false)} label={B.draftLabel} size="full" className="ework-draft ework--mvp" returnFocusTo={() => waiting.current?.querySelector("button") ?? builder.current}>
         {draft ? (
           <>
             <div className="ehome-takeover__bar ework-draft__bar">

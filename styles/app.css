@@ -15846,21 +15846,6 @@ ul.letter-archive__list {
   display: none;
 }
 
-.ework__waiting {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-xs);
-  padding: var(--space-md);
-}
-
-.ework__waiting-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: var(--weight-semibold);
-}
-
 .ework-draft__bar {
   align-items: center;
   justify-content: space-between;
@@ -15952,16 +15937,7 @@ ul.letter-archive__list {
   inline-size: auto;
 }
 
-/* The draft waiting at the foot of the page, once she closes it: what it is and who it's for,
-   as in the draft itself, and Open at the bottom right. */
-.ework--mvp .ework__waiting .ework-draft__for {
-  margin: 0;
-}
-
-.ework--mvp .ework__waiting-open {
-  align-self: flex-end;
-}
-
+/* The draft waiting is the compact ActionCard (16 Dec); its own card styles are gone. */
 .ework--mvp .ework-draft__kept {
   flex-basis: 100%;
   text-align: end;
@@ -18955,25 +18931,6 @@ body > .success-toast--fly {
 }
 
 /* The Workshop, in step with Home and Insights. */
-/* The draft waiting on the page reads as a feed card: the kind's line down its left edge, the
-   padding counted from the line, the kind label with room of its own, and the title at the feed's
-   size. */
-.ework--mvp .ework__waiting {
-  gap: var(--space-title-copy);
-  padding: var(--space-card-padding);
-  padding-inline-start: calc(var(--space-card-padding) + var(--space-2xs));
-  box-shadow: inset var(--space-2xs) 0 0 var(--kind, transparent);
-}
-
-.ework--mvp .ework__waiting > .badge--kind {
-  margin-block-end: var(--space-2xs);
-}
-
-.ework--mvp .ework__waiting-title {
-  font-size: var(--text-xl);
-  line-height: var(--leading-snug);
-}
-
 /* The open draft: Your draft and its kind on one line at the top, not stacked; the close button
    at the right. */
 .ework--mvp .ework-draft__bar {

@@ -9,6 +9,7 @@ export type ActionCardKind =
   | "pitch"
   | "post"
   | "attend"
+  | "press"
   | "check-in"
   | "signals"
   | "deadline"
@@ -94,6 +95,7 @@ const KIND_NAME: Record<ActionCardKind, string> = {
   pitch: "Pitch",
   post: "Post",
   attend: "Attend",
+  press: "Press",
   "check-in": "Weekly check-in",
   signals: "Signal Picture",
   deadline: "Deadline coming up",
@@ -107,6 +109,7 @@ const KIND_ICON: Record<ActionCardKind, IconName> = {
   pitch: "calendar",
   post: "pencil",
   attend: "calendar",
+  press: "document",
   "check-in": "message",
   signals: "trend-up",
   deadline: "clock",
@@ -118,7 +121,7 @@ const KIND_ICON: Record<ActionCardKind, IconName> = {
 /** The content types, as Insights sorts them. Only these carry the kind's dot on the label row;
  *  ExecEngine's own moves (check-in, Signal Picture, week in review…) keep their band color but no
  *  dot, so the dot only ever means a content type. */
-const CONTENT_KINDS: ReadonlySet<ActionCardKind> = new Set(["read", "pitch", "post", "attend"]);
+const CONTENT_KINDS: ReadonlySet<ActionCardKind> = new Set(["read", "pitch", "post", "attend", "press"]);
 
 const MATCH_LABEL: Record<ActionCardMatch, string> = {
   strong: "Strong match",
