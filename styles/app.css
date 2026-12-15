@@ -18227,8 +18227,8 @@ body > .success-toast--fly {
   order: -1;
 }
 
-/* On the phone and tablet the map belongs to the intro only: on the two question screens she has
-   already seen it, so the navy keeps just the headline and its line, and the questions sit higher. */
+/* The trail animates the same way at every size. On the phone and tablet it shows on the intro
+   only, to save room above the questions; the web keeps it on every step (15 Dec). */
 :is([data-viewport="mobile"], [data-viewport="tablet"]) .guide--wide:is(.north--now, .north--go) .trail-map {
   display: none;
 }
@@ -18314,18 +18314,11 @@ body > .success-toast--fly {
   }
 }
 
-/* The steps on the trail, web only (14 Dec): as she moves through the screens, the way she has come
+/* The steps on the trail (14 Dec; every size from 15 Dec): as she moves through the screens, the way she has come
    turns solid and each stop she reaches fills white, like the step bars above; the way ahead stays
    dotted, and the end is an open circle until she has answered, when the star grows there. The
-   phone and tablet keep the map as it was: it shows on the intro only. */
-.trail-map__walked,
-.trail-map__stop,
-.trail-map__end {
-  display: none;
-}
-
-[data-viewport="web"] .trail-map:not(:where([data-viewport="mobile"] *)) .trail-map__walked {
-  display: inline;
+   same on every size. */
+.trail-map .trail-map__walked {
   fill: none;
   stroke: var(--color-text-inverse);
   stroke-width: var(--border-width-thick);
@@ -18335,40 +18328,74 @@ body > .success-toast--fly {
   transition: stroke-dashoffset 900ms cubic-bezier(0.45, 0, 0.3, 1);
 }
 
-[data-viewport="web"] .trail-map:not(:where([data-viewport="mobile"] *)) :is(.trail-map__stop, .trail-map__end) {
-  display: inline;
+.trail-map :is(.trail-map__stop, .trail-map__end) {
   fill: var(--color-surface-inverse);
   stroke: var(--color-text-inverse);
   stroke-width: var(--border-width-thick);
   transition: fill 300ms ease 700ms;
 }
 
-[data-viewport="web"] .trail-map:not(:where([data-viewport="mobile"] *)) .trail-map__stop--reached {
-  fill: var(--color-text-inverse);
+/* A stop she has reached turns yellow, with a thin navy ring so the white line stops short of it
+   rather than running into the dot (15 Dec). */
+.trail-map .trail-map__stop--reached {
+  fill: var(--color-map-dot);
+  stroke: var(--color-surface-inverse);
+  stroke-width: 2;
+}
+
+/* The finish radiates: a warm glow behind the star, shown only once she's done. */
+.trail-map__glow {
+  display: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.trail-map__glow-core {
+  stop-color: var(--color-map-dot);
+  stop-opacity: 0.55;
+}
+
+.trail-map__glow-edge {
+  stop-color: var(--color-map-dot);
+  stop-opacity: 0;
+}
+
+.trail-map--done .trail-map__glow {
+  display: inline;
 }
 
 /* The star waits for the end: hidden until she's done, then it grows out over the open circle. */
-[data-viewport="web"] .trail-map:not(.trail-map--done):not(:where([data-viewport="mobile"] *)) :is(.trail-map__goal, .trail-map__pulse--end) {
+.trail-map:not(.trail-map--done) :is(.trail-map__goal, .trail-map__pulse--end) {
   visibility: hidden;
 }
 
-[data-viewport="web"] .trail-map--done:not(:where([data-viewport="mobile"] *)) .trail-map__end {
+.trail-map--done .trail-map__end {
   display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Each screen walks on from where the last one stopped. */
-  [data-viewport="web"] .trail-map:not(:where([data-viewport="mobile"] *)) .trail-map__walked {
+  .trail-map .trail-map__walked {
     animation: trail-map-walk 900ms cubic-bezier(0.45, 0, 0.3, 1) 500ms both;
   }
 
-  [data-viewport="web"] .trail-map--done:not(:where([data-viewport="mobile"] *)) .trail-map__goal {
+  .trail-map--done .trail-map__goal {
     animation: trail-map-grow 480ms cubic-bezier(0.3, 1.6, 0.5, 1) 700ms both;
   }
 
-  [data-viewport="web"] .trail-map--done:not(:where([data-viewport="mobile"] *)) .trail-map__goal .icon {
+  .trail-map--done .trail-map__goal .icon {
     animation: trail-map-spin 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 950ms both;
   }
+
+  .trail-map--done .trail-map__glow {
+    animation: trail-map-glow 1600ms ease-in-out 1100ms infinite alternate both;
+  }
+}
+
+@keyframes trail-map-glow {
+  0% { opacity: 0; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 0.55; transform: scale(0.9); }
 }
 
 @keyframes trail-map-walk {

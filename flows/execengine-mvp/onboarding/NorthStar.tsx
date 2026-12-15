@@ -140,6 +140,8 @@ const TRAIL_PATH = "M7.5 70 C36 80 46 22 94 26 S138 80 178 64 S222 10 272 16";
 const TRAIL_START = { x: 7.5, y: 70 };
 // The goal's circle (32) ends flush with the map's right edge.
 const TRAIL_END = { x: 272, y: 16 };
+// The line starts this far under the pin's point, so it neither meets nor tucks under the pin (15 Dec).
+const TRAIL_START_GAP = 6;
 
 /** The most the map is drawn up: the phone's column (345 across 288). On a wider column the trail
  *  stretches sideways instead, so the pin, the star and the dots keep the phone's size beside the
@@ -167,8 +169,11 @@ function stretchTrail(width: number) {
     const v = Number(num);
     return String(round(n++ % 2 === 0 ? spanX(v) : spanY(v)));
   });
+  // The drawn line: the same trail, its first point dropped just under the pin.
+  const line = d.replace(/^M(-?[\d.]+) (-?[\d.]+)/, (_, x, y) => `M${x} ${round(Number(y) + TRAIL_START_GAP)}`);
   return {
     d,
+    line,
     height: round(TRAIL_H * up),
     start: { x: TRAIL_START.x, y: spanY(TRAIL_START.y) },
     end: { x: spanX(TRAIL_END.x), y: spanY(TRAIL_END.y) },
@@ -181,7 +186,7 @@ function TrailMap({ stage, done = false }: { stage: Stage; done?: boolean }) {
   const mask = `trail-map-${useId().replace(/:/g, "")}`;
   const ref = useRef<SVGSVGElement>(null);
   const walked = useRef<SVGPathElement>(null);
-  // How far along the trail each stop sits, as a share of its length: the web fills the trail
+  // How far along the trail each stop sits, as a share of its length: the map fills the trail
   // solid up to her stop (14 Dec).
   const [stops, setStops] = useState<[number, number]>([0.33, 0.66]);
   const [drawn, setDrawn] = useState(TRAIL_W);
@@ -197,7 +202,7 @@ function TrailMap({ stage, done = false }: { stage: Stage; done?: boolean }) {
     watch.observe(svg);
     return () => watch.disconnect();
   }, []);
-  const { d, height, start, end } = stretchTrail(drawn);
+  const { d, line, height, start, end } = stretchTrail(drawn);
   // The stops are the trail's two turning points: the crest and the far side of the dip.
   const pairs = (d.match(/-?\d+(\.\d+)?/g) ?? []).map(Number);
   const stopAt = (k: number) => ({ x: pairs[k * 2], y: pairs[k * 2 + 1] });
@@ -233,12 +238,16 @@ function TrailMap({ stage, done = false }: { stage: Stage; done?: boolean }) {
     >
       <defs>
         <mask id={mask} maskUnits="userSpaceOnUse" x={0} y={0} width={drawn} height={height}>
-          <path className="trail-map__reveal" d={d} pathLength={1} />
+          <path className="trail-map__reveal" d={line} pathLength={1} />
         </mask>
+        <radialGradient id={`${mask}-glow`}>
+          <stop className="trail-map__glow-core" offset="0" />
+          <stop className="trail-map__glow-edge" offset="1" />
+        </radialGradient>
       </defs>
-      <path className="trail-map__trail" d={d} mask={`url(#${mask})`} />
-      {/* The way she has come: solid, up to her stop (web only; hidden elsewhere). */}
-      <path ref={walked} className="trail-map__walked" d={d} pathLength={1} />
+      <path className="trail-map__trail" d={line} mask={`url(#${mask})`} />
+      {/* The way she has come: solid, up to her stop (every size). */}
+      <path ref={walked} className="trail-map__walked" d={line} pathLength={1} />
       <circle
         className={`trail-map__stop${stage !== "intro" ? " trail-map__stop--reached" : ""}`}
         cx={stopA.x}
@@ -259,6 +268,8 @@ function TrailMap({ stage, done = false }: { stage: Stage; done?: boolean }) {
       <g className="trail-map__pin" transform={`translate(${start.x - 12} ${start.y - 21})`}>
         <Icon name="pin" size={24} />
       </g>
+      {/* When she's done the star radiates: a warm glow breathing behind it (15 Dec). */}
+      <circle className="trail-map__glow" cx={end.x} cy={end.y} r={34} fill={`url(#${mask}-glow)`} />
       <circle className="trail-map__pulse trail-map__pulse--end" cx={end.x} cy={end.y} r={8} />
       {/* Where she is going: the star in the secondary Disc, centred on the trail's end. */}
       <foreignObject className="trail-map__goal" x={end.x - 16} y={end.y - 16} width={32} height={32}>
