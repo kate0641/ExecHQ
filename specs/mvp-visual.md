@@ -363,7 +363,7 @@ A page's main start or continue button is pinned to the foot of the page, never 
 | Chips, file boxes, tiles and small links in a group | `--space-list-tight` | 8px |
 | Lines of words, bulleted or numbered | `--space-list-item` | 16px |
 | Items with a divider between them | `--space-divided-item` | 20px |
-| Groups in a drawer, and the space inside one | `--space-drawer-groups`, `--space-drawer-inner` | 24px, 12px |
+| Groups in a drawer, and the space inside one | `--space-drawer-groups`, `--space-group-title` | 24px, 12px |
 
 **Pills and numbered steps.** A pill is 36px tall with 8px above and below and 16px each side; pills sit 8px apart across and down. A numbered circle is 28px with a 16px numeral and 16px to its text; numbered items are 16px apart. The large action card's picture band is 144px tall.
 
@@ -584,7 +584,7 @@ Beside the Onboarding spec. No header. From Account on, every screen is the step
 | Account | Google and Apple, a note, "or", email, invite code (a wrong code shows as the field's own error, as the email does); Continue pinned to the foot | ProviderButtons, AccountPicker, Input, PinnedFoot, StepActions | 24px between parts; the pinned foot fades from `--color-surface` |
 | Check your email | A pop-up over Account: ×, kicker, title, line, why, six code boxes, send again, Continue | Sheet (modal), CloseButton, CodeField | `--color-surface`, `--radius-xl`, `--shadow-lg`, padding 32px top, 24px sides; title 28px bold |
 | Introduction | The whole page on navy: kicker, title, the trail map, line, four lines on what it gives (each with an icon in a disc), Next at the right | Disc, StepActions | `--color-surface-inverse`; 24px above Next |
-| Where you are now, Where do you want to go | The dark head (its map hidden on phone and tablet), then the questions. Now: her role with voice, and the resume callout. Go: a field, chips, Show more beside "I can't decide". Previous and Next under them. | Input, MicButton, FillFromFile, ChipGroup, Button, StepActions (small) | 24px between questions; `--space-between-pills` (8px) between chips |
+| Where you are now, Where do you want to go | The dark head (its map hidden on phone and tablet), then the questions. Now: her role with voice, and the resume callout. Go: a field, chips, Show more beside "I can't decide". Previous and Next under them. | Input, MicButton, FillFromFile, ChipGroup, Button, StepActions (small) | 24px between questions; `--space-list-tight` (8px) between chips |
 | Go deeper | A chat that rises from near the top, then fills the screen once she's talking | ConciergePanel, ChatMessage, QuickReplies, ChatComposer |  |
 | Building it | A navy pop-up with a star and a line, over a darkened screen | Sheet (modal), Disc | `--color-surface-inverse`; padding 32px / 16px; title 18px semibold; scrim `--color-overlay` |
 | Her statement | Her Positioning Statement card, then What it does, then Rework and Ready to Go (which goes to Home). Rework opens a pop-up with a field and voice. | StatementCard, Sheet (modal), Input, MicButton, StepActions | Card `--color-surface-inverse`, `--radius-card`, padding 24px / 16px; statement `--type-editorial-*` (22px); What it does label `--type-eyebrow-*` in `--color-callout-label`, body `--type-body-sm-*` |

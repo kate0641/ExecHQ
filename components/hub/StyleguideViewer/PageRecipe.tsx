@@ -188,7 +188,7 @@ const RULES: { title: string; note: string; rules: Rule[] }[] = [
         rule: "The title inside a list card (What to do next, What next?) is a card title: sentence case, Inter semibold, 16px, dark, 20px above the list.",
         why: "It is the title for every item in the card, not the first, so it sits further from the list than an item's title does from its own line.",
         from: "Onboarding",
-        uses: ["--type-card-title-*", "--space-card-title"],
+        uses: ["--type-card-title-*", "--space-divided-item"],
       },
       {
         rule: "A group title sits 12px above its group, more than a line of body copy leaves; a card title 20px. A form field's label, and a question over its answers, sit 12px above them too. Bullets sit 16px apart, a step more than paragraphs. Items split by hairlines get 20px either side of the line.",
@@ -229,7 +229,7 @@ const RULES: { title: string; note: string; rules: Rule[] }[] = [
         rule: "Numbers in circles are one style everywhere: a 16px numeral in a 28px navy circle, the copy starting 16px past it, and 16px between items.",
         why: "The smallest circle that still holds the numeral comfortably. Larger circles outweighed the copy beside them; smaller numerals were hard to read.",
         from: "Onboarding",
-        uses: ["--number-circle-size", "--number-circle-numeral", "--number-circle-gap", "--number-list-gap"],
+        uses: ["--number-circle-size", "--number-circle-numeral", "--space-list-item"],
       },
       {
         rule: "No line of copy leaves one word alone on its last line, and no line ends on a single word after a comma: that word drops to the next line.",

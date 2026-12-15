@@ -5355,7 +5355,7 @@ ul.concierge-suggest {
 .quick-replies {
   display: flex;
   flex-wrap: nowrap;
-  gap: var(--space-between-pills);
+  gap: var(--space-list-tight);
   margin: 0 calc(-1 * var(--space-sm));
   padding: var(--space-3xs) 0;
   list-style: none;
@@ -5568,7 +5568,7 @@ ul.concierge-suggest {
 .chip-group__options {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-between-pills);
+  gap: var(--space-list-tight);
 }
 
 .chip-group--equal .chip-group__options {
@@ -5767,7 +5767,7 @@ ul.concierge-suggest {
 .next-steps {
   display: flex;
   flex-direction: column;
-  gap: var(--space-card-title);
+  gap: var(--space-divided-item);
   /* The header band runs to the card's edge, so it is clipped to its corners. */
   overflow: hidden;
 }
@@ -13974,7 +13974,7 @@ ul.letter-archive__list {
   flex-direction: column;
   align-items: stretch;
   flex-wrap: nowrap;
-  gap: var(--space-drawer-inner);
+  gap: var(--space-group-title);
 }
 
 .sheet-actions__out {
@@ -14094,7 +14094,7 @@ ul.letter-archive__list {
 }
 
 .lite-account > .field + p {
-  margin-top: calc(var(--space-drawer-inner) - var(--space-drawer-groups));
+  margin-top: calc(var(--space-group-title) - var(--space-drawer-groups));
 }
 
 /* A sheet as a modal: a card in the middle of the screen, over the page,
@@ -14339,7 +14339,7 @@ ul.letter-archive__list {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: var(--space-between-pills);
+  gap: var(--space-list-tight);
   min-width: 0;
   margin: 0;
   padding: 0;

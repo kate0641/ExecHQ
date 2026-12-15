@@ -485,8 +485,6 @@
 
   --number-circle-size: calc(var(--space-lg) + var(--space-2xs)); /* 28px */
   --number-circle-numeral: var(--text-md);                       /* 16px */
-  --number-circle-gap: var(--space-md);                          /* 16px */
-  --number-list-gap: var(--space-md);                            /* 16px between items */
   --number-circle-fill: var(--color-accent-on-inverse);
   --number-circle-ink: var(--brand-blue-800);
 
@@ -503,7 +501,6 @@
   --space-title-copy: var(--space-xs);     /* a title to the copy under it */
   --space-copy-card: var(--space-md);      /* 16px */
   --space-group-title: var(--space-sm);     /* 12px */
-  --space-card-title: var(--space-md-lg);   /* 20px */
   --space-list-tight: var(--space-xs);      /* 8px: chips, file boxes, tiles, small links in a group */
   --space-list-item: var(--space-md);       /* 16px: lines of words, bulleted or numbered */
   --space-divided-item: var(--space-md-lg); /* 20px */
@@ -512,11 +509,9 @@
   --space-before-actions: var(--space-lg);  /* 24px: pop-ups and cards */
   --space-before-page-actions: var(--space-2xl);  /* 48px: a page's own buttons; 24 is for pop-ups and cards (13 Dec) */
   --space-drawer-groups: var(--space-lg);  /* 24px */
-  --space-drawer-inner: var(--space-sm);   /* 12px */
   --pill-height: 2.25rem;                        /* 36px */
   --pill-padding-block: var(--space-xs);         /* 8px */
   --pill-padding-inline: var(--space-md);        /* 16px */
-  --space-between-pills: var(--space-xs);        /* 8px, across and down */
   --color-selected: var(--brand-blue-800);
   --color-text-on-selected: var(--brand-blue-100);
   --icon-button-size: var(--button-target);      /* 44px, round */
