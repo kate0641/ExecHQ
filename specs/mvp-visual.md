@@ -388,12 +388,14 @@ A page's main start or continue button is pinned to the foot of the page, never 
 | `--shadow-sm` | 0 1px 3px at 8%, with 0 1px 2px at 4% | Small raised pieces: a switch's knob, a selected tab, the current tab in the desktop rail |
 | `--shadow-md` | 0 4px 12px at 10%, with 0 1px 3px at 6% | The draft editor, a chart's tip. Never a card resting on the page (16 Dec) |
 | `--shadow-lg` | 0 12px 32px at 14%, with 0 2px 8px at 6% | Anything that comes forward: every pop-up and sheet over a dimmed screen, the phone's menu, the advisor's check-in, the green success bar, the sign-in email notification (16 Dec) |
+| `--shadow-rail-edge` | 6px 0 16px, pulled in 12px, at 20% | The desktop side menu's right edge: fixed navigation the page scrolls past (16 Dec) |
 | `--shadow-panel` | 8px 0 40px at 18% | A panel sliding in from the side |
 | `--shadow-icon-on-photo` | Two soft dark halos | A light icon set straight on a photo |
 
 **When to use a shadow (16 Dec): by what's behind it.**
 - **None** for cards resting on the page: they use their outline.
 - **Small** (`--shadow-xs`, `--shadow-sm`) to lift one thing on the page: a hover, the current item, a chosen option.
+- **Edge** (`--shadow-rail-edge`) for fixed navigation the page scrolls past: the desktop side menu. The phone and tablet top bar scrolls away with the page, so it has none.
 - **Medium** (`--shadow-md`) for the few raised pieces listed above: the draft editor, a chart's tip.
 - **Large** (`--shadow-lg`) for anything that comes forward: every pop-up, sheet and the phone's menu over a dimmed screen (the dim and the shadow go together), and what floats over the page with nothing behind it: the success bar, the sign-in email notification.
 
@@ -566,7 +568,7 @@ Beside the shared spec. What frames every signed-in page.
 | --- | --- | --- | --- |
 | Page | A rail and a main panel, at most 92rem wide, centred | Page markup | Rail 17rem, then the panel; 48px between them; outer padding 32px top, 24px sides |
 | Top bar | The large logo at the left, her initials at the right, across both columns | Logo | 1px `--color-border` under it; initials 40px, 14px |
-| Rail | The six pages as tabs, each with an icon in a disc and a line under its name; stays in view; a button at its foot closes it to icons only | LibraryTabs (vertical), Disc | 1px `--color-border` at its right, no shadow; tabs `--radius-md`, names 15px, lines 12px in `--color-text-secondary`; the chosen tab `--color-surface-raised`, `--shadow-sm`. Closed, the names become tooltips on `--color-surface-inverse`. |
+| Rail | The six pages as tabs, each with an icon in a disc and a line under its name; stays in view; a button at its foot closes it to icons only | LibraryTabs (vertical), Disc | 1px `--color-border` and `--shadow-rail-edge` at its right; tabs `--radius-md`, names 15px, lines 12px in `--color-text-secondary`; the chosen tab `--color-surface-raised`, `--shadow-sm`. Closed, the names become tooltips on `--color-surface-inverse`. |
 | Success bar | As on the phone, fixed 16px from the top of the window | SuccessToast | As phone |
 
 ### Onboarding
