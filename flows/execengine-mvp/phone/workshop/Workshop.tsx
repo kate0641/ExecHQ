@@ -489,7 +489,7 @@ export function Workshop() {
           <ActionCard
             size="compact"
             className="ework__from"
-            kind="pitch"
+            kind={(opp.pitch ? kindOf(opp.pitch).toLowerCase() : "pitch") as ActionCardKind}
             label={COPY.pitching}
             title={opp.name}
             details={opp.deadline ? [{ icon: "clock", text: opp.deadline }] : undefined}
