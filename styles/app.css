@@ -16491,14 +16491,15 @@ ul.epres__file-links {
   place-items: center;
   justify-self: end;
   margin-inline-end: var(--space-xs);
-  width: var(--space-xl);
-  height: var(--space-xl);
+  /* 40 at every size, the size of the menu's discs (16 Dec). */
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: var(--radius-pill);
   background-color: var(--color-surface-inverse);
   /* Yellow initials, so her profile stands out (16 Dec). */
   color: var(--color-headline-on-inverse);
   font-family: var(--font-display);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   letter-spacing: 0.02em;
   text-decoration: none;
@@ -17163,13 +17164,9 @@ ul.ewr-tiles {
   translate: 0 0.175rem;
 }
 
-/* Her initials, one step up on the desktop: 40, the size of the menu's section discs (32 on the
-   phone), with the type one step up to match. */
+/* Her initials on the desktop sit at the bar's end. 40 and type one step up, as on every size. */
 .mvp-desk__me {
   margin: 0 0 0 auto;
-  width: 2.5rem;
-  height: 2.5rem;
-  font-size: var(--text-sm);
 }
 
 /* The rail still runs down the window, its edge with it, less the top bar above it. */

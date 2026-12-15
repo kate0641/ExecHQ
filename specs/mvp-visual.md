@@ -41,7 +41,7 @@ These show up in several specs. Each applies wherever the spec describes the thi
 | Area | The spec says | The build (follow this) |
 | --- | --- | --- |
 | Rail open/close button (§3, §4.1) | At the left of the desktop top bar, before the logo | In the desktop top bar, just right of the logo, its icon's bottom on the logo's baseline (16 Dec) (15 Dec; it had moved to the foot of the rail). Her initials stay at the right. Its names (“Close the menu” / “Open the menu”) and aria-expanded are unchanged. |
-| Desktop top bar sizes | Not described | The logo at its extra-large size (36px); the initials circle 40px. |
+| Desktop top bar sizes | Not described | The logo at its extra-large size (36px); the initials circle 40px, the same on phone and tablet (16 Dec), yellow initials on navy. |
 | Page headers on the phone and tablet | Not described | Every page in the main menu except Home opens with the navy header band: the page title in `--color-accent-on-inverse` and its lead in `--color-text-inverse`. On the tablet the band runs to the screen's edges, as on the phone. Content Library now has it too. |
 
 ### Onboarding
@@ -215,7 +215,7 @@ Stone also has 75 (#fbfaf7, the page) and 250 (#d7d4ce, borders). White is #ffff
 | Selected: where you are, or the item open | `--color-surface-selected` | Blue 100. Never a thick left edge with it. |
 | The light-blue band at the head of a white card: the Panel band head, the check-in read-back strip, Presence's past-weeks pager, the admin's Still filling in band | `--color-surface-band` | Blue 200 |
 | A small note that something moved (the spark note), with a white 2px halo | `--color-surface-note`, `--color-halo` | Green 200, white |
-| Dark surfaces: the top of Home, the login page | `--color-surface-inverse` (hover `-inverse-hover`, deepest `-inverse-deep`) | Navy (blue 800), hover blue 700, deepest blue 900 |
+| Dark surfaces: the top of Home, the login page | `--color-surface-inverse` (hover `-inverse-hover`, deepest `-inverse-deep`) | Navy (blue 800), hover blue 900 (one shade darker, 16 Dec), deepest blue 900 |
 | Quiet fills, such as a grey chip | `--color-surface-quiet` (hover `-quiet-hover`) | Stone 200, hover stone 250 |
 | Disabled: off, never tappable | `--color-surface-disabled` | Stone 200 |
 | Her own things (Core Strengths and the rest) | `--color-surface-her-band`, text `--color-text-on-her-band`, edge `--color-border-her-band` | Green 200, text green 800, edge green 400 |
@@ -391,6 +391,8 @@ A page's main start or continue button is pinned to the foot of the page, never 
 | `--shadow-rail-edge` | 6px 0 16px, pulled in 12px, at 20% | The desktop side menu's right edge: fixed navigation the page scrolls past (16 Dec) |
 | `--shadow-panel` | 8px 0 40px at 18% | A panel sliding in from the side |
 | `--shadow-icon-on-photo` | Two soft dark halos | A light icon set straight on a photo |
+
+**Hover (16 Dec): one shade darker than what it sits on.** White goes stone (`--color-surface-hover`); the pale blue band goes Blue 300; a coloured button goes to its darker shade; navy goes Blue 900 and green Green 800. Selected content is pale blue (`--color-surface-selected`); the current page in the nav is white with an outline and the small shadow. Text links don't fill: their underline thickens. An icon-only button draws its hover as a 32px circle centred in its tap area.
 
 **When to use a shadow (16 Dec): by what's behind it.**
 - **None** for cards resting on the page: they use their outline.

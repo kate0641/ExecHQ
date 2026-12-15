@@ -91,7 +91,7 @@
      column. Never a card, panel or callout background; light-blue panels on stone are retired. */
   --color-accent-subtle: var(--brand-blue-100);
   --color-surface-inverse: var(--brand-blue-800);
-  --color-surface-inverse-hover: var(--brand-blue-700);
+  --color-surface-inverse-hover: var(--brand-blue-900);  /* one shade darker than navy (16 Dec) */
   --color-surface-inverse-deep: var(--brand-blue-900);
   --color-surface-progress: var(--brand-green-800);
   --color-surface-note: var(--brand-green-200);
