@@ -16119,12 +16119,8 @@ ul.letter-archive__list {
   color: var(--color-text-label);
 }
 
-.ework__step.is-done .ework__step-title {
-  font-size: var(--text-md);
-}
-
+/* Every step's title is Card title 18, open, done or ahead (16 Dec; done and ahead were 16). */
 .ework__step.is-ahead .ework__step-title {
-  font-size: var(--text-md);
   color: var(--color-text-secondary);
 }
 
