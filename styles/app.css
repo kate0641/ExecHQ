@@ -15660,7 +15660,7 @@ ul.letter-archive__list {
 
 /* On the tablet the page's sides are 24, not the phone's 16: the band reaches both edges, and its
    words keep in line with the page under it (14 Dec). */
-[data-viewport="tablet"] :is(.efeed--mvp:not(.ehome--desk) .ehome__head, .ework--mvp:not(.ehome--desk) > .ehome__head, .elib--mvp:not(.ehome--desk) > .ehome__head, .mvp-presence .presence-head > h1) {
+[data-viewport="tablet"] :is(.efeed--mvp:not(.ehome--desk) .ehome__head, .ework--mvp:not(.ehome--desk) > .ehome__head, .elib--mvp:not(.ehome--desk) > .ehome__head, .mvp-presence .presence-head > h1, .ehome--glow .ehome__lead) {
   margin-inline: calc(var(--space-lg) * -1);
   padding-inline: var(--space-lg);
 }
