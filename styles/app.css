@@ -73,6 +73,13 @@ hr {
   border-radius: var(--radius-xs);
 }
 
+/* A heading or line that takes focus only so a screen reader starts there when a sheet or step
+   opens (tabindex -1, never in the tab order) is not something she can act on, so it shows no
+   ring: it read as a boxed label. Every control keeps its ring (15 Dec). */
+:is(h1, h2, h3, h4, h5, h6, p)[tabindex="-1"]:focus {
+  outline: none;
+}
+
 /* Elements on an inverse surface need the inverse ring to keep 3:1. */
 .u-on-inverse :focus-visible {
   outline-color: var(--color-focus-inverse);
