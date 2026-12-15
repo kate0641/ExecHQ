@@ -78,9 +78,12 @@ export function DesktopFrame() {
 
   return (
     <div className={["playbook-page playbook-page--c2 playbook-page--rail playbook-page--desk mvp-desk", railOpen ? null : "is-rail-closed"].filter(Boolean).join(" ")}>
-      {/* The top bar: the button that opens and closes the menu, then the logo, at the left; her
+      {/* The top bar: the logo, then the button that opens and closes the menu, at the left; her
           initials at the right. The button sits at the top, where most apps put it (15 Dec). */}
       <header className="mvp-desk__bar">
+        <h1 className="mvp-desk__logo" id={TITLE_ID} tabIndex={-1}>
+          <Logo size="xl" />
+        </h1>
         <button
           type="button"
           className="desk-rail__toggle mvp-desk__rail-toggle"
@@ -91,9 +94,6 @@ export function DesktopFrame() {
           <Icon name="sidebar" size={20} />
           <span className="u-visually-hidden">{railOpen ? DESKTOP_COPY.closeRail : DESKTOP_COPY.openRail}</span>
         </button>
-        <h1 className="mvp-desk__logo" id={TITLE_ID} tabIndex={-1}>
-          <Logo size="xl" />
-        </h1>
         {/* Profile is her initials at the top right, as on the phone. */}
         <Link href={sectionHref("profile")} className="lite-bar__me mvp-desk__me" aria-label={ME} aria-current={section.id === "profile" ? "page" : undefined}>
           <span aria-hidden="true">{initials(loop.account.name, loop.account.lastName)}</span>

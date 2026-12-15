@@ -17087,11 +17087,10 @@ ul.ewr-tiles {
   margin: 0;
 }
 
-/* The menu's open and close button, in the top bar before the logo, centred over the section
-   icons below it (the tab's border and padding, less half the difference between the button and
-   the icon disc) (15 Dec; it was at the foot of the menu). */
+/* The menu's open and close button, in the top bar just right of the logo (15 Dec; it was at the
+   foot of the menu). */
 .mvp-desk__bar > .mvp-desk__rail-toggle {
-  margin-inline-start: calc(var(--border-width-thin) + var(--space-xs) - (var(--button-target) - 2.5rem) / 2);
+  margin-inline-start: var(--space-xs);
 }
 
 /* Her initials, one step up on the desktop: 40, the size of the menu's section discs (32 on the
