@@ -6,7 +6,6 @@
   "GuidePage": ["hover", "focus", "active", "disabled", "long text"],
   "Input": ["long text"],
   "MicButton": ["hover", "focus", "active", "loading", "error"],
-  "Notice": ["long text"],
   "Panel": ["long text"],
   "QuickReplies": ["hover", "focus", "active", "disabled", "filled", "long text"],
   "Sheet": ["long text"],
