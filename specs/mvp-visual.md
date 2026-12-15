@@ -311,7 +311,8 @@ The Continue with Google button alone is set in Google Sans Medium, as Google's 
 | Title | Page titles: every h1 | Rethink Sans | 36px | 28px | 600 | 1.15 | 0 |
 | Heading | Section headings: every h2 | Rethink Sans | 28px | 22px | 600 | 1.3 | 0 |
 | Smaller headings | h3, h4, h5, h6 | Rethink Sans | 22, 18, 16, 14px |  | 600 | 1.15 | 0 |
-| Subheading | A strong line inside a section; a list row's main line; a card's title (Card title merged in, 16 Dec) | Inter | 16px |  | 600 | 1.3 | 0 |
+| Subheading | A strong line inside a section; a list row's main line | Inter | 16px |  | 600 | 1.3 | 0 |
+| Card title | Every card's title, small or large: ActionCards on Home and Insights, the win note (16 Dec: was 16 on small cards, 18 on large) | Inter | 18px |  | 600 | 1.3 | 0 |
 | Body | Reading text | Inter | 16px |  | 400 | 1.7 | 0 |
 | Body small | Descriptions, secondary lines, messages under a group | Inter | 14px |  | 400 | 1.7 | 0 |
 | Label | Field labels and button text | Inter | 14px |  | 600 | 1.3 | 0 |

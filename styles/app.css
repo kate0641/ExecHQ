@@ -19841,7 +19841,7 @@ ol.who-box__numbered {
 
 /* The title at the large card title's size (18), a step above the line under it (14). */
 .page-note--win .page-note__title {
-  font-size: var(--text-lg);
+  font-size: var(--type-card-title-size);
   line-height: var(--leading-snug);
 }
 
@@ -20074,15 +20074,11 @@ ol.who-box__numbered {
 
 .action-card__title {
   margin: 0;
-  font-family: var(--type-subheading-font);
-  font-size: var(--type-subheading-size);
-  font-weight: var(--type-subheading-weight);
-  line-height: var(--type-subheading-leading);
-  letter-spacing: var(--type-subheading-tracking);
-}
-
-.action-card--large .action-card__title {
-  font-size: var(--text-lg);
+  font-family: var(--type-card-title-font);
+  font-size: var(--type-card-title-size);
+  font-weight: var(--type-card-title-weight);
+  line-height: var(--type-card-title-leading);
+  letter-spacing: var(--type-card-title-tracking);
 }
 
 .action-card__body {

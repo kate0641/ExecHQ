@@ -442,6 +442,13 @@
   --type-eyebrow-leading: var(--leading-snug);
   --type-eyebrow-tracking: var(--tracking-label);
 
+  /* Every card's title, small or large, at every size (16 Dec). */
+  --type-card-title-font: var(--font-body);
+  --type-card-title-size: var(--text-lg);
+  --type-card-title-weight: var(--weight-semibold);
+  --type-card-title-leading: var(--leading-snug);
+  --type-card-title-tracking: var(--tracking-normal);
+
   --type-figure-font: var(--font-serif);
   --type-figure-size: var(--text-xl);
   --type-figure-size-lg: var(--text-3xl);  /* the stage number on the plan track */
