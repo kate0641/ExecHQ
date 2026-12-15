@@ -16495,7 +16495,8 @@ ul.epres__file-links {
   height: var(--space-xl);
   border-radius: var(--radius-pill);
   background-color: var(--color-surface-inverse);
-  color: var(--color-text-inverse);
+  /* Yellow initials, so her profile stands out (16 Dec). */
+  color: var(--color-headline-on-inverse);
   font-family: var(--font-display);
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
@@ -19842,7 +19843,8 @@ ol.who-box__numbered {
 }
 
 .page-note--win .page-note__dismiss:hover {
-  background-color: var(--color-toast-success-hover);
+  /* One shade darker than the green it sits on (16 Dec). */
+  background-color: var(--brand-green-800);
   color: var(--color-toast-success-text);
 }
 
@@ -20478,4 +20480,24 @@ ol.who-box__numbered {
 
 .library-card__lead {
   margin-block-start: var(--space-title-copy);
+}
+
+/* Icon-only buttons (16 Dec): the hover shape is 32px, centred in the larger tap area, the
+   same proportion as the arrows. The tap area keeps its size. */
+.close-btn,
+.desk-rail__toggle {
+  padding: calc((var(--button-target) - var(--space-xl)) / 2);
+  background-clip: content-box;
+}
+
+.lite-bar__menu,
+.lite-menu__close {
+  padding: calc((var(--space-2xl) - var(--space-xl)) / 2);
+  background-clip: content-box;
+}
+
+/* The pop-up's ringed × keeps a full fill inside its ring until the close buttons are settled. */
+.close-btn.win-pop__close {
+  padding: 0;
+  background-clip: border-box;
 }
