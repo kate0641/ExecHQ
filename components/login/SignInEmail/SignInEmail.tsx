@@ -1,4 +1,3 @@
-import { Notice } from "@/components/onboarding/Notice";
 import { Icon } from "@/components/primitives/Icon";
 import { LOGIN_COPY } from "@/mock/login";
 
@@ -59,9 +58,6 @@ export function SignInEmail({ email, code, onBack, onExpired, headingId = "sign-
           </button>
         ) : null}
       </div>
-      <Notice label={C.noteLabel} className="sign-in-email__note">
-        {C.note}
-      </Notice>
     </article>
   );
 }

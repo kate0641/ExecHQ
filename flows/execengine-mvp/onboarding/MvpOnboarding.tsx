@@ -11,7 +11,6 @@ import { AccountPicker } from "@/components/login/AccountPicker";
 import { ProviderButtons } from "@/components/login/ProviderButtons";
 import { DetailPanel } from "@/components/profile/DetailPanel";
 import { GuidePage } from "@/components/onboarding/GuidePage";
-import { Notice } from "@/components/onboarding/Notice";
 import { Button } from "@/components/primitives/Button";
 import {
   useOnboardingFlow,
@@ -340,7 +339,6 @@ function AccountPage({
   const [route, setRoute] = useState<AccountRoute>(state.answers.accountRoute ?? "email");
   const [picker, setPicker] = useState<Provider | null>(null);
   // Everyone has an invite code, so it is a required field of its own.
-  const [codeError, setCodeError] = useState(false);
   const [verdict, setVerdict] = useState<ReturnType<typeof checkEmail> | null>(null);
   const codeBox = useRef<HTMLDivElement>(null);
   const emailBox = useRef<HTMLDivElement>(null);
@@ -361,7 +359,6 @@ function AccountPage({
   const ready = true;
 
   function submit() {
-    setCodeError(false);
     setVerdict(null);
     dispatch({ type: "set-invite-code", code: code.trim() });
     dispatch({ type: "set-email", email: email.trim(), route });
@@ -432,17 +429,9 @@ function AccountPage({
                 autoComplete="off"
                 hint={c.inviteHint}
                 value={code}
-                onChange={(event) => {
-                  setCode(event.target.value);
-                  setCodeError(false);
-                }}
+                onChange={(event) => setCode(event.target.value)}
               />
             </div>
-            {codeError ? (
-              <Notice tone="explain" title="We do not recognize that code" live>
-                Check it against the invitation you were sent. A code only changes who pays, never what you get.
-              </Notice>
-            ) : null}
         </div>
       </GuidePage>
       <Sheet

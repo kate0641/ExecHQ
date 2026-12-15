@@ -7513,10 +7513,6 @@ ul.baseline-list__rows {
   cursor: pointer;
 }
 
-.sign-in-email__note {
-  margin: 0 var(--space-lg) var(--space-lg);
-}
-
 /* --- Account picker --- */
 .account-picker {
   display: flex;

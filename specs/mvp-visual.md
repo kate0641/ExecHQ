@@ -256,7 +256,7 @@ Stone also has 75 (#fbfaf7, the page) and 250 (#d7d4ce, borders). White is #ffff
 | The green bar at the top when something is saved (SuccessToast), and the win note on Home | `--color-toast-success-surface`, text `--color-toast-success-text` | Green 700 with white (6:1) |
 | A success note at the top of a page (PageNote) | `--color-note-success-*` | Green 100, with a green 700 edge and icon |
 | An error | `--color-feedback-danger-surface`, `-text`, `-border` | Orange 100, text orange 700, edge orange 500 |
-| Status dots, each with a soft halo | `--color-feedback-info-dot`, `-success-dot`, `-warning-dot`, `-danger-dot` | Blue 500, green 600, yellow 500, orange 500. Halos blue 200, green 300, yellow 400 and orange 300, each mixed 75% with white. Used only in Notice. |
+| Status dots, each with a soft halo | `--color-feedback-info-dot`, `-success-dot`, `-warning-dot`, `-danger-dot` | Blue 500, green 600, yellow 500, orange 500. Halos blue 200, green 300, yellow 400 and orange 300, each mixed 75% with white. Used only in Notice, which no MVP screen shows any more (15 Dec). |
 
 **The kinds of opportunity.** One colour each, shown as a line down the card's left edge and a dot before its label. The dot is outlined one step darker. The label always names the kind, so colour is never the only cue.
 
@@ -525,7 +525,7 @@ The tables follow the group each component belongs to (primitives, form controls
 | --- | --- | --- | --- |
 | [SuccessToast](/showroom/components#successtoast) | The green bar that drops in at the top when something she did is kept: a white check, one line, a link to where it went, and an ×. Goes after about five seconds, waiting while the pointer or focus is on it; never takes focus; announced politely. | After saving, adding to the library or to Upcoming | Added to your library, added to Upcoming, saved to your drafts, no link, long text, link hover and focus |
 | [PageNote](/showroom/components#pagenote) | A small note at the top of a page, in the page, not over it: an icon, a bold line, maybe a line under it, one link and an ×. Light green for something done; brand green with white for a win to add. Stays until closed; never takes focus. | Home (a win to add), Presence | Draft saved, a win to add, long text, link hover and focus |
-| [Notice](/showroom/components#notice) | A reason attached to what she just did: a white card whose label has a dot showing the tone (info, success, explain, problem). | Both logins, onboarding | Info, saved, ready, explain (corporate email, invite code), problem |
+| [Notice](/showroom/components#notice) | A reason attached to what she just did: a white card whose label has a dot showing the tone (info, success, explain, problem). | No MVP screen (15 Dec): the three it was on were notes to the team, not copy for her. To archive. | Info, saved, ready, explain, problem |
 | [MailNotification](/showroom/components#mailnotification) | The sign-in email arriving as the phone's notification: sender, a neutral subject and a preview. Tapping it opens the email. | Both logins | Default, hover, focus, pressed, a long preview cut short |
 
 ## 4. Page by page
@@ -569,7 +569,7 @@ Beside the Onboarding spec. No header. From Account on, every screen is the step
 | Screen | What's in it | Components | Tokens |
 | --- | --- | --- | --- |
 | Welcome | A full dark cover: the logo, title, line, the serif quote, Get started (which pulses) and a Log in line | GuidePage (cover), Wordmark, StepActions | `--color-surface-inverse`; logo 36px; title 36px; line 18px; quote `--type-editorial-font` at 14px in `--color-text-inverse-muted`; Log in line 14px |
-| Account | Google and Apple, a note, "or", email, invite code, a Notice if something's wrong; Continue pinned to the foot | ProviderButtons, AccountPicker, Input, Notice, PinnedFoot, StepActions | 24px between parts; the pinned foot fades from `--color-surface` |
+| Account | Google and Apple, a note, "or", email, invite code (a wrong code shows as the field's own error, as the email does); Continue pinned to the foot | ProviderButtons, AccountPicker, Input, PinnedFoot, StepActions | 24px between parts; the pinned foot fades from `--color-surface` |
 | Check your email | A pop-up over Account: ×, kicker, title, line, why, six code boxes, send again, Continue | Sheet (modal), CloseButton, CodeField | `--color-surface`, `--radius-xl`, `--shadow-lg`, padding 32px top, 24px sides; title 28px bold |
 | Introduction | The whole page on navy: kicker, title, the trail map, line, four lines on what it gives (each with an icon in a disc), Next at the right | Disc, StepActions | `--color-surface-inverse`; 24px above Next |
 | Where you are now, Where do you want to go | The dark head (its map hidden on phone and tablet), then the questions. Now: her role with voice, and the resume callout. Go: a field, chips, Show more beside "I can't decide". Previous and Next under them. | Input, MicButton, FillFromFile, ChipGroup, Button, StepActions (small) | 24px between questions; `--space-between-pills` (8px) between chips |
