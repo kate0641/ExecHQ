@@ -37,7 +37,7 @@ These show up in several specs. Each applies wherever the spec describes the thi
 
 | Area | The spec says | The build (follow this) |
 | --- | --- | --- |
-| Rail open/close button (§3, §4.1) | At the left of the desktop top bar, before the logo | At the foot of the rail, under the section icons. The top bar holds only the logo at the left and her initials at the right. Its names (“Close the menu” / “Open the menu”) and aria-expanded are unchanged. |
+| Rail open/close button (§3, §4.1) | At the left of the desktop top bar, before the logo | At the left of the desktop top bar, before the logo, centred over the section icons below it (15 Dec; it had moved to the foot of the rail). Her initials stay at the right. Its names (“Close the menu” / “Open the menu”) and aria-expanded are unchanged. |
 | Desktop top bar sizes | Not described | The logo at its extra-large size (36px); the initials circle 40px. |
 | Page headers on the phone and tablet | Not described | Every page in the main menu except Home opens with the navy header band: the page title in `--color-accent-on-inverse` and its lead in `--color-text-inverse`. On the tablet the band runs to the screen's edges, as on the phone. Content Library now has it too. |
 
