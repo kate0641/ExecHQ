@@ -1,10 +1,14 @@
 import type { ReactNode } from "react";
+import { Disc } from "@/components/primitives/Disc";
 
 export interface BuilderStepProps {
   /** Ties the heading to the section, and lets the page move focus to it: `ework-step-2`. */
   headingId: string;
   /** "Step 2 of 4". */
   label: string;
+  /** Optional (16 Dec): the step's number in the library's count disc, before the title, in place of
+   *  the written label (which stays for screen readers). */
+  number?: number;
   title: string;
   /** Open, to answer; done, folded to what she chose; or still ahead. */
   state: "open" | "done" | "ahead";
@@ -26,12 +30,21 @@ export interface BuilderStepProps {
  * One step of the Workshop's builder. One is open at a time, with its question and its button;
  * the done ones fold to a line of what she chose, with Change; the rest wait, greyed, ahead.
  */
-export function BuilderStep({ headingId, label, title, state, summary, change, children, missing, action, demo }: BuilderStepProps) {
+export function BuilderStep({ headingId, label, number, title, state, summary, change, children, missing, action, demo }: BuilderStepProps) {
   return (
     <section className={`ework__step is-${state}`} aria-labelledby={headingId}>
       <div className="ework__step-head">
-        <h3 className="ework__step-title" id={headingId} tabIndex={-1}>
-          <span className="ework__step-label">{label}</span>
+        <h3 className={number ? "ework__step-title ework__step-title--numbered" : "ework__step-title"} id={headingId} tabIndex={-1}>
+          {number ? (
+            <>
+              <span className="ework__step-num" aria-hidden="true">
+                <Disc tone="secondary" count={number} />
+              </span>
+              <span className="u-visually-hidden">{label}: </span>
+            </>
+          ) : (
+            <span className="ework__step-label">{label}</span>
+          )}
           {title}
         </h3>
         {state === "done" && change ? (

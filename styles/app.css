@@ -10629,6 +10629,21 @@ ul.card-carousel__track {
   color: var(--color-icon);
 }
 
+/* The desktop draft pane's ring sits on a gradient circle a little larger than it (16 Dec). A one-off
+   size: 8 past the ring all round (136). */
+.ework__pane-wait .studio-fill {
+  isolation: isolate;
+}
+
+.ework__pane-wait .studio-fill::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--space-xs) * -1);
+  z-index: -1;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-icon-secondary);
+}
+
 .studio-fill__ring {
   position: absolute;
   inset: 0;
@@ -16086,7 +16101,8 @@ ul.letter-archive__list {
   display: grid;
   place-items: center;
   align-content: center;
-  gap: var(--space-sm);
+  /* More room under the ring and its circle (16 Dec; was 12). */
+  gap: var(--space-xl);
   min-block-size: 18rem;
   padding: var(--space-lg);
   border-radius: var(--radius-lg);
@@ -16122,6 +16138,19 @@ ul.letter-archive__list {
 /* Every step's title is Card title 18, open, done or ahead (16 Dec; done and ahead were 16). */
 .ework__step.is-ahead .ework__step-title {
   color: var(--color-text-secondary);
+}
+
+/* Numbered: the step's number in the count disc before the title, on its line (16 Dec; was the
+   STEP 1 eyebrow above it). */
+.ework__step-title--numbered {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.ework__step-num {
+  display: inline-flex;
+  flex: none;
 }
 
 .ework__change {

@@ -389,6 +389,7 @@ export function Workshop() {
       <BuilderStep
         headingId={`ework-step-${n}`}
         label={COPY.stepOf(n)}
+        number={n}
         title={COPY.steps[n - 1]}
         state={state}
         summary={summary[n]}
