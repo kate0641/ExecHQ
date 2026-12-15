@@ -244,7 +244,7 @@ Stone also has 75 (#fbfaf7, the page) and 250 (#d7d4ce, borders). White is #ffff
 | Secondary button | `--color-action-secondary` | Blue 200, 300, 400 | Navy |
 | Danger button | `--color-danger` | Orange 700, 800, 900 | White |
 | A navy icon control on a light surface, such as the Save bookmark | `--color-action-strong` | Navy, unchanged on hover; saved fills it. On a dark picture (cover, logo, photo) it turns blue 100 (`--color-text-inverse`), and on a photo or art it takes `--shadow-icon-on-photo` | No fill |
-| The current page in the phone menu | `--color-surface-selected` | Blue 100 fill. No bar on the left (left bars on selected things are retired, 15 Dec) | — |
+| The current page in the phone menu | `--color-surface-raised`, `--color-border`, `--shadow-sm` | The same as the desktop rail: white with the stone edge and a small shadow, the name semibold. No fill, no bar (15 Dec) | — |
 | The current tab in the desktop rail | `--color-surface-raised`, `--color-border`, `--shadow-sm` | White with the stone edge and a small shadow; the name semibold | — |
 | Her initials when on Profile | `--color-surface-inverse` | A navy ring | — |
 | A selected pill or chip | `--color-selected` | Navy | Blue 100 |
@@ -540,7 +540,7 @@ Beside the shared spec. What frames every signed-in page.
 | Area | What's in it | Components | Tokens |
 | --- | --- | --- | --- |
 | Menu bar | The menu button, the logo, her initials; it tucks away as she scrolls down and comes back as she scrolls up | MenuBar | `--color-device-screen`, 1px `--color-border-subtle` under it; 56px tall; menu button 48px round, hover `--color-surface-hover`; initials 32px round on `--color-surface-inverse`, 12px semibold display face, ringed when Profile is open |
-| Menu | A panel from the left over a dark scrim: the logo and ×, then the six pages | MenuDrawer | Scrim `--color-overlay`; panel up to 20rem (82% of the screen), `--color-surface-raised`, `--shadow-lg`; links 16px semibold, padding 12px, `--radius-sm`, each with its section's primary gradient Disc (40px), as the desktop menu (15 Dec); the current page `--color-surface-selected`, no bar |
+| Menu | A panel from the left over a dark scrim: the logo and ×, then the six pages | MenuDrawer | Scrim `--color-overlay`; panel up to 20rem (82% of the screen), `--color-surface-raised`, `--shadow-lg`; the same as the desktop menu (15 Dec): each link its section's primary gradient Disc (40px), the name (`--text-sm-plus`, `--color-text-secondary`) and a line on what's inside (`--text-xs`); `--radius-md`, a transparent 1px border; the current page a white card with `--color-border`, `--shadow-sm`, its name semibold in `--color-text-primary`. No fill, no bar |
 | Success bar | Flies in at the top after a save, with a tick and × | SuccessToast | `--color-toast-success-surface`, text `--color-toast-success-text`, `--radius-card`, `--shadow-lg`; 12px from the top, at most 28rem; text 14px |
 
 **Desktop**

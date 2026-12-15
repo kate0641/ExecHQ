@@ -8,6 +8,8 @@ export interface MenuDrawerItem {
   id: string;
   href: string;
   label: string;
+  /** A line on what's inside, under the name, as in the desktop menu. */
+  detail?: string;
   icon: IconName;
 }
 
@@ -59,7 +61,10 @@ export function MenuDrawer({ id, label, closeLabel, items, currentId, shown, onC
               >
                 {/* The same gradient disc as the desktop menu, at every size (15 Dec). */}
                 <Disc tone="primary" icon={item.icon} />
-                {item.label}
+                <span className="lite-menu__text">
+                  <span>{item.label}</span>
+                  {item.detail ? <span className="lite-menu__detail">{item.detail}</span> : null}
+                </span>
               </Link>
             </li>
           ))}
