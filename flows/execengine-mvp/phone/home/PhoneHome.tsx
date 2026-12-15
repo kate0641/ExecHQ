@@ -147,7 +147,7 @@ export function HomeToday() {
                 heading: C.completed,
                 count: awaiting.length,
                 children: awaiting.length ? (
-                  <ul className="ehome-done list-gap--cards">
+                  <ul className="ehome-done ehome-done--navy list-gap--cards">
                     {awaiting.slice(0, 3).map((item) => (
                       <DoneRow key={item.id} item={item} onLog={setLogging} tagged />
                     ))}
@@ -189,7 +189,7 @@ export function HomeToday() {
               <>
                 <ul className="ehome-done ehome-done--navy list-gap--cards">
                   {awaiting.slice(0, 3).map((item) => (
-                    <DoneRow key={item.id} item={item} onLog={setLogging} />
+                    <DoneRow key={item.id} item={item} onLog={setLogging} tagged />
                   ))}
                 </ul>
                 <Link className="link ehome__more ehome-done__all" href={`${sectionHref("library")}&show=awaiting`} aria-label={C.viewAllName(awaiting.length)}>
