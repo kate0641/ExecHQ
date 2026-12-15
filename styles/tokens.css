@@ -192,6 +192,8 @@
 
   --color-nav-current: var(--brand-yellow-400);
   --color-nav-current-icon: var(--brand-blue-800);
+  /* The blue-to-lime wash: EntryLink only, unused in the MVP. Kept on purpose for phase 2 (16 Dec):
+     don't remove it in a token cleanup. */
   --color-wash-start: var(--brand-blue-200);
   --color-wash-mid: var(--brand-blue-100);
   --color-wash-end: var(--brand-green-100);

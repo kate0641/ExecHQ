@@ -532,6 +532,14 @@ The tables follow the group each component belongs to (primitives, form controls
 | [PageNote](/showroom/components#pagenote) | A small note at the top of a page, in the page, not over it: an icon, a bold line, maybe a line under it, one link and an ×. Light green for something done; brand green with white for a win to add. Stays until closed; never takes focus. | Home (a win to add), Presence | Draft saved, a win to add, long text, link hover and focus |
 | [MailNotification](/showroom/components#mailnotification) | The sign-in email arriving as the phone's notification: sender, a neutral subject and a preview. Tapping it opens the email. | Both logins | Default, hover, focus, pressed, a long preview cut short |
 
+### Kept for phase 2
+
+Not in the MVP, kept on purpose. A cleanup must not remove these.
+
+| Piece | What it is | Why it's kept |
+| --- | --- | --- |
+| [EntryLink](/showroom/components#entrylink) and the wash (`--color-wash-start`, `--color-wash-mid`, `--color-wash-end`) | A link card with a soft blue-to-lime wash (Blue 200, Blue 100, Green 100): an icon, an eyebrow, a title, a line under it ("Today's briefing", "A draft to pick up", "Your plan") | The designer wants the wash for a later phase (16 Dec). No MVP page uses it. |
+
 ## 4. Page by page
 
 Each page from top to bottom: its areas, the components in each, and the tokens that set them, on the phone and on desktop. Tablet uses the phone layout unless a page says otherwise; the Admin pages are desktop only. Pages follow the order of the interaction specs, and each names the spec it sits beside. Token names are the ones in Foundations; sizes in brackets are what they come to.
