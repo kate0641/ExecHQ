@@ -20475,3 +20475,31 @@ ol.who-box__numbered {
   background-clip: border-box;
 }
 
+
+/* Desktop page headers (16 Dec): every page in the main menu except Home opens with the navy band,
+   as on the phone and tablet. It runs from the side menu's edge (the 48 gap) to the right, the
+   title in yellow and any line under it in the light words. */
+.playbook-page--desk :is(.desk-insights .studio__head, .reading__head, .mvp-profile__head, .desk-presence--mvp > .desk-panel__heading, .ework--mvp > .ehome__head) {
+  margin: calc(var(--space-lg) * -1) calc(var(--space-md) * -1) var(--space-lg) calc(var(--space-2xl) * -1);
+  padding: calc(var(--space-lg) + var(--space-sm)) var(--space-md) var(--space-lg) var(--space-2xl);
+  background-color: var(--color-surface-inverse);
+}
+
+.playbook-page--desk .ework--mvp > .ehome__head {
+  margin-block-start: calc(var(--space-2xl) * -1);
+}
+
+.playbook-page--desk :is(.desk-insights .studio__head, .reading__head, .mvp-profile__head) :is(h1, h2),
+.playbook-page--desk .desk-presence--mvp > .desk-panel__heading {
+  color: var(--color-headline-on-inverse);
+}
+
+.playbook-page--desk :is(.desk-insights .studio__head, .reading__head, .mvp-profile__head) p {
+  color: var(--color-text-inverse);
+}
+
+/* Profile's column is narrower than the page: its band carries on to the page's right edge. */
+.playbook-page--desk .mvp-profile__head {
+  box-shadow: 0 0 0 100vmax var(--color-surface-inverse);
+  clip-path: inset(0 -100vmax 0 0);
+}

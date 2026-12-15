@@ -42,7 +42,7 @@ These show up in several specs. Each applies wherever the spec describes the thi
 | --- | --- | --- |
 | Rail open/close button (§3, §4.1) | At the left of the desktop top bar, before the logo | In the desktop top bar, just right of the logo, its icon's bottom on the logo's baseline (16 Dec) (15 Dec; it had moved to the foot of the rail). Her initials stay at the right. Its names (“Close the menu” / “Open the menu”) and aria-expanded are unchanged. |
 | Desktop top bar sizes | Not described | The logo at its extra-large size (36px); the initials circle 40px, the same on phone and tablet (16 Dec), yellow initials on navy. |
-| Page headers on the phone and tablet | Not described | Every page in the main menu except Home opens with the navy header band: the page title in `--color-accent-on-inverse` and its lead in `--color-text-inverse`. On the tablet the band runs to the screen's edges, as on the phone. Content Library now has it too. |
+| Page headers at every size | Not described | Every page in the main menu except Home opens with the navy header band: the page title in `--color-accent-on-inverse` and its lead in `--color-text-inverse`. On the tablet the band runs to the screen's edges, as on the phone. Content Library now has it too. On desktop too (16 Dec): the band runs from the side menu's edge to the right, Presence included. |
 
 ### Onboarding
 
@@ -697,7 +697,7 @@ Beside the Insights spec. Phone and desktop draw the same card row, so a card ch
 
 | Area | What's in it | Components | Tokens |
 | --- | --- | --- | --- |
-| Heading | The page title and lead, with no navy band | Page markup | Display face 28px; lead at most 44rem wide |
+| Heading | The page title and lead, in the navy band (16 Dec) | Page markup | Display face 28px; lead at most 44rem wide |
 | Filters | As on the phone | LibraryTabs |  |
 | Day groups | Each day's cards in three columns, full width | Page markup | 12px between cards; 24px from date to cards; 48px between days |
 | An opened opportunity | The same content, as a centred pop-up | Sheet | `--radius-xl`; at most 68ch wide; 24px padding in its bar, 32px each side of its body |
@@ -781,7 +781,7 @@ Beside the Content Library spec.
 
 | Area | What's in it | Components | Tokens |
 | --- | --- | --- | --- |
-| Head | Title and line at the left, the two buttons at the right, no navy band | Page markup, Button |  |
+| Head | Title and line at the left, the two buttons at the right, in the navy band (16 Dec) | Page markup, Button |  |
 | Two columns | The list, at most 27.5rem wide, beside a reading pane that takes the rest | Page markup | 24px between the columns |
 | List rows | Compact rows; the one open is marked | Page markup | `--radius-card` (20px), 16 by 20 padding (16 Dec); the open row keeps its outline, takes `--color-surface-selected` (Blue 100) and `--shadow-sm`: content's selected state (nav's is white). No thick left edge (15 Dec). Hover `--color-surface-hover` (Stone 150) |
 | Reading pane | A white card that stays in view as the list scrolls, showing the same item, versions and foot as the phone's sheet | Card, VersionHistory, Button | Padding 24px; title 22px; text at most 42rem wide |
