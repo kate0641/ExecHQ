@@ -2582,8 +2582,8 @@ ul.chrome__nav-list {
 
 .concierge-panel--sheet {
   border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-  /* No shadow: the scrim sets a pop-up apart (16 Dec). */
-  box-shadow: none;
+  /* A pop-up over a dimmed screen keeps its shadow: it comes forward (16 Dec). */
+  box-shadow: var(--shadow-lg);
 }
 
 .concierge-panel--card {
@@ -5668,8 +5668,8 @@ ul.concierge-suggest {
   background-color: var(--color-surface);
   border: 0;
   border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-  /* No shadow: the scrim sets a pop-up apart (16 Dec). */
-  box-shadow: none;
+  /* A pop-up over a dimmed screen keeps its shadow: it comes forward (16 Dec). */
+  box-shadow: var(--shadow-lg);
 }
 
 .sheet__grab {
@@ -14520,8 +14520,8 @@ ul.letter-archive__list {
   width: min(20rem, 82%);
   padding: var(--space-2xs) var(--space-xs) var(--space-lg);
   background-color: var(--color-surface-raised);
-  /* No shadow: the scrim sets it apart, as every pop-up (16 Dec). */
-  box-shadow: none;
+  /* Over a dimmed screen, so it keeps its shadow, as every pop-up (16 Dec). */
+  box-shadow: var(--shadow-lg);
   transform: translateX(-104%);
   transition: transform var(--duration-slow) cubic-bezier(0.2, 0.8, 0.2, 1);
 }
