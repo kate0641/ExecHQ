@@ -125,7 +125,7 @@ The two rows under “Across every page” apply: the zero tile (no quieter look
 | --- | --- | --- |
 | A pitch from desktop Insights (§1) | Sent with &target=…&from=…; opens set on that kind, at step 1, without the listing | Desktop uses the phone’s cards, so it sends &opp=…&from=insights and opens at step 3 with the listing, as §8 already decided. |
 | “Rewrite from these” (§3.5, §7) | The button’s label | “Rewrite” |
-| The draft’s kind (§3.6) | A badge, under the bar | The kind’s dot and word (Press has a stone dot). In the phone sheet it sits in the bar beside “Your draft”; the desktop pane keeps it in the body. The Your draft card has a line in the kind’s colour. Revise the draft is the small button. |
+| The draft’s kind (§3.6) | A badge, under the bar | The kind’s dot and word (Press has an ochre dot). In the phone sheet it sits in the bar beside “Your draft”; the desktop pane keeps it in the body. The Your draft card has a line in the kind’s colour. Revise the draft is the small button. |
 
 ### Presence and Signal Data
 
@@ -269,7 +269,7 @@ Stone also has 75 (#fbfaf7, the page) and 250 (#d7d4ce, borders). White is #ffff
 | Pitch | `--color-kind-pitch` | Lime (green 300), edge green 500 |
 | Post | `--color-kind-post` | Green 600, edge green 700 |
 | Attend | `--color-kind-attend` | Orange 400, edge orange 500 |
-| Press: the Workshop only, never in the feed | `--color-kind-press` | Stone 400, edge stone 500 |
+| Press: she starts it in the Workshop; the feed never suggests one | `--color-kind-press` | Ochre (yellow 600), edge yellow 700 (16 Dec: was stone, which read as disabled). Far darker than the action yellow (yellow 500), so it never reads as a button |
 
 **How she feels.** The weekly check-in's Good, Indifferent and Bad are the only sentiment colours in the product, used for the check-in and the Admin dashboard's "How their career feels". Each is a gradient: its colour at the top, fading lighter to the foot.
 

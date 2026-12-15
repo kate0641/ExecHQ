@@ -231,8 +231,8 @@
   --color-kind-post-on-inverse: var(--brand-green-500);
   --color-kind-attend-on-inverse: var(--color-kind-attend);
   /* Press is the Workshop's alone, never in the feed: stone, so it takes no other kind's color. */
-  --color-kind-press: var(--brand-stone-400);
-  --color-kind-press-edge: var(--brand-stone-500);
+  --color-kind-press: var(--brand-yellow-600);   /* ochre: a real colour, not a disabled grey (16 Dec) */
+  --color-kind-press-edge: var(--brand-yellow-700);
 
   --color-sky-heart-light: var(--brand-yellow-200);
   --color-sky-heart-warm: var(--brand-orange-300);
