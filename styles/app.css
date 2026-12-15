@@ -5442,8 +5442,9 @@ ul.concierge-suggest {
   box-shadow: var(--shadow-sm);
 }
 
+/* Switched off: stone, the system's "not now", not a pale blue that reads as selected (16 Dec). */
 .chat-composer:has(.chat-composer__field[aria-disabled="true"]) {
-  background-color: var(--color-accent-subtle);
+  background-color: var(--color-surface-disabled);
 }
 
 .chat-composer__field {
