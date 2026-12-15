@@ -24,14 +24,14 @@ These show up in several specs. Each applies wherever the spec describes the thi
 | --- | --- | --- |
 | Dates | Day first with a weekday: “sent Sun 20 Dec”, “Thu 3 – Tue 8 Dec”, “Due Fri 15 Jan”, “Today · Tue 22 Dec” | US order. Short dates have no weekday: “sent Dec 20”, “Dec 3 – 8”. Full dates keep it: “Fri, Jan 15, 2027”, “Today · Sat, Dec 5, 2026”. This covers every example date in Home, Log, Week in Review (titles and the download file name), Insights, Workshop and Profile. |
 | Cancel | Listed after the main button (“Save, Cancel”, “Join, Cancel”), as a button | An underlined text link to the left of the main button, wherever a form saves: Profile, Admin profile, Presence, Library, the admin invite code. In confirm dialogs, “Stay signed in” and “Stay a member” are text links under the main button. |
-| Why it fits | A sentence “in the green box” (Home’s insight, opportunity cards, Insights cards) | Plain text with a small blue “Why it fits” label, set off by a hairline. No box. |
+| Why it fits | A sentence “in the green box” (Home’s insight, opportunity cards, Insights cards) | Plain text under a small “Why it fits” label: blue on a light card, yellow on navy. No box, no tint and no thick left edge. On cards it is set off by space only. Home’s Insight of the day adds a hairline: above it on the phone and tablet, and down its left side on desktop, where it is its own column. |
 | Empty and zero states | Presence: “An empty box is dashed”. Week in Review: “A tile at zero is drawn quieter” | No dashed edges and no quieter tiles. An empty box is the same panel as a filled one, and a zero tile looks like any other. Week in Review has no separate zero-tile state. |
 | “Draft my guest pitch” | The pitch button for a show | “Draft my pitch” (Home, Insights, Workshop) |
 | Save | Top right of the picture: a calendar for dated items, a bookmark for undated ones | Always a 24px bookmark with no circle, at the right end of the label row under the picture. In More details it stays on the picture, also a bookmark. Where it saves to (Upcoming or the Library) and the green bar’s wording are unchanged. |
 | The kind label | A badge with the kind and an icon (Read: book, Pitch: send, Post: LinkedIn, Attend: calendar). Home: “one tag on the picture”, and Top Move “with a star” | A coloured dot and the kind’s word, on a label row under the picture, then the match: “• Pitch · Strong match”. Every opportunity reads “Pitch”, LinkedIn reply posts included. Top Move reads “Top Move · Strong match” with no star. Medium cards have a 4px line in the kind’s colour down the left edge. |
 | Chips that only show | Presence Core Strengths and Library tags “as chips” | Plain words joined by “ · ”. |
 | Close buttons | Shared: the drawer’s close is “a flat cross, not the raised close button used on sheets” | Every close button is a flat ×, sheets included. |
-| Phone page headers | Not described | Insights, Workshop and Presence open with a navy band and a yellow title on the phone. |
+| Phone page headers | Not described | Insights, Workshop, Presence and Content Library open with a navy band and a yellow title on the phone and the tablet (see “Page headers on the phone and tablet” below). Profile, reached from her initials, has no band. |
 
 ### Shared behaviour and navigation
 
@@ -45,7 +45,7 @@ These show up in several specs. Each applies wherever the spec describes the thi
 
 | Area | The spec says | The build (follow this) |
 | --- | --- | --- |
-| Desktop layout (§3) | One screen, not split into two panels | Where you are now, Where do you want to go and the statement are split 50/50: a navy head on the left at full height, the questions or “What it does” with the buttons on the right. Both columns are top-aligned, and the steps bar spans only the navy half. Account is a 28rem form with Continue spanning it. |
+| Desktop layout (§3) | One screen, not split into two panels | Where you are now, Where you want to go and the statement use GuidePage’s split layout: two equal halves, a navy head on the left at full height, the questions or “What it does” and the buttons on the right. Both columns are top-aligned, and the steps bar spans only the navy half. The Introduction uses GuidePage’s wide layout. Account is a one-column form at the short content measure (`--content-measure-short`, 42ch), with Continue spanning it. |
 | Desktop Introduction (§4.4) | The way on is “a smaller button at the right” | Two columns: the words and the list on the left, the map on the right. Next sits under the list, at the left, 48px below it. |
 | Tablet Introduction | Not described | The whole screen is navy, with the words held to a reading width. |
 | The map (§4.4) | A small map on each screen; the starting dot pulses on screen 2; the X pulses on screen 3 | Phone and tablet: the map shows on the Introduction only, and nothing pulses. Desktop: the map sits under the lead in the navy column and fills in step by step: the path walked turns solid, two stop circles fill white, the end is an open circle until she has a role and a direction, then the star grows in. |
@@ -55,7 +55,7 @@ These show up in several specs. Each applies wherever the spec describes the thi
 | Direction chips (§4.4) | Picked chips go bold | Equal-width chips with the text aligned left; a picked chip turns navy. Still aria-pressed, the hidden legend and tap order are unchanged. |
 | Go deeper (§4.5) | Skip is a text link under the question | Still a text link, now aligned right. Questions are plain chat messages, and quick replies are white 36px chips. |
 | The building moment (§4.6) | Subtitle “From where you are to where you’re going”; a map whose trail draws, a marker walks it, an X lands | The title only, over a star in a disc that grows in and turns. No subtitle, map, marker or X. Timing (2.8s), skipping and reduced motion are unchanged. |
-| Her statement (§4.6) | A dark card; the statement in quotes, appearing word by word; the two roles; and, if she uploaded files, “Your resume and LinkedIn” listing them | The library’s statement card. No quote marks and no word-by-word reveal. One line per sentence: earlier lines in white body text, then from the line starting “Now…” (or the last sentence) in the yellow serif. The roles are labelled “Today” (pin icon) and “Where you’re headed” (flag icon) with an arrow between. No files list. “What it does” is plain text, not a blue band. |
+| Her statement (§4.6) | A dark card; the statement in quotes, appearing word by word; the two roles; and, if she uploaded files, “Your resume and LinkedIn” listing them | The library’s StatementCard on navy: “Your Positioning Statement” and Edit at the top. No quote marks and no word-by-word reveal; one sentence a line. Earlier lines are white body text; from the line starting “Now…” (otherwise the last sentence) it is the yellow serif. Under it her two roles, “Today” with a pin and “Where you’re headed” with a flag, each icon in a 32px gradient Disc with the label and role to its right. Phone: the roles stacked under a blue hairline (`--color-statement-divider`), the arrow pointing down, centred under the discs. Tablet: the same hairline, the roles side by side joined by a long arrow. Desktop: the card fills the left half, no hairline, the roles side by side with a long arrow. No files list. “What it does” is plain text, not a blue band. |
 | Statement wording | ExecEngine adds “My record speaks for itself.” when she uploaded files | That sentence is no longer added. |
 | Edit (§4.6, §5) | Edit opens three fields in the card | A pop-up titled “Your Positioning Statement”, with an × named “Cancel”, the same three fields with mics, and Cancel (a link, left) / Save it (right). The statement field takes focus, as the spec says. |
 | Welcome and intro | Not described | The Welcome headline is yellow. The intro list’s icons sit in 24px discs, with lines breaking at about 33 characters. |
@@ -65,7 +65,7 @@ These show up in several specs. Each applies wherever the spec describes the thi
 | Area | The spec says | The build (follow this) |
 | --- | --- | --- |
 | Top of the page, phone and tablet (§3) | Not described | The win note, the greeting, the insight and View more insights form one navy block, edge to edge. The greeting is centred, in the smaller subheading type and the yellow headline colour; the win note sits inside the block. On desktop the block comes apart: the greeting is the page title on the stone page, and only the insight is a navy card. |
-| Insight of the day: kind (§4.3) | A tile showing what kind of piece it is (read, listen or watch) | A lightbulb in a gradient disc above the label, the same for every kind. The kind isn’t shown. |
+| Insight of the day: kind (§4.3) | A tile showing what kind of piece it is (read, listen or watch) | A lightbulb in a gradient disc above the label (beside it on desktop), the same for every kind. The kind isn’t shown. |
 | Insight of the day: quote (§4.3) | Cut to two lines (four on the phone) | The whole passage, never cut. |
 | Insight of the day: layout (§4.3) | Why it fits in the green box; Read it at the bottom right | Phone and tablet: centred and stacked; Read it is a small yellow button centred under the source line, and Why it fits comes after it at the foot. Desktop: label, quote and Read it (bottom left) on the left; Why it fits in its own right-hand column behind a vertical hairline. |
 | Deadline card (§4.4) | “n weeks left to pitch” | “3 weeks left”, as a notice in the label row after the tag: “Deadline coming up · 3 weeks left”. |
@@ -107,14 +107,14 @@ The two rows under “Across every page” apply: the zero tile (no quieter look
 
 | Area | The spec says | The build (follow this) |
 | --- | --- | --- |
-| Time a pick came in (§3.3, §5) | “4:50 PM”, in a time element | Not shown, on phone or desktop. |
-| Card order and the match (§3.3, §3.5) | Badge, time, Save, title, Why it fits, facts, action; the match in the Why label (“Why it fits · Strong match”) | Label row with the match (“Pitch · Strong match”) and Save, then the title, the facts, Why it fits (its label alone), and the foot with More details and the button. |
+| Time a pick came in (§3.3, §5) | “4:50 PM”, in a time element | Not shown, on any screen size. |
+| Card order and the match (§3.3, §3.5) | Badge, time, Save, title, Why it fits, facts, action; the match in the Why label (“Why it fits · Strong match”) | The picture band and its 4px divider in the kind’s colour, then the label row with the match (“Pitch · Strong match”) and Save, the title, the facts, Why it fits (its label alone), and the foot with More details and the button. |
 | Link out under the title (§1, §3.5) | “See the event on site”, “Listen on…”, “See it on…”, in a new tab | Not on the card. The way out is Visit site inside More details. |
 | Deadline (§3.5, §4) | “Due Fri 15 Jan · 3 weeks left”; a day count under two weeks; “Due today”; bold on desktop | The listing’s own text, as a clock line: “Talk proposals due Fri, Jan 15, 2027”. No countdown and no bold; the under-two-weeks and Due today states are gone. Home’s Upcoming still counts down. |
 | Facts on the phone (§3.5) | One line: the deadline, or when it is | Up to two lines: the byline first (an event’s “date · place”, a show’s cadence, the publication), then the deadline, or the date when there is none. |
 | Desktop cards (§2, §3.3–§3.5, §7) | A picture at the top; full facts (Read adds “Useful for”; a stage adds When, Where, Key contact; a show adds The show, Who listens…); the pitch button alone, no More details | The same cards as the phone: large ActionCards, each with its picture band (its real picture, otherwise the kind's colour and icon; never a stock picture), the phone’s facts, and More details opening the full-screen sheet. Still three across. |
 | Filter tabs | Not described | The chosen tab’s underline takes the kind’s colour; All stays navy. |
-| Card buttons | Not described | The small 36px button size. More details is a plain link with a 44px tap area; Save is a bare navy bookmark with a 44px target. |
+| Card buttons | Not described | The large card’s 44px button. More details is a plain link with a 44px tap area; Save is a bare navy bookmark with a 44px target. |
 
 ### Workshop
 
@@ -129,7 +129,7 @@ The two rows under “Across every page” apply: the zero tile (no quieter look
 | Area | The spec says | The build (follow this) |
 | --- | --- | --- |
 | Her statement (§3) | In large serif | One line per sentence. Lines before the one starting “Now…” (otherwise before the last sentence) are white body text; from that line on, the yellow serif. |
-| The road (§3) | “Today” on the left, an arrow, “Where you’re headed” on the right | Phone: the two roles stacked under a hairline, the arrow pointing down. Desktop: the statement in the left two-thirds; the roles stacked in the right column behind a divider, joined by a full-height down arrow. The pin and the flag each sit in a gradient disc (32px), with the label and role at its right, left-aligned; the arrow is centred under the discs. The suggested-role caption sits plainly under the headed role, with no spark. |
+| The road (§3) | “Today” on the left, an arrow, “Where you’re headed” on the right | Phone: the two roles stacked under a hairline, the arrow pointing down. Desktop: the statement in the left two-thirds; the roles stacked in the right column behind a divider, joined by a full-height down arrow. The pin and the flag each sit in a gradient disc (32px), with the label and role at its right, left-aligned; the arrow is centred under the discs. The suggested-role caption sits plainly under the headed role, with no spark. Tablet: the roles side by side under the hairline, joined by a long arrow. |
 | A win to add (§4.3) | A strip under the Signal Picture’s title: “Nice one!”, “To add to your signals”, Add it, a Not now button, and an × | A green note above the Signal Picture card, outside it: a star, “Nice one!”, the body, and Add it as a text link. No “To add to your signals” label and no Not now button; the only dismissal is the ×, named “Not now: don’t add it to signal”. |
 | What went up (§4.2) | A “Good work.” strip under the title, in the card | The same green note, above the card, titled “Good work.”, with an × named “Dismiss: …”. |
 | Goals, Success in 12 months, Biggest obstacles (§5.2) | A bulleted list | A numbered list, each number in a count disc (24px). |
@@ -137,8 +137,8 @@ The two rows under “Across every page” apply: the zero tile (no quieter look
 | Her resume files (§5.1) | Filled: her files and an Update button. Updating: Add another, Save, Cancel | Filled: “Edit” as a text link on the heading strip (named “Edit your resume and screenshots”); each file has an × that starts an update without it. Updating: Add another is an empty box with a plus after the files; Cancel (a link) before Save. |
 | “From your resume” (§5.2) | A tag | A text link with a document icon, at the foot of the card; the screen-reader wording is unchanged. |
 | Core Strengths (§5.2) | Not described | Separated by small round dots (4px), which never hang at the end of a line. |
-| Who you are boxes | Not described | Each box is a panel with a navy title strip, and Edit as a ghost button on the strip. |
-| Empty Signal Picture | Not described | Start me at zero is a text button at the left; Add your numbers is the main button at the right. |
+| Who you are boxes | Not described | Each box is a panel with a navy title strip (Panel strip), and Edit as a ghost button on the strip. An empty box is the same panel, with a light-blue + button in place of Edit. |
+| Empty Signal Picture | Not described | Start me at zero is a text button at the left; Add your numbers is a light-blue secondary button with a plus, at the right. |
 | Phone header and past weeks | Not described | The heading sits in a navy band with the statement card under it. Your past weeks is a Panel strip (navy head) with its week pager on the light-blue band; each row's icon sits in a gradient disc. |
 | Signal Picture's icons | Not described | On tablet and desktop each signal's icon sits in a gradient disc (32px), the row centred on it, with more room between the rows. The phone keeps the bare icons. |
 
@@ -209,7 +209,8 @@ Stone also has 75 (#fbfaf7, the page) and 250 (#d7d4ce, borders). White is #ffff
 | Hover | `--color-surface-hover` | Blue 100 |
 | Small accents only: badges, toggles, icon circles, avatars, a chart's picked column | `--color-accent-subtle` | Blue 100 |
 | Pressed and selected | `--color-surface-active`, `--color-surface-selected` | Blue 200 |
-| The light-blue head of a band card (Panel band), the admin's Still filling in band | `--color-surface-band` | Blue 200 |
+| The light-blue band at the head of a white card: the Panel band head, the check-in read-back strip, Presence's past-weeks pager, the admin's Still filling in band | `--color-surface-band` | Blue 200 |
+| A small note that something moved (the spark note), with a white 2px halo | `--color-surface-note`, `--color-halo` | Green 200, white |
 | Dark surfaces: the top of Home, the login page | `--color-surface-inverse` (hover `-inverse-hover`, deepest `-inverse-deep`) | Navy (blue 800), hover blue 700, deepest blue 900 |
 | Quiet fills, such as a grey chip | `--color-surface-quiet` (hover `-quiet-hover`) | Stone 200, hover stone 250 |
 | Disabled: off, never tappable | `--color-surface-disabled` | Stone 200 |
@@ -238,11 +239,13 @@ Stone also has 75 (#fbfaf7, the page) and 250 (#d7d4ce, borders). White is #ffff
 
 | Role | Token | Rest, hover, pressed | Text on it |
 | --- | --- | --- | --- |
-| Primary button | `--color-action` | Yellow 400, 500, 600 | Stone 900 |
+| Primary button | `--color-action` (`-hover`, `-active`) | Yellow 400, 500, 600 | Stone 900 (`--color-text-on-action`), never white or navy: 13.5, 9.1 and 5.8 to 1 |
 | Secondary button | `--color-action-secondary` | Blue 200, 300, 400 | Navy |
 | Danger button | `--color-danger` | Orange 700, 800, 900 | White |
-| A navy icon control on a light surface, such as the Save bookmark | `--color-action-strong` | Navy, unchanged on hover (on a photo it turns blue 100) | No fill |
-| The current navigation item | `--color-nav-current`, icon `--color-nav-current-icon` | Yellow 400 | Navy icon |
+| A navy icon control on a light surface, such as the Save bookmark | `--color-action-strong` | Navy, unchanged on hover; saved fills it. On a dark picture (cover, logo, photo) it turns blue 100 (`--color-text-inverse`), and on a photo or art it takes `--shadow-icon-on-photo` | No fill |
+| The current page in the phone menu | `--color-surface-hover`, `--color-focus` | Blue 100 fill with a 3px navy bar on the left | — |
+| The current tab in the desktop rail | `--color-surface-raised`, `--color-border`, `--shadow-sm` | White with the stone edge and a small shadow; the name semibold | — |
+| Her initials when on Profile | `--color-surface-inverse` | A navy ring | — |
 | A selected pill or chip | `--color-selected` | Navy | Blue 100 |
 | Gold accent on light, and on dark | `--color-accent`, `--color-accent-on-inverse` | Yellow 700 on light, yellow 400 on dark. Text highlight `--color-accent-soft` yellow 100. |  |
 
@@ -253,7 +256,7 @@ Stone also has 75 (#fbfaf7, the page) and 250 (#d7d4ce, borders). White is #ffff
 | The green bar at the top when something is saved (SuccessToast), and the win note on Home | `--color-toast-success-surface`, text `--color-toast-success-text` | Green 700 with white (6:1) |
 | A success note at the top of a page (PageNote) | `--color-note-success-*` | Green 100, with a green 700 edge and icon |
 | An error | `--color-feedback-danger-surface`, `-text`, `-border` | Orange 100, text orange 700, edge orange 500 |
-| Status dots, each with a soft halo | `--color-feedback-info-dot`, `-success-dot`, `-warning-dot`, `-danger-dot` | Blue 500, green 600, yellow 500, orange 500. Each halo is the next lighter colour mixed 75% with white. |
+| Status dots, each with a soft halo | `--color-feedback-info-dot`, `-success-dot`, `-warning-dot`, `-danger-dot` | Blue 500, green 600, yellow 500, orange 500. Halos blue 200, green 300, yellow 400 and orange 300, each mixed 75% with white. Used only in Notice. |
 
 **The kinds of opportunity.** One colour each, shown as a line down the card's left edge and a dot before its label. The dot is outlined one step darker. The label always names the kind, so colour is never the only cue.
 
@@ -283,7 +286,7 @@ Stone also has 75 (#fbfaf7, the page) and 250 (#d7d4ce, borders). White is #ffff
 | The dawn disc behind a navigation icon | `--gradient-tool-chip` | From the foot: yellow 200, orange 300, blue 200 |
 | The disc behind an icon that marks a kind of item, such as Awaiting Feedback (32px with a 20px icon) | `--gradient-icon-secondary` | From the foot: yellow 300, green 200, blue 300 |
 
-**Contrast.** Every pair in use meets WCAG 2.2 AA: 4.5:1 for text, 3:1 for controls and focus. Three pairs fail and must not be used: yellow 700 on navy (2.8:1), so on dark use yellow 400; yellow 400 or orange 400 on white, so on light use yellow 700 or orange 600; and yellow 700 on blue 200 for small text (4.2:1).
+**Contrast.** Every pair in use meets WCAG 2.2 AA: 4.5:1 for text, 3:1 for controls and focus. Three pairs fail and must not be used: yellow 700 on navy (2.7:1), so on dark use yellow 400; yellow 400 or orange 400 on white, so on light use yellow 700 or orange 600; and yellow 700 on blue 200 for small text (4.2:1).
 
 ### Type
 
@@ -377,7 +380,7 @@ A page's main start or continue button is pinned to the foot of the page, never 
 | Token | Value | Used for |
 | --- | --- | --- |
 | `--shadow-xs` | 0 1px 2px at 6% | The lightest lift: a chosen option in a toggle group, the chat box |
-| `--shadow-sm` | 0 1px 3px at 8%, with 0 1px 2px at 4% | Small raised pieces: a switch's knob, a selected tab, the Save bookmark on a picture |
+| `--shadow-sm` | 0 1px 3px at 8%, with 0 1px 2px at 4% | Small raised pieces: a switch's knob, a selected tab, the current tab in the desktop rail |
 | `--shadow-md` | 0 4px 12px at 10%, with 0 1px 3px at 6% | The large action card, the draft editor, a chart's tip |
 | `--shadow-lg` | 0 12px 32px at 14%, with 0 2px 8px at 6% | Menus, the advisor's pill and panel, the green success bar |
 | `--shadow-panel` | 8px 0 40px at 18% | A panel sliding in from the side |
@@ -580,7 +583,7 @@ Beside the Onboarding spec. No header. From Account on, every screen is the step
 | --- | --- | --- |
 | Welcome | A centred column, at most 44rem | Title `--type-display-size` (48px); line 22px; quote 18px; Get started up to 24rem wide and 48px tall |
 | Every screen after | Full width, with side margins of at least 48px that keep the content within 60rem; the step bar's names 14px, its bars 8px | Head padding 64px top and bottom; title 48px |
-| Account | The form and Continue centred, at most 28rem; Continue full width and no longer pinned |  |
+| Account | The form and Continue in one column at the short content measure (`--content-measure-short`, 42ch); Continue full width and no longer pinned |  |
 | Introduction | Centred: words at the left, the map at the right | 64px between the columns; 48px (`--space-before-page-actions`) above Next |
 | Now, Go, her statement | Two halves: the navy head (or her statement card) fills the left half, full height; the questions and buttons at the right, at most 28rem; the step bar spans half | Left half padding 64px; on the statement, where she's headed 36px |
 | Pop-ups | Centred cards, at most 68ch; Go deeper at most 600 by 680px | `--radius-xl` |
