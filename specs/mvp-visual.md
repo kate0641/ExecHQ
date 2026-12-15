@@ -318,12 +318,11 @@ The Continue with Google button alone is set in Google Sans Medium, as Google's 
 | Label | Field labels and button text | Inter | 14px |  | 600 | 1.3 | 0 |
 | Caption | Fine print and meta lines | Inter | 13px |  | 400 | 1.3 | 0 |
 | Eyebrow | The small line above a title, in capitals | Inter | 12px |  | 600 | 1.3 | 0.08em |
-
-**Eyebrow colour (16 Dec).** On light, an eyebrow is always the label blue (`--color-text-label`, Blue 600), as Why it fits; no body text is that blue, so an eyebrow never matches its words. This covers Insights' date headers, Workshop's step labels and the Signal Picture's Start and Now. The kind label on a card stays dark beside its coloured dot. On navy it takes the colour the words under it don't: yellow (`--color-eyebrow-on-inverse`) over white words, white (`--color-eyebrow-over-accent`) over yellow words (Insight of the day over its quote, Your Positioning Statement over hers, the Signal Picture's date over its title).
-
 | Group title | A settings group's name, in capitals | Inter | 14px |  | 600 | 1.3 | 0.08em |
 | Editorial | Pull quotes and serif lines; smaller steps 18, 16 and 14px (the 14px step at 600) | Libre Baskerville | 28px | 22px | 400 | 1.3 | 0 |
 | Figure | A number set as a figure; 36px for the stage number on the plan track | Libre Baskerville | 22px |  | 700 | 1.15 | 0.04em |
+
+**Eyebrow colour (16 Dec).** On light, an eyebrow is always the label blue (`--color-text-label`, Blue 600), as Why it fits; no body text is that blue, so an eyebrow never matches its words. This covers Insights' date headers, Workshop's step labels and the Signal Picture's Start and Now. The kind label on a card stays dark beside its coloured dot. On navy it takes the colour the words under it don't: yellow (`--color-eyebrow-on-inverse`) over white words, white (`--color-eyebrow-over-accent`) over yellow words (Insight of the day over its quote, Your Positioning Statement over hers, the Signal Picture's date over its title).
 
 **The size scale** behind the roles: 11, 12, 13, 14, 15, 16, 18, 22, 28, 32, 36 and 48px (`--text-2xs` to `--text-4xl`). Line heights 1.15, 1.3, 1.55 and 1.7 (`--leading-tight` to `--leading-relaxed`).
 
