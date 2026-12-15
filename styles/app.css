@@ -5609,7 +5609,8 @@ ul.concierge-suggest {
 }
 
 .chip-group__chip:hover {
-  background-color: var(--color-surface-active);
+  /* Hover is one shade darker than what it sits on: white goes stone (16 Dec). */
+  background-color: var(--color-surface-hover);
 }
 
 .chip-group__chip[aria-pressed="true"] {
@@ -8054,9 +8055,17 @@ ul.card-carousel__track {
   background-color: transparent;
   color: var(--color-text-primary);
 }
+/* Hover is one shade darker than what it sits on (16 Dec): a 32px circle inside the 44px
+   target, stone on the page, a deeper blue on the week's pale blue band. */
 .ehome--mvp .card-carousel__controls > .btn:hover:not(:disabled),
 .desk-presence--mvp .past-weeks__arrow.btn:hover:not(:disabled) {
-  background-color: transparent;
+  padding: calc((var(--button-target) - 2rem) / 2);
+  background-clip: content-box;
+  background-color: var(--color-surface-hover);
+}
+
+.desk-presence--mvp .past-weeks__arrow.btn:hover:not(:disabled) {
+  background-color: var(--color-action-secondary-hover);
 }
 /* An arrow that can't go further isn't shown; it keeps its place so the rest stays put. */
 .ehome--mvp .card-carousel__controls > .btn:disabled,
