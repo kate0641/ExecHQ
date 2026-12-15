@@ -387,7 +387,7 @@ A page's main start or continue button is pinned to the foot of the page, never 
 | `--shadow-xs` | 0 1px 2px at 6% | The lightest lift: a chosen option in a toggle group, the chat box |
 | `--shadow-sm` | 0 1px 3px at 8%, with 0 1px 2px at 4% | Small raised pieces: a switch's knob, a selected tab, the current tab in the desktop rail |
 | `--shadow-md` | 0 4px 12px at 10%, with 0 1px 3px at 6% | The large action card, the draft editor, a chart's tip |
-| `--shadow-lg` | 0 12px 32px at 14%, with 0 2px 8px at 6% | Menus, the advisor's pill and panel, the green success bar |
+| `--shadow-lg` | 0 12px 32px at 14%, with 0 2px 8px at 6% | Menus, the advisor's pill, the green success bar. Never a pop-up or sheet (16 Dec) |
 | `--shadow-panel` | 8px 0 40px at 18% | A panel sliding in from the side |
 | `--shadow-icon-on-photo` | Two soft dark halos | A light icon set straight on a photo |
 
@@ -582,7 +582,7 @@ Beside the Onboarding spec. No header. From Account on, every screen is the step
 | --- | --- | --- | --- |
 | Welcome | A full dark cover: the logo, title, line, the serif quote, Get started (which pulses) and a Log in line | GuidePage (cover), Wordmark, StepActions | `--color-surface-inverse`; logo 36px; title 36px; line 18px; quote `--type-editorial-font` at 14px in `--color-text-inverse-muted`; Log in line 14px |
 | Account | Google and Apple, a note, "or", email, invite code (a wrong code shows as the field's own error, as the email does); Continue pinned to the foot | ProviderButtons, AccountPicker, Input, PinnedFoot, StepActions | 24px between parts; the pinned foot fades from `--color-surface` |
-| Check your email | A pop-up over Account: ×, kicker, title, line, why, six code boxes, send again, Continue | Sheet (modal), CloseButton, CodeField | `--color-surface`, `--radius-xl`, `--shadow-lg`, padding 32px top, 24px sides; title 28px bold |
+| Check your email | A pop-up over Account: ×, kicker, title, line, why, six code boxes, send again, Continue | Sheet (modal), CloseButton, CodeField | `--color-surface`, `--radius-xl`, no shadow, padding 32px top, 24px sides; title 28px bold |
 | Introduction | The whole page on navy: kicker, title, the trail map, line, four lines on what it gives (each with an icon in a disc), Next at the right | Disc, StepActions | `--color-surface-inverse`; 24px above Next |
 | Where you are now, Where do you want to go | The dark head (its map hidden on phone and tablet), then the questions. Now: her role with voice, and the resume callout. Go: a field, chips, Show more beside "I can't decide". Previous and Next under them. | Input, MicButton, FillFromFile, ChipGroup, Button, StepActions (small) | 24px between questions; `--space-list-tight` (8px) between chips |
 | Go deeper | A chat that rises from near the top, then fills the screen once she's talking | ConciergePanel, ChatMessage, QuickReplies, ChatComposer |  |
@@ -634,13 +634,13 @@ Beside the Weekly check-in and Log specs. The two are the same chat; Log adds a 
 | Area | What's in it | Components | Tokens |
 | --- | --- | --- | --- |
 | Scrim | Darkens the page behind | Page markup | `--color-overlay` |
-| Sheet | Rises to 7% from the top of the screen, a grab strip and × at its top | ConciergePanel, CloseButton | `--color-surface`, top corners `--radius-xl`, `--shadow-lg` |
+| Sheet | Rises to 7% from the top of the screen, a grab strip and × at its top | ConciergePanel, CloseButton | `--color-surface`, top corners `--radius-xl`, no shadow |
 | What she's logging (Log only) | A small card: what it is and a detail line | Page markup | `--color-surface-raised`, 1px `--color-border`, `--radius-md`, padding 12px, 14px |
 | Conversation | The advisor's messages and hers; what she said before as a serif quote; her north star on a navy card | ChatMessage | Padding 16px / `--space-screen-side`; 28px between messages; her bubbles `--color-surface-inverse`, `--radius-lg`; the quote with a 2px `--color-border-strong` rule; north star card `--color-surface-inverse`, `--radius-card`, label `--color-accent-on-inverse` |
 | Answers | Tap-to-answer choices; the numbers in two columns; Skip at the right | QuickReplies, Input, Button | 16px above, 8px between choices; 12px between number fields |
 | Composer | Her message field with voice and send | ChatComposer | `--color-surface-raised`, `--border-thin`, `--radius-xl`; foot padding 8px / 16px / 24px |
 
-**Desktop:** the same chat as a centred card, at most 600 by 680px, 24px from the foot of the window, `--radius-xl`, `--shadow-lg`, 24px padding each side.
+**Desktop:** the same chat as a centred card, at most 600 by 680px, 24px from the foot of the window, `--radius-xl`, no shadow, 24px padding each side.
 
 **On tablet** the chat is the phone's sheet, with 24px at the sides. The spec has the sheet fill the whole screen once the chat starts. The build means to (its style for that is written) but never switches it on, so the sheet stays at 7% from the top. That is a build fault: follow the spec.
 
@@ -765,7 +765,7 @@ Beside the Content Library spec.
 | Filters | All, then one tab per kind of thing | LibraryTabs |  |
 | Rows | Each a white card on the Home card's frame (16 Dec): 20px corners, 16 by 20 padding, no icon or chevron. The action card's label row: the kind's dot and word, then where it stands in label blue (“• Pitch · Awaiting feedback”, “• Press · Draft”, “• Read · Saved”); her own files show their word with no dot. Then the title (Card title, 18), the when as a Caption line right under it (“Sent Dec 20”, “Kept Dec 21”), as Home's Awaiting Feedback rows, then two lines of copy. Awaiting feedback is said once, in the label row, with no tag. A Log button where it applies. The opened item and the desktop pane open on the same label row. | Page markup, ActionCard's label row, Button | `--type-card-title-*`, `--type-caption-*`, `--space-eyebrow-title`, `--space-title-copy` |
 | An opened item | Full screen: bar, title, the item, and a foot with Remove from Library as a link. A draft also shows Mark as submitted and its versions; her own file or link can be renamed. Removing asks first. | Sheet (full), VersionHistory, Button, ConfirmDialog | Title 22px; the draft on the same white card as the Workshop's; 24px above the versions; 16px between the foot's actions |
-| Add your own | A sheet rising from the foot: file or link, the file or link itself, then name, tags and note, then Cancel and Add to library | Sheet, ToggleGroup, Button, Input, StepActions | `--color-surface`, top corners `--radius-xl`, `--shadow-lg`; heading 22px; 16px between fields |
+| Add your own | A sheet rising from the foot: file or link, the file or link itself, then name, tags and note, then Cancel and Add to library | Sheet, ToggleGroup, Button, Input, StepActions | `--color-surface`, top corners `--radius-xl`, no shadow; heading 22px; 16px between fields |
 
 **On tablet** the navy header holds the buttons at its right, level with the foot of the line.
 

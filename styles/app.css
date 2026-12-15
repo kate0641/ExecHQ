@@ -2582,7 +2582,8 @@ ul.chrome__nav-list {
 
 .concierge-panel--sheet {
   border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-  box-shadow: var(--shadow-lg);
+  /* No shadow: the scrim sets a pop-up apart (16 Dec). */
+  box-shadow: none;
 }
 
 .concierge-panel--card {
@@ -5667,7 +5668,8 @@ ul.concierge-suggest {
   background-color: var(--color-surface);
   border: 0;
   border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-  box-shadow: var(--shadow-lg);
+  /* No shadow: the scrim sets a pop-up apart (16 Dec). */
+  box-shadow: none;
 }
 
 .sheet__grab {
