@@ -10938,6 +10938,13 @@ ul.card-carousel__track {
   overflow-wrap: anywhere;
 }
 
+/* A fact's second part (the contact's email under their name) on its own line, quieter. */
+.feed-card__facts small {
+  display: block;
+  font-size: inherit;
+  color: var(--color-text-secondary);
+}
+
 /* The deadline at the bottom left, the one button at the bottom right. */
 .feed-card__actions {
   display: flex;
