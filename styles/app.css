@@ -10076,6 +10076,8 @@ ul.card-carousel__track {
 .who-box.north-star {
   gap: var(--space-md);
   padding: var(--space-lg) var(--space-xl);
+  /* A card's corners at every size (16 Dec: the desktop's were 16, the phone's and tablet's 20). */
+  border-radius: var(--radius-card);
 }
 
 .north-star__top {
