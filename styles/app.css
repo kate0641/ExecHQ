@@ -10012,7 +10012,7 @@ ul.card-carousel__track {
 }
 
 .library-tabs__detail {
-  font-size: var(--text-xs);
+  font-size: var(--type-caption-size);
   font-weight: var(--weight-regular);
   line-height: var(--leading-snug);
   color: var(--color-text-secondary);
@@ -10276,9 +10276,10 @@ ul.card-carousel__track {
 }
 
 .who-box__figure {
+  /* The 22px smaller heading: Rethink at 600 (16 Dec: was 700, on no role). Libre bold stays admin-only. */
   font-family: var(--font-display);
   font-size: var(--text-xl);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
   color: var(--color-text-primary);
 }
@@ -10290,6 +10291,7 @@ ul.card-carousel__track {
 
 .who-box__proves > b {
   margin-right: var(--space-3xs);
+  font-weight: var(--weight-semibold);
   color: var(--color-text-primary);
 }
 
