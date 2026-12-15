@@ -88,6 +88,12 @@ export const LIB_COPY = {
     cancel: "Keep it",
   },
   awaiting: "Awaiting feedback",
+  saved: "Saved",
+  draft: "Draft",
+  loggedTag: "Logged",
+  yours: "Yours",
+  fromSetup: "From setting up",
+  kept: (on: number) => `Kept ${onDay(on)}`,
   logged: "What you logged",
   yourDraft: "Your draft",
   nothingSaid: "Logged, with every question skipped.",
@@ -119,9 +125,34 @@ export const isFilter = (v: string | null): v is Filter => FILTERS.some((f) => f
 
 const DONE_ICON: Record<DoneItem["kind"], IconName> = { pitch: "send", post: "linkedin", event: "people" };
 const TARGET_ICON: Record<string, IconName> = { "LinkedIn post": "linkedin", Stages: "mic", Shows: "mic", Press: "document" };
+const DONE_TAG: Record<DoneItem["kind"], { kind: RowTag["kind"]; word: string }> = {
+  pitch: { kind: "pitch", word: "Pitch" },
+  post: { kind: "post", word: "Post" },
+  event: { kind: "attend", word: "Event" },
+};
+const KIND_TAG = { Post: "post", Pitch: "pitch", Press: "press" } as const;
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+/** "Pitch · sent Dec 20" → "Sent Dec 20": the label row already says Pitch. */
+const whenOf = (detail: string) => cap(detail.split(" · ").slice(1).join(" · ") || detail);
+
+/** The label row of a Library card: the action card's own (dot, kind, status). */
+export function RowLabel({ tag }: { tag: RowTag }) {
+  return (
+    <span className={`action-card__top library-card__top${tag.kind ? ` action-card--kind-${tag.kind}` : ""}`}>
+      {tag.kind ? <span className="action-card__dot" aria-hidden="true" /> : null}
+      <span className="action-card__label">
+        <span className="action-card__type">{tag.word}</span>
+        {tag.status ? <span className="action-card__notice">{tag.status}</span> : null}
+      </span>
+    </span>
+  );
+}
 
 /** One row: what it is, and what it holds for its full view. */
-export type Row = { id: string; filter: Exclude<Filter, "all">; icon: IconName; eyebrow: string; title: string; lead: string } & (
+/** A card's label row, as on Home's cards: the kind's dot and word, then where it stands in label blue
+ *  ("• Pitch · Awaiting feedback"). No kind, no dot: her own files show their word alone. */
+export type RowTag = { kind?: "read" | "pitch" | "post" | "attend" | "press"; word: string; status?: string };
+export type Row = { id: string; filter: Exclude<Filter, "all">; icon: IconName; eyebrow: string; tag: RowTag; when?: string; title: string; lead: string } & (
   | { kind: "draft"; draft: SavedDraft }
   | { kind: "done"; done: DoneItem; log?: LogEntry; /** The draft she wrote for it, kept with it. */ draft?: SavedDraft }
   | { kind: "saved"; item: FeedItem }
@@ -139,12 +170,13 @@ function savedItem(id: string): FeedItem | undefined {
 
 function savedRow(item: FeedItem): Row {
   const base = { id: item.id, filter: "saved" as const, kind: "saved" as const, item };
+  const saved = LIB_COPY.saved;
   if (item.kind === "read")
-    return { ...base, icon: "book", eyebrow: `Read · ${publisherName(item.read.publisherId)}`, title: item.read.title, lead: item.read.reason };
+    return { ...base, icon: "book", eyebrow: `Read · ${publisherName(item.read.publisherId)}`, tag: { kind: "read", word: "Read", status: saved }, when: publisherName(item.read.publisherId), title: item.read.title, lead: item.read.reason };
   if (item.kind === "pitch")
-    return { ...base, icon: "send", eyebrow: `Opportunity · ${INSIGHTS_COPY.opportunities.kinds[item.opp.kind]}`, title: item.opp.name, lead: item.opp.why };
-  if (item.kind === "post") return { ...base, icon: "linkedin", eyebrow: "Post idea", title: item.post.title, lead: item.post.why };
-  return { ...base, icon: "calendar", eyebrow: `Event · ${item.event.where}`, title: item.event.name, lead: item.event.why };
+    return { ...base, icon: "send", eyebrow: `Opportunity · ${INSIGHTS_COPY.opportunities.kinds[item.opp.kind]}`, tag: { kind: "pitch", word: "Pitch", status: saved }, when: INSIGHTS_COPY.opportunities.kinds[item.opp.kind], title: item.opp.name, lead: item.opp.why };
+  if (item.kind === "post") return { ...base, icon: "linkedin", eyebrow: "Post idea", tag: { kind: "post", word: "Post", status: saved }, title: item.post.title, lead: item.post.why };
+  return { ...base, icon: "calendar", eyebrow: `Event · ${item.event.where}`, tag: { kind: "attend", word: "Event", status: saved }, when: item.event.where, title: item.event.name, lead: item.event.why };
 }
 
 /** Everything in her Library, one row each, for the phone's list and the desktop's reading pane:
@@ -174,6 +206,8 @@ export function useLibraryRows(): Row[] {
       draft,
       icon: TARGET_ICON[draft.target] ?? "document",
       eyebrow: LIB_COPY.draftOf(kindOf(draft.target), draft.on),
+      tag: { kind: KIND_TAG[kindOf(draft.target)], word: kindOf(draft.target), status: LIB_COPY.draft },
+      when: draft.on ? LIB_COPY.kept(draft.on) : undefined,
       title: draft.title,
       lead: draft.paragraphs[0] ?? "",
     };
@@ -189,8 +223,11 @@ export function useLibraryRows(): Row[] {
       draft: draftFor(done),
       icon: DONE_ICON[done.kind],
       eyebrow: done.detail,
+      tag: { ...DONE_TAG[done.kind], status: log ? LIB_COPY.loggedTag : LIB_COPY.awaiting },
+      when: whenOf(done.detail),
       title: done.title,
-      lead: log ? (log.lines[0]?.said ?? LIB_COPY.nothingSaid) : LIB_COPY.awaiting,
+      // Awaiting feedback is said once, in the label row; a logged one shows what she said.
+      lead: log ? (log.lines[0]?.said ?? LIB_COPY.nothingSaid) : "",
     };
   }
   return [
@@ -207,6 +244,7 @@ export function useLibraryRows(): Row[] {
         own,
         icon: own.kind === "file" ? "attach" : "link",
         eyebrow: `${own.kind === "file" ? A.fileKind : A.linkKind} · ${A.pill}`,
+        tag: { word: own.kind === "file" ? A.fileKind : A.linkKind, status: LIB_COPY.yours },
         title: own.title,
         lead: own.note || own.tags.join(" · ") || own.source,
       })
@@ -219,6 +257,7 @@ export function useLibraryRows(): Row[] {
         name,
         icon: /\.pdf$/i.test(name) ? "document" : "image",
         eyebrow: LIB_COPY.fromOnboarding,
+        tag: { word: "File", status: LIB_COPY.fromSetup },
         title: name,
         lead: LIB_COPY.profileLead,
       })
@@ -467,23 +506,20 @@ export function Library({ show, open }: { show?: string | null; open?: string | 
           {shown.length ? (
             <ul className="elib__list list-gap--cards" aria-label={LIB_COPY.heading}>
               {shown.map((row) => (
-                <li key={row.id} className={`elib__row elib__row--${row.filter}`}>
-                  <span className="elib__icon" aria-hidden="true">
-                    <Icon name={row.icon} size={20} />
-                  </span>
+                <li key={row.id} className={`elib__row library-card elib__row--${row.filter}`}>
                   <div className="elib__text">
-                    <p className="elib__eyebrow">{row.eyebrow}</p>
-                    <button type="button" className="elib__open" aria-haspopup="dialog" onClick={() => setOpenId(row.id)}>
+                    <RowLabel tag={row.tag} />
+                    <button type="button" className="elib__open library-card__title" aria-haspopup="dialog" onClick={() => setOpenId(row.id)}>
                       {row.title}
                     </button>
-                    <p className="elib__lead">{row.lead}</p>
+                    {row.when ? <p className="library-card__when">{row.when}</p> : null}
+                    {row.lead ? <p className="elib__lead library-card__lead">{row.lead}</p> : null}
                     {row.kind === "done" && (!row.log || stillWaiting(row.log)) ? (
                       <Button variant="secondary" size="sm" className="elib__log" aria-haspopup="dialog" aria-label={LIB_COPY.logItName(row.title)} onClick={() => setLogging(row.done)}>
                         {LIB_COPY.logIt}
                       </Button>
                     ) : null}
                   </div>
-                  <Icon name="chevron" size={16} className="elib__chevron" />
                 </li>
               ))}
             </ul>
@@ -539,11 +575,12 @@ function View({
   return (
     <>
       <div className="ehome-takeover__bar ework-draft__bar">
-        <p className="ehome-card__eyebrow">{row.eyebrow}</p>
+        <RowLabel tag={row.tag} />
         <CloseButton className="ehome-sheet__close" label={LIB_COPY.close} onClick={onClose} />
       </div>
       <div className="ehome-takeover__body">
         <h2 className="ehome-takeover__title">{row.title}</h2>
+        {row.when ? <p className="library-card__when">{row.when}</p> : null}
         {body}
       </div>
       {foot ? <div className="ehome-takeover__foot elib-view__foot">{foot}</div> : null}

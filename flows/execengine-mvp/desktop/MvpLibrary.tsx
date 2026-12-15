@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Badge } from "@/components/primitives/Badge";
 import { Sheet } from "@/components/layout/Sheet";
 import { LibraryTabs } from "@/components/playbook/LibraryTabs";
 import { Button } from "@/components/primitives/Button";
@@ -10,7 +9,7 @@ import { LIBRARY_PANE_COPY } from "@/mock/desktop";
 import { AddOwn } from "@/flows/execengine-mvp/desktop/AddOwn";
 import { LogChat } from "@/flows/execengine-mvp/phone/home/LogChat";
 import { dayDate, type DoneItem } from "@/flows/execengine-mvp/phone/home/home-days";
-import { FILTERS, LIB_COPY, RemoveAsk, isFilter, rowMatches, shownFilter, removeRow, rowParts, useLibraryRows, type Filter, type Row } from "@/flows/execengine-mvp/phone/library/Library";
+import { FILTERS, LIB_COPY, RemoveAsk, RowLabel, isFilter, rowMatches, shownFilter, removeRow, rowParts, useLibraryRows, type Filter, type Row } from "@/flows/execengine-mvp/phone/library/Library";
 import { addOwn, useHome } from "@/flows/execengine-mvp/store";
 
 const A = LIBRARY_PANE_COPY.add;
@@ -141,13 +140,11 @@ export function MvpLibrary({
                 <ul className="reading__list list-gap--cards" aria-label={COPY.listLabel}>
                   {shown.map((row) => (
                     <li key={row.id}>
-                      <button type="button" className="reading-row" aria-current={row.id === chosen?.id ? "true" : undefined} onClick={() => choose(row.id)}>
-                        <span className="reading-row__top">
-                          <span className="desk-signal__label">{row.eyebrow}</span>
-                          {row.filter === "awaiting" ? <Badge>{FILTERS.find((f) => f.id === "awaiting")?.label}</Badge> : null}
-                        </span>
-                        <b className="reading-row__title">{row.title}</b>
-                        <span className="reading-row__lead">{row.lead}</span>
+                      <button type="button" className="reading-row library-card" aria-current={row.id === chosen?.id ? "true" : undefined} onClick={() => choose(row.id)}>
+                        <RowLabel tag={row.tag} />
+                        <b className="reading-row__title library-card__title">{row.title}</b>
+                        {row.when ? <span className="library-card__when">{row.when}</span> : null}
+                        {row.lead ? <span className="reading-row__lead library-card__lead">{row.lead}</span> : null}
                       </button>
                     </li>
                   ))}
@@ -163,10 +160,11 @@ export function MvpLibrary({
               <>
                 <div className="reading-pane__top">
                   <div>
-                    <p className="desk-signal__label">{chosen.eyebrow}</p>
+                    <RowLabel tag={chosen.tag} />
                     <h3 className="reading-pane__title" id="reading-pane-heading" ref={paneHeading} tabIndex={-1}>
                       {chosen.title}
                     </h3>
+                    {chosen.when ? <p className="library-card__when">{chosen.when}</p> : null}
                   </div>
                 </div>
                 <div className="reading-pane__doc mvp-library__doc">

@@ -20426,3 +20426,46 @@ ol.who-box__numbered {
 :is([data-viewport="web"], [data-viewport="tablet"]) .welcome--single .welcome__body:not(:where([data-viewport="mobile"] *)) {
   margin-block: 0;
 }
+
+/* Library cards (16 Dec): the Home card's frame and label row, at every size. The kind's dot and word,
+   then where it stands in label blue ("• Pitch · Awaiting feedback"); the title (Card title, 18); the
+   when as a Caption line right under it, as Home's Awaiting Feedback rows; then the copy. */
+.action-card--kind-press { --ac-kind: var(--color-kind-press); --ac-kind-edge: var(--color-kind-press-edge); }
+
+.library-card.reading-row,
+.library-card.elib__row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: var(--space-md) var(--space-md-lg);
+  border-radius: var(--radius-card);
+}
+
+.library-card .elib__text {
+  gap: 0;
+}
+
+.library-card__top {
+  min-block-size: 0;
+}
+
+.library-card__title {
+  margin-block-start: var(--space-eyebrow-title);
+  font-family: var(--type-card-title-font);
+  font-size: var(--type-card-title-size);
+  font-weight: var(--type-card-title-weight);
+  line-height: var(--type-card-title-leading);
+}
+
+.library-card__when {
+  margin: var(--space-2xs) 0 0;
+  font-family: var(--type-caption-font);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-leading);
+  color: var(--color-text-secondary);
+}
+
+.library-card__lead {
+  margin-block-start: var(--space-title-copy);
+}

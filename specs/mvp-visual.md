@@ -261,6 +261,8 @@ Stone also has 75 (#fbfaf7, the page) and 250 (#d7d4ce, borders). White is #ffff
 | A success note at the top of a page (PageNote) | `--color-note-success-*` | Green 100, with a green 700 edge and icon |
 | An error | `--color-feedback-danger-surface`, `-text`, `-border` | Orange 100, text orange 700, edge orange 500 |
 
+**The label row's blue part** says when or where a card stands: time left (“3 weeks left”), the match (“Good match”), or a status (“Draft”, “Awaiting feedback”, “Saved”) (16 Dec).
+
 **The kinds of opportunity.** One colour each, shown as a 4px strip across the top of the card's words (under the picture on a large card, across the card's top on medium and compact) and a dot before its label (15 Dec). The dot is outlined 1px in the kind's edge colour, on cards as on the Workshop badge: Read Blue 500 outlined Blue 600 (Read was Blue 600, too close to navy), Pitch lime outlined Green 500 (two steps, as lime is faint on white), Post and Attend one step darker (16 Dec). The label always names the kind, so colour is never the only cue.
 
 | Kind | Token | Colour, edge |
@@ -761,7 +763,7 @@ Beside the Content Library spec.
 | Header | The navy page header: the title, a line saying how much is in it, then Make something new (primary) and Add your own (secondary) side by side | Page markup, Button | `--color-surface-inverse`, running to the screen's edges; title `--type-title-*` in `--color-accent-on-inverse`; line in `--color-text-inverse`; `--space-before-actions` (24px) above the buttons |
 | Search | A field with a magnifying glass | Page markup, Icon | Field styles as Input |
 | Filters | All, then one tab per kind of thing | LibraryTabs |  |
-| Rows | Each a white card: an icon in a disc, an eyebrow, the title, two lines of description, and a Log button where it applies | Page markup, Disc, Button | `--color-surface-raised`, `--radius-card`, padding 12px, 12px between parts; icon disc `--color-accent-subtle`; title display face 16px; description 14px, cut at two lines; 12px between rows |
+| Rows | Each a white card on the Home card's frame (16 Dec): 20px corners, 16 by 20 padding, no icon or chevron. The action card's label row: the kind's dot and word, then where it stands in label blue (“• Pitch · Awaiting feedback”, “• Press · Draft”, “• Read · Saved”); her own files show their word with no dot. Then the title (Card title, 18), the when as a Caption line right under it (“Sent Dec 20”, “Kept Dec 21”), as Home's Awaiting Feedback rows, then two lines of copy. Awaiting feedback is said once, in the label row, with no tag. A Log button where it applies. The opened item and the desktop pane open on the same label row. | Page markup, ActionCard's label row, Button | `--type-card-title-*`, `--type-caption-*`, `--space-eyebrow-title`, `--space-title-copy` |
 | An opened item | Full screen: bar, title, the item, and a foot with Remove from Library as a link. A draft also shows Mark as submitted and its versions; her own file or link can be renamed. Removing asks first. | Sheet (full), VersionHistory, Button, ConfirmDialog | Title 22px; the draft on the same white card as the Workshop's; 24px above the versions; 16px between the foot's actions |
 | Add your own | A sheet rising from the foot: file or link, the file or link itself, then name, tags and note, then Cancel and Add to library | Sheet, ToggleGroup, Button, Input, StepActions | `--color-surface`, top corners `--radius-xl`, `--shadow-lg`; heading 22px; 16px between fields |
 
