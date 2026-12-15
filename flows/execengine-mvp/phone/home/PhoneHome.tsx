@@ -147,7 +147,7 @@ export function HomeToday() {
                 heading: C.completed,
                 count: awaiting.length,
                 children: awaiting.length ? (
-                  <ul className="ehome-done ehome-done--navy list-gap--cards">
+                  <ul className="ehome-upcoming ehome-awaiting list-gap--cards">
                     {awaiting.slice(0, 3).map((item) => (
                       <DoneRow key={item.id} item={item} onLog={setLogging} tagged />
                     ))}
@@ -187,7 +187,7 @@ export function HomeToday() {
             </h2>
             {awaiting.length ? (
               <>
-                <ul className="ehome-done ehome-done--navy list-gap--cards">
+                <ul className="ehome-upcoming ehome-awaiting list-gap--cards">
                   {awaiting.slice(0, 3).map((item) => (
                     <DoneRow key={item.id} item={item} onLog={setLogging} tagged />
                   ))}
@@ -351,28 +351,31 @@ const DONE_TAG: Record<DoneKind, { kind: "pitch" | "post" | "attend"; word: stri
 
 /** Tagged (the desktop's side panel): no disc; the action card's label row (the kind's dot and
  *  word) over the title, and only the when under it, as the heading's disc names the section. */
-function DoneRow({ item, onLog, tagged = false }: { item: DoneItem; onLog: (item: DoneItem) => void; tagged?: boolean }) {
+function DoneRow({ item, onLog }: { item: DoneItem; onLog: (item: DoneItem) => void; tagged?: boolean }) {
   const home = useHome();
   // A pitch still waiting to hear back can be logged again.
   const logged = Boolean(home.logs[item.id]) && !stillWaiting(home.logs[item.id]);
   const deadlineId = item.id.startsWith("submitted-") ? item.id.slice("submitted-".length) : null;
+  // The compact action card, as Upcoming's (16 Dec): the kind and when it was sent in the label
+  // row, the title, then Log what happened, or that it's logged.
   return (
-    <li className={`ehome-done__item${logged ? " is-logged" : ""}${tagged ? ` action-card--kind-${DONE_TAG[item.kind].kind}` : ""}`}>
-      {tagged ? null : (
-        <Disc tone="secondary" icon={DONE_ICON[item.kind]} />
-      )}
-      <div className="ehome-done__text">
-        {tagged ? (
-          <div className="action-card__top">
-            <span className="action-card__dot" aria-hidden="true" />
-            <p className="action-card__label">
-              <span className="action-card__type">{DONE_TAG[item.kind].word}</span>
-            </p>
-          </div>
-        ) : null}
-        <p className="ehome-done__title">{item.title}</p>
-        <p className="ehome-done__detail">{tagged ? when(item.detail) : item.detail}</p>
-        {logged ? (
+    <ActionCard
+      as="li"
+      size="compact"
+      className={`ehome-awaiting__card${logged ? " is-logged" : ""}`}
+      kind={DONE_TAG[item.kind].kind}
+      label={DONE_TAG[item.kind].word}
+      timeLeft={when(item.detail)}
+      title={item.title}
+      secondary={
+        deadlineId ? (
+          <button type="button" className="link" onClick={() => setSubmitted(deadlineId, false)} aria-label={C.moveBackName(oppById(deadlineId)?.name ?? item.title)}>
+            {C.moveBack}
+          </button>
+        ) : undefined
+      }
+      status={
+        logged ? (
           <p className="ehome-done__logged">
             <span className="north__file-check" aria-hidden="true">
               <Icon name="check" />
@@ -381,20 +384,10 @@ function DoneRow({ item, onLog, tagged = false }: { item: DoneItem; onLog: (item
               {C.logged}
             </Link>
           </p>
-        ) : (
-          <div className="ehome-deadline__actions">
-            {deadlineId ? (
-              <button type="button" className="link" onClick={() => setSubmitted(deadlineId, false)} aria-label={C.moveBackName(oppById(deadlineId)?.name ?? item.title)}>
-                {C.moveBack}
-              </button>
-            ) : null}
-            <Button variant="secondary" size="sm" aria-label={C.logItName(item.title)} aria-haspopup="dialog" onClick={() => onLog(item)}>
-              {C.logIt}
-            </Button>
-          </div>
-        )}
-      </div>
-    </li>
+        ) : undefined
+      }
+      action={logged ? undefined : { label: C.logIt, name: C.logItName(item.title), onClick: () => onLog(item), hasPopup: true }}
+    />
   );
 }
 

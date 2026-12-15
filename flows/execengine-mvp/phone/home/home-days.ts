@@ -52,7 +52,7 @@ export const HOME_COPY = {
   allHeading: "Awaiting Feedback",
   moveBack: "Not sent yet",
   moveBackName: (name: string) => `Not sent yet: move ${name} back to Upcoming`,
-  logIt: "Log what happened",
+  logIt: "Log it",
   logItName: (title: string) => `Log what happened: ${title}`,
   logged: "Logged in your Library",
   seeLog: "See it in your Library",

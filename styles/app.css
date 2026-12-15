@@ -20500,29 +20500,3 @@ ol.who-box__numbered {
   background-clip: border-box;
 }
 
-/* Awaiting Feedback (16 Dec): navy cards at every size, each with the label row (dot + kind) and
-   the card title (18). In the desktop side panel they stay cards, as Upcoming's, not rows. */
-.ehome-done__title {
-  font-family: var(--type-card-title-font);
-  font-size: var(--type-card-title-size);
-  font-weight: var(--type-card-title-weight);
-  line-height: var(--type-card-title-leading);
-}
-.ehome-done__item:has(> .ehome-done__text:first-child) {
-  grid-template-columns: minmax(0, 1fr);
-}
-.ehome-done--navy .action-card__type {
-  color: var(--color-text-inverse);
-}
-.side-panel .ehome-done.ehome-done--navy {
-  gap: var(--space-between-cards);
-}
-.side-panel .ehome-done--navy .ehome-done__item {
-  padding: var(--space-divided-item) var(--space-card-padding);
-  border: var(--border-width-thin) solid var(--color-surface-inverse);
-  border-radius: var(--radius-card);
-  background-color: var(--color-surface-inverse);
-}
-.side-panel .ehome-done--navy .ehome-done__item + .ehome-done__item {
-  border-block-start: var(--border-width-thin) solid var(--color-surface-inverse);
-}
