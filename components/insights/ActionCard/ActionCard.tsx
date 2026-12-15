@@ -105,7 +105,7 @@ const KIND_NAME: Record<ActionCardKind, string> = {
 const KIND_ICON: Record<ActionCardKind, IconName> = {
   read: "document",
   pitch: "calendar",
-  post: "document",
+  post: "pencil",
   attend: "calendar",
   "check-in": "message",
   signals: "trend-up",

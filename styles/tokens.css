@@ -217,6 +217,12 @@
   --color-kind-post-edge: var(--brand-green-700);
   --color-kind-attend: var(--brand-orange-400);
   --color-kind-attend-edge: var(--brand-orange-500);
+  /* A kind's colour where it has to read on navy (a stand-in picture's icon): Read and Post step
+     lighter, as their own colours sink into navy; Pitch and Attend hold (15 Dec). */
+  --color-kind-read-on-inverse: var(--brand-blue-300);
+  --color-kind-pitch-on-inverse: var(--color-kind-pitch);
+  --color-kind-post-on-inverse: var(--brand-green-500);
+  --color-kind-attend-on-inverse: var(--color-kind-attend);
   /* Press is the Workshop's alone, never in the feed: stone, so it takes no other kind's color. */
   --color-kind-press: var(--brand-stone-400);
   --color-kind-press-edge: var(--brand-stone-500);

@@ -19892,10 +19892,12 @@ ol.who-box__numbered {
   background-color: var(--ac-kind);
 }
 
-.action-card--kind-read { --ac-kind: var(--color-kind-read); --ac-band: var(--color-image-read); --ac-band-ink: var(--color-image-read-ink); }
-.action-card--kind-pitch { --ac-kind: var(--color-kind-pitch); --ac-band: var(--color-image-event); --ac-band-ink: var(--color-image-event-ink); }
-.action-card--kind-post { --ac-kind: var(--color-kind-post); --ac-band: var(--color-image-read); --ac-band-ink: var(--color-image-read-ink); }
-.action-card--kind-attend { --ac-kind: var(--color-kind-attend); --ac-band: var(--color-image-event); --ac-band-ink: var(--color-image-event-ink); }
+/* With no picture of its own a content card is navy, the kind's icon in its accent colour over the
+   kind's strip: one set (15 Dec; they were each a light tint). */
+.action-card--kind-read { --ac-kind: var(--color-kind-read); --ac-band: var(--color-surface-inverse); --ac-band-ink: var(--color-kind-read-on-inverse); }
+.action-card--kind-pitch { --ac-kind: var(--color-kind-pitch); --ac-band: var(--color-surface-inverse); --ac-band-ink: var(--color-kind-pitch-on-inverse); }
+.action-card--kind-post { --ac-kind: var(--color-kind-post); --ac-band: var(--color-surface-inverse); --ac-band-ink: var(--color-kind-post-on-inverse); }
+.action-card--kind-attend { --ac-kind: var(--color-kind-attend); --ac-band: var(--color-surface-inverse); --ac-band-ink: var(--color-kind-attend-on-inverse); }
 .action-card--kind-check-in {
   --ac-kind: var(--color-surface-inverse);
   --ac-band: var(--color-surface-inverse);
@@ -19906,6 +19908,18 @@ ol.who-box__numbered {
 .action-card--kind-follow-up { --ac-kind: var(--color-image-event); --ac-band: var(--color-image-event); --ac-band-ink: var(--color-image-event-ink); }
 .action-card--kind-review { --ac-kind: var(--color-image-event); --ac-band: var(--color-image-event); --ac-band-ink: var(--color-image-event-ink); }
 .action-card--kind-win { --ac-kind: var(--color-image-podcast); --ac-band: var(--color-image-podcast); --ac-band-ink: var(--color-image-podcast-ink); }
+
+/* A pitch whose source gave no picture: the same navy stand-in, its icon in the Pitch lime, on the
+   card and in More details. */
+.action-card--kind-pitch :is(.feed-card__image--event, .feed-card__image--podcast, .feed-card__image--article, .feed-card__image--read) {
+  background-color: var(--color-surface-inverse);
+  color: var(--color-kind-pitch-on-inverse);
+}
+
+/* The big icon on a picture or band is drawn finer than the interface's icons (15 Dec). */
+:is(.action-card__band-icon, .feed-card__image) > svg {
+  stroke-width: 1;
+}
 
 .action-card__band {
   position: relative;
