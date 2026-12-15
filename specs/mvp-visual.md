@@ -311,15 +311,13 @@ The Continue with Google button alone is set in Google Sans Medium, as Google's 
 | Title | Page titles: every h1 | Rethink Sans | 36px | 28px | 600 | 1.15 | 0 |
 | Heading | Section headings: every h2 | Rethink Sans | 28px | 22px | 600 | 1.3 | 0 |
 | Smaller headings | h3, h4, h5, h6 | Rethink Sans | 22, 18, 16, 14px |  | 600 | 1.15 | 0 |
-| Subheading | A strong line inside a section; a list row's main line | Inter | 16px |  | 600 | 1.3 | 0 |
-| Card title | A card's title | Inter | 16px |  | 600 | 1.3 | 0 |
+| Subheading | A strong line inside a section; a list row's main line; a card's title (Card title merged in, 16 Dec) | Inter | 16px |  | 600 | 1.3 | 0 |
 | Body | Reading text | Inter | 16px |  | 400 | 1.7 | 0 |
 | Body small | Descriptions, secondary lines, messages under a group | Inter | 14px |  | 400 | 1.7 | 0 |
 | Label | Field labels and button text | Inter | 14px |  | 600 | 1.3 | 0 |
 | Caption | Fine print and meta lines | Inter | 13px |  | 400 | 1.3 | 0 |
-| Eyebrow | The small line above a title, in capitals | Inter | 12px |  | 600 | 1.3 | 0.08em |
-| Group title | A settings group's name, in capitals | Inter | 14px |  | 600 | 1.3 | 0.08em |
-| Editorial | Pull quotes and serif lines; smaller steps 18, 16 and 14px (the 14px step at 600) | Libre Baskerville | 28px | 22px | 400 | 1.3 | 0 |
+| Eyebrow | The small line above a title, in capitals; a settings group's name (Group title merged in, 16 Dec) | Inter | 12px |  | 600 | 1.3 | 0.08em |
+| Editorial | Pull quotes and serif lines; smaller steps 18 and 14px (the 14px step at 600) | Libre Baskerville | 28px | 22px | 400 | 1.3 | 0 |
 | Figure | A number set as a figure; 36px for the stage number on the plan track | Libre Baskerville | 22px |  | 700 | 1.15 | 0.04em |
 
 **Eyebrow colour (16 Dec).** On light, an eyebrow is always the label blue (`--color-text-label`, Blue 600), as Why it fits; no body text is that blue, so an eyebrow never matches its words. This covers Insights' date headers, Workshop's step labels and the Signal Picture's Start and Now. The kind label on a card stays dark beside its coloured dot. On navy it takes the colour the words under it don't: yellow (`--color-eyebrow-on-inverse`) over white words, white (`--color-eyebrow-over-accent`) over yellow words (Insight of the day over its quote, Your Positioning Statement over hers, the Signal Picture's date over its title).
@@ -612,7 +610,7 @@ Beside the Home spec. 32px (`--space-between-sections`) between sections. On day
 | Navy lead | Running to the screen's edges: the win note (when there is one), the greeting, centred, Insight of the day, and View more insights | PageNote (win), InsightOfDay | `--color-insight-surface`, text `--color-insight-text`; greeting `--type-subheading-*` in `--color-insight-headline`, its line `--type-body-sm-*`; the insight's quote `--type-editorial-*` in `--color-insight-headline`; Why it fits under a `--color-insight-divider` rule in `--color-callout-text-on-inverse` |
 | Your Next Moves | A carousel of large cards, one and a bit showing, with arrows and "2 of 5" | CardCarousel, ActionCard (large) | Title `--type-heading-*`; slides 88% wide, 12px apart; cards `--color-surface-raised`, `--border-thin`, `--radius-card`, `--shadow-md`, padding 16px, title 18px; an opportunity's picture band 144px |
 | Upcoming | Compact cards, or a bordered empty line | ActionCard (compact) | 12px between cards; empty line 1px `--color-border`, `--radius-card`, padding 16px, 14px |
-| Awaiting Feedback | Navy rows, each with an icon, the title, a detail and a small button | Disc, Button (secondary, small) | `--color-surface-inverse`, `--radius-card`, padding 20px / `--space-card-padding`; title `--type-card-title-*` in `--color-text-inverse`; detail 14px `--color-text-inverse-muted` |
+| Awaiting Feedback | Navy rows, each with an icon, the title, a detail and a small button | Disc, Button (secondary, small) | `--color-surface-inverse`, `--radius-card`, padding 20px / `--space-card-padding`; title `--type-subheading-*` in `--color-text-inverse`; detail 14px `--color-text-inverse-muted` |
 
 **Desktop**
 
@@ -680,7 +678,7 @@ Beside the Insights spec. Phone and desktop draw the same card row, so a card ch
 | Header band | The page title and a one-line lead on navy, running to the screen's edges | Page markup | `--color-surface-inverse`; title `--type-title-*` at the phone size (28px) in `--color-accent-on-inverse`; lead `--type-body-*` in `--color-text-inverse`; side padding `--space-screen-side`, 12px title to lead |
 | Filters | All, Read, Pitch, Post, Attend, each with a count; the chosen tab's line in its kind's colour | LibraryTabs | 1px `--color-border` under the row; 8px below the band |
 | Day groups | A date heading that sticks while its cards scroll, then that day's cards | Page markup | Date `--type-eyebrow-*`, capitals, `--color-text-secondary`, on `--color-surface`; 24px from date to cards, 48px between days, `--space-between-cards` (12px) between cards |
-| Cards | Read, Post and Attend as large ActionCards; Pitch as the same card with its pitch actions | ActionCard (large) | `--color-surface-raised`, `--radius-card` (20px), `--border-thin`; the picture band on top (her picture, else the kind's `--color-image-*` and icon) over a 4px divider in the kind's colour; padding `--space-md`; title `--type-card-title-*`; 16px above Why it fits |
+| Cards | Read, Post and Attend as large ActionCards; Pitch as the same card with its pitch actions | ActionCard (large) | `--color-surface-raised`, `--radius-card` (20px), `--border-thin`; the picture band on top (her picture, else the kind's `--color-image-*` and icon) over a 4px divider in the kind's colour; padding `--space-md`; title `--type-subheading-*`; 16px above Why it fits |
 | End of the feed | One short line | Page markup | 14px, `--color-text-secondary` |
 | An opened opportunity | Full screen: a close bar, the picture, title, Visit site, description, Why it fits, the facts, and the actions in a foot that stays put | Sheet (full), CloseButton, Badge, Button | Padding `--space-screen-side`; picture corners `--radius-lg`; title display face 22px; description 16px `--color-text-secondary`; foot on `--color-surface` with a 1px `--color-border` above |
 
@@ -859,5 +857,5 @@ Beside the Admin profile spec. Desktop only, with the same stepped-up type.
 | --- | --- | --- | --- |
 | Header | Back, the admin's name, a line under it; no band | Page markup | Name `--type-title-*` |
 | Two columns | A list of sections at the left (18 to 24rem wide) that stays in view, and the chosen section at the right (at most 46rem) | SettingsGroup, SettingsRow | 32px between the columns; the chosen row `--color-surface-selected`, with no bar |
-| The chosen section | Its heading, then Your details or Your cohort as rows, or What you can see on a white card. Edit opens a form on a card in place. | SettingsGroup, SettingsRow, Input, StepActions | Heading `--type-heading-*`; card `--color-surface-raised`, `--radius-card`; form heading `--type-card-title-*`; rows padded 16px and 32px, cards 32px |
+| The chosen section | Its heading, then Your details or Your cohort as rows, or What you can see on a white card. Edit opens a form on a card in place. | SettingsGroup, SettingsRow, Input, StepActions | Heading `--type-heading-*`; card `--color-surface-raised`, `--radius-card`; form heading `--type-subheading-*`; rows padded 16px and 32px, cards 32px |
 | Sign out | At the bottom right; asks first | Button (secondary), ConfirmDialog |  |

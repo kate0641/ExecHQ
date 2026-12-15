@@ -441,16 +441,6 @@
   --type-eyebrow-weight: var(--weight-semibold);
   --type-eyebrow-leading: var(--leading-snug);
   --type-eyebrow-tracking: var(--tracking-label);
-  --type-group-title-font: var(--font-body);
-  --type-group-title-size: var(--text-sm);
-  --type-group-title-weight: var(--weight-semibold);
-  --type-group-title-leading: var(--leading-snug);
-  --type-group-title-tracking: var(--tracking-label);
-  --type-card-title-font: var(--font-body);
-  --type-card-title-size: var(--text-md);
-  --type-card-title-weight: var(--weight-semibold);
-  --type-card-title-leading: var(--leading-snug);
-  --type-card-title-tracking: var(--tracking-normal);
 
   --type-figure-font: var(--font-serif);
   --type-figure-size: var(--text-xl);
@@ -462,7 +452,6 @@
   --type-editorial-font: var(--font-serif);
   --type-editorial-size: var(--text-2xl);
   --type-editorial-size-md: var(--text-lg);
-  --type-editorial-size-sm: var(--text-md);
   --type-editorial-size-xs: var(--text-sm);
   --type-editorial-weight-xs: var(--weight-semibold);
   --type-editorial-size-phone: var(--text-xl);
