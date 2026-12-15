@@ -39,7 +39,7 @@ These show up in several specs. Each applies wherever the spec describes the thi
 
 | Area | The spec says | The build (follow this) |
 | --- | --- | --- |
-| Rail open/close button (§3, §4.1) | At the left of the desktop top bar, before the logo | In the desktop top bar, just right of the logo (15 Dec; it had moved to the foot of the rail). Her initials stay at the right. Its names (“Close the menu” / “Open the menu”) and aria-expanded are unchanged. |
+| Rail open/close button (§3, §4.1) | At the left of the desktop top bar, before the logo | In the desktop top bar, just right of the logo, its icon's bottom on the logo's baseline (16 Dec) (15 Dec; it had moved to the foot of the rail). Her initials stay at the right. Its names (“Close the menu” / “Open the menu”) and aria-expanded are unchanged. |
 | Desktop top bar sizes | Not described | The logo at its extra-large size (36px); the initials circle 40px. |
 | Page headers on the phone and tablet | Not described | Every page in the main menu except Home opens with the navy header band: the page title in `--color-accent-on-inverse` and its lead in `--color-text-inverse`. On the tablet the band runs to the screen's edges, as on the phone. Content Library now has it too. |
 
@@ -613,7 +613,7 @@ Beside the Home spec. 32px (`--space-between-sections`) between sections. On day
 | --- | --- | --- | --- |
 | Page | The main panel, at most `--page-max-width` (72rem) | Page markup |  |
 | Greeting and insight | No navy block: the greeting at the left, then the insight as one wide card, the quote at the left (2 parts) and Why it fits at the right (1 part) behind a rule; View more insights under it | PageNote (win), InsightOfDay (wide) | Greeting `--type-title-*` (36px); card padding 32px; quote 28px; link 16px under, in `--color-text-primary` |
-| Two columns | Your Next Moves two across at the left (2 parts); Upcoming and Awaiting Feedback in a side panel at the right (1 part, at least 18rem) | ActionCard (large), SidePanel | 32px between columns; 12px between cards; panel `--color-surface-raised`, 1px `--color-border`, `--radius-card`, padding `--space-card-padding`, heading display face 22px with a count |
+| Two columns | Your Next Moves two across at the left (2 parts), the cards only as tall as their content, not stretched to the side panel (16 Dec); Upcoming and Awaiting Feedback in a side panel at the right (1 part, at least 18rem) | ActionCard (large), SidePanel | 32px between columns; 12px between cards; panel `--color-surface-raised`, 1px `--color-border`, `--radius-card`, padding `--space-card-padding`, heading display face 22px with a count |
 
 **On tablet** the carousel shows two cards at once (44% wide each). The navy lead stops 8px short of each side, because it bleeds by the phone's 16px into the tablet's 24px margins. That is a build fault, not a design: build it edge to edge.
 

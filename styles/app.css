@@ -17136,6 +17136,9 @@ ul.ewr-tiles {
    foot of the menu). */
 .mvp-desk__bar > .mvp-desk__rail-toggle {
   margin-inline-start: var(--space-xs);
+  /* The icon's drawn bottom sits on the logo's baseline, the bottom of "ExecEngine" without the g's
+     tail (16 Dec). Centred, it sat 2.8px high; measured at the logo's 36px size. */
+  translate: 0 0.175rem;
 }
 
 /* Her initials, one step up on the desktop: 40, the size of the menu's section discs (32 on the
@@ -17184,7 +17187,10 @@ ul.ewr-tiles {
   grid-row: 2;
 }
 
+/* Only as tall as its cards: it stretched to the side panel's height, and the cards with it, leaving
+   empty space over their buttons (16 Dec). */
 .ehome-desk-moves {
+  align-self: start;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-md);
