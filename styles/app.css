@@ -19864,10 +19864,21 @@ ol.who-box__numbered {
   box-shadow: var(--shadow-md);
 }
 
-/* The kind's color: the band when there is one, otherwise the line. Drawn inside the corner. */
+/* The kind's color is always a 4px strip across the top of the words: under the picture on a
+   large card, across the card's top on medium and compact (no picture). Never a line down the
+   left (15 Dec). The card's rounded corners clip the strip's ends. */
 .action-card--medium,
 .action-card--compact {
-  box-shadow: inset var(--space-2xs) 0 0 var(--ac-kind);
+  padding-block-start: var(--space-2xs);
+}
+
+.action-card--medium::before,
+.action-card--compact::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: var(--space-2xs);
+  background-color: var(--ac-kind);
 }
 
 .action-card--kind-read { --ac-kind: var(--color-kind-read); --ac-band: var(--color-image-read); --ac-band-ink: var(--color-image-read-ink); }

@@ -45,7 +45,7 @@ export interface ActionCardProps {
   as?: "article" | "li";
   className?: string;
   /** Large: picture band over a 4px kind-color divider, then medium's body; 18 title, 44 button,
-   *  shadow. Medium: dot and word, kind line down the left, 36 button. Compact: as medium, one
+   *  shadow. Medium: dot and word, the kind's strip across the top, 36 button. Compact: as medium, one
    *  detail line, no match, save or why. */
   size: ActionCardSize;
   /** Sets the label's default word, the dot and kind-line color, and the band's stand-in color. */
@@ -198,31 +198,7 @@ export function ActionCard({
   );
 
   const shownPicture = large && picture && (picture.tone || picture.photo || picture.cover || picture.logo) ? picture : undefined;
-  const pictureNode = shownPicture ? (
-    <div
-      className={[
-        "feed-card__image action-card__picture",
-        shownPicture.cover
-          ? `feed-card__image--cover${shownPicture.cover.art ? ` feed-card__image--art cover--${shownPicture.cover.art}` : ""}`
-          : shownPicture.logo
-            ? "feed-card__image--logo"
-            : shownPicture.photo
-              ? `feed-card__image--photo photo--${shownPicture.photo}`
-              : `feed-card__image--${shownPicture.tone}`,
-      ].join(" ")}
-      aria-hidden="true"
-    >
-      {shownPicture.cover ? (
-        <span className={["feed-card__cover", shownPicture.cover.art ? null : `feed-card__cover--${shownPicture.cover.tone}`].filter(Boolean).join(" ")}>
-          {shownPicture.cover.art ? null : <span className="feed-card__cover-name">{shownPicture.cover.name}</span>}
-        </span>
-      ) : shownPicture.logo ? (
-        <span className="feed-card__logo">{shownPicture.logo}</span>
-      ) : shownPicture.photo ? null : (
-        <Icon name={icon ?? KIND_ICON[kind]} size={48} />
-      )}
-    </div>
-  ) : null;
+  const pictureNode = shownPicture ? <ActionCardPictureView picture={shownPicture} icon={icon ?? KIND_ICON[kind]} /> : null;
 
   return (
     <Tag
@@ -305,6 +281,36 @@ export function ActionCardLabel({
         ))}
       </p>
       {children}
+    </div>
+  );
+}
+
+/** The card's picture: a cover, a logo on navy, a photo, or the kind's stand-in with its icon.
+ *  Exported so a fuller view of the same thing (More details) shows the same picture (15 Dec). */
+export function ActionCardPictureView({ picture, icon }: { picture: ActionCardPicture; icon: IconName }) {
+  return (
+    <div
+      className={[
+        "feed-card__image action-card__picture",
+        picture.cover
+          ? `feed-card__image--cover${picture.cover.art ? ` feed-card__image--art cover--${picture.cover.art}` : ""}`
+          : picture.logo
+            ? "feed-card__image--logo"
+            : picture.photo
+              ? `feed-card__image--photo photo--${picture.photo}`
+              : `feed-card__image--${picture.tone}`,
+      ].join(" ")}
+      aria-hidden="true"
+    >
+      {picture.cover ? (
+        <span className={["feed-card__cover", picture.cover.art ? null : `feed-card__cover--${picture.cover.tone}`].filter(Boolean).join(" ")}>
+          {picture.cover.art ? null : <span className="feed-card__cover-name">{picture.cover.name}</span>}
+        </span>
+      ) : picture.logo ? (
+        <span className="feed-card__logo">{picture.logo}</span>
+      ) : picture.photo ? null : (
+        <Icon name={icon} size={48} />
+      )}
     </div>
   );
 }

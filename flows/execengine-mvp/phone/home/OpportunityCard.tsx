@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ActionCard, ActionCardLabel, type ActionCardMatch, type ActionCardProps } from "@/components/insights/ActionCard";
+import { ActionCard, ActionCardLabel, ActionCardPictureView, type ActionCardMatch, type ActionCardProps } from "@/components/insights/ActionCard";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
 import { Icon, type IconName } from "@/components/primitives/Icon";
@@ -177,9 +177,11 @@ export function OpportunityTakeover({ o, top, onClose }: { o: Opportunity | null
           </div>
           <div className="ehome-takeover__body">
             <div className="feed-card__media">
-              <div className={`feed-card__image feed-card__image--${o.kind}${photo ? ` feed-card__image--photo photo--${photo}` : ""}`} aria-hidden="true">
-                {photo ? null : <Icon name={KIND_ICON[o.kind]} size={48} />}
-              </div>
+              {/* The card's own picture (cover, logo on navy, photo or stand-in), as on the card (15 Dec). */}
+              <ActionCardPictureView
+                picture={{ tone: o.kind, photo, cover: coverOf(o), logo: hasLogo(o.id) ? (o.from ?? o.source) : undefined }}
+                icon={KIND_ICON[o.kind]}
+              />
               <SaveIt o={o} className="feed-card__save" />
             </div>
             {/* The card's own label row, in the card's place above the title: the kind's dot, Pitch
