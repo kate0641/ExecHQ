@@ -28,13 +28,13 @@ These show up in several specs. Each applies wherever the spec describes the thi
 | Empty and zero states | Presence: “An empty box is dashed”. Week in Review: “A tile at zero is drawn quieter” | No dashed edges and no quieter tiles. An empty box is the same panel as a filled one, and a zero tile looks like any other. Week in Review has no separate zero-tile state. |
 | “Draft my guest pitch” | The pitch button for a show | “Draft my pitch” (Home, Insights, Workshop) |
 | Save | Top right of the picture: a calendar for dated items, a bookmark for undated ones | Always a 24px bookmark with no circle, at the right end of the label row under the picture. In More details it stays on the picture, also a bookmark. Where it saves to (Upcoming or the Library) and the green bar’s wording are unchanged. |
-| The kind label | A badge with the kind and an icon (Read: book, Pitch: send, Post: LinkedIn, Attend: calendar). Home: “one tag on the picture”, and Top Move “with a star” | A coloured dot and the kind’s word, on a label row under the picture, then the match: “• Pitch · Strong match”. Every opportunity reads “Pitch”, LinkedIn reply posts included. Top Move reads “Top Move · Strong match” with no star. Medium cards have a 4px line in the kind’s colour down the left edge. |
+| The kind label | A badge with the kind and an icon (Read: book, Pitch: send, Post: LinkedIn, Attend: calendar). Home: “one tag on the picture”, and Top Move “with a star” | A coloured dot and the kind’s word, on a label row under the picture, then the match: “• Pitch · Strong match”. Every opportunity reads “Pitch”, LinkedIn reply posts included. Top Move reads “Top Move · Strong match” with no star. The kind’s colour runs as a 4px strip across the top of the card’s words (under the picture on a large card, across the card’s top on a compact one), never a line down the left edge. |
 | Chips that only show | Presence Core Strengths and Library tags “as chips” | Plain words joined by “ · ”. |
 | Close buttons | Shared: the drawer’s close is “a flat cross, not the raised close button used on sheets” | Every close button is a flat ×, sheets included. |
 | More details on tablet and desktop | Not described | A pop-up in the middle with rounded corners, only as tall as its content; past the screen's height it scrolls inside. The phone keeps the full-screen takeover (15 Dec; the tablet had the phone's full-height takeover, leaving a long empty stretch). |
 | Headings on the phone | Not described | One size step smaller than on the tablet and desktop: section titles, column headings and her statement 22 (28), the page greeting 28 (36), her roles 16–18 (22). Body text, labels and buttons are the same at every size. The designer's call after the breakpoint sweep (16 Dec); every other component looks the same at every size. |
 | Insights feed columns | Not described | One column on the phone, two across on the tablet, three across on the desktop; each card keeps its own height (15 Dec). |
-| Phone page headers | Not described | Insights, Workshop, Presence and Content Library open with a navy band and a yellow title on the phone and the tablet (see “Page headers on the phone and tablet” below). Profile, reached from her initials, has no band. |
+| Phone page headers | Not described | Insights, Workshop, Presence and Content Library open with a navy band and a yellow title on the phone and the tablet (see “Page headers at every size” below). Profile, reached from her initials, has no band. |
 
 ### Shared behaviour and navigation
 
@@ -424,7 +424,7 @@ When she has asked for reduced motion, movement and pulses stop and changes happ
 
 **Things she taps.** A button is 44px tall with 20px each side (`--button-height`, `--button-padding-inline`). Nothing tappable is smaller than 44 by 44px (`--button-target`): a compact button keeps an invisible 44px band around it. A round icon button is 44px; inside a field it is 32px. Menus are 15 to 20rem wide.
 
-**Small marks.** A status dot is 8px with a 3px halo. The logo is 20.8px tall in a header and 36px where it stands alone. A list row's leading picture or icon is 36px.
+**Small marks.** A kind’s dot is 8px, outlined 1px in the kind’s edge colour, with no halo. The logo is 20.8px tall in a header and 36px where it stands alone. A list row's leading picture or icon is 36px.
 
 **Widths.**
 
@@ -516,7 +516,7 @@ The tables follow the group each component belongs to (primitives, form controls
 | [GuidePage](/showroom/components#guidepage) | One page of guided onboarding: the page, and its main action at the foot. With an answer drawer, the question stays on the page. | Onboarding | Cover, a page, a foot of its own |
 | [OnboardingSteps](/showroom/components#onboardingsteps) | Onboarding's three parts across the dark header (Account, Positioning Statement, Your Future), each with a thick bar under it; done and current are filled, the current name bold. | Onboarding | Each of the three parts current |
 | [Welcome](/showroom/components#welcome) | The login welcome (component Welcome; it was WelcomeSplit): one dark page, the wordmark and one serif line, the form on a white sheet centred. Single is the default; the split layout is archive only (16 Dec). | Both logins | Default, error, single screen (the logins), with a suffix (Enterprise), compact, with a footer, empty |
-| [StepHeader](/showroom/components#stepheader) | The top of a step: eyebrow, heading and a line. The heading can take focus, so focus is never left on a control that has just been replaced. | Both logins, inside WelcomeSplit | Default, with an eyebrow, with a line |
+| [StepHeader](/showroom/components#stepheader) | The top of a step: eyebrow, heading and a line. The heading can take focus, so focus is never left on a control that has just been replaced. | Both logins, inside Welcome | Default, with an eyebrow, with a line |
 | [CardCarousel](/showroom/components#cardcarousel) | A row of cards she swipes or steps through, the next one peeking. Previous, Next and a count are there for anyone who can't swipe; left out with one card. | Home on the phone | Three cards, one card, Previous off at the first, long text |
 | [SidePanel](/showroom/components#sidepanel) | A narrow panel beside the main column, holding short lists under headings with counts. | Home on desktop (Upcoming, Awaiting Feedback) | Default, empty, long text |
 | [Panel](/showroom/components#panel) | A titled surface; the plain container others build on. Its heading level is set by the page. Strip: a slim navy head over a white body, the title on the Subheading role in yellow. Band: the strip exactly, with a light-blue head (`--color-surface-band`) and the title in ink; a note from ExecEngine. Either can carry an icon before its title. Head padding 8px / 20px; body 20px (`--space-feature-padding`) all round. Strip can stack its head (16 Dec): an eyebrow line, the title (optionally large, 22), a lead line, then the action as a 14 link. | Presence, Week in Review | Default, inverse, strip with Edit, band, with an icon, no header, empty |
@@ -752,7 +752,7 @@ Beside the Presence spec. Every edit opens a centred pop-up (Sheet, modal): `--c
 
 | Area | What's in it | Components | Tokens |
 | --- | --- | --- | --- |
-| Heading | The page title, full width, no band | Page markup | Display face 28px |
+| Heading | The page title in the navy band, running from the side menu's edge to the right (16 Dec), the Positioning Statement under it | Page markup | `--color-surface-inverse`; title display face 28px in `--color-headline-on-inverse` |
 | Positioning Statement | Full width, in two parts: the statement at the left (2 parts), Today over Where you're headed at the right (1 part) behind a divider, with an arrow down between them, centred under the discs | StatementCard | Both roles Rethink semibold 22px in white `--color-callout-text-on-inverse` (16 Dec); eyebrow `--color-eyebrow-over-accent`; Where you're headed at most `--content-measure-short` (42ch) wide; divider 1px `--color-statement-divider`; the arrow at least 64px (`--space-3xl`) tall; padding 32px; corners `--radius-card` (20px, 16 Dec) |
 | Your Signal Picture | As the phone, each icon in a 32px gradient disc | SignalPicture, BaselineList, Disc (secondary) | 24px between the card's parts; rows 16px above and below |
 | Two columns | Where you stand (win note, Signal Picture, past weeks) at the left, 1.75 parts; Who you are (filled in, the five boxes) at the right, 1 part | As phone | 24px down and 32px across between the columns |
