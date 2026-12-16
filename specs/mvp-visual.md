@@ -10,11 +10,11 @@ This doc sits beside the locked MVP interaction specs and does not replace them.
 
 The specs were locked at commit e54f657e. This doc describes main after the design-system clean-up (PR #37, merged 14 Dec 2026) and the fixes that followed it.
 
-**Updated for PR #41** (Week in Review, Presence, the navy page headers, Insights' pictures). It changes: section 1's shared, Week in Review, Insights, Presence and Content Library rows; the colour table; the Disc, Panel, ActionCard, BaselineList, PastWeeks, StatementCard and ColumnChart rows; and the Week in Review, Insights, Presence, Content Library and Admin dashboard page sections. The PR's diff of this file shows every line.
+**Updated for PRs #41 and #42** (16 Dec 2026): Week in Review, Presence, the navy page headers at every size and Insights' pictures (#41); then the rules for shadows, hover and selected, the compact action card for Awaiting Feedback, Log and Workshop, Workshop's opportunity panel, and type, size and spacing tokens folded together (#42). Section 1, the foundations, and the component and page rows they touch are updated. The PRs' diffs of this file show every line.
 
 ## 1. Where the build differs from the interaction spec
 
-The build has moved on from the locked specs in 60 places, almost all from the design-system clean-up. Each is listed below by page. Where a row and the spec disagree, follow the row.
+The build has moved on from the locked specs in 98 places, most from the design-system clean-up and the design passes after it. Each is listed below by page. Where a row and the spec disagree, follow the row.
 
 ### Across every page
 
@@ -79,9 +79,9 @@ These show up in several specs. Each applies wherever the spec describes the thi
 | More details (§4.5) | A link with a chevron | A plain link, no chevron. |
 | Upcoming rows (§4.7) | The deadline’s date as a calendar leaf (month and day) | A compact action card: a label row with the kind’s dot, “Pitch” and the time left (“• Pitch · 3 weeks left”); the title; one clock line with the deadline (“Call for proposals closes Mon, Feb 1, 2027”); Remove as a link at the foot’s left and Mark submitted as a small light-blue secondary button at the right. A 4px strip in the kind’s colour runs across the card’s top (15 Dec; it was a line down the left edge). No calendar leaf. |
 | Upcoming length (§4.7) | Not described | On phone and tablet only the 3 soonest show. “View all” (named “View all n upcoming deadlines”, with aria-expanded) opens the rest in place; “Show fewer” closes them. Desktop shows all. |
-| Awaiting Feedback, desktop (§3, §4.8) | An icon and “Pitch · sent …”; the count beside the heading | No icon. A label row with the kind’s dot and word (“Pitch”, “Post”, “Event”) over the title, then the line without the kind and with a capital: “Sent Dec 20”. The count sits in a gradient disc after the heading. |
+| Awaiting Feedback, desktop (§3, §4.8) | An icon and “Pitch · sent …”; the count beside the heading | No icon. The compact action card, as on the phone: the kind’s strip, the label row with the kind’s dot, its word and when it was sent (“• Pitch · Sent Dec 20”), then the title and **Log it**. The count sits in a gradient disc after the heading. |
 | Awaiting Feedback: the log button (§4.8) | **Log what happened**, on a row not logged yet and on one just submitted (beside Not sent yet) | **Log it**, the same short word as a follow-up card's button (16 Dec). Screen readers still hear “Log what happened: *title*”, and it still opens Log what happened. |
-| Awaiting Feedback, phone (§4.8) | Not described | Navy cards with white text and light links; the kind’s icon in a 32px gradient disc. Logged rows are neutral, not light blue. |
+| Awaiting Feedback, phone (§4.8) | Not described | The compact action card at every size, as Upcoming’s (16 Dec): the kind’s strip, the label row with when it was sent, the title and **Log it**. Once logged, a check and “Logged in your Library” take the button’s place. |
 | Win note (§4.6) | Not described | Brand green, as the success bar, with the text, the × and the focus ring in white. On the phone it sits inside the navy top block. |
 | First-visit welcome (§4.1) | Not described | Desktop: two columns, the heading, line, closing and Get started on the left; the lead-in and four parts on the right, past a hairline. Tablet: one column at a reading width. Phone: Get started pinned to the foot while the text scrolls. The part icons sit in gradient discs. Copy unchanged. |
 
@@ -430,7 +430,7 @@ When she has asked for reduced motion, movement and pulses stop and changes happ
 
 | Size | Width | The page's space |
 | --- | --- | --- |
-| Phone | 393px | 670px tall: what Safari leaves between its status bar (44px), address bar (56px) and toolbar (82px), bars showing, as a page first loads |
+| Phone | 393px | 670px tall: what Chrome on iPhone leaves between its status bar (44px), address bar (56px) and toolbar (82px), bars showing, as a page first loads |
 | Tablet | 820px | 1124px tall, under the 56px address bar |
 | Desktop | Fills the window | A full-width section such as Home is at most 72rem wide; a single column such as Profile at most 48rem |
 
@@ -438,7 +438,7 @@ ExecEngine is a website on the phone's browser, not an app, so every phone scree
 
 ## 3. Components
 
-The 68 library components the two MVPs are built from: every one that ExecEngine MVP or Admin Dashboard MVP shows, directly or inside another component. Build each one once and reuse it; a page should not draw its own version of something listed here.
+The 67 library components the two MVPs are built from: every one that ExecEngine MVP or Admin Dashboard MVP shows, directly or inside another component. Build each one once and reuse it; a page should not draw its own version of something listed here.
 
 Each component is shown live, with every variant and state, in the [component catalogue](/showroom/components). Every name in the tables below opens the catalogue on that component. What the catalogue renders is the real component, not a copy, so it always matches the pages.
 
