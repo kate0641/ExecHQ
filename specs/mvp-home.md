@@ -248,7 +248,7 @@ Each row shows:
 - an icon for its kind (pitch, post or event)
 - its title
 - a line saying what it was and when ("Pitch · sent Sun 20 Dec", "LinkedIn post · published Thu 17 Dec", "Event · went Mon 14 Dec")
-- **Not logged yet:** **Log it** (named "Log what happened: *title*"), which opens Log what happened (16 Dec). A pitch she just marked submitted also has **Not sent yet**, which moves it back to Upcoming.
+- **Not logged yet:** **Log what happened**, which opens Log what happened. A pitch she just marked submitted also has **Not sent yet**, which moves it back to Upcoming.
 - **Logged:** a check and **Logged in your Library**, a link to the Library's Logged tab.
 
 Under the list: **View all**, named "View all *n* awaiting feedback", which goes to the Library's Awaiting Feedback.
@@ -274,7 +274,7 @@ Under the list: **View all**, named "View all *n* awaiting feedback", which goes
 | Awaiting Feedback | Empty | The empty line; no View all. |
 | Awaiting Feedback | Filled | The last three; View all. |
 | Awaiting Feedback | Logged | Check and "Logged in your Library". |
-| Awaiting Feedback | Just submitted | Not sent yet and Log it. |
+| Awaiting Feedback | Just submitted | Not sent yet and Log what happened. |
 
 **Day 1, the day after onboarding.** First check-in, Signal Picture, two opportunities; Upcoming and Awaiting Feedback empty; the welcome over it.
 
