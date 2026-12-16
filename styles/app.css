@@ -5626,7 +5626,7 @@ ul.concierge-suggest {
 }
 
 .chip-group__chip:hover {
-  /* Hover is one shade darker than what it sits on: white goes stone (16 Dec). */
+  /* Hover is one shade darker than what it sits on: the raised surface goes stone (16 Dec). */
   background-color: var(--color-surface-hover);
 }
 

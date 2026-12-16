@@ -10,7 +10,6 @@ import { SidePanel } from "@/components/homepage/SidePanel";
 import { GameplanWelcome } from "@/components/homepage/GameplanWelcome";
 import { PageNote } from "@/components/layout/PageNote";
 import { markWelcomeSeen, useWelcomeSeen } from "./welcome-seen";
-import { Button } from "@/components/primitives/Button";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
 import { Icon, type IconName } from "@/components/primitives/Icon";
@@ -22,7 +21,7 @@ import { CheckInChat } from "./CheckInChat";
 import { useCheckIns } from "./check-in-store";
 import { useAwaiting } from "./awaiting";
 import { useDayBar } from "./day-bar";
-import { dayDate, DONE_TAG, doneWhen as when, HOME_COPY as C, HOME_DAYS, type DoneItem, type DoneKind, type Move } from "./home-days";
+import { dayDate, DONE_TAG, doneWhen as when, HOME_COPY as C, HOME_DAYS, type DoneItem, type Move } from "./home-days";
 import { notify, seeWin, setSubmitted, setWinDone, toggleDeadline, useHome } from "@/flows/execengine-mvp/store";
 import { useNorthStar } from "@/flows/execengine-mvp/north-star";
 import { noteWins } from "@/flows/execengine-mvp/signal-reports";
@@ -37,7 +36,6 @@ import { reviewCard, reviewOn } from "./week-review";
 import { useLogMoves } from "./log-moves";
 import { useAddToSignal } from "@/flows/execengine-mvp/add-to-signal";
 import { OpportunityCard, OpportunityTakeover } from "./OpportunityCard";
-import { Disc } from "@/components/primitives/Disc";
 
 /**
  * ExecEngine MVP's Home, from the Lite experiment: mobile first, and where she lands after onboarding. A greeting,
@@ -50,7 +48,6 @@ import { Disc } from "@/components/primitives/Disc";
  */
 
 const F = INSIGHTS_COPY.feed;
-const DONE_ICON: Record<DoneKind, IconName> = { pitch: "send", post: "linkedin", event: "people" };
 const oppById = (id: string) => OPPORTUNITIES.find((o) => o.id === id);
 
 export function HomeToday() {
