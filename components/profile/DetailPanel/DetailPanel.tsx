@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { Button } from "@/components/primitives/Button";
-import { Icon } from "@/components/primitives/Icon";
+import { CloseButton } from "@/components/primitives/CloseButton";
 import { keepAfterComma } from "@/components/primitives/keep-after-comma";
 import { keepAfterStop } from "@/components/primitives/keep-after-stop";
 
@@ -35,9 +34,7 @@ export function DetailPanel({
           {heading}
         </h2>
         {onClose ? (
-          <Button variant="ghost" size="sm" onClick={onClose} aria-label="Close" className="detail-panel__close">
-            <Icon name="close" size={16} />
-          </Button>
+          <CloseButton className="detail-panel__close" label="Close" onClick={onClose} />
         ) : null}
       </div>
       {lead ? (

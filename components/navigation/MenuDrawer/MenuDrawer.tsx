@@ -1,12 +1,15 @@
 import Link from "next/link";
 import type { IconName } from "@/components/primitives/Icon";
-import { Icon } from "@/components/primitives/Icon";
+import { CloseButton } from "@/components/primitives/CloseButton";
 import { Logo } from "@/components/primitives/Logo";
+import { Disc } from "@/components/primitives/Disc";
 
 export interface MenuDrawerItem {
   id: string;
   href: string;
   label: string;
+  /** A line on what's inside, under the name, as in the desktop menu. */
+  detail?: string;
   icon: IconName;
 }
 
@@ -42,10 +45,7 @@ export function MenuDrawer({ id, label, closeLabel, items, currentId, shown, onC
       <nav className="lite-menu__panel" id={id} aria-label={label}>
         <div className="lite-menu__head">
           <Logo />
-          <button type="button" className="lite-menu__close" onClick={onClose}>
-            <Icon name="close" size={20} />
-            <span className="u-visually-hidden">{closeLabel}</span>
-          </button>
+          <CloseButton className="lite-menu__close" label={closeLabel} onClick={onClose} />
         </div>
         <ul className="lite-menu__list">
           {items.map((item, i) => (
@@ -56,8 +56,12 @@ export function MenuDrawer({ id, label, closeLabel, items, currentId, shown, onC
                 aria-current={item.id === currentId ? "page" : undefined}
                 onClick={onPick}
               >
-                <Icon name={item.icon} size={20} />
-                {item.label}
+                {/* The same gradient disc as the desktop menu, at every size (15 Dec). */}
+                <Disc tone="primary" icon={item.icon} />
+                <span className="lite-menu__text">
+                  <span>{item.label}</span>
+                  {item.detail ? <span className="lite-menu__detail">{item.detail}</span> : null}
+                </span>
               </Link>
             </li>
           ))}

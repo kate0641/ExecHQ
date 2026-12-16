@@ -165,7 +165,7 @@ function MvpMenuInner() {
                   id={PANEL_ID}
                   label={COPY.label}
                   closeLabel={COPY.close}
-                  items={LISTED.map((section) => ({ id: section.id, href: sectionHref(section.id), label: section.label, icon: section.icon }))}
+                  items={LISTED.map((section) => ({ id: section.id, href: sectionHref(section.id), label: section.label, detail: section.detail, icon: section.icon }))}
                   currentId={tab}
                   shown={shown}
                   onClose={close}

@@ -1,2 +1,2 @@
-export { ActionCard, default } from "./ActionCard";
-export type { ActionCardDetail, ActionCardKind, ActionCardMatch, ActionCardProps, ActionCardSize } from "./ActionCard";
+export { ActionCard, ActionCardLabel, ActionCardPictureView, default } from "./ActionCard";
+export type { ActionCardPicture, ActionCardDetail, ActionCardKind, ActionCardMatch, ActionCardProps, ActionCardSize } from "./ActionCard";

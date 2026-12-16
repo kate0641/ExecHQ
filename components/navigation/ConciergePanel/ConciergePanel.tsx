@@ -1,7 +1,7 @@
 "use client";
 import { useRef, type PointerEvent, type ReactNode } from "react";
+import { CloseButton } from "@/components/primitives/CloseButton";
 import { AdvisorMark } from "@/components/chat/AdvisorMark";
-import { Icon } from "@/components/primitives/Icon";
 import { Wordmark } from "@/components/primitives/Wordmark";
 
 export interface ConciergePanelProps {
@@ -107,15 +107,11 @@ export function ConciergePanel({
           </button>
         ) : null}
         {onClose ? (
-          <button
-            type="button"
+          <CloseButton
             className={["concierge-panel__close", demo ? `is-${demo}` : null].filter(Boolean).join(" ")}
+            label={closeLabel}
             onClick={onClose}
-            title={closeLabel}
-          >
-            <Icon name="close" size={20} />
-            <span className="u-visually-hidden">{closeLabel}</span>
-          </button>
+          />
         ) : null}
       </div>
       <div className="concierge-panel__body">{children}</div>

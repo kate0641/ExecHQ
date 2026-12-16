@@ -9,6 +9,7 @@ export type ActionCardKind =
   | "pitch"
   | "post"
   | "attend"
+  | "press"
   | "check-in"
   | "signals"
   | "deadline"
@@ -45,7 +46,7 @@ export interface ActionCardProps {
   as?: "article" | "li";
   className?: string;
   /** Large: picture band over a 4px kind-color divider, then medium's body; 18 title, 44 button,
-   *  shadow. Medium: dot and word, kind line down the left, 36 button. Compact: as medium, one
+   *  shadow. Medium: dot and word, the kind's strip across the top, 36 button. Compact: as medium, one
    *  detail line, no match, save or why. */
   size: ActionCardSize;
   /** Sets the label's default word, the dot and kind-line color, and the band's stand-in color. */
@@ -94,6 +95,7 @@ const KIND_NAME: Record<ActionCardKind, string> = {
   pitch: "Pitch",
   post: "Post",
   attend: "Attend",
+  press: "Press",
   "check-in": "Weekly check-in",
   signals: "Signal Picture",
   deadline: "Deadline coming up",
@@ -105,8 +107,9 @@ const KIND_NAME: Record<ActionCardKind, string> = {
 const KIND_ICON: Record<ActionCardKind, IconName> = {
   read: "document",
   pitch: "calendar",
-  post: "document",
+  post: "pencil",
   attend: "calendar",
+  press: "document",
   "check-in": "message",
   signals: "trend-up",
   deadline: "clock",
@@ -118,7 +121,7 @@ const KIND_ICON: Record<ActionCardKind, IconName> = {
 /** The content types, as Insights sorts them. Only these carry the kind's dot on the label row;
  *  ExecEngine's own moves (check-in, Signal Picture, week in review…) keep their band color but no
  *  dot, so the dot only ever means a content type. */
-const CONTENT_KINDS: ReadonlySet<ActionCardKind> = new Set(["read", "pitch", "post", "attend"]);
+const CONTENT_KINDS: ReadonlySet<ActionCardKind> = new Set(["read", "pitch", "post", "attend", "press"]);
 
 const MATCH_LABEL: Record<ActionCardMatch, string> = {
   strong: "Strong match",
@@ -164,27 +167,17 @@ export function ActionCard({
   const whyOpen = !compact && why ? why : undefined;
 
   const notices = [shownMatch ? MATCH_LABEL[shownMatch] : null, timeLeft].filter(Boolean);
-  const labelRow = (
-    <>
-      <span className="action-card__type">{label ?? KIND_NAME[kind]}</span>
-      {notices.map((n) => (
-        <span key={n} className="action-card__notice">
-          {n}
-        </span>
-      ))}
-    </>
-  );
 
   const saveButton = shownSave ? (
     <button
       type="button"
-      className="action-card__save"
+      className={large ? "action-card__save action-card__save--picture" : "action-card__save"}
       title={shownSave.title}
       aria-label={shownSave.label}
       aria-pressed={shownSave.saved}
       onClick={shownSave.onToggle}
     >
-      <Icon name="bookmark" size={24} />
+      <Icon name="bookmark" size={large ? 28 : 24} />
     </button>
   ) : null;
 
@@ -208,31 +201,7 @@ export function ActionCard({
   );
 
   const shownPicture = large && picture && (picture.tone || picture.photo || picture.cover || picture.logo) ? picture : undefined;
-  const pictureNode = shownPicture ? (
-    <div
-      className={[
-        "feed-card__image action-card__picture",
-        shownPicture.cover
-          ? `feed-card__image--cover${shownPicture.cover.art ? ` feed-card__image--art cover--${shownPicture.cover.art}` : ""}`
-          : shownPicture.logo
-            ? "feed-card__image--logo"
-            : shownPicture.photo
-              ? `feed-card__image--photo photo--${shownPicture.photo}`
-              : `feed-card__image--${shownPicture.tone}`,
-      ].join(" ")}
-      aria-hidden="true"
-    >
-      {shownPicture.cover ? (
-        <span className={["feed-card__cover", shownPicture.cover.art ? null : `feed-card__cover--${shownPicture.cover.tone}`].filter(Boolean).join(" ")}>
-          {shownPicture.cover.art ? null : <span className="feed-card__cover-name">{shownPicture.cover.name}</span>}
-        </span>
-      ) : shownPicture.logo ? (
-        <span className="feed-card__logo">{shownPicture.logo}</span>
-      ) : shownPicture.photo ? null : (
-        <Icon name={icon ?? KIND_ICON[kind]} size={48} />
-      )}
-    </div>
-  ) : null;
+  const pictureNode = shownPicture ? <ActionCardPictureView picture={shownPicture} icon={icon ?? KIND_ICON[kind]} /> : null;
 
   return (
     <Tag
@@ -247,14 +216,13 @@ export function ActionCard({
               <Icon name={icon ?? KIND_ICON[kind]} size={48} />
             </span>
           )}
+          {saveButton}
         </div>
       ) : null}
       <div className="action-card__in">
-        <div className="action-card__top">
-          {CONTENT_KINDS.has(kind) ? <span className="action-card__dot" aria-hidden="true" /> : null}
-          <p className="action-card__label">{labelRow}</p>
-          {saveButton}
-        </div>
+        <ActionCardLabel kind={kind} label={label} notices={notices}>
+          {large ? null : saveButton}
+        </ActionCardLabel>
         <Heading className="action-card__title">{title}</Heading>
         {shownBody ? <p className="action-card__body">{shownBody}</p> : null}
         {shownDetails && shownDetails.length > 0 ? (
@@ -274,15 +242,83 @@ export function ActionCard({
             <p>{whyOpen}</p>
           </div>
         ) : null}
-        <div className="action-card__foot">
-          {status ? <span className="action-card__status">{status}</span> : null}
-          {secondary ? (
-            <span className="action-card__secondary">{secondary}</span>
-          ) : null}
-          {mainButton}
-        </div>
+        {/* No foot when there is nothing in it: a card shown only for context (16 Dec). */}
+        {status || secondary || mainButton ? (
+          <div className="action-card__foot">
+            {status ? <span className="action-card__status">{status}</span> : null}
+            {secondary ? (
+              <span className="action-card__secondary">{secondary}</span>
+            ) : null}
+            {mainButton}
+          </div>
+        ) : null}
       </div>
     </Tag>
+  );
+}
+
+/** The card's label row: the kind's dot, the kind (or a label such as Top Move), then its notices,
+ *  such as the match. Exported so a fuller view of the same thing (More details) says it the same
+ *  way, in the same place: above the title (15 Dec). */
+export function ActionCardLabel({
+  kind,
+  label,
+  notices,
+  match,
+  className,
+  children,
+}: {
+  kind: ActionCardKind;
+  label?: string;
+  notices?: (string | undefined | null)[];
+  match?: ActionCardMatch;
+  className?: string;
+  children?: ReactNode;
+}) {
+  const shown = notices ?? [match ? MATCH_LABEL[match] : null];
+  return (
+    <div className={["action-card__top", className].filter(Boolean).join(" ")}>
+      {CONTENT_KINDS.has(kind) ? <span className="action-card__dot" aria-hidden="true" /> : null}
+      <p className="action-card__label">
+        <span className="action-card__type">{label ?? KIND_NAME[kind]}</span>
+        {shown.filter(Boolean).map((n) => (
+          <span key={n as string} className="action-card__notice">
+            {n}
+          </span>
+        ))}
+      </p>
+      {children}
+    </div>
+  );
+}
+
+/** The card's picture: a cover, a logo on navy, a photo, or the kind's stand-in with its icon.
+ *  Exported so a fuller view of the same thing (More details) shows the same picture (15 Dec). */
+export function ActionCardPictureView({ picture, icon }: { picture: ActionCardPicture; icon: IconName }) {
+  return (
+    <div
+      className={[
+        "feed-card__image action-card__picture",
+        picture.cover
+          ? `feed-card__image--cover${picture.cover.art ? ` feed-card__image--art cover--${picture.cover.art}` : ""}`
+          : picture.logo
+            ? "feed-card__image--logo"
+            : picture.photo
+              ? `feed-card__image--photo photo--${picture.photo}`
+              : `feed-card__image--${picture.tone}`,
+      ].join(" ")}
+      aria-hidden="true"
+    >
+      {picture.cover ? (
+        <span className={["feed-card__cover", picture.cover.art ? null : `feed-card__cover--${picture.cover.tone}`].filter(Boolean).join(" ")}>
+          {picture.cover.art ? null : <span className="feed-card__cover-name">{picture.cover.name}</span>}
+        </span>
+      ) : picture.logo ? (
+        <span className="feed-card__logo">{picture.logo}</span>
+      ) : picture.photo ? null : (
+        <Icon name={icon} size={48} />
+      )}
+    </div>
   );
 }
 

@@ -10,7 +10,6 @@ import { SidePanel } from "@/components/homepage/SidePanel";
 import { GameplanWelcome } from "@/components/homepage/GameplanWelcome";
 import { PageNote } from "@/components/layout/PageNote";
 import { markWelcomeSeen, useWelcomeSeen } from "./welcome-seen";
-import { Button } from "@/components/primitives/Button";
 import { CloseButton } from "@/components/primitives/CloseButton";
 import { Sheet } from "@/components/layout/Sheet";
 import { Icon, type IconName } from "@/components/primitives/Icon";
@@ -22,7 +21,7 @@ import { CheckInChat } from "./CheckInChat";
 import { useCheckIns } from "./check-in-store";
 import { useAwaiting } from "./awaiting";
 import { useDayBar } from "./day-bar";
-import { dayDate, HOME_COPY as C, HOME_DAYS, type DoneItem, type DoneKind, type Move } from "./home-days";
+import { dayDate, DONE_TAG, doneWhen as when, HOME_COPY as C, HOME_DAYS, type DoneItem, type Move } from "./home-days";
 import { notify, seeWin, setSubmitted, setWinDone, toggleDeadline, useHome } from "@/flows/execengine-mvp/store";
 import { useNorthStar } from "@/flows/execengine-mvp/north-star";
 import { noteWins } from "@/flows/execengine-mvp/signal-reports";
@@ -37,7 +36,6 @@ import { reviewCard, reviewOn } from "./week-review";
 import { useLogMoves } from "./log-moves";
 import { useAddToSignal } from "@/flows/execengine-mvp/add-to-signal";
 import { OpportunityCard, OpportunityTakeover } from "./OpportunityCard";
-import { Disc } from "@/components/primitives/Disc";
 
 /**
  * ExecEngine MVP's Home, from the Lite experiment: mobile first, and where she lands after onboarding. A greeting,
@@ -50,7 +48,6 @@ import { Disc } from "@/components/primitives/Disc";
  */
 
 const F = INSIGHTS_COPY.feed;
-const DONE_ICON: Record<DoneKind, IconName> = { pitch: "send", post: "linkedin", event: "people" };
 const oppById = (id: string) => OPPORTUNITIES.find((o) => o.id === id);
 
 export function HomeToday() {
@@ -147,7 +144,7 @@ export function HomeToday() {
                 heading: C.completed,
                 count: awaiting.length,
                 children: awaiting.length ? (
-                  <ul className="ehome-done list-gap--cards">
+                  <ul className="ehome-upcoming ehome-awaiting list-gap--cards">
                     {awaiting.slice(0, 3).map((item) => (
                       <DoneRow key={item.id} item={item} onLog={setLogging} tagged />
                     ))}
@@ -187,9 +184,9 @@ export function HomeToday() {
             </h2>
             {awaiting.length ? (
               <>
-                <ul className="ehome-done ehome-done--navy list-gap--cards">
+                <ul className="ehome-upcoming ehome-awaiting list-gap--cards">
                   {awaiting.slice(0, 3).map((item) => (
-                    <DoneRow key={item.id} item={item} onLog={setLogging} />
+                    <DoneRow key={item.id} item={item} onLog={setLogging} tagged />
                   ))}
                 </ul>
                 <Link className="link ehome__more ehome-done__all" href={`${sectionHref("library")}&show=awaiting`} aria-label={C.viewAllName(awaiting.length)}>
@@ -339,40 +336,34 @@ function Deadlines({ date, desk }: { date: string; desk: boolean }) {
  *  A pitch she just marked submitted can go back to Upcoming if it wasn't sent after all. */
 /** The card's own kind and word, for the label row: Upcoming's "• Pitch". */
 /** "Pitch · sent Dec 20" → "Sent Dec 20": the label row already says Pitch. */
-const when = (detail: string) => {
-  const rest = detail.split(" · ").slice(1).join(" · ") || detail;
-  return rest.charAt(0).toUpperCase() + rest.slice(1);
-};
-const DONE_TAG: Record<DoneKind, { kind: "pitch" | "post" | "attend"; word: string }> = {
-  pitch: { kind: "pitch", word: "Pitch" },
-  post: { kind: "post", word: "Post" },
-  event: { kind: "attend", word: "Event" },
-};
 
 /** Tagged (the desktop's side panel): no disc; the action card's label row (the kind's dot and
  *  word) over the title, and only the when under it, as the heading's disc names the section. */
-function DoneRow({ item, onLog, tagged = false }: { item: DoneItem; onLog: (item: DoneItem) => void; tagged?: boolean }) {
+function DoneRow({ item, onLog }: { item: DoneItem; onLog: (item: DoneItem) => void; tagged?: boolean }) {
   const home = useHome();
   // A pitch still waiting to hear back can be logged again.
   const logged = Boolean(home.logs[item.id]) && !stillWaiting(home.logs[item.id]);
   const deadlineId = item.id.startsWith("submitted-") ? item.id.slice("submitted-".length) : null;
+  // The compact action card, as Upcoming's (16 Dec): the kind and when it was sent in the label
+  // row, the title, then Log what happened, or that it's logged.
   return (
-    <li className={`ehome-done__item${logged ? " is-logged" : ""}${tagged ? ` action-card--kind-${DONE_TAG[item.kind].kind}` : ""}`}>
-      {tagged ? null : (
-        <Disc tone="secondary" icon={DONE_ICON[item.kind]} />
-      )}
-      <div className="ehome-done__text">
-        {tagged ? (
-          <div className="action-card__top">
-            <span className="action-card__dot" aria-hidden="true" />
-            <p className="action-card__label">
-              <span className="action-card__type">{DONE_TAG[item.kind].word}</span>
-            </p>
-          </div>
-        ) : null}
-        <p className="ehome-done__title">{item.title}</p>
-        <p className="ehome-done__detail">{tagged ? when(item.detail) : item.detail}</p>
-        {logged ? (
+    <ActionCard
+      as="li"
+      size="compact"
+      className={`ehome-awaiting__card${logged ? " is-logged" : ""}`}
+      kind={DONE_TAG[item.kind].kind}
+      label={DONE_TAG[item.kind].word}
+      timeLeft={when(item.detail)}
+      title={item.title}
+      secondary={
+        deadlineId ? (
+          <button type="button" className="link" onClick={() => setSubmitted(deadlineId, false)} aria-label={C.moveBackName(oppById(deadlineId)?.name ?? item.title)}>
+            {C.moveBack}
+          </button>
+        ) : undefined
+      }
+      status={
+        logged ? (
           <p className="ehome-done__logged">
             <span className="north__file-check" aria-hidden="true">
               <Icon name="check" />
@@ -381,20 +372,10 @@ function DoneRow({ item, onLog, tagged = false }: { item: DoneItem; onLog: (item
               {C.logged}
             </Link>
           </p>
-        ) : (
-          <div className="ehome-deadline__actions">
-            {deadlineId ? (
-              <button type="button" className="link" onClick={() => setSubmitted(deadlineId, false)} aria-label={C.moveBackName(oppById(deadlineId)?.name ?? item.title)}>
-                {C.moveBack}
-              </button>
-            ) : null}
-            <Button variant="secondary" size="sm" aria-label={C.logItName(item.title)} aria-haspopup="dialog" onClick={() => onLog(item)}>
-              {C.logIt}
-            </Button>
-          </div>
-        )}
-      </div>
-    </li>
+        ) : undefined
+      }
+      action={logged ? undefined : { label: C.logIt, name: C.logItName(item.title), onClick: () => onLog(item), hasPopup: true }}
+    />
   );
 }
 

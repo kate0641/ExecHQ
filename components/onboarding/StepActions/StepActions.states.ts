@@ -14,7 +14,7 @@ export const stepActionsStates = defineComponentStates({
     hover: "Its buttons are the Button component, which shows these states.",
     focus: "Its buttons are the Button component, which shows these states.",
     active: "Its buttons are the Button component, which shows these states.",
-    error: "Errors are shown by the field or Notice above it.",
+    error: "Errors are shown by the field above it.",
     empty: "Always has a primary action.",
     filled: NOT_AN_INPUT,
   },

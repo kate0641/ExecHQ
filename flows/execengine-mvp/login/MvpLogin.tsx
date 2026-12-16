@@ -11,7 +11,6 @@ import { AccountPicker } from "@/components/login/AccountPicker";
 import { MailNotification } from "@/components/login/MailNotification";
 import { ProviderButtons } from "@/components/login/ProviderButtons";
 import { SignInEmail } from "@/components/login/SignInEmail";
-import { Notice } from "@/components/onboarding/Notice";
 import { Welcome } from "@/components/onboarding/Welcome";
 import { DetailPanel } from "@/components/profile/DetailPanel";
 import { Button } from "@/components/primitives/Button";
@@ -87,7 +86,6 @@ export function MvpLogin() {
   const [arrived, setArrived] = useState(false);
   const [resendLeft, setResendLeft] = useState(0);
   const [sheet, setSheet] = useState<SheetId>(null);
-  const [otherWhy, setOtherWhy] = useState<Provider>("google");
   const [message, setMessage] = useState("");
   // Getting back in without the main inbox: the new email she chooses.
   const [newEmail, setNewEmail] = useState("");
@@ -151,7 +149,6 @@ export function MvpLogin() {
       signIn();
       return;
     }
-    setOtherWhy(provider);
     setSheet(null);
     setScreen("other-account");
   }
@@ -519,9 +516,6 @@ export function MvpLogin() {
       description: C.otherAccount.lede,
       children: (
         <>
-          <Notice tone="explain" label={LOGIN_PROVISIONAL.label}>
-            {otherWhy === "apple" ? LOGIN_PROVISIONAL.relay : LOGIN_PROVISIONAL.work}
-          </Notice>
           <div className="login__buttons">
             <Button fullWidth onClick={() => setScreen("sign-in")}>
               {C.otherAccount.back}

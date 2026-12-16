@@ -73,6 +73,13 @@ hr {
   border-radius: var(--radius-xs);
 }
 
+/* A heading or line that takes focus only so a screen reader starts there when a sheet or step
+   opens (tabindex -1, never in the tab order) is not something she can act on, so it shows no
+   ring: it read as a boxed label. Every control keeps its ring (15 Dec). */
+:is(h1, h2, h3, h4, h5, h6, p)[tabindex="-1"]:focus {
+  outline: none;
+}
+
 /* Elements on an inverse surface need the inverse ring to keep 3:1. */
 .u-on-inverse :focus-visible {
   outline-color: var(--color-focus-inverse);
@@ -661,10 +668,12 @@ button.link {
 }
 
 /* A figure: a number in the figure type inside the disc, beside the thing it counts (14 Dec). */
+/* A figure in a disc is in the interface face, Rethink semibold, as the counts (16 Dec; was Libre bold). */
 .disc--figure {
-  font-family: var(--type-figure-font);
+  font-family: var(--font-display);
   font-size: var(--text-lg);
-  font-weight: var(--type-figure-weight);
+  font-weight: var(--weight-semibold);
+  letter-spacing: normal;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -1154,6 +1163,46 @@ button.link {
   gap: var(--space-xs);
   /* The feature card's 20 all round (14 Dec; at 16 the cards read tight). */
   padding: var(--space-feature-padding);
+}
+
+/* A strip whose head stacks (16 Dec): an eyebrow line, the title, a lead line, then the action,
+   each on its own line. For a panel that names what the page works on (Workshop's opportunity). */
+.panel:is(.panel--strip, .panel--band) > .panel__head--stacked {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2xs);
+  padding: var(--space-feature-padding);
+}
+
+.panel__eyebrow .action-card__top {
+  min-block-size: 0;
+}
+
+.panel__head.u-on-inverse .action-card__type {
+  color: var(--color-text-inverse);
+}
+
+/* Large: Title small, 22 (16 Dec). */
+.panel:is(.panel--strip, .panel--band) .panel__title--large {
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+}
+
+.panel__lead {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-inverse-muted);
+}
+
+/* The action under a stacked head: a 14 link, smaller than the title it follows; light on navy. */
+.panel__head--stacked > .link {
+  margin-block-start: var(--space-xs);
+  font-size: var(--text-sm);
+}
+
+.panel__head.u-on-inverse > .link {
+  color: var(--color-text-inverse);
+  text-decoration-color: currentColor;
 }
 
 /* An icon before a panel's title, optional (14 Dec): in the title's colour, centred on its line. */
@@ -2325,7 +2374,7 @@ ul.chrome__nav-list {
 [data-viewport="mobile"] .chrome__nav-link[aria-current="page"] {
   border-bottom-color: transparent;
   border-top-color: var(--color-accent);
-  background-color: var(--color-surface-hover);
+  background-color: var(--color-surface-selected);
 }
 
 [data-viewport="tablet"] .chrome__main:not(:where([data-viewport="mobile"] *)) {
@@ -2575,6 +2624,7 @@ ul.chrome__nav-list {
 
 .concierge-panel--sheet {
   border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  /* A pop-up over a dimmed screen keeps its shadow: it comes forward (16 Dec). */
   box-shadow: var(--shadow-lg);
 }
 
@@ -2743,32 +2793,7 @@ ul.chrome__nav-list {
   outline-offset: var(--focus-ring-offset);
 }
 
-.concierge-panel__close {
-  display: grid;
-  place-items: center;
-  width: var(--button-target);
-  height: var(--button-target);
-  border-radius: var(--radius-md);
-  color: var(--color-text-secondary);
-  transition: background-color var(--duration-fast), transform var(--duration-fast);
-}
-
-.concierge-panel__close:hover,
-.concierge-panel__close.is-hover {
-  background-color: var(--color-surface-hover);
-  color: var(--color-text-primary);
-}
-
-.concierge-panel__close:focus-visible,
-.concierge-panel__close.is-focus {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
-}
-
-.concierge-panel__close:active,
-.concierge-panel__close.is-active {
-  transform: scale(0.94);
-}
+/* The close is the library CloseButton (16 Dec); the panel only places it. */
 
 .concierge-panel__body {
   flex: 1;
@@ -5146,81 +5171,6 @@ ul.concierge-suggest {
   gap: var(--space-md);
 }
 
-/* --- Notice --- */
-
-/* A white card on the page. Tone is the halo dot on the label line; the card
-   itself stays neutral, so the bright accents show without tinting it. */
-.notice {
-  --notice-dot: var(--color-feedback-info-dot);
-  --notice-halo: var(--color-feedback-info-halo);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  padding: var(--space-sm) var(--space-md);
-  background-color: var(--color-surface-raised);
-  border: var(--border-subtle);
-  border-radius: var(--radius-md);
-}
-
-.notice--success {
-  --notice-dot: var(--color-feedback-success-dot);
-  --notice-halo: var(--color-feedback-success-halo);
-}
-
-.notice--explain {
-  --notice-dot: var(--color-feedback-warning-dot);
-  --notice-halo: var(--color-feedback-warning-halo);
-}
-
-.notice--problem {
-  --notice-dot: var(--color-feedback-danger-dot);
-  --notice-halo: var(--color-feedback-danger-halo);
-}
-
-/* The label is an eyebrow set in the body face, so the display face stays for
-   headings and primary UI. */
-.notice__head {
-  font-family: var(--type-eyebrow-font);
-  font-size: var(--type-eyebrow-size);
-  font-weight: var(--type-eyebrow-weight);
-  line-height: var(--type-eyebrow-leading);
-  letter-spacing: var(--type-eyebrow-tracking);
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
-}
-
-/* The halo is a spread shadow, so the row is padded by it to stay aligned. */
-.notice__dot {
-  flex: none;
-  width: var(--feedback-dot);
-  height: var(--feedback-dot);
-  margin-inline: var(--feedback-dot-halo);
-  border-radius: var(--radius-pill);
-  background-color: var(--notice-dot);
-  box-shadow: 0 0 0 var(--feedback-dot-halo) var(--notice-halo);
-}
-
-.notice__title {
-  font-family: var(--type-label-font);
-  font-size: var(--type-label-size);
-  font-weight: var(--type-label-weight);
-  line-height: var(--type-label-leading);
-  letter-spacing: var(--type-label-tracking);
-  color: var(--color-text-primary);
-}
-
-.notice__body {
-  font-family: var(--type-body-sm-font);
-  font-size: var(--type-body-sm-size);
-  font-weight: var(--type-body-sm-weight);
-  line-height: var(--type-body-sm-leading);
-  letter-spacing: var(--type-body-sm-tracking);
-  color: var(--color-text-secondary);
-}
-
 /* --- Generating --- */
 
 .generating {
@@ -5258,8 +5208,7 @@ ul.concierge-suggest {
 /* `output` is inline by default, and several status regions above are laid out
    as blocks or rows. Restated here rather than at each use so the element
    choice stays an accessibility decision rather than a styling constraint. */
-.generating,
-.notice {
+.generating {
   display: flex;
 }
 
@@ -5424,7 +5373,7 @@ ul.concierge-suggest {
 .quick-replies {
   display: flex;
   flex-wrap: nowrap;
-  gap: var(--space-between-pills);
+  gap: var(--space-list-tight);
   margin: 0 calc(-1 * var(--space-sm));
   padding: var(--space-3xs) 0;
   list-style: none;
@@ -5511,8 +5460,9 @@ ul.concierge-suggest {
   box-shadow: var(--shadow-sm);
 }
 
+/* Switched off: stone, the system's "not now", not a pale blue that reads as selected (16 Dec). */
 .chat-composer:has(.chat-composer__field[aria-disabled="true"]) {
-  background-color: var(--color-accent-subtle);
+  background-color: var(--color-surface-disabled);
 }
 
 .chat-composer__field {
@@ -5636,7 +5586,7 @@ ul.concierge-suggest {
 .chip-group__options {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-between-pills);
+  gap: var(--space-list-tight);
 }
 
 .chip-group--equal .chip-group__options {
@@ -5676,7 +5626,8 @@ ul.concierge-suggest {
 }
 
 .chip-group__chip:hover {
-  background-color: var(--color-surface-active);
+  /* Hover is one shade darker than what it sits on: the raised surface goes stone (16 Dec). */
+  background-color: var(--color-surface-hover);
 }
 
 .chip-group__chip[aria-pressed="true"] {
@@ -5735,6 +5686,7 @@ ul.concierge-suggest {
   background-color: var(--color-surface);
   border: 0;
   border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  /* A pop-up over a dimmed screen keeps its shadow: it comes forward (16 Dec). */
   box-shadow: var(--shadow-lg);
 }
 
@@ -5765,22 +5717,10 @@ ul.concierge-suggest {
   }
 }
 
-/* Drawers and sheets that rise from the foot: the horizon line along the top edge, so it reads as in
-   front of the page whatever the colors (navy on navy included). It is drawn in the top border, which
-   scrolled content never covers: content is clipped inside the border. Under it, one handle row: 24
-   tall, the bar centred, so the bar sits 10 below the line everywhere. Pop-ups (a modal in the middle
-   of the screen) have no horizon line (13 Dec). */
-.sheet__panel,
-.drawer__panel,
-.answer-drawer,
-.concierge-panel--sheet {
-  border-top: var(--horizon-line-height) solid transparent;
-  background-image: var(--gradient-horizon);
-  background-origin: border-box;
-  background-size: 100% var(--horizon-line-height);
-  background-position: top;
-  background-repeat: no-repeat;
-}
+/* Drawers and sheets that rise from the foot no longer carry the horizon line (15 Dec). It was made
+   to set a stone drawer apart from a white screen (and the reverse); the line stays in the design
+   system (--gradient-horizon, --horizon-line-height) for later, but nothing in the app uses it on
+   a sheet for now. */
 
 /* The drawer: up from the foot of the screen, with the page behind left alone. */
 .drawer {
@@ -5847,7 +5787,7 @@ ul.concierge-suggest {
 .next-steps {
   display: flex;
   flex-direction: column;
-  gap: var(--space-card-title);
+  gap: var(--space-divided-item);
   /* The header band runs to the card's edge, so it is clipped to its corners. */
   overflow: hidden;
 }
@@ -6413,7 +6353,7 @@ ul.concierge-suggest {
 }
 
 .account-card__try > .account-card__cta {
-  margin-top: var(--space-copy-action);
+  margin-top: var(--space-before-actions);
 }
 
 /* A card's own button sits right, in reach of the thumb (page recipe). */
@@ -6515,7 +6455,7 @@ ul.spark {
   line-height: var(--type-eyebrow-leading);
   letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--color-text-muted);
+  color: var(--color-text-label);
 }
 
 .baseline-list__heads-pair {
@@ -6798,11 +6738,12 @@ ul.baseline-list__rows {
 }
 
 .settings-row__description {
-  font-family: var(--type-caption-font);
-  font-size: var(--type-caption-size);
-  font-weight: var(--type-caption-weight);
+  /* Body small, as the spec's type roles say for descriptions (16 Dec; was Caption 13). */
+  font-family: var(--type-body-sm-font);
+  font-size: var(--type-body-sm-size);
+  font-weight: var(--type-body-sm-weight);
   line-height: var(--type-caption-leading);
-  letter-spacing: var(--type-caption-tracking);
+  letter-spacing: var(--type-body-sm-tracking);
   color: var(--color-text-muted);
   text-wrap: balance;
 }
@@ -6856,11 +6797,10 @@ ul.baseline-list__rows {
   outline-offset: calc(-1 * var(--border-width-medium));
 }
 
-/* The row whose detail is showing in the web pane: filled, with a bar at
-   its edge so it does not rest on the fill alone. */
+/* The row whose detail is showing in the web pane: the selected pale blue. No bar at its edge:
+   left bars on selected things are retired (15 Dec). */
 .settings-row[aria-current="true"] {
   background-color: var(--color-surface-selected);
-  box-shadow: inset var(--border-width-thick) 0 0 var(--color-surface-inverse);
 }
 
 /* On the light blue fill the muted grey falls short of 4.5:1, so the line under the name darkens one step. */
@@ -7525,10 +7465,6 @@ ul.baseline-list__rows {
   cursor: pointer;
 }
 
-.sign-in-email__note {
-  margin: 0 var(--space-lg) var(--space-lg);
-}
-
 /* --- Account picker --- */
 .account-picker {
   display: flex;
@@ -8136,9 +8072,17 @@ ul.card-carousel__track {
   background-color: transparent;
   color: var(--color-text-primary);
 }
+/* Hover is one shade darker than what it sits on (16 Dec): a 32px circle inside the 44px
+   target, stone on the page, a deeper blue on the week's pale blue band. */
 .ehome--mvp .card-carousel__controls > .btn:hover:not(:disabled),
 .desk-presence--mvp .past-weeks__arrow.btn:hover:not(:disabled) {
-  background-color: transparent;
+  padding: calc((var(--button-target) - 2rem) / 2);
+  background-clip: content-box;
+  background-color: var(--color-surface-hover);
+}
+
+.desk-presence--mvp .past-weeks__arrow.btn:hover:not(:disabled) {
+  background-color: var(--color-action-secondary-hover);
 }
 /* An arrow that can't go further isn't shown; it keeps its place so the rest stays put. */
 .ehome--mvp .card-carousel__controls > .btn:disabled,
@@ -8296,7 +8240,8 @@ ul.card-carousel__track {
   line-height: var(--type-eyebrow-leading);
   letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--color-text-inverse-muted);
+  /* Over the yellow title, so white (16 Dec). */
+  color: var(--color-eyebrow-over-accent);
 }
 
 .signal-picture--card:is(.map-home *, .desk-presence *, .signal-picture--two-tone) > ul.spark {
@@ -8429,7 +8374,7 @@ ul.card-carousel__track {
 }
 
 .signals-page :is(.momentum__next, .presence-clean__try) > .btn {
-  margin-top: calc(var(--space-copy-action) - var(--space-xs));
+  margin-top: calc(var(--space-before-actions) - var(--space-xs));
 }
 
 .signals-page :is(.presence-clean__try > .btn, .presence-clean__add) {
@@ -8453,21 +8398,21 @@ ul.card-carousel__track {
 
 /* Small labels in Inter, not the display face. */
 .signals-page :is(.momentum__stage-title, .presence-clean__added :is(h3, h4)) {
-  font-family: var(--type-group-title-font);
-  font-size: var(--type-group-title-size);
-  font-weight: var(--type-group-title-weight);
-  line-height: var(--type-group-title-leading);
-  letter-spacing: var(--type-group-title-tracking);
+  font-family: var(--type-eyebrow-font);
+  font-size: var(--type-eyebrow-size);
+  font-weight: var(--type-eyebrow-weight);
+  line-height: var(--type-eyebrow-leading);
+  letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
   color: var(--color-text-primary);
 }
 
 .signals-page :is(.presence-clean__name, .presence-clean__try b, .linkedin-more__title) {
-  font-family: var(--type-card-title-font);
-  font-size: var(--type-card-title-size);
-  font-weight: var(--type-card-title-weight);
-  line-height: var(--type-card-title-leading);
-  letter-spacing: var(--type-card-title-tracking);
+  font-family: var(--type-subheading-font);
+  font-size: var(--type-subheading-size);
+  font-weight: var(--type-subheading-weight);
+  line-height: var(--type-subheading-leading);
+  letter-spacing: var(--type-subheading-tracking);
 }
 
 /* The compact step card, for the swiping row. */
@@ -8560,10 +8505,10 @@ ul.card-carousel__track {
 
 /* The draft's name is the card's title (the card-title role). */
 .draft-editor__label {
-  font-family: var(--type-card-title-font);
-  font-size: var(--type-card-title-size);
-  font-weight: var(--type-card-title-weight);
-  line-height: var(--type-card-title-leading);
+  font-family: var(--type-subheading-font);
+  font-size: var(--type-subheading-size);
+  font-weight: var(--type-subheading-weight);
+  line-height: var(--type-subheading-leading);
 }
 
 .draft-editor__top {
@@ -8690,7 +8635,7 @@ ul.card-carousel__track {
 .draft-editor__text {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: var(--text-sm-plus);
+  font-size: var(--text-md);
   line-height: var(--leading-relaxed);
   white-space: pre-line;
 }
@@ -9972,8 +9917,8 @@ ul.card-carousel__track {
   gap: var(--space-lg);
 }
 
-/* Open, the rail shows its edge: a hairline down its right with a soft
-   shadow falling onto the page beside it. */
+/* Open, the rail shows its edge: a hairline down its right with a soft shadow falling onto
+   the page beside it. Fixed navigation the page scrolls past gets an edge shadow (16 Dec). */
 .playbook-page--desk:not(.is-rail-closed) .desk-rail {
   padding-inline-end: var(--space-md);
   border-inline-end: var(--border-width-thin) solid var(--color-border);
@@ -10073,7 +10018,7 @@ ul.card-carousel__track {
   padding: var(--space-xs) var(--space-sm) var(--space-xs) var(--space-xs);
   border: var(--border-width-thin) solid transparent;
   border-radius: var(--radius-md);
-  font-size: var(--text-sm-plus);
+  font-size: var(--text-sm);
 }
 
 .desk-tabs.library-tabs--column .library-tabs__tab[aria-selected="true"] {
@@ -10095,7 +10040,7 @@ ul.card-carousel__track {
 }
 
 .library-tabs__detail {
-  font-size: var(--text-xs);
+  font-size: var(--type-caption-size);
   font-weight: var(--weight-regular);
   line-height: var(--leading-snug);
   color: var(--color-text-secondary);
@@ -10138,8 +10083,9 @@ ul.card-carousel__track {
   display: inline-flex;
   align-items: center;
   gap: var(--space-3xs);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
+  /* Caption, as on the phone (16 Dec: was 12 semibold here, 12 regular there). */
+  font-size: var(--type-caption-size);
+  font-weight: var(--type-caption-weight);
   color: var(--color-text-secondary);
 }
 
@@ -10160,6 +10106,8 @@ ul.card-carousel__track {
 .who-box.north-star {
   gap: var(--space-md);
   padding: var(--space-lg) var(--space-xl);
+  /* A card's corners at every size (16 Dec: the desktop's were 16, the phone's and tablet's 20). */
+  border-radius: var(--radius-card);
 }
 
 .north-star__top {
@@ -10189,7 +10137,7 @@ ul.card-carousel__track {
 
 .north-star__words > .who-box__label {
   margin: 0;
-  color: var(--color-text-inverse-muted);
+  color: var(--color-eyebrow-on-inverse);
 }
 
 .north-star__role {
@@ -10356,20 +10304,22 @@ ul.card-carousel__track {
 }
 
 .who-box__figure {
+  /* The 22px smaller heading: Rethink at 600 (16 Dec: was 700, on no role). Libre bold stays admin-only. */
   font-family: var(--font-display);
   font-size: var(--text-xl);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
   color: var(--color-text-primary);
 }
 
 .who-box__proves {
-  font-size: var(--text-xs);
+  font-size: var(--type-caption-size);
   color: var(--color-text-secondary);
 }
 
 .who-box__proves > b {
   margin-right: var(--space-3xs);
+  font-weight: var(--weight-semibold);
   color: var(--color-text-primary);
 }
 
@@ -10679,6 +10629,21 @@ ul.card-carousel__track {
   color: var(--color-icon);
 }
 
+/* The desktop draft pane's ring sits on a gradient circle a little larger than it (16 Dec). A one-off
+   size: 8 past the ring all round (136). */
+.ework__pane-wait .studio-fill {
+  isolation: isolate;
+}
+
+.ework__pane-wait .studio-fill::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--space-xs) * -1);
+  z-index: -1;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-icon-secondary);
+}
+
 .studio-fill__ring {
   position: absolute;
   inset: 0;
@@ -10888,18 +10853,19 @@ ul.card-carousel__track {
   --cover-art: url("./images/mvp-podcast-cover-marketing.webp");
 }
 
-/* A site that gives only its logo: the logo whole in the middle of a navy band, never stretched
-   or cropped. In the prototype the publication's name, set as a wordmark, stands in for it. A dark
-   logo would vanish on navy (a blue one measures about 1.8:1): the real product gives dark logos a
-   stone band instead (see the Card picture rules page). */
+/* A site that gives only its logo: the logo whole, made one colour (white), in the middle of a
+   navy band, never stretched or cropped. White on dark is the reversed version most brand
+   guidelines allow. A logo that can't be made white cleanly (on a solid box, or with detail inside)
+   shows the publication's name instead, set plainly in white, as the prototype does here. The name
+   is set in the body face at a plain weight, so it reads as a label, not a redrawn logo (15 Dec). */
 .feed-card__image--logo {
   background-color: var(--color-surface-inverse);
 }
 .feed-card__logo {
   max-inline-size: 70%;
-  font-family: var(--font-serif);
+  font-family: var(--font-body);
   font-size: var(--text-xl);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-tight);
   color: var(--color-text-inverse);
   text-align: center;
@@ -11021,6 +10987,13 @@ ul.card-carousel__track {
 .feed-card__facts dd {
   margin: 0;
   overflow-wrap: anywhere;
+}
+
+/* A fact's second part (the contact's email under their name) on its own line, quieter. */
+.feed-card__facts small {
+  display: block;
+  font-size: inherit;
+  color: var(--color-text-secondary);
 }
 
 /* The deadline at the bottom left, the one button at the bottom right. */
@@ -12049,11 +12022,11 @@ ul.card-carousel__track {
 }
 
 .invite-code__heading {
-  font-family: var(--type-card-title-font);
-  font-size: var(--type-card-title-size);
-  font-weight: var(--type-card-title-weight);
-  line-height: var(--type-card-title-leading);
-  letter-spacing: var(--type-card-title-tracking);
+  font-family: var(--type-subheading-font);
+  font-size: var(--type-subheading-size);
+  font-weight: var(--type-subheading-weight);
+  line-height: var(--type-subheading-leading);
+  letter-spacing: var(--type-subheading-tracking);
 }
 
 .invite-code--compact .invite-code__heading {
@@ -12127,11 +12100,11 @@ ul.card-carousel__track {
 }
 
 .cohort-form__heading {
-  font-family: var(--type-card-title-font);
-  font-size: var(--type-card-title-size);
-  font-weight: var(--type-card-title-weight);
-  line-height: var(--type-card-title-leading);
-  letter-spacing: var(--type-card-title-tracking);
+  font-family: var(--type-subheading-font);
+  font-size: var(--type-subheading-size);
+  font-weight: var(--type-subheading-weight);
+  line-height: var(--type-subheading-leading);
+  letter-spacing: var(--type-subheading-tracking);
 }
 
 /* One date, the start: no wider than a date needs. */
@@ -12292,7 +12265,8 @@ ul.card-carousel__track {
 /* When the figures are from, as the eyebrow over the name. */
 .ent-band .ent-header__asof {
   margin-bottom: var(--space-eyebrow-title);
-  color: var(--color-eyebrow-on-inverse);
+  /* White over the yellow name (16 Dec). */
+  color: var(--color-eyebrow-over-accent);
 }
 
 .ent-band .ent-header__covers {
@@ -13294,11 +13268,11 @@ ul.ent-chain__key {
 
 .ent-close__line {
   max-width: var(--content-measure);
-  font-family: var(--type-card-title-font);
-  font-size: var(--type-card-title-size);
-  font-weight: var(--type-card-title-weight);
-  line-height: var(--type-card-title-leading);
-  letter-spacing: var(--type-card-title-tracking);
+  font-family: var(--type-subheading-font);
+  font-size: var(--type-subheading-size);
+  font-weight: var(--type-subheading-weight);
+  line-height: var(--type-subheading-leading);
+  letter-spacing: var(--type-subheading-tracking);
 }
 
 .ent-page > .ent-close {
@@ -13433,11 +13407,11 @@ ul.ent-chain__key {
 }
 
 .sponsor-profile__edit-heading {
-  font-family: var(--type-card-title-font);
-  font-size: var(--type-card-title-size);
-  font-weight: var(--type-card-title-weight);
-  line-height: var(--type-card-title-leading);
-  letter-spacing: var(--type-card-title-tracking);
+  font-family: var(--type-subheading-font);
+  font-size: var(--type-subheading-size);
+  font-weight: var(--type-subheading-weight);
+  line-height: var(--type-subheading-leading);
+  letter-spacing: var(--type-subheading-tracking);
 }
 
 .sponsor-profile__edit-actions {
@@ -13705,7 +13679,6 @@ ul.letter-archive__list {
 
 .letter-archive__item[aria-current="true"] {
   background-color: var(--color-surface-selected);
-  box-shadow: inset var(--border-width-medium) 0 0 var(--color-accent);
 }
 
 .letter-archive__item:focus-visible {
@@ -13803,13 +13776,9 @@ ul.letter-archive__list {
   display: flex;
   flex-direction: column;
   gap: var(--space-3xs);
-  padding-left: var(--space-md);
-  border-left: var(--border-width-medium) solid var(--color-border);
 }
 
-.letter-replies__turn--advisor {
-  border-left-color: var(--color-text-primary);
-}
+/* No line beside a turn: the name over it and the space between turns say who is talking (16 Dec). */
 
 .letter-replies__who,
 .letter-replies__writing {
@@ -13896,11 +13865,11 @@ ul.letter-archive__list {
 }
 
 .letter__subheading {
-  font-family: var(--type-card-title-font);
-  font-size: var(--type-card-title-size);
-  font-weight: var(--type-card-title-weight);
-  line-height: var(--type-card-title-leading);
-  letter-spacing: var(--type-card-title-tracking);
+  font-family: var(--type-subheading-font);
+  font-size: var(--type-subheading-size);
+  font-weight: var(--type-subheading-weight);
+  line-height: var(--type-subheading-leading);
+  letter-spacing: var(--type-subheading-tracking);
 }
 
 .letter__fine {
@@ -14052,7 +14021,7 @@ ul.letter-archive__list {
   flex-direction: column;
   align-items: stretch;
   flex-wrap: nowrap;
-  gap: var(--space-drawer-inner);
+  gap: var(--space-group-title);
 }
 
 .sheet-actions__out {
@@ -14069,7 +14038,6 @@ ul.letter-archive__list {
 .card-carousel__controls > .btn,
 .stepper__button,
 .saved-page__remove,
-.concierge-panel__close,
 .mic-button {
   width: var(--icon-button-size);
   height: var(--icon-button-size);
@@ -14172,7 +14140,7 @@ ul.letter-archive__list {
 }
 
 .lite-account > .field + p {
-  margin-top: calc(var(--space-drawer-inner) - var(--space-drawer-groups));
+  margin-top: calc(var(--space-group-title) - var(--space-drawer-groups));
 }
 
 /* A sheet as a modal: a card in the middle of the screen, over the page,
@@ -14406,10 +14374,10 @@ ul.letter-archive__list {
 
 /* The question is the field's label, set as ExecEngine's line rather than a form label. */
 .north__question .field__label {
-  font-family: var(--type-card-title-font);
-  font-size: var(--type-card-title-size);
-  font-weight: var(--type-card-title-weight);
-  line-height: var(--type-card-title-leading);
+  font-family: var(--type-subheading-font);
+  font-size: var(--type-subheading-size);
+  font-weight: var(--type-subheading-weight);
+  line-height: var(--type-subheading-leading);
   color: var(--color-text-primary);
 }
 
@@ -14417,7 +14385,7 @@ ul.letter-archive__list {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: var(--space-between-pills);
+  gap: var(--space-list-tight);
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -14491,7 +14459,7 @@ ul.letter-archive__list {
   height: var(--space-lg);
   border-radius: var(--radius-pill);
   color: var(--color-text-inverse);
-  background-color: var(--color-feedback-success-dot);
+  background-color: var(--color-note-success-icon);
 }
 
 .north__file-check > svg {
@@ -14515,19 +14483,7 @@ ul.letter-archive__list {
 }
 
 .lite-bar__menu,
-.lite-menu__close {
-  display: inline-grid;
-  place-items: center;
-  width: var(--space-2xl);
-  height: var(--space-2xl);
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: none;
-  color: var(--color-text-primary);
-  cursor: pointer;
-}
+/* The menu's × is the library CloseButton (16 Dec). */
 
 .lite-bar__menu:hover,
 .lite-bar__menu.is-hover,
@@ -14593,6 +14549,7 @@ ul.letter-archive__list {
   width: min(20rem, 82%);
   padding: var(--space-2xs) var(--space-xs) var(--space-lg);
   background-color: var(--color-surface-raised);
+  /* Over a dimmed screen, so it keeps its shadow, as every pop-up (16 Dec). */
   box-shadow: var(--shadow-lg);
   transform: translateX(-104%);
   transition: transform var(--duration-slow) cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -14622,13 +14579,32 @@ ul.letter-archive__list {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
-  padding: var(--space-sm);
-  border-radius: var(--radius-sm);
+  min-height: calc(var(--button-target) + var(--space-md));
+  padding: var(--space-xs) var(--space-sm) var(--space-xs) var(--space-xs);
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--radius-md);
   font-family: var(--type-label-font);
-  font-size: var(--text-md);
-  font-weight: var(--weight-semibold);
-  color: var(--color-text-primary);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
   text-decoration: none;
+}
+
+/* The menu matches the desktop menu at every size (15 Dec): the disc, the name, a line on what's
+   inside, and the current page a white card with the stone edge and a small shadow, set heavier. */
+.lite-menu__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  min-width: 0;
+  line-height: var(--leading-snug);
+}
+
+.lite-menu__detail {
+  /* Caption 13, as the desktop rail's (16 Dec). */
+  font-size: var(--type-caption-size);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-snug);
+  color: var(--color-text-secondary);
 }
 
 .lite-menu__link:hover,
@@ -14637,8 +14613,11 @@ ul.letter-archive__list {
 }
 
 .lite-menu__link[aria-current="page"] {
-  background-color: var(--color-surface-hover);
-  box-shadow: inset var(--border-width-thick) 0 0 var(--color-focus);
+  border-color: var(--color-border);
+  background-color: var(--color-surface-raised);
+  box-shadow: var(--shadow-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -14861,10 +14840,11 @@ ul.letter-archive__list {
   background-color: var(--color-surface-hover);
 }
 
+/* The open row: the selected pale blue with the small shadow the desktop menu's current section
+   has, and its usual outline. No thick left edge (retired, 15 Dec). */
 .reading-row[aria-current="true"] {
-  border-color: var(--color-border-strong);
-  border-inline-start-width: var(--border-width-thick);
   background-color: var(--color-surface-selected);
+  box-shadow: var(--shadow-sm);
 }
 
 .reading-row__top {
@@ -15122,6 +15102,7 @@ ul.letter-archive__list {
 
 .insight-card__quote blockquote {
   margin: 0;
+  /* The Insight of the day keeps the serif; only a quote with a side line is set in Inter (16 Dec). */
   font-family: var(--type-editorial-font);
   font-size: var(--type-editorial-size);
   font-weight: var(--type-editorial-weight);
@@ -15379,11 +15360,11 @@ ul.letter-archive__list {
 .ehome-deadline__name,
 .ehome-done__title {
   margin: 0;
-  font-family: var(--type-card-title-font);
-  font-size: var(--type-card-title-size);
-  font-weight: var(--type-card-title-weight);
-  line-height: var(--type-card-title-leading);
-  letter-spacing: var(--type-card-title-tracking);
+  font-family: var(--type-subheading-font);
+  font-size: var(--type-subheading-size);
+  font-weight: var(--type-subheading-weight);
+  line-height: var(--type-subheading-leading);
+  letter-spacing: var(--type-subheading-tracking);
   color: var(--color-text-primary);
 }
 
@@ -15471,20 +15452,10 @@ ul.letter-archive__list {
 }
 
 /* The log chat: what it's about, on top. */
-.log-chat__about {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3xs);
-  margin: 0 0 var(--space-sm);
-  padding: var(--space-sm);
-  border-radius: var(--radius-md);
-  border: var(--border-width-thin) solid var(--color-border);
-  background-color: var(--color-surface-raised);
-  font-size: var(--text-sm);
-}
 
-.log-chat__about span {
-  color: var(--color-text-secondary);
+/* What she's logging is the compact ActionCard she tapped (16 Dec). */
+.log-chat__about {
+  margin: 0 0 var(--space-sm);
 }
 
 /* ---- Insights & Opportunities as a feed ------------------------------------ */
@@ -15509,7 +15480,7 @@ ul.letter-archive__list {
   font-weight: var(--type-eyebrow-weight);
   letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--color-text-secondary);
+  color: var(--color-text-label);
 }
 
 .efeed__list {
@@ -15602,6 +15573,16 @@ ul.letter-archive__list {
   border-radius: var(--radius-lg);
 }
 
+/* More details has the room: the name standing in for a logo goes one size up (15 Dec). */
+.ehome-takeover__body .feed-card__logo {
+  font-size: var(--text-2xl);
+}
+
+/* Under its picture, the kind's 4px strip, as on the card (15 Dec). */
+.ehome-takeover__body .feed-card__media .action-card__picture {
+  border-block-end: var(--space-2xs) solid var(--ac-kind);
+}
+
 .ehome-takeover__title {
   font-family: var(--font-display);
   font-size: var(--text-xl);
@@ -15689,7 +15670,7 @@ ul.letter-archive__list {
 
 /* On the tablet the page's sides are 24, not the phone's 16: the band reaches both edges, and its
    words keep in line with the page under it (14 Dec). */
-[data-viewport="tablet"] :is(.efeed--mvp:not(.ehome--desk) .ehome__head, .ework--mvp:not(.ehome--desk) > .ehome__head, .elib--mvp:not(.ehome--desk) > .ehome__head, .mvp-presence .presence-head > h1) {
+[data-viewport="tablet"] :is(.efeed--mvp:not(.ehome--desk) .ehome__head, .ework--mvp:not(.ehome--desk) > .ehome__head, .elib--mvp:not(.ehome--desk) > .ehome__head, .mvp-presence .presence-head > h1, .ehome--glow .ehome__lead) {
   margin-inline: calc(var(--space-lg) * -1);
   padding-inline: var(--space-lg);
 }
@@ -15763,6 +15744,14 @@ ul.letter-archive__list {
   display: flex;
   flex-direction: column;
   gap: var(--space-between-cards);
+}
+
+/* Tablet has the width for two: Insights' cards sit two across, each card its own height
+   (15 Dec, the designer's call; phone stays one column, desktop three). */
+[data-viewport="tablet"] .efeed--mvp .efeed__list:has(> .action-card):not(:where([data-viewport="mobile"] *)) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
 }
 
 /* The desktop's deadlines on Insights, as on Home: a card's button at its bottom right, the button
@@ -15902,21 +15891,6 @@ ul.letter-archive__list {
   display: none;
 }
 
-.ework__waiting {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-xs);
-  padding: var(--space-md);
-}
-
-.ework__waiting-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: var(--weight-semibold);
-}
-
 .ework-draft__bar {
   align-items: center;
   justify-content: space-between;
@@ -16008,16 +15982,23 @@ ul.letter-archive__list {
   inline-size: auto;
 }
 
-/* The draft waiting at the foot of the page, once she closes it: what it is and who it's for,
-   as in the draft itself, and Open at the bottom right. */
-.ework--mvp .ework__waiting .ework-draft__for {
-  margin: 0;
+/* The builder as one panel under the opportunity (16 Dec): the panel sets the padding, and the
+   navy head's hard edge does the first divider's job, so the first step has no line above it. */
+.ework--mvp .ework__builder.ework__builder--from {
+  padding: 0;
+  gap: 0;
 }
 
-.ework--mvp .ework__waiting-open {
-  align-self: flex-end;
+.ework--mvp .ework__builder--from > .panel__body {
+  gap: 0;
 }
 
+.ework--mvp .ework__builder--from > .panel__body > .ework__step:first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+/* The draft waiting is the compact ActionCard (16 Dec); its own card styles are gone. */
 .ework--mvp .ework-draft__kept {
   flex-basis: 100%;
   text-align: end;
@@ -16120,7 +16101,8 @@ ul.letter-archive__list {
   display: grid;
   place-items: center;
   align-content: center;
-  gap: var(--space-sm);
+  /* More room under the ring and its circle (16 Dec; was 12). */
+  gap: var(--space-xl);
   min-block-size: 18rem;
   padding: var(--space-lg);
   border-radius: var(--radius-lg);
@@ -16150,16 +16132,25 @@ ul.letter-archive__list {
   font-weight: var(--type-eyebrow-weight);
   letter-spacing: var(--type-eyebrow-tracking);
   text-transform: uppercase;
-  color: var(--color-text-secondary);
+  color: var(--color-text-label);
 }
 
-.ework__step.is-done .ework__step-title {
-  font-size: var(--text-md);
-}
-
+/* Every step's title is Card title 18, open, done or ahead (16 Dec; done and ahead were 16). */
 .ework__step.is-ahead .ework__step-title {
-  font-size: var(--text-md);
   color: var(--color-text-secondary);
+}
+
+/* Numbered: the step's number in the count disc before the title, on its line (16 Dec; was the
+   STEP 1 eyebrow above it). */
+.ework__step-title--numbered {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.ework__step-num {
+  display: inline-flex;
+  flex: none;
 }
 
 .ework__change {
@@ -16183,28 +16174,7 @@ ul.letter-archive__list {
   font-size: var(--text-sm);
 }
 
-.ework__from {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: var(--space-2xs) var(--space-xs);
-  margin: 0 0 var(--space-sm);
-  padding: var(--space-sm);
-  border-radius: var(--radius-md);
-  border: var(--border-width-thin) solid var(--color-border);
-  background-color: var(--color-surface-raised);
-  font-size: var(--text-sm);
-}
 
-.ework__from > span {
-  flex: 1;
-  min-inline-size: 60%;
-}
-
-.ework__from-due {
-  display: block;
-  color: var(--color-text-secondary);
-}
 
 .ework-draft__for {
   font-size: var(--text-sm);
@@ -16284,7 +16254,7 @@ ul.elib__list {
 
 .elib__eyebrow {
   margin: 0;
-  font-size: var(--text-xs);
+  font-size: var(--type-caption-size);
   color: var(--color-text-secondary);
 }
 
@@ -16512,20 +16482,23 @@ ul.epres__file-links {
   place-items: center;
   justify-self: end;
   margin-inline-end: var(--space-xs);
-  width: var(--space-xl);
-  height: var(--space-xl);
+  /* 40 at every size, the size of the menu's discs (16 Dec). */
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: var(--radius-pill);
   background-color: var(--color-surface-inverse);
-  color: var(--color-text-inverse);
+  /* Yellow initials, so her profile stands out (16 Dec). */
+  color: var(--color-headline-on-inverse);
   font-family: var(--font-display);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   letter-spacing: 0.02em;
   text-decoration: none;
 }
 
 .lite-bar__me:hover {
-  background-color: var(--color-surface-inverse-hover);
+  /* One shade darker than its navy 800 (16 Dec). */
+  background-color: var(--brand-blue-900);
 }
 
 .lite-bar__me[aria-current="page"] {
@@ -16546,14 +16519,15 @@ ul.epres__file-links {
   font-weight: var(--weight-semibold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-text-secondary);
+  /* The cards' blue label colour, as Why it fits (16 Dec). */
+  color: var(--color-text-label);
 }
 
 .check-in-chat__said blockquote {
   margin: 0;
   padding-inline-start: var(--space-sm);
   border-inline-start: var(--border-width-medium) solid var(--color-border-strong);
-  font-family: var(--font-serif);
+  font-family: var(--font-body);
   line-height: var(--leading-normal);
   color: var(--color-text-primary);
 }
@@ -16895,7 +16869,7 @@ ul.ewr-tiles {
    the card's padding under it when the two cards are drawn the same height. */
 .ewr__note-go {
   align-self: flex-end;
-  margin-block-start: calc(var(--space-copy-action) - var(--space-xs));
+  margin-block-start: calc(var(--space-before-actions) - var(--space-xs));
 }
 
 .ewr__note > .panel__body {
@@ -17172,20 +17146,18 @@ ul.ewr-tiles {
   margin: 0;
 }
 
-/* The menu's open and close button, at the foot of the menu, centred under the section icons
-   (the tab's border and padding, less half the difference between the button and the icon disc). */
-.mvp-desk .desk-rail > .mvp-desk__rail-toggle {
-  margin-block-start: auto;
-  margin-inline-start: calc(var(--border-width-thin) + var(--space-xs) - (var(--button-target) - 2.5rem) / 2);
+/* The menu's open and close button, in the top bar just right of the logo (15 Dec; it was at the
+   foot of the menu). */
+.mvp-desk__bar > .mvp-desk__rail-toggle {
+  margin-inline-start: var(--space-xs);
+  /* The icon's drawn bottom sits on the logo's baseline, the bottom of "ExecEngine" without the g's
+     tail (16 Dec). Centred, it sat 2.8px high; measured at the logo's 36px size. */
+  translate: 0 0.175rem;
 }
 
-/* Her initials, one step up on the desktop: 40, the size of the menu's section discs (32 on the
-   phone), with the type one step up to match. */
+/* Her initials on the desktop sit at the bar's end. 40 and type one step up, as on every size. */
 .mvp-desk__me {
   margin: 0 0 0 auto;
-  width: 2.5rem;
-  height: 2.5rem;
-  font-size: var(--text-sm);
 }
 
 /* The rail still runs down the window, its edge with it, less the top bar above it. */
@@ -17225,7 +17197,10 @@ ul.ewr-tiles {
   grid-row: 2;
 }
 
+/* Only as tall as its cards: it stretched to the side panel's height, and the cards with it, leaving
+   empty space over their buttons (16 Dec). */
 .ehome-desk-moves {
+  align-self: start;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-md);
@@ -17488,17 +17463,38 @@ ul.ewr-tiles {
   outline: none;
 }
 
-/* On the web a full-screen sheet opens as a pop-up in the middle, so it takes a pop-up's corners
-   and room: the phone's takeover had square corners and 16 at the sides (14 Dec). */
+/* On the tablet and the web a full-screen sheet opens as a pop-up in the middle, so it takes a
+   pop-up's corners and room (the phone's takeover had square corners and 16 at the sides, 14 Dec),
+   and it is only as tall as its content, scrolling past the screen's height: at full height it
+   left a long empty stretch under short content (15 Dec; the tablet had the phone's takeover).
+   More details only: the drafting, week-in-review and library sheets keep their full height. */
+[data-viewport="tablet"] .sheet--full:has(.ehome-takeover__label):not(:where([data-viewport="mobile"] *)) {
+  justify-content: center;
+  padding: var(--space-xl) var(--space-lg);
+}
+
 [data-viewport="web"] .sheet--full .sheet__panel:not(:where([data-viewport="mobile"] *)) {
   border-radius: var(--radius-xl);
 }
 
-[data-viewport="web"] .sheet--full .ehome-takeover__bar:not(:where([data-viewport="mobile"] *)) {
+:is([data-viewport="tablet"], [data-viewport="web"]) .sheet--full .sheet__panel:has(.ehome-takeover__label):not(:where([data-viewport="mobile"] *)) {
+  block-size: auto;
+  border-top: 0;
+  border-radius: var(--radius-xl);
+  background-image: none;
+}
+
+:is([data-viewport="tablet"], [data-viewport="web"]) .sheet--full .sheet__panel:has(.ehome-takeover__label) .ehome-takeover__body:not(:where([data-viewport="mobile"] *)) {
+  flex: 0 1 auto;
+}
+
+[data-viewport="web"] .sheet--full .ehome-takeover__bar:not(:where([data-viewport="mobile"] *)),
+[data-viewport="tablet"] .sheet--full:has(.ehome-takeover__label) .ehome-takeover__bar:not(:where([data-viewport="mobile"] *)) {
   padding: var(--space-lg) var(--space-lg) 0;
 }
 
-[data-viewport="web"] .sheet--full .ehome-takeover__body:not(:where([data-viewport="mobile"] *)) {
+[data-viewport="web"] .sheet--full .ehome-takeover__body:not(:where([data-viewport="mobile"] *)),
+[data-viewport="tablet"] .sheet--full:has(.ehome-takeover__label) .ehome-takeover__body:not(:where([data-viewport="mobile"] *)) {
   padding: var(--space-sm) var(--space-xl) var(--space-xl);
 }
 
@@ -17586,12 +17582,16 @@ button.page-note__action {
   display: grid;
   flex: none;
   place-items: center;
-  inline-size: var(--space-xl);
-  block-size: var(--space-xl);
-  padding: 0;
+  /* A 44 tap area round the 32 circle, the icon-button rule (16 Dec); the negative margin keeps
+     the note's layout as it was. */
+  inline-size: var(--button-target);
+  block-size: var(--button-target);
+  margin: calc((var(--space-xl) - var(--button-target)) / 2);
+  padding: calc((var(--button-target) - var(--space-xl)) / 2);
+  background-clip: content-box;
   border: 0;
   border-radius: var(--radius-pill);
-  background: none;
+  background-color: transparent;
   color: var(--color-text-secondary);
   cursor: pointer;
 }
@@ -18227,8 +18227,8 @@ body > .success-toast--fly {
   order: -1;
 }
 
-/* On the phone and tablet the map belongs to the intro only: on the two question screens she has
-   already seen it, so the navy keeps just the headline and its line, and the questions sit higher. */
+/* The trail animates the same way at every size. On the phone and tablet it shows on the intro
+   only, to save room above the questions; the web keeps it on every step (15 Dec). */
 :is([data-viewport="mobile"], [data-viewport="tablet"]) .guide--wide:is(.north--now, .north--go) .trail-map {
   display: none;
 }
@@ -18314,18 +18314,11 @@ body > .success-toast--fly {
   }
 }
 
-/* The steps on the trail, web only (14 Dec): as she moves through the screens, the way she has come
+/* The steps on the trail (14 Dec; every size from 15 Dec): as she moves through the screens, the way she has come
    turns solid and each stop she reaches fills white, like the step bars above; the way ahead stays
    dotted, and the end is an open circle until she has answered, when the star grows there. The
-   phone and tablet keep the map as it was: it shows on the intro only. */
-.trail-map__walked,
-.trail-map__stop,
-.trail-map__end {
-  display: none;
-}
-
-[data-viewport="web"] .trail-map:not(:where([data-viewport="mobile"] *)) .trail-map__walked {
-  display: inline;
+   same on every size. */
+.trail-map .trail-map__walked {
   fill: none;
   stroke: var(--color-text-inverse);
   stroke-width: var(--border-width-thick);
@@ -18335,40 +18328,141 @@ body > .success-toast--fly {
   transition: stroke-dashoffset 900ms cubic-bezier(0.45, 0, 0.3, 1);
 }
 
-[data-viewport="web"] .trail-map:not(:where([data-viewport="mobile"] *)) :is(.trail-map__stop, .trail-map__end) {
-  display: inline;
+.trail-map :is(.trail-map__stop, .trail-map__end) {
   fill: var(--color-surface-inverse);
   stroke: var(--color-text-inverse);
   stroke-width: var(--border-width-thick);
   transition: fill 300ms ease 700ms;
 }
 
-[data-viewport="web"] .trail-map:not(:where([data-viewport="mobile"] *)) .trail-map__stop--reached {
-  fill: var(--color-text-inverse);
+/* A stop she has reached turns yellow, with a thin navy ring so the white line stops short of it
+   rather than running into the dot (15 Dec). */
+.trail-map .trail-map__stop--reached {
+  fill: var(--color-map-dot);
+  stroke: var(--color-surface-inverse);
+  stroke-width: 2;
+}
+
+/* The finish radiates: a warm glow behind the star, shown only once she's done. */
+.trail-map__glow {
+  display: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.trail-map__glow-core {
+  stop-color: var(--color-map-dot);
+  stop-opacity: 0.55;
+}
+
+.trail-map__glow-edge {
+  stop-color: var(--color-map-dot);
+  stop-opacity: 0;
+}
+
+.trail-map--done .trail-map__glow {
+  display: inline;
 }
 
 /* The star waits for the end: hidden until she's done, then it grows out over the open circle. */
-[data-viewport="web"] .trail-map:not(.trail-map--done):not(:where([data-viewport="mobile"] *)) :is(.trail-map__goal, .trail-map__pulse--end) {
+.trail-map:not(.trail-map--done) :is(.trail-map__goal, .trail-map__pulse--end) {
   visibility: hidden;
 }
 
-[data-viewport="web"] .trail-map--done:not(:where([data-viewport="mobile"] *)) .trail-map__end {
+.trail-map--done .trail-map__end {
   display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   /* Each screen walks on from where the last one stopped. */
-  [data-viewport="web"] .trail-map:not(:where([data-viewport="mobile"] *)) .trail-map__walked {
+  .trail-map .trail-map__walked {
     animation: trail-map-walk 900ms cubic-bezier(0.45, 0, 0.3, 1) 500ms both;
   }
 
-  [data-viewport="web"] .trail-map--done:not(:where([data-viewport="mobile"] *)) .trail-map__goal {
+  .trail-map--done .trail-map__goal {
     animation: trail-map-grow 480ms cubic-bezier(0.3, 1.6, 0.5, 1) 700ms both;
   }
 
-  [data-viewport="web"] .trail-map--done:not(:where([data-viewport="mobile"] *)) .trail-map__goal .icon {
+  .trail-map--done .trail-map__goal .icon {
     animation: trail-map-spin 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 950ms both;
   }
+
+  .trail-map--done .trail-map__glow {
+    animation: trail-map-glow 1600ms ease-in-out 1100ms infinite alternate both;
+  }
+}
+
+@keyframes trail-map-glow {
+  0% { opacity: 0; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 0.55; transform: scale(0.9); }
+}
+
+/* Phone and tablet see the map on the intro only, so it plays the whole way there: the line walks
+   every stop, each turns yellow, and the star grows and glows at the end, to get the point across.
+   The web fills in as she goes instead (15 Dec). */
+:is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map {
+  --trail-reached: 1;
+}
+
+:is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map .trail-map__stop {
+  fill: var(--color-map-dot);
+  stroke: var(--color-surface-inverse);
+  stroke-width: 2;
+}
+
+:is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map :is(.trail-map__goal, .trail-map__pulse--end) {
+  visibility: visible;
+}
+
+:is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map .trail-map__end {
+  display: none;
+}
+
+:is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map .trail-map__glow {
+  display: inline;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* After the dotted trail draws (1.45s), the line walks it in 2.4s at an even pace, so each stop
+     turns yellow as the line reaches it (about a third and two thirds along); then the star. */
+  :is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map .trail-map__walked {
+    animation: trail-map-walk-all 2400ms linear 1500ms both;
+  }
+
+  :is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map .trail-map__stop {
+    transition: none;
+    animation: trail-map-stop-reach 300ms ease 2300ms both;
+  }
+
+  :is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map .trail-map__stop + .trail-map__stop {
+    animation-delay: 3100ms;
+  }
+
+  :is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map .trail-map__goal {
+    animation: trail-map-grow 480ms cubic-bezier(0.3, 1.6, 0.5, 1) 3900ms both;
+  }
+
+  :is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map .trail-map__goal .icon {
+    animation: trail-map-spin 900ms cubic-bezier(0.2, 0.8, 0.2, 1) 4150ms both;
+  }
+
+  :is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map .trail-map__pulse--end {
+    animation: trail-map-pulse 1.8s ease-out 4200ms infinite;
+  }
+
+  :is([data-viewport="mobile"], [data-viewport="tablet"]) .north--intro .trail-map .trail-map__glow {
+    animation: trail-map-glow 1600ms ease-in-out 4300ms infinite alternate both;
+  }
+}
+
+@keyframes trail-map-walk-all {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes trail-map-stop-reach {
+  from { fill: var(--color-surface-inverse); stroke: var(--color-text-inverse); }
 }
 
 @keyframes trail-map-walk {
@@ -18887,25 +18981,6 @@ body > .success-toast--fly {
 }
 
 /* The Workshop, in step with Home and Insights. */
-/* The draft waiting on the page reads as a feed card: the kind's line down its left edge, the
-   padding counted from the line, the kind label with room of its own, and the title at the feed's
-   size. */
-.ework--mvp .ework__waiting {
-  gap: var(--space-title-copy);
-  padding: var(--space-card-padding);
-  padding-inline-start: calc(var(--space-card-padding) + var(--space-2xs));
-  box-shadow: inset var(--space-2xs) 0 0 var(--kind, transparent);
-}
-
-.ework--mvp .ework__waiting > .badge--kind {
-  margin-block-end: var(--space-2xs);
-}
-
-.ework--mvp .ework__waiting-title {
-  font-size: var(--text-xl);
-  line-height: var(--leading-snug);
-}
-
 /* The open draft: Your draft and its kind on one line at the top, not stacked; the close button
    at the right. */
 .ework--mvp .ework-draft__bar {
@@ -19016,11 +19091,8 @@ body > .success-toast--fly {
   letter-spacing: var(--type-heading-tracking);
 }
 
-/* The Positioning Statement keeps to two faces: the statement in Libre, everything else in
-   Inter. */
-.desk-presence--mvp .north-star__role {
-  font-family: var(--font-body);
-}
+/* Her roles are the smaller headings, in Rethink like every heading (16 Dec: were Inter, on no role).
+   The statement stays in Libre. */
 
 /* Leadership Impact: hairline rows, not boxes inside the card. */
 .desk-presence--mvp .who-box__proof {
@@ -19052,9 +19124,8 @@ body > .success-toast--fly {
   line-height: var(--type-body-sm-leading);
 }
 
-.desk-presence--mvp :is(.who-box__sub, .who-box__proves) {
+.desk-presence--mvp .who-box__proves {
   font-family: var(--type-caption-font);
-  font-size: var(--type-caption-size);
   line-height: var(--type-caption-leading);
 }
 
@@ -19490,8 +19561,9 @@ ol.who-box__numbered {
   align-items: center;
 }
 
-:is(.mvp-presence .presence-head, .north-pos) .north-star .who-box__heading {
-  color: var(--color-eyebrow-on-inverse);
+/* Over her yellow statement, so white (16 Dec), at every size. */
+.north-star .who-box__heading {
+  color: var(--color-eyebrow-over-accent);
 }
 
 :is(.mvp-presence .presence-head, .north-pos) .north-star__edit {
@@ -19745,7 +19817,8 @@ ol.who-box__numbered {
 }
 
 .page-note--win .page-note__dismiss:hover {
-  background-color: var(--color-toast-success-hover);
+  /* One shade darker than the green it sits on (16 Dec). */
+  background-color: var(--brand-green-800);
   color: var(--color-toast-success-text);
 }
 
@@ -19757,7 +19830,7 @@ ol.who-box__numbered {
 
 /* The title at the large card title's size (18), a step above the line under it (14). */
 .page-note--win .page-note__title {
-  font-size: var(--text-lg);
+  font-size: var(--type-card-title-size);
   line-height: var(--leading-snug);
 }
 
@@ -19832,30 +19905,50 @@ ol.who-box__numbered {
   color: var(--color-text-primary);
 }
 
-.action-card--large {
-  box-shadow: var(--shadow-md);
-}
+/* Flat like every card: a card resting on the page uses its outline, no shadow (16 Dec). */
 
-/* The kind's color: the band when there is one, otherwise the line. Drawn inside the corner. */
+/* The kind's color is always a 4px strip across the top of the words: under the picture on a
+   large card, across the card's top on medium and compact (no picture). Never a line down the
+   left (15 Dec). The card's rounded corners clip the strip's ends. */
 .action-card--medium,
 .action-card--compact {
-  box-shadow: inset var(--space-2xs) 0 0 var(--ac-kind);
+  padding-block-start: var(--space-2xs);
 }
 
-.action-card--kind-read { --ac-kind: var(--color-kind-read); --ac-band: var(--color-image-read); --ac-band-ink: var(--color-image-read-ink); }
-.action-card--kind-pitch { --ac-kind: var(--color-kind-pitch); --ac-band: var(--color-image-event); --ac-band-ink: var(--color-image-event-ink); }
-.action-card--kind-post { --ac-kind: var(--color-kind-post); --ac-band: var(--color-image-read); --ac-band-ink: var(--color-image-read-ink); }
-.action-card--kind-attend { --ac-kind: var(--color-kind-attend); --ac-band: var(--color-image-event); --ac-band-ink: var(--color-image-event-ink); }
-.action-card--kind-check-in {
-  --ac-kind: var(--color-surface-inverse);
-  --ac-band: var(--color-surface-inverse);
-  --ac-band-ink: var(--color-image-inverse-ink);
+.action-card--medium::before,
+.action-card--compact::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: var(--space-2xs);
+  background-color: var(--ac-kind);
 }
-.action-card--kind-signals { --ac-kind: var(--color-image-read); --ac-band: var(--color-image-read); --ac-band-ink: var(--color-image-read-ink); }
-.action-card--kind-deadline { --ac-kind: var(--color-image-article); --ac-band: var(--color-image-article); --ac-band-ink: var(--color-image-article-ink); }
-.action-card--kind-follow-up { --ac-kind: var(--color-image-event); --ac-band: var(--color-image-event); --ac-band-ink: var(--color-image-event-ink); }
-.action-card--kind-review { --ac-kind: var(--color-image-event); --ac-band: var(--color-image-event); --ac-band-ink: var(--color-image-event-ink); }
-.action-card--kind-win { --ac-kind: var(--color-image-podcast); --ac-band: var(--color-image-podcast); --ac-band-ink: var(--color-image-podcast-ink); }
+
+/* With no picture of its own a content card is navy, the kind's icon in its accent colour over the
+   kind's strip: one set (15 Dec; they were each a light tint). */
+.action-card--kind-read { --ac-kind: var(--color-kind-read); --ac-kind-edge: var(--color-kind-read-edge); --ac-band: var(--color-surface-inverse); --ac-band-ink: var(--color-kind-read-on-inverse); }
+.action-card--kind-pitch { --ac-kind: var(--color-kind-pitch); --ac-kind-edge: var(--color-kind-pitch-edge); --ac-band: var(--color-surface-inverse); --ac-band-ink: var(--color-kind-pitch-on-inverse); }
+.action-card--kind-post { --ac-kind: var(--color-kind-post); --ac-kind-edge: var(--color-kind-post-edge); --ac-band: var(--color-surface-inverse); --ac-band-ink: var(--color-kind-post-on-inverse); }
+.action-card--kind-attend { --ac-kind: var(--color-kind-attend); --ac-kind-edge: var(--color-kind-attend-edge); --ac-band: var(--color-surface-inverse); --ac-band-ink: var(--color-kind-attend-on-inverse); }
+/* Her own tasks (not content): every one the same light blue tint, the Momentum card's, with a navy
+   icon (16 Dec; they were light blue, lime, yellow and navy by task). */
+.action-card:is(.action-card--kind-check-in, .action-card--kind-signals, .action-card--kind-deadline, .action-card--kind-follow-up, .action-card--kind-review, .action-card--kind-win) {
+  --ac-kind: var(--color-image-podcast);
+  --ac-band: var(--color-image-podcast);
+  --ac-band-ink: var(--color-image-podcast-ink);
+}
+
+/* A pitch whose source gave no picture: the same navy stand-in, its icon in the Pitch lime, on the
+   card and in More details. */
+.action-card--kind-pitch :is(.feed-card__image--event, .feed-card__image--podcast, .feed-card__image--article, .feed-card__image--read) {
+  background-color: var(--color-surface-inverse);
+  color: var(--color-kind-pitch-on-inverse);
+}
+
+/* The big icon on a picture or band is drawn finer than the interface's icons (15 Dec). */
+:is(.action-card__band-icon, .feed-card__image) > svg {
+  stroke-width: 1;
+}
 
 .action-card__band {
   position: relative;
@@ -19894,6 +19987,8 @@ ol.who-box__numbered {
   block-size: var(--space-xs);
   border-radius: var(--radius-pill);
   background-color: var(--ac-kind);
+  /* Outlined in the kind's edge, so the lime holds on white (16 Dec). */
+  box-shadow: 0 0 0 var(--border-width-thin) var(--ac-kind-edge, transparent);
 }
 
 .action-card__label {
@@ -19945,6 +20040,25 @@ ol.who-box__numbered {
   outline-offset: calc(var(--focus-ring-offset) * -1);
 }
 
+/* On a large card, and in its More details, Save sits at the picture's top right: the bookmark
+   alone, in yellow, the picture's accent, at 28px, 15% over the interface's 24 (15 Dec). On a photo or cover art it takes the soft dark halo, so it holds on
+   the picture's light patches. Saved fills it. */
+.action-card__save--picture {
+  position: absolute;
+  inset-block-start: var(--space-xs);
+  inset-inline-end: var(--space-xs);
+  margin: 0;
+  color: var(--color-accent-on-inverse);
+}
+
+:is(.action-card__band, .feed-card__media):has(.feed-card__image--photo, .feed-card__image--cover) .action-card__save--picture {
+  filter: var(--shadow-icon-on-photo);
+}
+
+.action-card__save--picture:focus-visible {
+  outline-offset: var(--focus-ring-offset);
+}
+
 .action-card__title {
   margin: 0;
   font-family: var(--type-card-title-font);
@@ -19952,10 +20066,6 @@ ol.who-box__numbered {
   font-weight: var(--type-card-title-weight);
   line-height: var(--type-card-title-leading);
   letter-spacing: var(--type-card-title-tracking);
-}
-
-.action-card--large .action-card__title {
-  font-size: var(--text-lg);
 }
 
 .action-card__body {
@@ -20301,4 +20411,95 @@ ol.who-box__numbered {
 
 :is([data-viewport="web"], [data-viewport="tablet"]) .welcome--single .welcome__body:not(:where([data-viewport="mobile"] *)) {
   margin-block: 0;
+}
+
+/* Library cards (16 Dec): the Home card's frame and label row, at every size. The kind's dot and word,
+   then where it stands in label blue ("• Pitch · Awaiting feedback"); the title (Card title, 18); the
+   when as a Caption line right under it, as Home's Awaiting Feedback rows; then the copy. */
+.action-card--kind-press { --ac-kind: var(--color-kind-press); --ac-kind-edge: var(--color-kind-press-edge); }
+
+.library-card.reading-row,
+.library-card.elib__row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: var(--space-md) var(--space-md-lg);
+  border-radius: var(--radius-card);
+}
+
+.library-card .elib__text {
+  gap: 0;
+}
+
+.library-card__top {
+  min-block-size: 0;
+}
+
+.library-card__title {
+  margin-block-start: var(--space-eyebrow-title);
+  font-family: var(--type-card-title-font);
+  font-size: var(--type-card-title-size);
+  font-weight: var(--type-card-title-weight);
+  line-height: var(--type-card-title-leading);
+}
+
+.library-card__when {
+  margin: var(--space-2xs) 0 0;
+  font-family: var(--type-caption-font);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-leading);
+  color: var(--color-text-secondary);
+}
+
+.library-card__lead {
+  margin-block-start: var(--space-title-copy);
+}
+
+/* Icon-only buttons (16 Dec): the hover shape is 32px, centred in the larger tap area, the
+   same proportion as the arrows. The tap area keeps its size. */
+.close-btn,
+.desk-rail__toggle {
+  padding: calc((var(--button-target) - var(--space-xl)) / 2);
+  background-clip: content-box;
+}
+
+.lite-bar__menu {
+  padding: calc((var(--space-2xl) - var(--space-xl)) / 2);
+  background-clip: content-box;
+}
+
+/* The pop-up's ringed × keeps a full fill inside its ring until the close buttons are settled. */
+.close-btn.win-pop__close {
+  padding: 0;
+  background-clip: border-box;
+}
+
+
+/* Desktop page headers (16 Dec): every page in the main menu except Home opens with the navy band,
+   as on the phone and tablet. It runs from the side menu's edge (the 48 gap) to the right, the
+   title in yellow and any line under it in the light words. */
+.playbook-page--desk :is(.desk-insights .studio__head, .reading__head, .mvp-profile__head, .desk-presence--mvp > .desk-panel__heading, .ework--mvp > .ehome__head) {
+  margin: calc(var(--space-lg) * -1) calc(var(--space-md) * -1) var(--space-lg) calc(var(--space-2xl) * -1);
+  padding: calc(var(--space-lg) + var(--space-sm)) var(--space-md) var(--space-lg) var(--space-2xl);
+  background-color: var(--color-surface-inverse);
+}
+
+.playbook-page--desk .ework--mvp > .ehome__head {
+  margin-block-start: calc(var(--space-2xl) * -1);
+}
+
+.playbook-page--desk :is(.desk-insights .studio__head, .reading__head, .mvp-profile__head) :is(h1, h2),
+.playbook-page--desk .desk-presence--mvp > .desk-panel__heading {
+  color: var(--color-headline-on-inverse);
+}
+
+.playbook-page--desk :is(.desk-insights .studio__head, .reading__head, .mvp-profile__head) p {
+  color: var(--color-text-inverse);
+}
+
+/* Profile's column is narrower than the page: its band carries on to the page's right edge. */
+.playbook-page--desk .mvp-profile__head {
+  box-shadow: 0 0 0 100vmax var(--color-surface-inverse);
+  clip-path: inset(0 -100vmax 0 0);
 }

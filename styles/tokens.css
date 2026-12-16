@@ -2,7 +2,7 @@
    ExecEngine design tokens. The only file with literal color values
    (`npm run check:tokens` enforces it).
 
-   1. Palette   blue, green, yellow, orange, stone, 100–900 (stone adds 75, 250)
+   1. Palette   blue, green, yellow, orange, stone, 100–900 (stone adds 75, 150, 250)
    2. Semantic  what components use, named by role
    3. Greyscale the palette restated in grey for the color switch (foot of file)
 
@@ -56,6 +56,7 @@
 
   --brand-stone-75: #fbfaf7;
   --brand-stone-100: #f7f6f1;  /* palette: stone */
+  --brand-stone-150: #efede7;  /* hover on white only, through --color-surface-hover (15 Dec) */
   --brand-stone-200: #e7e4de;
   --brand-stone-250: #d7d4ce;
   --brand-stone-300: #c7c4bd;
@@ -90,17 +91,17 @@
      column. Never a card, panel or callout background; light-blue panels on stone are retired. */
   --color-accent-subtle: var(--brand-blue-100);
   --color-surface-inverse: var(--brand-blue-800);
-  --color-surface-inverse-hover: var(--brand-blue-700);
+  --color-surface-inverse-hover: var(--brand-blue-900);  /* one shade darker than navy (16 Dec) */
   --color-surface-inverse-deep: var(--brand-blue-900);
   --color-surface-progress: var(--brand-green-800);
   --color-surface-note: var(--brand-green-200);
   --color-halo: var(--brand-white);
-  --color-surface-hover: var(--brand-blue-100);
+  --color-surface-hover: var(--brand-stone-150);
   --color-surface-active: var(--brand-blue-200);
   --color-surface-disabled: var(--brand-stone-200);  /* grey: off, never tappable */
   --color-surface-quiet: var(--brand-stone-200);
   --color-surface-quiet-hover: var(--brand-stone-250);
-  --color-surface-selected: var(--brand-blue-200);
+  --color-surface-selected: var(--brand-blue-100);
   --color-surface-her-band: var(--brand-green-200);
   /* Where a feed card's picture goes, tinted by what it is until it has one. */
   --color-image-event: var(--brand-blue-200);
@@ -141,7 +142,10 @@
   --color-trend-picked-top: var(--brand-blue-600);
   --color-trend-picked-base: var(--brand-blue-300);
   --color-headline-on-inverse: var(--color-accent-on-inverse);
-  --color-eyebrow-on-inverse: var(--brand-blue-200);
+  /* Eyebrows on navy take the colour the words under them don't (16 Dec): yellow over white
+     words, white over yellow ones (a yellow quote or statement). */
+  --color-eyebrow-on-inverse: var(--color-accent-on-inverse);
+  --color-eyebrow-over-accent: var(--brand-white);
   --color-divider-on-inverse: var(--brand-blue-400);
   --color-section-title-on-inverse: var(--brand-blue-200);
   --light-text-primary: var(--color-text-primary);
@@ -188,6 +192,8 @@
 
   --color-nav-current: var(--brand-yellow-400);
   --color-nav-current-icon: var(--brand-blue-800);
+  /* The blue-to-lime wash: EntryLink only, unused in the MVP. Kept on purpose for phase 2 (16 Dec):
+     don't remove it in a token cleanup. */
   --color-wash-start: var(--brand-blue-200);
   --color-wash-mid: var(--brand-blue-100);
   --color-wash-end: var(--brand-green-100);
@@ -208,17 +214,25 @@
      label. Each dot is outlined one step darker (-edge). Read blue 600 and Post green 600 sit at the
      same darkness, lighter than navy and dark green; Attend is the palette orange; Pitch the palette
      lime. The label always names the kind. */
-  --color-kind-read: var(--brand-blue-600);
-  --color-kind-read-edge: var(--brand-blue-700);
+  /* Read one step lighter, so it reads as blue beside navy (16 Dec; it was Blue 600). */
+  --color-kind-read: var(--brand-blue-500);
+  --color-kind-read-edge: var(--brand-blue-600);
   --color-kind-pitch: var(--brand-green-300);
-  --color-kind-pitch-edge: var(--brand-green-400);
+  /* Pitch's edge two steps darker: lime is faint on white (16 Dec; it was Green 400). */
+  --color-kind-pitch-edge: var(--brand-green-500);
   --color-kind-post: var(--brand-green-600);
   --color-kind-post-edge: var(--brand-green-700);
   --color-kind-attend: var(--brand-orange-400);
   --color-kind-attend-edge: var(--brand-orange-500);
+  /* A kind's colour where it has to read on navy (a stand-in picture's icon): Read and Post step
+     lighter, as their own colours sink into navy; Pitch and Attend hold (15 Dec). */
+  --color-kind-read-on-inverse: var(--brand-blue-300);
+  --color-kind-pitch-on-inverse: var(--color-kind-pitch);
+  --color-kind-post-on-inverse: var(--brand-green-500);
+  --color-kind-attend-on-inverse: var(--color-kind-attend);
   /* Press is the Workshop's alone, never in the feed: stone, so it takes no other kind's color. */
-  --color-kind-press: var(--brand-stone-400);
-  --color-kind-press-edge: var(--brand-stone-500);
+  --color-kind-press: var(--brand-yellow-600);   /* ochre: a real colour, not a disabled grey (16 Dec) */
+  --color-kind-press-edge: var(--brand-yellow-700);
 
   --color-sky-heart-light: var(--brand-yellow-200);
   --color-sky-heart-warm: var(--brand-orange-300);
@@ -318,14 +332,6 @@
   --color-toast-success-check: var(--brand-green-700);
   --color-toast-success-hover: color-mix(in srgb, var(--brand-white) 18%, transparent);
 
-  --color-feedback-info-dot: var(--brand-blue-500);
-  --color-feedback-info-halo: color-mix(in srgb, var(--brand-blue-200) 75%, var(--brand-white));
-  --color-feedback-success-dot: var(--brand-green-600);
-  --color-feedback-success-halo: color-mix(in srgb, var(--brand-green-300) 75%, var(--brand-white));
-  --color-feedback-warning-dot: var(--brand-yellow-500);
-  --color-feedback-warning-halo: color-mix(in srgb, var(--brand-yellow-400) 75%, var(--brand-white));
-  --color-feedback-danger-dot: var(--brand-orange-500);
-  --color-feedback-danger-halo: color-mix(in srgb, var(--brand-orange-300) 75%, var(--brand-white));
 
   /* Device frame */
   --color-device-bezel: var(--brand-stone-900);
@@ -350,12 +356,10 @@
   --text-xs: 0.75rem;    /* 12px */
   --text-xs-plus: 0.8125rem;
   --text-sm: 0.875rem;   /* 14px */
-  --text-sm-plus: 0.9375rem;
   --text-md: 1rem;       /* 16px — body default */
   --text-lg: 1.125rem;   /* 18px */
   --text-xl: 1.375rem;   /* 22px */
   --text-2xl: 1.75rem;   /* 28px */
-  --text-2xl-plus: 2rem;
   --text-3xl: 2.25rem;   /* 36px */
   --text-4xl: 3rem;      /* 48px */
 
@@ -437,13 +441,10 @@
   --type-eyebrow-weight: var(--weight-semibold);
   --type-eyebrow-leading: var(--leading-snug);
   --type-eyebrow-tracking: var(--tracking-label);
-  --type-group-title-font: var(--font-body);
-  --type-group-title-size: var(--text-sm);
-  --type-group-title-weight: var(--weight-semibold);
-  --type-group-title-leading: var(--leading-snug);
-  --type-group-title-tracking: var(--tracking-label);
+
+  /* Every card's title, small or large, at every size (16 Dec). */
   --type-card-title-font: var(--font-body);
-  --type-card-title-size: var(--text-md);
+  --type-card-title-size: var(--text-lg);
   --type-card-title-weight: var(--weight-semibold);
   --type-card-title-leading: var(--leading-snug);
   --type-card-title-tracking: var(--tracking-normal);
@@ -458,7 +459,6 @@
   --type-editorial-font: var(--font-serif);
   --type-editorial-size: var(--text-2xl);
   --type-editorial-size-md: var(--text-lg);
-  --type-editorial-size-sm: var(--text-md);
   --type-editorial-size-xs: var(--text-sm);
   --type-editorial-weight-xs: var(--weight-semibold);
   --type-editorial-size-phone: var(--text-xl);
@@ -481,8 +481,6 @@
 
   --number-circle-size: calc(var(--space-lg) + var(--space-2xs)); /* 28px */
   --number-circle-numeral: var(--text-md);                       /* 16px */
-  --number-circle-gap: var(--space-md);                          /* 16px */
-  --number-list-gap: var(--space-md);                            /* 16px between items */
   --number-circle-fill: var(--color-accent-on-inverse);
   --number-circle-ink: var(--brand-blue-800);
 
@@ -499,20 +497,16 @@
   --space-title-copy: var(--space-xs);     /* a title to the copy under it */
   --space-copy-card: var(--space-md);      /* 16px */
   --space-group-title: var(--space-sm);     /* 12px */
-  --space-card-title: var(--space-md-lg);   /* 20px */
   --space-list-tight: var(--space-xs);      /* 8px: chips, file boxes, tiles, small links in a group */
   --space-list-item: var(--space-md);       /* 16px: lines of words, bulleted or numbered */
   --space-divided-item: var(--space-md-lg); /* 20px */
-  --space-copy-action: var(--space-md-lg);
   --space-before-actions-compact: var(--space-md);  /* 16px: short forms and compact cards (13 Dec) */
   --space-before-actions: var(--space-lg);  /* 24px: pop-ups and cards */
   --space-before-page-actions: var(--space-2xl);  /* 48px: a page's own buttons; 24 is for pop-ups and cards (13 Dec) */
   --space-drawer-groups: var(--space-lg);  /* 24px */
-  --space-drawer-inner: var(--space-sm);   /* 12px */
   --pill-height: 2.25rem;                        /* 36px */
   --pill-padding-block: var(--space-xs);         /* 8px */
   --pill-padding-inline: var(--space-md);        /* 16px */
-  --space-between-pills: var(--space-xs);        /* 8px, across and down */
   --color-selected: var(--brand-blue-800);
   --color-text-on-selected: var(--brand-blue-100);
   --icon-button-size: var(--button-target);      /* 44px, round */
@@ -577,8 +571,6 @@
   --dock-control: 30px;
   --hub-panel-width: 420px;
   --hub-archive-width: 720px; /* the hub's Archive drawer, which holds longer lists */
-  --feedback-dot: 8px;
-  --feedback-dot-halo: 3px;
   --content-measure: 68ch;
   /* A short measure for a lead sentence beside a wider column: about eight words to a line (14 Dec). */
   --content-measure-short: 42ch;

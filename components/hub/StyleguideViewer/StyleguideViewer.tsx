@@ -1,4 +1,3 @@
-import { Notice, type NoticeTone } from "@/components/onboarding/Notice";
 import { Logo, type LogoTone } from "@/components/primitives/Logo";
 import { TextLink } from "@/components/primitives/TextLink";
 import { getHubPage } from "@/lib/hub-pages";
@@ -106,7 +105,7 @@ const ROLE_GROUPS: { title: string; note: string; prefixes: string[]; kind?: "sa
   },
   {
     title: "Feedback",
-    note: "Each tone is a halo dot (a mid-tone centre in a bright ring), drawn here with the real notice and tag. Border and text are the field error; surface is the catalogue's problem box.",
+    note: "Border and text are the field error; surface is the catalogue's problem box.",
     prefixes: ["--color-feedback-"],
     kind: "samples",
   },
@@ -123,19 +122,17 @@ const ROLE_GROUPS: { title: string; note: string; prefixes: string[]; kind?: "sa
   },
 ];
 
-/** Feedback and status tokens come in sets per tone. Feedback is drawn with
- *  the real Notice and Badge; status badges with their three tokens. */
+/** Feedback and status tokens come in sets per tone, each drawn with its surface, text and border. */
 const SAMPLE_SETS: {
   group: string;
   tone: string;
   label: string;
   prefix: string;
-  notice?: NoticeTone;
 }[] = [
-  { group: "Feedback", tone: "info", label: "Info", prefix: "--color-feedback-info-", notice: "info" },
-  { group: "Feedback", tone: "success", label: "Success", prefix: "--color-feedback-success-", notice: "success" },
-  { group: "Feedback", tone: "warning", label: "Warning", prefix: "--color-feedback-warning-", notice: "explain" },
-  { group: "Feedback", tone: "danger", label: "Danger", prefix: "--color-feedback-danger-", notice: "problem" },
+  { group: "Feedback", tone: "info", label: "Info", prefix: "--color-feedback-info-" },
+  { group: "Feedback", tone: "success", label: "Success", prefix: "--color-feedback-success-" },
+  { group: "Feedback", tone: "warning", label: "Warning", prefix: "--color-feedback-warning-" },
+  { group: "Feedback", tone: "danger", label: "Danger", prefix: "--color-feedback-danger-" },
   { group: "Status badges", tone: "draft", label: "Draft", prefix: "--color-status-draft-" },
   { group: "Status badges", tone: "review", label: "In review", prefix: "--color-status-review-" },
   { group: "Status badges", tone: "approved", label: "Approved", prefix: "--color-status-approved-" },
@@ -183,25 +180,6 @@ function Sample({
 }) {
   const part = (end: string) => `${set.prefix}${end}`;
   const isBadge = set.group === "Status badges";
-  if (set.notice) {
-    return (
-      <li className="styleguide__sample-item">
-        <Notice tone={set.notice} label={set.label}>
-          An example {set.label.toLowerCase()} notice.
-        </Notice>
-        <ul className="styleguide__sample-tokens">
-          {["dot", "halo", "border", "text", "surface"].map((end) =>
-            tokens.has(part(end)) ? (
-              <li key={end}>
-                <code>{part(end)}</code>
-                <span>{landsOn(part(end), tokens)}</span>
-              </li>
-            ) : null
-          )}
-        </ul>
-      </li>
-    );
-  }
   return (
     <li className="styleguide__sample-item">
       <div

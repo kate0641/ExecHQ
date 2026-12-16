@@ -10,7 +10,8 @@ import { ConciergePanel } from "@/components/navigation/ConciergePanel";
 import { useViewport } from "@/lib/viewport-context";
 import { useDictation } from "@/flows/execengine-mvp/onboarding/shared/useDictation";
 import { VOICE } from "@/flows/execengine-mvp/voice-samples";
-import type { DoneItem, DoneKind } from "./home-days";
+import { DONE_TAG, doneWhen, type DoneItem, type DoneKind } from "./home-days";
+import { ActionCard } from "@/components/insights/ActionCard";
 import { saveLog, useHome, type LogEntry } from "@/flows/execengine-mvp/store";
 import { useAddToSignal } from "@/flows/execengine-mvp/add-to-signal";
 import { Button } from "@/components/primitives/Button";
@@ -289,10 +290,8 @@ export function LogChat({ item, onClose }: { item: DoneItem; onClose: () => void
                   }
                 >
                   <div className="concierge-body" ref={body}>
-                    <p className="log-chat__about">
-                      <strong>{item.title}</strong>
-                      <span>{item.detail}</span>
-                    </p>
+                    {/* The same compact card she tapped Log it on (16 Dec). */}
+                    <ActionCard size="compact" className="log-chat__about" kind={DONE_TAG[item.kind].kind} label={DONE_TAG[item.kind].word} timeLeft={doneWhen(item.detail)} title={item.title} />
                     <div className="concierge-thread" role="log" aria-label="Conversation">
                       {messages.map((m, i) => (
                         <ChatMessage key={m.id} from={m.from} lead={m.from === "advisor" && messages[i - 1]?.from !== "advisor"}>

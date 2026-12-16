@@ -179,16 +179,16 @@ const RULES: { title: string; note: string; rules: Rule[] }[] = [
         uses: [".read", "--type-eyebrow-*", "--color-text-secondary"],
       },
       {
-        rule: "A label that names a group on the page (a list, a set of links, Why this matters) is a group title: the eyebrow's small capitals, a size up at 14px, in the copy's dark ink. The eyebrow itself stays for a single read or the line above a heading.",
+        rule: "A label that names a group on the page (a list, a set of links, Why this matters) is a group title: the eyebrow role's small capitals in the copy's dark ink (Group title merged into Eyebrow, 16 Dec). The eyebrow itself stays for a single read or the line above a heading.",
         why: "A label over a whole group needs a little more weight than one over a single read, without becoming a heading. Titles matter as much as the copy, so none is greyed out.",
         from: "Onboarding",
-        uses: ["--type-group-title-*", "--color-text-primary"],
+        uses: ["--type-eyebrow-*", "--color-text-primary"],
       },
       {
         rule: "The title inside a list card (What to do next, What next?) is a card title: sentence case, Inter semibold, 16px, dark, 20px above the list.",
         why: "It is the title for every item in the card, not the first, so it sits further from the list than an item's title does from its own line.",
         from: "Onboarding",
-        uses: ["--type-card-title-*", "--space-card-title"],
+        uses: ["--type-subheading-*", "--space-divided-item"],
       },
       {
         rule: "A group title sits 12px above its group, more than a line of body copy leaves; a card title 20px. A form field's label, and a question over its answers, sit 12px above them too. Bullets sit 16px apart, a step more than paragraphs. Items split by hairlines get 20px either side of the line.",
@@ -223,13 +223,13 @@ const RULES: { title: string; note: string; rules: Rule[] }[] = [
         rule: "The editorial role has four sizes, each with one job. 28px: the web welcome's statement on its dark panel. 18px: ExecEngine speaking on a guided step. 16px: her words quoted back, and the chat's welcome line. 14px, at the 500 weight: a short line under a heading, a quote inside the chat, a publication's name.",
         why: "The sizes had grown one per screen (14, 16, 22, 28). Four, each named for its job, make the choice obvious, and 14px italic needs the heavier weight to read.",
         from: "Onboarding",
-        uses: ["--type-editorial-size", "--type-editorial-size-md", "--type-editorial-size-sm", "--type-editorial-size-xs", "--type-editorial-weight-xs"],
+        uses: ["--type-editorial-size", "--type-editorial-size-md", "--type-editorial-size-xs", "--type-editorial-weight-xs"],
       },
       {
         rule: "Numbers in circles are one style everywhere: a 16px numeral in a 28px navy circle, the copy starting 16px past it, and 16px between items.",
         why: "The smallest circle that still holds the numeral comfortably. Larger circles outweighed the copy beside them; smaller numerals were hard to read.",
         from: "Onboarding",
-        uses: ["--number-circle-size", "--number-circle-numeral", "--number-circle-gap", "--number-list-gap"],
+        uses: ["--number-circle-size", "--number-circle-numeral", "--space-list-item"],
       },
       {
         rule: "No line of copy leaves one word alone on its last line, and no line ends on a single word after a comma: that word drops to the next line.",
@@ -344,7 +344,7 @@ const RULES: { title: string; note: string; rules: Rule[] }[] = [
         rule: "Inside a card, three steps of space, each wider than the last: eyebrow to title 4px, title to copy 8px, copy to button 20px.",
         why: "The eyebrow and title read as one label, the copy belongs to them, and the button stands apart as the thing to do. Most cards take this; a card that needs otherwise is adjusted on its own.",
         from: "Home",
-        uses: ["--space-eyebrow-title", "--space-title-copy", "--space-copy-action"],
+        uses: ["--space-eyebrow-title", "--space-title-copy", "--space-before-actions"],
       },
       {
         rule: "Sections sit 32px apart; inside a section, heading, line and card sit 12px apart.",
